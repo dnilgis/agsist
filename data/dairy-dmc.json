@@ -3,7 +3,7 @@
  "archive_url": "https://web.archive.org/web/20260610131502/https://www.fsa.usda.gov/resources/programs/dairy-margin-coverage-program-dmc/prices-updates",
  "discount": {
   "archive_url": "https://web.archive.org/web/20260414193724/https://www.fsa.usda.gov/sites/default/files/2026-01/FSA_DMC_012026.pdf",
-  "read": "2026-10-28",
+  "read": "2026-11-28",
   "snapshot": "2026-04-14",
   "source_url": "https://www.fsa.usda.gov/sites/default/files/2026-01/FSA_DMC_012026.pdf",
   "text": "A dairy operation that makes a one-time election of coverage level and coverage percentage that are applicable to each of calendar years 2026 through 2031 will receive a 25 percent discount on premium rates.",
@@ -964,7 +964,7 @@
  "premiums": {
   "archive_url": "https://web.archive.org/web/20260414193724/https://www.fsa.usda.gov/sites/default/files/2026-01/FSA_DMC_012026.pdf",
   "as_of": "January 2026",
-  "read": "2026-10-28",
+  "read": "2026-11-28",
   "snapshot": "2026-04-14",
   "source_url": "https://www.fsa.usda.gov/sites/default/files/2026-01/FSA_DMC_012026.pdf",
   "tier1": {
@@ -998,7 +998,7 @@
   },
   "via": "archive"
  },
- "read": "2026-11-27",
+ "read": "2026-11-28",
  "screenshot": {
   "how": "Read off a screen capture of FSA's live page taken Oct 28, 2026 (kept privately); the Internet Archive copy the workflow reads ends at April 2026. Jan to Apr in the same capture match margins exactly.",
   "months": {
@@ -1044,7 +1044,7 @@
  "source": "USDA Farm Service Agency, Dairy Margin Coverage prices and updates",
  "source_url": "https://www.fsa.usda.gov/resources/programs/dairy-margin-coverage-program-dmc/prices-updates",
  "status": {
-  "at": "2026-11-27T16:25:04Z",
+  "at": "2026-11-28T16:12:15Z",
   "ok": true
  },
  "via": "archive",
