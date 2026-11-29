@@ -161,7 +161,7 @@
     var y = j && j.years && j.years['2026'], c = y && y.crops && y.crops.corn;
     if (!c || !c.erp || !isFinite(+c.erp.erp)) return null;
     var u = c.scen && isFinite(+c.scen.usda) ? +c.scen.usda : null;
-    return { v: +c.erp.erp, usda: u, usdaDate: c.scen && c.scen.usda_date || '', loan: +c.loan || null, date: j.updated || '' };
+    return { v: +c.erp.erp, usda: u, usdaDate: c.scen && c.scen.usda_date || '', loan: +c.loan || null, date: j.updated || '', close: /^\d{4}-\d{2}-\d{2}$/.test(String(y.close || '')) ? y.close : '' };
   }
   function arcNationalText(r) {
     var s = 'Corn PLC pays only if the 2026/27 season-average price ends below this.';

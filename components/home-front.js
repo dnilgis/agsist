@@ -38,7 +38,7 @@
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var NET = 'https://dnilgis.github.io/bids/data/merged-index.json';
-  var RADIUS = 50, RAIN_MAX_H = 30;
+  var RADIUS = 50, RAIN_MAX_H = 30, WOW_MAX = 50;  /* cents a state's middle basis can move in a week before it is withheld as a misread */
   var BELT = ['IA', 'IL', 'IN', 'OH', 'MN', 'NE', 'WI', 'MO', 'SD', 'KS', 'ND', 'MI'];
   var STN = { IA: 'Iowa', IL: 'Illinois', IN: 'Indiana', OH: 'Ohio', MN: 'Minnesota', NE: 'Nebraska', WI: 'Wisconsin', MO: 'Missouri',
     SD: 'South Dakota', KS: 'Kansas', ND: 'North Dakota', MI: 'Michigan', KY: 'Kentucky', TN: 'Tennessee', AR: 'Arkansas', OK: 'Oklahoma',
@@ -201,13 +201,22 @@
     var w = when(posted, now);
     return w ? 'Posted ' + w : '';
   }
-  /* a state's network basis for a crop: {cents, wow (cents), n, co, mon, lo, hi, name, gen} or null */
+  /* a state's network basis for a crop: {cents, wow (cents), wowN (bids in both weeks), n, co, mon, lo, hi, name, gen} or null */
   function stateBasis(B, st, crop) {
     var s = B && B.states && B.states[st], c = s && s.crops && s.crops[crop];
     if (!c || !num(c.median) || !(c.n >= ((B && B.min_n) || 3))) return null;
-    return { cents: Math.round(c.median * 100), wow: num(c.wow) ? Math.round(c.wow * 100) : null, n: c.n, co: c.companies || null,
+    /* the file's week move is already in cents (scripts/basis_method.py rounds (basis - last week's) * 100), and the median, low and
+       high are dollars. Printed only when the week matches at least min_n bids and stays inside what a basis can move in a week. */
+    var wk = num(c.wow) && c.wow_n >= ((B && B.min_n) || 3) && Math.abs(c.wow) <= WOW_MAX;
+    return { cents: Math.round(c.median * 100), wow: wk ? c.wow : null, wowN: wk ? c.wow_n : null, n: c.n, co: c.companies || null,
       mon: String(c.label || '').split(' ')[0], lo: num(c.lo) ? Math.round(c.lo * 100) : null, hi: num(c.hi) ? Math.round(c.hi * 100) : null,
       name: s.name || st, gen: B.generated || '' };
+  }
+  /* the hero's week line: {t, c, n}: "▲ 5¢ on the week" with the bids it is from; none when the file has no week or too few bids */
+  function weekWords(s) {
+    if (!s || s.wow == null) return { t: '', c: 'nc', n: null };
+    if (Math.abs(s.wow) < 0.125) return { t: 'Flat on the week', c: 'nc', n: s.wowN };
+    return { t: (s.wow > 0 ? '▲ ' : '▼ ') + cents(s.wow) + ' on the week', c: s.wow > 0 ? 'up' : 'dn', n: s.wowN };
   }
   /* Corn Belt county rain counts from the county files: window 0 = 24 hours, 1 = 7 days */
   function beltRain(files, w) {
@@ -278,41 +287,100 @@
   /* fertilizer: the co-op anhydrous price, read the way /fertilizer reads it (components/fert-pick.js over
      data/fertilizer-coops.json): the reader's own state's co-op sheets, else the middle of every current sheet, Iowa as
      the place when none is saved. doc is what AgFertPick.choose returns; st is the place's state ('' for none known). */
-  function fertCopy(doc, st) {
+  /* how old a sheet is, in the words a farmer says: "5 days", "about 8 weeks" (days from the sheet's date to the doc's own day) */
+  function sheetAge(asOf, today) {
+    var d = dayNum(today) - dayNum(asOf);
+    if (!isFinite(d) || d < 0) return '';
+    if (d < 14) return d === 1 ? '1 day' : d + ' days';
+    return 'about ' + Math.round(d / 7) + ' weeks';
+  }
+  /* Dec 1 and Dec 6 on the captured sheets: the older co-ops pass the file's 60 days and drop out, so the count, the
+     average and the age are read from the doc each time, never written in. none: the words for no current sheet. */
+  var FERT_NONE = { v: 'None posted', s: 'No co-op sheet under 60 days old has an anhydrous price.', src: 'Co-op price sheets' };
+  function fertCopy(doc, st, now) {
     var p = (doc && doc.prices || []).filter(function (x) { return x.key === 'anhydrous' && num(x.price) && x.price > 0 && x.as_of; })[0];
     if (!p) return null;
     var FP = root.AgFertPick, names = (FP && FP.NAMES) || {}, own = p.scope === 'state', where = names[st] || STN[st] || '';
     var n = p.n || 1, region = p.region || '';
+    var today = doc && /^\d{4}-\d{2}-\d{2}$/.test(String(doc.today || '')) ? doc.today : ctIso(now == null ? Date.now() : now);
+    var age = sheetAge(p.as_of, today), tail = age ? ', ' + age + ' old.' : '.';
     var s;
-    if (own) s = n === 1 ? 'One ' + region + ' co-op’s cash price, a ton.' : (n === 2 ? 'Average' : 'Middle') + ' of ' + n + ' ' + region + ' co-ops’ cash prices, a ton.';
+    if (own) s = n === 1 ? 'One ' + region + ' co-op’s cash price' + tail : (n === 2 ? 'Average' : 'Middle') + ' of ' + n + ' ' + region + ' co-ops’ cash prices' + tail;
     else {
-      var mid = (n === 1 ? 'One co-op' : (n === 2 ? 'Average' : 'Middle') + ' of ' + n + ' co-ops') + ' in ' + region + ', a ton.';
+      var mid = (n === 1 ? 'One co-op' : (n === 2 ? 'Average' : 'Middle') + ' of ' + n + ' co-ops') + ' in ' + region + tail;
       s = where ? 'No ' + where + ' co-op posts it. ' + mid : mid;
-      if (s.length > 72) s = (where ? 'No ' + where + ' co-op posts it. ' : '') + (n === 1 ? 'One co-op' : 'Middle of ' + n + ' co-ops') + ' in ' + (p.states || []).length + ' states.';
+      if (s.length > 72) s = (where ? 'No ' + where + ' co-op posts it. ' : '') + (n === 1 ? 'One co-op' : 'Middle of ' + n + ' co-ops') + ' in ' + (p.states || []).length + ' states' + tail;
     }
     var lo = p.oldest && p.oldest < p.as_of ? p.oldest : p.as_of;
-    return { v: p.price, s: s, src: 'Co-op sheets, ' + (lo < p.as_of ? md(lo) + ' to ' : '') + md(p.as_of), region: region };
+    return { v: p.price, u: 'a ton', s: s, src: 'Co-op sheets, ' + (lo < p.as_of ? md(lo) + ' to ' : '') + md(p.as_of), region: region, n: n, age: age };
   }
   /* funds: managed money's net and the week's change, corn's too */
+  /* the data's own word for where the funds stand ("long", "short", "flat": cot.json side, set against its flat band); only a
+     file with no side falls back to the sign of the net */
+  function sideWord(x) { return x.side === 'long' || x.side === 'short' || x.side === 'flat' ? x.side : x.net >= 0 ? 'long' : 'short'; }
   function fundCopy(C) {
     var s = C && C.beans, c = C && C.corn;
     if (!s || !num(s.net) || !num(s.prev)) return null;
     var w = function (x) { var ch = x.net - x.prev; return (ch < 0 ? 'sold ' : 'bought ') + comma(Math.abs(ch)); };
-    var side = s.net >= 0 ? 'Net long' : 'Net short';
-    var t = side + '; ' + w(s) + '.';
-    if (c && num(c.net) && num(c.prev)) t += ' Corn: ' + w(c) + ', now ' + comma(Math.abs(c.net)) + (c.net < 0 ? ' short.' : ' long.');
+    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + '.';
+    if (c && num(c.net) && num(c.prev)) {
+      var cw = sideWord(c);
+      t += ' Corn: ' + w(c) + (cw === 'flat' ? ', now flat.' : ', now ' + comma(Math.abs(c.net)) + ' ' + cw + '.');
+    }
     var rd = /^([A-Za-z]+) (\d{1,2}), \d{4}$/.exec(String(C.report_date || ''));
     return { v: Math.abs(s.net), s: t, src: 'CFTC, week to ' + (rd ? rd[1].slice(0, 3) + ' ' + rd[2] : '') };
   }
-  /* land: the latest top sale, its county named in the sentence */
+  /* land: a recent farm sale, its county named, and where it sits against that county's middle (the lead's own pct, med and n24) */
   function landCopy(L, pick) {
     var r = pick && pick.lead;
     if (!r) return null;
     var a = r.acres >= 100 ? Math.round(r.acres) : Math.round(r.acres * 10) / 10;
-    var s = 'An acre: ' + a + ' acres in ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
+    var s = 'Per acre: ' + a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
+    /* the county middle line, only when the file has its three numbers: "81% above the county's middle, $11,584 (48 sales)" */
+    var ctx = '';
+    if (num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0 && num(r.pct)) {
+      ctx = (r.pct === 0 ? 'At' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' the county’s middle, ' + money(r.med) + ' (' + r.n24 + ' sales).';
+    }
     var name = STN[pick.st] || pick.st, mine = pick.mine && !pick.covered ? STN[pick.mine] || pick.mine : '';
     var src = mine ? 'No ' + mine + ' sale on file yet. ' + name + ' records.' : String(r.src || name + ' records');
-    return { v: r.ppa, s: s, src: src, href: r.url };
+    return { v: r.ppa, s: s, ctx: ctx, src: src, href: r.url, st: pick.st };
+  }
+  /* ARC/PLC: when enrollment closes, from the file's own year record, said "closes" until the day has passed and "closed" after */
+  function arcClose(close, now) {
+    var c = dayNum(close), t = dayNum(ctIso(now == null ? Date.now() : now));
+    if (!isFinite(c) || !isFinite(t)) return '';
+    return 'Enrollment ' + (c < t ? 'closed ' : 'closes ') + md(close) + '.';
+  }
+  /* a board is old when it is from before the last session that has closed and more than a day behind: a Friday board on Sunday is
+     the newest there is; a Thursday board on Sunday (Friday's boards are in) is not. Before 9 am the day's boards are not in yet. */
+  function oldBoard(posted, now) {
+    var t = now == null ? Date.now() : now, pt = Date.parse(posted || ''), P = PXs(), c = ct(t);
+    if (!isFinite(pt) || !c || !P) return false;
+    var today = isoOf(c), last = P.isTradingDay(today) && c.hh >= 9 ? today : prevTrading(today);
+    return ctIso(pt) < last && t - pt > 864e5;
+  }
+  /* the strip's second corn and soybean items: the first dated December corn and November soybean contract that is not the front
+     month (corn-dec27 and beans-nov27 in the file now), so "deferred" is never the front month printed twice. From the quotes the
+     strip reads (price-local.js roll). {corn-dec: {key, label, q}, beans-nov: {...}} with only the ones the file can fill. */
+  function deferredItems(P, now) {
+    var PX = PXs(), out = {};
+    if (!P || !P.quotes || !PX) return out;
+    var Q = PX.roll(P.quotes, new Date(now == null ? Date.now() : now)), nb = P.nearby || {};
+    [['corn-dec', 'corn', 'Z'], ['beans-nov', 'beans', 'X']].forEach(function (d) {
+      var front = nb[d[1]] && Q[nb[d[1]].key], ft = front && front.ticker, best = null;
+      Object.keys(Q).forEach(function (k) {
+        var m = new RegExp('^' + d[1] + '-' + (d[1] === 'corn' ? 'dec' : 'nov') + '(\\d{2})$').exec(k), q = Q[k];
+        if (!m || !q || !num(q.close) || !ft || q.ticker === ft || q.stale === true) return;
+        if (!best || +m[1] < best.yy) best = { key: k, yy: +m[1], q: q };
+      });
+      if (best) out[d[0]] = { key: best.key, q: best.q, label: PX.label(best.q.ticker) };
+    });
+    return out;
+  }
+  /* the no-place hero's futures line: the two headline contracts, each with its price and its move, dated by the quote's own stamp */
+  function futWords(F) {
+    if (!F || !F.items || !F.items.length) return null;
+    return { items: F.items.map(function (i) { return { name: i.name, px: i.px / 100, net: i.net, ovn: i.ovn }; }), stamp: F.stamp.replace(/^Read /, 'read ') };
   }
 
   /* ------------------------------------------------------------------ pictures (inline SVG, drawn at the box's own width) */
@@ -386,7 +454,7 @@
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
     futItems: futItems, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
-    landCopy: landCopy, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
+    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
   root.AgHomeFront = api;
@@ -514,7 +582,8 @@
     if (!o || !o.best) { tileFail(i, 'No current ' + nm + ' bid within 50 mi', 'on our elevator network today.'); return; }
     var b = o.best, m = moveText(moveSince(c.prev && c.prev[b.st], b)), bw = basisWords(b.basis, b.mon);
     tile(i, { v: px(b.cash), m: m.t, mc: m.c, n: b.cash, f: function (x) { return '$' + x.toFixed(2); },
-      w: '<b>' + esc(b.name) + '</b>', w2: Math.round(b.d) + ' mi away' + (bw ? ' · ' + esc(bw) : ''), age: postedWords(b.posted) });
+      w: '<b>' + esc(b.name) + '</b>', w2: Math.round(b.d) + ' mi away' + (bw ? ' · ' + esc(bw) : ''),
+      age: postedWords(b.posted) + (oldBoard(b.posted) ? ' · older board' : '') });
   }
   function freshLabels() {
     hero.classList.remove('fp-saved');
@@ -536,15 +605,29 @@
       .catch(function () { tileFail(1, 'Could not read the elevator bids', 'just now. Try again in a minute.'); tileFail(2, 'Could not read the elevator bids', 'just now. Try again in a minute.'); stamp(null); });
     rainAt(p).then(function (x) { $('fp-line').innerHTML = rainLine(x); }, function () { $('fp-line').innerHTML = ''; });
   }
+  /* no place: corn and soybean futures under the two tiles, the price file's own settle date after them */
+  function futHero() {
+    var e = $('fp-fut'), k = $('fp-fut-k'), d = $('fp-fut-d');
+    if (!e) return;
+    get('/data/prices.json').then(function (P) {
+      var F = futWords(futItems(P));
+      if (!F) throw new Error('none');
+      k.innerHTML = F.items.map(function (i) {
+        var mvh = i.net == null ? '' : ' <span class="' + (i.net > 0 ? 'up' : i.net < 0 ? 'dn' : 'nc') + '">' + (i.net === 0 ? 'unch' : (i.net > 0 ? '▲ ' : '▼ ') + cents(i.net)) + '</span>';
+        return '<b>' + esc(i.name) + '</b> ' + px(i.px) + mvh;
+      }).map(function (h) { return '<span class="fp-fut-i">' + h + '</span>'; }).join('');
+      d.textContent = 'Futures, ' + F.stamp;
+    }).catch(function () { k.textContent = ''; d.textContent = ''; });
+  }
   function answerFresh() {
     $('fp-line').textContent = 'Set your place for the best bids within 50 mi of you.';
+    futHero();
     get('/data/basis-states.json').then(function (B) {
       var s = stateBasis(B, 'IA', 'corn');
       if (!s) throw new Error('none');
-      var w = s.wow == null ? { t: '', c: 'nc' } : Math.abs(s.wow) < 0.5 ? { t: 'Flat on the week', c: 'nc' } :
-        { t: (s.wow > 0 ? '▲ ' : '▼ ') + cents(s.wow) + ' on the week', c: s.wow > 0 ? 'up' : 'dn' };
+      var w = weekWords(s), cb = w.n ? comma(w.n) + ' bids both weeks, cash minus ' + s.mon : 'Cash minus ' + s.mon + ' futures';
       tile(1, { v: esc(String(Math.abs(s.cents))) + '¢', u: (s.cents < 0 ? 'under ' : 'over ') + s.mon, m: w.t, mc: w.c, n: Math.abs(s.cents), f: function (x) { return Math.round(x) + '¢'; },
-        w: 'Middle of <b>' + comma(s.n) + '</b> Iowa elevators’ bids', w2: 'Cash minus ' + esc(s.mon) + ' futures', age: 'Elevator boards, ' + when(s.gen) });
+        w: 'Middle of <b>' + comma(s.n) + '</b> Iowa elevators’ bids', w2: esc(cb), age: 'Elevator boards, ' + when(s.gen) });
       stamp(s.gen);
     }).catch(function () { tileFail(1, 'Could not read the basis file', 'just now. Try again in a minute.'); stamp(null); });
     belt().then(function (fs) {
@@ -666,7 +749,7 @@
     return get('/data/land-sales/lead.json').then(function (j) {
       var o = landCopy(j, L && L.pick(j, p && p.state || '', new Date()));
       if (!o) throw new Error('none');
-      card('land', { v: money(o.v), n: o.v, f: function (x) { return money(x); }, s: esc(o.s), src: o.src, href: o.href });
+      card('land', { v: money(o.v), n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
     }).catch(function () { cardFail('land', 'Could not read the farm sales file just now.'); });
   }
   function fertCard(p) {
@@ -674,28 +757,30 @@
     if (!FP) { cardFail('fert', 'Could not read the co-op fertilizer prices just now.'); return Promise.resolve(); }
     return FP.load(st || null).then(function (doc) {
       if (!doc || !doc.prices) throw new Error('none');
-      var o = fertCopy(doc, st);
-      if (!o) { card('fert', { v: '<span class="fp-none">None posted</span>', s: 'No co-op has a current anhydrous price on file.', src: 'Co-op price sheets', href: '/fertilizer' }); return; }
-      card('fert', { k: 'Anhydrous · <b>' + esc(o.region) + '</b>', v: money(o.v, o.v % 1 ? 2 : 0), n: o.v, f: function (x) { return money(x); }, s: esc(o.s), src: o.src, href: '/fertilizer' });
+      var o = fertCopy(doc, st, Date.now());
+      if (!o) { card('fert', { v: '<span class="fp-none">' + esc(FERT_NONE.v) + '</span>', s: esc(FERT_NONE.s), src: FERT_NONE.src, href: '/fertilizer' }); return; }
+      card('fert', { k: 'Anhydrous · <b>' + esc(o.region) + '</b>', v: money(o.v, o.v % 1 ? 2 : 0), u: o.u, n: o.v, f: function (x) { return money(x); }, s: esc(o.s), src: o.src, href: '/fertilizer' });
     }).catch(function () { cardFail('fert', 'Could not read the co-op fertilizer prices just now.'); });
   }
   function arcCard(p) {
     var Wd = root.AgHomeWorld;
     if (!Wd) { cardFail('arc', 'Could not read the ARC/PLC file just now.'); return Promise.resolve(); }
+    var file = memo('arcfile', function () { return get('/data/arc-plc.json'); });
     var href = p && p.state && p.countyRaw ? Wd.arcHref(p.state, p.countyRaw) : '';
-    var county = href ? text(href).then(function (html) {
-      var r = Wd.arcFromPage(html);
+    var county = href ? Promise.all([text(href), file.then(function (j) { return Wd.arcNational(j); }, function () { return null; })]).then(function (a) {
+      var r = Wd.arcFromPage(a[0]);
       if (!r) throw new Error('none');
-      var nm = Wd.countyName(p.state, p.countyRaw).replace(/ (County|Parish)$/, '');
+      var nm = Wd.countyName(p.state, p.countyRaw).replace(/ (County|Parish)$/, ''), cl = a[1] && a[1].close ? arcClose(a[1].close) : '';
       card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v, 2), n: r.v, f: function (x) { return money(x, 2); },
-        s: 'A base acre: ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ', 2025 ' + r.prog + ', before the 5.7% cut.', src: 'FSA, ' + md(r.date), href: href + '#your-check' });
+        s: 'A base acre: ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ', 2025 ' + r.prog + ', before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''), src: 'FSA, ' + md(r.date), href: href + '#your-check' });
     }) : Promise.reject(new Error('no county'));
     return county.catch(function () {
-      return get('/data/arc-plc.json').then(function (j) {
+      return file.then(function (j) {
         var r = Wd.arcNational(j);
         if (!r) throw new Error('none');
-        card('arc', { k: 'ARC/PLC · <b>corn</b>', v: money(r.v, 2), n: r.v, f: function (x) { return money(x, 2); },
-          s: 'The 2026/27 PLC price line.' + (r.usda != null ? ' USDA projects <b>' + money(r.usda, 2) + '</b>.' : ''),
+        var cl = r.close ? arcClose(r.close) : '';
+        card('arc', { k: 'ARC/PLC · <b>corn</b>', v: money(r.v, 2), u: 'a bushel', n: r.v, f: function (x) { return money(x, 2); },
+          s: 'The 2026/27 PLC price line.' + (r.usda != null ? ' USDA projects <b>' + money(r.usda, 2) + '</b>.' : '') + (cl ? ' ' + esc(cl) : ''),
           src: 'FSA, USDA' + (r.usdaDate ? ' ' + r.usdaDate.replace(/, \d{4}$/, '') : ''), href: '/arc-plc' });
       });
     }).catch(function () { cardFail('arc', 'Could not read the ARC/PLC file just now.'); });
@@ -714,6 +799,52 @@
       $('fp-dk').textContent = 'The AGSIST Daily · ' + dayName(iso) + ' ' + md(iso);
       $('fp-dt').textContent = dailyLine(j) || 'This morning’s markets, your top local bid';
     }).catch(function () {});
+  }
+
+  /* ---------------- the price strip
+     components/geo.js fills each strip item from the price file's alias of the same name, and "corn-dec" there is Dec '26, the
+     front month the first item already shows, so the strip printed one contract twice ("Corn front month" and "Corn deferred",
+     both $4.46¾). The old home's home.js reads the next December and November instead and names every contract; this page does
+     not load home.js, so it does the same from the file: each item gets its contract's month in its label, and the deferred
+     items the first dated December corn and November soybean contract that is not the front month (deferredItems). An item the
+     file cannot fill is hidden (t-noq), never left as the front month again. */
+  var STRIP = { corn: 'Corn', beans: 'Soybeans', 'corn-dec': 'Corn', 'beans-nov': 'Soybeans' };
+  function stripFix(P) {
+    var PX = PXs(), G = root, Q = PX && P && P.quotes ? PX.roll(P.quotes, new Date()) : null, nb = P && P.nearby || {};
+    if (!Q || typeof G.fmtTickerPrice !== 'function' || typeof G.fmtTickerChange !== 'function') return;
+    var D = deferredItems(P, Date.now()), jobs = [];
+    ['corn', 'beans'].forEach(function (k) { var fq = nb[k] && Q[nb[k].key]; if (fq && fq.ticker) jobs.push({ sym: k, q: fq, key: nb[k].key, label: true }); });
+    ['corn-dec', 'beans-nov'].forEach(function (k) { jobs.push({ sym: k, q: D[k] ? D[k].q : null, key: D[k] ? D[k].key : '' }); });
+    function paint() {
+      var changed = false;
+      {
+        jobs.forEach(function (j) {
+          [].forEach.call(d.querySelectorAll('.prices-strip .t-item[data-sym="' + j.sym + '"]'), function (it) {
+            if (!j.q) { if (!it.classList.contains('t-noq')) { it.classList.add('t-noq'); changed = true; } return; }
+            var lab = it.querySelector('.t-label'), pe = it.querySelector('.t-price'), ce = it.querySelector('.t-chg');
+            var t = STRIP[j.sym] + ' ' + (PX.label(j.q.ticker) || 'front month').replace("'", '’');
+            if (lab && lab.textContent !== t) { lab.textContent = t; changed = true; }
+            if (j.label) return;   /* the front month's price and move are geo.js's own */
+            var held = !!(j.q.move_withheld || j.q.roll), ch = held ? { text: 'contract roll', cls: 'nc' } : G.fmtTickerChange(j.q.close, j.q.open, true, j.q.netChange, j.q.pctChange);
+            var pt = G.fmtTickerPrice(j.q.close, true, 2);
+            if (pe && pe.textContent !== pt) { pe.textContent = pt; changed = true; }
+            if (ce && ce.textContent !== ch.text) { ce.textContent = ch.text; ce.className = 't-chg ' + ch.cls; changed = true; }
+          });
+        });
+      }
+      return changed;
+    }
+    /* geo.js writes the same items again on every five-minute read: watch the row's own items, and only a change rebuilds the loop */
+    var one = d.getElementById('ticker-items-single');
+    function again() { if (paint() && typeof root.rebuildTickerLoop === 'function') root.rebuildTickerLoop(); }
+    if (one && root.MutationObserver) new MutationObserver(again).observe(one, { childList: true, characterData: true, subtree: true });
+    again();
+  }
+  /* geo.js shows the row (tickerReady) once its prices are written; this page holds it until the strip is corrected, then lets go */
+  function strip() {
+    root.__tickerHold = true;
+    var done = function () { root.__tickerHold = false; if (typeof root.tickerReady === 'function') root.tickerReady(); };
+    get('/data/prices.json').then(function (P) { try { stripFix(P); } finally { done(); } }, done);
   }
 
   /* ---------------- set your place */
@@ -762,5 +893,9 @@
     });
     if (!changed) daily();
   }
+  strip();
   start(false);
+  /* the heading is fitted once at the fallback font; fitted again when the page's own font lands, so "Near Ames, IA · Sun Nov 29" is never cut */
+  root.addEventListener('load', fitH); root.addEventListener('resize', fitH);
+  try { if (d.fonts) { if (d.fonts.ready) d.fonts.ready.then(fitH); if (d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', fitH); } } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);
