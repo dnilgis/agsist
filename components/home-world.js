@@ -150,7 +150,11 @@
     var a = x.r25a != null ? x.r25a * 0.85 : null, p = x.r25 != null && x.py != null ? x.r25 * x.py * 0.85 : null;
     if (a == null && p == null) return null;
     var hi = Math.max(a == null ? -1 : a, p == null ? -1 : p);
-    return { crop: String(x.n || k), arc: a, plc: p, v: hi, prog: hi === a ? 'ARC-CO' : 'PLC', date: d ? d[1] : '' };
+    /* 2026: the page's own expected ARC-CO per base acre (a26u) and expected PLC (f26 bushels x the payment yield), at USDA's price */
+    var a6 = x.a26u != null && isFinite(+x.a26u) ? +x.a26u : null, p6 = x.f26 != null && x.py != null && isFinite(+x.f26) ? +x.f26 * x.py : null;
+    var h6 = a6 == null && p6 == null ? null : Math.max(a6 == null ? -1 : a6, p6 == null ? -1 : p6);
+    return { crop: String(x.n || k), arc: a, plc: p, v: hi, prog: hi === a ? 'ARC-CO' : 'PLC', date: d ? d[1] : '',
+      v26: h6, prog26: h6 == null ? '' : h6 === a6 ? 'ARC-CO' : 'PLC' };
   }
   function arcText(r, name) {
     var c = name && name.length <= 24 ? name + ' ' : '';

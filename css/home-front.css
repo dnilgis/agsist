@@ -29,6 +29,15 @@ html[data-theme="dark"]{--bg:#100f0c;--bg2:#13120e;--surface:#1a1813;--surface2:
 /* one line, always: the site's heading rule (text-wrap: balance) would let it wrap; the script sizes it down to fit */
 #main #fp-h{white-space:nowrap;text-wrap-mode:nowrap;margin:12px 0 14px;font-family:var(--fp-num);font-size:clamp(25px,6.8vw,56px);font-weight:760;line-height:1.2;letter-spacing:-.032em}
 @media (min-width:760px){#main #fp-h{margin:16px 0 20px}}
+/* phones: the town on one line and the date under it, each in a box of its own height, so a long town name (Fort Atkinson, Lake
+   Crystal) shrinks its own words and never moves the page; the heading is 56 px tall for every town and for no place */
+@media (max-width:759px){
+  #main #fp-h{height:56px}
+  .fp-where,.fp-day{display:block;overflow:hidden}
+  .fp-where{height:34px;line-height:34px}
+  .fp-day{height:22px;line-height:22px;font-size:15px;letter-spacing:0}
+  .fp-day .fp-sep{display:none}
+}
 .fp-day{font-weight:500;color:var(--text-muted)}
 .fp-zip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-2px 0 14px}
 .fp-zip[hidden]{display:none}
@@ -80,7 +89,7 @@ html[data-theme="light"] .fp-zip-go{background:#8a6514;color:#fff}
 .fp-card[hidden]{display:none}
 .fp-card--mkt{grid-template-rows:16px 46px 40px 96px 18px;height:280px}
 .fp-card--pic{grid-template-rows:16px 159px 40px 18px;height:280px}
-.fp-card--c{grid-template-rows:16px 36px 90px 36px;row-gap:8px;height:230px;padding:14px 13px 12px}
+.fp-card--c{grid-template-rows:16px 36px 108px 36px;row-gap:8px;height:248px;padding:14px 13px 12px}
 .fp-card--c .fp-cg,.fp-card--c .fp-ca{display:none}
 .fp-ck{font:600 13px/16px var(--font-body);color:var(--text-muted);white-space:nowrap}
 .fp-ck b{color:var(--fp-acc);font-weight:600}
@@ -159,7 +168,7 @@ html[data-theme="dark"] .fp-g-area{opacity:.16}
   .fp-card{padding:18px 20px 16px;grid-template-rows:16px 56px 40px 140px 18px;height:334px}
   .fp-card--mkt{grid-template-rows:16px 56px 40px 96px 18px;height:290px}
   .fp-card--pic{grid-template-rows:16px 169px 40px 18px;height:290px}
-  .fp-card--c{grid-template-rows:16px 42px 72px 36px;height:220px;padding:16px 16px 14px}
+  .fp-card--c{grid-template-rows:16px 42px 90px 36px;height:238px;padding:16px 16px 14px}
   .fp-cv{font-size:46px;line-height:52px}
   .fp-card--c .fp-cv{font-size:34px;line-height:40px}
   /* an odd card out runs the full width, so no row is left half empty */
