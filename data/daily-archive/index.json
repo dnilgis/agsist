@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-11-29",
+      "date_display": "Sunday, November 29, 2026",
+      "headline": "Ohio rain hits 1.47 inches, double the normal week",
+      "teaser": "Ohio gauges caught 1.47 inches in a week, over twice normal; Monday brings Crop Progress.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-11-29",
+      "market_closed": true
+    },
+    {
       "date": "2026-11-28",
       "date_display": "Saturday, November 28, 2026",
       "headline": "Markets closed for the weekend; December corn last settled Friday at $4.46¾",
@@ -2965,5 +2976,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-11-28T12:11:44.108591+00:00"
+  "updated": "2026-11-29T12:11:56.650946+00:00"
 }
