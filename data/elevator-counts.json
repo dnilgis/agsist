@@ -125,9 +125,9 @@
   }
  },
  "coverage": {
-  "generated": "2026-11-28T13:09:45.889Z",
-  "read": 2151,
-  "quiet": 181,
+  "generated": "2026-11-29T13:09:40.344Z",
+  "read": 2070,
+  "quiet": 262,
   "known": 5874,
   "elevators": 8206
  }
