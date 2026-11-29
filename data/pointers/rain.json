@@ -93,6 +93,10 @@
    "to": "/rain/indiana",
    "since": "2026-11-15"
   },
+  "rain/iowa/winnebago-county.html": {
+   "to": "/rain/iowa",
+   "since": "2026-11-29"
+  },
   "rain/iowa/worth-county.html": {
    "to": "/rain/iowa",
    "since": "2026-11-12"
@@ -121,6 +125,10 @@
    "to": "/rain/michigan",
    "since": "2026-11-12"
   },
+  "rain/mississippi/claiborne-county.html": {
+   "to": "/rain/mississippi",
+   "since": "2026-11-29"
+  },
   "rain/mississippi/copiah-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-10-14"
@@ -132,6 +140,10 @@
   "rain/mississippi/tishomingo-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-11-16"
+  },
+  "rain/missouri/chariton-county.html": {
+   "to": "/rain/missouri",
+   "since": "2026-11-29"
   },
   "rain/missouri/clark-county.html": {
    "to": "/rain/missouri",
