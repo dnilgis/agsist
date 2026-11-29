@@ -406,9 +406,16 @@
   /* ARC/PLC: when enrollment closes, from the file's own year record, said "closes" until the day has passed and "closed" after */
   /* the estimate's source line: the price is the headline crop's own (from its county record); the USDA report date is corn's, so it
      goes only on corn. No price on the record: no price printed. */
+  /* the crop as the page names it, without its irrigation tag ("Soybeans (non-irrigated)" -> "soybeans"; the county page keeps the tag) */
+  function cropBase(n) { return String(n || '').replace(/\s*\(.*$/, '').trim(); }
+  /* the saved-place ARC card's one sentence; the 2026 number is the headline above it */
+  function arcSentence(r, nm, close) {
+    var head = r.prog26 === 'none' ? '2026: neither program expected to pay.' : r.prog26 === 'both' ? '2026: both programs expected to pay the same.' : '2026 expected ' + r.prog26 + '.';
+    return 'Typical farm, per base acre, ' + nm + ' ' + cropBase(r.crop).toLowerCase() + '. ' + head + ' 2025: ' + money(r.v, 2) + ' before the 5.7% cut.' + (close ? ' ' + close : '');
+  }
   function arcSrc(r, nat) {
     var t = 'AGSIST estimate';
-    if (r && num(r.price26)) t += ' at USDA’s ' + money(r.price26, 2) + (/^corn$/i.test(r.crop) && nat && nat.usdaDate ? ', ' + nat.usdaDate.replace(/, \d{4}$/, '') : '');
+    if (r && num(r.price26)) t += ' at USDA’s ' + money(r.price26, 2) + (/^corn$/i.test(cropBase(r.crop)) && nat && nat.usdaDate ? ', ' + nat.usdaDate.replace(/, \d{4}$/, '') : '');
     return t;
   }
   function arcClose(close, now) {
@@ -538,7 +545,7 @@
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
     futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
-    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
+    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, arcSentence: arcSentence, cropBase: cropBase, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
   root.AgHomeFront = api;
@@ -879,8 +886,7 @@
       var nm = Wd.countyName(p.state, p.countyRaw).replace(/ (County|Parish)$/, ''), cl = a[1] && a[1].close ? arcClose(a[1].close) : '';
       /* the headline is this year's expected payment, the one the enrollment deadline is about; last year's is labelled as paid */
       if (r.v26 != null) card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v26, 2), n: r.v26, f: function (x) { return money(x, 2); },
-        s: 'Typical farm, per base acre, ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ': 2026 expected ' + r.prog26 + '. 2025: ' + money(r.v, 2) + ' before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''),
-        src: arcSrc(r, a[1]), href: href + '#your-check' });
+        s: esc(arcSentence(r, nm, cl)), src: arcSrc(r, a[1]), href: href + '#your-check' });
       else card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v, 2), n: r.v, f: function (x) { return money(x, 2); },
         s: '2025 paid, a base acre: ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ', ' + r.prog + ', before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''), src: 'FSA, ' + md(r.date), href: href + '#your-check' });
     }) : Promise.reject(new Error('no county'));

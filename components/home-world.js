@@ -156,7 +156,7 @@
     /* the 2026 season-average price the page's estimate uses, for this crop (its record's own words: "2026 price $6.20") */
     var pm = /2026 price \$(\d+(?:\.\d+)?)/.exec(String(x.i || ''));
     return { crop: String(x.n || k), arc: a, plc: p, v: hi, prog: hi === a ? 'ARC-CO' : 'PLC', date: d ? d[1] : '', price26: pm ? +pm[1] : null,
-      v26: h6, prog26: h6 == null ? '' : h6 === a6 ? 'ARC-CO' : 'PLC' };
+      v26: h6, prog26: h6 == null ? '' : h6 <= 0 ? 'none' : a6 != null && p6 != null && Math.abs(a6 - p6) < 0.005 ? 'both' : h6 === a6 ? 'ARC-CO' : 'PLC' };
   }
   function arcText(r, name) {
     var c = name && name.length <= 24 ? name + ' ' : '';

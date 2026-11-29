@@ -29,6 +29,11 @@ html[data-theme="dark"]{--bg:#100f0c;--bg2:#13120e;--surface:#1a1813;--surface2:
 /* one line, always: the site's heading rule (text-wrap: balance) would let it wrap; the script sizes it down to fit */
 #main #fp-h{white-space:nowrap;text-wrap-mode:nowrap;margin:12px 0 14px;font-family:var(--fp-num);font-size:clamp(25px,6.8vw,56px);font-weight:760;line-height:1.2;letter-spacing:-.032em}
 @media (min-width:760px){#main #fp-h{margin:16px 0 20px}}
+/* phones: the ARC and Funds cards take the full row. Their sentence is the longest on the page (a county, a crop, two years and a deadline,
+   up to 156 characters on the real county pages); two to a row it needed ten lines, full width it needs four */
+@media (max-width:759px){
+  #fp-c-arc,#fp-c-cot{grid-column:1/-1;grid-template-rows:16px 36px 90px 36px;height:230px}
+}
 /* the fit reads the heading's size straight after setting it: no transition may hold the old size (the reduced-motion rule gives every box a 0.00001 s one) */
 #main #fp-h,#main #fp-h *{transition:none!important}
 /* phones: the town on one line and the date under it, each in a box of its own height, so a long town name (Fort Atkinson, Lake
