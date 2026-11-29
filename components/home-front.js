@@ -335,7 +335,7 @@
     var r = pick && pick.lead;
     if (!r) return null;
     var a = r.acres >= 100 ? Math.round(r.acres) : Math.round(r.acres * 10) / 10;
-    var s = 'An acre: ' + a + ' acres in ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
+    var s = a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
     /* the county middle line, only when the file has its three numbers: "81% above the county's middle, $11,584 (48 sales)" */
     var ctx = '';
     if (num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0 && num(r.pct)) {
@@ -615,7 +615,7 @@
       k.innerHTML = F.items.map(function (i) {
         var mvh = i.net == null ? '' : ' <span class="' + (i.net > 0 ? 'up' : i.net < 0 ? 'dn' : 'nc') + '">' + (i.net === 0 ? 'unch' : (i.net > 0 ? '▲ ' : '▼ ') + cents(i.net)) + '</span>';
         return '<b>' + esc(i.name) + '</b> ' + px(i.px) + mvh;
-      }).join('<span class="fp-fut-sep" aria-hidden="true"> · </span>');
+      }).map(function (h) { return '<span class="fp-fut-i">' + h + '</span>'; }).join('');
       d.textContent = 'Futures, ' + F.stamp;
     }).catch(function () { k.textContent = ''; d.textContent = ''; });
   }
@@ -625,7 +625,7 @@
     get('/data/basis-states.json').then(function (B) {
       var s = stateBasis(B, 'IA', 'corn');
       if (!s) throw new Error('none');
-      var w = weekWords(s), cb = 'Cash minus ' + s.mon + ' futures' + (w.n ? ' · ' + comma(w.n) + ' bids both weeks' : '');
+      var w = weekWords(s), cb = w.n ? comma(w.n) + ' bids both weeks, cash minus ' + s.mon : 'Cash minus ' + s.mon + ' futures';
       tile(1, { v: esc(String(Math.abs(s.cents))) + '¢', u: (s.cents < 0 ? 'under ' : 'over ') + s.mon, m: w.t, mc: w.c, n: Math.abs(s.cents), f: function (x) { return Math.round(x) + '¢'; },
         w: 'Middle of <b>' + comma(s.n) + '</b> Iowa elevators’ bids', w2: esc(cb), age: 'Elevator boards, ' + when(s.gen) });
       stamp(s.gen);
@@ -749,7 +749,7 @@
     return get('/data/land-sales/lead.json').then(function (j) {
       var o = landCopy(j, L && L.pick(j, p && p.state || '', new Date()));
       if (!o) throw new Error('none');
-      card('land', { k: 'A recent farm sale · <b>' + esc(o.st) + '</b>', v: money(o.v), u: 'an acre', n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
+      card('land', { v: money(o.v), u: 'an acre', n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
     }).catch(function () { cardFail('land', 'Could not read the farm sales file just now.'); });
   }
   function fertCard(p) {
@@ -895,4 +895,6 @@
   }
   strip();
   start(false);
+  /* the heading is fitted once at the fallback font; fitted again when the page's own font lands, so "Near Ames, IA · Sun Nov 29" is never cut */
+  try { if (d.fonts) { if (d.fonts.ready) d.fonts.ready.then(fitH); if (d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', fitH); } } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);
