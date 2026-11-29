@@ -335,7 +335,7 @@
     var r = pick && pick.lead;
     if (!r) return null;
     var a = r.acres >= 100 ? Math.round(r.acres) : Math.round(r.acres * 10) / 10;
-    var s = a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
+    var s = 'Per acre: ' + a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
     /* the county middle line, only when the file has its three numbers: "81% above the county's middle, $11,584 (48 sales)" */
     var ctx = '';
     if (num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0 && num(r.pct)) {
@@ -749,7 +749,7 @@
     return get('/data/land-sales/lead.json').then(function (j) {
       var o = landCopy(j, L && L.pick(j, p && p.state || '', new Date()));
       if (!o) throw new Error('none');
-      card('land', { v: money(o.v), u: 'an acre', n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
+      card('land', { v: money(o.v), n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
     }).catch(function () { cardFail('land', 'Could not read the farm sales file just now.'); });
   }
   function fertCard(p) {
@@ -896,5 +896,6 @@
   strip();
   start(false);
   /* the heading is fitted once at the fallback font; fitted again when the page's own font lands, so "Near Ames, IA · Sun Nov 29" is never cut */
+  root.addEventListener('load', fitH); root.addEventListener('resize', fitH);
   try { if (d.fonts) { if (d.fonts.ready) d.fonts.ready.then(fitH); if (d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', fitH); } } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);
