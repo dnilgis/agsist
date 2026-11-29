@@ -29,6 +29,24 @@ html[data-theme="dark"]{--bg:#100f0c;--bg2:#13120e;--surface:#1a1813;--surface2:
 /* one line, always: the site's heading rule (text-wrap: balance) would let it wrap; the script sizes it down to fit */
 #main #fp-h{white-space:nowrap;text-wrap-mode:nowrap;margin:12px 0 14px;font-family:var(--fp-num);font-size:clamp(25px,6.8vw,56px);font-weight:760;line-height:1.2;letter-spacing:-.032em}
 @media (min-width:760px){#main #fp-h{margin:16px 0 20px}}
+/* phones: the ARC and Funds cards take the full row. Their sentence is the longest on the page (a county, a crop, two years and a deadline,
+   up to 156 characters on the real county pages); two to a row it needed ten lines, full width it needs four */
+@media (max-width:759px){
+  #fp-c-arc,#fp-c-cot{grid-column:1/-1;grid-template-rows:16px 36px 90px 36px;height:230px}
+}
+/* the fit reads the heading's size straight after setting it: no transition may hold the old size (the reduced-motion rule gives every box a 0.00001 s one) */
+#main #fp-h,#main #fp-h *{transition:none!important}
+/* phones: the town on one line and the date under it, each in a box of its own height, so a long town name (Fort Atkinson, Lake
+   Crystal) shrinks its own words and never moves the page; the heading is 56 px tall for every town and for no place */
+@media (max-width:759px){
+  #main #fp-h{height:56px}
+  .fp-where,.fp-day{display:block}
+  .fp-day{overflow:hidden}
+  .fp-where.is-cut{overflow:hidden;text-overflow:ellipsis}
+  .fp-where{height:34px;line-height:34px}
+  .fp-day{height:22px;line-height:22px;font-size:15px;letter-spacing:0}
+  .fp-day .fp-sep{display:none}
+}
 .fp-day{font-weight:500;color:var(--text-muted)}
 .fp-zip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-2px 0 14px}
 .fp-zip[hidden]{display:none}
@@ -48,7 +66,8 @@ html[data-theme="light"] .fp-zip-go{background:#8a6514;color:#fff}
 .fp-v{font-family:var(--fp-num);font-size:clamp(40px,11vw,72px);font-weight:760;line-height:50px;letter-spacing:-.04em;white-space:nowrap}
 .fp-v .fp-u{font-size:15px;font-weight:600;letter-spacing:0;color:var(--text-muted);margin-left:.4em}
 .fp-v .fp-fr{font-size:.62em;letter-spacing:-.02em}
-.fp-m{flex:none;font:650 15px/20px var(--fp-num);color:var(--text-dim);white-space:nowrap}
+/* phones: a long change line ("▲ 22¼¢ vs Wed’s bid") beside a price with a fraction wraps to two lines in its own 44% instead of running into the price */
+.fp-m{text-wrap:balance;flex:0 1 auto;align-self:center;min-width:0;max-width:44%;font:650 15px/20px var(--fp-num);color:var(--text-dim);text-align:right}
 .fp-w{height:20px;font-size:14px;line-height:20px;color:var(--text-muted);white-space:nowrap}
 .fp-w b{color:var(--text);font-weight:650}
 .fp-age{height:18px;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--text-muted);white-space:nowrap}
@@ -80,7 +99,7 @@ html[data-theme="light"] .fp-zip-go{background:#8a6514;color:#fff}
 .fp-card[hidden]{display:none}
 .fp-card--mkt{grid-template-rows:16px 46px 40px 96px 18px;height:280px}
 .fp-card--pic{grid-template-rows:16px 159px 40px 18px;height:280px}
-.fp-card--c{grid-template-rows:16px 36px 90px 36px;row-gap:8px;height:230px;padding:14px 13px 12px}
+.fp-card--c{grid-template-rows:16px 36px 126px 36px;row-gap:8px;height:266px;padding:14px 13px 12px}
 .fp-card--c .fp-cg,.fp-card--c .fp-ca{display:none}
 .fp-ck{font:600 13px/16px var(--font-body);color:var(--text-muted);white-space:nowrap}
 .fp-ck b{color:var(--fp-acc);font-weight:600}
@@ -145,7 +164,7 @@ html[data-theme="dark"] .fp-g-area{opacity:.16}
   .fp-tile{height:224px;padding:20px 22px 18px}
   .fp-k{font-size:14px}
   .fp-vrow{height:88px;margin:8px 0 8px;align-items:flex-end}
-  .fp-m{font-size:17px;line-height:24px;padding-bottom:12px}
+  .fp-m{font-size:17px;line-height:24px;padding-bottom:12px;max-width:none;white-space:nowrap;flex:none;align-self:auto}
   .fp-w{font-size:15px;height:22px;line-height:22px}
   .fp-line{font-size:15px;line-height:24px;height:24px;margin-top:14px}
   .fp-fut{margin-top:14px}
@@ -159,7 +178,7 @@ html[data-theme="dark"] .fp-g-area{opacity:.16}
   .fp-card{padding:18px 20px 16px;grid-template-rows:16px 56px 40px 140px 18px;height:334px}
   .fp-card--mkt{grid-template-rows:16px 56px 40px 96px 18px;height:290px}
   .fp-card--pic{grid-template-rows:16px 169px 40px 18px;height:290px}
-  .fp-card--c{grid-template-rows:16px 42px 72px 36px;height:220px;padding:16px 16px 14px}
+  .fp-card--c{grid-template-rows:16px 42px 90px 36px;height:238px;padding:16px 16px 14px}
   .fp-cv{font-size:46px;line-height:52px}
   .fp-card--c .fp-cv{font-size:34px;line-height:40px}
   /* an odd card out runs the full width, so no row is left half empty */

@@ -150,7 +150,13 @@
     var a = x.r25a != null ? x.r25a * 0.85 : null, p = x.r25 != null && x.py != null ? x.r25 * x.py * 0.85 : null;
     if (a == null && p == null) return null;
     var hi = Math.max(a == null ? -1 : a, p == null ? -1 : p);
-    return { crop: String(x.n || k), arc: a, plc: p, v: hi, prog: hi === a ? 'ARC-CO' : 'PLC', date: d ? d[1] : '' };
+    /* 2026: the page's own expected ARC-CO per base acre (a26u) and expected PLC (f26 bushels x the payment yield), at USDA's price */
+    var a6 = x.a26u != null && isFinite(+x.a26u) ? +x.a26u : null, p6 = x.f26 != null && x.py != null && isFinite(+x.f26) ? +x.f26 * x.py : null;
+    var h6 = a6 == null && p6 == null ? null : Math.max(a6 == null ? -1 : a6, p6 == null ? -1 : p6);
+    /* the 2026 season-average price the page's estimate uses, for this crop (its record's own words: "2026 price $6.20") */
+    var pm = /2026 price \$(\d+(?:\.\d+)?)/.exec(String(x.i || ''));
+    return { crop: String(x.n || k), arc: a, plc: p, v: hi, prog: hi === a ? 'ARC-CO' : 'PLC', date: d ? d[1] : '', price26: pm ? +pm[1] : null,
+      v26: h6, prog26: h6 == null ? '' : h6 <= 0 ? 'none' : a6 != null && p6 != null && Math.abs(a6 - p6) < 0.005 ? 'both' : h6 === a6 ? 'ARC-CO' : 'PLC' };
   }
   function arcText(r, name) {
     var c = name && name.length <= 24 ? name + ' ' : '';

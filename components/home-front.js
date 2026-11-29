@@ -38,6 +38,7 @@
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var NET = 'https://dnilgis.github.io/bids/data/merged-index.json';
+  var FUT_TOL = { corn: 0.08, soybeans: 0.2 };
   var RADIUS = 50, RAIN_MAX_H = 30, WOW_MAX = 50;  /* cents a state's middle basis can move in a week before it is withheld as a misread */
   var BELT = ['IA', 'IL', 'IN', 'OH', 'MN', 'NE', 'WI', 'MO', 'SD', 'KS', 'ND', 'MI'];
   var STN = { IA: 'Iowa', IL: 'Illinois', IN: 'Indiana', OH: 'Ohio', MN: 'Minnesota', NE: 'Nebraska', WI: 'Wisconsin', MO: 'Missouri',
@@ -47,6 +48,10 @@
   /* plain corn and soybeans: a board's specialty rows never stand for the market */
   var SPECIAL = /plenish|white|\bip\b|identity|non.?gmo|organic|food|waxy|oleic|see.?mor|seed|blue|popcorn|canadian/i;
 
+  /* ethanol plants post corn bids like an elevator; the card says how many of its count are plants it can tell by the operator's name, so "at least" */
+  var ETH = /\b(poet|verbio|ethanol|lincolnway energy|green plains|big river|absolute energy|homeland energy|little sioux corn|siouxland energy|southwest iowa renewable|al-corn|granite falls energy|golden grain|cardinal|glacial lakes|heron lake|highwater|chippewa valley|lake area corn|dakota ethanol|western plains|husker ag|amaizing|iroquois bio|adkins energy|patriot renewable|illinois river energy|lincolnland agri-energy|east kansas agri-energy|red trail|ringneck energy|guardian energy|bushmills|show me ethanol|marquis|badger state|united wisconsin grain|ace ethanol|golden triangle energy|mid-missouri energy|nugen energy|one earth energy|red river energy|sandhills renewable energy)\b/i;
+  /* "at least 1 is an ethanol plant", "at least 5 are ethanol plants" */
+  function ethWords(n) { return 'at least ' + n + (n === 1 ? ' is an ethanol plant' : ' are ethanol plants'); }
   function PXs() { return root.AgPxStamp || (typeof require === 'function' ? require('./price-local.js') : null); }
   function AGE() { return root.AgBidAge || (typeof require === 'function' ? require('./bid-age.js') : null); }
 
@@ -132,12 +137,46 @@
   /* the board's own futures month: "November '26 (2026-12)" -> "Dec"; none on file -> '' */
   function futMonth(delivery) { var m = /\((\d{4})-(\d{2})\)\s*$/.exec(String(delivery || '')); return m ? MON[+m[2] - 1] : ''; }
   /* basis with its month, or '' (never a basis without its month) */
-  function basisWords(c, mon) {
+  function basisWords(c, mon, inferred) {
     if (!num(c) || !mon) return '';
-    if (Math.round(Math.abs(c) * 4) === 0) return 'even with ' + mon;
-    return cents(c) + (c < 0 ? ' under ' : ' over ') + mon;
+    var m = mon + (inferred ? ', front month' : '');
+    if (Math.round(Math.abs(c) * 4) === 0) return 'even with ' + m;
+    return cents(c) + (c < 0 ? ' under ' : ' over ') + m;
   }
-
+  /* a board that names no futures month (139 of 154 rows in the feed on Nov 20) is read the way bid-age.js and the cash-bids
+     pages read it: against the front month the price file names for the crop, and said so ("front month"). fut: {corn, soybeans}
+     as {mon, px, ticker, all} from the price file (headlineMonths). A row's month is inferred only when the front month is strictly the
+     nearest listed contract to the price its basis implies (cash minus basis), inside the outer bound FUT_TOL: a bid quoted against
+     March is never called Jan, and a tie gives none. No month: no basis is printed. */
+  function headlineMonths(P, now) {
+    var PX = PXs(), out = {};
+    if (!P || !P.quotes || !PX) return out;
+    var Q = PX.roll(P.quotes, new Date(now == null ? Date.now() : now));
+    [['corn', 'corn'], ['soybeans', 'beans']].forEach(function (c) {
+      var h = PX.headline({ quotes: Q, nearby: P.nearby }, c[1]), m = h && h.q ? /^([A-Z][a-z]{2})/.exec(PX.label(h.q.ticker)) : null;
+      if (!m || !h.q || !num(h.q.close)) return;
+      /* every dated contract the file lists (corn-dec26, beans-mar27 ...), so a basis can be placed against the nearest one */
+      var all = [];
+      Object.keys(Q).forEach(function (k) {
+        var q = Q[k], mm = new RegExp('^' + c[1] + '-[a-z]{3}\\d{2}$').test(k), lb = mm && q && num(q.close) ? PX.label(q.ticker) : '';
+        if (lb && q.stale !== true) all.push({ key: k, mon: lb.slice(0, 3), px: q.close / 100, ticker: q.ticker });
+      });
+      out[c[0]] = { mon: m[1], px: h.q.close / 100, ticker: h.q.ticker, all: all };
+    });
+    return out;
+  }
+  /* the contract a basis is quoted against: the one whose price is nearest to cash minus basis. It is the front month only when that
+     one is strictly nearest (a tie, or another month nearer, gives none) and inside the outer bound FUT_TOL. */
+  function frontIfNearest(f, implied, crop) {
+    if (!f || !f.all || !f.all.length || !num(implied)) return false;
+    var best = null, second = Infinity;
+    f.all.forEach(function (x) {
+      var g = Math.abs(implied - x.px);
+      if (!best || g < best.g - 1e-9) { if (best) second = Math.min(second, best.g); best = { x: x, g: g }; }
+      else second = Math.min(second, g);
+    });
+    return !!best && best.x.ticker === f.ticker && best.g < second - 1e-9 && best.g <= FUT_TOL[crop];
+  }
   /* the bids within RADIUS miles, per crop: {best, nearest, n, lo, hi, rows: [{cash, d, lat, lon, name}]}, from one set:
      a current-delivery, plain-commodity bid in dollars from a board posted in the current or previous session */
   /* Nov 20, 2026: the one rule for a best bid (components/bid-filter.js isPlainCurrent) has the last word too;
@@ -149,8 +188,8 @@
     try { if (typeof module === 'object' && module.exports) return require('./bid-filter.js'); } catch (e) { /* none */ }
     return null;
   }
-  function nearBids(idx, lat, lon, now) {
-    var out = { corn: null, soybeans: null, generated: idx && idx.generated || '' }, BR = bidRule();
+  function nearBids(idx, lat, lon, now, fut) {
+    var out = { corn: null, soybeans: null, generated: idx && idx.generated || '', rolled: {} }, BR = bidRule();
     if (!idx || !Array.isArray(idx.places) || !num(lat) || !num(lon) || !BR) return out;
     var t = now == null ? Date.now() : now, from = freshFrom(t);
     idx.places.forEach(function (p) {
@@ -161,12 +200,23 @@
       if (d > RADIUS) return;
       ['corn', 'soybeans'].forEach(function (c) {
         var n = p.now[c];
-        if (!n || !num(n.cash) || n.cash <= 0 || !currentDelivery(n.period, t) || !plain(c, n.commodity)) return;
+        if (!n || !num(n.cash) || n.cash <= 0 || !plain(c, n.commodity)) return;
+        /* a board still quoting last month's delivery after the month turned (every board near Ames on Nov 29 says 2026-11):
+           counted, never headlined; the page says so instead of "no reading" */
+        if (!currentDelivery(n.period, t)) {
+          var pm = /^(\d{4})-(\d{2})$/.exec(String(n.period || '')), tc = ct(t);
+          if (pm && tc && +pm[1] * 12 + +pm[2] === tc.y * 12 + tc.m - 1) { var ro = out.rolled[c] || (out.rolled[c] = { n: 0, mon: MON[+pm[2] - 1], next: MON[+pm[2] % 12] }); ro.n++; }
+          return;
+        }
         if (!BR.isPlainCurrent({ commodity: n.commodity || c, crop: c, cash: n.cash, period: n.period }, t)) return;
         var row = { cash: n.cash, basis: num(n.basisCents) ? n.basisCents : num(n.basis) ? n.basis * 100 : null, mon: futMonth(n.delivery), d: d,
           lat: p.lat, lon: p.lon, name: placeName(p), op: String(p.operator || ''), posted: posted, st: p.state, com: String(n.commodity || ''),
           key: p.place && n.period ? fnv(p.place + '|' + c + '|' + n.period) : '' };
-        var o = out[c] || (out[c] = { best: null, nearest: null, n: 0, lo: Infinity, hi: -Infinity, rows: [] });
+        var f = fut && fut[c];
+        if (!row.mon && f && num(row.basis) && frontIfNearest(f, n.cash - row.basis / 100, c)) { row.mon = f.mon; row.inferred = true; }
+        row.eth = ETH.test(String(p.operator || ''));
+        var o = out[c] || (out[c] = { best: null, nearest: null, n: 0, lo: Infinity, hi: -Infinity, rows: [], eth: 0 });
+        if (row.eth) o.eth++;
         o.n++; o.rows.push(row);
         if (n.cash < o.lo) o.lo = n.cash;
         if (n.cash > o.hi) o.hi = n.cash;
@@ -183,7 +233,10 @@
     if (!Array.isArray(hist) || !on) return null;
     /* an entry of another commodity (bids-prev's 4th field, Nov 20, 2026) is never the day before */
     var p = null, tag = String(row.com || '').toLowerCase().split(/\s+/).filter(Boolean).join(' ');
-    hist.forEach(function (h) { if (h && h[0] < on && num(h[1]) && (h.length < 4 || row.com == null || h[3] === tag)) p = h; });
+    /* a board is recorded every weekday, a market holiday too (Thanksgiving's boards repeat Wednesday's), but a holiday is no day of
+       bids: the change is against the last trading day's, and says that day */
+    var PX = PXs();
+    hist.forEach(function (h) { if (h && h[0] < on && num(h[1]) && (!PX || PX.isTradingDay(h[0])) && (h.length < 4 || row.com == null || h[3] === tag)) p = h; });
     if (!p) return null;
     return { c: Math.round((row.cash - p[1]) * 400) / 4, since: p[0], gap: p[0] < prevTrading(on) };
   }
@@ -232,6 +285,8 @@
     return out.of ? out : null;
   }
   /* the rain line under the bids: "Rain here: 0.00 in, the 24 h to 6 am", or '' when the file ends over 30 hours ago */
+  /* a radar file whose window ended more than RAIN_MAX_H hours ago is never a headline: the page withholds it */
+  function rainFresh(end, now) { var e = Date.parse(end || ''); return isFinite(e) && (now == null ? Date.now() : now) - e <= RAIN_MAX_H * 36e5; }
   function rainLine(r, now) {
     var t = now == null ? Date.now() : now, e = Date.parse(r && r.end || '');
     if (!r || !num(r.w && r.w[0]) || !isFinite(e) || t - e > RAIN_MAX_H * 36e5) return '';
@@ -301,15 +356,18 @@
     var p = (doc && doc.prices || []).filter(function (x) { return x.key === 'anhydrous' && num(x.price) && x.price > 0 && x.as_of; })[0];
     if (!p) return null;
     var FP = root.AgFertPick, names = (FP && FP.NAMES) || {}, own = p.scope === 'state', where = names[st] || STN[st] || '';
-    var n = p.n || 1, region = p.region || '';
+    var n = p.n || 1, region = p.region || '', sts = p.states || [];
     var today = doc && /^\d{4}-\d{2}-\d{2}$/.test(String(doc.today || '')) ? doc.today : ctIso(now == null ? Date.now() : now);
     var age = sheetAge(p.as_of, today), tail = age ? ', ' + age + ' old.' : '.';
-    var s;
-    if (own) s = n === 1 ? 'One ' + region + ' co-op’s cash price' + tail : (n === 2 ? 'Average' : 'Middle') + ' of ' + n + ' ' + region + ' co-ops’ cash prices' + tail;
+    /* the word matches the math (fert-pick.js: two co-ops average, three or more take the middle) and the states are named
+       as the sheets name them; a line too long for the box drops the "none in" lead, then names the count of states */
+    var how = n === 1 ? 'One' : n === 2 ? 'Average of 2' : 'Middle of ' + n, co = n === 1 ? 'co-op' : 'co-ops', s;
+    if (own) s = n === 1 ? 'One ' + region + ' co-op’s cash price' + tail : how + ' ' + region + ' co-ops’ cash prices' + tail;
     else {
-      var mid = (n === 1 ? 'One co-op' : (n === 2 ? 'Average' : 'Middle') + ' of ' + n + ' co-ops') + ' in ' + region + tail;
-      s = where ? 'No ' + where + ' co-op posts it. ' + mid : mid;
-      if (s.length > 72) s = (where ? 'No ' + where + ' co-op posts it. ' : '') + (n === 1 ? 'One co-op' : 'Middle of ' + n + ' co-ops') + ' in ' + (p.states || []).length + ' states' + tail;
+      var one = sts.length === 1 && region;
+      var core = one ? how + ' ' + region + ' ' + co + tail : how + ' ' + co + ' in ' + region + tail;
+      var lead = where ? 'None in ' + where + '. ' : '';
+      s = (lead + core).length <= 72 ? lead + core : core.length <= 72 ? core : how + ' ' + co + ' in ' + sts.length + ' state' + (sts.length === 1 ? '' : 's') + tail;
     }
     var lo = p.oldest && p.oldest < p.as_of ? p.oldest : p.as_of;
     return { v: p.price, u: 'a ton', s: s, src: 'Co-op sheets, ' + (lo < p.as_of ? md(lo) + ' to ' : '') + md(p.as_of), region: region, n: n, age: age };
@@ -322,7 +380,7 @@
     var s = C && C.beans, c = C && C.corn;
     if (!s || !num(s.net) || !num(s.prev)) return null;
     var w = function (x) { var ch = x.net - x.prev; return (ch < 0 ? 'sold ' : 'bought ') + comma(Math.abs(ch)); };
-    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + '.';
+    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + ' contracts.';
     if (c && num(c.net) && num(c.prev)) {
       var cw = sideWord(c);
       t += ' Corn: ' + w(c) + (cw === 'flat' ? ', now flat.' : ', now ' + comma(Math.abs(c.net)) + ' ' + cw + '.');
@@ -339,13 +397,27 @@
     /* the county middle line, only when the file has its three numbers: "81% above the county's middle, $11,584 (48 sales)" */
     var ctx = '';
     if (num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0 && num(r.pct)) {
-      ctx = (r.pct === 0 ? 'At' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' the county’s middle, ' + money(r.med) + ' (' + r.n24 + ' sales).';
+      ctx = (r.pct === 0 ? 'At' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' the county’s middle, ' + money(r.med) + ' (' + r.n24 + ' sales in 24 months).';
     }
     var name = STN[pick.st] || pick.st, mine = pick.mine && !pick.covered ? STN[pick.mine] || pick.mine : '';
     var src = mine ? 'No ' + mine + ' sale on file yet. ' + name + ' records.' : String(r.src || name + ' records');
     return { v: r.ppa, s: s, ctx: ctx, src: src, href: r.url, st: pick.st };
   }
   /* ARC/PLC: when enrollment closes, from the file's own year record, said "closes" until the day has passed and "closed" after */
+  /* the estimate's source line: the price is the headline crop's own (from its county record); the USDA report date is corn's, so it
+     goes only on corn. No price on the record: no price printed. */
+  /* the crop as the page names it, without its irrigation tag ("Soybeans (non-irrigated)" -> "soybeans"; the county page keeps the tag) */
+  function cropBase(n) { return String(n || '').replace(/\s*\(.*$/, '').trim(); }
+  /* the saved-place ARC card's one sentence; the 2026 number is the headline above it */
+  function arcSentence(r, nm, close) {
+    var head = r.prog26 === 'none' ? '2026: neither program expected to pay.' : r.prog26 === 'both' ? '2026: both programs expected to pay the same.' : '2026 expected ' + r.prog26 + '.';
+    return 'Typical farm, per base acre, ' + nm + ' ' + cropBase(r.crop).toLowerCase() + '. ' + head + ' 2025: ' + money(r.v, 2) + ' before the 5.7% cut.' + (close ? ' ' + close : '');
+  }
+  function arcSrc(r, nat) {
+    var t = 'AGSIST estimate';
+    if (r && num(r.price26)) t += ' at USDA’s ' + money(r.price26, 2) + (/^corn$/i.test(cropBase(r.crop)) && nat && nat.usdaDate ? ', ' + nat.usdaDate.replace(/, \d{4}$/, '') : '');
+    return t;
+  }
   function arcClose(close, now) {
     var c = dayNum(close), t = dayNum(ctIso(now == null ? Date.now() : now));
     if (!isFinite(c) || !isFinite(t)) return '';
@@ -440,11 +512,30 @@
     h += '<circle class="fp-g-you" cx="' + cx + '" cy="' + cy + '" r="4"></circle><text class="fp-g-t is-me" x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle">you</text>';
     var b = pos(o.best), bl = b[0] > cx;
     h += '<circle class="fp-g-pt is-me" cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="7"></circle>';
-    var short = function (r) { var s = r.op.split(/\s+/).slice(0, 2).join(' '); return s.length > 16 ? r.op.split(/\s+/)[0] : s; };
-    h += '<text class="fp-g-t is-me" x="' + (b[0] + (bl ? 11 : -11)).toFixed(1) + '" y="' + (b[1] + 4).toFixed(1) + '" text-anchor="' + (bl ? 'start' : 'end') + '">best, ' + esc(short(o.best)) + '</text>';
+    var short = function (r) { var s = r.op.split(/\s+/).slice(0, 2).join(' '); return (s.length > 16 ? r.op.split(/\s+/)[0] : s).replace(/[\s,.;:]+$/, ''); };
+    /* the best's name goes on the side of its dot with room inside the picture; when neither side has it, above the dot, kept inside */
+    var btxt = 'best, ' + short(o.best), bw = btxt.length * 5.6, bx = b[0] + (bl ? 11 : -11), ba = bl ? 'start' : 'end', by = b[1] + 4;
+    var bx0 = ba === 'start' ? bx : bx - bw;
+    if (bx0 < 2 || bx0 + bw > W - 2) {
+      var fx = b[0] + (bl ? -11 : 11), fa = bl ? 'end' : 'start', fx0 = fa === 'start' ? fx : fx - bw;
+      if (fx0 >= 2 && fx0 + bw <= W - 2) { bx = fx; ba = fa; }
+      else { ba = 'middle'; bx = Math.min(W - 2 - bw / 2, Math.max(2 + bw / 2, b[0])); by = b[1] - 11; }
+    }
+    h += '<text class="fp-g-t is-me" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="' + ba + '">' + esc(btxt) + '</text>';
     if (o.nearest && o.nearest !== o.best && o.nearest.op !== o.best.op) {
-      var q = pos(o.nearest), ql = q[0] <= cx;
-      h += '<text class="fp-g-t" x="' + (q[0] + (ql ? -9 : 9)).toFixed(1) + '" y="' + (q[1] + 4 + (Math.abs(q[1] - b[1]) < 14 ? 14 : 0)).toFixed(1) + '" text-anchor="' + (ql ? 'end' : 'start') + '">nearest, ' + esc(short(o.nearest)) + '</text>';
+      /* the nearest's name goes beside its dot on the side with room, and never over the "you" dot or its word */
+      var q = pos(o.nearest), txt = 'nearest, ' + short(o.nearest), tw = txt.length * 5.6;
+      var hitYou = function (x0, x1, y) { return x1 > cx - 12 && x0 < cx + 12 && y > cy - 10 && y < cy + 22; };
+      var best = null;
+      [[9, 4, 'start'], [-9, 4, 'end'], [0, -10, 'middle'], [0, 18, 'middle']].some(function (c) {
+        var x = q[0] + c[0], y = q[1] + c[1], x0 = c[2] === 'start' ? x : c[2] === 'end' ? x - tw : x - tw / 2;
+        if (x0 < 0 || x0 + tw > W || y < 10 || y > H - 2) return false;
+        var yy = Math.abs(y - b[1]) < 14 && x0 < b[0] + 60 && x0 + tw > b[0] - 60 ? y + 14 : y;
+        if (hitYou(x0, x0 + tw, yy) || (c[2] !== 'middle' && hitYou(x0, x0 + tw, yy - 4))) return false;
+        best = [x, yy, c[2]]; return true;
+      });
+      if (!best) best = [q[0] + (q[0] <= cx ? -9 : 9), q[1] + 18, q[0] <= cx ? 'end' : 'start'];
+      h += '<text class="fp-g-t" x="' + best[0].toFixed(1) + '" y="' + best[1].toFixed(1) + '" text-anchor="' + best[2] + '">' + esc(txt) + '</text>';
     }
     return h + '</svg>';
   }
@@ -453,8 +544,8 @@
   var api = { ct: ct, ctIso: ctIso, when: when, md: md, dayName: dayName, fnv: fnv, miles: miles, placeName: placeName, futMonth: futMonth,
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
-    futItems: futItems, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
-    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
+    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
+    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, arcSentence: arcSentence, cropBase: cropBase, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
   root.AgHomeFront = api;
@@ -481,11 +572,22 @@
   }
   var once = {};
   function memo(k, f) { return once[k] || (once[k] = f().catch(function (e) { delete once[k]; throw e; })); }
+  /* the heading is one line of town and (on a wide screen) the date, sized down to fit; on a phone the town has its own line, so it is
+     the town's width that is measured. A name that still does not fit at the smallest size is cut with an ellipsis and carries its
+     full words as a title, never clipped without a sign. */
+  /* the width the words need, whatever the box does with them (a Range measures the text itself, not the box's scroll width) */
+  function textW(el) { try { var r = d.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; } catch (e) { return el.scrollWidth; } }
   function fitH() {
-    var e = $('fp-h'); if (!e) return;
-    e.style.fontSize = '';
-    var f = parseFloat(root.getComputedStyle(e).fontSize);
-    while (e.scrollWidth > e.clientWidth + 1 && f > 18) { f -= 1; e.style.fontSize = f + 'px'; }
+    var e = $('fp-h'), w = $('fp-where'); if (!e || !w) return;
+    var blk = root.getComputedStyle(w).display === 'block', t = blk ? w : e;
+    e.style.fontSize = ''; w.classList.remove('is-cut'); w.removeAttribute('title');
+    var f = parseFloat(root.getComputedStyle(e).fontSize), need = textW(t), room = t.clientWidth;
+    if (need > room + 1) {
+      f = Math.max(18, Math.floor(f * room / need * 10) / 10 - 0.1);
+      e.style.fontSize = f + 'px';
+      while (textW(t) > room + 1 && f > 18) { f = Math.max(18, f - 0.5); e.style.fontSize = f + 'px'; }
+    }
+    if (textW(t) > room + 1) { w.classList.add('is-cut'); w.title = w.textContent; }
   }
 
   /* the number counts up once from 90% of itself, the first time it is on screen; its width is held */
@@ -531,8 +633,8 @@
 
   /* ---------------- shared reads */
   function bidsAt(p) {
-    return memo('net', function () { return get(NET); }).then(function (idx) {
-      var b = nearBids(idx, p.lat, p.lon, Date.now()), sts = {};
+    return Promise.all([memo('net', function () { return get(NET); }), get('/data/prices.json').catch(function () { return null; })]).then(function (a) {
+      var idx = a[0], b = nearBids(idx, p.lat, p.lon, Date.now(), headlineMonths(a[1], Date.now())), sts = {};
       ['corn', 'soybeans'].forEach(function (c) { if (b[c] && b[c].best && b[c].best.st) sts[b[c].best.st] = 1; });
       return Promise.all(Object.keys(sts).map(function (s) { return get('/data/bids-prev/' + s + '.json').then(function (j) { return [s, j]; }, function () { return [s, null]; }); }))
         .then(function (list) { var by = {}; list.forEach(function (x) { by[x[0]] = x[1]; }); b.prev = by; return b; });
@@ -577,10 +679,18 @@
     u.textContent = 'Updated ' + when(ms);
     l.classList.toggle('is-fresh', Date.now() - ms < 60 * 6e4);
   }
+  /* no bid to show: when the boards near the place still quote last month's delivery, say that (it is the month turning, not a
+     failure); else no board near the place has a current bid */
+  function noBid(c, crop, p) {
+    var r = c && c.rolled && c.rolled[crop], nm = crop === 'corn' ? 'corn' : 'soybean';
+    if (r) /* what our read shows, never a claim about the boards: the index carries each board's one current row, and these are last month's */
+    return { a: 'Our last read lists ' + r.mon + ' delivery', b: 'It has no ' + r.next + ' price yet.', card: r.n + ' ' + nm + ' boards near ' + (p ? p.town : 'you') + ': our last read has ' + r.mon + ' delivery, no ' + r.next + ' price yet.' };
+    return { a: 'No current ' + nm + ' bid within 50 mi', b: 'on our elevator network today.', card: 'No current ' + nm + ' bid within 50 mi of ' + (p ? p.town : 'you') + ' on our network today.' };
+  }
   function bidTile(i, c, crop, p) {
     var o = c && c[crop], nm = crop === 'corn' ? 'corn' : 'soybean';
-    if (!o || !o.best) { tileFail(i, 'No current ' + nm + ' bid within 50 mi', 'on our elevator network today.'); return; }
-    var b = o.best, m = moveText(moveSince(c.prev && c.prev[b.st], b)), bw = basisWords(b.basis, b.mon);
+    if (!o || !o.best) { var nb = noBid(c, crop, p); tile(i, { v: '<span class="fp-none">No bid</span>', w: esc(nb.a), w2: esc(nb.b) }); return; }
+    var b = o.best, m = moveText(moveSince(c.prev && c.prev[b.st], b)), bw = basisWords(b.basis, b.mon, b.inferred);
     tile(i, { v: px(b.cash), m: m.t, mc: m.c, n: b.cash, f: function (x) { return '$' + x.toFixed(2); },
       w: '<b>' + esc(b.name) + '</b>', w2: Math.round(b.d) + ' mi away' + (bw ? ' · ' + esc(bw) : ''),
       age: postedWords(b.posted) + (oldBoard(b.posted) ? ' · older board' : '') });
@@ -627,12 +737,13 @@
       if (!s) throw new Error('none');
       var w = weekWords(s), cb = w.n ? comma(w.n) + ' bids both weeks, cash minus ' + s.mon : 'Cash minus ' + s.mon + ' futures';
       tile(1, { v: esc(String(Math.abs(s.cents))) + '¢', u: (s.cents < 0 ? 'under ' : 'over ') + s.mon, m: w.t, mc: w.c, n: Math.abs(s.cents), f: function (x) { return Math.round(x) + '¢'; },
-        w: 'Middle of <b>' + comma(s.n) + '</b> Iowa elevators’ bids', w2: esc(cb), age: 'Elevator boards, ' + when(s.gen) });
+        w: 'Middle of <b>' + comma(s.n) + '</b> Iowa elevators’ bids', w2: esc(cb), age: 'Boards read ' + when(s.gen) });
       stamp(s.gen);
     }).catch(function () { tileFail(1, 'Could not read the basis file', 'just now. Try again in a minute.'); stamp(null); });
     belt().then(function (fs) {
       var b = beltRain(fs, 0);
       if (!b) throw new Error('none');
+      if (!rainFresh(b.end)) { tile(2, { v: '<span class="fp-none">Not current</span>', w: 'The radar files end ' + esc(when(b.end)) + ',', w2: 'more than a day ago.' }); return; }
       tile(2, { v: comma(b.n), u: b.n === 1 ? 'county' : 'counties', m: 'had 0.10 in or more', mc: 'nc', n: b.n, f: comma,
         w: 'Of <b>' + comma(b.of) + '</b> Corn Belt counties', w2: 'NOAA radar with rain gauges', age: 'The 24 h to ' + when(b.end) });
     }).catch(function () { tileFail(2, 'Could not read the radar file', 'just now. Try again in a minute.'); });
@@ -654,12 +765,12 @@
     if (o.n != null) tick(v.firstChild, o.n, o.f);
     draw(box);
   }
-  function cardFail(id, words) {
+  function cardFail(id, words, head) {
     var box = $('fp-c-' + id);
     if (!box) return;
     box.classList.add('is-off');
     $('fp-c-' + id + '-k').textContent = box.getAttribute('data-k0') || '';
-    $('fp-c-' + id + '-v').textContent = 'Could not read';
+    $('fp-c-' + id + '-v').textContent = head || 'Could not read';
     $('fp-c-' + id + '-s').textContent = words;
     $('fp-c-' + id + '-src').textContent = '';
     var g = $('fp-c-' + id + '-g'); if (g) g.innerHTML = '';
@@ -671,10 +782,10 @@
     if (p) {
       return bidsAt(p).then(function (b) {
         var c = b.corn;
-        if (!c || !c.best) { cardFail('bids', 'No current corn bid within 50 mi of ' + p.town + ' on our network today.'); return; }
+        if (!c || !c.best) { cardFail('bids', noBid(b, 'corn', p).card, 'No bids'); return; }
         gw('bids');
         card('bids', { k: placeK('Corn bids around', p), v: comma(c.n), u: c.n === 1 ? 'elevator' : 'elevators', n: c.n, f: comma,
-          s: 'Corn bids within 50 mi range <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>. Gold is the best bid.',
+          s: (c.eth ? 'Within 50 mi: <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>, ' + ethWords(c.eth) + '. Gold is best.' : 'Corn bids within 50 mi range <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>. Gold is the best bid.'),
           g: bidsMap(c, p.lat, p.lon, 140), src: 'Elevator boards, read ' + when(b.generated), href: '/cash-bids' });
       }).catch(function () { cardFail('bids', 'Could not read the elevator bids just now.'); });
     }
@@ -686,24 +797,26 @@
       gw('bids');
       card('bids', { k: 'Soybean basis · <b>Corn Belt</b>', v: cents(ia.med), u: (ia.med < 0 ? 'under ' : 'over ') + ia.s.mon + ', Iowa', n: Math.abs(ia.med), f: function (x) { return Math.round(x) + '¢'; },
         s: 'Middle Iowa soybean bid of ' + comma(ia.s.n) + ' elevators. Each line: a state, low bid to high.',
-        g: ranges(rs, 'Soybean basis by state, low to high, with the middle', 140), src: 'Elevator boards, ' + md(ctIso(B.generated)), href: '/basis' });
+        g: ranges(rs, 'Soybean basis by state, low to high, with the middle', 140), src: 'Elevator boards, read ' + md(ctIso(B.generated)), href: '/basis' });
     }).catch(function () { cardFail('bids', 'Could not read the basis file just now.'); });
   }
   function rainCard(p) {
     if (p) {
       return rainAt(p).then(function (x) {
-        var w = x.w, top = Math.max.apply(null, w.map(function (v) { return v || 0; })) || 1, ms = x.monthStart ? ctIso(x.monthStart) : '';
+        if (!rainFresh(x.end)) { cardFail('rain', 'The radar file ends ' + when(x.end) + ', more than a day ago. Not shown until it is current.', 'Not current'); return; }
+        var w = x.w, top = Math.max.apply(null, w.slice(0, 3).map(function (v) { return v || 0; })) || 1, ms = x.monthStart ? ctIso(x.monthStart) : '';
         gw('rain');
         var dry = dryWords(x);
         card('rain', { k: placeK('Rain', p), v: w[3] == null ? '0.00' : (w[3] / 100).toFixed(2), u: 'in since ' + (ms ? md(ms) : 'the 1st'), n: w[3] != null ? w[3] / 100 : null, f: function (v) { return v.toFixed(2); },
           s: dry ? dry : '<b>' + (w[0] / 100).toFixed(2) + ' in</b> in the 24 h to ' + esc(when(x.end)) + ', <b>' + (w[2] == null ? 'no reading' : (w[2] / 100).toFixed(2) + ' in') + '</b> over 7 days.',
-          g: dry ? bars([{ k: (ms ? md(ms) : 'The 1st') + ' to ' + md(ctIso(x.end)) + ': ' + (w[3] / 100).toFixed(2) + ' in, none in the last 7 days', v: w[3] > 0 ? 1 : 0, me: true }], 'Rain this month; none in the last 7 days', 140) : bars([{ k: '24 h', v: (w[0] || 0) / top }, { k: '3 days', v: (w[1] || 0) / top }, { k: '7 days', v: (w[2] || 0) / top }, { k: ms ? MON[+ms.slice(5, 7) - 1] : 'Month', v: (w[3] || 0) / top, me: true }], 'Rain at this place by window', 140),
+          g: dry ? bars([{ k: (ms ? md(ms) : 'The 1st') + ' to ' + md(ctIso(x.end)) + ': ' + (w[3] / 100).toFixed(2) + ' in, none in the last 7 days', v: w[3] > 0 ? 1 : 0, me: true }], 'Rain this month; none in the last 7 days', 140) : bars([{ k: '24 h, ' + ((w[0] || 0) / 100).toFixed(2), v: (w[0] || 0) / top }, { k: '3 days, ' + ((w[1] || 0) / 100).toFixed(2), v: (w[1] || 0) / top }, { k: '7 days, ' + ((w[2] || 0) / 100).toFixed(2), v: (w[2] || 0) / top, me: true }], 'Rain at this place in inches: the last 24 hours, 3 days and 7 days, on one scale', 140),
           src: 'NOAA radar, to ' + when(x.end), href: '/rain#fields' });
       }).catch(function () { cardFail('rain', 'Could not read the radar file just now.'); });
     }
     return belt().then(function (fs) {
       var b = beltRain(fs, 1);
       if (!b) throw new Error('none');
+      if (!rainFresh(b.end)) { cardFail('rain', 'The radar files end ' + when(b.end) + ', more than a day ago. Not shown until they are current.', 'Not current'); return; }
       b.states.sort(function (x, y) { return BELT.indexOf(x.st) - BELT.indexOf(y.st); });
       var top = Math.max(0.25, Math.max.apply(null, b.states.map(function (x) { return x.share; })));
       gw('rain');
@@ -727,7 +840,7 @@
       gw('mkt');
       card('mkt', { k: esc(c.name.replace(' corn', '')) + ' corn · <b>CBOT</b>', v: px(p), n: p, f: function (x) { return '$' + x.toFixed(2); },
         s: chg + (rank ? rank + '.' : '') + (s ? ' ' + esc(s.name) + ' <b>' + px(s.px / 100) + '</b>.' : ''),
-        g: last.length > 10 ? spark(last, { H: 96, label: 'Corn futures, weekly closes for a year and the price now', labels: [startDay ? MON[+startDay.slice(5, 7) - 1] + ' ’' + startDay.slice(2, 4) : '', md(c.day)] }) : '',
+        g: last.length > 10 ? spark(last, { H: 96, label: 'Corn futures, weekly closes for a year and the price now', labels: [startDay ? MON[+startDay.slice(5, 7) - 1] + ' ' + startDay.slice(0, 4) : '', md(c.day)] }) : '',
         src: 'CBOT, ' + F.stamp.replace(/^Read /, 'read ').replace(/ CT\b/, '').replace(/,? delayed$/, ''), href: '/corn-futures-prices' });
     }).catch(function () { cardFail('mkt', 'Could not read the price file just now.'); });
   }
@@ -771,8 +884,11 @@
       var r = Wd.arcFromPage(a[0]);
       if (!r) throw new Error('none');
       var nm = Wd.countyName(p.state, p.countyRaw).replace(/ (County|Parish)$/, ''), cl = a[1] && a[1].close ? arcClose(a[1].close) : '';
-      card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v, 2), n: r.v, f: function (x) { return money(x, 2); },
-        s: 'A base acre: ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ', 2025 ' + r.prog + ', before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''), src: 'FSA, ' + md(r.date), href: href + '#your-check' });
+      /* the headline is this year's expected payment, the one the enrollment deadline is about; last year's is labelled as paid */
+      if (r.v26 != null) card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v26, 2), n: r.v26, f: function (x) { return money(x, 2); },
+        s: esc(arcSentence(r, nm, cl)), src: arcSrc(r, a[1]), href: href + '#your-check' });
+      else card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v, 2), n: r.v, f: function (x) { return money(x, 2); },
+        s: '2025 paid, a base acre: ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ', ' + r.prog + ', before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''), src: 'FSA, ' + md(r.date), href: href + '#your-check' });
     }) : Promise.reject(new Error('no county'));
     return county.catch(function () {
       return file.then(function (j) {
@@ -781,7 +897,7 @@
         var cl = r.close ? arcClose(r.close) : '';
         card('arc', { k: 'ARC/PLC · <b>corn</b>', v: money(r.v, 2), u: 'a bushel', n: r.v, f: function (x) { return money(x, 2); },
           s: 'The 2026/27 PLC price line.' + (r.usda != null ? ' USDA projects <b>' + money(r.usda, 2) + '</b>.' : '') + (cl ? ' ' + esc(cl) : ''),
-          src: 'FSA, USDA' + (r.usdaDate ? ' ' + r.usdaDate.replace(/, \d{4}$/, '') : ''), href: '/arc-plc' });
+          src: 'FSA ' + md(r.date) + (r.usdaDate ? ', USDA ' + r.usdaDate.replace(/, \d{4}$/, '') : ''), href: '/arc-plc' });
       });
     }).catch(function () { cardFail('arc', 'Could not read the ARC/PLC file just now.'); });
   }
@@ -808,13 +924,20 @@
      not load home.js, so it does the same from the file: each item gets its contract's month in its label, and the deferred
      items the first dated December corn and November soybean contract that is not the front month (deferredItems). An item the
      file cannot fill is hidden (t-noq), never left as the front month again. */
-  var STRIP = { corn: 'Corn', beans: 'Soybeans', 'corn-dec': 'Corn', 'beans-nov': 'Soybeans' };
+  var STRIP = { corn: 'Corn', beans: 'Soybeans', 'corn-dec': 'Corn', 'beans-nov': 'Soybeans', kcwheat: 'KC HRW wheat', mplswheat: 'MGEX HRS wheat', cotton: 'Cotton', rice: 'Rough rice' };
+  /* items geo.js has no price map for (the old home's home.js fills them): read from the price file's own quote for the same
+     name, grain-style, cents a pound, or dollars a cwt; a name the file has no quote for (MGEX wheat) is hidden, never left blank */
+  var STRIP_OWN = { kcwheat: 'g', mplswheat: 'g', cotton: 'cl', rice: 'cwt' };
   function stripFix(P) {
     var PX = PXs(), G = root, Q = PX && P && P.quotes ? PX.roll(P.quotes, new Date()) : null, nb = P && P.nearby || {};
     if (!Q || typeof G.fmtTickerPrice !== 'function' || typeof G.fmtTickerChange !== 'function') return;
     var D = deferredItems(P, Date.now()), jobs = [];
     ['corn', 'beans'].forEach(function (k) { var fq = nb[k] && Q[nb[k].key]; if (fq && fq.ticker) jobs.push({ sym: k, q: fq, key: nb[k].key, label: true }); });
     ['corn-dec', 'beans-nov'].forEach(function (k) { jobs.push({ sym: k, q: D[k] ? D[k].q : null, key: D[k] ? D[k].key : '' }); });
+    Object.keys(STRIP_OWN).forEach(function (k) {
+      var q = (nb[k] && Q[nb[k].key]) || Q[k];
+      jobs.push({ sym: k, q: q && num(q.close) && q.stale !== true ? q : null, key: k, own: STRIP_OWN[k] });
+    });
     function paint() {
       var changed = false;
       {
@@ -822,11 +945,13 @@
           [].forEach.call(d.querySelectorAll('.prices-strip .t-item[data-sym="' + j.sym + '"]'), function (it) {
             if (!j.q) { if (!it.classList.contains('t-noq')) { it.classList.add('t-noq'); changed = true; } return; }
             var lab = it.querySelector('.t-label'), pe = it.querySelector('.t-price'), ce = it.querySelector('.t-chg');
-            var t = STRIP[j.sym] + ' ' + (PX.label(j.q.ticker) || 'front month').replace("'", '’');
+            var mo = PX.label(j.q.ticker), t = STRIP[j.sym] + ' ' + (mo || 'front month').replace("'", '’');
+            if (j.own && !mo) t = STRIP[j.sym];
             if (lab && lab.textContent !== t) { lab.textContent = t; changed = true; }
             if (j.label) return;   /* the front month's price and move are geo.js's own */
-            var held = !!(j.q.move_withheld || j.q.roll), ch = held ? { text: 'contract roll', cls: 'nc' } : G.fmtTickerChange(j.q.close, j.q.open, true, j.q.netChange, j.q.pctChange);
-            var pt = G.fmtTickerPrice(j.q.close, true, 2);
+            var held = !!(j.q.move_withheld || j.q.roll), g = !j.own || j.own === 'g';
+            var ch = held ? { text: 'contract roll', cls: 'nc' } : G.fmtTickerChange(j.q.close, j.q.open, g, j.q.netChange, j.q.pctChange, j.own === 'cwt' ? '$' : '');
+            var pt = g ? G.fmtTickerPrice(j.q.close, true, 2) : j.own === 'cl' ? j.q.close.toFixed(2) + '¢' : '$' + j.q.close.toFixed(2);
             if (pe && pe.textContent !== pt) { pe.textContent = pt; changed = true; }
             if (ce && ce.textContent !== ch.text) { ce.textContent = ch.text; ce.className = 't-chg ' + ch.cls; changed = true; }
           });
@@ -835,6 +960,9 @@
       return changed;
     }
     /* geo.js writes the same items again on every five-minute read: watch the row's own items, and only a change rebuilds the loop */
+    /* the strip says which session it is: the corn quote's own stamp ("Nov 27 settle") beside the live dot */
+    var age = d.getElementById('ticker-age'), cq = nb.corn && Q[nb.corn.key], ss = cq ? PX.shortStamp(cq, P.fetched, new Date()) : '';
+    if (age && ss && age.textContent !== ss) age.textContent = ss;
     var one = d.getElementById('ticker-items-single');
     function again() { if (paint() && typeof root.rebuildTickerLoop === 'function') root.rebuildTickerLoop(); }
     if (one && root.MutationObserver) new MutationObserver(again).observe(one, { childList: true, characterData: true, subtree: true });
@@ -896,6 +1024,8 @@
   strip();
   start(false);
   /* the heading is fitted once at the fallback font; fitted again when the page's own font lands, so "Near Ames, IA · Sun Nov 29" is never cut */
-  root.addEventListener('load', fitH); root.addEventListener('resize', fitH);
-  try { if (d.fonts) { if (d.fonts.ready) d.fonts.ready.then(fitH); if (d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', fitH); } } catch (e) {}
+  /* the page's font lands after the first fit and its metrics apply a frame later: fit again then, and once more a moment on */
+  function fitSoon() { var r = root.requestAnimationFrame || function (f) { return setTimeout(f, 16); }; r(function () { r(fitH); }); }
+  root.addEventListener('load', fitSoon); root.addEventListener('resize', fitH); setTimeout(fitH, 400); setTimeout(fitH, 1500);
+  try { if (d.fonts) { if (d.fonts.ready) d.fonts.ready.then(fitSoon); if (d.fonts.addEventListener) d.fonts.addEventListener('loadingdone', fitSoon); } } catch (e) {}
 })(typeof window !== 'undefined' ? window : this);
