@@ -1,57 +1,57 @@
 {
-  "fetched": "2026-11-28T10:09:24Z",
+  "fetched": "2026-11-29T10:09:36Z",
   "version": 5,
   "count": 1,
   "total_found": 1,
   "tier_breakdown": {
-    "direct_ag": 1,
-    "trade_energy": 0,
+    "direct_ag": 0,
+    "trade_energy": 1,
     "macro_weather": 0
   },
   "published_tier_breakdown": {
-    "direct_ag": 1,
-    "trade_energy": 0,
+    "direct_ag": 0,
+    "trade_energy": 1,
     "macro_weather": 0
   },
   "published_event_count": 1,
   "categories": {
-    "Commodities": [
+    "Infrastructure": [
       {
         "platform": "Polymarket",
-        "ticker": "7024549",
-        "title": "Will a dozen eggs cost between $2.30 and $2.40 in November?",
-        "yes": 46,
-        "no": 54,
-        "volume_24h": 101.873572,
-        "close_time": "2026-12-11T04:59:00Z",
-        "time_left": "Closes in 12d",
-        "url": "https://polymarket.com/event/price-of-dozen-eggs-in-november-2026",
-        "slug": "price-of-dozen-eggs-in-november-2026",
+        "ticker": "7029397",
+        "title": "Will the 7-day average ship traffic through the Panama Canal be 29+ on November 30?",
+        "yes": 32,
+        "no": 68,
+        "volume_24h": 112.40526400000002,
+        "close_time": "2026-12-01T04:59:00Z",
+        "time_left": "Closes tomorrow",
+        "url": "https://polymarket.com/event/7-day-average-ship-traffic-through-the-panama-canal-on-november-30",
+        "slug": "7-day-average-ship-traffic-through-the-panama-canal-on-november-30",
         "event_title": "",
-        "relevance": 100,
-        "tier": 1,
-        "category": "Commodities",
-        "why_it_matters": "Egg prices signal avian flu pressure and poultry feed demand."
+        "relevance": 70,
+        "tier": 2,
+        "category": "Infrastructure",
+        "why_it_matters": "Reflects conditions that can affect agricultural commodity prices, input costs, or farm policy."
       }
     ]
   },
   "markets": [
     {
       "platform": "Polymarket",
-      "ticker": "7024549",
-      "title": "Will a dozen eggs cost between $2.30 and $2.40 in November?",
-      "yes": 46,
-      "no": 54,
-      "volume_24h": 101.873572,
-      "close_time": "2026-12-11T04:59:00Z",
-      "time_left": "Closes in 12d",
-      "url": "https://polymarket.com/event/price-of-dozen-eggs-in-november-2026",
-      "slug": "price-of-dozen-eggs-in-november-2026",
+      "ticker": "7029397",
+      "title": "Will the 7-day average ship traffic through the Panama Canal be 29+ on November 30?",
+      "yes": 32,
+      "no": 68,
+      "volume_24h": 112.40526400000002,
+      "close_time": "2026-12-01T04:59:00Z",
+      "time_left": "Closes tomorrow",
+      "url": "https://polymarket.com/event/7-day-average-ship-traffic-through-the-panama-canal-on-november-30",
+      "slug": "7-day-average-ship-traffic-through-the-panama-canal-on-november-30",
       "event_title": "",
-      "relevance": 100,
-      "tier": 1,
-      "category": "Commodities",
-      "why_it_matters": "Egg prices signal avian flu pressure and poultry feed demand."
+      "relevance": 70,
+      "tier": 2,
+      "category": "Infrastructure",
+      "why_it_matters": "Reflects conditions that can affect agricultural commodity prices, input costs, or farm policy."
     }
   ]
 }
