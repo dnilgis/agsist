@@ -512,7 +512,7 @@
     h += '<circle class="fp-g-you" cx="' + cx + '" cy="' + cy + '" r="4"></circle><text class="fp-g-t is-me" x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle">you</text>';
     var b = pos(o.best), bl = b[0] > cx;
     h += '<circle class="fp-g-pt is-me" cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="7"></circle>';
-    var short = function (r) { var s = r.op.split(/\s+/).slice(0, 2).join(' '); return s.length > 16 ? r.op.split(/\s+/)[0] : s; };
+    var short = function (r) { var s = r.op.split(/\s+/).slice(0, 2).join(' '); return (s.length > 16 ? r.op.split(/\s+/)[0] : s).replace(/[\s,.;:]+$/, ''); };
     /* the best's name goes on the side of its dot with room inside the picture; when neither side has it, above the dot, kept inside */
     var btxt = 'best, ' + short(o.best), bw = btxt.length * 5.6, bx = b[0] + (bl ? 11 : -11), ba = bl ? 'start' : 'end', by = b[1] + 4;
     var bx0 = ba === 'start' ? bx : bx - bw;

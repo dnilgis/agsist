@@ -66,7 +66,8 @@ html[data-theme="light"] .fp-zip-go{background:#8a6514;color:#fff}
 .fp-v{font-family:var(--fp-num);font-size:clamp(40px,11vw,72px);font-weight:760;line-height:50px;letter-spacing:-.04em;white-space:nowrap}
 .fp-v .fp-u{font-size:15px;font-weight:600;letter-spacing:0;color:var(--text-muted);margin-left:.4em}
 .fp-v .fp-fr{font-size:.62em;letter-spacing:-.02em}
-.fp-m{flex:none;font:650 15px/20px var(--fp-num);color:var(--text-dim);white-space:nowrap}
+/* phones: a long change line ("▲ 22¼¢ vs Wed’s bid") beside a price with a fraction wraps to two lines in its own 44% instead of running into the price */
+.fp-m{text-wrap:balance;flex:0 1 auto;align-self:center;min-width:0;max-width:44%;font:650 15px/20px var(--fp-num);color:var(--text-dim);text-align:right}
 .fp-w{height:20px;font-size:14px;line-height:20px;color:var(--text-muted);white-space:nowrap}
 .fp-w b{color:var(--text);font-weight:650}
 .fp-age{height:18px;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--text-muted);white-space:nowrap}
@@ -163,7 +164,7 @@ html[data-theme="dark"] .fp-g-area{opacity:.16}
   .fp-tile{height:224px;padding:20px 22px 18px}
   .fp-k{font-size:14px}
   .fp-vrow{height:88px;margin:8px 0 8px;align-items:flex-end}
-  .fp-m{font-size:17px;line-height:24px;padding-bottom:12px}
+  .fp-m{font-size:17px;line-height:24px;padding-bottom:12px;max-width:none;white-space:nowrap;flex:none;align-self:auto}
   .fp-w{font-size:15px;height:22px;line-height:22px}
   .fp-line{font-size:15px;line-height:24px;height:24px;margin-top:14px}
   .fp-fut{margin-top:14px}
