@@ -1,0 +1,991 @@
+{
+  "date": "2026-11-29",
+  "sent_at": "2026-11-29T12:14:54+00:00",
+  "format": "v2",
+  "subject": "Ohio rain hits 1.47 inches | AGSIST",
+  "note": "The Daily as emailed. The page at /daily/2026-11-29 may have been updated later the same day.",
+  "briefing": {
+    "headline": "Ohio rain hits 1.47 inches, double the normal week",
+    "lead": "County gauges in Ohio caught an average of 1.47 inches in the week to Nov. 27; the 1991-2020 average for the same week is 0.66 inch (51 gauges, NOAA). Wetter than normal ground heads into winter.",
+    "teaser": "Ohio gauges caught 1.47 inches in a week, over twice normal; Monday brings Crop Progress.",
+    "one_number": {
+      "value": "1.47 inches",
+      "unit": "Ohio average weekly rain, gauges",
+      "context": "The 1991-2020 average for the same week is 0.66 inch. Across 12 farm states the average was 0.70 inch against a 0.48-inch normal."
+    },
+    "sections": [
+      {
+        "title": "Grains and oilseeds",
+        "body": "- Soybeans have closed higher five straight sessions.",
+        "conviction_level": "low",
+        "overnight_surprise": false
+      },
+      {
+        "title": "Livestock",
+        "body": "- Federal Reserve data show October feedlot placements were the lowest on record.",
+        "conviction_level": "low",
+        "overnight_surprise": false
+      }
+    ],
+    "outside_the_pit": [
+      {
+        "title": "Record-low October placements into feedlots",
+        "body": "Fewer feeder cattle moved into feedlots, and tighter supplies are expected to continue into 2027.",
+        "tag": "LIVESTOCK",
+        "link": "https://www.beefmagazine.com/market-news/lowest-october-placements-into-feedlots-on-record",
+        "source": "beefmagazine.com",
+        "news_id": "N10"
+      },
+      {
+        "title": "New tariffs proposed on major US export markets",
+        "body": "Tariffs of 15% or more are proposed on 14 countries; the plan matters for ag export demand.",
+        "tag": "TRADE",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObDRIZG9mQVQ0a0VVMnZMQ1AwcFFqQnhLaC1jb3F2QVFtcEs0cFk5UDl6WEExWUZmRUtOeTVFQkswT0JHNENUcks4ZFBhUHN3TlZjdVZKTUNoZ05LeE1NRGcxZWl2Q0ZZcndqTE5jNDM5OHFmWnFhcnF6MVQyZVM2Y0J1dkNPUmpyVUtpWmQ5ZFNQVWgyOXhrVkZtR0hnYy1Ob2lxZWVJMTI0aXdpakVRdDAxTWxyUGph?oc=5",
+        "source": "DTN Progressive Farmer",
+        "news_id": "N21"
+      },
+      {
+        "title": "Farm bill leftovers face three working weeks",
+        "body": "Prop 12 and SNAP still divide negotiators while China trade talks move to working level.",
+        "tag": "POLICY",
+        "link": "https://www.beefmagazine.com/policy/farm-bill-leftovers-a-tariff-menu-and-new-seats-at-the-table",
+        "source": "beefmagazine.com",
+        "news_id": "N17"
+      }
+    ],
+    "watch_list": [
+      {
+        "time": "Monday, Nov 30, 3:00 p.m. CT",
+        "desc": "USDA Crop Progress."
+      },
+      {
+        "time": "Thursday, Dec 3, 7:30 a.m. CT",
+        "desc": "USDA weekly export sales."
+      }
+    ],
+    "source_summary": "CME settlements, NOAA county rain gauges, USDA, trade press",
+    "date": "Sunday, November 29, 2026",
+    "meta": {
+      "market_mood": "mixed",
+      "heat_section": 0,
+      "overnight_surprises_count": 0,
+      "word_count": 165,
+      "news_coverage": {
+        "ok": 18,
+        "total": 26,
+        "items": 91,
+        "dark": [
+          "nass.usda.gov",
+          "agproud.com",
+          "brownfieldagnews.com",
+          "drovers.com",
+          "dairyherd.com",
+          "extension.iastate.edu",
+          "extension.umn.edu",
+          "extension.purdue.edu"
+        ]
+      }
+    },
+    "figures": {
+      "made": {
+        "lead": [
+          "$12.66¼",
+          "22¼¢",
+          "$12.44"
+        ],
+        "sections": [
+          "$4.46¾",
+          "7¢",
+          "$4.39¾",
+          "$12.66¼",
+          "22¼¢",
+          "$12.44",
+          "$224.35",
+          "0.5%",
+          "$223.325",
+          "$50.975",
+          "2.1%",
+          "$49.925"
+        ]
+      },
+      "board": {
+        "corn": [
+          4.46
+        ],
+        "beans": [
+          12.66
+        ],
+        "wheat": [
+          5.66
+        ],
+        "oats": [
+          3.48
+        ],
+        "cattle": [
+          224.35
+        ],
+        "feeders": [
+          331.2
+        ],
+        "hogs": [
+          50.975
+        ],
+        "milk": [
+          17.77
+        ],
+        "meal": [
+          366.3
+        ],
+        "soyoil": [
+          58.86
+        ],
+        "crude": [
+          83.08
+        ],
+        "natgas": [
+          3.49
+        ],
+        "gold": [
+          3639.6
+        ],
+        "silver": [
+          43.17
+        ],
+        "dollar": [
+          104.01
+        ],
+        "sp500": [
+          7297.49
+        ]
+      }
+    },
+    "freshness": {
+      "window": 7,
+      "tries": 2,
+      "hits": []
+    },
+    "locked_prices": {
+      "corn": 4.4675,
+      "corn-dec": 4.4675,
+      "beans": 12.6625,
+      "beans-nov": 12.055,
+      "wheat": 5.665,
+      "oats": 3.48,
+      "cattle": 224.35001,
+      "feeders": 331.20001,
+      "hogs": 50.975,
+      "milk": 17.77,
+      "meal": 366.29999,
+      "soyoil": 58.86,
+      "crude": 83.08,
+      "natgas": 3.491,
+      "gold": 3639.6001,
+      "silver": 43.167,
+      "dollar": 104.01,
+      "sp500": 7297.49023,
+      "bitcoin": 59698.14844
+    },
+    "locked_changes": {
+      "corn": {
+        "prev": 4.3975,
+        "pct": 1.5918,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "contract": "Dec '26"
+      },
+      "corn-dec": {
+        "prev": 4.3975,
+        "pct": 1.5918,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "beans": {
+        "prev": 12.44,
+        "pct": 1.7886,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "contract": "Jan '27"
+      },
+      "beans-nov": {
+        "prev": 11.8575,
+        "pct": 1.6656,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "wheat": {
+        "prev": 5.655,
+        "pct": 0.1768,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "contract": "Dec '26"
+      },
+      "oats": {
+        "prev": 3.5325,
+        "pct": -1.4862,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "cattle": {
+        "prev": 223.325,
+        "pct": 0.459,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "contract": "Dec '26"
+      },
+      "feeders": {
+        "prev": 327.525,
+        "pct": 1.1221,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "contract": "Jan '27"
+      },
+      "hogs": {
+        "prev": 49.925,
+        "pct": 2.1032,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "contract": "Dec '26"
+      },
+      "milk": {
+        "prev": 17.74,
+        "pct": 0.1691,
+        "kind": "settle",
+        "date": "2026-11-25",
+        "prev_date": "2026-11-24",
+        "contract": "Nov '26"
+      },
+      "meal": {
+        "prev": 361.6,
+        "pct": 1.2998,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "soyoil": {
+        "prev": 58.08,
+        "pct": 1.343,
+        "kind": "settle",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "crude": {
+        "prev": 83.68,
+        "pct": -0.717,
+        "kind": "last",
+        "at": "2026-11-27T22:00:00Z",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "natgas": {
+        "prev": null,
+        "pct": null,
+        "kind": "last",
+        "at": "2026-11-27T22:00:00Z",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25",
+        "withheld": "NG=F moved +6.79% from 3.269 (2026-11-25) to 3.491 (2026-11-27), inside the Dec '26 contract's expiry window (last trade 2026-11-25); the two prices may be different contracts, so the change is withheld"
+      },
+      "gold": {
+        "prev": 3535.8,
+        "pct": 2.9357,
+        "kind": "last",
+        "at": "2026-11-27T22:00:00Z",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "silver": {
+        "prev": 40.052,
+        "pct": 7.7774,
+        "kind": "last",
+        "at": "2026-11-27T22:00:00Z",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "dollar": {
+        "prev": 103.67,
+        "pct": 0.328,
+        "kind": "last",
+        "at": "2026-11-28T07:01:22Z",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "sp500": {
+        "prev": 7182.7798,
+        "pct": 1.597,
+        "kind": "last",
+        "at": "2026-11-28T07:01:22Z",
+        "date": "2026-11-27",
+        "prev_date": "2026-11-25"
+      },
+      "bitcoin": {
+        "prev": 60494.7109,
+        "pct": -1.3167,
+        "kind": "last",
+        "at": "2026-11-28T07:01:22Z",
+        "date": "2026-11-28",
+        "prev_date": "2026-11-26"
+      }
+    },
+    "board": {
+      "fetched": "2026-11-28T07:01:22Z",
+      "quote_session": "2026-11-27",
+      "prev_close_session": "2026-11-25"
+    },
+    "basis_wow": {
+      "print": false,
+      "rows": [
+        {
+          "st": "IA",
+          "name": "Iowa",
+          "crop": "corn",
+          "wow": 5.0,
+          "n": 43,
+          "moved": 33,
+          "companies": 38
+        }
+      ],
+      "why": "the same states within 5 cents of the last print",
+      "snapshot": "2026-11-29T04:07:02Z"
+    },
+    "chart_series": {
+      "corn": [
+        4.455,
+        4.4875,
+        4.4675,
+        4.355,
+        4.39,
+        4.345,
+        4.3425,
+        4.34,
+        4.3975,
+        4.4675
+      ],
+      "soybeans": [
+        12.315,
+        12.29,
+        12.255,
+        12.1675,
+        12.075,
+        12.2075,
+        12.2875,
+        12.34,
+        12.44,
+        12.6625
+      ]
+    },
+    "chart_dates": [
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27"
+    ],
+    "chart_series_dates": {
+      "corn": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-27"
+      ],
+      "soybeans": [
+        "2026-11-13",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-11-18",
+        "2026-11-19",
+        "2026-11-20",
+        "2026-11-23",
+        "2026-11-24",
+        "2026-11-25",
+        "2026-11-27"
+      ]
+    },
+    "chart_window": "Nov 13 - Nov 27",
+    "quote_strip": {
+      "asof": "2026-11-28T07:01:22Z",
+      "session": "2026-11-27",
+      "vs_session": "2026-11-25",
+      "quotes": [
+        {
+          "key": "corn-dec",
+          "name": "Corn",
+          "contract": "Dec '26",
+          "last": 4.4675,
+          "prev": 4.3975,
+          "pct": 1.5918,
+          "kind": "settle",
+          "date": "2026-11-27"
+        },
+        {
+          "key": "beans",
+          "name": "Soybeans",
+          "contract": "Jan '27",
+          "last": 12.6625,
+          "prev": 12.44,
+          "pct": 1.7886,
+          "kind": "settle",
+          "date": "2026-11-27"
+        },
+        {
+          "key": "wheat",
+          "name": "Wheat",
+          "contract": "Dec '26",
+          "last": 5.665,
+          "prev": 5.655,
+          "pct": 0.1768,
+          "kind": "settle",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    "price_windows": [
+      {
+        "label": "Week so far",
+        "items": [
+          {
+            "name": "Corn",
+            "text": "+12 1/4¢ (+2.82%)"
+          },
+          {
+            "name": "Soybeans",
+            "text": "+45 1/2¢ (+3.73%)"
+          },
+          {
+            "name": "Wheat",
+            "text": "−7 3/4¢ (−1.35%)"
+          }
+        ]
+      },
+      {
+        "label": "Month to date",
+        "items": [
+          {
+            "name": "Corn",
+            "text": "−1¢ (−0.22%)"
+          },
+          {
+            "name": "Soybeans",
+            "withheld": true,
+            "text": "not compared (Nov '26 at the start of the month, Jan '27 now)"
+          }
+        ]
+      }
+    ],
+    "week_ahead": {
+      "title": "The week ahead",
+      "head": "Reports this week",
+      "monday": "2026-11-30",
+      "items": [
+        {
+          "date": "2026-11-30",
+          "day": "Mon Nov 30",
+          "text": "COT report for Nov 24, 2:30 PM CT (moved by Thanksgiving)"
+        },
+        {
+          "date": "2026-11-30",
+          "day": "Mon Nov 30",
+          "text": "Crop Progress, 3:00 PM CT"
+        },
+        {
+          "date": "2026-12-03",
+          "day": "Thu Dec 3",
+          "text": "Export Sales, 7:30 AM CT"
+        },
+        {
+          "date": "2026-12-04",
+          "day": "Fri Dec 4",
+          "text": "COT report, 2:30 PM CT"
+        }
+      ],
+      "lines": [
+        "Mon Nov 30: COT report for Nov 24, 2:30 PM CT (moved by Thanksgiving)",
+        "Mon Nov 30: Crop Progress, 3:00 PM CT",
+        "Thu Dec 3: Export Sales, 7:30 AM CT",
+        "Fri Dec 4: COT report, 2:30 PM CT"
+      ],
+      "notes": [],
+      "source": "USDA and CFTC release calendars"
+    },
+    "sponsor": {
+      "active": false,
+      "label": "SPONSOR · 1 SLOT",
+      "advertiser": "AGSIST",
+      "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+      "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+      "cta_text": "Become the sponsor",
+      "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+      "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+      "is_house_ad": true
+    },
+    "generated_at": "2026-11-29T12:11:56.642002+00:00",
+    "generator_version": "5.5.0",
+    "surprise_count": 0,
+    "surprises": [],
+    "price_validation_clean": true,
+    "market_closed": true,
+    "market_status_reason": "weekend",
+    "otp_week_ahead": false,
+    "theme": {
+      "kind": "weather",
+      "tier": 4,
+      "key": "rain:OH",
+      "value": "1.47",
+      "headline": "Ohio gets 1.47 inches of rain in a week",
+      "lead": [
+        "County gauges in Ohio caught an average of 1.47 inches in the week to Nov. 27; the 1991-2020 average for the same week is 0.66 inch (51 gauges, NOAA)."
+      ],
+      "figure": "1.47",
+      "date": "2026-11-29",
+      "move_date": null,
+      "ledger": [
+        {
+          "id": "rain:OH",
+          "value": 1.47,
+          "unit": "inches",
+          "file": "rain/oh.json",
+          "key": "cum, mean",
+          "as_of": "2026-11-27",
+          "sample": "51 gauges",
+          "comparable": "rain:OH",
+          "kind": "rain"
+        },
+        {
+          "id": "rain:OH:normal",
+          "value": 0.66,
+          "unit": "inches",
+          "file": "rain/oh.json",
+          "key": "cum normal, mean",
+          "as_of": "2026-11-27",
+          "sample": "1991-2020",
+          "comparable": "rain:OH",
+          "kind": "rain"
+        }
+      ],
+      "withheld": []
+    },
+    "weather_line": {
+      "text": "Rain in the week to Nov. 27: an average of 0.70 inch across 537 county gauges in 12 farm states; the 1991-2020 average for the same week is 0.48 inch; Indiana was wettest at an average of 1.47 inch (NOAA).",
+      "as_of": "2026-11-27",
+      "sample": 537
+    },
+    "first_published_at": "2026-11-29T12:11:56.642002+00:00"
+  },
+  "printed": [
+    {
+      "kind": "weather",
+      "key": "national",
+      "value": "2026-11-27",
+      "text": "Rain in the week to Nov. 27: an average of 0.70 inch across 537 county gauges in 12 farm states; the 1991-2020 average for the same week is 0.48 inch; Indiana was wettest at an average of 1.47 inch (NOAA)."
+    },
+    {
+      "kind": "rain_records",
+      "key": "us",
+      "value": [
+        11,
+        14,
+        "Jefferson County, AR, 1891, driest"
+      ],
+      "text": "Rain records: 11 counties are at the wettest year to date in their station's record and 14 at the driest. The longest of those records, Jefferson County, AR, goes back to 1891 (driest)."
+    },
+    {
+      "kind": "rain_rank",
+      "key": "IL:17183",
+      "value": "wettest:1"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "IN:18099",
+      "value": "wettest:2"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "ME:23031",
+      "value": "driest:2"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "MI:26007",
+      "value": "wettest:3"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "MT:30101",
+      "value": "wettest:3"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "OH:39127",
+      "value": "wettest:2"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "OR:41019",
+      "value": "driest:3"
+    },
+    {
+      "kind": "rain_rank",
+      "key": "UT:49037",
+      "value": "wettest:3"
+    }
+  ],
+  "rain_lines": {
+    "as_of": "2026-11-27",
+    "other": {
+      "2026-11-17": [
+        "AZ:04001",
+        "CO:08065",
+        "ID:16057",
+        "IL:17141",
+        "KY:21161",
+        "MS:28021",
+        "NV:32021",
+        "OH:39063",
+        "TX:48293"
+      ],
+      "2026-11-18": [
+        "CO:08079",
+        "ID:16063",
+        "LA:22003",
+        "SD:46095",
+        "VA:51069"
+      ],
+      "2026-11-19": [
+        "CA:06049",
+        "CO:08053",
+        "MD:24019",
+        "MO:29229",
+        "MT:30005",
+        "NJ:34033",
+        "NM:35021",
+        "TX:48089",
+        "WA:53037"
+      ],
+      "2026-11-20": [
+        "GA:13311",
+        "IN:18083",
+        "KS:20055",
+        "LA:22045",
+        "NE:31051",
+        "SC:45063"
+      ],
+      "2026-11-21": [
+        "CO:08021",
+        "IL:17129",
+        "IN:18169",
+        "SD:46125",
+        "UT:49015"
+      ],
+      "2026-11-22": [
+        "AK:02170",
+        "AZ:04009",
+        "IA:19041",
+        "IA:19047",
+        "IA:19109",
+        "KS:20031",
+        "KS:20127",
+        "KS:20135",
+        "KS:20185",
+        "MI:26165",
+        "MN:27007",
+        "MN:27163",
+        "MN:27165",
+        "ND:38059",
+        "NE:31063",
+        "NE:31167",
+        "NM:35035",
+        "OK:40135",
+        "SD:46031",
+        "SD:46119",
+        "SD:46137",
+        "TN:47181",
+        "VA:51117",
+        "WA:53013",
+        "WA:53059"
+      ],
+      "2026-11-23": [
+        "AL:01081",
+        "AR:05075",
+        "AR:05109",
+        "AR:05141",
+        "FL:12049",
+        "FL:12081",
+        "GA:13067",
+        "GA:13261",
+        "IA:19129",
+        "ID:16053",
+        "ID:16075",
+        "IN:18001",
+        "IN:18051",
+        "KS:20087",
+        "KS:20117",
+        "KS:20187",
+        "LA:22001",
+        "MN:27063",
+        "MN:27085",
+        "MO:29097",
+        "MO:29171",
+        "MT:30019",
+        "NC:37041",
+        "NC:37151",
+        "NC:37195",
+        "NE:31125",
+        "NM:35028",
+        "NY:36069",
+        "PA:42005",
+        "SD:46077",
+        "TN:47133",
+        "TN:47147",
+        "TX:48205",
+        "VA:51730",
+        "WI:55033"
+      ],
+      "2026-11-24": [
+        "AK:02068",
+        "AR:05069",
+        "AR:05149",
+        "CO:08001",
+        "FL:12067",
+        "IA:19075",
+        "IA:19077",
+        "ID:16039",
+        "IL:17021",
+        "IL:17195",
+        "IN:18077",
+        "IN:18105",
+        "IN:18177",
+        "IN:18183",
+        "KS:20021",
+        "LA:22077",
+        "MA:25023",
+        "ME:23011",
+        "MI:26031",
+        "MN:27073",
+        "MN:27161",
+        "MT:30003",
+        "NC:37013",
+        "NC:37033",
+        "NC:37107",
+        "NC:37187",
+        "ND:38083",
+        "NE:31003",
+        "NE:31011",
+        "NE:31019",
+        "NE:31073",
+        "NH:33019",
+        "NV:32029",
+        "OH:39003",
+        "PA:42089",
+        "PA:42109",
+        "SC:45039",
+        "SD:46027",
+        "TN:47033",
+        "TN:47059",
+        "TN:47159",
+        "TN:47171",
+        "TX:48047",
+        "TX:48237",
+        "TX:48295",
+        "TX:48379",
+        "TX:48467",
+        "UT:49033",
+        "UT:49041",
+        "VA:51193",
+        "WA:53005",
+        "WI:55027",
+        "WI:55037",
+        "WY:56003"
+      ],
+      "2026-11-25": [
+        "AL:01103",
+        "AR:05003",
+        "CO:08103",
+        "GA:13147",
+        "IA:19011",
+        "IA:19029",
+        "IA:19119",
+        "ID:16011",
+        "IL:17061",
+        "IL:17075",
+        "IL:17103",
+        "IN:18069",
+        "KS:20003",
+        "KS:20005",
+        "KS:20099",
+        "KS:20111",
+        "KS:20151",
+        "KS:20193",
+        "KY:21077",
+        "LA:22063",
+        "LA:22105",
+        "ME:23019",
+        "MI:26003",
+        "MI:26041",
+        "MI:26079",
+        "MI:26115",
+        "MN:27013",
+        "MN:27123",
+        "MO:29033",
+        "MO:29163",
+        "MO:29185",
+        "MT:30023",
+        "NC:37091",
+        "NE:31005",
+        "NE:31027",
+        "NE:31029",
+        "NE:31035",
+        "NE:31039",
+        "NE:31137",
+        "NE:31159",
+        "NE:31181",
+        "NY:36113",
+        "OH:39047",
+        "OH:39089",
+        "OK:40065",
+        "OK:40097",
+        "OR:41039",
+        "PA:42061",
+        "PA:42103",
+        "SD:46043",
+        "SD:46071",
+        "SD:46073",
+        "SD:46093",
+        "SD:46115",
+        "TN:47025",
+        "TX:48031",
+        "TX:48101",
+        "TX:48181",
+        "TX:48191",
+        "TX:48241",
+        "TX:48265",
+        "TX:48449",
+        "VA:51051",
+        "VA:51101",
+        "VA:51139",
+        "WA:53007",
+        "WI:55005",
+        "WI:55023",
+        "WI:55043",
+        "WI:55049",
+        "WI:55091",
+        "WV:54051",
+        "WY:56019",
+        "WY:56029"
+      ],
+      "2026-11-26": [
+        "AK:02290",
+        "AL:01003",
+        "AR:05023",
+        "AR:05137",
+        "AZ:04025",
+        "CA:06017",
+        "CA:06035",
+        "CA:06061",
+        "CA:06069",
+        "CO:08015",
+        "CO:08017",
+        "CO:08055",
+        "GA:13175",
+        "GA:13185",
+        "GA:13207",
+        "GA:13235",
+        "GA:13251",
+        "GA:13271",
+        "GA:13275",
+        "IA:19039",
+        "IA:19141",
+        "IA:19181",
+        "IL:17023",
+        "IL:17027",
+        "IL:17029",
+        "IL:17039",
+        "IL:17079",
+        "IL:17105",
+        "IL:17115",
+        "IL:17135",
+        "IN:18121",
+        "KS:20009",
+        "KS:20027",
+        "KS:20069",
+        "KS:20115",
+        "KY:21099",
+        "MD:24015",
+        "MD:24043",
+        "MI:26023",
+        "MI:26069",
+        "MN:27021",
+        "MN:27067",
+        "MN:27105",
+        "MN:27147",
+        "MO:29025",
+        "MO:29043",
+        "MO:29131",
+        "MS:28011",
+        "MS:28079",
+        "MS:28099",
+        "MT:30035",
+        "MT:30051",
+        "NC:37001",
+        "NC:37009",
+        "NC:37071",
+        "NC:37097",
+        "NC:37117",
+        "NC:37149",
+        "NC:37193",
+        "ND:38033",
+        "ND:38055",
+        "NE:31031",
+        "NE:31065",
+        "NE:31131",
+        "NM:35055",
+        "OH:39009",
+        "OH:39103",
+        "OH:39137",
+        "OK:40049",
+        "OK:40103",
+        "OK:40113",
+        "OR:41051",
+        "PA:42033",
+        "PA:42041",
+        "SC:45009",
+        "SD:46021",
+        "TN:47115",
+        "TN:47145",
+        "TN:47149",
+        "TX:48155",
+        "TX:48359",
+        "TX:48445",
+        "TX:48465",
+        "TX:48487",
+        "UT:49035",
+        "VA:51700",
+        "VA:51740",
+        "VA:51800",
+        "WI:55007",
+        "WI:55039",
+        "WI:55069",
+        "WI:55081",
+        "WI:55093"
+      ]
+    }
+  }
+}
