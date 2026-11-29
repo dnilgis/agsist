@@ -50,6 +50,8 @@
 
   /* ethanol plants post corn bids like an elevator; the card says how many of its count are plants it can tell by the operator's name, so "at least" */
   var ETH = /\b(poet|verbio|ethanol|lincolnway energy|green plains|big river|absolute energy|homeland energy|little sioux corn|siouxland energy|southwest iowa renewable|al-corn|granite falls energy|golden grain|cardinal|glacial lakes|heron lake|highwater|chippewa valley|lake area corn|dakota ethanol|western plains|husker ag|amaizing|iroquois bio|adkins energy|patriot renewable|illinois river energy|lincolnland agri-energy|east kansas agri-energy|red trail|ringneck energy|guardian energy|bushmills|show me ethanol|marquis|badger state|united wisconsin grain|ace ethanol|golden triangle energy|mid-missouri energy|nugen energy|one earth energy|red river energy|sandhills renewable energy)\b/i;
+  /* "at least 1 is an ethanol plant", "at least 5 are ethanol plants" */
+  function ethWords(n) { return 'at least ' + n + (n === 1 ? ' is an ethanol plant' : ' are ethanol plants'); }
   function PXs() { return root.AgPxStamp || (typeof require === 'function' ? require('./price-local.js') : null); }
   function AGE() { return root.AgBidAge || (typeof require === 'function' ? require('./bid-age.js') : null); }
 
@@ -517,7 +519,7 @@
   var api = { ct: ct, ctIso: ctIso, when: when, md: md, dayName: dayName, fnv: fnv, miles: miles, placeName: placeName, futMonth: futMonth,
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
-    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
+    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
     landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
@@ -758,7 +760,7 @@
         if (!c || !c.best) { cardFail('bids', noBid(b, 'corn', p).card, 'No bids'); return; }
         gw('bids');
         card('bids', { k: placeK('Corn bids around', p), v: comma(c.n), u: c.n === 1 ? 'elevator' : 'elevators', n: c.n, f: comma,
-          s: (c.eth ? 'Within 50 mi: <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>, at least ' + c.eth + ' are ethanol plants. Gold is best.' : 'Corn bids within 50 mi range <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>. Gold is the best bid.'),
+          s: (c.eth ? 'Within 50 mi: <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>, ' + ethWords(c.eth) + '. Gold is best.' : 'Corn bids within 50 mi range <b>' + px(c.lo) + '</b> to <b>' + px(c.hi) + '</b>. Gold is the best bid.'),
           g: bidsMap(c, p.lat, p.lon, 140), src: 'Elevator boards, read ' + when(b.generated), href: '/cash-bids' });
       }).catch(function () { cardFail('bids', 'Could not read the elevator bids just now.'); });
     }
