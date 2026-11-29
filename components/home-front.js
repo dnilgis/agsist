@@ -233,7 +233,10 @@
     if (!Array.isArray(hist) || !on) return null;
     /* an entry of another commodity (bids-prev's 4th field, Nov 20, 2026) is never the day before */
     var p = null, tag = String(row.com || '').toLowerCase().split(/\s+/).filter(Boolean).join(' ');
-    hist.forEach(function (h) { if (h && h[0] < on && num(h[1]) && (h.length < 4 || row.com == null || h[3] === tag)) p = h; });
+    /* a board is recorded every weekday, a market holiday too (Thanksgiving's boards repeat Wednesday's), but a holiday is no day of
+       bids: the change is against the last trading day's, and says that day */
+    var PX = PXs();
+    hist.forEach(function (h) { if (h && h[0] < on && num(h[1]) && (!PX || PX.isTradingDay(h[0])) && (h.length < 4 || row.com == null || h[3] === tag)) p = h; });
     if (!p) return null;
     return { c: Math.round((row.cash - p[1]) * 400) / 4, since: p[0], gap: p[0] < prevTrading(on) };
   }
@@ -401,6 +404,13 @@
     return { v: r.ppa, s: s, ctx: ctx, src: src, href: r.url, st: pick.st };
   }
   /* ARC/PLC: when enrollment closes, from the file's own year record, said "closes" until the day has passed and "closed" after */
+  /* the estimate's source line: the price is the headline crop's own (from its county record); the USDA report date is corn's, so it
+     goes only on corn. No price on the record: no price printed. */
+  function arcSrc(r, nat) {
+    var t = 'AGSIST estimate';
+    if (r && num(r.price26)) t += ' at USDA’s ' + money(r.price26, 2) + (/^corn$/i.test(r.crop) && nat && nat.usdaDate ? ', ' + nat.usdaDate.replace(/, \d{4}$/, '') : '');
+    return t;
+  }
   function arcClose(close, now) {
     var c = dayNum(close), t = dayNum(ctIso(now == null ? Date.now() : now));
     if (!isFinite(c) || !isFinite(t)) return '';
@@ -496,7 +506,15 @@
     var b = pos(o.best), bl = b[0] > cx;
     h += '<circle class="fp-g-pt is-me" cx="' + b[0].toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="7"></circle>';
     var short = function (r) { var s = r.op.split(/\s+/).slice(0, 2).join(' '); return s.length > 16 ? r.op.split(/\s+/)[0] : s; };
-    h += '<text class="fp-g-t is-me" x="' + (b[0] + (bl ? 11 : -11)).toFixed(1) + '" y="' + (b[1] + 4).toFixed(1) + '" text-anchor="' + (bl ? 'start' : 'end') + '">best, ' + esc(short(o.best)) + '</text>';
+    /* the best's name goes on the side of its dot with room inside the picture; when neither side has it, above the dot, kept inside */
+    var btxt = 'best, ' + short(o.best), bw = btxt.length * 5.6, bx = b[0] + (bl ? 11 : -11), ba = bl ? 'start' : 'end', by = b[1] + 4;
+    var bx0 = ba === 'start' ? bx : bx - bw;
+    if (bx0 < 2 || bx0 + bw > W - 2) {
+      var fx = b[0] + (bl ? -11 : 11), fa = bl ? 'end' : 'start', fx0 = fa === 'start' ? fx : fx - bw;
+      if (fx0 >= 2 && fx0 + bw <= W - 2) { bx = fx; ba = fa; }
+      else { ba = 'middle'; bx = Math.min(W - 2 - bw / 2, Math.max(2 + bw / 2, b[0])); by = b[1] - 11; }
+    }
+    h += '<text class="fp-g-t is-me" x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" text-anchor="' + ba + '">' + esc(btxt) + '</text>';
     if (o.nearest && o.nearest !== o.best && o.nearest.op !== o.best.op) {
       /* the nearest's name goes beside its dot on the side with room, and never over the "you" dot or its word */
       var q = pos(o.nearest), txt = 'nearest, ' + short(o.nearest), tw = txt.length * 5.6;
@@ -520,7 +538,7 @@
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
     futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
-    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
+    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
   root.AgHomeFront = api;
@@ -862,7 +880,7 @@
       /* the headline is this year's expected payment, the one the enrollment deadline is about; last year's is labelled as paid */
       if (r.v26 != null) card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v26, 2), n: r.v26, f: function (x) { return money(x, 2); },
         s: 'Typical farm, per base acre, ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ': 2026 expected ' + r.prog26 + '. 2025: ' + money(r.v, 2) + ' before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''),
-        src: 'AGSIST estimate' + (a[1] && a[1].usda != null ? ' at USDA’s ' + money(a[1].usda, 2) + (a[1].usdaDate ? ', ' + a[1].usdaDate.replace(/, \d{4}$/, '') : '') : ''), href: href + '#your-check' });
+        src: arcSrc(r, a[1]), href: href + '#your-check' });
       else card('arc', { k: 'ARC/PLC · <b>' + esc(p.state) + '</b>', v: money(r.v, 2), n: r.v, f: function (x) { return money(x, 2); },
         s: '2025 paid, a base acre: ' + esc(nm) + ' ' + esc(r.crop.toLowerCase()) + ', ' + r.prog + ', before the 5.7% cut.' + (cl ? ' ' + esc(cl) : ''), src: 'FSA, ' + md(r.date), href: href + '#your-check' });
     }) : Promise.reject(new Error('no county'));
