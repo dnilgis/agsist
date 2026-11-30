@@ -1,15 +1,15 @@
 {
- "checked": "2026-11-23",
+ "checked": "2026-11-30",
  "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
  "credit_url": "https://www.schraderauction.com/auctions/recent_auctions",
  "last_run": {
-  "captured": "2026-11-23",
+  "captured": "2026-11-30",
   "dropped_future_date": 0,
-  "dropped_no_county": 1,
+  "dropped_no_county": 0,
   "dropped_not_farmland": 1,
   "kept": 6,
   "no_result": 0,
-  "pages": 8
+  "pages": 7
  },
  "records": [
   {
@@ -8466,6 +8466,36 @@
     }
    ],
    "url": "https://www.schraderauction.com/auctions/9563"
+  },
+  {
+   "auction_id": "9670",
+   "county": "Allen",
+   "county_fips": "18003",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-11-24",
+   "headline_acres": 150,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 3025000,
+   "tracts": [
+    {
+     "per_acre": 20625,
+     "sold": 1650000,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 19098,
+     "sold": 1270000,
+     "tracts": "2-5"
+    },
+    {
+     "per_acre": 30000,
+     "sold": 105000,
+     "tracts": "6"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9670"
   }
  ],
  "source": "schrader"
