@@ -1,13 +1,16 @@
 /* grain-move.js: "Grain movement" on /cash-bids/<state>/, loaded when the reader asks for it.
    The numbers live in /data/transport/state/<ST>.json (written weekly by the transport job). The file holds every
    figure, week, sample size and the claim sentence; this script only lays them out and formats dates and numbers.
-   Each block is judged on its own week: one whose week is more than 14 days old is held back with a plain note, and
-   one the weekly job could not refresh says since when it has not been read. The sections sit side by side; no
+   Each block is judged on its own week: one whose week is too old (over 14 days for barge and basis, over 28 for the
+   railcar tables, which post about two weeks late) is held back with a plain note, and one the weekly job could not
+   refresh says when it was last read. The sections sit side by side; no
    sentence links them and none says one moved the other. A missing file prints a plain note. */
 (function () {
   'use strict';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var STALE_DAYS = 14;
+  /* days a week may be old before its block is held back: the railcar tables post about two weeks after the week
+     ends (orders 14 days, carloads 13), so they get that lag plus a week; barge and basis post within days */
+  var STALE_DAYS = 14, STALE_RAIL_DAYS = 28;
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -24,14 +27,14 @@
     if (window.AG && AG.px && AG.px.basis) return AG.px.basis(c);
     return c === 0 ? 'even' : (c > 0 ? '+' : '−') + Math.abs(c) + '¢';
   }
-  function stale(week) { return age(week) > STALE_DAYS; }
+  function stale(week, limit) { return age(week) > (limit || STALE_DAYS); }
   function held(title, week) {
     return '<h3>' + title + '</h3><p class="cbt-sub">The latest week we have is ' + day(week, true)
       + ', too old to show. It is held back until the next weekly read.</p>';
   }
   function carried(b) {
     return b && b.not_read_since
-      ? '<p class="cbt-sub"><b>Not read since ' + day(b.not_read_since, true) + '.</b> The last read is shown, with the week it describes.</p>'
+      ? '<p class="cbt-sub"><b>Last read ' + day(b.not_read_since, true) + '.</b> It could not be refreshed since; the week it describes is shown.</p>'
       : '';
   }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
@@ -43,7 +46,7 @@
 
   function railOrders(o, name) {
     var title = 'Railcars: manifest (single-car) grain car orders in ' + esc(name);
-    if (stale(o.week)) return held(title, o.week);
+    if (stale(o.week, STALE_RAIL_DAYS)) return held(title, o.week);
     var h = '<h3>' + title + '</h3>' + carried(o);
     var who = o.railroads && o.railroads.length ? o.railroads.join(', ') : 'no railroad';
     h += '<p class="cbt-sub">Week ending ' + day(o.week, true) + (o.published ? ', filed ' + day(o.published) : '')
@@ -66,7 +69,7 @@
   }
   function carloads(c) {
     var title = 'Railcars: grain carloads, whole country';
-    if (stale(c.week)) return held(title, c.week);
+    if (stale(c.week, STALE_RAIL_DAYS)) return held(title, c.week);
     var h = '<h3>' + title + '</h3>' + carried(c);
     h += '<p class="cbt-sub">Week ending ' + day(c.week, true) + ': <b>' + num(c.value) + '</b> cars loaded with grain. '
       + 'This table has no state, so it is the U.S. total for the big railroads, not this state.</p>';
