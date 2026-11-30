@@ -131,6 +131,11 @@
   "listed": "2026-11-26T08:35",
   "size": 19600
  },
+ "2026_ADMLivestockLrp_Daily_20261128.zip": {
+  "first_seen": "2026-11-30T19:09:19Z",
+  "listed": "2026-11-28T12:48",
+  "size": 51511
+ },
  "2027_ADMLivestockLrp_Daily_20261015.zip": {
   "first_seen": "2026-10-15T20:07:59Z",
   "listed": "2026-10-15T14:29",
@@ -339,6 +344,12 @@
   "listed": "2026-11-27T14:24",
   "lm": "2026-11-27T20:24:18Z",
   "size": 1458433
+ },
+ "2027_ADMLivestockLrp_Daily_20261128.zip": {
+  "first_seen": "2026-11-30T19:09:19Z",
+  "listed": "2026-11-28T12:48",
+  "lm": "2026-11-28T18:48:40Z",
+  "size": 14349
  }
 },
 "checks":[
@@ -593,5 +604,6 @@
 {"head_size":6704,"listed":"2026-11-26T08:35","lm":"2026-11-26T14:35:32Z","new":0,"newest":"2027_ADMLivestockLrp_Daily_20261126.zip","size":6704,"t":"2026-11-27T19:57:17Z"},
 {"head_size":6704,"listed":"2026-11-26T08:35","lm":"2026-11-26T14:35:32Z","new":0,"newest":"2027_ADMLivestockLrp_Daily_20261126.zip","size":6704,"t":"2026-11-27T20:09:17Z"},
 {"head_size":1458433,"listed":"2026-11-27T14:24","lm":"2026-11-27T20:24:18Z","names":["2027_ADMLivestockLrp_Daily_20261127.zip"],"new":1,"newest":"2027_ADMLivestockLrp_Daily_20261127.zip","size":1458433,"t":"2026-11-27T20:24:31Z"},
-{"head_size":1458433,"listed":"2026-11-27T14:24","lm":"2026-11-27T20:24:18Z","new":0,"newest":"2027_ADMLivestockLrp_Daily_20261127.zip","size":1458433,"t":"2026-11-28T15:09:13Z"}
+{"head_size":1458433,"listed":"2026-11-27T14:24","lm":"2026-11-27T20:24:18Z","new":0,"newest":"2027_ADMLivestockLrp_Daily_20261127.zip","size":1458433,"t":"2026-11-28T15:09:13Z"},
+{"head_size":14349,"listed":"2026-11-28T12:48","lm":"2026-11-28T18:48:40Z","names":["2026_ADMLivestockLrp_Daily_20261128.zip","2027_ADMLivestockLrp_Daily_20261128.zip"],"new":2,"newest":"2027_ADMLivestockLrp_Daily_20261128.zip","size":14349,"t":"2026-11-30T19:09:19Z"}
 ]}
