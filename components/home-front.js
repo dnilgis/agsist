@@ -664,6 +664,7 @@
 
   /* ---------------- the answer */
   function tile(i, o) {
+    var box = $('fp-t' + i); if (box) box.classList.remove('fp-baked');  /* the baked no-place words give way to the live ones */
     var v = $('fp-t' + i + '-v');
     v.innerHTML = '<span class="fp-n">' + o.v + '</span>' + (o.u ? '<span class="fp-u">' + esc(o.u) + '</span>' : '');
     var m = $('fp-t' + i + '-m'); m.textContent = o.m || ''; m.className = 'fp-m ' + (o.mc || '');
