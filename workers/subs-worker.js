@@ -3,8 +3,8 @@
  *   and Secrets), the same value the Actions jobs sign links with. Check it:
  *   GET /count?token=... answers "secret": true or false (never the value).
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
- * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.subs.toml on
- *   every push to main that touches this file. No more pasting into the dashboard.
+ * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
+ *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
  * v5.74 (2026-11-30): A KEPT SIGNUP IS STAMPED ON THE WORKER'S CLOCK. components/outbox.js now sends queued_age_ms (how long
  *   ago the reader signed up, by the reader's own clock) beside queued_at; the Worker takes now minus that age as the
  *   time of the signup, so a reader's clock that is hours off no longer lets a stale retry through or drops a fresh
