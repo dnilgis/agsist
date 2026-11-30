@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28T02:48:53Z",
- "as_of": "2026-11-27",
+ "updated": "2026-11-30T14:40:28Z",
+ "as_of": "2026-11-30",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": {
   "breaker": "Breaker 75-80%",
@@ -18,16 +18,16 @@
   "class": "boner",
   "dressing": "Average",
   "window_days": 14,
-  "from": "2026-11-14",
-  "to": "2026-11-27",
-  "barns": 71,
+  "from": "2026-11-17",
+  "to": "2026-11-30",
+  "barns": 67,
   "min_barns": 3,
-  "median_cwt": 120.0,
+  "median_cwt": 119.89,
   "low_cwt": 103.84,
   "high_cwt": 149.54,
   "median_per_head": 1510.01,
-  "median_wt": 1251,
-  "head": 1515,
+  "median_wt": 1253,
+  "head": 1468,
   "states": [
    "AR",
    "CO",
@@ -46,14 +46,13 @@
    "WA",
    "WY"
   ],
-  "first_sale": "2026-11-16",
-  "last_sale": "2026-11-25",
+  "first_sale": "2026-11-17",
+  "last_sale": "2026-11-28",
   "barn_ids": [
    "ada-ok",
    "albany-ky",
    "apache-ok",
    "arcadia-fl",
-   "beaver-ok",
    "belen-nm",
    "billings-blc-mt",
    "billings-mt",
@@ -66,11 +65,9 @@
    "clovis-nm",
    "cuba-mo",
    "dalhart-tx",
-   "el-reno-ok",
    "exeter-mo",
    "farmington-mo",
    "flemingsburg-ky",
-   "giddings-tx",
    "glasgow-ky",
    "guthrie-ky",
    "harned-ky",
@@ -91,9 +88,7 @@
    "mount-sterling-ky",
    "new-cambria-mo",
    "okc-ok",
-   "okeechobee-fl",
    "osceola-mo",
-   "owensboro-ky",
    "owenton-ky",
    "paris-ky",
    "phillipsburg-mo",
@@ -118,6 +113,7 @@
    "unionville-mo",
    "upton-ky",
    "vienna-mo",
+   "west-plains-mo",
    "windsor-mo",
    "woodward-ok"
   ]
@@ -315,9 +311,9 @@
    "slug": "2053",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2053",
    "status": {
-    "ok": false,
-    "note": "2053: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -598,9 +594,9 @@
    "slug": "2052",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2052",
    "status": {
-    "ok": false,
-    "note": "2052: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -1061,9 +1057,9 @@
    "slug": "3090",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3090",
    "status": {
-    "ok": false,
-    "note": "1906: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 3090: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -1477,8 +1473,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1901",
    "status": {
     "ok": true,
-    "note": "report 2026-11-17 older than 2026-11-24 held",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -1681,9 +1677,9 @@
    "slug": "1903",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1903",
    "status": {
-    "ok": false,
-    "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -1806,9 +1802,9 @@
    "slug": "1422",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1422",
    "status": {
-    "ok": false,
-    "note": "1609: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1422: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -1953,9 +1949,9 @@
    "slug": "1608",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1608",
    "status": {
-    "ok": false,
-    "note": "1419: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1608: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -2276,9 +2272,9 @@
    "slug": "2528",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2528",
    "status": {
-    "ok": false,
-    "note": "2528: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -2290,8 +2286,8 @@
    "id": "greenville-il",
    "status": {
     "ok": false,
-    "note": "2046: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2043: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "no slaughter cow table in this run's reports",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -2768,9 +2764,9 @@
    "slug": "1970",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1970",
    "status": {
-    "ok": false,
-    "note": "1970: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -3016,9 +3012,9 @@
    "slug": "3415",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3415",
    "status": {
-    "ok": false,
-    "note": "3415: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -3251,7 +3247,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -3282,12 +3278,12 @@
        },
        {
         "dressing": "Average Return to Feed",
-        "head": 109,
-        "avg_wt": 1036,
-        "cwt": 199.86,
-        "per_head": 2070.55,
+        "head": 95,
+        "avg_wt": 1060,
+        "cwt": 188.48,
+        "per_head": 1997.89,
         "lo": 140.0,
-        "hi": 304.0,
+        "hi": 252.0,
         "rows": 1
        },
        {
@@ -3494,7 +3490,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -3506,8 +3502,8 @@
    "id": "salina-ks",
    "status": {
     "ok": false,
-    "note": "1893: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1892: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1894: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "no slaughter cow table in this run's reports",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -3768,9 +3764,9 @@
    "slug": "2189",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2189",
    "status": {
-    "ok": false,
-    "note": "2189: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -3981,9 +3977,9 @@
    "slug": "2213",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2213",
    "status": {
-    "ok": false,
-    "note": "2213: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -4108,9 +4104,9 @@
    "slug": "2188",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2188",
    "status": {
-    "ok": false,
-    "note": "2188: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -4331,9 +4327,9 @@
    "slug": "2192",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2192",
    "status": {
-    "ok": false,
-    "note": "2192: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2212: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -4562,9 +4558,9 @@
    "slug": "2195",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2195",
    "status": {
-    "ok": false,
-    "note": "2195: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -4815,9 +4811,9 @@
    "slug": "2198",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2198",
    "status": {
-    "ok": false,
-    "note": "2198: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2229: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -5084,9 +5080,9 @@
    "slug": "2206",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2206",
    "status": {
-    "ok": false,
-    "note": "2206: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -5337,9 +5333,9 @@
    "slug": "2207",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2207",
    "status": {
-    "ok": false,
-    "note": "2207: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -5442,9 +5438,9 @@
    "slug": "2200",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2200",
    "status": {
-    "ok": false,
-    "note": "2200: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -5755,9 +5751,9 @@
    "slug": "2196",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2196",
    "status": {
-    "ok": false,
-    "note": "2196: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2221: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -5768,9 +5764,9 @@
    "lon": -84.5,
    "id": "lexington-ky",
    "status": {
-    "ok": false,
-    "note": "2129: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2128: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2127: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    },
    "sales": [
     {
@@ -6221,9 +6217,9 @@
    "slug": "2202",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2202",
    "status": {
-    "ok": false,
-    "note": "2202: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -6514,9 +6510,9 @@
    "slug": "2201",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2201",
    "status": {
-    "ok": false,
-    "note": "2201: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -6757,9 +6753,9 @@
    "slug": "2203",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2203",
    "status": {
-    "ok": false,
-    "note": "2203: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -7070,9 +7066,9 @@
    "slug": "2204",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2204",
    "status": {
-    "ok": false,
-    "note": "2204: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 3919: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -7333,9 +7329,9 @@
    "slug": "2210",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2210",
    "status": {
-    "ok": false,
-    "note": "2210: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -7606,9 +7602,9 @@
    "slug": "2208",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2208",
    "status": {
-    "ok": false,
-    "note": "2208: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -7919,9 +7915,9 @@
    "slug": "2199",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2199",
    "status": {
-    "ok": false,
-    "note": "2199: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -7932,6 +7928,124 @@
    "lon": -84.54,
    "id": "somerset-ky",
    "sales": [
+    {
+     "date": "2026-11-28",
+     "receipts": 338,
+     "report": "2194",
+     "url": "https://mymarketnews.ams.usda.gov/viewReport/2194",
+     "pdf": "https://www.ams.usda.gov/mnreports/ams_2194.pdf",
+     "classes": {
+      "breaker": [
+       {
+        "dressing": "High",
+        "head": 4,
+        "avg_wt": 1591,
+        "cwt": 127.94,
+        "per_head": 2035.53,
+        "lo": 125.0,
+        "hi": 135.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 4,
+        "avg_wt": 1386,
+        "cwt": 115.51,
+        "per_head": 1600.97,
+        "lo": 112.0,
+        "hi": 118.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 11,
+        "avg_wt": 1319,
+        "cwt": 128.82,
+        "per_head": 1699.14,
+        "lo": 121.0,
+        "hi": 140.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 1,
+        "avg_wt": 1230,
+        "cwt": 105.0,
+        "per_head": 1291.5,
+        "lo": 105.0,
+        "hi": 105.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 4,
+        "avg_wt": 1258,
+        "cwt": 92.67,
+        "per_head": 1165.79,
+        "lo": 82.0,
+        "hi": 100.0,
+        "rows": 1
+       }
+      ],
+      "lean": [
+       {
+        "dressing": "Average",
+        "head": 1,
+        "avg_wt": 1160,
+        "cwt": 120.0,
+        "per_head": 1392.0,
+        "lo": 120.0,
+        "hi": 120.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 1,
+        "avg_wt": 1105,
+        "cwt": 125.0,
+        "per_head": 1381.25,
+        "lo": 125.0,
+        "hi": 125.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 2,
+        "avg_wt": 1138,
+        "cwt": 102.42,
+        "per_head": 1165.54,
+        "lo": 100.0,
+        "hi": 105.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 10,
+        "avg_wt": 992,
+        "cwt": 84.88,
+        "per_head": 842.01,
+        "lo": 72.0,
+        "hi": 96.0,
+        "rows": 1
+       }
+      ],
+      "bulls": [
+       {
+        "dressing": "Average",
+        "head": 3,
+        "avg_wt": 1603,
+        "cwt": 169.68,
+        "per_head": 2719.97,
+        "lo": 168.0,
+        "hi": 171.0,
+        "rows": 1
+       }
+      ]
+     },
+     "refused": []
+    },
     {
      "date": "2026-11-21",
      "receipts": 789,
@@ -8069,152 +8183,14 @@
       ]
      },
      "refused": []
-    },
-    {
-     "date": "2026-11-14",
-     "receipts": 687,
-     "report": "2194",
-     "url": "https://mymarketnews.ams.usda.gov/viewReport/2194",
-     "pdf": "https://www.ams.usda.gov/mnreports/ams_2194.pdf",
-     "classes": {
-      "breaker": [
-       {
-        "dressing": "Average",
-        "head": 6,
-        "avg_wt": 1683,
-        "cwt": 114.28,
-        "per_head": 1923.33,
-        "lo": 113.0,
-        "hi": 117.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 3,
-        "avg_wt": 1587,
-        "cwt": 127.0,
-        "per_head": 2015.49,
-        "lo": 122.0,
-        "hi": 134.0,
-        "rows": 1
-       }
-      ],
-      "boner": [
-       {
-        "dressing": "Average",
-        "head": 9,
-        "avg_wt": 1309,
-        "cwt": 114.09,
-        "per_head": 1493.44,
-        "lo": 111.0,
-        "hi": 118.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 13,
-        "avg_wt": 1331,
-        "cwt": 126.96,
-        "per_head": 1689.84,
-        "lo": 120.0,
-        "hi": 135.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 5,
-        "avg_wt": 1337,
-        "cwt": 107.06,
-        "per_head": 1431.39,
-        "lo": 103.0,
-        "hi": 110.0,
-        "rows": 1
-       }
-      ],
-      "lean": [
-       {
-        "dressing": "Average",
-        "head": 2,
-        "avg_wt": 1138,
-        "cwt": 113.47,
-        "per_head": 1291.29,
-        "lo": 112.0,
-        "hi": 115.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 3,
-        "avg_wt": 1068,
-        "cwt": 125.03,
-        "per_head": 1335.32,
-        "lo": 123.0,
-        "hi": 128.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 4,
-        "avg_wt": 1046,
-        "cwt": 104.38,
-        "per_head": 1091.81,
-        "lo": 100.0,
-        "hi": 107.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 2,
-        "avg_wt": 1125,
-        "cwt": 89.05,
-        "per_head": 1001.81,
-        "lo": 88.0,
-        "hi": 90.0,
-        "rows": 1
-       }
-      ],
-      "bulls": [
-       {
-        "dressing": "Average",
-        "head": 9,
-        "avg_wt": 1943,
-        "cwt": 166.24,
-        "per_head": 3230.04,
-        "lo": 162.0,
-        "hi": 170.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 1,
-        "avg_wt": 1650,
-        "cwt": 190.0,
-        "per_head": 3135.0,
-        "lo": 190.0,
-        "hi": 190.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 9,
-        "avg_wt": 1688,
-        "cwt": 153.34,
-        "per_head": 2588.38,
-        "lo": 140.0,
-        "hi": 161.0,
-        "rows": 1
-       }
-      ]
-     },
-     "refused": []
     }
    ],
    "slug": "2194",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2194",
    "status": {
-    "ok": false,
-    "note": "2194: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -8475,9 +8451,9 @@
    "slug": "2209",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2209",
    "status": {
-    "ok": false,
-    "note": "2209: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -8738,9 +8714,9 @@
    "slug": "2190",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2190",
    "status": {
-    "ok": false,
-    "note": "2190: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2191: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -8949,9 +8925,9 @@
    "slug": "2211",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2211",
    "status": {
-    "ok": false,
-    "note": "2211: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -9270,8 +9246,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1810",
    "status": {
     "ok": false,
-    "note": "1810: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "no slaughter cow table in this run's reports",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -9512,9 +9488,9 @@
    "slug": "1811",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1811",
    "status": {
-    "ok": false,
-    "note": "1811: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -9847,9 +9823,9 @@
    "slug": "1797",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1797",
    "status": {
-    "ok": false,
-    "note": "1798: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1797: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1245: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -10110,9 +10086,9 @@
    "slug": "1814",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1814",
    "status": {
-    "ok": false,
-    "note": "1814: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -10334,8 +10310,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3916",
    "status": {
     "ok": false,
-    "note": "3916: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "no slaughter cow table in this run's reports",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -10596,9 +10572,9 @@
    "slug": "1812",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1812",
    "status": {
-    "ok": false,
-    "note": "1812: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -10770,8 +10746,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1254",
    "status": {
     "ok": false,
-    "note": "1254: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "no slaughter cow table in this run's reports",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -11042,9 +11018,9 @@
    "slug": "3484",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3484",
    "status": {
-    "ok": false,
-    "note": "3484: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -11369,9 +11345,9 @@
    "slug": "1819",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1819",
    "status": {
-    "ok": false,
-    "note": "1800: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1819: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -11592,9 +11568,9 @@
    "slug": "1815",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1815",
    "status": {
-    "ok": false,
-    "note": "1815: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -11929,9 +11905,9 @@
    "slug": "1813",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1813",
    "status": {
-    "ok": false,
-    "note": "1813: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -12110,9 +12086,9 @@
    "slug": "1248",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1248",
    "status": {
-    "ok": false,
-    "note": "1248: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -12373,9 +12349,9 @@
    "slug": "3917",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3917",
    "status": {
-    "ok": false,
-    "note": "3917: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -12656,9 +12632,9 @@
    "slug": "3654",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3654",
    "status": {
-    "ok": false,
-    "note": "3654: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -12959,9 +12935,9 @@
    "slug": "1788",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1788",
    "status": {
-    "ok": false,
-    "note": "1799: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1788: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1255: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -13232,9 +13208,9 @@
    "slug": "3635",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3635",
    "status": {
-    "ok": false,
-    "note": "3648: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 3635: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -13445,9 +13421,9 @@
    "slug": "1237",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1237",
    "status": {
-    "ok": false,
-    "note": "1237: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -13708,9 +13684,9 @@
    "slug": "1817",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1817",
    "status": {
-    "ok": false,
-    "note": "1817: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -13757,6 +13733,38 @@
         "per_head": 1527.72,
         "lo": 104.0,
         "hi": 112.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 19,
+        "avg_wt": 1146,
+        "cwt": 116.65,
+        "per_head": 1336.81,
+        "lo": 114.0,
+        "hi": 122.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 12,
+        "avg_wt": 1176,
+        "cwt": 126.33,
+        "per_head": 1485.64,
+        "lo": 122.5,
+        "hi": 134.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 8,
+        "avg_wt": 1190,
+        "cwt": 108.02,
+        "per_head": 1285.44,
+        "lo": 100.0,
+        "hi": 110.0,
         "rows": 1
        }
       ],
@@ -13835,12 +13843,7 @@
        }
       ]
      },
-     "refused": [
-      {
-       "class": "boner",
-       "why": "weight range 120-1285 outside (500, 3000): misprint"
-      }
-     ]
+     "refused": []
     },
     {
      "date": "2026-11-18",
@@ -13994,9 +13997,9 @@
    "slug": "1651",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1651",
    "status": {
-    "ok": false,
-    "note": "1651: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1249: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -14237,9 +14240,9 @@
    "slug": "1622",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1622",
    "status": {
-    "ok": false,
-    "note": "1622: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -14693,9 +14696,9 @@
    "slug": "1775",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1775",
    "status": {
-    "ok": false,
-    "note": "1775: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1777: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -15074,9 +15077,9 @@
    "slug": "1774",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1774",
    "status": {
-    "ok": false,
-    "note": "1774: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1776: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -15477,9 +15480,9 @@
    "slug": "1773",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1773",
    "status": {
-    "ok": false,
-    "note": "1773: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -15850,9 +15853,9 @@
    "slug": "1783",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1783",
    "status": {
-    "ok": false,
-    "note": "1783: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -16111,9 +16114,9 @@
    "slug": "1781",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1781",
    "status": {
-    "ok": false,
-    "note": "1781: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -16384,9 +16387,9 @@
    "slug": "1782",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1782",
    "status": {
-    "ok": false,
-    "note": "1782: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -16673,9 +16676,9 @@
    "slug": "1843",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1843",
    "status": {
-    "ok": false,
-    "note": "1843: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1830: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -17036,9 +17039,9 @@
    "slug": "1829",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1829",
    "status": {
-    "ok": false,
-    "note": "1829: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -17384,7 +17387,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -17800,7 +17803,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -18091,9 +18094,9 @@
    "slug": "1827",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1827",
    "status": {
-    "ok": false,
-    "note": "1827: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -18525,8 +18528,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1823",
    "status": {
     "ok": true,
-    "note": "report 2026-11-17 older than 2026-11-24 held",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -18897,9 +18900,9 @@
    "slug": "1832",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1832",
    "status": {
-    "ok": false,
-    "note": "1832: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -19251,8 +19254,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1824",
    "status": {
     "ok": true,
-    "note": "report 2026-11-17 older than 2026-11-24 held",
-    "checked": "2026-11-28T02:48:53Z"
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -19449,9 +19452,9 @@
    "slug": "2071",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2071",
    "status": {
-    "ok": false,
-    "note": "2071: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -19754,7 +19757,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -20135,9 +20138,9 @@
    "slug": "3724",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3724",
    "status": {
-    "ok": false,
-    "note": "3724: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -20380,7 +20383,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -20541,7 +20544,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -20722,7 +20725,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -21071,9 +21074,9 @@
    "slug": "2037",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2037",
    "status": {
-    "ok": false,
-    "note": "2037: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -21368,9 +21371,9 @@
    "slug": "2132",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2132",
    "status": {
-    "ok": false,
-    "note": "2132: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:48:53Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:40:28Z"
    }
   },
   {
@@ -21519,7 +21522,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:48:53Z"
+    "checked": "2026-11-30T14:40:28Z"
    }
   }
  ]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T02:09:50Z",
+ "updated": "2026-11-30T14:39:20Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": [
   300,
@@ -273,9 +273,9 @@
    "slug": "2053",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2053",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -519,9 +519,9 @@
    "slug": "2052",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2052",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -722,9 +722,9 @@
    "slug": "3090",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3090",
    "status": {
-    "ok": false,
-    "note": "1906: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 3090: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -950,8 +950,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1901",
    "status": {
     "ok": true,
-    "note": "report 2026-11-17 older than 2026-11-24 held",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -962,9 +962,9 @@
    "lon": -103.54,
    "id": "la-junta-lc-co",
    "status": {
-    "ok": false,
-    "note": "steers|1 table: a price in the table that is not part of a readable row: '3 37 37 343.00 343.00'",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -1599,9 +1599,9 @@
    "slug": "1900",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1900",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -1746,9 +1746,9 @@
    "slug": "1422",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1422",
    "status": {
-    "ok": false,
-    "note": "1609: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1422: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -1759,9 +1759,9 @@
    "lon": -80.83,
    "id": "okeechobee-fl",
    "status": {
-    "ok": false,
-    "note": "1419: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1608: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -2192,9 +2192,9 @@
    "slug": "2162",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2162",
    "status": {
-    "ok": false,
-    "note": "2162: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2133: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -2377,9 +2377,9 @@
    "slug": "2163",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2163",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -2676,9 +2676,9 @@
    "slug": "2166",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2166",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -3011,9 +3011,9 @@
    "slug": "2160",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2160",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -3382,9 +3382,9 @@
    "slug": "2150",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2150",
    "status": {
-    "ok": false,
-    "note": "2150: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 3468: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -3661,9 +3661,9 @@
    "slug": "2155",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2155",
    "status": {
-    "ok": false,
-    "note": "2155: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2135: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -3924,9 +3924,9 @@
    "slug": "2018",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2018",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -3937,9 +3937,9 @@
    "lon": -93.11,
    "id": "knoxville-ia",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -4538,9 +4538,9 @@
    "slug": "2158",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2158",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -4551,9 +4551,9 @@
    "lon": -93.2,
    "id": "russell-ia",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -5085,9 +5085,9 @@
    "slug": "2157",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2157",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -5438,9 +5438,9 @@
    "slug": "2152",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2152",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -5719,9 +5719,9 @@
    "slug": "2156",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2156",
    "status": {
-    "ok": false,
-    "note": "2156: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2144: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -5931,9 +5931,9 @@
    "slug": "2045",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2045",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -6392,9 +6392,9 @@
    "slug": "2048",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2048",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -6605,8 +6605,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2043",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -6876,9 +6876,9 @@
    "slug": "2044",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2044",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -6890,8 +6890,8 @@
    "id": "rockville-in",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -6925,8 +6925,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1970",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -7241,9 +7241,9 @@
    "slug": "1968",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1968",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -7294,9 +7294,9 @@
    "slug": "3415",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3415",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -7739,7 +7739,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -8182,7 +8182,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -8193,9 +8193,9 @@
    "lon": -97.61,
    "id": "salina-ks",
    "status": {
-    "ok": false,
-    "note": "1892: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1894: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -8815,9 +8815,9 @@
    "slug": "2189",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2189",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -8999,8 +8999,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2213",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -9134,9 +9134,9 @@
    "slug": "2188",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2188",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -9344,9 +9344,9 @@
    "slug": "2192",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2192",
    "status": {
-    "ok": false,
-    "note": "2192: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2212: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -9572,9 +9572,9 @@
    "slug": "2195",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2195",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -9809,9 +9809,9 @@
    "slug": "2198",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2198",
    "status": {
-    "ok": false,
-    "note": "2198: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2229: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -10055,9 +10055,9 @@
    "slug": "2206",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2206",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -10301,9 +10301,9 @@
    "slug": "2207",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2207",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -10437,9 +10437,9 @@
    "slug": "2200",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2200",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -10674,9 +10674,9 @@
    "slug": "2221",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2221",
    "status": {
-    "ok": false,
-    "note": "2196: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2221: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -10687,9 +10687,9 @@
    "lon": -84.5,
    "id": "lexington-ky",
    "status": {
-    "ok": false,
-    "note": "2128: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2127: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -11103,9 +11103,9 @@
    "slug": "2202",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2202",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -11322,9 +11322,9 @@
    "slug": "2201",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2201",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -11514,9 +11514,9 @@
    "slug": "2203",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2203",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -11769,9 +11769,9 @@
    "slug": "2204",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2204",
    "status": {
-    "ok": false,
-    "note": "2204: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 3919: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -12006,9 +12006,9 @@
    "slug": "2210",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2210",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -12243,9 +12243,9 @@
    "slug": "2208",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2208",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -12323,9 +12323,9 @@
    "slug": "2199",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2199",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -12336,6 +12336,80 @@
    "lon": -84.54,
    "id": "somerset-ky",
    "sales": [
+    {
+     "date": "2026-11-28",
+     "receipts": 338,
+     "classes": {
+      "steers|1-2": {
+       "400": {
+        "head": 1,
+        "avg_wt": 400,
+        "cwt": 430.0,
+        "per_head": 1720.0,
+        "lo": 430.0,
+        "hi": 430.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 1,
+        "avg_wt": 610,
+        "cwt": 350.0,
+        "per_head": 2135.0,
+        "lo": 350.0,
+        "hi": 350.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 5,
+        "avg_wt": 346,
+        "cwt": 390.85,
+        "per_head": 1353.89,
+        "lo": 365.0,
+        "hi": 400.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 8,
+        "avg_wt": 448,
+        "cwt": 352.96,
+        "per_head": 1581.24,
+        "lo": 343.0,
+        "hi": 368.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 4,
+        "avg_wt": 526,
+        "cwt": 340.05,
+        "per_head": 1788.66,
+        "lo": 338.0,
+        "hi": 342.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 8,
+        "avg_wt": 630,
+        "cwt": 316.18,
+        "per_head": 1993.54,
+        "lo": 300.0,
+        "hi": 320.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 4,
+        "avg_wt": 891,
+        "cwt": 285.0,
+        "per_head": 2539.35,
+        "lo": 285.0,
+        "hi": 285.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 218
+    },
     {
      "date": "2026-11-21",
      "receipts": 789,
@@ -12454,124 +12528,14 @@
       }
      },
      "noted_head": 264
-    },
-    {
-     "date": "2026-11-14",
-     "receipts": 687,
-     "classes": {
-      "steers|1-2": {
-       "400": {
-        "head": 7,
-        "avg_wt": 437,
-        "cwt": 412.57,
-        "per_head": 1803.53,
-        "lo": 405.0,
-        "hi": 422.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 5,
-        "avg_wt": 563,
-        "cwt": 354.68,
-        "per_head": 1996.86,
-        "lo": 340.0,
-        "hi": 364.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 6,
-        "avg_wt": 672,
-        "cwt": 331.74,
-        "per_head": 2230.93,
-        "lo": 320.0,
-        "hi": 340.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 11,
-        "avg_wt": 769,
-        "cwt": 328.11,
-        "per_head": 2522.84,
-        "lo": 300.0,
-        "hi": 332.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 3,
-        "avg_wt": 848,
-        "cwt": 303.24,
-        "per_head": 2572.5,
-        "lo": 300.0,
-        "hi": 310.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 3,
-        "avg_wt": 375,
-        "cwt": 394.38,
-        "per_head": 1478.92,
-        "lo": 375.0,
-        "hi": 410.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 18,
-        "avg_wt": 466,
-        "cwt": 348.66,
-        "per_head": 1623.96,
-        "lo": 340.0,
-        "hi": 365.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 9,
-        "avg_wt": 543,
-        "cwt": 327.45,
-        "per_head": 1777.68,
-        "lo": 310.0,
-        "hi": 340.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 6,
-        "avg_wt": 644,
-        "cwt": 291.06,
-        "per_head": 1874.42,
-        "lo": 282.5,
-        "hi": 312.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 9,
-        "avg_wt": 738,
-        "cwt": 270.0,
-        "per_head": 1992.6,
-        "lo": 270.0,
-        "hi": 270.0,
-        "rows": 1
-       },
-       "800": {
-        "head": 1,
-        "avg_wt": 850,
-        "cwt": 257.0,
-        "per_head": 2184.5,
-        "lo": 257.0,
-        "hi": 257.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 236
     }
    ],
    "slug": "2194",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2194",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -12824,9 +12788,9 @@
    "slug": "2209",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2209",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -13070,9 +13034,9 @@
    "slug": "2190",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2190",
    "status": {
-    "ok": false,
-    "note": "2190: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2191: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -13289,9 +13253,9 @@
    "slug": "2211",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2211",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -13587,8 +13551,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1810",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -13984,9 +13948,9 @@
    "slug": "1811",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1811",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -14463,9 +14427,9 @@
    "slug": "1245",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1245",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -14843,9 +14807,9 @@
    "slug": "1814",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1814",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -15277,9 +15241,9 @@
    "slug": "3916",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3916",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -15666,9 +15630,9 @@
    "slug": "1812",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1812",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -15679,6 +15643,156 @@
    "lon": -92.95,
    "id": "green-city-mo",
    "sales": [
+    {
+     "date": "2026-11-27",
+     "receipts": 2215,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 31,
+        "avg_wt": 362,
+        "cwt": 589.0,
+        "per_head": 2132.18,
+        "lo": 589.0,
+        "hi": 589.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 114,
+        "avg_wt": 474,
+        "cwt": 483.19,
+        "per_head": 2290.33,
+        "lo": 465.0,
+        "hi": 532.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 573,
+        "avg_wt": 543,
+        "cwt": 449.04,
+        "per_head": 2437.31,
+        "lo": 420.0,
+        "hi": 469.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 246,
+        "avg_wt": 632,
+        "cwt": 408.4,
+        "per_head": 2579.41,
+        "lo": 354.0,
+        "hi": 431.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 22,
+        "avg_wt": 740,
+        "cwt": 352.76,
+        "per_head": 2608.82,
+        "lo": 351.0,
+        "hi": 356.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 4,
+        "avg_wt": 387,
+        "cwt": 517.5,
+        "per_head": 2002.73,
+        "lo": 517.5,
+        "hi": 517.5,
+        "rows": 1
+       },
+       "400": {
+        "head": 17,
+        "avg_wt": 465,
+        "cwt": 435.41,
+        "per_head": 2022.6,
+        "lo": 425.0,
+        "hi": 445.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 8,
+        "avg_wt": 578,
+        "cwt": 410.0,
+        "per_head": 2369.8,
+        "lo": 410.0,
+        "hi": 410.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 120,
+        "avg_wt": 649,
+        "cwt": 380.34,
+        "per_head": 2469.53,
+        "lo": 336.0,
+        "hi": 387.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 51,
+        "avg_wt": 374,
+        "cwt": 470.05,
+        "per_head": 1757.99,
+        "lo": 460.0,
+        "hi": 472.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 248,
+        "avg_wt": 455,
+        "cwt": 451.43,
+        "per_head": 2053.82,
+        "lo": 420.0,
+        "hi": 495.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 176,
+        "avg_wt": 541,
+        "cwt": 408.99,
+        "per_head": 2211.1,
+        "lo": 370.0,
+        "hi": 427.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 41,
+        "avg_wt": 635,
+        "cwt": 370.3,
+        "per_head": 2351.66,
+        "lo": 339.0,
+        "hi": 406.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "400": {
+        "head": 8,
+        "avg_wt": 477,
+        "cwt": 411.37,
+        "per_head": 1962.23,
+        "lo": 402.5,
+        "hi": 420.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 48,
+        "avg_wt": 556,
+        "cwt": 378.26,
+        "per_head": 2104.36,
+        "lo": 365.0,
+        "hi": 391.0,
+        "rows": 2
+       }
+      }
+     },
+     "noted_head": 201
+    },
     {
      "date": "2026-11-24",
      "receipts": 1540,
@@ -15837,128 +15951,14 @@
       }
      },
      "noted_head": 9
-    },
-    {
-     "date": "2026-11-11",
-     "receipts": 312,
-     "classes": {
-      "steers|1": {
-       "400": {
-        "head": 24,
-        "avg_wt": 453,
-        "cwt": 457.17,
-        "per_head": 2070.96,
-        "lo": 432.5,
-        "hi": 465.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 34,
-        "avg_wt": 547,
-        "cwt": 448.61,
-        "per_head": 2453.12,
-        "lo": 417.5,
-        "hi": 460.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 24,
-        "avg_wt": 626,
-        "cwt": 413.02,
-        "per_head": 2584.65,
-        "lo": 362.0,
-        "hi": 437.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 3,
-        "avg_wt": 362,
-        "cwt": 430.0,
-        "per_head": 1556.6,
-        "lo": 430.0,
-        "hi": 430.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 3,
-        "avg_wt": 663,
-        "cwt": 380.0,
-        "per_head": 2519.4,
-        "lo": 380.0,
-        "hi": 380.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "400": {
-        "head": 40,
-        "avg_wt": 435,
-        "cwt": 445.42,
-        "per_head": 1937.57,
-        "lo": 417.5,
-        "hi": 465.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 42,
-        "avg_wt": 527,
-        "cwt": 411.2,
-        "per_head": 2165.09,
-        "lo": 388.0,
-        "hi": 422.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 20,
-        "avg_wt": 631,
-        "cwt": 380.55,
-        "per_head": 2401.27,
-        "lo": 372.5,
-        "hi": 385.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 3,
-        "avg_wt": 377,
-        "cwt": 407.5,
-        "per_head": 1536.27,
-        "lo": 407.5,
-        "hi": 407.5,
-        "rows": 1
-       },
-       "400": {
-        "head": 3,
-        "avg_wt": 470,
-        "cwt": 435.0,
-        "per_head": 2044.5,
-        "lo": 435.0,
-        "hi": 435.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 6,
-        "avg_wt": 543,
-        "cwt": 370.0,
-        "per_head": 2009.1,
-        "lo": 370.0,
-        "hi": 370.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 21
     }
    ],
    "slug": "1254",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1254",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -16291,9 +16291,9 @@
    "slug": "3484",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3484",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -16680,9 +16680,9 @@
    "slug": "1819",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1819",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -17015,9 +17015,9 @@
    "slug": "1815",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1815",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -17359,9 +17359,9 @@
    "slug": "1813",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1813",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -17667,9 +17667,9 @@
    "slug": "1248",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1248",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -18074,9 +18074,9 @@
    "slug": "3917",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3917",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -18317,9 +18317,9 @@
    "slug": "1816",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1816",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -18742,9 +18742,9 @@
    "slug": "3654",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3654",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -18755,9 +18755,9 @@
    "lon": -93.29,
    "id": "springfield-mo",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -19457,9 +19457,9 @@
    "slug": "3635",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3635",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -19792,9 +19792,9 @@
    "slug": "1237",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1237",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -20181,9 +20181,9 @@
    "slug": "1817",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1817",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -20194,9 +20194,9 @@
    "lon": -91.85,
    "id": "west-plains-mo",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -21031,9 +21031,9 @@
    "slug": "1622",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1622",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -21141,9 +21141,9 @@
    "slug": "1775",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1775",
    "status": {
-    "ok": false,
-    "note": "1775: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1777: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -21154,9 +21154,9 @@
    "lon": -108.5,
    "id": "billings-mt",
    "status": {
-    "ok": false,
-    "note": "1774: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1776: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -21294,9 +21294,9 @@
    "lon": -105.84,
    "id": "miles-city-mt",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -21405,9 +21405,9 @@
    "lon": -102.79,
    "id": "dickinson-nd",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -21794,9 +21794,9 @@
    "lon": -100.89,
    "id": "mandan-nd",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -22487,9 +22487,9 @@
    "slug": "2098",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2098",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -22813,9 +22813,9 @@
    "slug": "1852",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1852",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -22826,11 +22826,215 @@
    "lon": -99.13,
    "id": "burwell-ne",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
+    {
+     "date": "2026-11-27",
+     "receipts": 3460,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 7,
+        "avg_wt": 345,
+        "cwt": 575.0,
+        "per_head": 1983.75,
+        "lo": 575.0,
+        "hi": 575.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 100,
+        "avg_wt": 478,
+        "cwt": 518.21,
+        "per_head": 2476.55,
+        "lo": 492.5,
+        "hi": 560.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 325,
+        "avg_wt": 550,
+        "cwt": 471.43,
+        "per_head": 2594.41,
+        "lo": 443.0,
+        "hi": 515.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 425,
+        "avg_wt": 656,
+        "cwt": 402.58,
+        "per_head": 2640.06,
+        "lo": 380.0,
+        "hi": 438.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 152,
+        "avg_wt": 729,
+        "cwt": 374.99,
+        "per_head": 2735.27,
+        "lo": 361.0,
+        "hi": 387.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 192,
+        "avg_wt": 859,
+        "cwt": 358.03,
+        "per_head": 3075.43,
+        "lo": 344.0,
+        "hi": 379.75,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 5,
+        "avg_wt": 398,
+        "cwt": 545.0,
+        "per_head": 2169.1,
+        "lo": 545.0,
+        "hi": 545.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 34,
+        "avg_wt": 450,
+        "cwt": 467.71,
+        "per_head": 2106.92,
+        "lo": 410.0,
+        "hi": 552.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 33,
+        "avg_wt": 543,
+        "cwt": 419.8,
+        "per_head": 2280.3,
+        "lo": 375.0,
+        "hi": 452.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 35,
+        "avg_wt": 626,
+        "cwt": 361.13,
+        "per_head": 2260.57,
+        "lo": 350.0,
+        "hi": 383.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 13,
+        "avg_wt": 762,
+        "cwt": 347.39,
+        "per_head": 2647.11,
+        "lo": 346.0,
+        "hi": 349.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 45,
+        "avg_wt": 844,
+        "cwt": 327.81,
+        "per_head": 2767.11,
+        "lo": 289.0,
+        "hi": 348.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 19,
+        "avg_wt": 362,
+        "cwt": 560.25,
+        "per_head": 2028.71,
+        "lo": 520.0,
+        "hi": 592.5,
+        "rows": 2
+       },
+       "400": {
+        "head": 103,
+        "avg_wt": 449,
+        "cwt": 442.38,
+        "per_head": 1987.18,
+        "lo": 425.0,
+        "hi": 456.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 167,
+        "avg_wt": 541,
+        "cwt": 406.65,
+        "per_head": 2198.56,
+        "lo": 372.5,
+        "hi": 430.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 127,
+        "avg_wt": 656,
+        "cwt": 361.53,
+        "per_head": 2370.76,
+        "lo": 349.0,
+        "hi": 381.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 49,
+        "avg_wt": 762,
+        "cwt": 317.72,
+        "per_head": 2422.31,
+        "lo": 290.0,
+        "hi": 358.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 20,
+        "avg_wt": 870,
+        "cwt": 293.06,
+        "per_head": 2549.62,
+        "lo": 284.0,
+        "hi": 296.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "500": {
+        "head": 53,
+        "avg_wt": 533,
+        "cwt": 386.12,
+        "per_head": 2059.23,
+        "lo": 360.0,
+        "hi": 408.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 20,
+        "avg_wt": 647,
+        "cwt": 342.36,
+        "per_head": 2215.58,
+        "lo": 342.0,
+        "hi": 343.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 6,
+        "avg_wt": 896,
+        "cwt": 261.0,
+        "per_head": 2338.56,
+        "lo": 261.0,
+        "hi": 261.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 337
+    },
     {
      "date": "2026-11-20",
      "receipts": 1055,
@@ -22980,138 +23184,6 @@
       }
      },
      "noted_head": 0
-    },
-    {
-     "date": "2026-11-13",
-     "receipts": 3140,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 10,
-        "avg_wt": 395,
-        "cwt": 535.0,
-        "per_head": 2113.25,
-        "lo": 535.0,
-        "hi": 535.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 173,
-        "avg_wt": 457,
-        "cwt": 508.01,
-        "per_head": 2321.0,
-        "lo": 475.0,
-        "hi": 535.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 682,
-        "avg_wt": 563,
-        "cwt": 439.61,
-        "per_head": 2473.25,
-        "lo": 415.0,
-        "hi": 479.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 597,
-        "avg_wt": 644,
-        "cwt": 405.69,
-        "per_head": 2612.93,
-        "lo": 379.0,
-        "hi": 428.5,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "400": {
-        "head": 52,
-        "avg_wt": 497,
-        "cwt": 455.0,
-        "per_head": 2261.35,
-        "lo": 455.0,
-        "hi": 455.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 55,
-        "avg_wt": 564,
-        "cwt": 404.57,
-        "per_head": 2283.78,
-        "lo": 355.0,
-        "hi": 431.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 108,
-        "avg_wt": 638,
-        "cwt": 387.91,
-        "per_head": 2475.74,
-        "lo": 355.0,
-        "hi": 400.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 27,
-        "avg_wt": 384,
-        "cwt": 485.03,
-        "per_head": 1864.14,
-        "lo": 475.0,
-        "hi": 525.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 288,
-        "avg_wt": 475,
-        "cwt": 433.89,
-        "per_head": 2060.81,
-        "lo": 410.0,
-        "hi": 480.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 504,
-        "avg_wt": 559,
-        "cwt": 402.95,
-        "per_head": 2251.42,
-        "lo": 375.0,
-        "hi": 450.5,
-        "rows": 3
-       },
-       "600": {
-        "head": 85,
-        "avg_wt": 641,
-        "cwt": 361.79,
-        "per_head": 2318.21,
-        "lo": 352.5,
-        "hi": 380.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "400": {
-        "head": 13,
-        "avg_wt": 428,
-        "cwt": 450.0,
-        "per_head": 1926.0,
-        "lo": 450.0,
-        "hi": 450.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 12,
-        "avg_wt": 587,
-        "cwt": 360.07,
-        "per_head": 2113.61,
-        "lo": 350.0,
-        "hi": 367.5,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 179
     }
    ],
    "slug": "1851",
@@ -23439,8 +23511,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1857",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -23451,6 +23523,138 @@
    "lon": -98.68,
    "id": "ericson-ne",
    "sales": [
+    {
+     "date": "2026-11-28",
+     "receipts": 3730,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 34,
+        "avg_wt": 387,
+        "cwt": 556.47,
+        "per_head": 2153.54,
+        "lo": 549.0,
+        "hi": 560.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 111,
+        "avg_wt": 465,
+        "cwt": 528.44,
+        "per_head": 2455.67,
+        "lo": 522.5,
+        "hi": 550.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 332,
+        "avg_wt": 551,
+        "cwt": 478.34,
+        "per_head": 2637.81,
+        "lo": 447.0,
+        "hi": 517.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 1102,
+        "avg_wt": 648,
+        "cwt": 444.97,
+        "per_head": 2885.28,
+        "lo": 411.0,
+        "hi": 478.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 249,
+        "avg_wt": 756,
+        "cwt": 386.6,
+        "per_head": 2924.55,
+        "lo": 381.0,
+        "hi": 392.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "400": {
+        "head": 12,
+        "avg_wt": 433,
+        "cwt": 477.15,
+        "per_head": 2066.06,
+        "lo": 450.0,
+        "hi": 505.0,
+        "rows": 1
+       },
+       "700": {
+        "head": 26,
+        "avg_wt": 765,
+        "cwt": 337.43,
+        "per_head": 2581.34,
+        "lo": 325.0,
+        "hi": 343.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 16,
+        "avg_wt": 355,
+        "cwt": 500.0,
+        "per_head": 1775.0,
+        "lo": 500.0,
+        "hi": 500.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 127,
+        "avg_wt": 462,
+        "cwt": 445.67,
+        "per_head": 2059.13,
+        "lo": 427.5,
+        "hi": 470.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 346,
+        "avg_wt": 554,
+        "cwt": 407.16,
+        "per_head": 2257.07,
+        "lo": 397.0,
+        "hi": 419.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 121,
+        "avg_wt": 639,
+        "cwt": 373.08,
+        "per_head": 2384.54,
+        "lo": 360.0,
+        "hi": 387.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 86,
+        "avg_wt": 871,
+        "cwt": 320.93,
+        "per_head": 2795.3,
+        "lo": 298.0,
+        "hi": 325.5,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "700": {
+        "head": 6,
+        "avg_wt": 757,
+        "cwt": 302.0,
+        "per_head": 2286.14,
+        "lo": 302.0,
+        "hi": 302.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 720
+    },
     {
      "date": "2026-11-21",
      "receipts": 2370,
@@ -23573,97 +23777,14 @@
       }
      },
      "noted_head": 950
-    },
-    {
-     "date": "2026-11-14",
-     "receipts": 3220,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 16,
-        "avg_wt": 340,
-        "cwt": 590.06,
-        "per_head": 2006.2,
-        "lo": 580.0,
-        "hi": 600.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 192,
-        "avg_wt": 470,
-        "cwt": 497.21,
-        "per_head": 2335.96,
-        "lo": 472.5,
-        "hi": 552.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 376,
-        "avg_wt": 572,
-        "cwt": 443.39,
-        "per_head": 2535.54,
-        "lo": 398.0,
-        "hi": 475.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 60,
-        "avg_wt": 879,
-        "cwt": 329.0,
-        "per_head": 2891.91,
-        "lo": 329.0,
-        "hi": 329.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 53,
-        "avg_wt": 377,
-        "cwt": 486.35,
-        "per_head": 1835.85,
-        "lo": 470.0,
-        "hi": 510.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 122,
-        "avg_wt": 464,
-        "cwt": 443.91,
-        "per_head": 2061.53,
-        "lo": 413.0,
-        "hi": 470.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 448,
-        "avg_wt": 557,
-        "cwt": 391.74,
-        "per_head": 2180.08,
-        "lo": 365.0,
-        "hi": 430.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 45,
-        "avg_wt": 808,
-        "cwt": 317.0,
-        "per_head": 2561.36,
-        "lo": 317.0,
-        "hi": 317.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 711
     }
    ],
    "slug": "1853",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1853",
    "status": {
-    "ok": false,
-    "note": "1853: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1835: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -23969,9 +24090,9 @@
    "slug": "1858",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1858",
    "status": {
-    "ok": false,
-    "note": "3801: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1858: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -24232,7 +24353,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -24601,9 +24722,9 @@
    "slug": "1848",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1848",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -24614,9 +24735,9 @@
    "lon": -99.74,
    "id": "lexington-ne",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -24842,8 +24963,8 @@
    "id": "mccook-ne",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -25158,9 +25279,9 @@
    "slug": "3653",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3653",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -25171,9 +25292,9 @@
    "lon": -101.72,
    "id": "ogallala-ne",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -25864,9 +25985,9 @@
    "slug": "1856",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1856",
    "status": {
-    "ok": false,
-    "note": "1856: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1836: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -26143,9 +26264,9 @@
    "slug": "2248",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2248",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -26577,9 +26698,9 @@
    "slug": "1783",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1783",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -27029,9 +27150,9 @@
    "slug": "1781",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1781",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -27463,9 +27584,9 @@
    "slug": "1782",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1782",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -27834,9 +27955,9 @@
    "slug": "1830",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1830",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -28140,9 +28261,9 @@
    "slug": "1829",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1829",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -28601,9 +28722,9 @@
    "slug": "3794",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3794",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -29080,9 +29201,9 @@
    "slug": "1281",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1281",
    "status": {
-    "ok": false,
-    "note": "1281: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 1278: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -29335,9 +29456,9 @@
    "slug": "1827",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1827",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -29349,8 +29470,8 @@
    "id": "okc-ok",
    "status": {
     "ok": true,
-    "note": "report 2026-11-16 older than 2026-11-23 held",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -30131,9 +30252,9 @@
    "slug": "1832",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1832",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -30144,9 +30265,9 @@
    "lon": -99.39,
    "id": "woodward-ok",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -30810,9 +30931,9 @@
    "slug": "2020",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2020",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -30823,9 +30944,9 @@
    "lon": -100.37,
    "id": "fort-pierre-sd",
    "status": {
-    "ok": false,
-    "note": "2021: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2009: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -31462,9 +31583,9 @@
    "slug": "2024",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2024",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -31779,9 +31900,9 @@
    "slug": "2022",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2022",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -32114,9 +32235,9 @@
    "slug": "2025",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2025",
    "status": {
-    "ok": false,
-    "note": "2025: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2010: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -32395,9 +32516,9 @@
    "slug": "2023",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2023",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -32739,9 +32860,9 @@
    "slug": "2019",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2019",
    "status": {
-    "ok": false,
-    "note": "2019: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2012: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -32752,9 +32873,9 @@
    "lon": -96.77,
    "id": "worthing-sd",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -33320,9 +33441,9 @@
    "slug": "2071",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2071",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -33334,8 +33455,8 @@
    "id": "amarillo-tx",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "report 1952 title 'FEEDER CATTLE STEERS - Medium and Large 1 (Per Cwt / Actual Wt) Head Wt Range' does not name this barn",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -33661,7 +33782,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -33896,9 +34017,9 @@
    "slug": "3724",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3724",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -34278,7 +34399,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -34586,7 +34707,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -34885,7 +35006,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -35218,9 +35339,9 @@
    "slug": "2037",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2037",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -35462,8 +35583,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2173",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -35563,9 +35684,9 @@
    "slug": "2132",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2132",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -35833,9 +35954,9 @@
    "slug": "2104",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2104",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -36079,9 +36200,9 @@
    "slug": "2103",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2103",
    "status": {
-    "ok": false,
-    "note": "2103: fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden; 2101: no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   }
  ],
@@ -36090,6 +36211,237 @@
    "state": "MO",
    "id": "mo-weekly",
    "sales": [
+    {
+     "date": "2026-11-29",
+     "receipts": 29420,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 139,
+        "avg_wt": 360,
+        "cwt": 529.41,
+        "per_head": 1903.79,
+        "lo": 460.0,
+        "hi": 589.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 384,
+        "avg_wt": 464,
+        "cwt": 482.41,
+        "per_head": 2236.22,
+        "lo": 440.0,
+        "hi": 532.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 1510,
+        "avg_wt": 549,
+        "cwt": 433.31,
+        "per_head": 2377.46,
+        "lo": 390.0,
+        "hi": 472.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 1495,
+        "avg_wt": 652,
+        "cwt": 377.39,
+        "per_head": 2460.69,
+        "lo": 339.0,
+        "hi": 431.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 791,
+        "avg_wt": 752,
+        "cwt": 345.87,
+        "per_head": 2600.57,
+        "lo": 330.0,
+        "hi": 357.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 1589,
+        "avg_wt": 854,
+        "cwt": 333.44,
+        "per_head": 2847.95,
+        "lo": 322.0,
+        "hi": 351.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 107,
+        "avg_wt": 355,
+        "cwt": 474.45,
+        "per_head": 1683.38,
+        "lo": 400.0,
+        "hi": 547.5,
+        "rows": 2
+       },
+       "400": {
+        "head": 214,
+        "avg_wt": 458,
+        "cwt": 430.62,
+        "per_head": 1970.28,
+        "lo": 360.0,
+        "hi": 485.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 426,
+        "avg_wt": 564,
+        "cwt": 384.44,
+        "per_head": 2167.74,
+        "lo": 345.0,
+        "hi": 431.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 801,
+        "avg_wt": 650,
+        "cwt": 355.9,
+        "per_head": 2312.63,
+        "lo": 300.0,
+        "hi": 387.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 1069,
+        "avg_wt": 743,
+        "cwt": 332.35,
+        "per_head": 2470.09,
+        "lo": 307.0,
+        "hi": 346.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 1257,
+        "avg_wt": 850,
+        "cwt": 319.17,
+        "per_head": 2714.05,
+        "lo": 295.0,
+        "hi": 330.5,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 95,
+        "avg_wt": 367,
+        "cwt": 466.3,
+        "per_head": 1712.78,
+        "lo": 435.0,
+        "hi": 510.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 524,
+        "avg_wt": 457,
+        "cwt": 429.31,
+        "per_head": 1962.03,
+        "lo": 375.0,
+        "hi": 495.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 833,
+        "avg_wt": 546,
+        "cwt": 378.54,
+        "per_head": 2067.77,
+        "lo": 335.0,
+        "hi": 427.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 644,
+        "avg_wt": 641,
+        "cwt": 351.28,
+        "per_head": 2253.2,
+        "lo": 323.5,
+        "hi": 406.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 1422,
+        "avg_wt": 752,
+        "cwt": 334.65,
+        "per_head": 2517.56,
+        "lo": 290.0,
+        "hi": 357.0,
+        "rows": 3
+       },
+       "800": {
+        "head": 700,
+        "avg_wt": 825,
+        "cwt": 318.22,
+        "per_head": 2624.6,
+        "lo": 299.0,
+        "hi": 331.5,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 79,
+        "avg_wt": 363,
+        "cwt": 438.09,
+        "per_head": 1589.71,
+        "lo": 400.0,
+        "hi": 497.5,
+        "rows": 2
+       },
+       "400": {
+        "head": 230,
+        "avg_wt": 459,
+        "cwt": 372.14,
+        "per_head": 1709.16,
+        "lo": 330.0,
+        "hi": 422.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 429,
+        "avg_wt": 551,
+        "cwt": 343.79,
+        "per_head": 1895.67,
+        "lo": 315.0,
+        "hi": 391.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 518,
+        "avg_wt": 656,
+        "cwt": 324.58,
+        "per_head": 2127.62,
+        "lo": 289.0,
+        "hi": 347.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 406,
+        "avg_wt": 743,
+        "cwt": 311.97,
+        "per_head": 2317.77,
+        "lo": 274.0,
+        "hi": 336.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 502,
+        "avg_wt": 860,
+        "cwt": 294.33,
+        "per_head": 2530.59,
+        "lo": 268.0,
+        "hi": 316.0,
+        "rows": 2
+       }
+      }
+     },
+     "noted_head": 1535
+    },
     {
      "date": "2026-11-23",
      "receipts": 34851,
@@ -36320,251 +36672,139 @@
       }
      },
      "noted_head": 1762
-    },
-    {
-     "date": "2026-11-16",
-     "receipts": 30205,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 213,
-        "avg_wt": 369,
-        "cwt": 520.59,
-        "per_head": 1921.79,
-        "lo": 430.0,
-        "hi": 575.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 753,
-        "avg_wt": 459,
-        "cwt": 462.47,
-        "per_head": 2123.75,
-        "lo": 400.0,
-        "hi": 540.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 1700,
-        "avg_wt": 553,
-        "cwt": 412.67,
-        "per_head": 2280.05,
-        "lo": 350.0,
-        "hi": 469.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 1408,
-        "avg_wt": 639,
-        "cwt": 376.67,
-        "per_head": 2406.47,
-        "lo": 330.0,
-        "hi": 437.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 572,
-        "avg_wt": 738,
-        "cwt": 345.35,
-        "per_head": 2549.04,
-        "lo": 320.0,
-        "hi": 369.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 732,
-        "avg_wt": 853,
-        "cwt": 325.97,
-        "per_head": 2779.96,
-        "lo": 300.0,
-        "hi": 342.5,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 162,
-        "avg_wt": 354,
-        "cwt": 461.59,
-        "per_head": 1632.14,
-        "lo": 355.0,
-        "hi": 555.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 522,
-        "avg_wt": 455,
-        "cwt": 422.35,
-        "per_head": 1923.31,
-        "lo": 325.0,
-        "hi": 470.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 755,
-        "avg_wt": 555,
-        "cwt": 377.35,
-        "per_head": 2094.92,
-        "lo": 275.0,
-        "hi": 442.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 629,
-        "avg_wt": 646,
-        "cwt": 349.93,
-        "per_head": 2261.95,
-        "lo": 307.5,
-        "hi": 380.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 438,
-        "avg_wt": 742,
-        "cwt": 329.84,
-        "per_head": 2447.95,
-        "lo": 300.0,
-        "hi": 347.5,
-        "rows": 2
-       },
-       "800": {
-        "head": 317,
-        "avg_wt": 857,
-        "cwt": 313.17,
-        "per_head": 2682.98,
-        "lo": 240.0,
-        "hi": 328.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 216,
-        "avg_wt": 360,
-        "cwt": 447.47,
-        "per_head": 1611.99,
-        "lo": 369.0,
-        "hi": 517.5,
-        "rows": 2
-       },
-       "400": {
-        "head": 796,
-        "avg_wt": 450,
-        "cwt": 413.71,
-        "per_head": 1862.61,
-        "lo": 340.0,
-        "hi": 485.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 904,
-        "avg_wt": 540,
-        "cwt": 368.12,
-        "per_head": 1988.57,
-        "lo": 325.0,
-        "hi": 422.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 557,
-        "avg_wt": 641,
-        "cwt": 338.59,
-        "per_head": 2170.78,
-        "lo": 290.0,
-        "hi": 385.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 303,
-        "avg_wt": 735,
-        "cwt": 323.72,
-        "per_head": 2379.45,
-        "lo": 285.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 115,
-        "avg_wt": 825,
-        "cwt": 296.29,
-        "per_head": 2443.53,
-        "lo": 270.0,
-        "hi": 302.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 172,
-        "avg_wt": 367,
-        "cwt": 413.22,
-        "per_head": 1516.52,
-        "lo": 340.0,
-        "hi": 480.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 657,
-        "avg_wt": 462,
-        "cwt": 369.07,
-        "per_head": 1706.22,
-        "lo": 300.0,
-        "hi": 435.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 994,
-        "avg_wt": 552,
-        "cwt": 338.65,
-        "per_head": 1870.59,
-        "lo": 295.0,
-        "hi": 387.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 624,
-        "avg_wt": 639,
-        "cwt": 321.08,
-        "per_head": 2051.98,
-        "lo": 287.0,
-        "hi": 354.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 211,
-        "avg_wt": 738,
-        "cwt": 302.87,
-        "per_head": 2233.92,
-        "lo": 282.0,
-        "hi": 317.5,
-        "rows": 2
-       },
-       "800": {
-        "head": 138,
-        "avg_wt": 835,
-        "cwt": 282.56,
-        "per_head": 2358.19,
-        "lo": 255.0,
-        "hi": 303.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 2061
     }
    ],
    "slug": "1821",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1821",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "KY",
    "id": "ky-weekly",
    "sales": [
+    {
+     "date": "2026-11-30",
+     "receipts": 4755,
+     "classes": {
+      "steers|1-2": {
+       "300": {
+        "head": 7,
+        "avg_wt": 353,
+        "cwt": 424.87,
+        "per_head": 1500.39,
+        "lo": 370.0,
+        "hi": 510.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 32,
+        "avg_wt": 443,
+        "cwt": 422.46,
+        "per_head": 1872.02,
+        "lo": 367.5,
+        "hi": 455.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 46,
+        "avg_wt": 541,
+        "cwt": 369.28,
+        "per_head": 1998.52,
+        "lo": 320.0,
+        "hi": 395.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 29,
+        "avg_wt": 647,
+        "cwt": 325.97,
+        "per_head": 2108.81,
+        "lo": 300.0,
+        "hi": 365.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 55,
+        "avg_wt": 759,
+        "cwt": 329.13,
+        "per_head": 2496.6,
+        "lo": 290.0,
+        "hi": 341.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 201,
+        "avg_wt": 831,
+        "cwt": 337.43,
+        "per_head": 2804.84,
+        "lo": 255.0,
+        "hi": 345.75,
+        "rows": 3
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 67,
+        "avg_wt": 361,
+        "cwt": 400.01,
+        "per_head": 1445.05,
+        "lo": 312.5,
+        "hi": 445.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 74,
+        "avg_wt": 452,
+        "cwt": 348.05,
+        "per_head": 1573.28,
+        "lo": 270.0,
+        "hi": 380.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 86,
+        "avg_wt": 542,
+        "cwt": 318.73,
+        "per_head": 1726.91,
+        "lo": 250.0,
+        "hi": 342.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 49,
+        "avg_wt": 629,
+        "cwt": 296.13,
+        "per_head": 1863.88,
+        "lo": 237.5,
+        "hi": 320.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 18,
+        "avg_wt": 729,
+        "cwt": 243.54,
+        "per_head": 1774.49,
+        "lo": 195.0,
+        "hi": 275.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 18,
+        "avg_wt": 845,
+        "cwt": 268.47,
+        "per_head": 2269.16,
+        "lo": 217.5,
+        "hi": 290.0,
+        "rows": 2
+       }
+      }
+     },
+     "noted_head": 822
+    },
     {
      "date": "2026-11-23",
      "receipts": 18750,
@@ -36683,133 +36923,14 @@
       }
      },
      "noted_head": 4026
-    },
-    {
-     "date": "2026-11-16",
-     "receipts": 16491,
-     "classes": {
-      "steers|1-2": {
-       "300": {
-        "head": 63,
-        "avg_wt": 367,
-        "cwt": 458.64,
-        "per_head": 1681.02,
-        "lo": 385.0,
-        "hi": 510.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 236,
-        "avg_wt": 450,
-        "cwt": 419.79,
-        "per_head": 1890.44,
-        "lo": 350.0,
-        "hi": 477.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 442,
-        "avg_wt": 550,
-        "cwt": 375.42,
-        "per_head": 2065.22,
-        "lo": 315.0,
-        "hi": 425.0,
-        "rows": 3
-       },
-       "600": {
-        "head": 477,
-        "avg_wt": 644,
-        "cwt": 346.88,
-        "per_head": 2234.23,
-        "lo": 300.0,
-        "hi": 397.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 217,
-        "avg_wt": 746,
-        "cwt": 324.08,
-        "per_head": 2417.17,
-        "lo": 300.0,
-        "hi": 344.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 123,
-        "avg_wt": 843,
-        "cwt": 311.79,
-        "per_head": 2627.41,
-        "lo": 275.0,
-        "hi": 329.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 226,
-        "avg_wt": 359,
-        "cwt": 396.92,
-        "per_head": 1424.04,
-        "lo": 325.0,
-        "hi": 465.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 514,
-        "avg_wt": 454,
-        "cwt": 365.79,
-        "per_head": 1661.1,
-        "lo": 310.0,
-        "hi": 432.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 748,
-        "avg_wt": 548,
-        "cwt": 327.87,
-        "per_head": 1796.74,
-        "lo": 300.0,
-        "hi": 372.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 390,
-        "avg_wt": 640,
-        "cwt": 303.71,
-        "per_head": 1944.6,
-        "lo": 270.0,
-        "hi": 337.5,
-        "rows": 2
-       },
-       "700": {
-        "head": 103,
-        "avg_wt": 736,
-        "cwt": 274.49,
-        "per_head": 2021.01,
-        "lo": 250.0,
-        "hi": 296.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 57,
-        "avg_wt": 846,
-        "cwt": 258.37,
-        "per_head": 2185.11,
-        "lo": 190.0,
-        "hi": 283.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 2330
     }
    ],
    "slug": "2193",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2193",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -37162,9 +37283,9 @@
    "slug": "2082",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2082",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -37574,9 +37695,9 @@
    "slug": "2056",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2056",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -38013,9 +38134,9 @@
    "slug": "1955",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1955",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -38461,9 +38582,9 @@
    "slug": "2027",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2027",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -38882,15 +39003,228 @@
    "slug": "2100",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2100",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "IA",
    "id": "ia-weekly",
    "sales": [
+    {
+     "date": "2026-11-30",
+     "receipts": 4466,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 39,
+        "avg_wt": 379,
+        "cwt": 498.34,
+        "per_head": 1888.71,
+        "lo": 475.0,
+        "hi": 510.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 106,
+        "avg_wt": 457,
+        "cwt": 505.34,
+        "per_head": 2309.79,
+        "lo": 472.0,
+        "hi": 545.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 414,
+        "avg_wt": 561,
+        "cwt": 419.77,
+        "per_head": 2354.35,
+        "lo": 365.0,
+        "hi": 445.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 415,
+        "avg_wt": 649,
+        "cwt": 387.59,
+        "per_head": 2517.16,
+        "lo": 340.0,
+        "hi": 427.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 194,
+        "avg_wt": 726,
+        "cwt": 359.29,
+        "per_head": 2608.38,
+        "lo": 343.0,
+        "hi": 379.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 63,
+        "avg_wt": 872,
+        "cwt": 326.91,
+        "per_head": 2851.93,
+        "lo": 312.0,
+        "hi": 335.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 3,
+        "avg_wt": 320,
+        "cwt": 440.0,
+        "per_head": 1408.0,
+        "lo": 440.0,
+        "hi": 440.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 41,
+        "avg_wt": 437,
+        "cwt": 445.28,
+        "per_head": 1947.84,
+        "lo": 412.5,
+        "hi": 465.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 64,
+        "avg_wt": 549,
+        "cwt": 390.71,
+        "per_head": 2143.63,
+        "lo": 350.0,
+        "hi": 422.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 60,
+        "avg_wt": 629,
+        "cwt": 339.26,
+        "per_head": 2135.35,
+        "lo": 327.0,
+        "hi": 367.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 26,
+        "avg_wt": 776,
+        "cwt": 287.48,
+        "per_head": 2229.88,
+        "lo": 275.0,
+        "hi": 324.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 60,
+        "avg_wt": 363,
+        "cwt": 496.44,
+        "per_head": 1801.91,
+        "lo": 435.0,
+        "hi": 572.5,
+        "rows": 2
+       },
+       "400": {
+        "head": 203,
+        "avg_wt": 455,
+        "cwt": 419.2,
+        "per_head": 1908.97,
+        "lo": 365.0,
+        "hi": 465.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 420,
+        "avg_wt": 540,
+        "cwt": 385.56,
+        "per_head": 2082.45,
+        "lo": 360.0,
+        "hi": 412.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 153,
+        "avg_wt": 654,
+        "cwt": 341.64,
+        "per_head": 2234.0,
+        "lo": 300.0,
+        "hi": 357.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 153,
+        "avg_wt": 782,
+        "cwt": 317.98,
+        "per_head": 2487.98,
+        "lo": 310.0,
+        "hi": 322.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 206,
+        "avg_wt": 838,
+        "cwt": 307.85,
+        "per_head": 2580.77,
+        "lo": 282.0,
+        "hi": 332.75,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 19,
+        "avg_wt": 377,
+        "cwt": 459.99,
+        "per_head": 1732.95,
+        "lo": 437.5,
+        "hi": 495.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 21,
+        "avg_wt": 436,
+        "cwt": 401.93,
+        "per_head": 1752.98,
+        "lo": 385.0,
+        "hi": 410.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 48,
+        "avg_wt": 565,
+        "cwt": 343.17,
+        "per_head": 1938.46,
+        "lo": 310.0,
+        "hi": 366.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 19,
+        "avg_wt": 648,
+        "cwt": 321.01,
+        "per_head": 2079.78,
+        "lo": 313.0,
+        "hi": 324.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 4,
+        "avg_wt": 701,
+        "cwt": 297.5,
+        "per_head": 2085.47,
+        "lo": 297.5,
+        "hi": 297.5,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 492
+    },
     {
      "date": "2026-11-23",
      "receipts": 12088,
@@ -39112,227 +39446,14 @@
       }
      },
      "noted_head": 1856
-    },
-    {
-     "date": "2026-11-15",
-     "receipts": 6034,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 3,
-        "avg_wt": 368,
-        "cwt": 465.0,
-        "per_head": 1711.2,
-        "lo": 465.0,
-        "hi": 465.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 126,
-        "avg_wt": 455,
-        "cwt": 477.34,
-        "per_head": 2169.83,
-        "lo": 440.0,
-        "hi": 520.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 534,
-        "avg_wt": 556,
-        "cwt": 424.3,
-        "per_head": 2357.25,
-        "lo": 385.0,
-        "hi": 453.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 418,
-        "avg_wt": 653,
-        "cwt": 390.92,
-        "per_head": 2552.85,
-        "lo": 325.0,
-        "hi": 435.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 136,
-        "avg_wt": 743,
-        "cwt": 348.09,
-        "per_head": 2586.89,
-        "lo": 302.0,
-        "hi": 370.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 256,
-        "avg_wt": 850,
-        "cwt": 332.63,
-        "per_head": 2827.84,
-        "lo": 317.0,
-        "hi": 350.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 8,
-        "avg_wt": 325,
-        "cwt": 468.5,
-        "per_head": 1522.62,
-        "lo": 425.0,
-        "hi": 495.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 35,
-        "avg_wt": 470,
-        "cwt": 411.26,
-        "per_head": 1932.12,
-        "lo": 400.0,
-        "hi": 435.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 72,
-        "avg_wt": 566,
-        "cwt": 383.43,
-        "per_head": 2170.65,
-        "lo": 347.5,
-        "hi": 413.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 88,
-        "avg_wt": 666,
-        "cwt": 335.16,
-        "per_head": 2233.6,
-        "lo": 313.5,
-        "hi": 371.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 9,
-        "avg_wt": 836,
-        "cwt": 294.0,
-        "per_head": 2457.84,
-        "lo": 294.0,
-        "hi": 294.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 25,
-        "avg_wt": 332,
-        "cwt": 507.33,
-        "per_head": 1684.95,
-        "lo": 435.0,
-        "hi": 545.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 269,
-        "avg_wt": 458,
-        "cwt": 407.33,
-        "per_head": 1865.75,
-        "lo": 370.0,
-        "hi": 450.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 373,
-        "avg_wt": 542,
-        "cwt": 374.53,
-        "per_head": 2029.45,
-        "lo": 336.0,
-        "hi": 407.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 288,
-        "avg_wt": 639,
-        "cwt": 352.15,
-        "per_head": 2250.15,
-        "lo": 300.0,
-        "hi": 384.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 156,
-        "avg_wt": 768,
-        "cwt": 317.61,
-        "per_head": 2440.31,
-        "lo": 300.0,
-        "hi": 330.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 51,
-        "avg_wt": 855,
-        "cwt": 293.03,
-        "per_head": 2505.04,
-        "lo": 279.0,
-        "hi": 313.5,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 4,
-        "avg_wt": 340,
-        "cwt": 405.0,
-        "per_head": 1377.0,
-        "lo": 405.0,
-        "hi": 405.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 22,
-        "avg_wt": 464,
-        "cwt": 381.07,
-        "per_head": 1766.24,
-        "lo": 337.0,
-        "hi": 417.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 62,
-        "avg_wt": 562,
-        "cwt": 332.88,
-        "per_head": 1869.48,
-        "lo": 316.0,
-        "hi": 357.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 29,
-        "avg_wt": 766,
-        "cwt": 287.2,
-        "per_head": 2198.96,
-        "lo": 280.0,
-        "hi": 297.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 10,
-        "avg_wt": 813,
-        "cwt": 292.0,
-        "per_head": 2373.96,
-        "lo": 292.0,
-        "hi": 292.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 1048
     }
    ],
    "slug": "2167",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2167",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -39643,9 +39764,9 @@
    "slug": "1778",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1778",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -39867,9 +39988,9 @@
    "slug": "1704",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1704",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -40333,15 +40454,109 @@
    "slug": "1895",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1895",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "WY",
    "id": "wy-weekly",
    "sales": [
+    {
+     "date": "2026-11-30",
+     "receipts": 2984,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 29,
+        "avg_wt": 372,
+        "cwt": 560.47,
+        "per_head": 2086.49,
+        "lo": 556.0,
+        "hi": 580.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 127,
+        "avg_wt": 455,
+        "cwt": 528.8,
+        "per_head": 2406.4,
+        "lo": 495.0,
+        "hi": 563.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 269,
+        "avg_wt": 551,
+        "cwt": 449.7,
+        "per_head": 2475.65,
+        "lo": 411.0,
+        "hi": 484.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 122,
+        "avg_wt": 625,
+        "cwt": 410.48,
+        "per_head": 2566.6,
+        "lo": 372.0,
+        "hi": 423.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "400": {
+        "head": 42,
+        "avg_wt": 468,
+        "cwt": 463.98,
+        "per_head": 2170.09,
+        "lo": 456.0,
+        "hi": 490.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 14,
+        "avg_wt": 803,
+        "cwt": 370.0,
+        "per_head": 2971.1,
+        "lo": 370.0,
+        "hi": 370.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 54,
+        "avg_wt": 340,
+        "cwt": 474.84,
+        "per_head": 1616.03,
+        "lo": 440.0,
+        "hi": 500.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 87,
+        "avg_wt": 444,
+        "cwt": 417.46,
+        "per_head": 1854.12,
+        "lo": 382.5,
+        "hi": 450.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 9,
+        "avg_wt": 834,
+        "cwt": 317.0,
+        "per_head": 2643.78,
+        "lo": 317.0,
+        "hi": 317.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 131
+    },
     {
      "date": "2026-11-23",
      "receipts": 11178,
@@ -40500,164 +40715,14 @@
       }
      },
      "noted_head": 41
-    },
-    {
-     "date": "2026-11-15",
-     "receipts": 12988,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 265,
-        "avg_wt": 365,
-        "cwt": 596.28,
-        "per_head": 2174.75,
-        "lo": 540.0,
-        "hi": 650.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 809,
-        "avg_wt": 458,
-        "cwt": 513.55,
-        "per_head": 2350.95,
-        "lo": 464.5,
-        "hi": 577.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 1196,
-        "avg_wt": 556,
-        "cwt": 439.76,
-        "per_head": 2444.65,
-        "lo": 401.0,
-        "hi": 474.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 965,
-        "avg_wt": 642,
-        "cwt": 390.57,
-        "per_head": 2506.03,
-        "lo": 358.0,
-        "hi": 415.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 76,
-        "avg_wt": 751,
-        "cwt": 359.8,
-        "per_head": 2700.35,
-        "lo": 355.0,
-        "hi": 370.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "400": {
-        "head": 77,
-        "avg_wt": 438,
-        "cwt": 455.09,
-        "per_head": 1995.17,
-        "lo": 450.0,
-        "hi": 502.5,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 211,
-        "avg_wt": 370,
-        "cwt": 494.5,
-        "per_head": 1831.68,
-        "lo": 405.0,
-        "hi": 535.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 734,
-        "avg_wt": 451,
-        "cwt": 463.53,
-        "per_head": 2091.88,
-        "lo": 423.5,
-        "hi": 504.25,
-        "rows": 2
-       },
-       "500": {
-        "head": 954,
-        "avg_wt": 541,
-        "cwt": 392.48,
-        "per_head": 2124.75,
-        "lo": 357.0,
-        "hi": 438.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 212,
-        "avg_wt": 635,
-        "cwt": 365.04,
-        "per_head": 2319.8,
-        "lo": 333.0,
-        "hi": 377.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 108,
-        "avg_wt": 754,
-        "cwt": 339.86,
-        "per_head": 2561.28,
-        "lo": 312.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 84,
-        "avg_wt": 859,
-        "cwt": 304.18,
-        "per_head": 2612.24,
-        "lo": 290.0,
-        "hi": 311.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 13,
-        "avg_wt": 379,
-        "cwt": 411.53,
-        "per_head": 1559.7,
-        "lo": 405.0,
-        "hi": 419.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 32,
-        "avg_wt": 464,
-        "cwt": 421.13,
-        "per_head": 1954.59,
-        "lo": 400.0,
-        "hi": 449.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 12,
-        "avg_wt": 549,
-        "cwt": 370.0,
-        "per_head": 2031.3,
-        "lo": 370.0,
-        "hi": 370.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 153
     }
    ],
    "slug": "2106",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2106",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -40879,9 +40944,9 @@
    "slug": "1933",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1933",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -41143,9 +41208,9 @@
    "slug": "2006",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2006",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -41537,15 +41602,228 @@
    "slug": "2187",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2187",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "NE",
    "id": "ne-weekly",
    "sales": [
+    {
+     "date": "2026-11-30",
+     "receipts": 7190,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 41,
+        "avg_wt": 380,
+        "cwt": 559.34,
+        "per_head": 2124.55,
+        "lo": 549.0,
+        "hi": 575.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 211,
+        "avg_wt": 471,
+        "cwt": 523.52,
+        "per_head": 2463.89,
+        "lo": 492.5,
+        "hi": 560.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 657,
+        "avg_wt": 550,
+        "cwt": 474.93,
+        "per_head": 2613.96,
+        "lo": 443.0,
+        "hi": 517.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 1527,
+        "avg_wt": 651,
+        "cwt": 433.09,
+        "per_head": 2818.3,
+        "lo": 380.0,
+        "hi": 478.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 401,
+        "avg_wt": 747,
+        "cwt": 382.3,
+        "per_head": 2854.71,
+        "lo": 361.0,
+        "hi": 392.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 192,
+        "avg_wt": 859,
+        "cwt": 358.03,
+        "per_head": 3075.43,
+        "lo": 344.0,
+        "hi": 379.75,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 5,
+        "avg_wt": 398,
+        "cwt": 545.0,
+        "per_head": 2169.1,
+        "lo": 545.0,
+        "hi": 545.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 46,
+        "avg_wt": 446,
+        "cwt": 470.12,
+        "per_head": 2096.64,
+        "lo": 410.0,
+        "hi": 552.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 33,
+        "avg_wt": 543,
+        "cwt": 419.8,
+        "per_head": 2280.3,
+        "lo": 375.0,
+        "hi": 452.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 35,
+        "avg_wt": 626,
+        "cwt": 361.13,
+        "per_head": 2260.57,
+        "lo": 350.0,
+        "hi": 383.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 39,
+        "avg_wt": 764,
+        "cwt": 340.74,
+        "per_head": 2603.25,
+        "lo": 325.0,
+        "hi": 349.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 45,
+        "avg_wt": 844,
+        "cwt": 327.81,
+        "per_head": 2767.11,
+        "lo": 289.0,
+        "hi": 348.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 35,
+        "avg_wt": 359,
+        "cwt": 533.0,
+        "per_head": 1911.18,
+        "lo": 500.0,
+        "hi": 592.5,
+        "rows": 2
+       },
+       "400": {
+        "head": 230,
+        "avg_wt": 457,
+        "cwt": 444.22,
+        "per_head": 2028.63,
+        "lo": 425.0,
+        "hi": 470.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 513,
+        "avg_wt": 550,
+        "cwt": 407.0,
+        "per_head": 2236.57,
+        "lo": 372.5,
+        "hi": 430.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 248,
+        "avg_wt": 648,
+        "cwt": 367.09,
+        "per_head": 2378.98,
+        "lo": 349.0,
+        "hi": 387.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 49,
+        "avg_wt": 762,
+        "cwt": 317.72,
+        "per_head": 2422.31,
+        "lo": 290.0,
+        "hi": 358.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 106,
+        "avg_wt": 870,
+        "cwt": 315.68,
+        "per_head": 2746.42,
+        "lo": 284.0,
+        "hi": 325.5,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "500": {
+        "head": 53,
+        "avg_wt": 533,
+        "cwt": 386.12,
+        "per_head": 2059.23,
+        "lo": 360.0,
+        "hi": 408.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 20,
+        "avg_wt": 647,
+        "cwt": 342.36,
+        "per_head": 2215.58,
+        "lo": 342.0,
+        "hi": 343.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 6,
+        "avg_wt": 757,
+        "cwt": 302.0,
+        "per_head": 2286.14,
+        "lo": 302.0,
+        "hi": 302.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 6,
+        "avg_wt": 896,
+        "cwt": 261.0,
+        "per_head": 2338.56,
+        "lo": 261.0,
+        "hi": 261.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 1057
+    },
     {
      "date": "2026-11-23",
      "receipts": 16757,
@@ -41776,236 +42054,14 @@
       }
      },
      "noted_head": 2724
-    },
-    {
-     "date": "2026-11-15",
-     "receipts": 26776,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 175,
-        "avg_wt": 361,
-        "cwt": 575.9,
-        "per_head": 2077.34,
-        "lo": 525.0,
-        "hi": 625.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 1226,
-        "avg_wt": 457,
-        "cwt": 508.1,
-        "per_head": 2321.33,
-        "lo": 466.0,
-        "hi": 560.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 3631,
-        "avg_wt": 559,
-        "cwt": 448.28,
-        "per_head": 2507.64,
-        "lo": 398.0,
-        "hi": 495.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 2971,
-        "avg_wt": 643,
-        "cwt": 406.18,
-        "per_head": 2613.33,
-        "lo": 365.0,
-        "hi": 428.5,
-        "rows": 2
-       },
-       "700": {
-        "head": 626,
-        "avg_wt": 728,
-        "cwt": 376.01,
-        "per_head": 2735.53,
-        "lo": 300.0,
-        "hi": 395.75,
-        "rows": 2
-       },
-       "800": {
-        "head": 252,
-        "avg_wt": 864,
-        "cwt": 337.72,
-        "per_head": 2918.19,
-        "lo": 281.0,
-        "hi": 355.5,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 19,
-        "avg_wt": 365,
-        "cwt": 513.11,
-        "per_head": 1875.02,
-        "lo": 505.0,
-        "hi": 520.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 214,
-        "avg_wt": 471,
-        "cwt": 459.24,
-        "per_head": 2162.45,
-        "lo": 410.0,
-        "hi": 525.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 304,
-        "avg_wt": 556,
-        "cwt": 420.28,
-        "per_head": 2335.69,
-        "lo": 355.0,
-        "hi": 452.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 246,
-        "avg_wt": 649,
-        "cwt": 381.75,
-        "per_head": 2477.1,
-        "lo": 322.0,
-        "hi": 400.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 64,
-        "avg_wt": 736,
-        "cwt": 363.17,
-        "per_head": 2673.7,
-        "lo": 358.0,
-        "hi": 372.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 21,
-        "avg_wt": 846,
-        "cwt": 328.71,
-        "per_head": 2780.71,
-        "lo": 316.0,
-        "hi": 333.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 243,
-        "avg_wt": 368,
-        "cwt": 479.66,
-        "per_head": 1764.25,
-        "lo": 420.0,
-        "hi": 542.5,
-        "rows": 2
-       },
-       "400": {
-        "head": 1201,
-        "avg_wt": 461,
-        "cwt": 441.74,
-        "per_head": 2034.67,
-        "lo": 410.0,
-        "hi": 480.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 2397,
-        "avg_wt": 548,
-        "cwt": 393.74,
-        "per_head": 2156.9,
-        "lo": 333.0,
-        "hi": 437.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 428,
-        "avg_wt": 633,
-        "cwt": 362.78,
-        "per_head": 2295.67,
-        "lo": 335.0,
-        "hi": 400.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 162,
-        "avg_wt": 744,
-        "cwt": 343.28,
-        "per_head": 2554.13,
-        "lo": 334.0,
-        "hi": 360.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 147,
-        "avg_wt": 836,
-        "cwt": 319.45,
-        "per_head": 2671.23,
-        "lo": 303.5,
-        "hi": 327.5,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 5,
-        "avg_wt": 388,
-        "cwt": 425.0,
-        "per_head": 1649.0,
-        "lo": 425.0,
-        "hi": 425.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 183,
-        "avg_wt": 452,
-        "cwt": 409.28,
-        "per_head": 1848.99,
-        "lo": 372.5,
-        "hi": 450.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 162,
-        "avg_wt": 550,
-        "cwt": 365.08,
-        "per_head": 2009.41,
-        "lo": 320.0,
-        "hi": 390.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 30,
-        "avg_wt": 642,
-        "cwt": 306.55,
-        "per_head": 1969.3,
-        "lo": 300.0,
-        "hi": 320.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 5,
-        "avg_wt": 734,
-        "cwt": 329.0,
-        "per_head": 2414.86,
-        "lo": 329.0,
-        "hi": 329.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 3906
     }
    ],
    "slug": "1860",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1860",
    "status": {
     "ok": true,
-    "note": "report 2026-11-15 older than 2026-11-23 held",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -42013,8 +42069,8 @@
    "id": "il-weekly",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-11-30T14:39:20Z"
    },
    "sales": [
     {
@@ -42470,6 +42526,174 @@
    "id": "co-weekly",
    "sales": [
     {
+     "date": "2026-11-30",
+     "receipts": 1790,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 18,
+        "avg_wt": 361,
+        "cwt": 509.95,
+        "per_head": 1842.62,
+        "lo": 465.0,
+        "hi": 555.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 46,
+        "avg_wt": 442,
+        "cwt": 440.49,
+        "per_head": 1945.81,
+        "lo": 412.5,
+        "hi": 460.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 61,
+        "avg_wt": 546,
+        "cwt": 382.43,
+        "per_head": 2089.95,
+        "lo": 345.0,
+        "hi": 405.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 57,
+        "avg_wt": 652,
+        "cwt": 350.25,
+        "per_head": 2283.23,
+        "lo": 327.5,
+        "hi": 355.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 8,
+        "avg_wt": 747,
+        "cwt": 305.71,
+        "per_head": 2284.43,
+        "lo": 285.0,
+        "hi": 321.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 11,
+        "avg_wt": 851,
+        "cwt": 289.76,
+        "per_head": 2465.29,
+        "lo": 262.5,
+        "hi": 330.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 14,
+        "avg_wt": 381,
+        "cwt": 500.0,
+        "per_head": 1905.0,
+        "lo": 500.0,
+        "hi": 500.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 22,
+        "avg_wt": 477,
+        "cwt": 393.25,
+        "per_head": 1875.8,
+        "lo": 382.5,
+        "hi": 432.5,
+        "rows": 1
+       },
+       "500": {
+        "head": 21,
+        "avg_wt": 542,
+        "cwt": 380.06,
+        "per_head": 2059.93,
+        "lo": 342.5,
+        "hi": 402.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 18,
+        "avg_wt": 679,
+        "cwt": 275.98,
+        "per_head": 1872.8,
+        "lo": 222.5,
+        "hi": 312.5,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 7,
+        "avg_wt": 361,
+        "cwt": 449.49,
+        "per_head": 1621.38,
+        "lo": 447.5,
+        "hi": 452.5,
+        "rows": 2
+       },
+       "400": {
+        "head": 58,
+        "avg_wt": 442,
+        "cwt": 396.72,
+        "per_head": 1754.28,
+        "lo": 375.0,
+        "hi": 412.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 12,
+        "avg_wt": 524,
+        "cwt": 322.69,
+        "per_head": 1690.9,
+        "lo": 302.5,
+        "hi": 332.5,
+        "rows": 1
+       },
+       "600": {
+        "head": 11,
+        "avg_wt": 646,
+        "cwt": 308.27,
+        "per_head": 1992.56,
+        "lo": 282.5,
+        "hi": 322.5,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 2,
+        "avg_wt": 338,
+        "cwt": 425.0,
+        "per_head": 1436.5,
+        "lo": 425.0,
+        "hi": 425.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 11,
+        "avg_wt": 482,
+        "cwt": 329.86,
+        "per_head": 1589.93,
+        "lo": 327.5,
+        "hi": 332.5,
+        "rows": 1
+       },
+       "500": {
+        "head": 25,
+        "avg_wt": 544,
+        "cwt": 352.5,
+        "per_head": 1917.6,
+        "lo": 352.5,
+        "hi": 352.5,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 247
+    },
+    {
      "date": "2026-11-23",
      "receipts": 11912,
      "classes": {
@@ -42699,242 +42923,38 @@
       }
      },
      "noted_head": 1903
-    },
-    {
-     "date": "2026-11-16",
-     "receipts": 16237,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 90,
-        "avg_wt": 351,
-        "cwt": 565.08,
-        "per_head": 1983.23,
-        "lo": 515.0,
-        "hi": 617.5,
-        "rows": 2
-       },
-       "400": {
-        "head": 322,
-        "avg_wt": 455,
-        "cwt": 511.82,
-        "per_head": 2328.19,
-        "lo": 464.0,
-        "hi": 565.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 322,
-        "avg_wt": 544,
-        "cwt": 437.59,
-        "per_head": 2379.84,
-        "lo": 405.0,
-        "hi": 487.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 594,
-        "avg_wt": 636,
-        "cwt": 373.0,
-        "per_head": 2371.71,
-        "lo": 330.0,
-        "hi": 412.5,
-        "rows": 2
-       },
-       "700": {
-        "head": 197,
-        "avg_wt": 728,
-        "cwt": 331.1,
-        "per_head": 2411.31,
-        "lo": 290.0,
-        "hi": 347.5,
-        "rows": 3
-       },
-       "800": {
-        "head": 23,
-        "avg_wt": 866,
-        "cwt": 314.99,
-        "per_head": 2726.69,
-        "lo": 308.0,
-        "hi": 327.5,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 15,
-        "avg_wt": 356,
-        "cwt": 484.06,
-        "per_head": 1722.28,
-        "lo": 462.5,
-        "hi": 495.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 259,
-        "avg_wt": 466,
-        "cwt": 463.9,
-        "per_head": 2161.89,
-        "lo": 412.5,
-        "hi": 512.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 114,
-        "avg_wt": 546,
-        "cwt": 397.89,
-        "per_head": 2171.5,
-        "lo": 346.0,
-        "hi": 462.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 199,
-        "avg_wt": 639,
-        "cwt": 360.99,
-        "per_head": 2306.94,
-        "lo": 307.0,
-        "hi": 400.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 28,
-        "avg_wt": 744,
-        "cwt": 324.94,
-        "per_head": 2417.52,
-        "lo": 311.0,
-        "hi": 339.5,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 117,
-        "avg_wt": 364,
-        "cwt": 481.73,
-        "per_head": 1751.6,
-        "lo": 450.0,
-        "hi": 520.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 168,
-        "avg_wt": 432,
-        "cwt": 438.97,
-        "per_head": 1896.61,
-        "lo": 405.0,
-        "hi": 457.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 387,
-        "avg_wt": 550,
-        "cwt": 367.62,
-        "per_head": 2020.68,
-        "lo": 320.0,
-        "hi": 411.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 269,
-        "avg_wt": 624,
-        "cwt": 327.34,
-        "per_head": 2041.79,
-        "lo": 301.0,
-        "hi": 359.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 46,
-        "avg_wt": 754,
-        "cwt": 298.59,
-        "per_head": 2251.74,
-        "lo": 265.0,
-        "hi": 335.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 68,
-        "avg_wt": 840,
-        "cwt": 291.31,
-        "per_head": 2446.45,
-        "lo": 260.0,
-        "hi": 302.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 78,
-        "avg_wt": 363,
-        "cwt": 411.03,
-        "per_head": 1493.35,
-        "lo": 370.0,
-        "hi": 452.5,
-        "rows": 2
-       },
-       "400": {
-        "head": 212,
-        "avg_wt": 459,
-        "cwt": 381.62,
-        "per_head": 1750.55,
-        "lo": 332.5,
-        "hi": 427.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 247,
-        "avg_wt": 539,
-        "cwt": 363.03,
-        "per_head": 1954.92,
-        "lo": 287.5,
-        "hi": 390.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 98,
-        "avg_wt": 623,
-        "cwt": 329.98,
-        "per_head": 2054.94,
-        "lo": 252.5,
-        "hi": 351.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 19,
-        "avg_wt": 744,
-        "cwt": 274.31,
-        "per_head": 2042.14,
-        "lo": 217.5,
-        "hi": 295.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 19,
-        "avg_wt": 837,
-        "cwt": 243.27,
-        "per_head": 2036.83,
-        "lo": 202.5,
-        "hi": 279.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 3604
     }
    ],
    "slug": "1907",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1907",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "IN",
    "id": "in-weekly",
    "sales": [
+    {
+     "date": "2026-11-28",
+     "receipts": 1904,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 1,
+        "avg_wt": 320,
+        "cwt": 290.0,
+        "per_head": 928.0,
+        "lo": 290.0,
+        "hi": 290.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 0
+    },
     {
      "date": "2026-11-16",
      "receipts": 2208,
@@ -42952,161 +42972,251 @@
       }
      },
      "noted_head": 0
-    },
-    {
-     "date": "2026-11-09",
-     "receipts": 3002,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 4,
-        "avg_wt": 345,
-        "cwt": 435.0,
-        "per_head": 1500.75,
-        "lo": 435.0,
-        "hi": 435.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 52,
-        "avg_wt": 464,
-        "cwt": 407.55,
-        "per_head": 1891.03,
-        "lo": 395.0,
-        "hi": 415.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 81,
-        "avg_wt": 558,
-        "cwt": 366.0,
-        "per_head": 2042.84,
-        "lo": 355.0,
-        "hi": 375.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 44,
-        "avg_wt": 642,
-        "cwt": 339.22,
-        "per_head": 2178.59,
-        "lo": 297.0,
-        "hi": 375.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 18,
-        "avg_wt": 742,
-        "cwt": 294.02,
-        "per_head": 2181.32,
-        "lo": 285.0,
-        "hi": 305.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 3,
-        "avg_wt": 860,
-        "cwt": 275.0,
-        "per_head": 2365.0,
-        "lo": 275.0,
-        "hi": 275.0,
-        "rows": 1
-       }
-      },
-      "steers|1-2": {
-       "600": {
-        "head": 73,
-        "avg_wt": 645,
-        "cwt": 337.69,
-        "per_head": 2179.41,
-        "lo": 320.0,
-        "hi": 345.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 43,
-        "avg_wt": 351,
-        "cwt": 409.55,
-        "per_head": 1437.32,
-        "lo": 400.0,
-        "hi": 422.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 84,
-        "avg_wt": 451,
-        "cwt": 376.06,
-        "per_head": 1694.67,
-        "lo": 357.0,
-        "hi": 390.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 131,
-        "avg_wt": 550,
-        "cwt": 318.64,
-        "per_head": 1753.37,
-        "lo": 303.0,
-        "hi": 335.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 48,
-        "avg_wt": 639,
-        "cwt": 281.98,
-        "per_head": 1802.41,
-        "lo": 272.0,
-        "hi": 290.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 9,
-        "avg_wt": 359,
-        "cwt": 357.74,
-        "per_head": 1284.29,
-        "lo": 355.0,
-        "hi": 360.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 25,
-        "avg_wt": 459,
-        "cwt": 333.35,
-        "per_head": 1530.73,
-        "lo": 287.0,
-        "hi": 338.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 4,
-        "avg_wt": 550,
-        "cwt": 255.35,
-        "per_head": 1404.45,
-        "lo": 225.0,
-        "hi": 288.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 11
     }
    ],
    "slug": "1976",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1976",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "OK",
    "id": "ok-weekly",
    "sales": [
+    {
+     "date": "2026-11-27",
+     "receipts": 8654,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 49,
+        "avg_wt": 357,
+        "cwt": 593.04,
+        "per_head": 2114.23,
+        "lo": 532.5,
+        "hi": 620.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 218,
+        "avg_wt": 460,
+        "cwt": 518.02,
+        "per_head": 2383.9,
+        "lo": 401.0,
+        "hi": 567.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 701,
+        "avg_wt": 560,
+        "cwt": 449.87,
+        "per_head": 2519.03,
+        "lo": 379.0,
+        "hi": 525.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 638,
+        "avg_wt": 647,
+        "cwt": 382.52,
+        "per_head": 2474.88,
+        "lo": 338.0,
+        "hi": 422.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 371,
+        "avg_wt": 741,
+        "cwt": 351.55,
+        "per_head": 2605.17,
+        "lo": 300.0,
+        "hi": 371.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 76,
+        "avg_wt": 867,
+        "cwt": 329.85,
+        "per_head": 2859.13,
+        "lo": 290.0,
+        "hi": 338.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 2,
+        "avg_wt": 385,
+        "cwt": 477.0,
+        "per_head": 1836.45,
+        "lo": 477.0,
+        "hi": 477.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 98,
+        "avg_wt": 459,
+        "cwt": 471.61,
+        "per_head": 2164.9,
+        "lo": 443.0,
+        "hi": 510.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 263,
+        "avg_wt": 555,
+        "cwt": 417.52,
+        "per_head": 2317.24,
+        "lo": 375.0,
+        "hi": 450.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 127,
+        "avg_wt": 638,
+        "cwt": 369.62,
+        "per_head": 2359.77,
+        "lo": 340.0,
+        "hi": 391.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 114,
+        "avg_wt": 741,
+        "cwt": 340.2,
+        "per_head": 2519.82,
+        "lo": 315.0,
+        "hi": 355.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 43,
+        "avg_wt": 849,
+        "cwt": 329.76,
+        "per_head": 2799.47,
+        "lo": 316.0,
+        "hi": 346.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 50,
+        "avg_wt": 358,
+        "cwt": 486.7,
+        "per_head": 1742.0,
+        "lo": 427.0,
+        "hi": 520.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 187,
+        "avg_wt": 447,
+        "cwt": 439.59,
+        "per_head": 1966.4,
+        "lo": 383.0,
+        "hi": 490.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 620,
+        "avg_wt": 556,
+        "cwt": 383.1,
+        "per_head": 2131.48,
+        "lo": 330.0,
+        "hi": 435.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 351,
+        "avg_wt": 647,
+        "cwt": 347.3,
+        "per_head": 2247.68,
+        "lo": 301.0,
+        "hi": 368.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 97,
+        "avg_wt": 752,
+        "cwt": 320.95,
+        "per_head": 2412.36,
+        "lo": 250.0,
+        "hi": 335.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 8,
+        "avg_wt": 868,
+        "cwt": 293.84,
+        "per_head": 2551.62,
+        "lo": 255.0,
+        "hi": 299.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 30,
+        "avg_wt": 362,
+        "cwt": 450.05,
+        "per_head": 1630.67,
+        "lo": 409.0,
+        "hi": 480.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 177,
+        "avg_wt": 453,
+        "cwt": 412.05,
+        "per_head": 1865.63,
+        "lo": 360.0,
+        "hi": 447.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 95,
+        "avg_wt": 542,
+        "cwt": 367.76,
+        "per_head": 1994.64,
+        "lo": 352.0,
+        "hi": 405.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 50,
+        "avg_wt": 645,
+        "cwt": 335.94,
+        "per_head": 2168.13,
+        "lo": 300.0,
+        "hi": 355.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 31,
+        "avg_wt": 746,
+        "cwt": 318.1,
+        "per_head": 2374.08,
+        "lo": 287.0,
+        "hi": 332.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 3,
+        "avg_wt": 818,
+        "cwt": 300.0,
+        "per_head": 2454.0,
+        "lo": 300.0,
+        "hi": 300.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 1114
+    },
     {
      "date": "2026-11-20",
      "receipts": 31015,
@@ -43337,251 +43447,215 @@
       }
      },
      "noted_head": 5083
-    },
-    {
-     "date": "2026-11-13",
-     "receipts": 28933,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 216,
-        "avg_wt": 358,
-        "cwt": 559.42,
-        "per_head": 2000.66,
-        "lo": 420.0,
-        "hi": 690.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 636,
-        "avg_wt": 461,
-        "cwt": 490.7,
-        "per_head": 2263.08,
-        "lo": 372.0,
-        "hi": 580.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 906,
-        "avg_wt": 545,
-        "cwt": 434.59,
-        "per_head": 2368.6,
-        "lo": 342.0,
-        "hi": 512.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 1976,
-        "avg_wt": 636,
-        "cwt": 389.36,
-        "per_head": 2477.32,
-        "lo": 325.0,
-        "hi": 424.5,
-        "rows": 2
-       },
-       "700": {
-        "head": 714,
-        "avg_wt": 745,
-        "cwt": 341.5,
-        "per_head": 2545.36,
-        "lo": 311.0,
-        "hi": 367.5,
-        "rows": 2
-       },
-       "800": {
-        "head": 704,
-        "avg_wt": 863,
-        "cwt": 330.87,
-        "per_head": 2854.77,
-        "lo": 295.0,
-        "hi": 339.5,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 31,
-        "avg_wt": 347,
-        "cwt": 505.49,
-        "per_head": 1752.9,
-        "lo": 400.0,
-        "hi": 590.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 79,
-        "avg_wt": 456,
-        "cwt": 455.34,
-        "per_head": 2077.74,
-        "lo": 400.0,
-        "hi": 480.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 383,
-        "avg_wt": 557,
-        "cwt": 398.36,
-        "per_head": 2218.3,
-        "lo": 347.0,
-        "hi": 447.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 317,
-        "avg_wt": 666,
-        "cwt": 346.21,
-        "per_head": 2304.56,
-        "lo": 310.0,
-        "hi": 382.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 413,
-        "avg_wt": 747,
-        "cwt": 329.38,
-        "per_head": 2459.13,
-        "lo": 305.0,
-        "hi": 350.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 233,
-        "avg_wt": 856,
-        "cwt": 314.27,
-        "per_head": 2689.69,
-        "lo": 300.0,
-        "hi": 325.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 239,
-        "avg_wt": 350,
-        "cwt": 471.76,
-        "per_head": 1650.82,
-        "lo": 405.0,
-        "hi": 540.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 675,
-        "avg_wt": 455,
-        "cwt": 405.7,
-        "per_head": 1844.24,
-        "lo": 346.0,
-        "hi": 463.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 646,
-        "avg_wt": 541,
-        "cwt": 367.84,
-        "per_head": 1989.02,
-        "lo": 300.0,
-        "hi": 410.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 510,
-        "avg_wt": 646,
-        "cwt": 332.6,
-        "per_head": 2148.04,
-        "lo": 280.0,
-        "hi": 369.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 350,
-        "avg_wt": 728,
-        "cwt": 319.76,
-        "per_head": 2327.78,
-        "lo": 282.0,
-        "hi": 334.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 158,
-        "avg_wt": 845,
-        "cwt": 299.7,
-        "per_head": 2532.9,
-        "lo": 240.0,
-        "hi": 317.5,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 72,
-        "avg_wt": 384,
-        "cwt": 407.63,
-        "per_head": 1566.33,
-        "lo": 335.0,
-        "hi": 485.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 264,
-        "avg_wt": 463,
-        "cwt": 376.65,
-        "per_head": 1743.84,
-        "lo": 322.0,
-        "hi": 452.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 462,
-        "avg_wt": 547,
-        "cwt": 345.16,
-        "per_head": 1887.14,
-        "lo": 312.0,
-        "hi": 391.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 313,
-        "avg_wt": 642,
-        "cwt": 320.64,
-        "per_head": 2059.11,
-        "lo": 300.0,
-        "hi": 338.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 250,
-        "avg_wt": 760,
-        "cwt": 305.76,
-        "per_head": 2322.99,
-        "lo": 292.5,
-        "hi": 326.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 37,
-        "avg_wt": 853,
-        "cwt": 277.77,
-        "per_head": 2369.79,
-        "lo": 257.5,
-        "hi": 289.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 5829
     }
    ],
    "slug": "1831",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1831",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
    "state": "NM",
    "id": "nm-weekly",
    "sales": [
+    {
+     "date": "2026-11-27",
+     "receipts": 1695,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 26,
+        "avg_wt": 354,
+        "cwt": 542.28,
+        "per_head": 1921.35,
+        "lo": 535.0,
+        "hi": 560.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 43,
+        "avg_wt": 455,
+        "cwt": 486.03,
+        "per_head": 2210.2,
+        "lo": 465.0,
+        "hi": 520.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 37,
+        "avg_wt": 547,
+        "cwt": 455.6,
+        "per_head": 2490.78,
+        "lo": 435.0,
+        "hi": 470.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 69,
+        "avg_wt": 641,
+        "cwt": 367.01,
+        "per_head": 2354.28,
+        "lo": 335.0,
+        "hi": 395.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 54,
+        "avg_wt": 727,
+        "cwt": 327.49,
+        "per_head": 2380.85,
+        "lo": 320.0,
+        "hi": 339.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 5,
+        "avg_wt": 867,
+        "cwt": 279.97,
+        "per_head": 2427.31,
+        "lo": 251.0,
+        "hi": 311.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "400": {
+        "head": 31,
+        "avg_wt": 437,
+        "cwt": 449.86,
+        "per_head": 1966.32,
+        "lo": 415.0,
+        "hi": 470.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 42,
+        "avg_wt": 558,
+        "cwt": 384.54,
+        "per_head": 2144.36,
+        "lo": 342.0,
+        "hi": 415.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 27,
+        "avg_wt": 634,
+        "cwt": 332.97,
+        "per_head": 2111.74,
+        "lo": 304.0,
+        "hi": 350.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 2,
+        "avg_wt": 720,
+        "cwt": 296.0,
+        "per_head": 2131.2,
+        "lo": 296.0,
+        "hi": 296.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 40,
+        "avg_wt": 363,
+        "cwt": 440.94,
+        "per_head": 1600.16,
+        "lo": 400.0,
+        "hi": 460.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 36,
+        "avg_wt": 459,
+        "cwt": 385.9,
+        "per_head": 1772.13,
+        "lo": 370.0,
+        "hi": 415.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 48,
+        "avg_wt": 546,
+        "cwt": 346.63,
+        "per_head": 1893.24,
+        "lo": 317.0,
+        "hi": 364.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 29,
+        "avg_wt": 638,
+        "cwt": 300.57,
+        "per_head": 1918.6,
+        "lo": 250.0,
+        "hi": 325.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 7,
+        "avg_wt": 737,
+        "cwt": 257.01,
+        "per_head": 1894.93,
+        "lo": 253.0,
+        "hi": 263.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 2,
+        "avg_wt": 380,
+        "cwt": 388.0,
+        "per_head": 1474.4,
+        "lo": 388.0,
+        "hi": 388.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 13,
+        "avg_wt": 430,
+        "cwt": 321.71,
+        "per_head": 1382.62,
+        "lo": 320.0,
+        "hi": 330.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 19,
+        "avg_wt": 547,
+        "cwt": 313.9,
+        "per_head": 1716.38,
+        "lo": 290.0,
+        "hi": 328.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 2,
+        "avg_wt": 600,
+        "cwt": 290.0,
+        "per_head": 1740.0,
+        "lo": 290.0,
+        "hi": 290.0,
+        "rows": 1
+       },
+       "700": {
+        "head": 2,
+        "avg_wt": 785,
+        "cwt": 225.0,
+        "per_head": 1766.25,
+        "lo": 225.0,
+        "hi": 225.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 219
+    },
     {
      "date": "2026-11-23",
      "receipts": 6434,
@@ -43803,236 +43877,14 @@
       }
      },
      "noted_head": 819
-    },
-    {
-     "date": "2026-11-16",
-     "receipts": 5747,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 60,
-        "avg_wt": 354,
-        "cwt": 518.85,
-        "per_head": 1836.72,
-        "lo": 450.0,
-        "hi": 605.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 152,
-        "avg_wt": 455,
-        "cwt": 466.31,
-        "per_head": 2120.75,
-        "lo": 415.0,
-        "hi": 520.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 232,
-        "avg_wt": 551,
-        "cwt": 400.58,
-        "per_head": 2205.67,
-        "lo": 355.0,
-        "hi": 440.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 247,
-        "avg_wt": 649,
-        "cwt": 355.85,
-        "per_head": 2311.02,
-        "lo": 317.0,
-        "hi": 385.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 121,
-        "avg_wt": 723,
-        "cwt": 320.9,
-        "per_head": 2321.09,
-        "lo": 280.0,
-        "hi": 336.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 32,
-        "avg_wt": 833,
-        "cwt": 303.91,
-        "per_head": 2530.41,
-        "lo": 270.0,
-        "hi": 320.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 8,
-        "avg_wt": 350,
-        "cwt": 433.41,
-        "per_head": 1516.4,
-        "lo": 400.0,
-        "hi": 455.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 42,
-        "avg_wt": 436,
-        "cwt": 408.91,
-        "per_head": 1783.83,
-        "lo": 330.0,
-        "hi": 479.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 60,
-        "avg_wt": 545,
-        "cwt": 350.49,
-        "per_head": 1909.56,
-        "lo": 310.0,
-        "hi": 397.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 56,
-        "avg_wt": 632,
-        "cwt": 315.05,
-        "per_head": 1990.43,
-        "lo": 285.0,
-        "hi": 340.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 12,
-        "avg_wt": 754,
-        "cwt": 272.21,
-        "per_head": 2052.69,
-        "lo": 252.0,
-        "hi": 301.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 6,
-        "avg_wt": 830,
-        "cwt": 270.59,
-        "per_head": 2245.9,
-        "lo": 260.0,
-        "hi": 276.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 71,
-        "avg_wt": 363,
-        "cwt": 467.65,
-        "per_head": 1695.74,
-        "lo": 415.0,
-        "hi": 540.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 192,
-        "avg_wt": 450,
-        "cwt": 426.87,
-        "per_head": 1921.36,
-        "lo": 360.0,
-        "hi": 451.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 221,
-        "avg_wt": 543,
-        "cwt": 355.49,
-        "per_head": 1931.4,
-        "lo": 300.0,
-        "hi": 405.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 142,
-        "avg_wt": 637,
-        "cwt": 326.02,
-        "per_head": 2076.52,
-        "lo": 295.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 10,
-        "avg_wt": 733,
-        "cwt": 270.17,
-        "per_head": 1980.35,
-        "lo": 262.0,
-        "hi": 290.0,
-        "rows": 1
-       },
-       "800": {
-        "head": 4,
-        "avg_wt": 856,
-        "cwt": 295.0,
-        "per_head": 2525.2,
-        "lo": 295.0,
-        "hi": 295.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 10,
-        "avg_wt": 355,
-        "cwt": 380.96,
-        "per_head": 1354.31,
-        "lo": 370.0,
-        "hi": 405.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 84,
-        "avg_wt": 447,
-        "cwt": 367.35,
-        "per_head": 1641.19,
-        "lo": 330.0,
-        "hi": 395.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 66,
-        "avg_wt": 557,
-        "cwt": 325.72,
-        "per_head": 1815.76,
-        "lo": 285.0,
-        "hi": 362.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 58,
-        "avg_wt": 647,
-        "cwt": 275.22,
-        "per_head": 1780.79,
-        "lo": 250.0,
-        "hi": 292.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 10,
-        "avg_wt": 818,
-        "cwt": 219.65,
-        "per_head": 1797.58,
-        "lo": 174.0,
-        "hi": 245.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 449
     }
    ],
    "slug": "1784",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1784",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-11-28T02:09:50Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-11-30T14:39:20Z"
    }
   }
  ],
@@ -44149,7 +44001,7 @@
    "status": {
     "ok": false,
     "note": "a steers line with no readable price: 'Beef Str 200#-400# – 300-450 LT'",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44236,7 +44088,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44251,7 +44103,7 @@
    "status": {
     "ok": false,
     "note": "not read: the barn has posted no report since 2024-10-15",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44266,7 +44118,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44281,7 +44133,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44294,6 +44146,41 @@
    "sale": "Mon, Tue, Wed and Fri; feeder cattle at special Saturday sales",
    "site": "https://www.equitycoop.com/index.cfm?show=10&mid=298",
    "sales": [
+    {
+     "date": "2026-11-28",
+     "receipts": null,
+     "ranges": [
+      {
+       "sex": "heifers",
+       "lo": 350,
+       "hi": 600,
+       "plo": 300.0,
+       "phi": 450.0
+      },
+      {
+       "sex": "heifers",
+       "lo": 600,
+       "hi": 800,
+       "plo": 250.0,
+       "phi": 350.0
+      },
+      {
+       "sex": "steers",
+       "lo": 350,
+       "hi": 600,
+       "plo": 350.0,
+       "phi": 470.0
+      },
+      {
+       "sex": "steers",
+       "lo": 600,
+       "hi": 800,
+       "plo": 250.0,
+       "phi": 350.0
+      }
+     ],
+     "source_url": "https://www.equitycoop.com/index.cfm?show=10&mid=298"
+    },
     {
      "date": "2026-10-31",
      "receipts": null,
@@ -44328,47 +44215,12 @@
       }
      ],
      "source_url": "https://www.equitycoop.com/index.cfm?show=10&mid=298"
-    },
-    {
-     "date": "2026-09-26",
-     "receipts": null,
-     "ranges": [
-      {
-       "sex": "heifers",
-       "lo": 350,
-       "hi": 600,
-       "plo": 300.0,
-       "phi": 570.0
-      },
-      {
-       "sex": "heifers",
-       "lo": 600,
-       "hi": 800,
-       "plo": 300.0,
-       "phi": 510.0
-      },
-      {
-       "sex": "steers",
-       "lo": 350,
-       "hi": 600,
-       "plo": 350.0,
-       "phi": 600.0
-      },
-      {
-       "sex": "steers",
-       "lo": 600,
-       "hi": 800,
-       "plo": 300.0,
-       "phi": 480.0
-      }
-     ],
-     "source_url": "https://www.equitycoop.com/index.cfm?show=10&mid=298"
     }
    ],
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44383,7 +44235,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44398,7 +44250,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44413,7 +44265,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44500,7 +44352,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44514,7 +44366,7 @@
    "site": "https://www.equitycoop.com/index.cfm?show=10&mid=303",
    "sales": [
     {
-     "date": "2026-11-24",
+     "date": "2026-11-30",
      "receipts": null,
      "ranges": [
       {
@@ -44549,7 +44401,7 @@
      "source_url": "https://www.equitycoop.com/index.cfm?show=10&mid=303"
     },
     {
-     "date": "2026-11-23",
+     "date": "2026-11-24",
      "receipts": null,
      "ranges": [
       {
@@ -44587,7 +44439,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44602,7 +44454,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44617,7 +44469,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44632,7 +44484,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44647,7 +44499,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44762,7 +44614,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44777,7 +44629,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44792,7 +44644,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44807,7 +44659,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   },
   {
@@ -44822,7 +44674,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-11-28T02:09:50Z"
+    "checked": "2026-11-30T14:39:20Z"
    }
   }
  ]
