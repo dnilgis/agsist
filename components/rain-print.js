@@ -2832,7 +2832,8 @@
      instead of cutting it silently (2026-10-15). TEXT_CUT: the name and the
      line under it; a label's goes in LABEL_CUT, beside a link's. */
   var TEXT_CUT = {};
-  function catchPaste(el) {
+  function catchPaste(el, key) {
+    key = key || el.id;   // the sheet's name box (rp-pname) answers for the name box (rp-name)
     el.addEventListener('paste', function (e) {
       var t = '';
       try { t = (e.clipboardData || root.clipboardData).getData('text'); } catch (err) { t = ''; }
@@ -2842,7 +2843,7 @@
       if (!max || full.length <= max) return;
       setTimeout(function () {
         if (/^rp-m\dl$/.test(el.id)) LABEL_CUT[el.id] = { label: el.value, full: full, pasted: true };
-        else TEXT_CUT[el.id] = { kept: el.value, full: full };
+        else TEXT_CUT[key] = { kept: el.value, full: full };
         syncCounts(); restyle(); syncDates();
         if ($('rp-proof').open) proofRender();
       }, 0);
@@ -4866,7 +4867,17 @@
   function proofAlt() {
     return designRows().filter(function (r) { return r[0] !== 'Style'; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('. ') + '.';
   }
+  /* Where the sheet's name box sits: on a phone right under the title bar, where the open sheet shows it (the panel's own
+     first screen is under the pinned Pay block there); on a wide screen first in the panel. */
+  function placeName() {
+    var dlg = $('rp-proof'), w = $('rp-pname-wrap'), body = dlg.querySelector('.rp-proof-body'), panel = dlg.querySelector('.rp-proof-panel');
+    if (!w || !body || !panel) return;
+    if (phoneSheet()) { if (w.nextElementSibling !== body) dlg.insertBefore(w, body); }
+    else if (w.parentNode !== panel) panel.insertBefore(w, panel.firstChild);
+  }
+  function phoneSheet() { try { return !!(root.matchMedia && root.matchMedia('(max-width: 899px)').matches); } catch (e) { return false; } }
   function proofRender() {
+    placeName();
     var dlg = $('rp-proof');
     if (!DATA || BLOCKED) { dlg.close && dlg.open && dlg.close(); return; }
     PROOF_VIEW = PICK === 'framed12x18' ? 'framed' : 'print';
@@ -4905,8 +4916,8 @@
     $('rp-proof-when').textContent = when;
     $('rp-proof-when').hidden = !when;
     /* WHEN IT ARRIVES, ON THE SHEET (2026-11-30, panel): the same sum the Christmas dates use (proof, the buyer's OK, ship,
-       the mail; data/rain-print.json), counted from today. The line above ("if you OK the proof the day it comes") is
-       what the date rests on, so the two sit together. Nothing for the file, a gift year or a year still being finished. */
+       the mail; data/rain-print.json), counted from today. It rests on the OK the day the proof comes, which the When row
+       of the details says. Nothing for the file, a gift year or a year still being finished. */
     var by = can && !gift && PICK !== 'digital' && !giftYear() && !SETTLE ? arriveBy(OJ().j, PICK, TODAY) : '';
     $('rp-proof-arrive').textContent = by ? 'Should arrive by about ' + dayWords(by) + '.' : '';
     $('rp-proof-arrive').hidden = !by;
@@ -5804,6 +5815,7 @@
     setTimeout(function () { var n = readInputs(); if ((!DRAWING || SAMPLE) && n.place && (SAMPLE || n.place !== ST.place)) run({ type: 'submit', preventDefault: noop, auto: true }); }, 300);
   });
   ['rp-name', 'rp-ded'].concat(dayNums().map(function (i) { return 'rp-m' + i + 'l'; })).forEach(function (id) { catchPaste($(id)); });
+  catchPaste($('rp-pname'), 'rp-name');
   /* THE FUNNEL (2026-10-16): one rain_print_words per kind of word a reader
      touches (name, line, day), once per visit. It says which box, never what
      was typed. */
@@ -6021,7 +6033,7 @@
     n.value = $('rp-pname').value;
     n.dispatchEvent(new Event('input', { bubbles: true }));
     if (n.value !== $('rp-pname').value) $('rp-pname').value = n.value;
-    if ($('rp-proof').open) proofRender();
+    // the sheet's details follow after the same quiet as step 2's box (restyle(true) redraws, and render() redraws the sheet): no redraw per letter
   });
   $('rp-proof-change').addEventListener('click', function () {
     closeProof(true);
@@ -6219,6 +6231,7 @@
     var later = function () { if (tick) return; tick = true; (root.requestAnimationFrame || setTimeout)(function () { tick = false; syncStrip(); syncBar(); }); };
     placeNow();
     root.addEventListener('resize', placeNow);
+    root.addEventListener('resize', placeName);
     root.addEventListener('scroll', later, { passive: true });
     root.addEventListener('resize', later);
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) {
