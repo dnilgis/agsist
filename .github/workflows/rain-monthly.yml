@@ -81,6 +81,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: County rain stories from the private store
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: python3 scripts/rain_stories_private.py restore
       - name: Offline first
         run: |
           python scripts/fetch_county_rain.py --selftest
