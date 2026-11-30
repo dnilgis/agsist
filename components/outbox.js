@@ -43,9 +43,11 @@
  * that route's usual success line (SIGNED). An item past its 7 days leaves
  * storage at the first page load after that, so the address is removed then,
  * not at the minute it turns 7 days old. Signups are capped at SIGNUPS_MAX and
- * never push out the other kept items. A signup sends queued_at (when the reader
- * signed up), so the worker writes nothing for a signup older than a stop link
- * or older than what it already holds. A try is counted before it goes, and a
+ * never push out the other kept items. A signup sends queued_age_ms (how long ago
+ * the reader signed up, by the reader's own clock; the worker stamps it on its own
+ * clock) and queued_at (the reader's time of day, for an older worker), so the worker
+ * writes nothing for a signup older than a stop link or older than what it already
+ * holds. Signups go out before the other kept items, so a blocked note never holds one. A try is counted before it goes, and a
  * signup at its last try is dropped before it would go again. A signup that
  * misses does not hold up the other kept items behind it.
  * Refused by the worker: dropped quietly (the backup form copy stands); a watch
@@ -169,7 +171,11 @@
     var init = { method: x.method, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined,
       headers: { Accept: 'application/json' } };
     // a signup carries when the reader signed up: the worker writes nothing for one older than a stop link
-    var body = x.kind === 'signup' && x.body && typeof x.body === 'object' ? Object.assign({}, x.body, { queued_at: x.t }) : x.body;
+    // queued_age_ms is a difference on the reader's own clock, so the worker can stamp the signup on its own clock
+    // (a reader's clock that is off cannot move it); queued_at, the reader's time of day, rides along for a worker
+    // from before v5.74 and is read only when the age is missing
+    var body = x.kind === 'signup' && x.body && typeof x.body === 'object'
+      ? Object.assign({}, x.body, { queued_at: x.t, queued_age_ms: Math.max(0, now() - (x.t || now())) }) : x.body;
     if (body !== undefined) { init.body = JSON.stringify(body); init.headers['Content-Type'] = 'application/json'; }
     return realFetch(x).call(root, target(x.url), init).then(function (r) {
       clearTimeout(timer);
@@ -243,7 +249,11 @@
     var quiet = opts && opts.quiet;
     running = Promise.resolve(withLock(function () {
       var out = { sent: [], kept: 0, refused: [] };
-      var ids = prune().map(function (x) { return x.id; });
+      // signups go first: other kept work that the worker still does not answer stops the line (below), and a
+      // signup is never left waiting behind it. Each group keeps the order it was saved in.
+      var kept = prune();
+      var ids = kept.filter(function (x) { return x.kind === 'signup'; }).concat(kept.filter(function (x) { return x.kind !== 'signup'; }))
+        .map(function (x) { return x.id; });
       return ids.reduce(function (p, id) {
         return p.then(function () {
           var x = read().filter(function (y) { return y.id === id; })[0];
