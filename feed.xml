@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:12:43 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 12:05:25 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Ohio gets 1.61 inches of rain in a week</title>
+      <link>https://agsist.com/daily/2026-11-30</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-11-30</guid>
+      <pubDate>Mon, 30 Nov 2026 12:04:18 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Ohio got more than twice its normal rain last week, about 1.61 inches against 0.66. Wet ground this late in November leaves fieldwork and fall fertilizer plans behind where they were a week ago.
+• Wheat leads grains overnight
+• Livestock settled higher Friday
+Read more: https://agsist.com/daily/2026-11-30</description>
+    </item>
     <item>
       <title>Ohio rain hits 1.47 inches, double the normal week</title>
       <link>https://agsist.com/daily/2026-11-29</link>
@@ -337,17 +348,6 @@ Read more: https://agsist.com/daily/2026-11-02</description>
 • Cattle and hogs slip
 • Crude stays high
 Read more: https://agsist.com/daily/2026-11-01</description>
-    </item>
-    <item>
-      <title>Corn ends the week at $4.47¾; crude up 2.1% to $104.12</title>
-      <link>https://agsist.com/daily/2026-10-31</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-10-31</guid>
-      <pubDate>Sat, 31 Oct 2026 10:54:28 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>December corn closed Friday at $4.47¾, down 3½ cents, its second lower close in a row. Beans added 2½ cents to $12.22¼, so corn lost a little ground to beans on the week. Crude ended at $104.12, up 2.1%, which keeps diesel costs firm while corn sits near its harvest lows.
-• Grains close the week soft
-• Cattle and hogs slip
-Read more: https://agsist.com/daily/2026-10-31</description>
     </item>
   </channel>
 </rss>
