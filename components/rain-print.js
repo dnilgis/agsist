@@ -2658,6 +2658,7 @@
   // The line under the frame: what is hanging there.
   function sampleLine(on) {
     $('rp-sample-line').hidden = !on;
+    syncPayLabel();
     var t = EMPTY_CAP, ex = SHOW_EX && DATA && !BLOCKED;
     if (t === EMPTY_CAP) t = $('rp-wall').getAttribute('data-view') === 'print' ? 'The print alone, 13 x 19' : 'Print in ' + (frameColor(FRAME) === 'oak' ? 'an oak' : 'a black') + ' frame';
     if (on) t = 'Sample: ' + SAMPLE.place + ', ' + SAMPLE.year + (ex ? ', with example words. Yours start blank.' : '.');
@@ -3082,6 +3083,7 @@
     doc.querySelectorAll('#rp-maker button').forEach(function (b) { b.disabled = !on || !DATA || !!PREVIEW || SETTLE; });
     syncGift();
     if (typeof GIFT !== 'undefined' && GIFT) syncGiftUse();
+    syncPayLabel(); step3Maybe();
     syncPending(); syncBar(); syncStrip();
   }
 
@@ -3648,7 +3650,7 @@
     // another town or year: the last draw's email card goes until this one is drawn
     if (YA.inp && YA.inp !== ST.year + '|' + ST.place) yearAskOff();
     if (ST.records) recordsReady();
-    $('rp-buy-note').textContent = ''; BUY_NOTE_CODE = ''; $('rp-noname').hidden = true;
+    $('rp-buy-note').textContent = ''; BUY_NOTE_CODE = '';
     // a note about the last draw's station is about that draw only
     if (!$('rp-link-note').classList.contains('rp-bad')) $('rp-link-note').hidden = true;
     var go = $('rp-go'), sel = $('rp-station');
@@ -4007,7 +4009,7 @@
      button that pays. Checkout is Stripe in the same tab: the design is
      in the address bar and saved for the way back, and Stripe sends the buyer
      back to rain-print?paid=<product>&s=<session> (PAID below). */
-  var PICK = 'framed12x18', NONAME_OK = false, PICK_CHOSEN = false, FRAME = 'oak';
+  var PICK = 'framed12x18', PICK_CHOSEN = false, FRAME = 'oak';
   /* PAST A CUTOFF (2026-10-17, gift-buyers panel): Framed stays picked only
      while it still makes Christmas. Past its date the page starts on the best
      choice that still does, the print through its own date, then the digital
@@ -4050,9 +4052,17 @@
     $('rp-pframe-wrap').hidden = PICK !== 'framed12x18';
     $('ro-frame-wrap').hidden = $('ro-choice').value !== 'framed12x18';
   }
+  /* The step 3 button before a print of the reader's own is drawn (the Chetek sample, or an empty box): it only
+     scrolls to the town box, so it says so (2026-11-30, panel: "Check it and pay $89" on a sample promised more
+     than the tap did). A print drawing, or a station that is blocked, keeps the order wording; its button is off. */
+  function drawFirst() { return !!SAMPLE || (!DATA && !NOART && !BLOCKED); }
+  function syncPayLabel() {
+    var p = pickPrice(PICK);
+    $('rp-pay').textContent = drawFirst() ? 'Draw yours first' : 'Check it and pay' + (p ? ' ' + p : '');
+  }
   function syncPick() {
     var p = pickPrice(PICK), link = !!payLink(PICK);
-    $('rp-pay').textContent = 'Check it and pay' + (p ? ' ' + p : '');
+    syncPayLabel();
     $('rp-bar-what').textContent = PICK_WORD[PICK] + (p ? ' \u00b7 ' + p : '');
     // two short lines by the button: when it comes, then the guarantee (buyLine, promiseLine; 2026-10-20)
     $('rp-promise').textContent = promiseLine(PICK);
@@ -4301,7 +4311,6 @@
   function checkIt() {
     flushRedraw();
     endExample();
-    $('rp-noname').hidden = true;
     if (!canOrder()) {
       // Nothing of the reader's is drawn yet (the sample, or an empty box): send them to the town box.
       if (BLOCKED) return;
@@ -4324,13 +4333,9 @@
     }
     buyNote('');
     if (GIFT && GIFT.usable) { useGift(); return; }
-    // no name on it: ask once (2026-10-14: the fastest way to checkout left a gift's name off)
-    if (!ST.name && !NONAME_OK) {
-      $('rp-noname').hidden = false;
-      noteInView($('rp-noname'));
-      try { $('rp-noname-add').focus({ preventScroll: true }); } catch (err) {}
-      return;
-    }
+    /* No name on it is not a stop (2026-11-30, panel: from the order box at the top the question threw a phone buyer
+       2,600 px down to a note). The sheet carries the name as an optional box, so the fast way to checkout still
+       shows it once and never blocks. */
     openProof(true);
   }
   function goTo(u) { try { root.location.assign(u); } catch (err) { root.location.href = u; } }
@@ -4544,10 +4549,10 @@
      service fails, or a product has no payment link, the order form takes the
      order with the full design code. */
   var MINT_WAIT_MS = 4000, GIFT_KEPT = {};
-  // checkIt's two questions, for pay(): a marked day that can't go on the print (rows), or no name and no OK to go without one
-  function stepBack(rows) {
-    if (rows) { dayNums().forEach(function (i) { if (rowUsed(i)) TOUCHED[i] = true; }); syncDates(); return !!badRow(); }
-    return !ST.name && !NONAME_OK;
+  // checkIt's question, for pay(): a marked day that can't go on the print. A missing name is not a question (2026-11-30).
+  function stepBack() {
+    dayNums().forEach(function (i) { if (rowUsed(i)) TOUCHED[i] = true; }); syncDates();
+    return !!badRow();
   }
   function pay(opts) {
     var id = PICK;
@@ -4556,14 +4561,13 @@
     var why = orderBlock();
     if (why) { proofSay(why); return; }
     /* The sheet also opens from a tap on the print or Up close, which skip checkIt's questions. Pay asks the same ones
-       before it goes to Stripe (2026-11-26, with the tick gone): a bad marked day, then a print with no name. */
-    if (stepBack(true)) { closeProof(true); checkIt(); return; }
+       before it goes to Stripe (2026-11-26, with the tick gone): a bad marked day. A missing name never stops it (2026-11-30). */
+    if (stepBack()) { closeProof(true); checkIt(); return; }
     /* No tick box (2026-11-26, Rain Print checkout drop): the buyer approves the proof by email before anything is made, so
        a required tick here was a second approval that only stopped people at the last step. Pay is the one tap; the line
        above it says what to check, and the lines around Pay say the email proof is the real OK. */
     PROOF_OK = encodeCode(ST);
     if (GIFT && GIFT.usable) { closeProof(true); useGift(); return; }
-    if (stepBack(false)) { closeProof(true); checkIt(); return; }
     var gift = pgOn();
     if (gift) {
       var chk = pgOrder('');
@@ -4900,6 +4904,15 @@
     var when = can && !gift ? payWhen(PICK, TODAY) : '';
     $('rp-proof-when').textContent = when;
     $('rp-proof-when').hidden = !when;
+    /* WHEN IT ARRIVES, ON THE SHEET (2026-11-30, panel): the same sum the Christmas dates use (proof, the buyer's OK, ship,
+       the mail; data/rain-print.json), counted from today. The line above ("if you OK the proof the day it comes") is
+       what the date rests on, so the two sit together. Nothing for the file, a gift year or a year still being finished. */
+    var by = can && !gift && PICK !== 'digital' && !giftYear() && !SETTLE ? arriveBy(OJ().j, PICK, TODAY) : '';
+    $('rp-proof-arrive').textContent = by ? 'Should arrive by about ' + dayWords(by) + '.' : '';
+    $('rp-proof-arrive').hidden = !by;
+    // the name, optional, asked here (it was a stop at the order box before): shown when it can still go on the print
+    $('rp-pname-wrap').hidden = !can;
+    if (doc.activeElement !== $('rp-pname')) $('rp-pname').value = $('rp-name').value;
     pgSync();
   }
   /* RIGHT ABOVE PAY (2026-10-17, panels): who the next email comes from and
@@ -5799,7 +5812,7 @@
   ['rp-name', 'rp-ded'].concat(dayNums().map(function (i) { return 'rp-m' + i + 'l'; })).forEach(function (id) {
     $(id).addEventListener('change', function () { if ($(id).value.trim()) wordsEvent(id === 'rp-name' ? 'name' : id === 'rp-ded' ? 'line' : 'day'); });
   });
-  ['rp-name', 'rp-ded'].concat(dayNums().map(function (i) { return 'rp-m' + i + 'l'; })).forEach(function (id) { $(id).addEventListener('input', function () { endExample(); cleanField(id); if (id === 'rp-name' && $(id).value) $('rp-noname').hidden = true; restyle(true); syncDates(); }); });
+  ['rp-name', 'rp-ded'].concat(dayNums().map(function (i) { return 'rp-m' + i + 'l'; })).forEach(function (id) { $(id).addEventListener('input', function () { endExample(); cleanField(id); restyle(true); syncDates(); }); });
   dayNums().forEach(function (i) {
     // the chip's "now pick its month and day" has been followed (or the reader moved on): it goes
     $('rp-m' + i + 'mo').addEventListener('change', function () { endExample(); syncDayList(i); syncDates(); restyle(); stripSay(i); dateSay(''); });
@@ -5993,12 +6006,6 @@
     if (b) nowOrder(b.getAttribute('data-now'));
   });
   $('rp-now-gift').addEventListener('click', nowGift);
-  $('rp-noname-add').addEventListener('click', function () {
-    $('rp-noname').hidden = true;
-    try { $('rp-name').scrollIntoView({ behavior: smooth(), block: 'center' }); } catch (e) {}
-    try { $('rp-name').focus({ preventScroll: true }); } catch (e) {}
-  });
-  $('rp-noname-go').addEventListener('click', function () { NONAME_OK = true; $('rp-noname').hidden = true; checkIt(); });
   $('ro-choice').addEventListener('change', function () { syncAddress(); syncSummary(); syncFrame(); });
   radios('rp-frame').concat(radios('rp-pframe')).forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { endExample(); setFrame(r.value); if (DATA) updateUrl(); ga('rain_print_frame', { color: r.value, where: r.name === 'rp-pframe' ? 'review' : 'step3' }); } }); });
   $('ro-frame').addEventListener('change', function () { setFrame($('ro-frame').value); if (DATA) updateUrl(); });
@@ -6008,6 +6015,14 @@
   art.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a,button,input,select')) return; openProof(); });
   $('rp-proof-close').addEventListener('click', function () { closeProof(false); });
   $('rp-proof-order').addEventListener('click', function () { pay(); });
+  // the sheet's optional name box is the name box of step 2 (same words, same limits); the sheet's details follow it
+  $('rp-pname').addEventListener('input', function () {
+    var n = $('rp-name');
+    n.value = $('rp-pname').value;
+    n.dispatchEvent(new Event('input', { bubbles: true }));
+    if (n.value !== $('rp-pname').value) $('rp-pname').value = n.value;
+    if ($('rp-proof').open) proofRender();
+  });
   $('rp-proof-change').addEventListener('click', function () {
     closeProof(true);
     try { $('rp-design').scrollIntoView({ behavior: smooth(), block: 'start' }); } catch (e) {}
@@ -6209,7 +6224,7 @@
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) {
       PAY_SEEN = es[es.length - 1].isIntersecting; syncBar();
       // the funnel: the pay button came on screen, once a visit (sample says whether it was still the sample)
-      if (PAY_SEEN && !STEP3_SENT) { STEP3_SENT = true; ga('rain_print_step3', { choice: PICK, sample: SAMPLE ? 1 : 0 }); }
+      step3Maybe();
     }).observe($('rp-pay-wrap'));
     // the funnel: draw, then the order under the print on screen (once a visit), then buy
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) {
@@ -6244,6 +6259,14 @@
   root.addEventListener('pageshow', function (e) { if (e.persisted) { proofSay(''); syncBar(); } });
   // the business card opens itself for a link to it
   var STEP3_SENT = false;
+  /* The funnel: the pay button on screen with a print of the reader's own drawn, once a visit. On the sample it only
+     scrolls to the town box, so it is not counted (2026-11-30); the draw that follows counts it if the button is
+     still on screen (showBuy). */
+  function step3Maybe() {
+    if (!PAY_SEEN || STEP3_SENT || SAMPLE || !DATA || BLOCKED) return;
+    STEP3_SENT = true;
+    ga('rain_print_step3', { choice: PICK, sample: 0 });
+  }
   $('rp-biz-d').addEventListener('toggle', function () { if ($('rp-biz-d').open && !BIZ_SENT) { BIZ_SENT = true; ga('rain_print_business_open', {}); } });
   var BIZ_SENT = false;
   function bizHash() { if (root.location.hash === '#rp-biz' || root.location.hash === '#rb-form') $('rp-biz-d').open = true; }
