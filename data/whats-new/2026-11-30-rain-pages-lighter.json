@@ -1,7 +1,0 @@
-{
- "id": "2026-11-30-rain-pages-lighter",
- "date": "2026-11-30",
- "title": "County rain pages a little lighter",
- "line": "Each county rain page sheds a little repeated code, so it loads a touch faster. The words, numbers and charts are the same.",
- "link": "/rain"
-}
