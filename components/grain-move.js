@@ -1,8 +1,9 @@
 /* grain-move.js: "Grain movement" on /cash-bids/<state>/, loaded when the reader asks for it.
-   The numbers live in /data/transport/state/<ST>.json (written weekly by the transport job). Nothing is
-   computed here: every figure, week, sample size and the claim sentence come from the file and are printed
-   as they are. The sections sit side by side; no sentence links them and none says one moved the other. A
-   file older than 14 days, or one that is missing, prints nothing but a plain note. */
+   The numbers live in /data/transport/state/<ST>.json (written weekly by the transport job). The file holds every
+   figure, week, sample size and the claim sentence; this script only lays them out and formats dates and numbers.
+   Each block is judged on its own week: one whose week is more than 14 days old is held back with a plain note, and
+   one the weekly job could not refresh says since when it has not been read. The sections sit side by side; no
+   sentence links them and none says one moved the other. A missing file prints a plain note. */
 (function () {
   'use strict';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -23,6 +24,16 @@
     if (window.AG && AG.px && AG.px.basis) return AG.px.basis(c);
     return c === 0 ? 'even' : (c > 0 ? '+' : '−') + Math.abs(c) + '¢';
   }
+  function stale(week) { return age(week) > STALE_DAYS; }
+  function held(title, week) {
+    return '<h3>' + title + '</h3><p class="cbt-sub">The latest week we have is ' + day(week, true)
+      + ', too old to show. It is held back until the next weekly read.</p>';
+  }
+  function carried(b) {
+    return b && b.not_read_since
+      ? '<p class="cbt-sub"><b>Not read since ' + day(b.not_read_since, true) + '.</b> The last read is shown, with the week it describes.</p>'
+      : '';
+  }
   function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function age(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
@@ -31,11 +42,13 @@
   }
 
   function railOrders(o, name) {
-    var h = '<h3>Railcars: grain car orders in ' + esc(name) + '</h3>';
+    var title = 'Railcars: manifest (single-car) grain car orders in ' + esc(name);
+    if (stale(o.week)) return held(title, o.week);
+    var h = '<h3>' + title + '</h3>' + carried(o);
     var who = o.railroads && o.railroads.length ? o.railroads.join(', ') : 'no railroad';
     h += '<p class="cbt-sub">Week ending ' + day(o.week, true) + (o.published ? ', filed ' + day(o.published) : '')
       + '. Filed by ' + esc(who) + ' (n = ' + plural((o.railroads || []).length, 'railroad') + '). '
-      + 'Cars ordered, cars filled, and orders past due that week.</p>';
+      + 'Cars ordered, cars filled, and orders past due that week. Manifest means single cars: shuttle and unit trains are not included.</p>';
     h += '<div class="cbt-scroll"><table class="cbt-t"><thead><tr><th>Week ending</th><th class="n">Ordered</th>'
       + '<th class="n">Filled</th><th class="n">Past due</th></tr></thead><tbody>';
     h += '<tr><td><b>' + day(o.week, true) + '</b></td><td class="n">' + num(o.placed) + '</td><td class="n">'
@@ -52,7 +65,9 @@
     return h;
   }
   function carloads(c) {
-    var h = '<h3>Railcars: grain carloads, whole country</h3>';
+    var title = 'Railcars: grain carloads, whole country';
+    if (stale(c.week)) return held(title, c.week);
+    var h = '<h3>' + title + '</h3>' + carried(c);
     h += '<p class="cbt-sub">Week ending ' + day(c.week, true) + ': <b>' + num(c.value) + '</b> cars loaded with grain. '
       + 'This table has no state, so it is the U.S. total for the big railroads, not this state.</p>';
     if (c.prior && c.prior.length) {
@@ -65,14 +80,18 @@
     return h;
   }
   function barge(b, name) {
-    var h = '<h3>Barges: downbound river rate near ' + esc(name) + '</h3>';
+    var title = 'Barges: downbound river rate near ' + esc(name);
+    var segs = b.segments.filter(function (s) { return !stale(s.week); });
+    if (!segs.length) return held(title, b.segments[0].week);
+    var h = '<h3>' + title + '</h3>' + carried(b);
     h += '<p class="cbt-sub">Rate as a percent of the 1976 tariff. A higher number is a dearer barge.</p><ul class="cbt-list">';
-    b.segments.forEach(function (s) {
+    segs.forEach(function (s) {
       var line = '<b>' + esc(s.name) + '</b>: ' + num(s.value) + '% for the week of ' + day(s.week, true);
       if (s.prev) line += ' (' + num(s.prev.value) + '% the week of ' + day(s.prev.week) + ')';
       line += '. ';
       if (s.lo != null) {
-        line += 'The same week in the ' + plural(s.n_prior, 'year') + ' before ran ' + num(s.lo) + '% to ' + num(s.hi)
+        line += 'The same week ' + (s.n_prior >= (s.of || 5) ? 'in the ' + (s.of || 5) + ' years before' : 'in ' + s.n_prior + ' of the ' + (s.of || 5) + ' years before')
+          + ' ran ' + num(s.lo) + '% to ' + num(s.hi)
           + '%; this week is ' + (s.where === 'inside' ? 'inside that range' : s.where + ' it') + '. ';
       } else {
         line += 'No range shown: ' + esc(s.why || 'too few earlier years') + '. ';
@@ -85,10 +104,14 @@
     return h + '</ul>';
   }
   function basis(b, name) {
-    var crops = b.crops || {}, keys = Object.keys(crops), h = '<h3>Our basis in ' + esc(name) + '</h3>';
+    var crops = b.crops || {}, all = Object.keys(crops), h = '<h3>Our basis in ' + esc(name) + '</h3>';
+    var keys = all.filter(function (k) { return !stale(crops[k].to); });
+    if (all.length && !keys.length) {
+      return h + '<p class="cbt-sub">The newest weekly line we have ends ' + day(crops[all[0]].to, true)
+        + ', too old to show. It is held back until a current one forms.</p>';
+    }
     if (!keys.length) return h + '<p class="cbt-sub">' + esc(b.why || 'No weekly basis line yet.') + '</p>';
-    h += '<p class="cbt-sub">The middle bid of the elevators in our network, one futures month at a time, weekly. '
-      + 'Cash minus futures.</p><ul class="cbt-list">';
+    h += '<p class="cbt-sub">The middle basis (cash minus futures) of the elevators in our network, one futures month at a time, weekly.</p><ul class="cbt-list">';
     keys.forEach(function (k) {
       var c = crops[k], label = k === 'corn' ? 'Corn' : 'Soybeans';
       var line = '<b>' + label + '</b> against ' + esc(c.contract_label) + ': ' + cents(c.last) + ' for the week ending '
@@ -101,8 +124,8 @@
       }
       h += '<li>' + line + '</li>';
     });
-    h += '</ul><p class="cbt-sub">Our public record starts ' + day(b.public_from, true) + '; the page shows what we have, up to '
-      + (b.window_days || 90) + ' days.</p>';
+    h += '</ul><p class="cbt-sub">The weekly line shown here is the public one: it starts ' + day(b.public_from, true) + ' and keeps the last '
+      + (b.window_days || 90) + ' days. Our full record began ' + day(b.record_began, true) + '.</p>';
     return h;
   }
   function render(doc) {
@@ -142,10 +165,7 @@
     fetch('/data/transport/state/' + encodeURIComponent(st) + '.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (doc) {
-        box.innerHTML = age(doc.generated) > STALE_DAYS
-          ? '<p class="cbt-sub">The railcar, barge and basis numbers for this state were last read ' + esc(day(doc.generated, true))
-            + ' and are held back until the next weekly read.</p>'
-          : render(doc);
+        box.innerHTML = render(doc);
         box.setAttribute('data-done', '1');
         box.hidden = false;
         btn.disabled = false;
