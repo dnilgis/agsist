@@ -211,7 +211,7 @@
     var ahead = r.mean.opt > r.mean.even;
     var hist = r.mean.hist == null ? '' : ' Picking from each grid’s own record alone, without the rates, ' + (r.mean.hist > r.mean.even ? 'also came out ahead' : 'did worse than an even spread') + ' (' + per100(r.mean.hist) + ').';
     /* beside the pick, not only in the fold: the two flattering cuts (grids, years) come with the unflattering one */
-    var single = ahead ? ' Grid by grid and year by year, it was behind in ' + pctTxt(r.gridYearsBehindEvenPct) + ' of grid-years: it costs more, and gets ahead in the dry years.' : '';
+    var single = ahead ? ' It was behind in ' + pctTxt(r.gridYearsBehindEvenPct) + ' of grid-years: it costs more, and gets ahead in the dry years.' : '';
     return { head: who + (ahead
         ? 'this pick beat an even spread in ' + pctTxt(r.gridsAheadOfEvenPct) + ' of grids and in ' + r.yearsAheadOfEven + ' of ' + r.years.n + ' years.' + single
         : 'picking months this way would not have beaten an even spread (ahead in ' + r.yearsAheadOfEven + ' of ' + r.years.n + ' years).'),
@@ -289,8 +289,8 @@
        copy the pick: the panel must not argue with itself. */
     var behind = !!(bt && bt.verdict && bt.verdict.key === 'behind');
     var h = behind ? '<p class="po-verdict po-local">' + esc(bt.verdict.text.replace(/ here\.$/, ' on grid ' + ctx.grid + '.')) + ' The split below is shown so you can see what the record leans on, not to copy.</p>'
-      + '<p class="po-fine">' + esc(np.head + (np.tail || '')) + '</p>'
-      : '<p class="po-verdict">' + esc(np.head) + '</p>' + (np.tail ? '<p class="po-fine">' + esc(np.tail.trim()) + '</p>' : '');
+      + '<p class="po-fine">' + esc(np.head) + '</p>'
+      : '<p class="po-verdict">' + esc(np.head) + '</p>';
     h += '<div class="po-tabs" role="group" aria-label="What to make best">'
       + '<button type="button" class="po-tab' + (state.objective === 'net' ? ' is-on' : '') + '" data-opt-obj="net" aria-pressed="' + (state.objective === 'net') + '">Most expected dollars</button>'
       + '<button type="button" class="po-tab' + (state.objective === 'dry' ? ' is-on' : '') + '" data-opt-obj="dry" aria-pressed="' + (state.objective === 'dry') + '">Most in the driest years</button></div>';
@@ -316,6 +316,8 @@
         + '% and ' + (rr.mean.meanDiff <= 0 ? 'gave up ' + per100(-rr.mean.meanDiff) : 'added ' + per100(rr.mean.meanDiff)) + ' a year per $100 of protection.</p>');
     }
 
+    /* under the pick and its buttons, so the pick and the buttons keep their place at the top on a phone */
+    if (np.tail) h += '<p class="po-fine po-tail">' + esc(np.tail.trim()) + '</p>';
     h += '<p class="po-fine po-grass">' + esc(GRASS_LINE) + '</p>';
     h += '<p class="po-fine po-shown">Shown: ' + (state.objective === 'net'
       ? 'the split with the highest expected payment minus your share of the premium, at ' + ctx.cov + '% coverage, from RMA’s 2027 rates and this grid’s record' + (state.monOn ? ', among the pairs in your months.' : '.')
