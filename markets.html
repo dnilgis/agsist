@@ -412,8 +412,10 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
     if(ce&&roll){ce.textContent='contract roll'+when;ce.className='pc-chg-val roll';ce.style.color='var(--gold,#d4a23f)';return;}
     if(ce&&net!=null){ce.textContent=chgStr(net,pct,isGrain,key)+when;ce.className='pc-chg-val '+chgCls(net);ce.style.color='';}
     /* no change in the file (withheld: the price and the settle before it are not one pair, price-local.js change):
-       the baked change beside a refreshed price is cleared, never left standing */
-    else if(ce&&val!=null){ce.textContent='';ce.className='pc-chg-val nc';ce.style.color='';}
+       the baked change beside a refreshed price is replaced by the dash the build bakes for no change, with the close date
+       (seed_static.py _chg_str), never left standing and never an empty box (Nov 30, 2026: Class III milk had no settle
+       before the day, and the emptied line was a bordered box with nothing in it) */
+    else if(ce&&val!=null){ce.textContent=chgStr(null,null,isGrain,key)+when;ce.className='pc-chg-val nc';ce.style.color='';}
   }
   function setRange(sym,key,q){
     var d=q[sym];if(!d||d.close==null||d.wk52_lo==null)return;
