@@ -1,10 +1,11 @@
 {
   "schema": "agsist-rain-month-ask/1",
-  "about": "The monthly county rain email ask on the county rain pages. {county} is the county's name as the page prints it. live true: the county pages show it.",
+  "about": "The monthly county rain email ask on the county rain pages. {county} is the county's name as the page prints it. live true: the county pages show it. v is the tag of this wording (components/ask-v.js counts the ask under it; the first wording had none).",
   "live": true,
   "topic": "rain-month:{fips}",
-  "ask": "Email me {county}’s rain at the start of each month.",
+  "ask": "On the 2nd of each month, email me {county}’s rain for the month just ended and the year so far against normal.",
   "btn": "Email me",
   "ok": "Done. It comes on the 2nd of each month, with the month just ended.",
-  "note": "One short email a month: the month and the year so far against normal, at this page’s station. Stop any time."
+  "note": "One short email a month, from this page’s station. Stop any time.",
+  "v": "ask-v2-rain"
 }
