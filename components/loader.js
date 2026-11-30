@@ -104,7 +104,7 @@
     window.agsistSignupFallback = { QUEUED: QUEUED, lists: LISTS, realFetch: real };
     try {
       if (!window.AgOutbox && localStorage.getItem('agsist-outbox') && !document.querySelector('script[src^="/components/outbox.js"]')) {
-        var ob = document.createElement('script'); ob.src = '/components/outbox.js?v=5'; ob.defer = true;
+        var ob = document.createElement('script'); ob.src = '/components/outbox.js?v=6'; ob.defer = true;
         (document.head || document.documentElement).appendChild(ob);
       }
     } catch (e) { }
