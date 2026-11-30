@@ -5,17 +5,9 @@
    "to": "/rain/alabama",
    "since": "2026-11-17"
   },
-  "rain/alabama/sumter-county.html": {
+  "rain/alabama/marengo-county.html": {
    "to": "/rain/alabama",
-   "since": "2026-11-26"
-  },
-  "rain/alaska/dillingham-census-area.html": {
-   "to": "/rain/alaska",
-   "since": "2026-11-26"
-  },
-  "rain/alaska/lake-and-peninsula-borough.html": {
-   "to": "/rain/alaska",
-   "since": "2026-11-26"
+   "since": "2026-11-30"
   },
   "rain/arkansas/bradley-county.html": {
    "to": "/rain/arkansas",
@@ -33,17 +25,9 @@
    "to": "/rain/arkansas",
    "since": "2026-11-17"
   },
-  "rain/california/alpine-county.html": {
-   "to": "/rain/california",
-   "since": "2026-11-26"
-  },
   "rain/california/sutter-county.html": {
    "to": "/rain/california",
    "since": "2026-11-12"
-  },
-  "rain/colorado/san-juan-county.html": {
-   "to": "/rain/colorado",
-   "since": "2026-11-26"
   },
   "rain/florida/hendry-county.html": {
    "to": "/rain/florida",
@@ -57,10 +41,6 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
-  "rain/georgia/baker-county.html": {
-   "to": "/rain/georgia",
-   "since": "2026-11-26"
-  },
   "rain/georgia/crisp-county.html": {
    "to": "/rain/georgia",
    "since": "2026-11-20"
@@ -69,25 +49,17 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
-  "rain/idaho/clark-county.html": {
-   "to": "/rain/idaho",
-   "since": "2026-11-26"
-  },
-  "rain/idaho/franklin-county.html": {
-   "to": "/rain/idaho",
-   "since": "2026-11-26"
-  },
-  "rain/idaho/fremont-county.html": {
-   "to": "/rain/idaho",
-   "since": "2026-11-26"
-  },
   "rain/idaho/lewis-county.html": {
    "to": "/rain/idaho",
    "since": "2026-10-19"
   },
-  "rain/idaho/washington-county.html": {
+  "rain/idaho/lincoln-county.html": {
    "to": "/rain/idaho",
-   "since": "2026-11-26"
+   "since": "2026-11-30"
+  },
+  "rain/indiana/orange-county.html": {
+   "to": "/rain/indiana",
+   "since": "2026-11-30"
   },
   "rain/indiana/scott-county.html": {
    "to": "/rain/indiana",
@@ -105,9 +77,9 @@
    "to": "/rain/kansas",
    "since": "2026-11-24"
   },
-  "rain/kansas/jewell-county.html": {
-   "to": "/rain/kansas",
-   "since": "2026-11-16"
+  "rain/kentucky/carter-county.html": {
+   "to": "/rain/kentucky",
+   "since": "2026-11-30"
   },
   "rain/kentucky/garrard-county.html": {
    "to": "/rain/kentucky",
@@ -116,6 +88,10 @@
   "rain/kentucky/wayne-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-10-14"
+  },
+  "rain/louisiana/allen-parish.html": {
+   "to": "/rain/louisiana",
+   "since": "2026-11-30"
   },
   "rain/louisiana/st-helena-parish.html": {
    "to": "/rain/louisiana",
@@ -136,6 +112,10 @@
   "rain/mississippi/grenada-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-11-01"
+  },
+  "rain/mississippi/pontotoc-county.html": {
+   "to": "/rain/mississippi",
+   "since": "2026-11-30"
   },
   "rain/mississippi/tishomingo-county.html": {
    "to": "/rain/mississippi",
@@ -165,34 +145,6 @@
    "to": "/rain/missouri",
    "since": "2026-10-14"
   },
-  "rain/montana/jefferson-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-11-26"
-  },
-  "rain/montana/meagher-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-11-26"
-  },
-  "rain/montana/petroleum-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-11-24"
-  },
-  "rain/montana/pondera-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-11-26"
-  },
-  "rain/montana/powell-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-11-26"
-  },
-  "rain/montana/wheatland-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-11-14"
-  },
-  "rain/nebraska/hooker-county.html": {
-   "to": "/rain/nebraska",
-   "since": "2026-11-18"
-  },
   "rain/nebraska/perkins-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-11-15"
@@ -208,6 +160,10 @@
   "rain/north-carolina/stanly-county.html": {
    "to": "/rain/north-carolina",
    "since": "2026-11-12"
+  },
+  "rain/north-dakota/divide-county.html": {
+   "to": "/rain/north-dakota",
+   "since": "2026-11-30"
   },
   "rain/north-dakota/foster-county.html": {
    "to": "/rain/north-dakota",
@@ -241,14 +197,6 @@
    "to": "/rain/oregon",
    "since": "2026-11-12"
   },
-  "rain/oregon/wasco-county.html": {
-   "to": "/rain/oregon",
-   "since": "2026-11-26"
-  },
-  "rain/oregon/wheeler-county.html": {
-   "to": "/rain/oregon",
-   "since": "2026-11-26"
-  },
   "rain/south-carolina/allendale-county.html": {
    "to": "/rain/south-carolina",
    "since": "2026-10-14"
@@ -264,14 +212,6 @@
   "rain/south-dakota/aurora-county.html": {
    "to": "/rain/south-dakota",
    "since": "2026-11-24"
-  },
-  "rain/south-dakota/dewey-county.html": {
-   "to": "/rain/south-dakota",
-   "since": "2026-10-15"
-  },
-  "rain/texas/coke-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-11-26"
   },
   "rain/texas/concho-county.html": {
    "to": "/rain/texas",
@@ -304,18 +244,6 @@
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
-  },
-  "rain/texas/ward-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-11-26"
-  },
-  "rain/utah/morgan-county.html": {
-   "to": "/rain/utah",
-   "since": "2026-11-26"
-  },
-  "rain/utah/piute-county.html": {
-   "to": "/rain/utah",
-   "since": "2026-11-26"
   },
   "rain/virginia/fredericksburg-city.html": {
    "to": "/rain/virginia",
