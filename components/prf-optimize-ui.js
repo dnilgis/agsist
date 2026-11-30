@@ -186,22 +186,37 @@
 
   /* the test across grids, as { head, rest }: head is the one-line record
      printed beside the pick; rest holds the dollar figures, under "Compare setups" */
-  function nationalParts(nat, objective) {
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dayTxt(iso) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(iso || ''));
+    return m && +m[2] >= 1 && +m[2] <= 12 ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+  }
+  /* what the one line beside the pick must also say (panel, Nov 30): the test scores every year at 2027 rates, and which
+     data it was run on against the rates this page shows */
+  function honestTail(nat, ratesBuilt) {
+    var tested = dayTxt(state.opt && state.opt.built_from), shown = dayTxt(ratesBuilt);
+    return ' Every year is scored at 2027 rates, which USDA set with the whole record in view, so the test favors any pick that leans on rates.'
+      + (tested ? ' The test was run on the data of ' + tested + (shown && shown !== tested ? '; the rates on this page are from ' + shown : '') + '.' : '');
+  }
+  function nationalParts(nat, objective, ratesBuilt) {
     if (!nat) return { head: 'The test across other grids did not load, so only this grid’s record is shown.', rest: '' };
     var r = nat.r, s = nat.sample;
     var who = 'Tested on ' + r.grids.toLocaleString('en-US') + ' grids in ' + s.states + ' states at ' + nat.cov + '% coverage, ' + r.years.first + ' to ' + r.years.last + ': ';
     if (objective === 'dry') {
       var dAhead = r.dryYears.opt > r.dryYears.even;
       return { head: who + 'picking for the driest years from the years before ' + (dAhead ? 'came out ahead of' : 'would not have beaten') + ' an even spread in later dry years, and was ahead in ' + r.yearsAheadOfEven + ' of ' + r.years.n + ' years overall.',
+               tail: honestTail(nat, ratesBuilt),
                rest: 'Across grids, in later dry years: ' + per100(r.dryYears.opt) + ' against ' + per100(r.dryYears.even) + ' for an even spread, a year per $100 of protection.' };
     }
     var ahead = r.mean.opt > r.mean.even;
     var hist = r.mean.hist == null ? '' : ' Picking from each grid’s own record alone, without the rates, ' + (r.mean.hist > r.mean.even ? 'also came out ahead' : 'did worse than an even spread') + ' (' + per100(r.mean.hist) + ').';
-    var single = ahead && r.gridYearsBehindEvenPct > 50 ? ' In a single year it was behind more often than not (' + pctTxt(r.gridYearsBehindEvenPct) + ' of grid-years): it costs more, and gets ahead in the dry years.' : '';
+    /* beside the pick, not only in the fold: the two flattering cuts (grids, years) come with the unflattering one */
+    var single = ahead ? ' Grid by grid and year by year, it was behind in ' + pctTxt(r.gridYearsBehindEvenPct) + ' of grid-years: it costs more, and gets ahead in the dry years.' : '';
     return { head: who + (ahead
-        ? 'this pick beat an even spread in ' + pctTxt(r.gridsAheadOfEvenPct) + ' of grids and in ' + r.yearsAheadOfEven + ' of ' + r.years.n + ' years.'
+        ? 'this pick beat an even spread in ' + pctTxt(r.gridsAheadOfEvenPct) + ' of grids and in ' + r.yearsAheadOfEven + ' of ' + r.years.n + ' years.' + single
         : 'picking months this way would not have beaten an even spread (ahead in ' + r.yearsAheadOfEven + ' of ' + r.years.n + ' years).'),
-      rest: 'Across grids: ' + per100(r.mean.opt) + ' for ' + (ahead ? 'this pick' : 'picks made this way') + ' against ' + per100(r.mean.even) + ' for an even spread, a year per $100 of protection.' + single + hist };
+      tail: honestTail(nat, ratesBuilt),
+      rest: 'Across grids: ' + per100(r.mean.opt) + ' for ' + (ahead ? 'this pick' : 'picks made this way') + ' against ' + per100(r.mean.even) + ' for an even spread, a year per $100 of protection.' + hist };
   }
 
   function compute(ctx) {
@@ -268,14 +283,14 @@
     var prot = protection(ctx), nat = national(ctx.cov, state.objective), bt = res.backtest;
     var np = state.monOn
       ? { head: 'With your months only: the test across grids picked from every month, so it is not this pick’s record. This grid’s own test below is.', rest: '' }
-      : nationalParts(nat, state.objective);
+      : nationalParts(nat, state.objective, ctx.built);
     /* When this grid's own walk-forward test says the pick would not have
        beaten an even spread, the card leads with that and offers no button to
        copy the pick: the panel must not argue with itself. */
     var behind = !!(bt && bt.verdict && bt.verdict.key === 'behind');
     var h = behind ? '<p class="po-verdict po-local">' + esc(bt.verdict.text.replace(/ here\.$/, ' on grid ' + ctx.grid + '.')) + ' The split below is shown so you can see what the record leans on, not to copy.</p>'
-      + '<p class="po-fine">' + esc(np.head) + '</p>'
-      : '<p class="po-verdict">' + esc(np.head) + '</p>';
+      + '<p class="po-fine">' + esc(np.head + (np.tail || '')) + '</p>'
+      : '<p class="po-verdict">' + esc(np.head) + '</p>' + (np.tail ? '<p class="po-fine">' + esc(np.tail.trim()) + '</p>' : '');
     h += '<div class="po-tabs" role="group" aria-label="What to make best">'
       + '<button type="button" class="po-tab' + (state.objective === 'net' ? ' is-on' : '') + '" data-opt-obj="net" aria-pressed="' + (state.objective === 'net') + '">Most expected dollars</button>'
       + '<button type="button" class="po-tab' + (state.objective === 'dry' ? ' is-on' : '') + '" data-opt-obj="dry" aria-pressed="' + (state.objective === 'dry') + '">Most in the driest years</button></div>';
