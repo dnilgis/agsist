@@ -53,6 +53,8 @@ jobs:
           FROM_NAME: ${{ secrets.FROM_NAME }}
           REPLY_TO: ${{ secrets.REPLY_TO }}
           SPONSOR_TO: ${{ secrets.SPONSOR_TO }}
+          # the owner's wire and mailing lines for the invoice email (optional: unset, the owner sends the invoice by hand)
+          SPONSOR_PAY_TEXT: ${{ secrets.SPONSOR_PAY_TEXT }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
         run: |
           git config user.name "github-actions[bot]"
