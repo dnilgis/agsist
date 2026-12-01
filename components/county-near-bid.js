@@ -32,7 +32,7 @@
   var MAX_AGE_H = 240;                  /* belt only: the file's own window (two day sessions) is the rule, holidays included */
   var CROPS = [['corn', 'Corn'], ['soybeans', 'Soybeans']];
   var SIGNUP_CSS = '/components/cb-signup.css?v=4';
-  var SIGNUP_JS = '/components/cb-signup.js?v=2';
+  var SIGNUP_JS = '/components/cb-signup.js?v=4';
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

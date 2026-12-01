@@ -16,6 +16,10 @@
         nothing is sent until the reader presses the confirm link.
    No worker change. Every email carries its own unsubscribe link.
 
+   An optional data-elev="<8 hex>" names the elevator the page is about (the same id the Daily keeps for a saved
+   elevator, scripts/daily_elevators.py place_id). A reader new to the Daily gets that elevator in the first Daily
+   (worker v5.75, POST /subscribe {elevator}); a reader already on the list is not changed.
+
    A page asks with one tag (styles in components/cb-signup.css):
      <div data-bid-alerts data-place="Afton" data-zip="50830"
           data-source="town:iowa/afton" data-crops="corn soybeans"
@@ -77,10 +81,15 @@
       });
     }, function () { return { ok: false, status: 0, data: null }; });
   }
-  function daily(email, zip, source) {
+  /* elev: the page's own elevator id (data-elev, 8 hex, the Daily's place id), or ''. The service puts it on the
+     record of a NEW reader only, so the first Daily carries that elevator; for a reader already on the list it does
+     nothing. */
+  function daily(email, zip, source, elev) {
     var S = window.AgsistSignup;
-    if (S && typeof S.subscribe === 'function') return S.subscribe({ email: email, source: source, zip: zip, zipField: true });
-    return post('/subscribe', { email: email, source: String(source).slice(0, 60), reports: true, zip: zip }).then(function (res) {
+    if (S && typeof S.subscribe === 'function') return S.subscribe({ email: email, source: source, zip: zip, zipField: true, elevator: elev });
+    var body = { email: email, source: String(source).slice(0, 60), reports: true, zip: zip };
+    if (elev) body.elevator = elev;
+    return post('/subscribe', body).then(function (res) {
       if (res.ok) {
         try {
           var exp = new Date(); exp.setFullYear(exp.getFullYear() + 2);
@@ -140,6 +149,7 @@
     var zipIn = el.getAttribute('data-zip-input') ? document.getElementById(el.getAttribute('data-zip-input')) : null;
     if (!fixedZip && !zipIn) return;            /* no ZIP, nothing honest to offer */
     var source = (el.getAttribute('data-source') || 'cash-bids').slice(0, 60);
+    var elev = /^[0-9a-f]{8}$/.test(el.getAttribute('data-elev') || '') ? el.getAttribute('data-elev') : '';
     var crops = (el.getAttribute('data-crops') || '').split(/\s+/).filter(function (c) { return CROPS.indexOf(c) >= 0; });
     if (crops.indexOf('corn') < 0) crops.unshift('corn');
     if (crops.indexOf('soybeans') < 0) crops.splice(1, 0, 'soybeans');
@@ -174,7 +184,7 @@
       + '</form></section>';
     el.innerHTML = h;
     el.setAttribute('data-cbs-ready', '1');
-    wire(el, { id: id, place: place, fixedZip: fixedZip, zipIn: zipIn, source: source, top: top, onDaily: onDaily });
+    wire(el, { id: id, place: place, fixedZip: fixedZip, zipIn: zipIn, source: source, elev: elev, top: top, onDaily: onDaily });
   }
 
   function wire(el, o) {
@@ -229,7 +239,7 @@
       ga('bid_alert_submit', { source: o.source, daily: wantD, price_alert: wantP, crop: wantP ? crop.value : '' });
       go.disabled = true; go.textContent = 'Sending…';
       Promise.all([
-        wantD ? daily(email, zip, o.source) : null,
+        wantD ? daily(email, zip, o.source, o.elev) : null,
         wantP ? post('/elevator-watch-subscribe', alertBody(email, zip, crop.value, cents)) : null
       ]).then(function (r) {
         var dr = r[0], pr = r[1], okD = !!(dr && dr.ok), okP = !!(pr && pr.ok), done = [], errs = [];
@@ -272,6 +282,6 @@
   function scan() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-bid-alerts]:not([data-cbs-ready])'), draw);
   }
-  window.CBSignup = { scan: scan, _widFor: widFor, _alertBody: alertBody };
+  window.CBSignup = { scan: scan, _widFor: widFor, _alertBody: alertBody, _daily: daily };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
 })();
