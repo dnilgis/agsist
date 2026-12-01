@@ -16,7 +16,7 @@
     },
     {
       "title": "Livestock",
-      "body": "- Federal Reserve data show October feedlot placements were the lowest on record.",
+      "body": "- USDA's Cattle on Feed report shows October feedlot placements were the lowest on record.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
@@ -582,5 +582,11 @@
     "as_of": "2026-11-27",
     "sample": 537
   },
+  "corrections": [
+    {
+      "date": "2026-12-01",
+      "text": "The Livestock section credited the Cattle on Feed report to the Federal Reserve: \"Federal Reserve data show October feedlot placements were the lowest on record.\" Cattle on Feed is a USDA report, not a Federal Reserve one. The line now says USDA."
+    }
+  ],
   "first_published_at": "2026-11-29T12:11:56.642002+00:00"
 }
