@@ -1,14 +1,14 @@
-/* Support AGSIST. 2026-12-01. A27, A28 in notes/RULES.md.
+/* Support AGSIST: reader support through Stripe Payment Links.
 
-   One config, data/support.json: a Stripe Payment Link per amount ($25, $50, $100 a year, one time), null until
-   the owner pastes it. While no link is real, this file draws nothing at all: no box, no heading, no placeholder.
-   Where it shows (and nowhere else): one line at the bottom of the tool pages listed in the config, and the full
-   ask as a section on /about. The Daily's footer line is the same switch on the email side (scripts/support_ask.py).
-   Never beside a sponsor: the tool page line is measured against every sponsor mark the site draws (the sitewide
-   line #ag-sw.sw-line--sold, the state card .geo-spon, a sold page ribbon; the open strip does not count), above and
-   below, and is taken off when one is within a screen. The check repeats as the sponsor code draws.
+   One config, data/support.json: a link per amount ($25, $50, $100 a year, one time), null when off. While no link is
+   real, this file draws nothing at all: no box, no heading, no placeholder.
+   Where it shows, and nowhere else: one line at the bottom of the tool pages listed in the config, and the full
+   ask as a section on /about. The Daily's footer line reads the same file (scripts/support_ask.py).
+   Never beside a sold sponsor: the tool page line is measured against every sold sponsor mark the site draws (the
+   sitewide line #ag-sw.sw-line--sold, the state card .geo-spon, a sold page ribbon; the open strip does not count),
+   above and below, and is taken off when one is within a screen. The check repeats as the sponsor code draws.
    Counts: GA4 support_click (amount: 25, 50, 100 or once; placement: tool or about) and support_landing, when a
-   gift returns to /about?support=thanks while a link is live (set that as each Payment Link's confirmation page). */
+   gift returns to /about?support=thanks while a link is live (each Payment Link's confirmation page). */
 (function () {
   'use strict';
   if (window.AgsistSupport) return;
@@ -24,8 +24,8 @@
 
   var AMOUNTS = [['25', '$25 a year'], ['50', '$50 a year'], ['100', '$100 a year'], ['once', 'Give once']];
   var STRIPE = /^(buy|donate|checkout)\.stripe\.com$/;
-  /* every SOLD sponsor mark the site draws: loader.js #ag-sw.sw-line--sold, geo-sponsor.js .geo-spon, a sold page
-     ribbon, the older geo spots. The open "Sponsor spot open" strip is not a sponsor (Sig, Dec 1) and does not count. */
+  /* every sold sponsor mark the site draws: loader.js #ag-sw.sw-line--sold, geo-sponsor.js .geo-spon, a sold page
+     ribbon, the older geo spots. The open "Sponsor spot open" strip is not a sponsor and does not count. */
   var SPONSOR = '#ag-sw.sw-line--sold,.geo-spon,.ag-sponsor-ribbon--sold,[data-sponsor-slot],.geo-sponsor,.ag-geo-spot';
 
   function ga(name, params) {
@@ -49,10 +49,10 @@
   var CSS = '.ag-support{box-sizing:border-box;max-width:1100px;margin:1.6rem auto 1rem;padding:0 12px;color:var(--text-muted,inherit);font-size:.9rem;line-height:1.6}' +
     '.ag-support a{color:var(--link,var(--gold,#8a5a0a));text-decoration:underline;text-underline-offset:2px}' +
     '.ag-support a:focus-visible,.ag-support-btn:focus-visible{outline:2px solid var(--gold,#b8791b);outline-offset:2px}' +
-    '.ag-support-about{max-width:none;margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#d8d3c4);border-radius:6px;color:var(--text,inherit);font-size:.95rem}' +
+    '.ag-support-about{max-width:none;margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#d8d3c4);border-radius:4px;color:var(--text,inherit);font-size:.95rem}' +
     '.ag-support p{margin:0 0 .7rem}.ag-support p:last-child{margin-bottom:0}' +
     '.ag-support-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .8rem}' +
-    '.ag-support .ag-support-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--gold,#b8791b);border-radius:6px;color:var(--text,inherit);text-decoration:none;font-weight:600;background:transparent}' +
+    '.ag-support .ag-support-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem 1rem;border:1px solid var(--gold,#b8791b);border-radius:4px;color:var(--text,inherit);text-decoration:none;font-weight:600;background:transparent}' +
     '.ag-support .ag-support-btn.ag-support-main{background:var(--gold,#b8791b);color:var(--on-gold,#111)}' +
     '.ag-support small{display:block;color:var(--text-muted,inherit);font-size:.82rem;line-height:1.5}' +
     '@media print{.ag-support{display:none!important}}';
