@@ -1003,16 +1003,20 @@
   },
   "via": "archive"
  },
- "read": "2026-11-30",
+ "read": "2026-12-01",
  "snapshot": "2026-11-22",
  "source": "USDA Farm Service Agency, Dairy Margin Coverage prices and updates",
  "source_url": "https://www.fsa.usda.gov/resources/programs/dairy-margin-coverage-program-dmc/prices-updates",
  "status": {
-  "at": "2026-11-30T15:39:54Z",
+  "at": "2026-12-01T14:26:58Z",
   "ok": true
  },
  "via": "archive",
  "withheld": {
-  "count": 0
+  "count": 1,
+  "months": [
+   "2026-10"
+  ],
+  "why": "not in the copy of FSA's page I read"
  }
 }
