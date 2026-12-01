@@ -1569,6 +1569,11 @@ async function subTs(env, email) {
 // v5.4 merge, shared by /subscribe and /notice (daily:true). A bad ZIP is
 // dropped, never a reason to refuse the subscribe; the first ts is kept; zip,
 // reports and src change only when the request carries them.
+// A 503 in plain text, not JSON: the page's signup wrapper (components/loader.js) keeps and retries a 5xx that is not the
+// worker's own JSON answer (it hands a JSON 5xx back to the reader as an error), and the outbox retries any 5xx.
+function retryable(req) {
+  return new Response("temporarily unavailable", { status: 503, headers: Object.assign({ "Content-Type": "text/plain;charset=utf-8", "Cache-Control": "no-store" }, cors(req)) });
+}
 async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn);
   src = String(src || "").slice(0, 60);
@@ -1576,15 +1581,18 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   // stored value that is not a JSON object, is NOT new and NOT blank: the record is left exactly as it is (it used to
   // be rewritten from nothing, which dropped a reader's elevators, ZIP and county line) and no elevator is added. The
   // answer to the caller is the same {ok:true}.
-  let prev = null, bad = false;
+  let prev = null, bad = false, threw = false;
   try {
     const v = await env.SUBS.get("sub:" + email);
     if (v !== null && v !== undefined) {
       try { prev = JSON.parse(v); } catch (e) { prev = null; }
       if (!prev || typeof prev !== "object" || Array.isArray(prev)) bad = true;
     }
-  } catch (e) { bad = true; }
-  if (bad) { console.log("sub record unreadable: left as it is"); return; }
+  } catch (e) { threw = true; bad = true; }
+  // A KV read that throws says nothing about this address, so the caller answers 503 (the outbox and the backup form
+  // retry a 5xx): a new reader's signup is kept and tried again, not dropped. A stored value that is not an object is
+  // left alone and answered ok, as before.
+  if (bad) { console.log(threw ? "sub record read failed: not written, caller answers 503" : "sub record unreadable: left as it is"); return threw ? "retry" : ""; }
   const isNew = prev === null;
   if (isNew) prev = {};
   const rec = {
@@ -1604,6 +1612,7 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   // v5.56: "Your county this week", kept only when true; not given = left as it was
   if (cw !== null ? cw : prev.cw === true) rec.cw = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
+  return "";
 }
 
 // v5.13: the daily list from list() alone. Every write of sub:<email> since
@@ -3809,7 +3818,7 @@ async function handle(req, env) {
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or from before this address's record: nothing written
       if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true }, 200, cors(req));
-      await putSub(env, email, src, zipIn, repIn, cwIn, elIn);
+      if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn) === "retry") return retryable(req);
       return json({ ok: true }, 200, cors(req));
     }
 
@@ -3871,7 +3880,7 @@ async function handle(req, env) {
       await env.SUBS.put("note:" + email, JSON.stringify(r));
       const daily = subBool(b.daily) === true;
       if (daily && !(qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))))
-        await putSub(env, email, src, b.zip, b.reports, b.cw);
+        if (await putSub(env, email, src, b.zip, b.reports, b.cw) === "retry") return retryable(req);
       return json({ ok: true, topic, daily }, 200, cors(req));
     }
 
