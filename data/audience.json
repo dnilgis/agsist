@@ -1,6 +1,6 @@
 {
  "schema": "agsist-audience/2",
- "built": "2026-12-01T12:11:41+00:00",
+ "built": "2026-12-01T14:59:18+00:00",
  "ranges": [
   {
    "id": "7d",
@@ -6200,7 +6200,7 @@
     {
      "q": "grain prices",
      "clicks": 5,
-     "impr": 72
+     "impr": 61
     },
     {
      "q": "harvest fuel relief program 2026",
@@ -6249,7 +6249,7 @@
  "email": {
   "subscribers": 323,
   "asOf": "2026-12-01",
-  "people": 407
+  "people": 408
  },
  "returns": {
   "through": "2026-11-29",
@@ -7158,41 +7158,41 @@
   "ga4": {
    "ok": true,
    "through": "2026-11-29",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "gsc": {
    "ok": true,
    "site": "sc-domain:agsist.com",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "email": {
    "ok": true,
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "returns": {
    "ok": true,
    "through": "2026-11-29",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "cotKit": {
    "ok": true,
    "through": "2026-11-29",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "aiVisits": {
    "ok": true,
    "through": "2026-11-29",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   },
   "fieldKit": {
    "ok": true,
    "through": "2026-11-29",
-   "fetched": "2026-12-01T12:11:41+00:00"
+   "fetched": "2026-12-01T14:59:18+00:00"
   }
  }
 }

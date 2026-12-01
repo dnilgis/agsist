@@ -11,7 +11,7 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=40"></script>
+     <script src="/components/futures.js?v=41"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
@@ -306,24 +306,25 @@ function rpGap(v,bq){
   var g=v-bq;
   return {g:g,level:AG.px.quarters(g*100)===0,txt:(Math.abs(g)>=1?AG.px.priceDollars(Math.abs(g)):AG.px.move(Math.abs(g)*100)),dir:g>0?'above':'below'};
 }
-function rpPrices(rp,bq){
+function rpPrices(rp,bq,bl){
   if(!rp)return null;
   var pj=(rp.projected!=null)?Number(rp.projected):null;
   var hv=(rp.harvestFinal&&rp.harvest!=null)?Number(rp.harvest):null;
   var ct=rp.contract?AG.px.contract(rp.contract):null;
-  var o={proj:null,harv:null,higher:null};
+  var o={proj:null,harv:null,higher:null,board:bl||null};
   if(pj!=null)o.proj={label:'RP projected price',price:pj,contract:ct,window:rp.window||null,gap:rpGap(pj,bq)};
   if(hv!=null)o.harv={label:'Harvest price (final)',price:hv,contract:ct,from:'the October average of '+(ct?ct+' ':'')+'futures',gap:rpGap(hv,bq)};
   if(pj!=null&&hv!=null)o.higher=hv>pj?'harvest':(hv<pj?'projected':'same');
   return (o.proj||o.harv)?o:null;
 }
-function rpBridgeHtml(rp,bq,pendingWord){
-  var o=rpPrices(rp,bq);if(!o)return '';
-  function gapHtml(g){return g.level?'level with the board':'<span class="rp-gap '+(g.g>=0?'sc-f-val up':'sc-f-val dn')+'">'+g.txt+'</span> '+g.dir+' the board';}
+function rpBridgeHtml(rp,bq,pendingWord,bl){
+  var o=rpPrices(rp,bq,bl);if(!o)return '';
+  var B=bl?bl+' board':'board';
+  function gapHtml(g){return g.level?'level with the '+B:'<span class="rp-gap '+(g.g>=0?'sc-f-val up':'sc-f-val dn')+'">'+g.txt+'</span> '+g.dir+' the '+B;}
   var L='';
   if(o.proj){
     L+='<strong>'+o.proj.label+':</strong> <strong>'+AG.px.priceDollars(o.proj.price)+'</strong>'+(o.proj.contract?' ('+o.proj.contract+(o.proj.window?', '+o.proj.window+' avg':'')+')':'');
-    if(bq!=null)L+=', today’s board '+AG.px.priceDollars(bq)+(o.proj.gap.level?', level with the board.':', '+gapHtml(o.proj.gap)+'.');
+    if(bq!=null)L+=', today’s '+B+' '+AG.px.priceDollars(bq)+(o.proj.gap.level?', level with the '+B+'.':', '+gapHtml(o.proj.gap)+'.');
     else L+='.';
   }
   if(o.harv){
@@ -342,7 +343,7 @@ function rpBridgeHtml(rp,bq,pendingWord){
    for any gap up to 3. test/pace-rule.test.mjs runs both readers over test/fixtures/pace-rule/cases.json. */
 function paceState(gap){return gap===0?'even':gap<0?'behind':'ahead';}
 function pacePoints(gap){var n=Math.abs(gap);return n+(n===1?' point':' points');}
-window.AgsistFuturesPure={nearbyOf:nearbyOf,amt:amt,wheatProgressRows:wheatProgressRows,rpPrices:rpPrices,rpBridgeHtml:rpBridgeHtml,paceState:paceState,pacePoints:pacePoints};
+window.AgsistFuturesPure={nearbyOf:nearbyOf,amt:amt,wheatProgressRows:wheatProgressRows,rpPrices:rpPrices,rpBridgeHtml:rpBridgeHtml,boardLabel:boardLabel,paceState:paceState,pacePoints:pacePoints};
 var CROP=CROPS[window.AGSIST_FUTURES];
 if(!CROP)return;
 var CROP_KEY=CROP.key;
@@ -453,6 +454,9 @@ function contractLabel(d){var SS=window.AgsistStoreSell,f=SS&&SS.futuresMonth&&d
 /* The quote the page leads with: the dated nearby contract when the pipeline
    publishes it with a price, else the continuous series (labeled as such). */
 function frontQuote(q){if(!q)return null;var n=q[CROP_KEY+'-nearby'];return (n&&n.close!=null)?n:(q[CROP_KEY]||null);}
+/* The contract the page's board quote is: the dated nearby's label ("Mar '27"), or null when the board is the
+   continuous series (then the line says "the board", as before). The RP card measures against this quote. */
+function boardLabel(q,key){var n=q&&q[(key||CROP_KEY)+'-nearby'];return (n&&n.close!=null)?(n.contract||contractLabel(n)||null):null;}
 function frontInfo(q,data){
   var n=q&&q[CROP_KEY+'-nearby'],nearby=!!(n&&n.close!=null);
   var c=nearby?(n.contract||(data&&data.nearby&&data.nearby[CROP_KEY]&&data.nearby[CROP_KEY].label)||'contract'):null;
@@ -1059,11 +1063,12 @@ function computeScorecard(){
   //    times the higher of the projected and harvest prices.
   //    Measured against the quote the page leads with (the nearby contract).
   var fq=frontQuote(window.__agsistLastQ);
-  var _rpo=rpPrices(rp,(fq&&fq.close!=null)?fq.close/100:null);
+  var _bl=boardLabel(window.__agsistLastQ);
+  var _rpo=rpPrices(rp,(fq&&fq.close!=null)?fq.close/100:null,boardLabel(window.__agsistLastQ));
   if(_rpo){
     [_rpo.proj,_rpo.harv].forEach(function(x,ix){
       if(!x)return;var g=x.gap;
-      factors.push({lbl:x.label,val:AG.px.priceDollars(x.price),cls:(g?(g.g>=0?'up':'dn'):'nu'),meter:(g?Math.max(0,Math.min(100,50+g.g*40)):100),det:(g?(g.level?'level with today’s board':amt(g.g*100)+' '+g.dir+' today’s board'):(ix===0?('projected '+(rp.window||'')+' avg'):'October average'))});
+      factors.push({lbl:x.label,val:AG.px.priceDollars(x.price),cls:(g?(g.g>=0?'up':'dn'):'nu'),meter:(g?Math.max(0,Math.min(100,50+g.g*40)):100),det:(g?(g.level?'level with today’s '+(_bl?_bl+' ':'')+'board':amt(g.g*100)+' '+g.dir+' today’s '+(_bl?_bl+' ':'')+'board'):(ix===0?('projected '+(rp.window||'')+' avg'):'October average'))});
     });
   }
   // composite descriptive situation (NOT a recommendation)
@@ -1073,7 +1078,7 @@ function computeScorecard(){
   }else{
     sit=bandOf(p.pct).charAt(0).toUpperCase()+bandOf(p.pct).slice(1);
   }
-  return {factors:factors,situation:sit,rp:rp,priceCents:(fq?fq.close:null),be:be,basis:basis};
+  return {factors:factors,situation:sit,rp:rp,priceCents:(fq?fq.close:null),boardLabel:_bl,be:be,basis:basis};
 }
 function renderScorecard(){
   var sc=computeScorecard(); var card=document.getElementById('scorecard');
@@ -1111,7 +1116,7 @@ function renderScorecard(){
   // RP revenue-floor bridge
   var rpEl=document.getElementById('sc-rp');
   if(rpEl){
-    var _rb=sc.rp?rpBridgeHtml(sc.rp,(sc.priceCents!=null)?sc.priceCents/100:null,CROP.rpHarvestWord):'';
+    var _rb=sc.rp?rpBridgeHtml(sc.rp,(sc.priceCents!=null)?sc.priceCents/100:null,CROP.rpHarvestWord,sc.boardLabel):'';
     if(_rb){
       /* the board is a futures price, printed to the quarter cent like the hero; it is not "the cash market" */
       rpEl.innerHTML=_rb; rpEl.style.display='block';
