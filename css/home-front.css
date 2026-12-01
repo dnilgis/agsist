@@ -1,7 +1,7 @@
 /* css/home-front.css: the front page on /index1 (components/home-front.js; Nov 20, 2026, fx/index1-bold).
    One answer for the reader's place, then one card per topic. Three card sizes share one anatomy (topic and place, one
    number, one line on what it means, a dated source, a tap): feature cards carry a picture (bids, rain, markets), compact
-   cards carry none (land, fertilizer, ARC/PLC, funds).
+   cards carry none (land, fertilizer, ARC/PLC, and the Rain Print through its order-by date).
    RULES: every box holds a fixed height from here before its data comes, and the copy is written to fit it (nothing is
    clamped or cut); colour carries meaning only (green up, red down, gold the reader's own or the best); motion runs once
    and never with reduced motion. Replaces css/home.css on index1: the header and price strip rules it carried are at the end. */
@@ -29,10 +29,10 @@ html[data-theme="dark"]{--bg:#100f0c;--bg2:#13120e;--surface:#1a1813;--surface2:
 /* one line, always: the site's heading rule (text-wrap: balance) would let it wrap; the script sizes it down to fit */
 #main #fp-h{white-space:nowrap;text-wrap-mode:nowrap;margin:12px 0 14px;font-family:var(--fp-num);font-size:clamp(25px,6.8vw,56px);font-weight:760;line-height:1.2;letter-spacing:-.032em}
 @media (min-width:760px){#main #fp-h{margin:16px 0 20px}}
-/* phones: the ARC and Funds cards take the full row. Their sentence is the longest on the page (a county, a crop, two years and a deadline,
+/* phones: the ARC and Rain Print cards take the full row. Their sentence is the longest on the page (a county, a crop, two years and a deadline,
    up to 156 characters on the real county pages); two to a row it needed ten lines, full width it needs four */
 @media (max-width:759px){
-  #fp-c-arc,#fp-c-cot{grid-column:1/-1;grid-template-rows:16px 36px 90px 36px;height:230px}
+  #fp-c-arc,#fp-c-print{grid-column:1/-1;grid-template-rows:16px 36px 90px 36px;height:230px}
 }
 /* the fit reads the heading's size straight after setting it: no transition may hold the old size (the reduced-motion rule gives every box a 0.00001 s one) */
 #main #fp-h,#main #fp-h *{transition:none!important}
@@ -50,6 +50,8 @@ html[data-theme="dark"]{--bg:#100f0c;--bg2:#13120e;--surface:#1a1813;--surface2:
 .fp-day{font-weight:500;color:var(--text-muted)}
 .fp-zip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-2px 0 14px}
 .fp-zip[hidden]{display:none}
+/* the ZIP box is open in the hero for a reader with no place; "Change place" shows only once a place is saved (Dec 1, 2026) */
+.fp-hero:not(.fp-saved) .fp-set{display:none}
 .fp-zip-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fp-zip input{width:9.5rem;height:44px;padding:0 12px;border:1px solid var(--border-2);border-radius:var(--fp-r);background:var(--surface);color:var(--text);font:600 18px/1 var(--fp-num);letter-spacing:.04em}
 .fp-zip input:focus{outline:2px solid var(--fp-acc);outline-offset:1px}
@@ -105,7 +107,7 @@ html[data-theme="light"] .fp-zip-go{background:#8a6514;color:#fff}
 .fp-card[hidden]{display:none}
 .fp-card--mkt{grid-template-rows:16px 46px 40px 96px 18px;height:280px}
 .fp-card--pic{grid-template-rows:16px 159px 40px 18px;height:280px}
-.fp-card--c{grid-template-rows:16px 36px 126px 36px;row-gap:8px;height:266px;padding:14px 13px 12px}
+.fp-card--c{grid-template-rows:16px 36px 162px 36px;row-gap:8px;height:302px;padding:14px 13px 12px}
 .fp-card--c .fp-cg,.fp-card--c .fp-ca{display:none}
 .fp-ck{font:600 13px/16px var(--font-body);color:var(--text-muted);white-space:nowrap}
 .fp-ck b{color:var(--fp-acc);font-weight:600}
@@ -157,8 +159,11 @@ html[data-theme="dark"] .fp-g-area{opacity:.16}
 .fp-dk{margin:0 0 6px;font:600 13px/16px var(--font-body);color:var(--text-muted)}
 .fp-dt{display:block;font-family:var(--fp-num);font-size:clamp(20px,4.6vw,26px);font-weight:720;line-height:1.22;letter-spacing:-.02em;color:var(--text);min-height:2.44em}
 .fp-dt:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.fp-dask{min-height:128px}
-.fp-dask.sa-ask--page{margin:0;padding:0;background:none;border:0}
+.fp-cs .fp-x{display:block;margin-top:6px;color:var(--text-muted)}
+/* the one quiet Daily line under the hero (components/signup-ask.js, variant hero); a reader already on the list gets none */
+.fp-hask{margin-top:6px;min-height:68px}
+.fp-hask[hidden]{display:none}
+@media (min-width:640px){.fp-hask{min-height:51px}}
 /* one Daily ask on the page: the band above is it, so the footer's copy steps aside here */
 .footer-band-ask{display:none}
 
@@ -189,10 +194,14 @@ html[data-theme="dark"] .fp-g-area{opacity:.16}
   .fp-card--c .fp-cv{font-size:34px;line-height:40px}
   /* an odd card out runs the full width, so no row is left half empty */
   .fp-card.fp-wide{grid-column:1/-1}
-  .fp-daily{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding:26px 28px}
+  .fp-daily{padding:26px 28px}
+}
+@media (min-width:760px) and (max-width:999px){
+  .fp-grid--2.fp-n3 .fp-card:last-child{grid-column:1/-1}
 }
 @media (min-width:1000px){
   .fp-grid--2{grid-template-columns:repeat(4,1fr)}
+  .fp-grid--2.fp-n3{grid-template-columns:repeat(3,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   .fp-draw .fp-g-line{animation:none;stroke-dashoffset:0}

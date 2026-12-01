@@ -199,13 +199,13 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
       <button type="button" class="fp-set" id="fp-set" aria-expanded="false" aria-controls="fp-zip">Set your place</button>
     </div>
     <p class="fp-h" id="fp-h"><span class="fp-where" id="fp-where">Farm country</span> <span class="fp-day" id="fp-day"></span></p>
-    <form class="fp-zip" id="fp-zip" hidden novalidate>
+    <form class="fp-zip" id="fp-zip" novalidate>
       <label class="fp-zip-l" for="fp-zip-in">Your ZIP code</label>
       <input type="text" id="fp-zip-in" name="zip" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code" enterkeyhint="go" placeholder="50010">
       <button type="submit" class="fp-zip-go">Show my place</button>
       <span class="fp-zip-msg" id="fp-zip-msg" role="status" aria-live="polite"></span>
     </form>
-    <script>try{(function(){var p=window.AgSavedPlace&&AgSavedPlace.read(),h=document.getElementById('fp-hero');var d={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric'}).formatToParts(new Date()).forEach(function(x){d[x.type]=x.value;});document.getElementById('fp-day').innerHTML='<span class="fp-sep" aria-hidden="true">· </span>'+d.weekday+' '+d.month+' '+d.day;if(p&&p.zip&&p.town&&p.lat!=null){h.classList.add('fp-saved');document.getElementById('fp-where').textContent='Near '+p.town+(p.state?', '+p.state:'');document.getElementById('fp-set').textContent='Change place';}var e=document.getElementById('fp-h'),w=document.getElementById('fp-where'),t=getComputedStyle(w).display==='block'?w:e,f=parseFloat(getComputedStyle(e).fontSize);while(t.scrollWidth>t.clientWidth+1&&f>18){f-=1;e.style.fontSize=f+'px';}})();}catch(e){}</script>
+    <script>try{(function(){var p=window.AgSavedPlace&&AgSavedPlace.read(),h=document.getElementById('fp-hero');var d={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric'}).formatToParts(new Date()).forEach(function(x){d[x.type]=x.value;});document.getElementById('fp-day').innerHTML='<span class="fp-sep" aria-hidden="true">· </span>'+d.weekday+' '+d.month+' '+d.day;if(p&&p.zip&&p.town&&p.lat!=null){h.classList.add('fp-saved');document.getElementById('fp-where').textContent='Near '+p.town+(p.state?', '+p.state:'');document.getElementById('fp-set').textContent='Change place';document.getElementById('fp-zip').hidden=true;}var e=document.getElementById('fp-h'),w=document.getElementById('fp-where'),t=getComputedStyle(w).display==='block'?w:e,f=parseFloat(getComputedStyle(e).fontSize);while(t.scrollWidth>t.clientWidth+1&&f>18){f-=1;e.style.fontSize=f+'px';}})();}catch(e){}</script>
     <!-- index1:bake tiles -->
     <div class="fp-big">
       <a class="fp-tile fp-baked" id="fp-t1" href="/basis" data-track="front">
@@ -229,6 +229,8 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
     <p class="fp-fut" id="fp-fut"><span class="fp-fut-k" id="fp-fut-k"><span class="fp-fut-i"><b>Mar corn</b> $4.59<span class="fp-fr">½</span> <span class="up">▲ 2¾¢</span></span><span class="fp-fut-i"><b>Jan beans</b> $12.65<span class="fp-fr">¼</span> <span class="up">▲ 4¼¢</span></span></span><span class="fp-fut-d" id="fp-fut-d">Futures, overnight, 7:01 am, Dec 1</span></p>
     <!-- /index1:bake fut -->
     <p class="fp-line" id="fp-line"></p>
+    <div class="fp-hask" id="fp-hask"><div data-signup-ask="Get the Daily and your top local bid by email every morning" data-source="home-front" data-variant="hero"></div></div>
+    <script>try{if(/(^|;\s*)agsist_subscribed=/.test(document.cookie)||localStorage.getItem('agsist_subscribed')==='1')document.getElementById('fp-hask').hidden=true;}catch(e){}</script>
   </section>
   <span id="fp-end" hidden></span>
   <div class="sw-slot" id="sw-slot"></div>
@@ -241,11 +243,11 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
       <a class="fp-card fp-card--mkt" id="fp-c-mkt" data-k0="Corn futures · CBOT" href="/corn-futures-prices" data-track="front"><h3 class="fp-ck" id="fp-c-mkt-k">Corn futures · <b>CBOT</b></h3><span class="fp-cv" id="fp-c-mkt-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-mkt-s"></span><span class="fp-cg" id="fp-c-mkt-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-mkt-src"></span><span class="fp-ca" id="fp-c-mkt-a">Futures &rarr;</span></span></a>
       <a class="fp-card fp-card--pic" id="fp-c-fc" data-k0="Friday Chart" href="/infographic/" data-track="front" hidden><h3 class="fp-ck" id="fp-c-fc-k">Friday Chart</h3><img class="fp-pic" id="fp-c-fc-img" width="1200" height="630" alt="" decoding="async" loading="lazy"><span class="fp-cs" id="fp-c-fc-s"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-fc-src"></span><span class="fp-ca">This week&rsquo;s chart &rarr;</span></span></a>
     </div>
-    <div class="fp-grid fp-grid--2">
+    <div class="fp-grid fp-grid--2" id="fp-cards2">
       <a class="fp-card fp-card--c" id="fp-c-land" data-k0="A recent farm sale" href="/land-sales/" data-track="front"><h3 class="fp-ck" id="fp-c-land-k">A recent farm sale</h3><span class="fp-cv" id="fp-c-land-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-land-s"></span><span class="fp-csrc" id="fp-c-land-src"></span></a>
       <a class="fp-card fp-card--c" id="fp-c-fert" data-k0="Anhydrous · fertilizer price" href="/fertilizer" data-track="front"><h3 class="fp-ck" id="fp-c-fert-k">Anhydrous · <b>fertilizer price</b></h3><span class="fp-cv" id="fp-c-fert-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-fert-s"></span><span class="fp-csrc" id="fp-c-fert-src"></span></a>
       <a class="fp-card fp-card--c" id="fp-c-arc" data-k0="ARC/PLC · corn" href="/arc-plc" data-track="front"><h3 class="fp-ck" id="fp-c-arc-k">ARC/PLC · <b>corn</b></h3><span class="fp-cv" id="fp-c-arc-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-arc-s"></span><span class="fp-csrc" id="fp-c-arc-src"></span></a>
-      <a class="fp-card fp-card--c" id="fp-c-cot" data-k0="Funds · soybeans" href="/cot" data-track="front"><h3 class="fp-ck" id="fp-c-cot-k">Funds · <b>soybeans</b></h3><span class="fp-cv" id="fp-c-cot-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-cot-s"></span><span class="fp-csrc" id="fp-c-cot-src"></span></a>
+      <a class="fp-card fp-card--c" id="fp-c-print" data-k0="Rain Print · for Christmas" href="/rain-print?from=home-card&amp;src=home" data-track="front" hidden><h3 class="fp-ck" id="fp-c-print-k">Rain Print · <b>for Christmas</b></h3><span class="fp-cv" id="fp-c-print-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-print-s"></span><span class="fp-csrc" id="fp-c-print-src"></span></a>
     </div>
     <p class="fp-gloss" id="fp-gloss"><b>Basis</b> is what an elevator pays over or under the futures price. The <b>PLC line</b> is the price a farm program watches: if the season’s average ends below it, the program pays on base acres.</p>
   </section>
@@ -255,7 +257,6 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
       <p class="fp-dk" id="fp-dk">The AGSIST Daily</p>
       <a class="fp-dt" id="fp-dt" href="/daily" data-track="front">This morning&rsquo;s briefing</a>
     </div>
-    <div class="fp-dask" data-signup-ask="Get the Daily and your top local bid by email every morning" data-source="home-front" data-variant="page" data-stack></div>
   </section>
   <script src="/components/signup-ask.js?v=24" defer></script>
 

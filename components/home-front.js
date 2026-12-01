@@ -21,7 +21,7 @@
    THE WORLD (#fp-world), read when it comes near the screen. Every card: the topic and place, one number, one line on what it
    means, a dated source, a tap to the full tool. Feature cards carry a picture: bids (a map of the elevators around the reader,
    placed by distance and bearing, the best in gold; no place: soybean basis by state), rain, markets. Compact cards carry
-   none: the latest top land sale, anhydrous from the co-op price sheets (the reader's state, else the middle of all), ARC/PLC, funds.
+   none: the county's middle farmland price with a recent sale under it, anhydrous from the co-op price sheets (the reader's state, else the middle of all) with the USDA average as a labelled cross-check, ARC/PLC, and the Rain Print through its order-by date (Dec 9, 2026; from data/rain-print.json, never typed). Funds is cut (Dec 1, 2026).
    Soil (NCCPI, CSR2) joins once a county soil file exists; there is none yet, so no soil card, never an empty one. The Friday
    Chart card shows only when /infographic/latest.json names a chart from the last 13 days and its spot is below the screen.
 
@@ -372,36 +372,49 @@
     var lo = p.oldest && p.oldest < p.as_of ? p.oldest : p.as_of;
     return { v: p.price, u: 'a ton', s: s, src: 'Co-op sheets, ' + (lo < p.as_of ? md(lo) + ' to ' : '') + md(p.as_of), region: region, n: n, age: age };
   }
-  /* funds: managed money's net and the week's change, corn's too */
-  /* the data's own word for where the funds stand ("long", "short", "flat": cot.json side, set against its flat band); only a
-     file with no side falls back to the sign of the net */
-  function sideWord(x) { return x.side === 'long' || x.side === 'short' || x.side === 'flat' ? x.side : x.net >= 0 ? 'long' : 'short'; }
-  function fundCopy(C) {
-    var s = C && C.beans, c = C && C.corn;
-    if (!s || !num(s.net) || !num(s.prev)) return null;
-    var w = function (x) { var ch = x.net - x.prev; return (ch < 0 ? 'sold ' : 'bought ') + comma(Math.abs(ch)); };
-    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + ' contracts.';
-    if (c && num(c.net) && num(c.prev)) {
-      var cw = sideWord(c);
-      t += ' Corn: ' + w(c) + (cw === 'flat' ? ', now flat.' : ', now ' + comma(Math.abs(c.net)) + ' ' + cw + '.');
-    }
-    var rd = /^([A-Za-z]+) (\d{1,2}), \d{4}$/.exec(String(C.report_date || ''));
-    return { v: Math.abs(s.net), s: t, src: 'CFTC, week to ' + (rd ? rd[1].slice(0, 3) + ' ' + rd[2] : '') };
+  /* the USDA cross-check under the co-op price (Dec 1, 2026, Sig: "the co-op price plus the USDA average as a labelled cross-check").
+     data/fertilizer-ams.json is USDA's Illinois Production Cost Report: the average of the distributor prices it lists, a ton of
+     anhydrous, FOB. It is a different seller and a different place from the co-op sheets, and the line says so; the co-op price stays
+     the headline. A report more than AMS_MAX_DAYS old, or a file with no average, gives none. */
+  var AMS_MAX_DAYS = 21;
+  function usdaCross(A, now) {
+    var p = A && Array.isArray(A.products) ? A.products.filter(function (x) { return x && x.key === 'anhydrous' && num(x.avg) && x.avg > 0; })[0] : null;
+    var rd = A && /^\d{4}-\d{2}-\d{2}$/.test(String(A.report_date || '')) ? A.report_date : '';
+    if (!p || !rd) return null;
+    var age = dayNum(ctIso(now == null ? Date.now() : now)) - dayNum(rd);
+    if (!isFinite(age) || age < 0 || age > AMS_MAX_DAYS) return null;
+    return { v: Math.round(p.avg), date: md(rd), s: 'Cross-check: USDA Illinois distributor average, ' + md(rd) + ': ' + money(Math.round(p.avg)) + '.' };
   }
-  /* land: a recent farm sale, its county named, and where it sits against that county's middle (the lead's own pct, med and n24) */
+  /* the Rain Print card (Dec 1, 2026, Sig): fixed prices from data/rain-print.json and the refund line, from the file's
+     promote_from through its framed Christmas order-by date (Dec 9, 2026), Central time, inclusive; none outside it, so the
+     card is gone on Dec 10 with no one editing the page. Prices are read, never typed; a price that is not a positive number
+     leaves its word out, and no price at all leaves no card. The refund line is the order page's own promise, in the third person. */
+  function rainPrintCopy(cfg, today) {
+    var ISO = /^\d{4}-\d{2}-\d{2}$/;
+    if (!cfg || cfg.promote !== true || !ISO.test(String(today || '')) || !ISO.test(String(cfg.promote_from || '')) || !ISO.test(String(cfg.framed_christmas_cutoff || ''))) return null;
+    if (today < cfg.promote_from || today > cfg.framed_christmas_cutoff) return null;
+    var ok = function (x) { return num(x) && x > 0; }, by = md(cfg.framed_christmas_cutoff);
+    if (!ok(cfg.framed12x18)) return null;
+    var parts = [];
+    if (ok(cfg.digital)) parts.push(money(cfg.digital) + ' digital');
+    if (ok(cfg.print12x18)) parts.push(money(cfg.print12x18) + ' print');
+    parts.push(money(cfg.framed12x18) + ' framed');
+    return { v: money(cfg.framed12x18), u: 'framed', n: cfg.framed12x18,
+      s: 'A year of your farm’s rain, printed for the wall. ' + parts.join(', ') + '; shipping included. Order framed by ' + by + ' for Christmas.',
+      src: 'A proof first, and a full refund any time before it is printed.', href: '/rain-print?from=home-card&src=home' };
+  }
+  /* land (Dec 1, 2026, Sig): the county's middle price is the headline and a recent recorded sale sits under it, with where it
+     stands against that middle (the lead's own med, n24 and pct). A lead with no middle on file keeps the old shape: the sale first. */
   function landCopy(L, pick) {
     var r = pick && pick.lead;
     if (!r) return null;
     var a = r.acres >= 100 ? Math.round(r.acres) : Math.round(r.acres * 10) / 10;
-    var s = 'Per acre: ' + a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.';
-    /* the county middle line, only when the file has its three numbers: "81% above the county's middle, $11,584 (48 sales)" */
-    var ctx = '';
-    if (num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0 && num(r.pct)) {
-      ctx = (r.pct === 0 ? 'At' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' the county’s middle, ' + money(r.med) + ' (' + r.n24 + ' sales in 24 months).';
-    }
     var name = STN[pick.st] || pick.st, mine = pick.mine && !pick.covered ? STN[pick.mine] || pick.mine : '';
     var src = mine ? 'No ' + mine + ' sale on file yet. ' + name + ' records.' : String(r.src || name + ' records');
-    return { v: r.ppa, s: s, ctx: ctx, src: src, href: r.url, st: pick.st };
+    var hasMid = num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0;
+    if (!hasMid) return { v: r.ppa, k: '', u: '', s: 'Per acre: ' + a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.', ctx: '', src: src, href: r.url, st: pick.st, mid: false };
+    var s = esc(r.county) + ' County’s middle per acre, ' + r.n24 + ' sales in 24 months. Recent sale: <b>' + money(r.ppa) + '</b>, ' + a + ' acres, ' + md(r.when) + (num(r.pct) ? ', ' + (r.pct === 0 ? 'at' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' it.' : '.');
+    return { v: r.med, k: 'Farmland · <b>' + esc(pick.st) + '</b>', u: '', s: s, ctx: '', src: src, href: r.url, st: pick.st, mid: true };
   }
   /* ARC/PLC: when enrollment closes, from the file's own year record, said "closes" until the day has passed and "closed" after */
   /* the estimate's source line: the price is the headline crop's own (from its county record); the USDA report date is corn's, so it
@@ -544,8 +557,8 @@
   var api = { ct: ct, ctIso: ctIso, when: when, md: md, dayName: dayName, fnv: fnv, miles: miles, placeName: placeName, futMonth: futMonth,
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
-    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, fundCopy: fundCopy,
-    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, arcSentence: arcSentence, cropBase: cropBase, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, sideWord: sideWord, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
+    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, usdaCross: usdaCross, rainPrintCopy: rainPrintCopy,
+    landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, arcSentence: arcSentence, cropBase: cropBase, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
   root.AgHomeFront = api;
@@ -698,14 +711,14 @@
   }
   function freshLabels() {
     hero.classList.remove('fp-saved');
-    $('fp-where').textContent = 'Farm country'; $('fp-set').textContent = 'Set your place';
+    $('fp-where').textContent = 'Farm country'; $('fp-set').textContent = 'Set your place'; form.hidden = false;
     $('fp-t1-k').textContent = 'Iowa corn basis'; $('fp-t2-k').textContent = 'Corn Belt rain, 24 hours';
     $('fp-t1').setAttribute('href', '/basis'); $('fp-t2').setAttribute('href', '/rain');
     fitH();
   }
   function savedLabels(p) {
     hero.classList.add('fp-saved');
-    $('fp-where').textContent = 'Near ' + p.town + (p.state ? ', ' + p.state : ''); $('fp-set').textContent = 'Change place';
+    $('fp-where').textContent = 'Near ' + p.town + (p.state ? ', ' + p.state : ''); $('fp-set').textContent = 'Change place'; form.hidden = true; btn.setAttribute('aria-expanded', 'false');
     $('fp-t1-k').textContent = 'Best corn bid, 50 mi'; $('fp-t2-k').textContent = 'Best soybean bid, 50 mi';
     $('fp-t1').setAttribute('href', '/cash-bids'); $('fp-t2').setAttribute('href', '/cash-bids');
     fitH();
@@ -732,7 +745,7 @@
     }).catch(function () { k.textContent = ''; d.textContent = ''; });
   }
   function answerFresh() {
-    $('fp-line').textContent = 'Set your place for the best bids within 50 mi of you.';
+    $('fp-line').textContent = 'Type your ZIP for the best bids within 50 mi of you.';
     futHero();
     get('/data/basis-states.json').then(function (B) {
       var s = stateBasis(B, 'IA', 'corn');
@@ -864,17 +877,19 @@
     return get('/data/land-sales/lead.json').then(function (j) {
       var o = landCopy(j, L && L.pick(j, p && p.state || '', new Date()));
       if (!o) throw new Error('none');
-      card('land', { v: money(o.v), n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
+      card('land', { k: o.k || undefined, v: money(o.v), u: o.u, n: o.v, f: function (x) { return money(x); }, s: o.mid ? o.s : esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
     }).catch(function () { cardFail('land', 'Could not read the farm sales file just now.'); });
   }
   function fertCard(p) {
     var st = p ? p.state || '' : 'IA', FP = root.AgFertPick;
     if (!FP) { cardFail('fert', 'Could not read the co-op fertilizer prices just now.'); return Promise.resolve(); }
-    return FP.load(st || null).then(function (doc) {
+    var ams = get('/data/fertilizer-ams.json').then(function (A) { return usdaCross(A, Date.now()); }, function () { return null; });
+    return Promise.all([FP.load(st || null), ams]).then(function (a) {
+      var doc = a[0], x = a[1], line = x ? '<span class="fp-x">' + esc(x.s) + '</span>' : '';
       if (!doc || !doc.prices) throw new Error('none');
       var o = fertCopy(doc, st, Date.now());
-      if (!o) { card('fert', { v: '<span class="fp-none">' + esc(FERT_NONE.v) + '</span>', s: esc(FERT_NONE.s), src: FERT_NONE.src, href: '/fertilizer' }); return; }
-      card('fert', { k: 'Anhydrous · <b>' + esc(o.region) + '</b>', v: money(o.v, o.v % 1 ? 2 : 0), u: o.u, n: o.v, f: function (x) { return money(x); }, s: esc(o.s), src: o.src, href: '/fertilizer' });
+      if (!o) { card('fert', { v: '<span class="fp-none">' + esc(FERT_NONE.v) + '</span>', s: esc(FERT_NONE.s) + ' ' + line, src: FERT_NONE.src, href: '/fertilizer' }); return; }
+      card('fert', { k: 'Anhydrous · <b>' + esc(o.region) + '</b>', v: money(o.v, o.v % 1 ? 2 : 0), u: o.u, n: o.v, f: function (x) { return money(x); }, s: esc(o.s) + ' ' + line, src: o.src, href: '/fertilizer' });
     }).catch(function () { cardFail('fert', 'Could not read the co-op fertilizer prices just now.'); });
   }
   function arcCard(p) {
@@ -903,12 +918,17 @@
       });
     }).catch(function () { cardFail('arc', 'Could not read the ARC/PLC file just now.'); });
   }
-  function cotCard() {
-    return get('/data/cot.json').then(function (C) {
-      var o = fundCopy(C);
-      if (!o) throw new Error('none');
-      card('cot', { k: 'Funds · <b>soybeans</b>', v: comma(o.v), n: o.v, f: comma, s: esc(o.s), src: o.src, href: '/cot' });
-    }).catch(function () { cardFail('cot', 'Could not read the COT file just now.'); });
+  /* the Rain Print card: only inside its dates (rainPrintCopy), from the order page's own price file; outside them it stays hidden and
+     the compact row is three cards wide */
+  function printCard() {
+    var box = $('fp-c-print');
+    if (!box) return Promise.resolve();
+    return get('/data/rain-print.json').then(function (cfg) {
+      var o = rainPrintCopy(cfg, ctIso(Date.now()));
+      if (!o) { box.hidden = true; row(); return; }
+      box.hidden = false; row();
+      card('print', { k: 'Rain Print · <b>for Christmas</b>', v: esc(o.v), u: o.u, n: o.n, f: function (x) { return money(x); }, s: esc(o.s), src: o.src, href: o.href });
+    }).catch(function () { box.hidden = true; row(); });
   }
   function daily() {
     get('/data/daily.json').then(function (j) {
@@ -1007,10 +1027,16 @@
     cs.forEach(function (c, i) { c.classList.toggle('fp-wide', cs.length % 2 === 1 && i === cs.length - 1); });
   }
   even();
+  /* the compact row: three cards wide when the Rain Print card is out of its dates, four when it is in */
+  function row() {
+    var g = d.getElementById('fp-cards2'), n = g ? [].filter.call(g.querySelectorAll('.fp-card'), function (c) { return !c.hidden; }).length : 4;
+    if (g) g.classList.toggle('fp-n3', n === 3);
+  }
+  row();
   var worldDone = false;
   function world(p) {
     $('fp-wh').textContent = p ? 'Around ' + p.town : 'Around farm country';
-    bidsCard(p); rainCard(p); mktCard(); fcCard(); landCard(p); fertCard(p); arcCard(p); cotCard();
+    bidsCard(p); rainCard(p); mktCard(); fcCard(); landCard(p); fertCard(p); arcCard(p); printCard();
   }
   function start(changed) {
     place().then(function (p) {
