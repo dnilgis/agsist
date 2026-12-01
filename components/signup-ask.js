@@ -354,16 +354,16 @@
   function arcplc(el) {
     var ds = String(el.getAttribute('data-deadlines') || '').split(/\s+/), now = Date.now();
     /* data-place (a county page, Dec 1 2026): the reminder email carries that county's one-page
-       counter sheet (scripts/send_notice.py arcplc_parts, from the page the ask was on), so the
+       counter sheet (linked from the page the ask was on), so the
        ask says so. No place: the plain line, as before. */
     var place = String(el.getAttribute('data-place') || '').slice(0, 60);
     for (var i = 0; i < ds.length; i++) {
       var d = day(ds[i]); if (!d) continue;
       var r = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7);
       if (r.getTime() > now) return { topic: 'arcplc:' + ds[i],
-        copy: place ? 'Email me ' + place + '’s ARC/PLC sheet a week before the ' + md(d) + ' signup deadline.'
+        copy: place ? 'Email me a reminder with ' + place + '’s ARC/PLC sheet a week before the ' + md(d) + ' signup deadline.'
                     : 'Remind me a week before the ' + md(d) + ' signup deadline.',
-        ok: place ? 'Done. One email on ' + md(r) + ', a week before the ' + md(d) + ' deadline, with ' + place + '’s one-page sheet to print and take to the FSA office.'
+        ok: place ? 'Done. One email on ' + md(r) + ', a week before the ' + md(d) + ' deadline, with a link to ' + place + '’s one-page sheet to print and take to the FSA office.'
                   : 'Done. I’ll email you on ' + md(r) + ', a week before the ' + md(d) + ' deadline.',
         btn: place ? 'Email me' : 'Remind me' };
     }
