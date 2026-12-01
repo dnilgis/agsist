@@ -14,6 +14,11 @@
  * goes live the day the check or wire arrives (live on receipt). If the worker cannot take it, the form offers the same
  * details as an email instead of losing them.
  *
+ * Nov 30, 2026: the page is checked again at the moment of sending (a page left open for an hour may show a spot that
+ * has since been sold), and a State Sponsor may add a second line for its card; it rides in the note after "Card line:"
+ * (scripts/sponsor_book.py reads it back). The job re-checks the spot before it mails the confirm link, before the
+ * invoice and before the ad goes live, so this check only saves a buyer the wait.
+ *
  * ?sponsor-preview=1 shows the sitewide spot as taken (a picture of a sold spot) and sends nothing.
  */
 (function () {
@@ -113,6 +118,23 @@
   function syncForm() {
     var t = (form.querySelector('input[name=tier]:checked') || {}).value;
     $('spa-state-row').hidden = t !== 'state';
+    var l2 = $('spa-line2-row');
+    if (l2) l2.hidden = t !== 'state';
+  }
+
+  /* what is sold right now, read fresh (no cache) at the moment of sending: {sw: bool, taken: {XX: true}} or null */
+  function fresh() {
+    return Promise.all([get('/data/sponsor.json?_=' + Date.now()), get('/data/geo-sponsors.json?_=' + Date.now())]).then(function (r) {
+      if (!r[0] || !r[1]) return null;
+      var day = today(), taken = {};
+      (r[1].sponsors || []).forEach(function (e) {
+        if (!e || e.active !== true || !Array.isArray(e.states)) return;
+        if (e.end && e.end < day) return;
+        e.states.forEach(function (c) { taken[c] = true; });
+      });
+      var sp = r[0];
+      return { sw: !!(sp && sp.active === true && !sp.is_house_ad && sp.advertiser && !(sp.end && sp.end < day)), taken: taken };
+    });
   }
 
   Promise.all([get('/data/rate-card.json'), get('/data/sponsor-spots.json'), get('/data/sponsor.json'), get('/data/geo-sponsors.json')]).then(function (r) {
@@ -157,6 +179,7 @@
 
   function fallbackMail(p, what) {
     var lines = ['Spot: ' + what, 'How I pay: ' + p.pay, 'Business: ' + p.company, 'Link: ' + p.url, 'Ad line: ' + p.headline,
+      'Second line: ' + ((/Card line:\s*(.+)$/.exec(p.body) || [])[1] || ''),
       'Name: ' + p.contact, 'Phone: ' + (p.phone || ''), 'Email: ' + p.email];
     if (REF) lines.push('Ref: ' + REF);
     return 'mailto:sig@agsist.com?subject=' + encodeURIComponent('AGSIST sponsor spot: ' + p.company + (REF ? ': ' + REF : '')) +
@@ -170,8 +193,10 @@
     var s = byCode(c);
     /* check or bank wire only (Nov 13, 2026): the one choice is how often we invoice */
     var pay = (form.querySelector('input[name=pay]:checked') || {}).value === 'year' ? 'yearly invoice, check or bank wire' : 'monthly invoice, check or bank wire';
+    var line2 = t === 'state' && $('spa-line2') ? val('spa-line2').replace(/\s+/g, ' ').slice(0, 160) : '';
     var p = { tier: t === 'sitewide' ? 'daily' : 'page', slot: t === 'state' && s ? 'state-' + s.code.toLowerCase() : '',
-      company: val('spa-company'), url: val('spa-url'), headline: val('spa-headline'), body: 'How I pay: ' + pay + (REF ? '. Ref: ' + REF : ''),
+      company: val('spa-company'), url: val('spa-url'), headline: val('spa-headline'),
+      body: 'How I pay: ' + pay + (REF ? '. Ref: ' + REF : '') + (line2 ? ' Card line: ' + line2 : ''),
       contact: val('spa-contact'), phone: val('spa-phone'), email: val('spa-email'), logo: '',
       terms: $('spa-terms').checked, _gotcha: (form.querySelector('[name=_gotcha]') || {}).value || '', pay: pay };
     var miss = [];
@@ -190,9 +215,22 @@
     var go = $('spa-go');
     go.disabled = true; msg('Sending...');
     var body = {}; for (var k in p) if (k !== 'pay') body[k] = p[k];
-    fetch(WORKER + '/sponsor-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().catch(function () { return { ok: false, http: r.status }; }).then(function (j) { j.http = r.status; return j; }); })
+    fresh().then(function (now) {
+      /* sold since this page loaded: say so now and send nothing (a null answer, the data not readable, sends: the job checks again) */
+      if (now && ((t === 'sitewide' && now.sw) || (t === 'state' && now.taken[c]))) {
+        if (t === 'sitewide') S.swTaken = true; else S.taken[c] = true;
+        go.disabled = false;
+        fillSelect($('sp-state'), true); fillSelect($('spa-state'), false);
+        var nx = $('spa-state').querySelector('option:not([disabled])'); if (nx) $('spa-state').value = nx.value;
+        if (t === 'sitewide') { setButtons('sitewide', false, ''); } else { syncState(); }
+        msg((t === 'sitewide' ? 'The sitewide spot' : (s ? s.name : 'That state')) + ' was taken while this page was open. Nothing was sent.', true);
+        return null;
+      }
+      return fetch(WORKER + '/sponsor-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    })
+      .then(function (r) { return r === null ? null : r.json().catch(function () { return { ok: false, http: r.status }; }).then(function (j) { j.http = r.status; return j; }); })
       .then(function (j) {
+        if (j === null) return;
         if (j && j.ok === true) {
           form.hidden = true; $('spa-done-email').textContent = p.email; $('spa-done').hidden = false;
           try { if (typeof gtag === 'function') gtag('event', 'sponsor_apply', { tier: t, slot: p.slot || t }); } catch (x) {}
