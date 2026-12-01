@@ -1,6 +1,6 @@
 {
  "rain": {
-  "v": "b3165518",
+  "v": "b8780496",
   "alt": "Map of the US by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026: 2,761 counties with a weather station.",
   "t": "normal"
  },
@@ -30,7 +30,7 @@
   "t": "normal"
  },
  "rain-co": {
-  "v": "af05a41d",
+  "v": "ae6a8a7c",
   "alt": "Map of Colorado by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 20 of 54 counties are wetter than normal, and the typical county is at 88%.",
   "t": "normal"
  },
@@ -100,7 +100,7 @@
   "t": "normal"
  },
  "rain-md": {
-  "v": "5feb22f8",
+  "v": "457f53cc",
   "alt": "Map of Maryland by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 0 of 16 counties are wetter than normal, and the typical county is at 87%.",
   "t": "normal"
  },
@@ -120,7 +120,7 @@
   "t": "normal"
  },
  "rain-mo": {
-  "v": "e3eee446",
+  "v": "0c7a3d3b",
   "alt": "Map of Missouri by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 44 of 97 counties are wetter than normal, and the typical county is at 98%.",
   "t": "normal"
  },
@@ -145,7 +145,7 @@
   "t": "normal"
  },
  "rain-ne": {
-  "v": "4680089f",
+  "v": "f51a479c",
   "alt": "Map of Nebraska by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 38 of 75 counties are wetter than normal, and the typical county is at 101%.",
   "t": "normal"
  },
