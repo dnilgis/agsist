@@ -1,0 +1,1 @@
+Support AGSIST: one line at the bottom of the tool pages and a Support section on About, from support.js?v=2
