@@ -67,6 +67,14 @@
    ]
   },
   {
+   "key": "basis:IA|SCOULAR|CORLEY",
+   "rule": "name+town",
+   "candidates": [
+    "e1fj259txq",
+    "ezdfvefxjf"
+   ]
+  },
+  {
    "key": "basis:ID|SCOULAR|JEROME",
    "rule": "name+town",
    "candidates": [
