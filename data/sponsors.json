@@ -22,7 +22,8 @@
   {
    "slug": "rootlot",
    "name": "Root Lot",
-   "active": true,
+   "active": false,
+   "ended": "2026-11-30",
    "start": null,
    "count_from": "2026-10-28",
    "pages": null,
@@ -36,7 +37,6 @@
     "geo_readers"
    ],
    "licensed_states": null,
-   "geo": "rootlot",
    "regions": [
     "CA",
     "NV",
