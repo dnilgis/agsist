@@ -5,7 +5,7 @@
    Where it shows (and nowhere else): one line at the bottom of the tool pages listed in the config, and the full
    ask as a section on /about. The Daily's footer line is the same switch on the email side (scripts/support_ask.py).
    Never beside a sponsor: the tool page line is measured against every sponsor mark the site draws (the sitewide
-   line #ag-sw, sold or the open strip, the state card .geo-spon and the state spot, the page ribbon), above and
+   line #ag-sw.sw-line--sold, the state card .geo-spon, a sold page ribbon; the open strip does not count), above and
    below, and is taken off when one is within a screen. The check repeats as the sponsor code draws.
    Counts: GA4 support_click (amount: 25, 50, 100 or once; placement: tool or about) and support_landing, when a
    gift returns to /about?support=thanks while a link is live (set that as each Payment Link's confirmation page). */
@@ -24,9 +24,9 @@
 
   var AMOUNTS = [['25', '$25 a year'], ['50', '$50 a year'], ['100', '$100 a year'], ['once', 'Give once']];
   var STRIPE = /^(buy|donate|checkout)\.stripe\.com$/;
-  /* every sponsor mark the site draws: loader.js #ag-sw (sold or the open strip), geo-sponsor.js .geo-spon and
-     [data-state-spot], the page ribbon, the older geo spots */
-  var SPONSOR = '#ag-sw,.sw-line,.geo-spon,[data-state-spot],.ag-sponsor-ribbon,[data-sponsor-slot],.geo-sponsor,.ag-geo-spot';
+  /* every SOLD sponsor mark the site draws: loader.js #ag-sw.sw-line--sold, geo-sponsor.js .geo-spon, a sold page
+     ribbon, the older geo spots. The open "Sponsor spot open" strip is not a sponsor (Sig, Dec 1) and does not count. */
+  var SPONSOR = '#ag-sw.sw-line--sold,.geo-spon,.ag-sponsor-ribbon--sold,[data-sponsor-slot],.geo-sponsor,.ag-geo-spot';
 
   function ga(name, params) {
     try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) { /* counting never breaks a page */ }
