@@ -2278,6 +2278,7 @@
     "Build NASS Series"
    ],
    "touched_by": [
+    "ARC/PLC refresh",
     "Build NASS Series"
    ],
    "cadence": "1 launch monthly, on day 16 at about 7am Central",
@@ -3180,6 +3181,7 @@
    ],
    "touched_by": [
     "Build Analyst Scorecard",
+    "ARC/PLC refresh",
     "conditions",
     "COT Release Watch",
     "Fetch Crop Progress",
