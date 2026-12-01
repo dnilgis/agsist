@@ -1,5 +1,5 @@
-/* components/rp-gift-up.js -- the Rain Print gift card just under the answer, through the framed order-by date
-   (Dec 1, 2026, Sig). The card's html, the date check that shows it and the css come from scripts/rp_gift_card.py;
+/* components/rp-gift-up.js -- the Rain Print gift card just under the answer, through the framed order-by date.
+   The card's html, the date check that shows it and the css come from scripts/rp_gift_card.py;
    this file only checks the page's card against data/rain-print.json and counts clicks:
    - promote off, or today outside promote_from..promote_until (America/Chicago): the card is hidden again and the
      page's own deeper Rain Print line comes back (html.rpg-on is removed);
