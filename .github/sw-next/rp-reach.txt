@@ -1,1 +1,0 @@
-Rain Print gift line: the promo script gains an auto-gift mode for the ARC/PLC, Fast Facts and rent pages (rain-print-promo.js?v=11)
