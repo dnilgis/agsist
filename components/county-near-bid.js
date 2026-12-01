@@ -2,16 +2,20 @@
 
    A county page carries one hidden marker:
 
-     <section class="nbc" id="near-bid" data-nb-lat="42.04" data-nb-lon="-93.46" data-nb-family="arc-plc"
-              data-nb-place="Story County" hidden></section>
+     <section class="nbc nbc-w" id="near-bid" data-nb-lat="42.04" data-nb-lon="-93.46" data-nb-family="arc-plc"
+              data-nb-place="Story County"></section>
+
+   The page sets the room the card will fill (a min-height on .nbc-w), and only where an elevator is in reach, so the
+   card drawing in moves nothing.
 
    When the page has loaded and the browser is idle, this reads /cash-bids/near-bid.json (each elevator's plain
    current corn and soybean bid, the time it was read, the moment it stops counting, and the town's ZIP), takes the
    nearest elevator within MAX_MI that has a bid still counting on THIS reader's clock, and draws one card: elevator,
    town, miles from the county middle, price, basis and its futures month, delivery, "read Tue 2:05 pm CT", a link
    to the town page and the same bid email box the town pages use (components/cb-signup.js, source
-   "near-bid:<family>"). Several elevators at one spot: the best corn bid there. With no bid that counts, or a file
-   that will not load, the marker stays hidden: never an empty card, never an old price.
+   "near-bid:<family>"). Several elevators at one spot: the best corn bid there. With no bid that counts, the same room
+   holds one plain line and the cash bids link: never an empty card, never an old price. A file that will not load
+   leaves one plain line in that room (taking the room back would move the page).
 
    A bid shows only before its own "until" time, never from the future. A basis against a contract already in
    delivery is not in the file. A bid read before 8:30 am CT is labelled "before today's open" after 9:30 am CT, on
@@ -112,16 +116,14 @@
     if (document.getElementById('nbc-css')) return;
     var s = document.createElement('style');
     s.id = 'nbc-css';
-    s.textContent = '.nbc{margin:18px 0;padding:12px;border:1px solid rgba(128,128,128,.4);border-radius:4px}'
-      + '.nbc h2{margin:0 0 6px;font-size:1.15rem}.nbc p{margin:6px 0}.nbc ul{list-style:none;margin:8px 0;padding:0}'
+    s.textContent = '.nbc.nbc-on{padding:12px;border:1px solid rgba(128,128,128,.4);border-radius:4px}'
+      + '.nbc h2{margin:0 0 6px;font-size:1.15rem;border:0;padding:0}.nbc p{margin:6px 0}.nbc ul{list-style:none;margin:8px 0;padding:0}'
       + '.nbc li{margin:6px 0}.nbc .nbc-mut{opacity:.75;font-size:.9em}.nbc .nbc-fine{opacity:.75;font-size:.85em}'
-      + '.nbc h2{border:0;padding:0}.nbc details{border:0;margin:0;padding:0;background:none}'
+      + '.nbc details{border:0;margin:0;padding:0;background:none}'
       + '.nbc a{display:inline-block;min-height:24px;line-height:24px}'
+      + '.nbc .nbc-none{margin:0}'
       + '.nbc .cbs{margin:8px 0 0;padding:0;border:0;border-radius:0;background:none}'
-      + '.nbc [data-bid-alerts][data-compact]:not([data-cbs-ready]){min-height:252px}'
-      + '@media (max-width:360px){.nbc [data-bid-alerts][data-compact]:not([data-cbs-ready]){min-height:277px}}'
-      + '@media (min-width:700px){.nbc [data-bid-alerts][data-compact]:not([data-cbs-ready]){min-height:210px}}'
-      + '.nbc [data-bid-alerts][data-compact]{margin:0}.nbc [data-bid-alerts][data-compact][data-cbs-ready]>.cbs-1{min-height:0}'
+      + '.nbc [data-bid-alerts]:not([data-cbs-ready]){min-height:0}.nbc [data-bid-alerts]{margin:0}'
       + '@media print{.nbc{display:none}}';
     document.head.appendChild(s);
   }
@@ -143,7 +145,7 @@
       + '<ul>' + hit.rows.map(function (x) { return rowHtml(x, nowMs, hol); }).join('') + '</ul>'
       + '<p class="nbc-fine">Straight-line miles. Call to confirm before you haul. <a href="' + esc(b.h) + '">Every bid in ' + esc(b.t) + '</a></p>';
     if (/^\d{5}$/.test(b.z || '')) {
-      h += '<div data-bid-alerts data-compact data-place="' + esc(b.t) + '" data-zip="' + esc(b.z) + '" data-source="near-bid:'
+      h += '<div data-bid-alerts data-place="' + esc(b.t) + '" data-zip="' + esc(b.z) + '" data-source="near-bid:'
         + esc(family) + '" data-crops="' + hit.rows.map(function (x) { return x[0]; }).join(' ') + '"></div>';
     }
     return h;
@@ -174,12 +176,21 @@
     var now = Date.now();
     var hit = pick(doc, lat, lon, now);
     hol = doc.hol || [];
-    if (!hit) return;                                      /* nothing that counts: the marker stays hidden */
     style();
+    if (!hit) {                                            /* nothing counts: one plain line in the room the page holds */
+      el.innerHTML = '<p class="nbc-none">No elevator within ' + MAX_MI + ' miles has posted a bid today. <a href="/cash-bids">See cash bids</a></p>';
+      return;
+    }
     el.innerHTML = cardHtml(hit, place, family, now, hol);
-    el.removeAttribute('hidden');
+    el.className = 'nbc nbc-w nbc-on';
     ga('near_bid_shown', { source: 'near-bid:' + family });
     if (el.querySelector('[data-bid-alerts]')) loadSignup();
+  }
+
+  /* the file did not load: the room stays (taking it back would move the page) and says so in one plain line */
+  function failed(el) {
+    style();
+    el.innerHTML = '<p class="nbc-none">The nearest bid did not load just now. <a href="/cash-bids">See cash bids</a></p>';
   }
 
   var started = false;
@@ -189,9 +200,8 @@
     var els = document.querySelectorAll('section.nbc[data-nb-lat]');
     if (!els.length || typeof fetch !== 'function') return;
     fetch(FILE, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
-      if (!doc || doc.v !== 1) return;
-      Array.prototype.forEach.call(els, function (el) { draw(el, doc); });
-    }).catch(function () {});
+      Array.prototype.forEach.call(els, function (el) { if (!doc || doc.v !== 1) failed(el); else draw(el, doc); });
+    }).catch(function () { Array.prototype.forEach.call(els, failed); });
   }
 
   window.CountyNearBid = { pick: pick, readLabel: readLabel, miles: miles, cardHtml: cardHtml, MAX_MI: MAX_MI, FILE: FILE, _start: start };
