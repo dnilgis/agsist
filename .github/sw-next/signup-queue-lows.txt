@@ -1,1 +1,0 @@
-Signups: a signup kept on the device is sent first and carries its age so the signup service stamps it on its own clock (outbox.js?v=6, loader.js?v=29 and CV 117)
