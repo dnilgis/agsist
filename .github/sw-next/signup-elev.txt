@@ -1,1 +1,1 @@
-Signups: a signup from a town page or the nearest bid card carries that elevator for a new reader (cb-signup.js?v=4, signup-ask.js?v=25, loader.js?v=30)
+Signups: a town page signup carries that town's first listed elevator for a new reader, and a saved list keeps it (cb-signup.js?v=4, cb-myelev.js?v=14, signup-ask.js?v=25, loader.js?v=30)

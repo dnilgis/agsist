@@ -6,16 +6,17 @@
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
  * v5.75 (2026-12-01): A TOWN OR COUNTY CARD SIGNUP ADDS THAT ELEVATOR TO THE NEW READER'S DAILY. POST /subscribe
- *   (JSON or form) takes one more optional field, elevator: one elevator id, 8 lowercase hex (the same id and the same
- *   format check as /daily-elev/set; the worker holds no list of the network, so a well-formed id nobody uses just
+ *   (JSON or form) takes one more optional field, elevator: one elevator id, exactly 8 lowercase hex characters, the whole
+ *   raw string (the same id as /daily-elev/set; no trimming, no upper case; the worker holds no list of the network, so a well-formed id nobody uses just
  *   finds no board in send_daily.py and prints nothing). A malformed one is dropped without a word; the signup itself
  *   still goes through. It is used ONLY when the address has no sub:<email> record, so a NEW Daily reader's record
  *   is written with el: [id] exactly as a /daily-elev/set save would write it, and the first Daily carries that
  *   elevator's bids. The Daily has no confirm step (a /subscribe is the whole opt-in), so there is nothing to apply
  *   at a confirmation. An address already on the Daily is never changed by this field: anyone can type anyone's
  *   address into a box, so only the reader's own key (the Daily footer link, /daily-elev) may change el. The answer
- *   is the same {ok:true} either way, so it never says whether an address is subscribed. No new email, route,
- *   binding or secret.
+ *   is the same {ok:true} either way, so it never says whether an address is subscribed. A record whose read fails,
+ *   or whose stored value is not a JSON object, is left exactly as it is (before, /subscribe rewrote it from nothing and
+ *   dropped the reader's elevators, ZIP and county line) and gets no elevator. No new email, route, binding or secret.
  * v5.74 (2026-11-30): A KEPT SIGNUP IS STAMPED ON THE WORKER'S CLOCK. components/outbox.js now sends queued_age_ms (how long
  *   ago the reader signed up, by the reader's own clock) beside queued_at; the Worker takes now minus that age as the
  *   time of the signup, so a reader's clock that is hours off no longer lets a stale retry through or drops a fresh
@@ -1571,9 +1572,20 @@ async function subTs(env, email) {
 async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn);
   src = String(src || "").slice(0, 60);
-  let prev = null;
-  try { const v = await env.SUBS.get("sub:" + email); prev = v ? JSON.parse(v) : null; } catch (e) { prev = null; }
-  const isNew = !prev || typeof prev !== "object";
+  // v5.75: the record is "new" only when the read worked and found nothing (get returned null). A read that throws, or a
+  // stored value that is not a JSON object, is NOT new and NOT blank: the record is left exactly as it is (it used to
+  // be rewritten from nothing, which dropped a reader's elevators, ZIP and county line) and no elevator is added. The
+  // answer to the caller is the same {ok:true}.
+  let prev = null, bad = false;
+  try {
+    const v = await env.SUBS.get("sub:" + email);
+    if (v !== null && v !== undefined) {
+      try { prev = JSON.parse(v); } catch (e) { prev = null; }
+      if (!prev || typeof prev !== "object" || Array.isArray(prev)) bad = true;
+    }
+  } catch (e) { bad = true; }
+  if (bad) { console.log("sub record unreadable: left as it is"); return; }
+  const isNew = prev === null;
   if (isNew) prev = {};
   const rec = {
     ts: Number.isFinite(prev.ts) ? prev.ts : Date.now(),
@@ -1587,7 +1599,8 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   // v5.75: a town or county card's elevator goes on the record of a NEW reader only (no sub record yet). An address
   // already on the Daily keeps its list: an unsigned POST must never change it.
   // Only a string counts: an array or object is dropped, not read as its first member.
-  else if (isNew && typeof elIn === "string" && subEl([elIn.slice(0, 64)]).length) rec.el = subEl([elIn.slice(0, 64)]);
+  // The whole raw string must be exactly 8 lowercase hex characters (checked before any trimming or case folding).
+  else if (isNew && typeof elIn === "string" && elIn.length === 8 && /^[0-9a-f]{8}$/.test(elIn)) rec.el = [elIn];
   // v5.56: "Your county this week", kept only when true; not given = left as it was
   if (cw !== null ? cw : prev.cw === true) rec.cw = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
