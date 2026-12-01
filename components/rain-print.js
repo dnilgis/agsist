@@ -4328,6 +4328,7 @@
     var br = badRow();
     if (br) {
       buyNote('Day ' + br + ' isn\u2019t ready for the print. Fix it or remove it, then check again.');
+      openFold();
       var f = $('rp-m' + br + 'mo').getAttribute('aria-invalid') === 'true' ? 'mo' : 'dy';
       try { $('rp-m' + br + f).focus(); } catch (err) {}
       return;
@@ -4337,7 +4338,7 @@
     /* No name on it is not a stop (2026-11-30, panel: from the order box at the top the question threw a phone buyer
        2,600 px down to a note). The sheet carries the name as an optional box, so the fast way to checkout still
        shows it once and never blocks. */
-    openProof(true);
+    openProof('pay');
   }
   function goTo(u) { try { root.location.assign(u); } catch (err) { root.location.href = u; } }
   /* The order record (orderRecord above) goes to the subs worker before
@@ -4477,7 +4478,7 @@
     ['rp-pg-to', 'rp-pg-msg', 'rp-gift-to', 'rp-gift-msg', 'ro-gift-to', 'ro-gift-msg', 'ro-gift-email', 'rp-pg-email'].forEach(function (id) { var el = $(id); if (el) el.value = ''; });
     restyle();
     ga('rain_print_another_person', { from: from, choice: choice || PICK });
-    try { $('rp-design').scrollIntoView({ behavior: smooth(), block: 'start' }); } catch (e) {}
+    openFold(); try { $('rp-design').scrollIntoView({ behavior: smooth(), block: 'start' }); } catch (e) {}
     try { $('rp-name').focus({ preventScroll: true }); } catch (e) {}
   }
   /* Under the Paid view (2026-10-23, Oct 23 promo asks), in its own box so the thank-you
@@ -4846,7 +4847,7 @@
       '<dl>' + designRows().map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
       '<p><b>What happens next</b></p><ol>' + steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
     var sp = $('ro-see-proof');
-    if (sp) sp.addEventListener('click', function (ev) { ev.preventDefault(); openProof(); });
+    if (sp) sp.addEventListener('click', function (ev) { ev.preventDefault(); openProof('up_close'); });
   }
 
   // ---------- "Your print": the exact print file, fitted or at actual size ----------
@@ -5039,7 +5040,10 @@
       st.scrollTop = a.top - s.top + st.scrollTop + fy * a.height - py;
     } else { st.scrollLeft = 0; st.scrollTop = 0; }
   }
-  function openProof() {
+  /* Why the review sheet opened (Dec 1, 2026, funnel audit): pay (the order button), up_close (Up close, the slim copy,
+     the strip, the link in the order summary) or art_tap (a tap on the picture). The old event name stays, so its
+     history still reads; trigger is the one added parameter. */
+  function openProof(why) {
     flushRedraw();
     if (!DATA || BLOCKED) return;
     var dlg = $('rp-proof');
@@ -5054,7 +5058,7 @@
     proofRender();
     try { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } catch (e) { dlg.setAttribute('open', ''); }
     try { $('rp-proof-stage').scrollTop = 0; $('rp-proof-stage').scrollLeft = 0; dlg.scrollTop = 0; } catch (e) {}
-    ga('rain_print_proof', { style: ST.style });
+    ga('rain_print_proof', { style: ST.style, trigger: why === 'pay' || why === 'art_tap' ? why : 'up_close' });
     syncBar(); syncStrip();
   }
   // close; focus goes back to what opened it, unless an order step takes it on
@@ -5753,6 +5757,9 @@
     var sv = savedCheckout();
     if (sv && !PAID && sv.code === encodeCode(ST) && PRODUCTS.indexOf(sv.choice) >= 0) { PICK_CHOSEN = true; return sv.choice; }
     var r = radios('rp-product').filter(function (x) { return x.checked; })[0], tapped = TAPPED;
+    // Back to the page this tab's reader tapped on: their own tap stays whether or not the browser has put the radio back yet
+    // (the restore can come after this script on a slow load; Dec 1, 2026, CI)
+    if (tapped && PRODUCTS.indexOf(tapped) >= 0) { PICK_CHOSEN = true; return tapped; }
     // a pick the browser kept; the Christmas pick rain-print.html's early script checked (data-rp-early) is a default,
     // so a reader outside the US and Canada still moves to the file (setAway), unless this tab's reader tapped that
     // same choice and came back to it with Back (the browser puts it back after the early script ran)
@@ -5797,7 +5804,7 @@
   });
   $('rp-sample-use').addEventListener('click', useSample);
   // the order form opened because checkout didn't: try checkout again, from the review sheet
-  $('ro-retry-go').addEventListener('click', function () { $('rp-order').hidden = true; $('ro-retry').hidden = true; openProof(); pay(); });
+  $('ro-retry-go').addEventListener('click', function () { $('rp-order').hidden = true; $('ro-retry').hidden = true; openProof('pay'); pay(); });
   /* Step 1 draws on its own (2026-10-14): a new year draws the moment it is
      picked, and a town typed draws when the box is left (or on Enter, or Draw
      my year). The line by the print says what is on its way. */
@@ -6021,10 +6028,10 @@
   $('ro-choice').addEventListener('change', function () { syncAddress(); syncSummary(); syncFrame(); });
   radios('rp-frame').concat(radios('rp-pframe')).forEach(function (r) { r.addEventListener('change', function () { if (r.checked) { endExample(); setFrame(r.value); if (DATA) updateUrl(); ga('rain_print_frame', { color: r.value, where: r.name === 'rp-pframe' ? 'review' : 'step3' }); } }); });
   $('ro-frame').addEventListener('change', function () { setFrame($('ro-frame').value); if (DATA) updateUrl(); });
-  $('rp-zoom').addEventListener('click', openProof);
-  $('rp-strip-zoom').addEventListener('click', openProof);
+  $('rp-zoom').addEventListener('click', function () { openProof('up_close'); });
+  $('rp-strip-zoom').addEventListener('click', function () { openProof('up_close'); });
   // tap the picture to see it up close (the Zoom in button is the keyboard way in)
-  art.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a,button,input,select')) return; openProof(); });
+  art.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a,button,input,select')) return; openProof('art_tap'); });
   $('rp-proof-close').addEventListener('click', function () { closeProof(false); });
   $('rp-proof-order').addEventListener('click', function () { pay(); });
   // the sheet's optional name box is the name box of step 2 (same words, same limits); the sheet's details follow it
@@ -6037,7 +6044,7 @@
   });
   $('rp-proof-change').addEventListener('click', function () {
     closeProof(true);
-    try { $('rp-design').scrollIntoView({ behavior: smooth(), block: 'start' }); } catch (e) {}
+    openFold(); try { $('rp-design').scrollIntoView({ behavior: smooth(), block: 'start' }); } catch (e) {}
     try { $('rp-name').focus({ preventScroll: true }); } catch (e) {}
   });
   var proofDlg = $('rp-proof');
@@ -6062,7 +6069,7 @@
     syncBar(); syncStrip();
   });
   // the slim copy that pins under the menu on a phone opens the up-close view too
-  $('rp-mini').addEventListener('click', openProof);
+  $('rp-mini').addEventListener('click', function () { openProof('up_close'); });
   $('rp-proof-zoom').addEventListener('click', function () { proofZoom(PROOF_ZOOM === 'full' ? 'fit' : 'full'); });
   // click the print to see that spot at actual size; at actual size, drag to move around
   (function () {
@@ -6164,6 +6171,19 @@
   $('rp-gift-use').addEventListener('click', function () { useGift(); });
   /* "Make another" (2026-10-17, farm-buyers panel: Dad's last year, then my
      first): the town and the words stay; the Year box comes up to change. */
+  /* The phone's fold (rain-print.html, rp-fold-js): "Change what the print shows" opens the layers and the words. Anything
+     that must show or focus something inside it opens it first. */
+  function openFold() {
+    var b = $('rp-fold-btn');
+    doc.documentElement.classList.add('rp-fold-open');
+    if (b) b.setAttribute('aria-expanded', 'true');
+  }
+  $('rp-fold-btn').addEventListener('click', function () {
+    var open = !doc.documentElement.classList.contains('rp-fold-open');
+    doc.documentElement.classList.toggle('rp-fold-open', open);
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    ga('rain_print_fold', { open: open ? 1 : 0 });
+  });
   $('rp-start').addEventListener('click', function (ev) {
     ev.preventDefault();
     var p = $('rp-place');
