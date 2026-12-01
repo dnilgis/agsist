@@ -16,11 +16,32 @@
    "link": "/cash-bids"
   },
   {
+   "id": "2026-12-01-county-nearest-bid",
+   "date": "2026-12-01",
+   "title": "Nearest bid on county pages",
+   "line": "ARC or PLC, Farmland Atlas and farm sale county pages show the nearest posted corn and soybean bid with the time it was read, and an email box for that town's bids.",
+   "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-01-daily-gift-photo",
+   "date": "2026-12-01",
+   "title": "Daily gift block shows a framed print",
+   "line": "Through Dec 9 the Daily's Christmas gift block shows a photo of a finished, matted, framed Rain Print, with the same order-by dates as before.",
+   "link": "/rain-print"
+  },
+  {
    "id": "2026-12-01-daily-nov-29-correction",
    "date": "2026-12-01",
    "title": "Daily Nov 29 corrected",
    "line": "The Nov 29 Daily credited the Cattle on Feed report to the Federal Reserve. It is USDA's report. The issue's page now says so, with a dated correction note.",
    "link": "/daily/2026-11-29"
+  },
+  {
+   "id": "2026-12-01-town-signup-elevator",
+   "date": "2026-12-01",
+   "title": "Town page signups add an elevator",
+   "line": "Signing up for bids on a town page now adds that town's first listed elevator to a new reader's AGSIST Daily.",
+   "link": "/cash-bids"
   },
   {
    "id": "2026-11-30-daily-inbox-row",

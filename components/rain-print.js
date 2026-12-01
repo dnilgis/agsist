@@ -5757,6 +5757,9 @@
     var sv = savedCheckout();
     if (sv && !PAID && sv.code === encodeCode(ST) && PRODUCTS.indexOf(sv.choice) >= 0) { PICK_CHOSEN = true; return sv.choice; }
     var r = radios('rp-product').filter(function (x) { return x.checked; })[0], tapped = TAPPED;
+    // Back to the page this tab's reader tapped on: their own tap stays whether or not the browser has put the radio back yet
+    // (the restore can come after this script on a slow load; Dec 1, 2026, CI)
+    if (tapped && PRODUCTS.indexOf(tapped) >= 0) { PICK_CHOSEN = true; return tapped; }
     // a pick the browser kept; the Christmas pick rain-print.html's early script checked (data-rp-early) is a default,
     // so a reader outside the US and Canada still moves to the file (setAway), unless this tab's reader tapped that
     // same choice and came back to it with Back (the browser puts it back after the early script ran)

@@ -5,6 +5,18 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.75 (2026-12-01): A TOWN OR COUNTY CARD SIGNUP ADDS THAT ELEVATOR TO THE NEW READER'S DAILY. POST /subscribe
+ *   (JSON or form) takes one more optional field, elevator: one elevator id, exactly 8 lowercase hex characters, the whole
+ *   raw string (the same id as /daily-elev/set; no trimming, no upper case; the worker holds no list of the network, so a well-formed id nobody uses just
+ *   finds no board in send_daily.py and prints nothing). A malformed one is dropped without a word; the signup itself
+ *   still goes through. It is used ONLY when the address has no sub:<email> record, so a NEW Daily reader's record
+ *   is written with el: [id] exactly as a /daily-elev/set save would write it, and the first Daily carries that
+ *   elevator's bids. The Daily has no confirm step (a /subscribe is the whole opt-in), so there is nothing to apply
+ *   at a confirmation. An address already on the Daily is never changed by this field: anyone can type anyone's
+ *   address into a box, so only the reader's own key (the Daily footer link, /daily-elev) may change el. The answer
+ *   is the same {ok:true} either way, so it never says whether an address is subscribed. A record whose read fails,
+ *   or whose stored value is not a JSON object, is left exactly as it is (before, /subscribe rewrote it from nothing and
+ *   dropped the reader's elevators, ZIP and county line) and gets no elevator. No new email, route, binding or secret.
  * v5.74 (2026-11-30): A KEPT SIGNUP IS STAMPED ON THE WORKER'S CLOCK. components/outbox.js now sends queued_age_ms (how long
  *   ago the reader signed up, by the reader's own clock) beside queued_at; the Worker takes now minus that age as the
  *   time of the signup, so a reader's clock that is hours off no longer lets a stale retry through or drops a fresh
@@ -1557,12 +1569,32 @@ async function subTs(env, email) {
 // v5.4 merge, shared by /subscribe and /notice (daily:true). A bad ZIP is
 // dropped, never a reason to refuse the subscribe; the first ts is kept; zip,
 // reports and src change only when the request carries them.
-async function putSub(env, email, src, zipIn, repIn, cwIn) {
+// A 503 in plain text, not JSON: the page's signup wrapper (components/loader.js) keeps and retries a 5xx that is not the
+// worker's own JSON answer (it hands a JSON 5xx back to the reader as an error), and the outbox retries any 5xx.
+function retryable(req) {
+  return new Response("temporarily unavailable", { status: 503, headers: Object.assign({ "Content-Type": "text/plain;charset=utf-8", "Cache-Control": "no-store" }, cors(req)) });
+}
+async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn);
   src = String(src || "").slice(0, 60);
-  let prev = null;
-  try { const v = await env.SUBS.get("sub:" + email); prev = v ? JSON.parse(v) : null; } catch (e) { prev = null; }
-  if (!prev || typeof prev !== "object") prev = {};
+  // v5.75: the record is "new" only when the read worked and found nothing (get returned null). A read that throws, or a
+  // stored value that is not a JSON object, is NOT new and NOT blank: the record is left exactly as it is (it used to
+  // be rewritten from nothing, which dropped a reader's elevators, ZIP and county line) and no elevator is added. The
+  // answer to the caller is the same {ok:true}.
+  let prev = null, bad = false, threw = false;
+  try {
+    const v = await env.SUBS.get("sub:" + email);
+    if (v !== null && v !== undefined) {
+      try { prev = JSON.parse(v); } catch (e) { prev = null; }
+      if (!prev || typeof prev !== "object" || Array.isArray(prev)) bad = true;
+    }
+  } catch (e) { threw = true; bad = true; }
+  // A KV read that throws says nothing about this address, so the caller answers 503 (the outbox and the backup form
+  // retry a 5xx): a new reader's signup is kept and tried again, not dropped. A stored value that is not an object is
+  // left alone and answered ok, as before.
+  if (bad) { console.log(threw ? "sub record read failed: not written, caller answers 503" : "sub record unreadable: left as it is"); return threw ? "retry" : ""; }
+  const isNew = prev === null;
+  if (isNew) prev = {};
   const rec = {
     ts: Number.isFinite(prev.ts) ? prev.ts : Date.now(),
     src: src || String(prev.src || ""),
@@ -1572,9 +1604,15 @@ async function putSub(env, email, src, zipIn, repIn, cwIn) {
   rec.reports = reports !== null ? reports : prev.reports !== false;
   // v5.42: a second sign-up keeps the reader's saved elevators.
   if (subEl(prev.el).length) rec.el = subEl(prev.el);
+  // v5.75: a town or county card's elevator goes on the record of a NEW reader only (no sub record yet). An address
+  // already on the Daily keeps its list: an unsigned POST must never change it.
+  // Only a string counts: an array or object is dropped, not read as its first member.
+  // The whole raw string must be exactly 8 lowercase hex characters (checked before any trimming or case folding).
+  else if (isNew && typeof elIn === "string" && elIn.length === 8 && /^[0-9a-f]{8}$/.test(elIn)) rec.el = [elIn];
   // v5.56: "Your county this week", kept only when true; not given = left as it was
   if (cw !== null ? cw : prev.cw === true) rec.cw = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
+  return "";
 }
 
 // v5.13: the daily list from list() alone. Every write of sub:<email> since
@@ -3759,17 +3797,17 @@ async function handle(req, env) {
 
     // ---------- daily briefing: subscribe ----------
     if (path === "/subscribe" && req.method === "POST") {
-      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null;
+      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null;
       const ct = req.headers.get("Content-Type") || "";
       try {
         if (ct.includes("json")) {
           const b = await req.json();
           email = b.email || ""; src = b.source || ""; trap = b._gotcha || "";
-          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at);
+          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at); elIn = b.elevator;
         } else {
           const f = await req.formData();
           email = f.get("email") || ""; src = f.get("source") || ""; trap = f.get("_gotcha") || "";
-          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at"));
+          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at")); elIn = f.get("elevator");
         }
       } catch (e) { /* validation below */ }
       email = String(email).trim().toLowerCase();
@@ -3780,7 +3818,7 @@ async function handle(req, env) {
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or from before this address's record: nothing written
       if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true }, 200, cors(req));
-      await putSub(env, email, src, zipIn, repIn, cwIn);
+      if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn) === "retry") return retryable(req);
       return json({ ok: true }, 200, cors(req));
     }
 
@@ -3842,7 +3880,7 @@ async function handle(req, env) {
       await env.SUBS.put("note:" + email, JSON.stringify(r));
       const daily = subBool(b.daily) === true;
       if (daily && !(qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))))
-        await putSub(env, email, src, b.zip, b.reports, b.cw);
+        if (await putSub(env, email, src, b.zip, b.reports, b.cw) === "retry") return retryable(req);
       return json({ ok: true, topic, daily }, 200, cors(req));
     }
 
