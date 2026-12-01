@@ -1,9 +1,9 @@
 /* components/prf-deadline.js: the one dated line at the top of /prf (Dec 1, 2026 order).
 
-   "PRF signup for 2027 closes tomorrow, Dec 1, 2026." / "closes today, ..." / "closed Dec 1, 2026." and, once closed,
-   the next date the data has (premium billing). Plain text, no timer.
+   "PRF signup for 2027 closes tomorrow, Dec 1, 2026." / "closes today, ..." / "closed Dec 1, 2026." Plain text, no timer.
 
-   scripts/stamp_prf.py writes the same line into the page at build time (deadline_line). This twin recomputes it in the
+   scripts/stamp_prf.py stamps the plain form into the page (closes / closed, never tomorrow or today, since nothing restamps
+   the page between midnights). This twin recomputes it in the
    browser from data/prf/meta.json, on the calendar in America/Chicago (the calendar RMA's closing date is read on), so
    the line is right the day it turns without a rebuild. If meta.json cannot be read the stamped line stays.
    test/prf-deadline.test.mjs holds both to the same words on Nov 30, Dec 1 and Dec 2. No em dashes. */
@@ -20,26 +20,23 @@
     } catch (e) { /* fall through */ }
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
-  /* cy: crop year; salesIso, billingIso, today: YYYY-MM-DD. Same words as stamp_prf.deadline_line. */
-  function line(cy, salesIso, today, billingIso) {
+  /* cy: crop year; salesIso, today: YYYY-MM-DD. plain=true is the form scripts/stamp_prf.py stamps into the page (no
+     "tomorrow" or "today"); without it, the same words plus those two. Same words as stamp_prf.deadline_line. */
+  function line(cy, salesIso, today, plain) {
     var gap = day(salesIso) - day(today);
     if (isNaN(gap) || !cy) return '';
-    var when = longDate(salesIso), s;
-    if (gap > 1) s = 'PRF signup for ' + cy + ' closes ' + when + '.';
-    else if (gap === 1) s = 'PRF signup for ' + cy + ' closes tomorrow, ' + when + '.';
-    else if (gap === 0) s = 'PRF signup for ' + cy + ' closes today, ' + when + '.';
-    else {
-      s = 'PRF signup for ' + cy + ' closed ' + when + '.';
-      if (billingIso && billingIso > today) s += ' Premium is billed no earlier than ' + longDate(billingIso) + '.';
-    }
-    return s;
+    var when = longDate(salesIso), head = 'PRF signup for ' + cy;
+    if (gap < 0) return head + ' closed ' + when + '.';
+    if (gap === 1 && !plain) return head + ' closes tomorrow, ' + when + '.';
+    if (gap === 0 && !plain) return head + ' closes today, ' + when + '.';
+    return head + ' closes ' + when + '.';
   }
   function start() {
     var el = document.querySelector('[data-prf-deadline]');
     if (!el) return;
     fetch('/data/prf/meta.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
       if (!m || !m.dates) return;
-      var t = line(m.crop_year, m.dates.sales_closing, chicagoToday(), m.dates.premium_billing);
+      var t = line(m.crop_year, m.dates.sales_closing, chicagoToday());
       if (t) el.textContent = t;
     }).catch(function () { /* the stamped line stays */ });
   }

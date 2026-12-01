@@ -542,3 +542,6 @@ html:not([data-theme="light"]) .prf-spon-band .prf-spon-tag { color: var(--ad-or
 /* the one closed "Sources and terms" fold at the bottom of the state pages and how-prf-works */
 .prf details.prf-terms:not(.prf-fold) { border-top: 1px solid var(--border-2); margin: 1.6rem 0 0; font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.6; }
 .prf details.prf-terms:not(.prf-fold) > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--text-dim); }
+
+/* the dated signup line at the top of /prf (Dec 1, 2026 order): a dated note, not body text */
+.prf-deadline{margin:0 0 .35rem;font-size:.9rem;font-weight:600;color:var(--text-muted,#666)}
