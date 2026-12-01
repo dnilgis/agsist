@@ -180,10 +180,13 @@
      showed $3.84 at Cadott and Elk Mound; a bid for a later month names its month, bid-filter.js's rule). */
   function cashLead(p, date) {
     if (!p.ref) return null;
-    var far = function (r) { return !r.inTown && r.mi != null; };
+    var tc = townCash(p, date);
+    if (!tc) return null;
+    // the outside best is taken in the town's own delivery window; with no outside bid there, the chart headline stands
+    var kt = winKey(tc.dm, date), far = function (r) { return !r.inTown && r.mi != null && winKey(r.dm, date) === kt; };
     var drawn = p.out.concat(p.alt), oc = bestCash(drawn.concat(p.other).filter(far), date);
     if (!oc || drawn.indexOf(oc) >= 0) return null;
-    var k = winKey(oc.dm, date), maxD = drawn.filter(function (r) { return winKey(r.dm, date) === k; }).reduce(function (m, r) { return Math.max(m, r.cash); }, -1);
+    var maxD = drawn.filter(far).reduce(function (m, r) { return Math.max(m, r.cash); }, -1);
     return oc.cash > maxD + 0.004 ? oc : null;
   }
   /* the highest cash in town in the current window: the drawn bids and those left off for another month */
