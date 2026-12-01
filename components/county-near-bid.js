@@ -1,32 +1,30 @@
 /* components/county-near-bid.js -- the nearest posted bid on a county page. Dec 1, 2026.
 
-   Decision of Dec 1, 2026: "the nearest posted bid with its time on ARC/PLC, Atlas and land-sales county pages, with the bid
-   email ask." A county page carries one hidden marker:
+   A county page carries one hidden marker:
 
      <section class="nbc" id="near-bid" data-nb-lat="42.04" data-nb-lon="-93.46" data-nb-family="arc-plc"
               data-nb-place="Story County" hidden></section>
 
-   This file reads /cash-bids/near-bid.json (written with every bid run by scripts/build_cash_bid_pages.py: per elevator
-   board with a pin, its plain current corn and soybean bid, the time it was read, the moment it stops counting, and
-   the town's ZIP), takes the nearest elevator within MAX_MI that has a bid still counting on THIS reader's clock, and
-   draws one card: elevator, town, miles from the county middle, price, basis and its futures month, delivery, and
-   "read Tue 2:05 pm CT", then a link to the town page and the same bid email box the town pages use
-   (components/cb-signup.js, source "near-bid:<family>"). With no bid that counts, or a file that will not load, the
-   marker stays hidden: never an empty card, never an old price.
+   When the page has loaded and the browser is idle, this reads /cash-bids/near-bid.json (each elevator's plain
+   current corn and soybean bid, the time it was read, the moment it stops counting, and the town's ZIP), takes the
+   nearest elevator within MAX_MI that has a bid still counting on THIS reader's clock, and draws one card: elevator,
+   town, miles from the county middle, price, basis and its futures month, delivery, "read Tue 2:05 pm CT", a link
+   to the town page and the same bid email box the town pages use (components/cb-signup.js, source
+   "near-bid:<family>"). Several elevators at one spot: the best corn bid there. With no bid that counts, or a file
+   that will not load, the marker stays hidden: never an empty card, never an old price.
 
-   The age rule runs here because a county page is built once a day (the Atlas, ARC/PLC and land sales rebuild on
-   their own jobs) and the bids move all day. A bid is shown only before its own "until" time, never from the future,
-   and never past MAX_AGE_H whatever the file says. A basis against a contract already in delivery is left off in the
-   file, so none is drawn. A bid read before 8:30 am CT is labelled "before today's open" after 9:30 am CT.
-   No elevator name is ever asked for money: the one ask on the card is the reader's own email box.
+   A bid shows only before its own "until" time, never from the future. A basis against a contract already in
+   delivery is not in the file. A bid read before 8:30 am CT is labelled "before today's open" after 9:30 am CT, on
+   a day the exchange opens (the file lists the closed weekdays).
 
-   window.CountyNearBid exposes pick(), readLabel() and miles() for test/county-near-bid.test.mjs. */
+   window.CountyNearBid exposes pick(), readLabel() and miles() for the tests. */
 (function () {
   'use strict';
   if (window.CountyNearBid) return;
   var FILE = '/cash-bids/near-bid.json';
-  var MAX_MI = 60;                      /* the same reach as the town links on the county pages (nearest_towns.MAX_MI) */
-  var MAX_AGE_H = 96;                   /* belt: never older than four days, whatever the file's own window says */
+  var MAX_MI = 60;                      /* the same reach as the town links on the county pages */
+  var TIE_MI = 0.5;                     /* elevators this close to the nearest are at one spot: the best corn bid there */
+  var MAX_AGE_H = 240;                  /* belt only: the file's own window (two day sessions) is the rule, holidays included */
   var CROPS = [['corn', 'Corn'], ['soybeans', 'Soybeans']];
   var SIGNUP_CSS = '/components/cb-signup.css?v=4';
   var SIGNUP_JS = '/components/cb-signup.js?v=2';
@@ -58,13 +56,18 @@
 
   /* "read Tue 2:05 pm CT"; a bid read before 8:30 am CT today, looked at after 9:30 am CT: "read Tue 7:10 am CT, before
      today's open". More than five days back the weekday is a date ("read Nov 24 2:05 pm CT"). */
-  function readLabel(iso, nowMs) {
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function opens(p, hol) {                                 /* a weekday the exchange is not shut */
+    if (p.wd === 'Sat' || p.wd === 'Sun') return false;
+    return !(hol || []).some(function (h) { return h === p.y + '-' + pad(p.m) + '-' + pad(p.d); });
+  }
+  function readLabel(iso, nowMs, hol) {
     var t = Date.parse(iso);
     if (isNaN(t)) return '';
     var p = ct(t), n = ct(nowMs);
     var old = nowMs - t > 5 * 864e5;
     var s = 'read ' + (old ? MONS[p.m - 1] + ' ' + p.d : p.wd) + ' ' + clock(p.min) + ' CT';
-    if (p.y === n.y && p.m === n.m && p.d === n.d && p.min < 8 * 60 + 30 && n.min >= 9 * 60 + 30) s += ', before today’s open';
+    if (p.y === n.y && p.m === n.m && p.d === n.d && opens(n, hol) && p.min < 8 * 60 + 30 && n.min >= 9 * 60 + 30) s += ', before today’s open';
     return s;
   }
 
@@ -77,52 +80,67 @@
     return typeof r.v === 'number' && r.v > 0 && !!r.c;
   }
 
-  /* The nearest elevator within MAX_MI with at least one bid that counts now: {b, mi, rows: [[crop, label, row]]} or null. */
+  /* The nearest elevator within MAX_MI with at least one bid that counts now: {b, mi, rows: [[crop, label, row]]} or null.
+     Elevators within TIE_MI of the nearest share one spot (boards in a town sit on one point): the best corn bid there
+     is shown, else the best soybean bid, then the name. */
   function pick(doc, lat, lon, nowMs, maxMi) {
-    var best = null, lim = maxMi || MAX_MI;
+    var lim = maxMi || MAX_MI, hits = [];
     if (!doc || !doc.b || isNaN(lat) || isNaN(lon)) return null;
     for (var i = 0; i < doc.b.length; i++) {
       var b = doc.b[i];
       if (!b || !b.p || !b.r) continue;
       var d = miles(lat, lon, b.p[0], b.p[1]);
       if (!(d <= lim)) continue;
-      if (best && (d > best.mi || (d === best.mi && String(b.n) >= String(best.b.n)))) continue;
       var rows = [];
       for (var k = 0; k < CROPS.length; k++) {
         var r = b.r[CROPS[k][0]];
         if (r && counts(r, nowMs)) rows.push([CROPS[k][0], CROPS[k][1], r]);
       }
-      if (rows.length) best = { b: b, mi: d, rows: rows };
+      if (rows.length) hits.push({ b: b, mi: d, rows: rows });
     }
-    return best;
+    if (!hits.length) return null;
+    var near = Math.min.apply(null, hits.map(function (h) { return h.mi; }));
+    var spot = hits.filter(function (h) { return h.mi <= near + TIE_MI; });
+    function v(h, c) { for (var j = 0; j < h.rows.length; j++) if (h.rows[j][0] === c) return h.rows[j][2].v; return -1; }
+    spot.sort(function (a, b) {
+      return (v(b, 'corn') - v(a, 'corn')) || (v(b, 'soybeans') - v(a, 'soybeans')) || String(a.b.n).localeCompare(String(b.b.n));
+    });
+    return spot[0];
   }
 
   function style() {
     if (document.getElementById('nbc-css')) return;
     var s = document.createElement('style');
     s.id = 'nbc-css';
-    s.textContent = '.nbc{margin:18px 0;padding:14px 16px;border:1px solid rgba(128,128,128,.4);border-radius:8px}'
+    s.textContent = '.nbc{margin:18px 0;padding:12px;border:1px solid rgba(128,128,128,.4);border-radius:4px}'
       + '.nbc h2{margin:0 0 6px;font-size:1.15rem}.nbc p{margin:6px 0}.nbc ul{list-style:none;margin:8px 0;padding:0}'
       + '.nbc li{margin:6px 0}.nbc .nbc-mut{opacity:.75;font-size:.9em}.nbc .nbc-fine{opacity:.75;font-size:.85em}'
+      + '.nbc h2{border:0;padding:0}.nbc details{border:0;margin:0;padding:0;background:none}'
+      + '.nbc a{display:inline-block;min-height:24px;line-height:24px}'
+      + '.nbc .cbs{margin:8px 0 0;padding:0;border:0;border-radius:0;background:none}'
+      + '.nbc [data-bid-alerts][data-compact]:not([data-cbs-ready]){min-height:252px}'
+      + '@media (max-width:360px){.nbc [data-bid-alerts][data-compact]:not([data-cbs-ready]){min-height:277px}}'
+      + '@media (min-width:700px){.nbc [data-bid-alerts][data-compact]:not([data-cbs-ready]){min-height:210px}}'
+      + '.nbc [data-bid-alerts][data-compact]{margin:0}.nbc [data-bid-alerts][data-compact][data-cbs-ready]>.cbs-1{min-height:0}'
       + '@media print{.nbc{display:none}}';
     document.head.appendChild(s);
   }
 
-  function rowHtml(x, nowMs) {
+  function rowHtml(x, nowMs, hol) {
     var r = x[2];
     var bits = [];
     if (r.b) bits.push('basis ' + esc(r.b) + (r.k ? ' vs ' + esc(r.k) : ''));
     if (r.d) bits.push(esc(r.d));
     return '<li><b>' + x[1] + '</b> ' + esc(r.c) + (bits.length ? ' <span class="nbc-mut">(' + bits.join(', ') + ')</span>' : '')
-      + ' <span class="nbc-mut">' + esc(readLabel(r.t, nowMs)) + '</span></li>';
+      + ' <span class="nbc-mut">' + esc(readLabel(r.t, nowMs, hol)) + '</span></li>';
   }
 
-  function cardHtml(hit, place, family, nowMs) {
+  function cardHtml(hit, place, family, nowMs, hol) {
     var b = hit.b, mi = Math.max(1, Math.round(hit.mi));
     var town = esc(b.t) + ', ' + esc(b.s);
     var h = '<h2>The nearest posted bid</h2>'
       + '<p><a href="' + esc(b.h) + '"><b>' + esc(b.n) + '</b>, ' + town + '</a> <span class="nbc-mut">' + mi + '&nbsp;mi from the middle of ' + esc(place) + '</span></p>'
-      + '<ul>' + hit.rows.map(function (x) { return rowHtml(x, nowMs); }).join('') + '</ul>'
+      + '<ul>' + hit.rows.map(function (x) { return rowHtml(x, nowMs, hol); }).join('') + '</ul>'
       + '<p class="nbc-fine">Straight-line miles. Call to confirm before you haul. <a href="' + esc(b.h) + '">Every bid in ' + esc(b.t) + '</a></p>';
     if (/^\d{5}$/.test(b.z || '')) {
       h += '<div data-bid-alerts data-compact data-place="' + esc(b.t) + '" data-zip="' + esc(b.z) + '" data-source="near-bid:'
@@ -149,14 +167,16 @@
   }
 
   function draw(el, doc) {
+    var hol = [];
     var lat = parseFloat(el.getAttribute('data-nb-lat')), lon = parseFloat(el.getAttribute('data-nb-lon'));
     var family = (el.getAttribute('data-nb-family') || 'county').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'county';
     var place = el.getAttribute('data-nb-place') || 'this county';
     var now = Date.now();
     var hit = pick(doc, lat, lon, now);
+    hol = doc.hol || [];
     if (!hit) return;                                      /* nothing that counts: the marker stays hidden */
     style();
-    el.innerHTML = cardHtml(hit, place, family, now);
+    el.innerHTML = cardHtml(hit, place, family, now, hol);
     el.removeAttribute('hidden');
     ga('near_bid_shown', { source: 'near-bid:' + family });
     if (el.querySelector('[data-bid-alerts]')) loadSignup();
