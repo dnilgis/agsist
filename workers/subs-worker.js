@@ -3,8 +3,12 @@
  *   and Secrets), the same value the Actions jobs sign links with. Check it:
  *   GET /count?token=... answers "secret": true or false (never the value).
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
- * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.subs.toml on
- *   every push to main that touches this file. No more pasting into the dashboard.
+ * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
+ *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.74 (2026-11-30): A KEPT SIGNUP IS STAMPED ON THE WORKER'S CLOCK. components/outbox.js now sends queued_age_ms (how long
+ *   ago the reader signed up, by the reader's own clock) beside queued_at; the Worker takes now minus that age as the
+ *   time of the signup, so a reader's clock that is hours off no longer lets a stale retry through or drops a fresh
+ *   one. queued_at (the reader's clock) is read only when no usable age comes. No new binding, no new secret.
  * v5.73 (2026-11-26): A KEPT SIGNUP NEVER PUTS BACK A READER WHO STOPPED. A signup the reader's browser kept while
  *   this Worker did not answer (components/outbox.js) is sent later with queued_at, the time of the signup. Every stop
  *   link (Daily, hail alerts, notices, county watches, elevator and price alerts) writes usm:<kind>:<item>:<email>
@@ -1519,9 +1523,17 @@ function subEl(v) {
 // {ok:true} and writes nothing: a reader who stopped mail is never put back, and an older kept signup never
 // replaces a newer pin, ZIP or note. A signup without queued_at (every live form) is not touched by this.
 const UNSUB_MARK_TTL_S = 8 * 86400;
-function queuedAt(v) {
-  const n = Number(v);
-  return v !== undefined && v !== null && v !== "" && Number.isFinite(n) && n > 0 ? n : null;
+// v5.74: the stamp is on THIS Worker's clock. The browser sends queued_age_ms, how long ago the reader signed up by
+// its own clock (a difference, so a wrong or shifted clock cancels out), and the stamp is now minus that age. The
+// browser's own time of day, queued_at, is used only when no usable age comes (a page from before v5.74).
+const QUEUED_AGE_MAX_MS = 31 * 86400000;
+function queuedAt(age, legacy) {
+  const a = Number(age);
+  if (age !== undefined && age !== null && age !== "" && Number.isFinite(a) && a >= 0 && a <= QUEUED_AGE_MAX_MS) {
+    return Math.max(1, Date.now() - Math.floor(a));
+  }
+  const n = Number(legacy);
+  return legacy !== undefined && legacy !== null && legacy !== "" && Number.isFinite(n) && n > 0 ? n : null;
 }
 async function markUnsub(env, kind, email, item) {
   await env.SUBS.put("usm:" + kind + ":" + (item || "*") + ":" + email, String(Date.now()), { expirationTtl: UNSUB_MARK_TTL_S });
@@ -3753,11 +3765,11 @@ async function handle(req, env) {
         if (ct.includes("json")) {
           const b = await req.json();
           email = b.email || ""; src = b.source || ""; trap = b._gotcha || "";
-          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_at);
+          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at);
         } else {
           const f = await req.formData();
           email = f.get("email") || ""; src = f.get("source") || ""; trap = f.get("_gotcha") || "";
-          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_at"));
+          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at"));
         }
       } catch (e) { /* validation below */ }
       email = String(email).trim().toLowerCase();
@@ -3798,7 +3810,7 @@ async function handle(req, env) {
       // v5.73: a kept signup from before a stop link, or from before this topic was last written (r.lw[topic], else
       // its ts): nothing written, so an older kept ask never replaces a newer ZIP or note
       if (!r.lw || typeof r.lw !== "object" || Array.isArray(r.lw)) r.lw = {};
-      const qa = queuedAt(b.queued_at);
+      const qa = queuedAt(b.queued_age_ms, b.queued_at);
       if (qa !== null) {
         const cur = r.t[topic] && typeof r.t[topic] === "object" ? r.t[topic] : null;
         const items = [topic].concat(topic.startsWith(LAND_ALL + ":") ? [LAND_ALL] : []);
@@ -3893,7 +3905,7 @@ async function handle(req, env) {
       const slow = await rateLimit(req, env, path);
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or older than the pin now saved: the newer pin stays
-      const qa = queuedAt(b.queued_at);
+      const qa = queuedAt(b.queued_age_ms, b.queued_at);
       if (qa !== null) {
         let cur = null;
         try { const v = await env.SUBS.get("alert:" + email); cur = v ? JSON.parse(v) : null; } catch (e) { cur = null; }
@@ -4094,7 +4106,7 @@ async function handle(req, env) {
       const slow = await rateLimit(req, env, path);
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link for this county or all: nothing written
-      if (await staleQueued(env, "watch", email, queuedAt(b.queued_at), [fips])) return json({ ok: true }, 200, cors(req));
+      if (await staleQueued(env, "watch", email, queuedAt(b.queued_age_ms, b.queued_at), [fips])) return json({ ok: true }, 200, cors(req));
       const r = await getWatch(email);
       const now = Date.now();
       for (const f of Object.keys(r.pend)) if (now - r.pend[f].ts > PEND_TTL) delete r.pend[f];
@@ -4411,7 +4423,7 @@ async function handle(req, env) {
       const slow = await rateLimit(req, env, path);
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link for this alert or all: nothing written
-      if (await staleQueued(env, "ewatch", email, queuedAt(b.queued_at), [wid])) return json({ ok: true }, 200, cors(req));
+      if (await staleQueued(env, "ewatch", email, queuedAt(b.queued_age_ms, b.queued_at), [wid])) return json({ ok: true }, 200, cors(req));
       const r = await getEWatch(email);
       const now = Date.now();
       for (const w of Object.keys(r.pend)) if (now - r.pend[w].ts > EPEND_TTL) delete r.pend[w];
@@ -4551,7 +4563,7 @@ async function handle(req, env) {
       const slow = await rateLimit(req, env, path);
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link for this alert or all: nothing written
-      if (await staleQueued(env, "pwatch", email, queuedAt(b.queued_at), [pid])) return json({ ok: true }, 200, cors(req));
+      if (await staleQueued(env, "pwatch", email, queuedAt(b.queued_age_ms, b.queued_at), [pid])) return json({ ok: true }, 200, cors(req));
       const r = await getPWatch(email);
       const now = Date.now();
       for (const p of Object.keys(r.pend)) if (now - r.pend[p].ts > PPEND_TTL) delete r.pend[p];
