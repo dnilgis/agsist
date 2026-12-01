@@ -103,9 +103,9 @@
       <h1>The weather the year you were born, on the wall</h1>
       <!-- gift-answer -->
       <div class="gf-answer" id="gf-answer">
-        <p>Rain Print is a framed print of a place&rsquo;s real rain record, every rain and snow of one year at the nearest weather station from NOAA&rsquo;s daily records: framed is <b>$<span data-gf-price="framed12x18">89</span></b>, a 13 x 19 print is <b>$<span data-gf-price="print12x18">45</span></b> and a digital file is <b>$<span data-gf-price="digital">19</span></b>, shipping included anywhere in the 50 states. <span id="gf-ans-by">For Christmas delivery, order a framed print by Dec 9, a print by Dec 10.</span> A proof comes by email first, and a full refund is yours any time before the print is made.</p>
+        <p>Rain Print is a print of a place&rsquo;s real rain record, framed or unframed, or a digital file. Each shows every rain and snow of one year at the nearest weather station, from NOAA&rsquo;s daily records. Framed is <b>$<span data-gf-price="framed12x18">89</span></b>, a 13 x 19 print is <b>$<span data-gf-price="print12x18">45</span></b> and a digital file is <b>$<span data-gf-price="digital">19</span></b>, shipping included in the 50 states. <span id="gf-ans-by">A past year&rsquo;s print arrives by Christmas if ordered by the cutoff and you OK the proof the day it comes. This year&rsquo;s print ships in January.</span> A proof comes by email first, and a full refund is yours any time before the print is made.</p>
         <p><a href="/rain-print?from=birthyear&amp;src=gift-birth">Draw one free &rarr;</a></p>
-        <script>document.addEventListener('DOMContentLoaded',function(){var P=window.AgsistRainPromo,b=document.getElementById('gf-ans-by');fetch('/data/rain-print.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(c){if(!c)return;['digital','print12x18','framed12x18'].forEach(function(k){if(typeof c[k]==='number'&&c[k]>0)Array.prototype.forEach.call(document.querySelectorAll('#gf-answer [data-gf-price="'+k+'"]'),function(e){e.textContent=String(c[k])})});if(P&&b){var l=P.xmasLine(c,P.chicagoToday());if(l)b.textContent=l;else b.hidden=true}}).catch(function(){})});</script>
+        <script>document.addEventListener('DOMContentLoaded',function(){var P=window.AgsistRainPromo,b=document.getElementById('gf-ans-by');fetch('/data/rain-print.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(c){if(!c)return;['digital','print12x18','framed12x18'].forEach(function(k){if(typeof c[k]==='number'&&c[k]>0)Array.prototype.forEach.call(document.querySelectorAll('[data-gf-price="'+k+'"]'),function(e){e.textContent=String(c[k])})});if(P&&b){var l=P.xmasLine(c,P.chicagoToday());if(!l)b.hidden=true;else b.textContent=/^For Christmas delivery/.test(l)?l+' OK the proof the day it comes. This year\u2019s print ships in January.':l}}).catch(function(){})});</script>
       </div>
       <!-- /gift-answer -->
 
@@ -125,7 +125,6 @@
           <li>Framed <b>$<span data-gf-price="framed12x18">89</span></b></li>
         </ul>
         <p>Shipping is in the price, anywhere in the 50 states. I print every one myself and you OK a proof before anything prints. I make and sell Rain Print, so I'm not a neutral guide here. Nothing else on this page earns me anything.</p>
-        <p class="gf-xmas" id="gf-xmas" hidden></p>
         <p><a class="gf-go" href="/rain-print?from=birthyear&amp;src=gift-birth" data-gf="rain-print">Draw their birth year free &rarr;</a></p>
       </section>
 
