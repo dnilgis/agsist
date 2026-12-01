@@ -25,6 +25,9 @@ on:
       schedule_model:
         description: "Model for build=schedules (default STORY in scripts/claude_models.py); the RESEARCH model id there to fit the cap"
         default: ""
+      promote_stories:
+        description: "yes: put the kept county stories over the private store (build=county-stories, submit or collect); anything else leaves the store as it is"
+        default: "no"
 
 permissions:
   contents: write
@@ -141,6 +144,7 @@ jobs:
           elif [ -f "$R" ] && python -c "import json,sys; sys.exit(0 if json.load(open('/tmp/bundle.json')).get('story') else 1)"; then
             python scripts/county_stories.py collect /tmp/bundle.json "$R" "apijobs/$APIJOBS_RUN/stories" "apijobs/$APIJOBS_RUN/rejected.json"
             bash scripts/push_raw.sh "apijobs $APIJOBS_RUN stories" "apijobs/$APIJOBS_RUN/stories" "apijobs/$APIJOBS_RUN/rejected.json"
+            if [ "${{ inputs.promote_stories }}" = "yes" ]; then python scripts/rain_stories_private.py promote "apijobs/$APIJOBS_RUN/stories"; fi
           else
             echo "no county stories in this run"
           fi

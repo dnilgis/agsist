@@ -3,8 +3,9 @@
   "about": "The monthly county rain email ask on the county rain pages. {county} is the county's name as the page prints it. live true: the county pages show it.",
   "live": true,
   "topic": "rain-month:{fips}",
-  "ask": "Email me {county}’s rain at the start of each month.",
+  "ask": "Email me {county}’s rain for the month just ended, against normal, on the 2nd of each month.",
+  "tag": "mon2",
   "btn": "Email me",
-  "ok": "Done. It comes on the 2nd of each month, with the month just ended.",
+  "ok": "Done. {county}’s rain comes on the 2nd of each month, with the month just ended.",
   "note": "One short email a month: the month and the year so far against normal, at this page’s station. Stop any time."
 }

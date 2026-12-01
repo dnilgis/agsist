@@ -49,9 +49,10 @@
 
   /* ---------------------------------------------------------------- data */
   var meta = null, states = {}, shards = {}, cells = {}, inflight = {};
-  function getJSON(url, optional) {
+  function getJSON(url, optional, fresh) {
     if (inflight[url]) return inflight[url];
-    inflight[url] = fetch(url).then(function (r) {
+    /* fresh: a Try again after a failure asks the network, not a copy the browser kept of the failed answer */
+    inflight[url] = fetch(url, fresh ? { cache: 'reload' } : undefined).then(function (r) {
       if (r.status === 404 && optional) return null;
       if (!r.ok) throw new Error(url + ' ' + r.status);
       return r.json();
@@ -59,14 +60,28 @@
     inflight[url].catch(function () { delete inflight[url]; });
     return inflight[url];
   }
+  /* The names of the grid files, shipped with the page (data/prf/g-index.json, written with the files). A grid whose file is
+     listed has data: if the file will not load that is a load error, never "no grid". Only a grid with no file in the list
+     is "no PRF grid there". No list (or one from another grid build than meta.json): nothing is called "no grid", every
+     failure is an error. */
+  var gridKeys = null;
+  function readGridList(d) {
+    if (!d || !Array.isArray(d.keys) || !d.keys.length || d.built !== (meta.grid_build || meta.built)) return;
+    var o = {};
+    d.keys.forEach(function (k) { o[k] = 1; });
+    gridKeys = o;
+  }
   function stateByFips(f) { for (var i = 0; i < meta.states.length; i++) if (meta.states[i].fips === f) return meta.states[i]; return null; }
   function loadState(st) {
     if (states[st]) return Promise.resolve(states[st]);
     return getJSON(SRC + 's/' + st + '.json').then(function (d) { states[st] = d; return d; });
   }
-  function loadShard(key) {
+  function loadShard(key, fresh) {
     if (shards[key]) return Promise.resolve(shards[key]);
-    return Promise.all([getJSON(GRID + key + '.json', true), getJSON(SRC + 'y/' + key + '.json', true)]).then(function (r) {
+    /* not in the list of grid files: no grid there, and nothing to fetch */
+    if (gridKeys && !gridKeys[key]) { shards[key] = { g: null, y: { g: {} } }; return Promise.resolve(shards[key]); }
+    /* a listed file that is missing or fails is an error, and nothing about it is kept: the next ask fetches it again */
+    return Promise.all([getJSON(GRID + key + '.json', false, fresh), getJSON(SRC + 'y/' + key + '.json', true, fresh)]).then(function (r) {
       shards[key] = { g: r[0], y: r[1] || { g: {} } };
       return shards[key];
     });
@@ -272,12 +287,13 @@
      The county is taken, in order, from: the one named; the county the point
      is in (data/prf/c); the lookup's own county; the grid's only county. If
      none of those settles it the page ASKS. It does not price a guess. */
-  function goGrid(id, want, keep) {
+  var retryGrid = null;
+  function goGrid(id, want, keep, fresh) {
     id = +id; want = want || {};
     var my = ++ticket, key = M.shardKey(id);
     if (!key) { say('That is not a grid in the 48 contiguous states.', true); return Promise.resolve(false); }
     say('Reading grid ' + id + '…');
-    return loadShard(key).then(function (sh) {
+    return loadShard(key, fresh).then(function (sh) {
       if (my !== ticket) return false;
       var rec = sh.g && sh.g.g ? sh.g.g[String(id)] : null;
       if (!rec) { say('USDA offers no PRF grid there. Grids cover the 48 contiguous states; Hawaii is a separate program and is not on this page.', true); return false; }
@@ -316,7 +332,13 @@
           });
         });
       });
-    }).catch(function () { if (my === ticket) say('The data for that grid did not load. Check the connection and try again.', true); return false; });
+    }).catch(function () {
+      if (my === ticket) {
+        retryGrid = { id: id, want: want, keep: keep };
+        sayHtml('The data for grid ' + id + ' did not load. Check the connection, then <button type="button" class="prf-link" data-prf-retry>Try again</button>.', true);
+      }
+      return false;
+    });
   }
 
   /* After the grid or county changes: the use must be one the county offers,
@@ -725,7 +747,7 @@
     if (backFull != null) {
       var lr = root.getAttribute('data-lr-mid'), lo = root.getAttribute('data-lr-lo'), hi = root.getAttribute('data-lr-hi'), all = meta.years.last_complete - meta.years.first + 1;
       h += '<p class="prf-back">For each $1 of the full premium, this policy would have paid back <b>' + usd2(backFull) + '</b> over those ' + s.years + ' years.'
-        + (lr ? ' Across all ' + all + ' years and every grid, month and coverage level USDA rates, the middle is $' + lr + ', and nine in ten fall between $' + lo + ' and $' + hi + '. On the full premium, no grid, month or coverage level stands out.' : '')
+        + (lr ? ' Across all ' + all + ' years and every grid, month and coverage level USDA rates, the middle is $' + lr + ', and nine in ten fall between $' + lo + ' and $' + hi + '. On the full premium, no grid, month or coverage level stands out, because of how the rate is built: USDA sets each grid’s rate from its own record.' : '')
         + '</p>';
     }
     h += '<ul class="prf-caveat">'
@@ -1140,7 +1162,7 @@
       var g_ = openGrid(S.grid), s_ = cur();
       /* Kept on window.AgPrf.optCtx too: this can run before prf-optimize-ui.js has loaded (a returning
          reader's grid opens from cache), and that file picks the last one up when it arrives. */
-      var optCtx = g_ && !g_.stale ? { grid: S.grid, county: county().n + ' County, ' + S.st, index: g_.done, rates: g_.rates, avgMm: g_.avgMm, limits: minmax(), cov: s_.cov, pf: s_.pf, acres: S.acres, share: S.share, cbv: baseValue(), subsidy: meta.subsidy, lastComplete: meta.years.last_complete, src: SRC,
+      var optCtx = g_ && !g_.stale ? { grid: S.grid, county: county().n + ' County, ' + S.st, index: g_.done, rates: g_.rates, avgMm: g_.avgMm, limits: minmax(), cov: s_.cov, pf: s_.pf, acres: S.acres, share: S.share, cbv: baseValue(), subsidy: meta.subsidy, lastComplete: meta.years.last_complete, built: meta.built, src: SRC,
         apply: function (sp) { var s = cur(); s.split = sp.slice(); s.even = false; S.touched = true; render(); $('prf-iv-h').scrollIntoView({ block: 'start' }); } } : null;
       if (window.AgPrf) window.AgPrf.optCtx = optCtx;
       if (optCtx && window.AgPrfOptUI) window.AgPrfOptUI.update(optCtx);
@@ -1167,7 +1189,9 @@
     $('prf-b-co').addEventListener('change', fillBrowseGrids);
     root.addEventListener('click', function (e) {
       var cl = function (sel) { return e.target.closest ? e.target.closest(sel) : null; };
-      var t = cl('[data-asgrid]');
+      var t = cl('[data-prf-retry]');
+      if (t && retryGrid) { var rg = retryGrid; goGrid(rg.id, rg.want, rg.keep, true).then(function (ok) { if (ok && !rg.keep) toGrid(); }); return; }
+      t = cl('[data-asgrid]');
       if (t) { goGrid(+t.getAttribute('data-asgrid'), {}).then(function (ok) { if (ok) toGrid(); }); return; }
       t = cl('[data-choice]');
       if (t && choiceGo) { var r = choices[+t.getAttribute('data-choice')]; if (r) choiceGo(r); return; }
@@ -1296,9 +1320,13 @@
     openFolds();
     /* a link or a return visit is about to draw the whole tool: hold the room for it so the page below does not jump */
     if (o && o.g) $('prf-app').style.minHeight = '100vh';
+    var listP = getJSON(SRC + 'g-index.json', true).catch(function () { return null; });
     getJSON(SRC + 'meta.json').then(function (m) {
       meta = m;
       if (!meta || !meta.states || !meta.years || !meta.subsidy) throw new Error('meta');
+      return listP.then(readGridList);
+    }).then(function () {
+      if (!meta || !meta.states) throw new Error('meta');
       $('prf-b-st').innerHTML = '<option value="">Pick a state</option>' + meta.states.map(function (s) { return '<option value="' + s.st + '">' + esc(s.name) + '</option>'; }).join('');
       wire();
       if (msg.classList.contains('prf-hold')) msg.textContent = '';
