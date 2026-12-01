@@ -1,20 +1,20 @@
 {
  "schema": "agsist-board-parents/1",
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 2097,
-  "with_parent": 133,
-  "with_dest": 115,
+  "live_boards": 2156,
+  "with_parent": 130,
+  "with_dest": 114,
   "parent_by_rule": {
    "board-page": 1,
-   "change": 4,
+   "change": 1,
    "chs-brand": 128
   },
   "dest_by_brand": {
    "ADM": 26,
-   "AGP": 27,
-   "Big River": 3,
+   "AGP": 25,
+   "Big River": 4,
    "Bunge": 4,
    "CGB": 9,
    "Cargill": 16,
@@ -43,9 +43,9 @@
    "parent": "ALCIVIA",
    "pv": "board-page:alciviacoop.agricharts.com"
   },
-  "archercoopgrain-directshipagpsheldon": {
-   "elevId": "erxv00cfb4",
-   "dest": "AGP",
+  "atkinsongrain-bigriver": {
+   "elevId": "etdfatymxy",
+   "dest": "Big River",
    "dv": "location"
   },
   "balkgrain-adm": {
@@ -1163,21 +1163,6 @@
    "parent": "Stephenson Service Company",
    "pv": "change:oc01"
   },
-  "pcecoops-alliancecommodities": {
-   "elevId": "ev9sdqr7qt",
-   "parent": "Stephenson Service Company",
-   "pv": "change:oc01"
-  },
-  "pcecoops-baileyville": {
-   "elevId": "e6m8m33m3v",
-   "parent": "Stephenson Service Company",
-   "pv": "change:oc01"
-  },
-  "pcecoops-pearlcity": {
-   "elevId": "ef7wxjzrp7",
-   "parent": "Stephenson Service Company",
-   "pv": "change:oc01"
-  },
   "premiercooperative-valerocc": {
    "elevId": "ehysxd2cqp",
    "dest": "Valero",
@@ -1251,11 +1236,6 @@
   "tettensgrain-marquisgrain": {
    "elevId": "eggxhcvtx3",
    "dest": "Marquis",
-   "dv": "location"
-  },
-  "wdcoop-agpdlvdaberdeensd": {
-   "elevId": "egfb42xy87",
-   "dest": "AGP",
    "dv": "location"
   },
   "westcon-dlvdagpaberdeen": {
