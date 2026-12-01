@@ -1,26 +1,4 @@
 {
  "_": "STATE-TARGETED SPONSORS. Read by components/geo-sponsor.js (loaded by components/loader.js). An entry draws only when active is true and headline, body and an https url are filled in. It shows on pages about one of its states, and to readers whose visit Cloudflare places in one of its states (the worker's GET /where, asked once per browser session; only the 2-letter state is kept, in this browser's sessionStorage, and it never goes into any count or log). start and end are optional YYYY-MM-DD days in Central time; null means no limit. Never on Rain Print, gift card or rain gauge pages. A page with a sold page sponsor shows that one instead. Preview: add ?geo-preview=CA to any page (draws even an inactive entry, counts nothing).",
- "sponsors": [
-  {
-   "id": "rootlot",
-   "name": "Root Lot",
-   "states": [
-    "CA",
-    "NV",
-    "TX"
-   ],
-   "active": true,
-   "start": null,
-   "end": "2026-11-30",
-   "headline": "Put Your Root Down",
-   "body": "Trees and plants \u00b7 Shipped direct from California growers \u00b7 CA, NV and TX",
-   "facts": [],
-   "cta_text": "Root Down Now",
-   "url": "https://rootlot.com/shop",
-   "phone": null,
-   "logo": "/img/sponsors/rootlot/icon.svg",
-   "utm_campaign": "geo-test",
-   "_note": "A state test, not a sold slot: CA, NV and TX only, never in the Daily. Text with its own logo (img/sponsors/rootlot/). Ends on its end day; set active to false to end it sooner."
-  }
- ]
+ "sponsors": []
 }
