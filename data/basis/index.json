@@ -16,9 +16,9 @@
    "kb":3.2
   },
   "CO":{
-   "rows":272,
+   "rows":295,
    "facilities":21,
-   "kb":12.5
+   "kb":13.5
   },
   "FL":{
    "rows":2,
@@ -26,14 +26,14 @@
    "kb":0.4
   },
   "GA":{
-   "rows":22,
+   "rows":21,
    "facilities":8,
-   "kb":1.5
+   "kb":1.4
   },
   "IA":{
-   "rows":8047,
-   "facilities":508,
-   "kb":379.4
+   "rows":8578,
+   "facilities":511,
+   "kb":402.1
   },
   "ID":{
    "rows":1,
@@ -41,22 +41,22 @@
    "kb":0.3
   },
   "IL":{
-   "rows":10730,
+   "rows":10919,
    "facilities":249,
-   "kb":488.1
+   "kb":495.9
   },
   "IN":{
-   "rows":1261,
+   "rows":1321,
    "facilities":83,
-   "kb":57.3
+   "kb":59.7
   },
   "KS":{
-   "rows":6377,
+   "rows":7706,
    "facilities":263,
-   "kb":283.7
+   "kb":340.0
   },
   "KY":{
-   "rows":138,
+   "rows":140,
    "facilities":11,
    "kb":7.0
   },
@@ -66,59 +66,59 @@
    "kb":0.4
   },
   "MI":{
-   "rows":451,
+   "rows":479,
    "facilities":25,
-   "kb":20.1
+   "kb":21.3
   },
   "MN":{
-   "rows":5768,
+   "rows":5856,
    "facilities":164,
-   "kb":257.3
+   "kb":260.5
   },
   "MO":{
-   "rows":409,
+   "rows":446,
    "facilities":42,
-   "kb":20.0
+   "kb":21.6
   },
   "MT":{
-   "rows":149,
+   "rows":151,
    "facilities":10,
-   "kb":6.9
+   "kb":7.0
   },
   "ND":{
-   "rows":8405,
+   "rows":8528,
    "facilities":68,
-   "kb":353.8
+   "kb":358.4
   },
   "NE":{
-   "rows":10488,
+   "rows":10717,
    "facilities":255,
-   "kb":477.9
+   "kb":486.4
   },
   "NY":{
-   "rows":10,
-   "facilities":2,
-   "kb":0.7
-  },
-  "OH":{
-   "rows":4854,
-   "facilities":91,
-   "kb":208.2
-  },
-  "OK":{
-   "rows":3376,
-   "facilities":81,
-   "kb":142.0
-  },
-  "OR":{
    "rows":11,
-   "facilities":1,
+   "facilities":2,
    "kb":0.8
   },
+  "OH":{
+   "rows":4983,
+   "facilities":91,
+   "kb":213.5
+  },
+  "OK":{
+   "rows":4128,
+   "facilities":81,
+   "kb":173.5
+  },
+  "OR":{
+   "rows":15,
+   "facilities":1,
+   "kb":1.0
+  },
   "PA":{
-   "rows":21,
+   "rows":24,
    "facilities":3,
-   "kb":1.6
+   "kb":1.8
   },
   "SC":{
    "rows":3,
@@ -126,34 +126,34 @@
    "kb":0.5
   },
   "SD":{
-   "rows":2231,
+   "rows":2340,
    "facilities":116,
-   "kb":97.8
+   "kb":102.3
   },
   "TN":{
    "rows":55,
    "facilities":4,
-   "kb":3.2
+   "kb":3.1
   },
   "TX":{
-   "rows":456,
+   "rows":629,
    "facilities":18,
-   "kb":20.0
+   "kb":27.0
   },
   "WA":{
-   "rows":124,
+   "rows":144,
    "facilities":9,
-   "kb":6.5
+   "kb":7.3
   },
   "WI":{
-   "rows":2495,
+   "rows":2815,
    "facilities":107,
-   "kb":114.1
+   "kb":129.7
   },
   "WY":{
-   "rows":28,
+   "rows":31,
    "facilities":3,
-   "kb":2.0
+   "kb":2.1
   }
  }
 }

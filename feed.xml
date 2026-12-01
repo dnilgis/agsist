@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 12:05:25 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 12:05:33 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Corn harvest reaches 97%; the five-year average is 99%</title>
+      <link>https://agsist.com/daily/2026-12-01</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-01</guid>
+      <pubDate>Tue, 01 Dec 2026 12:04:50 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>USDA put corn 97% harvested by Nov. 29, up from 94% a week earlier; the five-year average is 99%.
+• Grains edge up overnight
+• Hogs jump on Monday
+Read more: https://agsist.com/daily/2026-12-01</description>
+    </item>
     <item>
       <title>Ohio gets 1.61 inches of rain in a week</title>
       <link>https://agsist.com/daily/2026-11-30</link>
@@ -336,18 +347,6 @@ Read more: https://agsist.com/daily/2026-11-03</description>
 • Cattle futures fall hard Friday
 • Grains edge up
 Read more: https://agsist.com/daily/2026-11-02</description>
-    </item>
-    <item>
-      <title>Corn ends the week at $4.47¾; crude up 2.1% to $104.12</title>
-      <link>https://agsist.com/daily/2026-11-01</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-01</guid>
-      <pubDate>Sun, 01 Nov 2026 12:09:37 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>December corn settled Friday at $4.47¾, down 3½ cents, its second lower close in a row, while beans held near $12.22. Corn is giving ground with harvest running and soybeans steady, so the feed side of the ledger got cheaper this week.
-• Grains end the week soft
-• Cattle and hogs slip
-• Crude stays high
-Read more: https://agsist.com/daily/2026-11-01</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,12 @@
+{
+  "_note": "Support AGSIST (A27, A28). Paste a Stripe Payment Link (https://buy.stripe.com/...) over a null to turn that amount on. While every link is null nothing shows anywhere. In Stripe, set each link's confirmation page to redirect to https://agsist.com/about?support=thanks so returns are counted. tool_pages false takes the box off tool pages (the 60-day stop rule); the Daily line and About stay.",
+  "links": { "25": "https://buy.stripe.com/7sY6oH2hx4DzeQH54W1wY0a", "50": "https://buy.stripe.com/aFa8wP1dt2vr6kbdBs1wY0b", "100": "https://buy.stripe.com/aFa4gz3lBgmh6kb1SK1wY0c", "once": "https://buy.stripe.com/8x2aEXg8n0nj5g7fJA1wY0d" },
+  "tool_pages": true,
+  "pages": [
+    "/cash-bids", "/breakeven", "/arc-plc", "/prf", "/store-or-sell", "/lrp", "/commodity-loan", "/hail-map",
+    "/gdu-calculator", "/field-scout", "/planting-date", "/usda-calendar", "/tariffs", "/hay-prices",
+    "/cattle-auction-prices", "/usda-quick-stats", "/yield-estimator", "/fast-facts", "/glossary", "/spray",
+    "/fertilizer", "/manure-value", "/nutrient-removal", "/tar-spot", "/grain-bin-calculator", "/grain-emc",
+    "/grain-shrink", "/combine-loss", "/harvest-or-wait"
+  ]
+}

@@ -88,6 +88,12 @@ html[data-theme="light"] .fp-zip-go{background:#8a6514;color:#fff}
 #sw-slot .sw-open b,#sw-slot .sw-open strong{color:var(--text-dim)!important;font-weight:600!important}
 #sw-slot .sw-open .sw-cta,#sw-slot .sw-open a{background:none!important;border:0!important;color:var(--text-muted)!important;padding:0!important;font-weight:500!important;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex!important;align-items:center;margin-left:auto}
 
+/* Nov 30, 2026 (SEO, home panel round 2): the page's own h1 sits above the answer, baked in the raw HTML (a crawler reads it with no
+   script); the place and day line under it is the same heading it always was, now a plain line. One fixed 20 px line, shorter than the narrowest phone. */
+#main #fp-h1{margin:0 0 2px;text-transform:none;height:20px;font:600 13px/20px var(--font-body);letter-spacing:0;color:var(--text-muted);white-space:nowrap;text-wrap-mode:nowrap}
+/* the baked no-place tiles are what a crawler reads; a reader with a saved place never sees them (the live bid tiles fill the room) */
+.fp-saved .fp-tile.fp-baked>:not(.fp-k){visibility:hidden}
+
 /* ---------------------------------------------------------------- the world */
 .fp-world{margin-top:26px}
 .fp-wh{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 15px/1 var(--fp-num);letter-spacing:-.01em;color:var(--text)}
@@ -216,3 +222,12 @@ html[data-theme="light"] .skip-link{background:#86600f!important;color:#fff!impo
 @media (max-width:520px){.t-label{font-size:.765rem}}
 @media (max-width:900px){.ticker-track .t-link{min-height:28px;display:inline-flex!important;align-items:center}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none!important}.ticker-pause{display:none}.prices-strip .ticker-track-wrap{overflow-x:auto!important}}
+
+/* card headings are real h3s (Nov 30, 2026): the card's own look, no heading margin or letter spacing */
+h3.fp-ck{margin:0;padding:0;letter-spacing:0}
+/* the visible FAQ and the dated price answer under the Daily: the same questions as the FAQPage in the head */
+.fp-ans{margin:26px 0 0}
+.fp-faq{margin:26px 0 0}
+.fp-faq-l{display:grid;gap:16px}
+.fp-faq .fp-faq-q{margin:0 0 4px;font:650 15px/1.35 var(--fp-num);letter-spacing:0;color:var(--text);text-wrap:pretty}
+.fp-faq .fp-faq-a{margin:0;max-width:70ch;font-size:14px;line-height:1.55;color:var(--text-dim)}

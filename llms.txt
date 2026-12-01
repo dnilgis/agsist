@@ -24,13 +24,13 @@ the as-of date shown with it. Each daily briefing has a permanent dated URL.
 
 Each figure below is read from the same file the site's pages read and carries that file's own date. A page can be newer than this list.
 
-- Cash bids: 23,529 bid prices (crop and delivery period) on the last read of the elevator boards, Nov 30, 2026, 00:07 UTC (https://agsist.com/cash-bids).
-- Elevators with a current bid: 2,002, in 1,576 towns, counted Nov 30, 2026, 02:47 UTC (https://agsist.com/cash-bids).
-- AGSIST Daily: latest issue Nov 30, 2026, at https://agsist.com/daily/2026-11-30 (the newest is always at https://agsist.com/daily).
-- County rain: 2026 totals for each county page, from NOAA daily station records, through Nov 29, 2026 (https://agsist.com/rain).
+- Cash bids: 23,402 bid prices (crop and delivery period) on the last read of the elevator boards, Dec 1, 2026, 00:00 UTC (https://agsist.com/cash-bids).
+- Elevators with a current bid: 2,067, in 1,634 towns, counted Dec 1, 2026, 01:04 UTC (https://agsist.com/cash-bids).
+- AGSIST Daily: latest issue Dec 1, 2026, at https://agsist.com/daily/2026-12-01 (the newest is always at https://agsist.com/daily).
+- County rain: 2026 totals for each county page, from NOAA daily station records, through Nov 30, 2026 (26 of 50 states; the oldest through Nov 29, 2026) (https://agsist.com/rain).
 - Milk: Class III $15.16 and Class IV $20.54 per cwt for October 2026, as announced by USDA AMS; all-milk price $19.50 for September 2026, USDA NASS (https://agsist.com/milk-prices).
-- Cash Bid Index, October 2026, corn: 1,933 elevators, average cash bid $4.32, average basis -40 cents, 1,916 of them with a basis (https://agsist.com/cash-bid-index).
-- Cash Bid Index, October 2026, soybeans: 1,693 elevators, average cash bid $11.99, average basis -61 cents, 1,684 of them with a basis (https://agsist.com/cash-bid-index).
+- Cash Bid Index, November 2026, corn: 1,932 elevators, average cash bid $4.10, average basis -34 cents, 1,928 of them with a basis (https://agsist.com/cash-bid-index).
+- Cash Bid Index, November 2026, soybeans: 1,698 elevators, average cash bid $11.60, average basis -62 cents, 1,693 of them with a basis (https://agsist.com/cash-bid-index).
 
 ## What's my grain worth today?
 
