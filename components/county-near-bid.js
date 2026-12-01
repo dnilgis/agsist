@@ -15,7 +15,8 @@
    to the town page and the same bid email box the town pages use (components/cb-signup.js, source
    "near-bid:<family>"). Several elevators at one spot: the best corn bid there. With no bid that counts, the same room
    holds one plain line, the nearest town pages and that nearest town's email box: never an empty card, never an old
-   price. A file that will not load
+   price. A board's "e" (8 lowercase hex, the Daily's id for that elevator) goes on the box as data-elev, so a reader new
+   to the Daily gets that elevator first (POST /subscribe {elevator}); any other value sends none. A file that will not load
    leaves one plain line in that room (taking the room back would move the page).
 
    A bid shows only before its own "until" time, never from the future. A basis against a contract already in
@@ -127,6 +128,11 @@
   }
 
   /* No bid counts: the plain line, the nearest town pages, and the nearest town's own email box. */
+  /* The Daily's elevator id of a board (8 lowercase hex) as a data-elev attribute, else nothing: a bad id sends none. */
+  function elevAttr(b) {
+    return b && typeof b.e === 'string' && /^[0-9a-f]{8}$/.test(b.e) ? ' data-elev="' + b.e + '"' : '';
+  }
+
   function noneHtml(near, family) {
     var h = '<p class="nbc-none">No elevator within ' + MAX_MI + ' miles has posted a corn or soybean bid in the last two trading sessions. '
       + '<a href="/cash-bids">See cash bids</a></p>';
@@ -137,7 +143,7 @@
     var z = near[0].b.z;
     if (/^\d{5}$/.test(z || '')) {
       h += '<div data-bid-alerts data-place="' + esc(near[0].b.t) + '" data-zip="' + esc(z) + '" data-source="near-bid:' + esc(family)
-        + '" data-crops="corn soybeans"></div>';
+        + '"' + elevAttr(near[0].b) + ' data-crops="corn soybeans"></div>';
     }
     return h;
   }
@@ -176,7 +182,7 @@
       + '<p class="nbc-fine">Straight-line miles. Call to confirm before you haul. <a href="' + esc(b.h) + '">Every bid in ' + esc(b.t) + '</a></p>';
     if (/^\d{5}$/.test(b.z || '')) {
       h += '<div data-bid-alerts data-place="' + esc(b.t) + '" data-zip="' + esc(b.z) + '" data-source="near-bid:'
-        + esc(family) + '" data-crops="' + hit.rows.map(function (x) { return x[0]; }).join(' ') + '"></div>';
+        + esc(family) + '"' + elevAttr(b) + ' data-crops="' + hit.rows.map(function (x) { return x[0]; }).join(' ') + '"></div>';
     }
     return h;
   }
