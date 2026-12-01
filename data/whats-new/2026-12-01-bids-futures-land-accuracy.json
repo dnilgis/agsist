@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-01-bids-futures-land-accuracy",
+ "date": "2026-12-01",
+ "title": "Cash bid, crop insurance and land record fixes",
+ "line": "Town pages name the best cash bid outside town with its delivery month. The crop insurance price line names its futures month. Land sales date each state by its records.",
+ "link": "/cash-bids"
+}
