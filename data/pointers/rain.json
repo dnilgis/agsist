@@ -41,10 +41,6 @@
    "to": "/rain/georgia",
    "since": "2026-12-01"
   },
-  "rain/georgia/crisp-county.html": {
-   "to": "/rain/georgia",
-   "since": "2026-11-20"
-  },
   "rain/georgia/murray-county.html": {
    "to": "/rain/georgia",
    "since": "2026-10-14"
@@ -88,10 +84,6 @@
   "rain/michigan/crawford-county.html": {
    "to": "/rain/michigan",
    "since": "2026-11-12"
-  },
-  "rain/mississippi/claiborne-county.html": {
-   "to": "/rain/mississippi",
-   "since": "2026-11-29"
   },
   "rain/mississippi/copiah-county.html": {
    "to": "/rain/mississippi",
@@ -149,10 +141,6 @@
    "to": "/rain/north-dakota",
    "since": "2026-11-30"
   },
-  "rain/north-dakota/grant-county.html": {
-   "to": "/rain/north-dakota",
-   "since": "2026-11-12"
-  },
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
    "since": "2026-11-24"
@@ -167,10 +155,6 @@
   },
   "rain/oklahoma/love-county.html": {
    "to": "/rain/oklahoma",
-   "since": "2026-11-12"
-  },
-  "rain/oregon/tillamook-county.html": {
-   "to": "/rain/oregon",
    "since": "2026-11-12"
   },
   "rain/south-carolina/allendale-county.html": {
@@ -204,10 +188,6 @@
   "rain/texas/delta-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
-  },
-  "rain/texas/franklin-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-11-12"
   },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
