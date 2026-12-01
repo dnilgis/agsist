@@ -1,33 +1,38 @@
 {
  "schema": "agsist-slaughter/1",
- "generated": "2026-11-28T15:09:54Z",
+ "generated": "2026-12-01T00:03:49Z",
  "note": "USDA's estimated federally inspected slaughter, head. week_ago and year_ago are USDA's figures for the same day; week_to_date runs Monday through this day.",
  "report": "Daily Livestock and Poultry Slaughter",
- "report_date": "2026-11-27",
- "source": "USDA AMS, Daily Livestock and Poultry Slaughter, Nov 27, 2026",
+ "report_date": "2026-11-30",
+ "source": "USDA AMS, Daily Livestock and Poultry Slaughter, Nov 30, 2026",
  "stale": false,
  "cattle": {
-  "date": "2026-11-27",
-  "head": 104000,
-  "week_ago": 101000,
-  "year_ago": 101377,
-  "week_to_date": 438000,
-  "prev_week_to_date": 539000,
-  "year_ago_week_to_date": 476176,
+  "date": "2026-11-30",
+  "head": 108000,
+  "week_ago": 109000,
+  "year_ago": 114996,
+  "week_to_date": 108000,
+  "prev_week_to_date": 109000,
+  "year_ago_week_to_date": 114996,
   "previous": {
-   "date": "2026-11-26",
-   "head": 2000,
+   "date": "2026-11-28",
+   "head": 38000,
    "revised": false
   }
  },
  "hogs": {
-  "date": "2026-11-27",
-  "head": 453000,
-  "week_ago": 476000,
-  "year_ago": 393750,
-  "week_to_date": 1923000,
-  "prev_week_to_date": 2443000,
-  "year_ago_week_to_date": 1876694
+  "date": "2026-11-30",
+  "head": 498000,
+  "week_ago": 484000,
+  "year_ago": 484671,
+  "week_to_date": 498000,
+  "prev_week_to_date": 484000,
+  "year_ago_week_to_date": 484671,
+  "previous": {
+   "date": "2026-11-28",
+   "head": 367000,
+   "revised": false
+  }
  },
- "daily_line": "Estimated federally inspected slaughter, Fri Nov 27: cattle 104,000 head (101,000 a week ago, 101,377 a year ago); hogs 453,000 head (476,000 a week ago, 393,750 a year ago). USDA AMS, Daily Livestock and Poultry Slaughter, Nov 27, 2026."
+ "daily_line": "Estimated federally inspected slaughter, Mon Nov 30: cattle 108,000 head (109,000 a week ago, 114,996 a year ago); hogs 498,000 head (484,000 a week ago, 484,671 a year ago). USDA AMS, Daily Livestock and Poultry Slaughter, Nov 30, 2026."
 }
