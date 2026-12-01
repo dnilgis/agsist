@@ -1,7 +1,7 @@
 /* Support AGSIST. 2026-12-01. A27, A28 in notes/RULES.md.
 
    One config, data/support.json: a Stripe Payment Link per amount ($25, $50, $100 a year, one time), null until
-   the owner pastes it. While no link is real, this file draws nothing at all: no box, no heading, no "coming soon".
+   the owner pastes it. While no link is real, this file draws nothing at all: no box and no heading.
    Where it shows (and nowhere else): the bottom of the tool pages listed in the config, and a section on /about.
    The Daily's footer line is the same switch on the email side (scripts/support_ask.py).
    Never beside a sponsor spot: a box that would sit within a screen of a filled sponsor spot is removed.
