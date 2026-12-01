@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="/components/states.css?v=3"><script src="/components/states.js?v=1" defer></script>
 <link rel="stylesheet" href="/components/sponsor-ad.css?v=4">
 <!-- index1:own css -->
-<link rel="stylesheet" href="/css/home-front.css?v=6"><link rel="preconnect" href="https://dnilgis.github.io" crossorigin>
+<link rel="stylesheet" href="/css/home-front.css?v=7"><link rel="preconnect" href="https://dnilgis.github.io" crossorigin>
 <!-- no first paint until the first screen (the answer and its two numbers) is parsed whole -->
 <link rel="expect" href="#fp-end" blocking="render">
 <!-- /index1:own css -->
@@ -193,11 +193,12 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
        picture from our own file, a dated source and a tap to the full tool. components/home-front.js fills it from main's
        own data files; every box holds its room from this markup and css/home-front.css, so filling it moves nothing. -->
   <section class="fp-hero" id="fp-hero" aria-labelledby="fp-h">
+    <h1 class="fp-h1" id="fp-h1">Corn, soybean and wheat prices and cash bids</h1>
     <div class="fp-top">
       <p class="fp-live" id="fp-live"><span class="fp-dot" aria-hidden="true"></span><span id="fp-upd">Reading this morning&rsquo;s files</span></p>
       <button type="button" class="fp-set" id="fp-set" aria-expanded="false" aria-controls="fp-zip">Set your place</button>
     </div>
-    <h1 class="fp-h" id="fp-h"><span class="fp-where" id="fp-where">Farm country</span> <span class="fp-day" id="fp-day"></span></h1>
+    <p class="fp-h" id="fp-h"><span class="fp-where" id="fp-where">Farm country</span> <span class="fp-day" id="fp-day"></span></p>
     <form class="fp-zip" id="fp-zip" hidden novalidate>
       <label class="fp-zip-l" for="fp-zip-in">Your ZIP code</label>
       <input type="text" id="fp-zip-in" name="zip" maxlength="5" inputmode="numeric" pattern="[0-9]{5}" autocomplete="postal-code" enterkeyhint="go" placeholder="50010">
@@ -205,24 +206,28 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
       <span class="fp-zip-msg" id="fp-zip-msg" role="status" aria-live="polite"></span>
     </form>
     <script>try{(function(){var p=window.AgSavedPlace&&AgSavedPlace.read(),h=document.getElementById('fp-hero');var d={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'short',day:'numeric'}).formatToParts(new Date()).forEach(function(x){d[x.type]=x.value;});document.getElementById('fp-day').innerHTML='<span class="fp-sep" aria-hidden="true">· </span>'+d.weekday+' '+d.month+' '+d.day;if(p&&p.zip&&p.town&&p.lat!=null){h.classList.add('fp-saved');document.getElementById('fp-where').textContent='Near '+p.town+(p.state?', '+p.state:'');document.getElementById('fp-set').textContent='Change place';}var e=document.getElementById('fp-h'),w=document.getElementById('fp-where'),t=getComputedStyle(w).display==='block'?w:e,f=parseFloat(getComputedStyle(e).fontSize);while(t.scrollWidth>t.clientWidth+1&&f>18){f-=1;e.style.fontSize=f+'px';}})();}catch(e){}</script>
+    <!-- index1:bake tiles -->
     <div class="fp-big">
-      <a class="fp-tile" id="fp-t1" href="/basis" data-track="front">
+      <a class="fp-tile fp-baked" id="fp-t1" href="/basis" data-track="front">
         <span class="fp-k" id="fp-t1-k">Iowa corn basis</span>
-        <span class="fp-vrow"><span class="fp-v" id="fp-t1-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-m" id="fp-t1-m"></span></span>
-        <span class="fp-w" id="fp-t1-w"></span>
-        <span class="fp-w" id="fp-t1-w2"></span>
-        <span class="fp-age" id="fp-t1-age"></span>
+        <span class="fp-vrow"><span class="fp-v" id="fp-t1-v"><span class="fp-n">34¢</span><span class="fp-u">under Dec</span></span><span class="fp-m up" id="fp-t1-m">▲ 5¢ on the week</span></span>
+        <span class="fp-w" id="fp-t1-w">Middle of <b>165</b> Iowa elevators’ bids</span>
+        <span class="fp-w" id="fp-t1-w2">43 bids both weeks, cash minus Dec</span>
+        <span class="fp-age" id="fp-t1-age">Boards read Nov 30</span>
       </a>
-      <a class="fp-tile" id="fp-t2" href="/rain" data-track="front">
+      <a class="fp-tile fp-baked" id="fp-t2" href="/rain" data-track="front">
         <span class="fp-k" id="fp-t2-k">Corn Belt rain, 24 hours</span>
-        <span class="fp-vrow"><span class="fp-v" id="fp-t2-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-m" id="fp-t2-m"></span></span>
-        <span class="fp-w" id="fp-t2-w"></span>
-        <span class="fp-w" id="fp-t2-w2"></span>
-        <span class="fp-age" id="fp-t2-age"></span>
+        <span class="fp-vrow"><span class="fp-v" id="fp-t2-v"><span class="fp-n">306</span><span class="fp-u">counties</span></span><span class="fp-m nc" id="fp-t2-m">had 0.10 in or more</span></span>
+        <span class="fp-w" id="fp-t2-w">Of <b>1,055</b> Corn Belt counties</span>
+        <span class="fp-w" id="fp-t2-w2">NOAA radar with rain gauges</span>
+        <span class="fp-age" id="fp-t2-age">The 24 h to Nov 30</span>
       </a>
     </div>
+    <!-- /index1:bake tiles -->
     <script>try{(function(){if(!document.getElementById('fp-hero').classList.contains('fp-saved'))return;document.getElementById('fp-t1-k').textContent='Best corn bid, 50 mi';document.getElementById('fp-t2-k').textContent='Best soybean bid, 50 mi';document.getElementById('fp-t1').setAttribute('href','/cash-bids');document.getElementById('fp-t2').setAttribute('href','/cash-bids');})();}catch(e){}</script>
-    <p class="fp-fut" id="fp-fut"><span class="fp-fut-k" id="fp-fut-k"></span><span class="fp-fut-d" id="fp-fut-d"></span></p>
+    <!-- index1:bake fut -->
+    <p class="fp-fut" id="fp-fut"><span class="fp-fut-k" id="fp-fut-k"><span class="fp-fut-i"><b>Mar corn</b> $4.56<span class="fp-fr">¼</span> <span class="dn">▼ 6¾¢</span></span><span class="fp-fut-i"><b>Jan beans</b> $12.59<span class="fp-fr">½</span> <span class="dn">▼ 6¾¢</span></span></span><span class="fp-fut-d" id="fp-fut-d">Futures, Last trade, 1:20 pm CT bell, Nov 30</span></p>
+    <!-- /index1:bake fut -->
     <p class="fp-line" id="fp-line"></p>
   </section>
   <span id="fp-end" hidden></span>
@@ -231,16 +236,16 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
   <section class="fp-world" id="fp-world" aria-labelledby="fp-wh" tabindex="-1">
     <h2 class="fp-wh" id="fp-wh">Around farm country</h2>
     <div class="fp-grid" id="fp-cards">
-      <a class="fp-card" id="fp-c-bids" href="/cash-bids" data-track="front"><span class="fp-ck" id="fp-c-bids-k">Bids</span><span class="fp-cv" id="fp-c-bids-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-bids-s"></span><span class="fp-cg" id="fp-c-bids-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-bids-src"></span><span class="fp-ca" id="fp-c-bids-a">Cash bids &rarr;</span></span></a>
-      <a class="fp-card" id="fp-c-rain" href="/rain" data-track="front"><span class="fp-ck" id="fp-c-rain-k">Rain</span><span class="fp-cv" id="fp-c-rain-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-rain-s"></span><span class="fp-cg" id="fp-c-rain-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-rain-src"></span><span class="fp-ca" id="fp-c-rain-a">Rain map &rarr;</span></span></a>
-      <a class="fp-card fp-card--mkt" id="fp-c-mkt" href="/corn-futures-prices" data-track="front"><span class="fp-ck" id="fp-c-mkt-k">Markets</span><span class="fp-cv" id="fp-c-mkt-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-mkt-s"></span><span class="fp-cg" id="fp-c-mkt-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-mkt-src"></span><span class="fp-ca" id="fp-c-mkt-a">Futures &rarr;</span></span></a>
-      <a class="fp-card fp-card--pic" id="fp-c-fc" href="/infographic/" data-track="front" hidden><span class="fp-ck" id="fp-c-fc-k">Friday Chart</span><img class="fp-pic" id="fp-c-fc-img" width="1200" height="630" alt="" decoding="async" loading="lazy"><span class="fp-cs" id="fp-c-fc-s"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-fc-src"></span><span class="fp-ca">This week&rsquo;s chart &rarr;</span></span></a>
+      <a class="fp-card" id="fp-c-bids" data-k0="Soybean basis · Corn Belt" href="/cash-bids" data-track="front"><h3 class="fp-ck" id="fp-c-bids-k">Soybean basis · <b>Corn Belt</b></h3><span class="fp-cv" id="fp-c-bids-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-bids-s"></span><span class="fp-cg" id="fp-c-bids-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-bids-src"></span><span class="fp-ca" id="fp-c-bids-a">Cash bids &rarr;</span></span></a>
+      <a class="fp-card" id="fp-c-rain" data-k0="Rain · 12 Corn Belt states" href="/rain" data-track="front"><h3 class="fp-ck" id="fp-c-rain-k">Rain · <b>12 Corn Belt states</b></h3><span class="fp-cv" id="fp-c-rain-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-rain-s"></span><span class="fp-cg" id="fp-c-rain-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-rain-src"></span><span class="fp-ca" id="fp-c-rain-a">Rain map &rarr;</span></span></a>
+      <a class="fp-card fp-card--mkt" id="fp-c-mkt" data-k0="Corn futures · CBOT" href="/corn-futures-prices" data-track="front"><h3 class="fp-ck" id="fp-c-mkt-k">Corn futures · <b>CBOT</b></h3><span class="fp-cv" id="fp-c-mkt-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-mkt-s"></span><span class="fp-cg" id="fp-c-mkt-g"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-mkt-src"></span><span class="fp-ca" id="fp-c-mkt-a">Futures &rarr;</span></span></a>
+      <a class="fp-card fp-card--pic" id="fp-c-fc" data-k0="Friday Chart" href="/infographic/" data-track="front" hidden><h3 class="fp-ck" id="fp-c-fc-k">Friday Chart</h3><img class="fp-pic" id="fp-c-fc-img" width="1200" height="630" alt="" decoding="async" loading="lazy"><span class="fp-cs" id="fp-c-fc-s"></span><span class="fp-cf"><span class="fp-csrc" id="fp-c-fc-src"></span><span class="fp-ca">This week&rsquo;s chart &rarr;</span></span></a>
     </div>
     <div class="fp-grid fp-grid--2">
-      <a class="fp-card fp-card--c" id="fp-c-land" href="/land-sales/" data-track="front"><span class="fp-ck" id="fp-c-land-k">A recent farm sale</span><span class="fp-cv" id="fp-c-land-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-land-s"></span><span class="fp-csrc" id="fp-c-land-src"></span></a>
-      <a class="fp-card fp-card--c" id="fp-c-fert" href="/fertilizer" data-track="front"><span class="fp-ck" id="fp-c-fert-k">Anhydrous</span><span class="fp-cv" id="fp-c-fert-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-fert-s"></span><span class="fp-csrc" id="fp-c-fert-src"></span></a>
-      <a class="fp-card fp-card--c" id="fp-c-arc" href="/arc-plc" data-track="front"><span class="fp-ck" id="fp-c-arc-k">ARC/PLC</span><span class="fp-cv" id="fp-c-arc-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-arc-s"></span><span class="fp-csrc" id="fp-c-arc-src"></span></a>
-      <a class="fp-card fp-card--c" id="fp-c-cot" href="/cot" data-track="front"><span class="fp-ck" id="fp-c-cot-k">Funds</span><span class="fp-cv" id="fp-c-cot-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-cot-s"></span><span class="fp-csrc" id="fp-c-cot-src"></span></a>
+      <a class="fp-card fp-card--c" id="fp-c-land" data-k0="A recent farm sale" href="/land-sales/" data-track="front"><h3 class="fp-ck" id="fp-c-land-k">A recent farm sale</h3><span class="fp-cv" id="fp-c-land-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-land-s"></span><span class="fp-csrc" id="fp-c-land-src"></span></a>
+      <a class="fp-card fp-card--c" id="fp-c-fert" data-k0="Anhydrous · fertilizer price" href="/fertilizer" data-track="front"><h3 class="fp-ck" id="fp-c-fert-k">Anhydrous · <b>fertilizer price</b></h3><span class="fp-cv" id="fp-c-fert-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-fert-s"></span><span class="fp-csrc" id="fp-c-fert-src"></span></a>
+      <a class="fp-card fp-card--c" id="fp-c-arc" data-k0="ARC/PLC · corn" href="/arc-plc" data-track="front"><h3 class="fp-ck" id="fp-c-arc-k">ARC/PLC · <b>corn</b></h3><span class="fp-cv" id="fp-c-arc-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-arc-s"></span><span class="fp-csrc" id="fp-c-arc-src"></span></a>
+      <a class="fp-card fp-card--c" id="fp-c-cot" data-k0="Funds · soybeans" href="/cot" data-track="front"><h3 class="fp-ck" id="fp-c-cot-k">Funds · <b>soybeans</b></h3><span class="fp-cv" id="fp-c-cot-v"><span class="fp-sk" aria-hidden="true"></span></span><span class="fp-cs" id="fp-c-cot-s"></span><span class="fp-csrc" id="fp-c-cot-src"></span></a>
     </div>
     <p class="fp-gloss" id="fp-gloss"><b>Basis</b> is what an elevator pays over or under the futures price. The <b>PLC line</b> is the price a farm program watches: if the season’s average ends below it, the program pays on base acres.</p>
   </section>
@@ -253,6 +258,33 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
     <div class="fp-dask" data-signup-ask="Get the Daily and your top local bid by email every morning" data-source="home-front" data-variant="page" data-stack></div>
   </section>
   <script src="/components/signup-ask.js?v=24" defer></script>
+
+  <div class="fp-ans" id="fp-ans">
+  <!-- price-answer:price-home --><section class="qa-answer price-answer" id="answer-price-home" aria-labelledby="answer-price-home-h" data-price-file="2026-12-01T08:05:23Z" style="margin:1rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--r-md)"><h2 id="answer-price-home-h" style="font-size:1.1rem;margin:0 0 .4rem">What are grain prices today?</h2><p style="margin:0 0 .5rem">March 2027 corn futures traded overnight at $4.59¼ a bushel as of Dec 1, 2:05 a.m. CT. January 2027 soybean futures traded overnight at $12.60 a bushel as of Dec 1, 2:05 a.m. CT. March 2027 wheat futures traded overnight at $5.94 a bushel as of Dec 1, 2:05 a.m. CT.</p><p style="margin:0;font-size:.8rem;color:var(--text-muted)">These are Chicago futures prices from Yahoo Finance, delayed 10 to 25 minutes. They are not the cash price an elevator pays; cash bids near you are on the <a href="/cash-bids" style="text-decoration:underline">cash bids page</a>.</p></section><!-- /price-answer:price-home -->
+  </div>
+  <!-- index1:bake faq -->
+    <section class="fp-faq" id="fp-faq" aria-labelledby="fp-faq-h">
+      <h2 class="fp-wh" id="fp-faq-h">Frequently asked questions</h2>
+      <div class="fp-faq-l">
+      <h3 class="fp-faq-q">What are corn futures prices today?</h3>
+      <p class="fp-faq-a">AGSIST shows CBOT corn futures from Yahoo Finance, delayed 10 to 25 min (read about every 15 minutes), so a price is about 10 to 25 minutes old while markets trade. You get the front month and the next December, each labeled with its contract month (for example Dec ’26), with net change, percent change, and 52-week range. Prices are in dollars per bushel.</p>
+      <h3 class="fp-faq-q">How do I find cash grain bids near me?</h3>
+      <p class="fp-faq-a">Enter any US ZIP code on AGSIST’s Cash Bids page at agsist.com/cash-bids to see posted corn, soybean, and wheat elevator prices from grain elevators within 50 miles of that ZIP by default. You can widen the search up to 250 miles. Basis is shown alongside cash price for each location.</p>
+      <h3 class="fp-faq-q">Is AGSIST free?</h3>
+      <p class="fp-faq-a">Yes. You don't need an account or a subscription. The spray advisory, urea risk monitor, break-even and grain bin calculators, cash bids and the AGSIST Daily briefing are free for non-commercial use.</p>
+      <h3 class="fp-faq-q">How often are grain prices updated on AGSIST?</h3>
+      <p class="fp-faq-a">Grain futures prices on AGSIST are updated about every 15 minutes while futures markets trade, from Sunday evening to Friday afternoon, Central time. The AGSIST Daily briefing is published every morning, weekends included, with overnight market analysis.</p>
+      <h3 class="fp-faq-q">What is urea volatilization risk?</h3>
+      <p class="fp-faq-a">Urea volatilization is the loss of nitrogen fertilizer as ammonia gas when urea is surface-applied without incorporation. Risk is highest when soil temperatures exceed 50°F, humidity is high, and no rain is forecast within 2–4 days. The AGSIST urea risk monitor scores your local conditions right now from 0–100.</p>
+      <h3 class="fp-faq-q">What is grain basis and why does it matter?</h3>
+      <p class="fp-faq-a">Grain basis is the difference between your local cash elevator price and the futures contract it is quoted against. A basis of −30 cents means the elevator pays 30 cents below futures. A stronger (less negative) basis means local buyers want grain. The cash bids page shows each elevator’s posted basis next to its cash price.</p>
+      <h3 class="fp-faq-q">When is the WASDE report released?</h3>
+      <p class="fp-faq-a">The USDA WASDE (World Agricultural Supply and Demand Estimates) report is released monthly, typically around the 10th of each month at 12:00 PM Eastern Time. The AGSIST USDA calendar lists every report date and how much each one tends to move the market.</p>
+      <h3 class="fp-faq-q">What is the soybean-to-corn price ratio and how do farmers use it?</h3>
+      <p class="fp-faq-a">The soybean-to-corn price ratio is November soybean futures divided by December corn futures. A higher ratio leans toward soybeans and a lower one toward corn, but where the line falls depends on your own yields, input costs, and basis, so run break-even math on your own numbers. Both contract prices update every 15 minutes on AGSIST’s corn and soybean futures pages.</p>
+      </div>
+    </section>
+    <!-- /index1:bake faq -->
 <!-- /index1:own main -->
 
 <!-- WHATSNEW:link (scripts/build_whats_new.py from data/whats-new.json; do not edit by hand) --><p class="wn-link" style="font-size:.84rem;color:var(--text-dim);margin:1.2rem 0 0"><a href="/changelog">What&rsquo;s new</a> &middot; latest: <a href="/arc-plc">ARC or PLC county pages say more</a>, Dec 1</p><!-- /WHATSNEW:link -->
@@ -313,7 +345,7 @@ try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=
 <script src="/components/home-friday-chart.js?v=1" defer></script>
 <script src="/components/bid-filter.js?v=3" defer></script>
 <script src="/components/fert-pick.js?v=1" defer></script>
-<script src="/components/home-front.js?v=11" defer></script>
+<script src="/components/home-front.js?v=12" defer></script>
 <script src="/components/next-links.js?v=4" defer></script>
 <!-- /index1:own js -->
 

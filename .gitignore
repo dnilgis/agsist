@@ -139,3 +139,6 @@ build/shots/
 # (scripts/prf_grid_hosted.py; test/prf-grid-hosted.test.mjs). A job that builds from them or tests them has a copy here,
 # fetched from there; it is never committed. prf.yml sends a rebuilt folder to agsist-data before it commits.
 /data/prf/g/
+
+# The county rain stories are private (Nov 30, 2026): a job fetches a copy from the private store (scripts/rain_stories_private.py).
+/data/rain/stories/

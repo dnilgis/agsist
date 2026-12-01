@@ -16,6 +16,34 @@
    "link": "/daily/2026-11-29"
   },
   {
+   "id": "2026-11-30-daily-inbox-row",
+   "date": "2026-11-30",
+   "title": "The Daily's inbox row, trimmed",
+   "line": "The Daily's \"AGSIST\" mark drops from a long subject so a phone shows the news, the preview adds a second fact, and the forward link opens that day's issue.",
+   "link": "/daily"
+  },
+  {
+   "id": "2026-11-30-grain-movement-state-pages",
+   "date": "2026-11-30",
+   "title": "Grain movement on state bid pages",
+   "line": "State cash bid pages show railcar orders, national grain carloads, barge rates and our own basis side by side, each with its week and sample size.",
+   "link": "/cash-bids"
+  },
+  {
+   "id": "2026-11-30-prf-honest-lines",
+   "date": "2026-11-30",
+   "title": "PRF calculator: plainer record",
+   "line": "The PRF page now says how often the pick fell behind year by year, that the test uses 2027 rates, and shows a Try again button when a grid will not load.",
+   "link": "/prf"
+  },
+  {
+   "id": "2026-11-30-rain-print-buy-path",
+   "date": "2026-11-30",
+   "title": "Rain Print: ordering is quicker to read",
+   "line": "Rain Print: the Order box now opens the review sheet at once, with the name optional there. The sheet shows when it should arrive, and framed is $89, shipping included.",
+   "link": "/rain-print"
+  },
+  {
    "id": "2026-11-27-crop-risk-stays-current",
    "date": "2026-11-27",
    "title": "County crop risk stays current",
