@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 107,
- "with_known_cadence": 107,
+ "count": 108,
+ "with_known_cadence": 108,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -2489,6 +2489,30 @@
    "url": null,
    "crons": [],
    "max_gap_hours": null,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/prf/g-index.json",
+   "pages": [
+    "prf.html"
+   ],
+   "written_by": [
+    "prf"
+   ],
+   "touched_by": [
+    "prf"
+   ],
+   "cadence": "2 launches on a fixed schedule at about 5am, 11am Central",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 10 * * 3",
+    "37 16 2 12 *"
+   ],
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },

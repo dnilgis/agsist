@@ -294,7 +294,7 @@
 
   function sources(d) {
     var s = '<ul>';
-    if (d.seasonal) s += '<li>Seasonal: NOAA Climate Prediction Center, 3-month precipitation outlooks, ' + d.seasonal.leads.length + ' overlapping seasons from ' + esc(seasonLabel(d.seasonal.leads[0])) + ', issued ' + esc(fmtDate(d.seasonal.issued)) + '. Read from ' + esc(d.seasonal.source) + '.</li>';
+    if (d.seasonal) s += '<li>Seasonal: NOAA Climate Prediction Center, 3-month precipitation outlooks, ' + d.seasonal.leads.length + ' overlapping seasons from ' + esc(seasonLabel(d.seasonal.leads[0])) + ', issued ' + esc(fmtDate(d.seasonal.issued)) + '.</li>';
     if (d.monthly) s += '<li>One month: CPC precipitation outlook for ' + esc(fmtMonth(d.monthly.month)) + ', issued ' + esc(fmtDate(d.monthly.issued)) + '.</li>';
     if (d.enso) s += '<li>ENSO: CPC and IRI ENSO Diagnostic Discussion, issued ' + esc(fmtDate(d.enso.issued)) + '.' + (d.enso.probs ? ' CPC’s official probabilities, same issue:' : '') + '</li>';
     if (d.drought) s += '<li>Drought: US Drought Monitor (National Drought Mitigation Center, USDA, NOAA), map for ' + esc(fmtDate(d.drought.map_date)) + '.</li>';
@@ -304,7 +304,7 @@
       d.enso.probs.forEach(function (r) { s += '<tr><td>' + esc(r.season) + '</td><td>' + esc(r.la) + '</td><td>' + esc(r.neutral) + '</td><td>' + esc(r.el) + '</td></tr>'; });
       s += '</tbody></table>';
     }
-    s += '<p>Each value is read at the grid’s center point. CPC categories are the lower, middle and upper thirds of 1991 to 2020 precipitation for the season. A CPC map shades bands (33 to 40%, 40 to 50%, and so on); the band is all the map gives, so the band is what is printed. Built ' + esc(fmtDate((d.built || '').slice(0, 10))) + ' by scripts/fetch_prf_outlook.py.</p>';
+    s += '<p>Each value is read at the grid’s center point. CPC categories are the lower, middle and upper thirds of 1991 to 2020 precipitation for the season. A CPC map shades bands (33 to 40%, 40 to 50%, and so on); the band is all the map gives, so the band is what is printed. Built ' + esc(fmtDate((d.built || '').slice(0, 10))) + '.</p>';
     return s;
   }
 
