@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-01-arc-plc-plain-words",
+   "date": "2026-12-01",
+   "title": "ARC or PLC county pages say more",
+   "line": "Wheat cards show what the state's winter wheat crop did, the sign-up date sits under each county's answers, and each pick says what USDA price would change it.",
+   "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-01-daily-nov-29-correction",
+   "date": "2026-12-01",
+   "title": "Daily Nov 29 corrected",
+   "line": "The Nov 29 Daily credited the Cattle on Feed report to the Federal Reserve. It is USDA's report. The issue's page now says so, with a dated correction note.",
+   "link": "/daily/2026-11-29"
+  },
+  {
    "id": "2026-11-27-crop-risk-stays-current",
    "date": "2026-11-27",
    "title": "County crop risk stays current",
