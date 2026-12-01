@@ -9,6 +9,7 @@
      <p class="rp-promo" data-rain-print-promo="gauge" hidden></p>    the rain gauge hook (gauge_hook)
      <p class="rp-promo" data-rain-print-promo="auto" hidden></p>     "see" or the gauge hook, by date (gauge_window)
      <p class="rp-promo" data-rain-print-promo="land" hidden></p>     the landlord and tenant gift line (promote + window; the rent pages)
+     <p class="rp-promo" data-rain-print-promo="auto-gift" hidden></p> the gift line through promote_until, then "auto" (/arc-plc, /fast-facts; Dec 1, 2026)
 
    Switches, in data/rain-print.json:
      "promote": true                     on since launch (2026-10-13); false hides all but "gauge"
@@ -101,7 +102,10 @@
     if (ISO.test(w.rain_print_until || '') && today > w.rain_print_until && today < w.from) return '';
     return 'see';
   }
+  // "auto-gift" (Dec 1, 2026): the gift line while the gift window runs, the plain "auto" line the rest of the time
+  function resolveMode(cfg, mode, today) { return mode === 'auto-gift' ? (isOn(cfg, today) ? '' : 'auto') : mode; }
   function lineFor(cfg, mode, today) {
+    mode = resolveMode(cfg, mode, today);
     if (mode === 'auto') { mode = autoMode(cfg, today); if (!mode) return ''; }
     if (mode === 'gauge') { var h = gaugeHook(cfg); return h ? h.line + ' ' + h.link + '.' : ''; }
     if (mode === 'see') {
@@ -153,7 +157,7 @@
     if (/^\d{5}$/.test(String(zip || '')) && y > 1900) return '/rain-print?place=' + zip + '&year=' + (y - 1);
     return '/rain-print';
   }
-  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, xmasLine: xmasLine, seeHref: seeHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode };
+  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, xmasLine: xmasLine, seeHref: seeHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AgsistRainPromo = api;
 
@@ -202,7 +206,7 @@
   function fill(cfg) {
     var today = chicagoToday();
     for (var i = 0; i < els.length; i++) {
-      var el = els[i], mode = el.getAttribute('data-rain-print-promo') || '';
+      var el = els[i], mode = resolveMode(cfg, el.getAttribute('data-rain-print-promo') || '', today);
       var place = mode || 'gift';
       if (mode === 'card') {
         var c = cardFor(cfg, today);
