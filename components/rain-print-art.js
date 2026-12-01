@@ -1411,8 +1411,11 @@
     // ---- the foot: 12 u, up to three lines, "usual" said once; whatever found no room on the chart joins it
     var foot1 = [];
     if (E.gauge) foot1.push(E.gauge);
-    foot1.push((LOC.fr ? 'Pouces de ' : LOC.mm ? 'Millimetres of ' : 'Inches of ') + E.liquid + (LOC.fr ? ', du 1er janv. au 31 déc. ' : ', Jan 1 to Dec 31, ') + E.year);
-    if (LOC.mm) foot1[foot1.length - 1] = (LOC.fr ? 'Millimètres de ' : 'Millimetres of ') + E.liquid + (LOC.fr ? ', du 1er janv. au 31 déc. ' : ', Jan 1 to Dec 31, ') + E.year;
+    // the range is the data's own: a year still coming in stops at its last reported day (never "to Dec 31");
+    // the gift card's preview says the print it ships in January is the full year
+    var rangeEnd = E.preview && E.preview.last ? fmtDate(E.preview.last) : (LOC.fr ? '31 déc.' : 'Dec 31');
+    var gift = E.preview && E.preview.later ? (LOC.fr ? ' (le tirage de janvier va jusqu’au 31 déc.)' : ' (the January print runs to Dec 31)') : '';
+    foot1.push((LOC.fr ? (LOC.mm ? 'Millimètres de ' : 'Pouces de ') : LOC.mm ? 'Millimetres of ' : 'Inches of ') + E.liquid + (LOC.fr ? ', du 1er janv. au ' : ', Jan 1 to ') + rangeEnd + (LOC.fr ? ' ' : ', ') + E.year + gift);
     if (E.snowText) foot1.push(E.snowText + (LOC.fr ? ', les marches bleu pâle' : ', the light blue steps') + (E.tracePlus ? ', ' + E.tracePlus : ''));
     foot1.push(E.daysText);
     if (E.traceKey) foot1.push(TRACE_PAD + E.traceKey);
