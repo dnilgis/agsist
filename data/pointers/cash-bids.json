@@ -253,8 +253,12 @@
    "to": "/cash-bids/company/nutrition-service-co",
    "since": "2026-11-19"
   },
+  "cash-bids/company/pearl-city-elevator.html": {
+   "to": "/cash-bids/company/",
+   "since": "2026-12-01"
+  },
   "cash-bids/company/pearl-city.html": {
-   "to": "/cash-bids/company/pearl-city-elevator",
+   "to": "/cash-bids/company/",
    "since": "2026-11-19"
   },
   "cash-bids/company/poet.html": {
@@ -369,6 +373,18 @@
    "to": "/cash-bids/georgia/",
    "since": "2026-11-30"
   },
+  "cash-bids/illinois/baileyville.html": {
+   "to": "/cash-bids/illinois/",
+   "since": "2026-12-01"
+  },
+  "cash-bids/illinois/pearl-city.html": {
+   "to": "/cash-bids/illinois/",
+   "since": "2026-12-01"
+  },
+  "cash-bids/indiana/knox.html": {
+   "to": "/cash-bids/indiana/",
+   "since": "2026-12-01"
+  },
   "cash-bids/indiana/ladoga.html": {
    "to": "/cash-bids/indiana/",
    "since": "2026-10-16"
@@ -397,6 +413,10 @@
    "to": "/cash-bids/iowa/",
    "since": "2026-11-18"
   },
+  "cash-bids/iowa/ralston.html": {
+   "to": "/cash-bids/iowa/",
+   "since": "2026-12-01"
+  },
   "cash-bids/iowa/rands.html": {
    "to": "/cash-bids/iowa/",
    "since": "2026-11-18"
@@ -408,6 +428,10 @@
   "cash-bids/kansas/dodge-city.html": {
    "to": "/cash-bids/kansas/",
    "since": "2026-11-07"
+  },
+  "cash-bids/kansas/waterville.html": {
+   "to": "/cash-bids/kansas/",
+   "since": "2026-12-01"
   },
   "cash-bids/minnesota/kasson.html": {
    "to": "/cash-bids/minnesota/",
