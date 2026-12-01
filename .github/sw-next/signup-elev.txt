@@ -1,0 +1,1 @@
+Signups: a town page signup carries that town's first listed elevator for a new reader, and a saved list keeps it (cb-signup.js?v=4, cb-myelev.js?v=14, signup-ask.js?v=25, loader.js?v=30)

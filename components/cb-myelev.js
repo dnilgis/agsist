@@ -223,14 +223,42 @@
     mounts.forEach(function(m){ m.force = true; draw(m); });
     return res;
   }
+  /* Ids the email holds that this phone's list does not (the town elevator a town-page signup put on the record,
+     worker v5.75). Read from the email once per key (/daily-elev/me), kept here, and sent again after the phone's own
+     ids, so the first star does not replace them. Stop clears them. */
+  var EXTRA_KEY = 'agsist-daily-extra';
+  function extraRead(k){
+    try{ var o = JSON.parse(window.localStorage.getItem(EXTRA_KEY) || 'null');
+      if(o && o.k === k && Array.isArray(o.ids)) return o.ids.filter(function(x){ return /^[0-9a-f]{8}$/.test(x); }).slice(0, MAX); }catch(e){}
+    return null;
+  }
+  function extraWrite(k, ids){ try{ if(k) window.localStorage.setItem(EXTRA_KEY, JSON.stringify({ k:k, ids:ids })); else window.localStorage.removeItem(EXTRA_KEY); }catch(e){} }
+  function ownIds(){ return read().map(function(i){ return placeId(i.key); }); }
+  function dailyExtras(k){
+    var have = extraRead(k);
+    if(have) return Promise.resolve(have);
+    return dailyPost('/daily-elev/me', { k:k }).then(function(res){
+      if(res.status === 404){ dailyAnswer(res); return null; }
+      if(res.status !== 200 || !res.j || !res.j.ok || !Array.isArray(res.j.ids)) return null;   /* unknown: send nothing, so nothing is replaced */
+      var own = ownIds(), ex = res.j.ids.filter(function(x){ return own.indexOf(x) < 0; });
+      extraWrite(k, ex);
+      return ex;
+    });
+  }
   function dailySync(){
     var k = dailyKey(); if(!k) return Promise.resolve(null);
-    return dailyPost('/daily-elev/set', { k:k, ids:read().map(function(i){ return placeId(i.key); }) }).then(dailyAnswer);
+    return dailyExtras(k).then(function(ex){
+      if(!dailyKey()) return null;
+      if(ex === null){ daily.state = 'error'; mounts.forEach(function(m){ m.force = true; draw(m); }); return null; }
+      var ids = ownIds();
+      ex.forEach(function(x){ if(ids.length < MAX && ids.indexOf(x) < 0) ids.push(x); });
+      return dailyPost('/daily-elev/set', { k:k, ids:ids }).then(dailyAnswer);
+    });
   }
   function dailyStop(){
     var k = dailyKey(); if(!k) return Promise.resolve(null);
     return dailyPost('/daily-elev/set', { k:k, ids:[], forget:true }).then(function(res){
-      if(res.status === 200 || res.status === 404){ setDailyKey(''); daily.state = 'off'; daily.n = null; mounts.forEach(function(m){ m.force = true; draw(m); }); }
+      if(res.status === 200 || res.status === 404){ extraWrite('', []); setDailyKey(''); daily.state = 'off'; daily.n = null; mounts.forEach(function(m){ m.force = true; draw(m); }); }
       else dailyAnswer(res);
       return res;
     });
@@ -243,7 +271,7 @@
     try{ history.replaceState(null, '', window.location.pathname + window.location.search); }catch(e){ try{ window.location.hash = ''; }catch(x){} }
     daily.state = 'linked'; daily.fresh = true;
     /* A list on this phone goes in at once; an empty one leaves what the email already has. */
-    var go = function(){ if(read().length) dailySync(); else dailyPost('/daily-elev/me', { k:m[1] }).then(dailyAnswer); };
+    var go = function(){ if(read().length) dailySync(); else dailyPost('/daily-elev/me', { k:m[1] }).then(function(res){ if(res.status === 200 && res.j && Array.isArray(res.j.ids)) extraWrite(m[1], res.j.ids.filter(function(x){ return /^[0-9a-f]{8}$/.test(x); }).slice(0, MAX)); return dailyAnswer(res); }); };
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   })();
   function dailyNote(page, count){
