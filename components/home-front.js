@@ -373,17 +373,27 @@
     return { v: p.price, u: 'a ton', s: s, src: 'Co-op sheets, ' + (lo < p.as_of ? md(lo) + ' to ' : '') + md(p.as_of), region: region, n: n, age: age };
   }
   /* the USDA cross-check under the co-op price (Dec 1, 2026, Sig: "the co-op price plus the USDA average as a labelled cross-check").
-     data/fertilizer-ams.json is USDA's Illinois Production Cost Report: the average of the distributor prices it lists, a ton of
-     anhydrous, FOB. It is a different seller and a different place from the co-op sheets, and the line says so; the co-op price stays
-     the headline. A report more than AMS_MAX_DAYS old, or a file with no average, gives none. */
+     The report is the one nearest the reader (data/fert-prices/index.json "nearest": the reader's own state's report when USDA has
+     one, else the nearest state's, and the line names that state, so an Iowa reader sees Iowa's report and a Minnesota reader is
+     told it is Iowa's). A state with no report nearby gets no line. The figure is the report's own anhydrous average; a report
+     more than AMS_MAX_DAYS old, or dated after the page's day, or with no average, gives none. */
   var AMS_MAX_DAYS = 21;
-  function usdaCross(A, now) {
-    var p = A && Array.isArray(A.products) ? A.products.filter(function (x) { return x && x.key === 'anhydrous' && num(x.avg) && x.avg > 0; })[0] : null;
-    var rd = A && /^\d{4}-\d{2}-\d{2}$/.test(String(A.report_date || '')) ? A.report_date : '';
-    if (!p || !rd) return null;
+  function usdaPick(idx, st) {
+    var n = idx && idx.nearest && st ? idx.nearest[st] : null, rs = idx && Array.isArray(idx.reports) ? idx.reports : [];
+    if (!n || !n.id) return null;
+    var r = rs.filter(function (x) { return x && x.id === n.id; })[0];
+    return r ? { id: r.id, own: n.own === true, region: String(r.region || ''), states: r.states || [] } : null;
+  }
+  function usdaCross(doc, pick, st, now) {
+    var p = doc && Array.isArray(doc.products) ? doc.products.filter(function (x) { return x && x.key === 'anhydrous' && num(x.avg) && x.avg > 0; })[0] : null;
+    var rd = doc && /^\d{4}-\d{2}-\d{2}$/.test(String(doc.published || '')) ? doc.published : '';
+    if (!p || !rd || !pick || !pick.region) return null;
     var age = dayNum(ctIso(now == null ? Date.now() : now)) - dayNum(rd);
     if (!isFinite(age) || age < 0 || age > AMS_MAX_DAYS) return null;
-    return { v: Math.round(p.avg), date: md(rd), s: 'Cross-check: USDA Illinois distributor average, ' + md(rd) + ': ' + money(Math.round(p.avg)) + '.' };
+    var price = money(Math.round(p.avg));
+    return { v: Math.round(p.avg), date: md(rd), region: pick.region, own: pick.own,
+      s: pick.own ? 'Cross-check: USDA ' + pick.region + ' report, ' + md(rd) + ': ' + price + ' average.'
+        : 'Cross-check: nearest USDA report, ' + pick.region + ', ' + md(rd) + ': ' + price + ' average.' };
   }
   /* the Rain Print card (Dec 1, 2026, Sig): fixed prices from data/rain-print.json and the refund line, from the file's
      promote_from through its framed Christmas order-by date (Dec 9, 2026), Central time, inclusive; none outside it, so the
@@ -413,8 +423,39 @@
     var src = mine ? 'No ' + mine + ' sale on file yet. ' + name + ' records.' : String(r.src || name + ' records');
     var hasMid = num(r.med) && r.med > 0 && num(r.n24) && r.n24 > 0;
     if (!hasMid) return { v: r.ppa, k: '', u: '', s: 'Per acre: ' + a + ' acres, ' + r.county + ' County, ' + pick.st + ', ' + md(r.when) + '.', ctx: '', src: src, href: r.url, st: pick.st, mid: false };
-    var s = esc(r.county) + ' County’s middle per acre, ' + r.n24 + ' sales in 24 months. Recent sale: <b>' + money(r.ppa) + '</b>, ' + a + ' acres, ' + md(r.when) + (num(r.pct) ? ', ' + (r.pct === 0 ? 'at' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' it.' : '.');
-    return { v: r.med, k: 'Farmland · <b>' + esc(pick.st) + '</b>', u: '', s: s, ctx: '', src: src, href: r.url, st: pick.st, mid: true };
+    /* another state's county is never shown without saying so: a placed reader with no sale in their state, and a reader with no place, are told it is Illinois */
+    var lead0 = mine ? 'No ' + mine + ' data yet. ' + name + ': ' : pick.mine === '' ? name + ': ' : '';
+    var s = lead0 + esc(r.county) + ' County’s middle per acre, ' + r.n24 + ' sales in 24 months. Recent sale: <b>' + money(r.ppa) + '</b>, ' + a + ' acres, ' + md(r.when) + (num(r.pct) ? ', ' + (r.pct === 0 ? 'at' : Math.abs(r.pct) + '% ' + (r.pct > 0 ? 'above' : 'under')) + ' it.' : '.');
+    return { v: r.med, k: 'Farmland · <b>' + esc(pick.st) + '</b>', u: '', s: s, ctx: '', src: src, href: r.url, st: pick.st, mid: true, kind: 'lead' };
+  }
+  /* the reader's county middle (Dec 1, 2026, coordinator): from the state's land file (data/land-sales/<st>.json: counties by FIPS with
+     name, centre ll and usual {med, n}) and the lead file's state middle. In order: the reader's own county when it has LAND_MIN_N sales in 24
+     months; else the nearest county of the reader's state that does, named and with its distance; else the state's middle; else null, and
+     the card shows the Illinois lead said plainly. A county is compared by name, never by guess. */
+  var LAND_MIN_N = 5;
+  function cty(n) { return String(n || '').toLowerCase().replace(/\s+(county|parish|borough)$/i, '').replace(/[^a-z]/g, ''); }
+  function landNear(S, lead, st, county, lat, lon) {
+    var cs = S && S.counties && S.state === st ? S.counties : null, name = STN[st] || st, good = [];
+    if (cs) Object.keys(cs).forEach(function (k) { var c = cs[k]; if (c && c.usual && num(c.usual.med) && c.usual.med > 0 && c.usual.n >= LAND_MIN_N && c.name) good.push(c); });
+    var own = county ? good.filter(function (c) { return cty(c.name) === cty(county); })[0] : null;
+    if (own) return { kind: 'own', v: own.usual.med, n: own.usual.n, county: own.name, slug: own.slug || '', st: st, src: srcName(S, name) };
+    if (good.length && num(lat) && num(lon)) {
+      var best = null;
+      good.forEach(function (c) { if (!c.ll) return; var d = miles(lat, lon, c.ll[0], c.ll[1]); if (!best || d < best.d) best = { c: c, d: d }; });
+      if (best) return { kind: 'nearest', v: best.c.usual.med, n: best.c.usual.n, county: best.c.name, slug: best.c.slug || '', st: st, miles: Math.round(best.d), src: srcName(S, name) };
+    }
+    var f = lead && lead.farm_filter && lead.farm_filter[st];
+    if (f && num(f.state_med) && f.state_med > 0) return { kind: 'state', v: f.state_med, st: st, src: name + ' records' };
+    return null;
+  }
+  function srcName(S, name) { var t = String(S && S.source || '').split(',')[0].trim(); return t && t.length <= 48 ? t : name + ' records'; }
+  /* the card for a landNear answer: {v, k, s, src, mid} in the shape landCopy gives */
+  function landNearCopy(o) {
+    var name = STN[o.st] || o.st, k = 'Farmland · <b>' + esc(o.st) + '</b>', s;
+    if (o.kind === 'own') s = esc(o.county) + ' County, ' + esc(o.st) + ', your county: middle per acre of ' + o.n + ' sales in 24 months.';
+    else if (o.kind === 'nearest') s = 'Nearest county with sales: ' + esc(o.county) + ' County, ' + esc(o.st) + ', ' + o.miles + ' mi away. Middle per acre of ' + o.n + ' sales in 24 months.';
+    else s = esc(name) + ' middle per acre. No county near you has enough sales yet.';
+    return { v: o.v, k: k, u: '', s: s, ctx: '', src: o.src, href: '/land-sales/' + name.toLowerCase().replace(/ /g, '-') + (o.slug ? '/' + o.slug : '/'), st: o.st, mid: true, kind: o.kind };
   }
   /* ARC/PLC: when enrollment closes, from the file's own year record, said "closes" until the day has passed and "closed" after */
   /* the estimate's source line: the price is the headline crop's own (from its county record); the USDA report date is corn's, so it
@@ -557,7 +598,7 @@
   var api = { ct: ct, ctIso: ctIso, when: when, md: md, dayName: dayName, fnv: fnv, miles: miles, placeName: placeName, futMonth: futMonth,
     basisWords: basisWords, currentDelivery: currentDelivery, plain: plain, freshFrom: freshFrom, prevTrading: prevTrading, nearBids: nearBids,
     moveSince: moveSince, moveText: moveText, postedWords: postedWords, stateBasis: stateBasis, beltRain: beltRain, rainLine: rainLine,
-    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, usdaCross: usdaCross, rainPrintCopy: rainPrintCopy,
+    futItems: futItems, rainFresh: rainFresh, noBid: noBid, headlineMonths: headlineMonths, ethWords: ethWords, frontIfNearest: frontIfNearest, rankWords: rankWords, dailyIso: dailyIso, dryWords: dryWords, dailyLine: dailyLine, fertCopy: fertCopy, usdaCross: usdaCross, usdaPick: usdaPick, landNear: landNear, landNearCopy: landNearCopy, rainPrintCopy: rainPrintCopy,
     landCopy: landCopy, weekWords: weekWords, sheetAge: sheetAge, FERT_NONE: FERT_NONE, arcClose: arcClose, arcSrc: arcSrc, arcSentence: arcSentence, cropBase: cropBase, oldBoard: oldBoard, deferredItems: deferredItems, futWords: futWords, spark: spark, bars: bars, ranges: ranges, bidsMap: bidsMap, setW: setW, BELT: BELT, RADIUS: RADIUS, cents: cents };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
@@ -874,8 +915,12 @@
   }
   function landCard(p) {
     var L = root.AgHomeLand;
-    return get('/data/land-sales/lead.json').then(function (j) {
-      var o = landCopy(j, L && L.pick(j, p && p.state || '', new Date()));
+    var st = p && p.state || '';
+    var sf = st ? get('/data/land-sales/' + st.toLowerCase() + '.json').catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([get('/data/land-sales/lead.json'), sf]).then(function (a) {
+      var j = a[0], near = p ? landNear(a[1], j, st, p.county || '', p.lat, p.lon) : null;
+      if (near) { var n = landNearCopy(near); card('land', { k: n.k, v: money(n.v), n: n.v, f: function (x) { return money(x); }, s: n.s, src: n.src, href: n.href }); return; }
+      var o = landCopy(j, L && L.pick(j, st, new Date()));
       if (!o) throw new Error('none');
       card('land', { k: o.k || undefined, v: money(o.v), u: o.u, n: o.v, f: function (x) { return money(x); }, s: o.mid ? o.s : esc(o.s) + (o.ctx ? ' ' + esc(o.ctx) : ''), src: o.src, href: o.href });
     }).catch(function () { cardFail('land', 'Could not read the farm sales file just now.'); });
@@ -883,7 +928,10 @@
   function fertCard(p) {
     var st = p ? p.state || '' : 'IA', FP = root.AgFertPick;
     if (!FP) { cardFail('fert', 'Could not read the co-op fertilizer prices just now.'); return Promise.resolve(); }
-    var ams = get('/data/fertilizer-ams.json').then(function (A) { return usdaCross(A, Date.now()); }, function () { return null; });
+    var ams = get('/data/fert-prices/index.json').then(function (idx) {
+      var pk = usdaPick(idx, st || 'IA');
+      return pk ? get('/data/fert-prices/' + pk.id + '.json').then(function (doc) { return usdaCross(doc, pk, st || 'IA', Date.now()); }) : null;
+    }).catch(function () { return null; });
     return Promise.all([FP.load(st || null), ams]).then(function (a) {
       var doc = a[0], x = a[1], line = x ? '<span class="fp-x">' + esc(x.s) + '</span>' : '';
       if (!doc || !doc.prices) throw new Error('none');
