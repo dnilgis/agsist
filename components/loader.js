@@ -1033,7 +1033,7 @@
     EV.forEach(function (t) { window.removeEventListener(t, go, true); });
     if (window.AgsistSignup || document.querySelector('script[src*="/components/signup-ask.js"]')) return;
     var s = document.createElement('script');
-    s.src = '/components/signup-ask.js?v=23';
+    s.src = '/components/signup-ask.js?v=24';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   }

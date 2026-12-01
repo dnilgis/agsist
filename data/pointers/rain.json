@@ -37,6 +37,10 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
+  "rain/georgia/candler-county.html": {
+   "to": "/rain/georgia",
+   "since": "2026-12-01"
+  },
   "rain/georgia/crisp-county.html": {
    "to": "/rain/georgia",
    "since": "2026-11-20"
@@ -100,10 +104,6 @@
   "rain/mississippi/pontotoc-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-11-30"
-  },
-  "rain/mississippi/tishomingo-county.html": {
-   "to": "/rain/mississippi",
-   "since": "2026-11-16"
   },
   "rain/missouri/chariton-county.html": {
    "to": "/rain/missouri",

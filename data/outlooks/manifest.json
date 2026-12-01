@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-11-27T09:01:36+00:00",
+  "fetched_at": "2026-12-01T07:15:11+00:00",
   "files": {
     "noaa_prcp_30day.gif": {
-      "bytes": 296653,
-      "changed": false,
-      "last_modified": "2026-11-19T13:31:43+00:00",
-      "sha256": "f9f19f4e06d01966808bf01f12a1da521ec50f08817ce590388d87e62f7f0935",
-      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead14/off14_prcp.gif",
+      "bytes": 316413,
+      "changed": true,
+      "last_modified": "2026-11-30T20:00:50+00:00",
+      "sha256": "228d86d3c8cc6db4a2f3e5aada881c3cb5b3ba734ab0849bda0bd26833e1f012",
+      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/off15_prcp.gif",
       "status": "ok",
-      "variant": "lead14"
+      "variant": "lead15"
     },
     "noaa_prcp_90day.gif": {
       "bytes": 325750,
@@ -19,13 +19,13 @@
       "status": "ok"
     },
     "noaa_temp_30day.gif": {
-      "bytes": 289508,
-      "changed": false,
-      "last_modified": "2026-11-19T13:31:43+00:00",
-      "sha256": "df138a66cb6910e830e61196dcffdc55a515c628ace247c0081bbf9328b83795",
-      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead14/off14_temp.gif",
+      "bytes": 301480,
+      "changed": true,
+      "last_modified": "2026-11-30T20:00:50+00:00",
+      "sha256": "c50e807062b21d0009862051fb37327a05d3900ba00d6a41878cda0a2cb4ab91",
+      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/off15_temp.gif",
       "status": "ok",
-      "variant": "lead14"
+      "variant": "lead15"
     },
     "noaa_temp_90day.gif": {
       "bytes": 289917,
