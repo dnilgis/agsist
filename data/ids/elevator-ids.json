@@ -1,7 +1,7 @@
 {
  "schema": "agsist-elevator-ids/1",
  "note": "Which id each key holds. A key keeps its id; ids are never renumbered or reused. minted: AGSIST ids (a + 5 digits) with the key that first held each; into: merged into a bids-repo elevId. events: every merge and split. retired: bids-repo ids the bids repo folded into another row (into), or that left its directory with no fold (rule vanished: into the one row all their keys match, else a new AGSIST id; an event back if the id returns), never used again; their keys hold the survivor; keys: the keys that held it when it was retired (the Oct 27 2026 retirements filled from this ledger as it stood before them, commit 3dd4c29b39d).",
- "next": 566,
+ "next": 567,
  "minted": {
   "a00001": {
    "first": "basis:AL|AGREX INC|MONTGOMERY",
@@ -2392,6 +2392,10 @@
   "a00565": {
    "first": "basis:OH|SCOULAR|COVINGTON",
    "since": "2026-11-10"
+  },
+  "a00566": {
+   "first": "basis:IA|SCOULAR|CORLEY",
+   "since": "2026-12-01"
   }
  },
  "retired": {
@@ -6099,6 +6103,9 @@
   "basis:IA|SCHMADEKE FEED MILL|CLARKSVILLE": "e29ywt8cvd",
   "basis:IA|SCHMADEKE FEED MILL|SCHMADEKE FEED MILL-CLARKSVILLE": "e29ywt8cvd",
   "basis:IA|SCOULARVIEW|HANCOCK": "e2r68ze6t8",
+  "basis:IA|SCOULAR|CORLEY": "a00566",
+  "basis:IA|SCOULAR|EMERSON": "e2h8zfx5h5",
+  "basis:IA|SCOULAR|GRISWOLD": "e3trsg52dh",
   "basis:IA|SCOULAR|HANCOCK": "e2r68ze6t8",
   "basis:IA|SEABOARD FOODS|IOWA FALLS": "e3b3twrxh0",
   "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK": "a00096",
@@ -9145,6 +9152,8 @@
   "bids:Cash Bid JSI Site - Ag State||Ellsworth|IA": "e22edpvn80",
   "bids:Cedar County Coop||Cargill - CR|IA": "eavzhpjmg7",
   "bids:Central Farm Service||Truman|MN": "e2wba4y7aj",
+  "bids:Central Farmers Cooperative||Lyons|SD": "e2gvaj8b50",
+  "bids:Central Farmers Cooperative||Marion|SD": "ev92q4ypj4",
   "bids:Central Farmers Cooperative||Viborg|SD": "eys4paxxt0",
   "bids:Central Missouri AgriService, LLC||Marshall|MO": "ek9wkh4k7a",
   "bids:Central Ohio Farmers Co-op||Marion|OH": "eds6cf6y38",
@@ -9173,6 +9182,7 @@
   "bids:CoMark Equity Alliance LLC||COLUMBUS EAST|KS": "eyjb4d6pxm",
   "bids:CoMark Equity Alliance LLC||COLUMBUS|KS": "e9nz41vqzt",
   "bids:CoMark Equity Alliance LLC||CONWAY SPRINGS EAST|KS": "e1vtwncbm5",
+  "bids:CoMark Equity Alliance LLC||FAULKNER|KS": "eqtw0dces4",
   "bids:CoMark Equity Alliance LLC||HALSTEAD WEST|KS": "egz19x9jv6",
   "bids:CoMark Equity Alliance LLC||MT HOPE|KS": "eef2vr1k62",
   "bids:CoMark Equity Alliance LLC||MULVANE|KS": "e4qqdpqz4n",
@@ -9210,6 +9220,7 @@
   "bids:Eastland Feed & Grain, Inc||Aztalan Jefferson, WI|WI": "etc0bntj1v",
   "bids:Eastland Feed & Grain, Inc||Badger|WI": "e4tqzmcn1n",
   "bids:Eastland Feed & Grain, Inc||Big River Dyersville|IA": "e10mg1g1w7",
+  "bids:Eastland Feed & Grain, Inc||Bunge - Shullsburg|WI": "ekb0dz309y",
   "bids:Eastland Feed & Grain, Inc||Bunge - Warren|IL": "eraaqtf0fq",
   "bids:Eastland Feed & Grain, Inc||Cargill - Cedar Rapids|IA": "e3wvzbn5y3",
   "bids:Eastland Feed & Grain, Inc||Honey Creek Mill|WI": "erhnt55182",
@@ -9381,6 +9392,7 @@
   "bids:NEW Cooperative, Inc.||Red Oak|IA": "eck4xk3rjs",
   "bids:New Vision Co-op||ADM Mankato|MN": "ep824x6ehs",
   "bids:New Vision Co-op||BEAVER CREEK|MN": "e4x484axrx",
+  "bids:New Vision Co-op||CHS Fairmont|MN": "erayeqrwjp",
   "bids:New Vision Co-op||CHS Mankato|MN": "e7vg56qeq9",
   "bids:New Vision Co-op||ELLSWORTH|MN": "emyznk633n",
   "bids:New Vision Co-op||HILLS TERMINAL|MN": "evs7yaaxyz",
@@ -9436,6 +9448,7 @@
   "bids:Primient Grain||Fowler|IN": "ea98bdkrn1",
   "bids:Primient Grain||Lafayette|IN": "ea8wys1es9",
   "bids:Primient Grain||LeRoy|IL": "ehdb4c8et5",
+  "bids:Primient Grain||Loudon|TN": "eye4j1092q",
   "bids:Primient Grain||Mattoon|IL": "ep3rfa4prh",
   "bids:Primient Grain||Parnell|IL": "ewrefkab9t",
   "bids:Prinsburg Farmers Co-op||RAYMOND|NE": "ee112y1sgb",
