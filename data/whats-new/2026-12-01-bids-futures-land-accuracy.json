@@ -1,7 +1,7 @@
 {
  "id": "2026-12-01-bids-futures-land-accuracy",
  "date": "2026-12-01",
- "title": "Cash bid, futures and land sales fixes",
- "line": "Town pages name the true best cash bid outside town. The Rain Print card names the futures month it compares to. Land sales date each state by its own records.",
+ "title": "Cash bid, crop insurance and land sales fixes",
+ "line": "Town pages name the best cash bid outside town with its delivery month. The crop insurance price line names its futures month. Land sales date each state by its records.",
  "link": "/cash-bids"
 }

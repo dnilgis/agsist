@@ -152,20 +152,42 @@
     return { crop: crop, Crop: c[1], adj: c[2], verb: c[3] || 'is', town: town, out: out, alt: alt, altDm: altDm, all: town.concat(out, alt), ref: ref, other: other, away: away, awayIn: awayIn, left: left, leftIn: bad.some(function (r) { return r.inTown; }),
              med: med && ref && med.label === ref.vs ? med : null, prev: prev };
   }
-  /* A bid left off for another futures month that pays more cash outside town than any drawn: the headline compares on
-     cash, in town and out, and says so (round 1: Alburnett's $11.81 soybeans; round 2: Linn Co-op's $12.06 in town).
-     The bid it names is the highest cash outside town of every bid read, drawn or left off, on any month or none
-     (Dec 1: Bloomer's headline named $3.79 at Menomonie while the list showed $3.84 at Cadott and at Elk Mound). */
-  function cashLead(p) {
+  /* The delivery window a bid sits in on the page's day, the rule of components/bid-filter.js (windowKey): "now" for
+     this month or earlier, the month itself when it is 1 or 2 months out, null beyond that (not current, never a best).
+     A bid with no delivery month is not placed. */
+  function winKey(dm, date) {
+    var a = /^(\d{4})-(\d{2})/.exec(String(dm || '')), b = /^(\d{4})-(\d{2})/.exec(String(date || ''));
+    if (!a || !b) return null;
+    var d = (+a[1] * 12 + +a[2]) - (+b[1] * 12 + +b[2]);
+    return d <= 0 ? 'now' : d <= 2 ? String(dm).slice(0, 7) : null;
+  }
+  /* The best cash of `rs` in the earliest window any has (bid-filter pickBest): the highest cash, the nearer on a tie; null
+     with none. */
+  function bestCash(rs, date) {
+    var first = null, pool = [];
+    rs.forEach(function (r) {
+      var k = winKey(r.dm, date);
+      if (k == null || r.cash == null) return;
+      pool.push({ r: r, k: k });
+      if (first == null || k === 'now' || (first !== 'now' && k < first)) first = k;
+    });
+    return pool.filter(function (o) { return o.k === first; }).reduce(function (b, o) { var r = o.r; return !b || r.cash > b.cash || (r.cash === b.cash && (r.mi || 0) < (b.mi || 0)) ? r : b; }, null);
+  }
+  /* A bid left off the chart that pays more cash outside town than any drawn: the headline compares on cash, in town and
+     out, and says so (round 1: Alburnett's $11.81 soybeans; round 2: Linn Co-op's $12.06 in town). The bid it names is the
+     highest cash outside town among every bid read, drawn (out), open dots (alt) or left off (other), in the current
+     delivery window, so it is the best the page lists (Dec 1: Bloomer's headline named $3.79 at Menomonie while the list
+     showed $3.84 at Cadott and Elk Mound; a bid for a later month names its month, bid-filter.js's rule). */
+  function cashLead(p, date) {
     if (!p.ref) return null;
     var far = function (r) { return !r.inTown && r.mi != null; };
-    var lead = p.other.filter(function (r) { return far(r) && r.vs && r.vs !== p.ref.vs; }).reduce(function (b, r) { return !b || r.cash > b.cash ? r : b; }, null);
-    var maxO = p.out.reduce(function (m, r) { return Math.max(m, r.cash); }, -1);
-    if (!lead || !(lead.cash > maxO + 0.004)) return null;
-    return p.out.concat(p.other.filter(far)).reduce(function (b, r) { return !b || r.cash > b.cash || (r.cash === b.cash && r.mi < b.mi) ? r : b; }, null);
+    var drawn = p.out.concat(p.alt), oc = bestCash(drawn.concat(p.other).filter(far), date);
+    if (!oc || drawn.indexOf(oc) >= 0) return null;
+    var k = winKey(oc.dm, date), maxD = drawn.filter(function (r) { return winKey(r.dm, date) === k; }).reduce(function (m, r) { return Math.max(m, r.cash); }, -1);
+    return oc.cash > maxD + 0.004 ? oc : null;
   }
-  /* the highest cash in town on any futures month (the drawn bids and those left off for another month) */
-  function townCash(p) { return p.town.concat(p.other.filter(function (r) { return r.inTown; })).reduce(function (b, r) { return !b || r.cash > b.cash ? r : b; }, null); }
+  /* the highest cash in town in the current window: the drawn bids and those left off for another month */
+  function townCash(p, date) { return bestCash(p.town.concat(p.other.filter(function (r) { return r.inTown; })), date); }
   /* the town's drawn bids as the month view's last day: { d, hi, lo, n, top } (d: the build's day in Central time) */
   function todayOf(p, d) {
     if (!p.town.length) return null;
@@ -200,9 +222,12 @@
     var C = p.Crop, place = cfg.town, T = p.town, O = p.out, bt = bestOf(T), bo = bestOf(O), yr = String(cfg.date || '').slice(0, 4);
     var head;
     if (!bt && !bo) return { head: 'No ' + p.adj + ' bids in or near ' + place + ' to compare today', take: '' };
-    var oc = cashLead(p), tc = oc && bt ? townCash(p) : null;
+    var oc = cashLead(p, cfg.date), tc = oc && bt ? townCash(p, cfg.date) : null;
+    if (oc && !tc) oc = null;
     if (oc && bt) {
-      head = C + ' ' + (p.verb === 'are' ? 'pay' : 'pays') + ' up to ' + cash(tc.cash) + ' cash in ' + place + '. The best cash bid outside town is ' + cash(oc.cash) + ' at ' + oc.town + ', ' + mi(oc.mi) + ' out.';
+      var tm = dmFull(tc.dm, yr), om = dmFull(oc.dm, yr), same = tm === om;
+      head = (same ? 'For ' + om + ' delivery, ' + C.charAt(0).toLowerCase() + C.slice(1) : C) + ' ' + (p.verb === 'are' ? 'pay' : 'pays') + ' up to ' + cash(tc.cash) + ' cash in ' + place + (same ? '' : ' for ' + tm + ' delivery') +
+        '. The best cash bid outside town' + (same ? '' : ' for ' + om + ' delivery') + ' is ' + cash(oc.cash) + ' at ' + oc.town + ', ' + mi(oc.mi) + ' out.';
     } else if (bt && !O.length && p.alt.length) {
       var ba = bestOf(p.alt);
       head = C + ' ' + p.verb + ' ' + word(bt.c) + ' in ' + place + ' for ' + dmFull(p.ref.dm, yr) + ' delivery. Nearby elevators bid for ' + dmFull(p.altDm, yr) + ': the best is ' + word(ba.c) + ', ' + mi(ba.mi) + ' out.';
@@ -227,7 +252,7 @@
     var n = drawn(p), terms = (p.ref ? dmFull(p.ref.dm, yr) + ' delivery' : '') + (conFull(p.ref && p.ref.vs) ? ', against ' + conFull(p.ref.vs) + ' ' + p.adj + ' futures' : '');
     var take = (n === 1 ? 'One ' + p.adj + ' bid' : n + ' ' + p.adj + ' bids') + ' within ' + NEAR_MI + ' miles, as of ' + day(cfg.date) + (terms ? ', ' + (n === 1 ? '' : 'all ') + 'for ' + terms : '') + '.';
     if (p.alt.length) take += ' Open dots: ' + plural(p.alt.length, 'bid') + ' for ' + dmFull(p.altDm, yr) + ' delivery on the same futures.';
-    if (oc && bt) take += ' Cash on any futures month: ' + cash(tc.cash) + ' in town' + (conMon(tc.vs) ? ' (' + conMon(tc.vs) + ' futures)' : '') + ', ' + cash(oc.cash) + ' at ' + oc.town + (conMon(oc.vs) ? ' (' + conMon(oc.vs) + ')' : '') + '.' + (bo ? ' On ' + conMon(p.ref.vs) + ' futures the best outside town is ' + word(bo.c) + ' at ' + bo.town + ', ' + mi(bo.mi) + ' out.' : '');
+    if (oc && bt) take += ' Cash bids: ' + cash(tc.cash) + ' in town (' + dmFull(tc.dm, yr) + ' delivery), ' + cash(oc.cash) + ' at ' + oc.town + ' (' + dmFull(oc.dm, yr) + ' delivery).' + (bo ? ' On ' + conMon(p.ref.vs) + ' futures the best outside town is ' + word(bo.c) + ' at ' + bo.town + ', ' + mi(bo.mi) + ' out.' : '');
     var wk = week(T); if (wk) take += ' ' + wk;
     return { head: head, take: take };
   }
@@ -427,7 +452,7 @@
     };
     var golds = dots.filter(function (q) { return q.gold; });
     var tq = dots.filter(function (q) { return q.d.inTown; }), oq = dots.filter(function (q) { return !q.d.inTown && !q.d.alt; }), aq = dots.filter(function (q) { return q.d.alt; });
-    var outX = T.length ? L + ZA + 2 : null, cashLeadR = cashLead(p);   // a bid outside town is never named inside the town's band
+    var outX = T.length ? L + ZA + 2 : null, cashLeadR = cashLead(p, cfg.date);   // a bid outside town is never named inside the town's band
     // 1. the best bid, in the accent: over the best dots in town, with their count
     if (golds.length && golds[0].d.inTown) {
       var gk = golds.filter(function (q) { return q.d.inTown; }).length, g0 = golds[0], gtxt = word(bestC) + (gk > 1 ? ': ' + gk + ' bids' : '');
