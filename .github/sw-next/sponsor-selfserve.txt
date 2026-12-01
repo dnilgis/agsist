@@ -1,1 +1,0 @@
-Advertise page: a second line for the state card, and the spot is checked again when the form is sent (sponsor-apply.js?v=14)
