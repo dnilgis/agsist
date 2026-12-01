@@ -1,38 +1,38 @@
 {
  "schema": "agsist-slaughter/1",
- "generated": "2026-12-01T00:03:49Z",
+ "generated": "2026-12-01T23:24:51Z",
  "note": "USDA's estimated federally inspected slaughter, head. week_ago and year_ago are USDA's figures for the same day; week_to_date runs Monday through this day.",
  "report": "Daily Livestock and Poultry Slaughter",
- "report_date": "2026-11-30",
- "source": "USDA AMS, Daily Livestock and Poultry Slaughter, Nov 30, 2026",
+ "report_date": "2026-12-01",
+ "source": "USDA AMS, Daily Livestock and Poultry Slaughter, Dec 1, 2026",
  "stale": false,
  "cattle": {
-  "date": "2026-11-30",
-  "head": 108000,
-  "week_ago": 109000,
-  "year_ago": 114996,
-  "week_to_date": 108000,
-  "prev_week_to_date": 109000,
-  "year_ago_week_to_date": 114996,
+  "date": "2026-12-01",
+  "head": 110000,
+  "week_ago": 112000,
+  "year_ago": 123108,
+  "week_to_date": 218000,
+  "prev_week_to_date": 221000,
+  "year_ago_week_to_date": 238104,
   "previous": {
-   "date": "2026-11-28",
-   "head": 38000,
+   "date": "2026-11-30",
+   "head": 108000,
    "revised": false
   }
  },
  "hogs": {
-  "date": "2026-11-30",
-  "head": 498000,
-  "week_ago": 484000,
-  "year_ago": 484671,
-  "week_to_date": 498000,
-  "prev_week_to_date": 484000,
-  "year_ago_week_to_date": 484671,
+  "date": "2026-12-01",
+  "head": 497000,
+  "week_ago": 494000,
+  "year_ago": 488651,
+  "week_to_date": 995000,
+  "prev_week_to_date": 978000,
+  "year_ago_week_to_date": 973322,
   "previous": {
-   "date": "2026-11-28",
-   "head": 367000,
+   "date": "2026-11-30",
+   "head": 498000,
    "revised": false
   }
  },
- "daily_line": "Estimated federally inspected slaughter, Mon Nov 30: cattle 108,000 head (109,000 a week ago, 114,996 a year ago); hogs 498,000 head (484,000 a week ago, 484,671 a year ago). USDA AMS, Daily Livestock and Poultry Slaughter, Nov 30, 2026."
+ "daily_line": "Estimated federally inspected slaughter, Tue Dec 1: cattle 110,000 head (112,000 a week ago, 123,108 a year ago); hogs 497,000 head (494,000 a week ago, 488,651 a year ago). USDA AMS, Daily Livestock and Poultry Slaughter, Dec 1, 2026."
 }
