@@ -151,11 +151,12 @@
     var erp = w === 'mismatch' ? '' : '<p>PLC only pays if ' + c.lc + ' ' + (/s$/.test(c.lc) ? 'average' : 'averages') + ' under ' + c.pu + ' for ' + c.ly + '.</p>';
     /* Dec 1, 2026: soybeans with neither expected to pay say so once, the price from the year's reference price (data-pu) */
     if (c.lc === 'soybeans' && w === 'none' && c.pu) {
-      g = 'Neither is expected to pay. PLC cannot pay unless the price falls under ' + c.pu.replace(/ a bushel$/, '') + '. ARC-CO pays if your county came in short.';
+      g = 'Neither is expected to pay. PLC cannot pay unless the national season-average price falls under ' + c.pu.replace(/ a bushel$/, '') + '. ARC-CO pays if your county came in short.';
       erp = '';
     }
     /* wheat in a state 10% or more off its normal crop (data-dep): a Close answer waits on the county's crop */
     var dep = !!c.dep && tw === 'close';
+    if (dep) g = w !== 'mismatch' ? 'At a normal crop the two come out close. Your county' + RS + 's 2026 crop is what decides it.' : g.replace(/^Either one: too close to call/, 'At a normal crop it is too close to call');
     return '<div class="ap-ans"><span class="ap-big">' + (dep ? 'Depends on your county' + RS + 's 2026 crop' : big) + '</span>' + (dep ? '' : tier(tw)) + '</div><p>' + g + '</p>' + erp + oth + '<p class="ap-y2">' + yearLine(v.w7, c.oy, R.oy) + '</p>';
   }
   /* a card element -> what level() needs (the attributes the build writes) */
