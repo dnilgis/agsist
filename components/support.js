@@ -115,7 +115,7 @@
     if (window.MutationObserver) {
       mo = new MutationObserver(function () { clearTimeout(quiet); quiet = setTimeout(check, 700); });
       mo.observe(doc.body, { childList: true, subtree: true, characterData: true });
-      stop = setTimeout(finish, 15000);
+      stop = setTimeout(function () { check(); finish(); }, 15000);   /* a page that never goes quiet still gets its answer */
     }
     quiet = setTimeout(check, 1200);
     API.recheck = check;
