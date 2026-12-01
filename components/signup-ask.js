@@ -57,7 +57,7 @@
    and needs a ZIP; unticked, nothing is sent and a stored choice is left alone.
 
    Contract (SIGNUP.md, worker v5.4): POST /subscribe {email, source, reports,
-   zip?, cw?}. A signup succeeds only on HTTP ok AND data.ok === true. Older
+   zip?, cw?, elevator?}. A signup succeeds only on HTTP ok AND data.ok === true. Older
    workers ignore zip and reports and still subscribe the address.
 
    Honesty: no subscriber count, no timer, no box ticked without its label. */
@@ -176,6 +176,8 @@
     var z = /^\d{5}$/.test(String(o.zip || '')) ? String(o.zip) : (o.zipField ? '' : zip());
     if (z) body.zip = z;
     if (o.cw === true) body.cw = true;
+    /* a town or county card's elevator (worker v5.75): 8 hex, used by the service for a new reader only */
+    if (/^[0-9a-f]{8}$/.test(String(o.elevator || ''))) body.elevator = String(o.elevator);
     return post(EP, body).then(function (res) {
       if (res.ok) signedUp(body.source, o.askId);
       return res;

@@ -5,6 +5,17 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.75 (2026-12-01): A TOWN OR COUNTY CARD SIGNUP ADDS THAT ELEVATOR TO THE NEW READER'S DAILY. POST /subscribe
+ *   (JSON or form) takes one more optional field, elevator: one elevator id, 8 lowercase hex (the same id and the same
+ *   format check as /daily-elev/set; the worker holds no list of the network, so a well-formed id nobody uses just
+ *   finds no board in send_daily.py and prints nothing). A malformed one is dropped without a word; the signup itself
+ *   still goes through. It is used ONLY when the address has no sub:<email> record, so a NEW Daily reader's record
+ *   is written with el: [id] exactly as a /daily-elev/set save would write it, and the first Daily carries that
+ *   elevator's bids. The Daily has no confirm step (a /subscribe is the whole opt-in), so there is nothing to apply
+ *   at a confirmation. An address already on the Daily is never changed by this field: anyone can type anyone's
+ *   address into a box, so only the reader's own key (the Daily footer link, /daily-elev) may change el. The answer
+ *   is the same {ok:true} either way, so it never says whether an address is subscribed. No new email, route,
+ *   binding or secret.
  * v5.74 (2026-11-30): A KEPT SIGNUP IS STAMPED ON THE WORKER'S CLOCK. components/outbox.js now sends queued_age_ms (how long
  *   ago the reader signed up, by the reader's own clock) beside queued_at; the Worker takes now minus that age as the
  *   time of the signup, so a reader's clock that is hours off no longer lets a stale retry through or drops a fresh
@@ -1557,12 +1568,13 @@ async function subTs(env, email) {
 // v5.4 merge, shared by /subscribe and /notice (daily:true). A bad ZIP is
 // dropped, never a reason to refuse the subscribe; the first ts is kept; zip,
 // reports and src change only when the request carries them.
-async function putSub(env, email, src, zipIn, repIn, cwIn) {
+async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn);
   src = String(src || "").slice(0, 60);
   let prev = null;
   try { const v = await env.SUBS.get("sub:" + email); prev = v ? JSON.parse(v) : null; } catch (e) { prev = null; }
-  if (!prev || typeof prev !== "object") prev = {};
+  const isNew = !prev || typeof prev !== "object";
+  if (isNew) prev = {};
   const rec = {
     ts: Number.isFinite(prev.ts) ? prev.ts : Date.now(),
     src: src || String(prev.src || ""),
@@ -1572,6 +1584,10 @@ async function putSub(env, email, src, zipIn, repIn, cwIn) {
   rec.reports = reports !== null ? reports : prev.reports !== false;
   // v5.42: a second sign-up keeps the reader's saved elevators.
   if (subEl(prev.el).length) rec.el = subEl(prev.el);
+  // v5.75: a town or county card's elevator goes on the record of a NEW reader only (no sub record yet). An address
+  // already on the Daily keeps its list: an unsigned POST must never change it.
+  // Only a string counts: an array or object is dropped, not read as its first member.
+  else if (isNew && typeof elIn === "string" && subEl([elIn.slice(0, 64)]).length) rec.el = subEl([elIn.slice(0, 64)]);
   // v5.56: "Your county this week", kept only when true; not given = left as it was
   if (cw !== null ? cw : prev.cw === true) rec.cw = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
@@ -3759,17 +3775,17 @@ async function handle(req, env) {
 
     // ---------- daily briefing: subscribe ----------
     if (path === "/subscribe" && req.method === "POST") {
-      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null;
+      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null;
       const ct = req.headers.get("Content-Type") || "";
       try {
         if (ct.includes("json")) {
           const b = await req.json();
           email = b.email || ""; src = b.source || ""; trap = b._gotcha || "";
-          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at);
+          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at); elIn = b.elevator;
         } else {
           const f = await req.formData();
           email = f.get("email") || ""; src = f.get("source") || ""; trap = f.get("_gotcha") || "";
-          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at"));
+          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at")); elIn = f.get("elevator");
         }
       } catch (e) { /* validation below */ }
       email = String(email).trim().toLowerCase();
@@ -3780,7 +3796,7 @@ async function handle(req, env) {
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or from before this address's record: nothing written
       if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true }, 200, cors(req));
-      await putSub(env, email, src, zipIn, repIn, cwIn);
+      await putSub(env, email, src, zipIn, repIn, cwIn, elIn);
       return json({ ok: true }, 200, cors(req));
     }
 
