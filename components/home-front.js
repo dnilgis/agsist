@@ -664,6 +664,7 @@
 
   /* ---------------- the answer */
   function tile(i, o) {
+    var box = $('fp-t' + i); if (box) box.classList.remove('fp-baked');  /* the baked no-place words give way to the live ones */
     var v = $('fp-t' + i + '-v');
     v.innerHTML = '<span class="fp-n">' + o.v + '</span>' + (o.u ? '<span class="fp-u">' + esc(o.u) + '</span>' : '');
     var m = $('fp-t' + i + '-m'); m.textContent = o.m || ''; m.className = 'fp-m ' + (o.mc || '');
@@ -711,6 +712,7 @@
   }
   function answerSaved(p) {
     $('fp-line').innerHTML = '';
+    $('fp-fut-k').textContent = ''; $('fp-fut-d').textContent = '';  /* the baked futures line is for a reader with no place; a saved place's room shows bids */
     bidsAt(p).then(function (b) { bidTile(1, b, 'corn', p); bidTile(2, b, 'soybeans', p); stamp(b.generated); })
       .catch(function () { tileFail(1, 'Could not read the elevator bids', 'just now. Try again in a minute.'); tileFail(2, 'Could not read the elevator bids', 'just now. Try again in a minute.'); stamp(null); });
     rainAt(p).then(function (x) { $('fp-line').innerHTML = rainLine(x); }, function () { $('fp-line').innerHTML = ''; });
