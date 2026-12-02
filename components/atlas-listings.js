@@ -58,7 +58,7 @@ var CSS='.fs-ul{list-style:none;margin:0;padding:0}.fs-li{display:flex;flex-dire
   +'@media(min-width:700px){.fs-pop{left:auto;right:.5rem;bottom:auto;top:.5rem;width:320px}}'
   +'.fs-ph{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}.fs-ph p{margin:.2rem 0;color:var(--text-muted);font-size:.8rem;line-height:1.35}'
   +'.fs-x{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:4px;min-height:32px;min-width:32px;cursor:pointer;font:600 .85rem inherit}'
-  +'.fs-note{margin:.4rem 0 0;color:var(--text-dim);font-size:.85rem;line-height:1.45}.fs-note a{color:var(--gold)}';
+  +'.fs-w{margin:.45rem 0 0;color:var(--text-muted);font-size:.78rem;line-height:1.35}#an-fs[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg,#111)}.fs-note{margin:.4rem 0 0;color:var(--text-dim);font-size:.85rem;line-height:1.45}.fs-note a{color:var(--gold)}';
 function style(){if(document.getElementById('fs-css'))return;var s=document.createElement('style');s.id='fs-css';s.textContent=CSS;document.head.appendChild(s);}
 
 // ---------- the map layer
@@ -67,51 +67,74 @@ function center(f){
   var p=svg()&&svg().querySelector('path[data-f="'+f+'"]');if(!p||!p.getBBox)return null;
   var b=p.getBBox();return b.width?[b.x+b.width/2,b.y+b.height/2]:null;
 }
-function radius(){
+function scale(){
   var s=svg(), vb=(s.getAttribute('viewBox')||'0 0 830 564').split(/[\s,]+/).map(Number), w=s.getBoundingClientRect().width||830;
-  return {r:Math.max(vb[2]/120,9*vb[2]/w), fs:11*vb[2]/w};
+  return vb[2]/w;   // map units in one screen pixel
 }
-function size(){
-  if(!G)return;var z=radius();
-  [].forEach.call(G.querySelectorAll('circle'),function(c){c.setAttribute('r',(z.r*(c.getAttribute('data-n')>1?1.25:1)).toFixed(2));c.setAttribute('stroke-width',(z.r/4).toFixed(2));});
-  [].forEach.call(G.querySelectorAll('text'),function(t){t.setAttribute('font-size',z.fs.toFixed(2));});
-}
+var GROUPS=null;
 function groups(j){
   var by={}, out=[];
   j.listings.forEach(function(r){
-    var cs=r.f.map(center).filter(Boolean);if(!cs.length)return;
+    var cs=r.f.map(center).filter(Boolean);if(cs.length!==r.f.length)return;
     var x=0,y=0;cs.forEach(function(c){x+=c[0];y+=c[1];});x/=cs.length;y/=cs.length;
     var k=r.f.join('-');if(!by[k]){by[k]={x:x,y:y,rows:[],multi:r.f.length>1};out.push(by[k]);}by[k].rows.push(r);
   });
   return out;
 }
-function popup(gr,el){
+// dots closer than a tap apart at this zoom become one dot holding all their listings; zoom in (a state) and they part
+function clusters(u){
+  var D=2.6*9*u, out=GROUPS.map(function(g){return {x:g.x,y:g.y,m:[g],n:g.rows.length};}), hit=true;
+  // merge the closest pair until no two dots touch; a merged dot sits at the mean of its counties
+  while(hit){
+    hit=false;var bi=-1,bj=-1,bd=D;
+    for(var i=0;i<out.length;i++)for(var j=i+1;j<out.length;j++){var d=Math.hypot(out[i].x-out[j].x,out[i].y-out[j].y);if(d<bd){bd=d;bi=i;bj=j;}}
+    if(bi>=0){var a=out[bi],b=out[bj],m=a.m.concat(b.m),x=0,y=0;m.forEach(function(g){x+=g.x;y+=g.y;});
+      out[bi]={x:x/m.length,y:y/m.length,m:m.sort(function(p,q){return q.rows.length-p.rows.length;}),n:a.n+b.n};out.splice(bj,1);hit=true;}
+  }
+  return out;
+}
+function where(g){
+  return g.multi?'Approximate: the middle of '+g.rows[0].c.join(' and ')+' counties, not the farm\'s location.':'Approximate: county center, not the farm\'s location.';
+}
+function label(c){
+  var names=[], st=c.m[0].rows[0].st;
+  c.m.forEach(function(g){g.rows[0].c.forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+  var list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]+' counties':names[0]+' County';
+  return (c.n>1?c.n+' farms':'A farm')+' for sale in '+list+', '+st;
+}
+function popup(c,el){
   var wrap=svg().parentNode;
   if(!POP){POP=document.createElement('div');POP.className='fs-pop';POP.id='fs-pop';POP.setAttribute('role','dialog');POP.setAttribute('aria-label','Farms for sale');wrap.appendChild(POP);}
-  var where=gr.multi?'Approximate: the middle of '+gr.rows[0].c.join(' and ')+' counties, not the farm\'s location.':'Approximate: county center, not the farm\'s location.';
-  POP.innerHTML='<div class="fs-ph"><p>'+esc(where)+'</p><button type="button" class="fs-x" aria-label="Close">×</button></div><ul class="fs-ul">'
-    +gr.rows.map(function(r){return item(r,IDX.brokers);}).join('')+'</ul>';
+  POP.innerHTML='<div class="fs-ph"><p>'+esc(label(c))+'.</p><button type="button" class="fs-x" aria-label="Close">×</button></div>'
+    +c.m.map(function(g){return '<p class="fs-w">'+esc(where(g))+'</p><ul class="fs-ul">'+g.rows.map(function(r){return item(r,IDX.brokers);}).join('')+'</ul>';}).join('');
   POP.hidden=false;
   [].forEach.call(G.querySelectorAll('g.on'),function(g){g.classList.remove('on');});el.classList.add('on');
   POP.querySelector('.fs-x').addEventListener('click',function(){close();el.focus();});
-  try{gaEvent('atlas_farms_for_sale_open',{n:gr.rows.length});}catch(e){}
+  try{gaEvent('atlas_farms_for_sale_open',{n:c.n});}catch(e){}
 }
 function close(){if(POP)POP.hidden=true;if(G)[].forEach.call(G.querySelectorAll('g.on'),function(g){g.classList.remove('on');});}
-function draw(j){
-  var s=svg();G=document.createElementNS(NS,'g');G.setAttribute('class','fs-g');G.id='fs-g';
-  groups(j).forEach(function(gr){
-    var g=document.createElementNS(NS,'g'), c=document.createElementNS(NS,'circle'), n=gr.rows.length;
-    c.setAttribute('cx',gr.x.toFixed(2));c.setAttribute('cy',gr.y.toFixed(2));c.setAttribute('data-n',n);g.appendChild(c);
-    if(n>1){var t=document.createElementNS(NS,'text');t.setAttribute('x',gr.x.toFixed(2));t.setAttribute('y',gr.y.toFixed(2));t.textContent=n;g.appendChild(t);}
-    g.setAttribute('tabindex','0');g.setAttribute('role','button');
-    g.setAttribute('aria-label',(n>1?n+' farms':'A farm')+' for sale in '+place(gr.rows[0]));
-    g.addEventListener('click',function(e){e.stopPropagation();popup(gr,g);});
-    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();popup(gr,g);}});
+function paint(){
+  if(!G||!GROUPS)return;
+  var u=scale(), R=9*u;
+  while(G.firstChild)G.removeChild(G.firstChild);
+  close();
+  clusters(u).forEach(function(c){
+    var g=document.createElementNS(NS,'g'), ci=document.createElementNS(NS,'circle'), r=c.n>1?R*1.25:R;
+    ci.setAttribute('cx',c.x.toFixed(2));ci.setAttribute('cy',c.y.toFixed(2));ci.setAttribute('r',r.toFixed(2));ci.setAttribute('stroke-width',(R/4).toFixed(2));g.appendChild(ci);
+    if(c.n>1){var t=document.createElementNS(NS,'text');t.setAttribute('x',c.x.toFixed(2));t.setAttribute('y',c.y.toFixed(2));t.setAttribute('font-size',(11*u).toFixed(2));t.textContent=c.n;g.appendChild(t);}
+    g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',label(c));
+    g.addEventListener('click',function(e){e.stopPropagation();popup(c,g);});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();popup(c,g);}});
     G.appendChild(g);
   });
-  s.appendChild(G);size();
-  if(!MO&&window.MutationObserver){MO=new MutationObserver(size);MO.observe(s,{attributes:true,attributeFilter:['viewBox']});window.addEventListener('resize',size);}
-  return G.childNodes.length;
+}
+var RT=null;
+function later(){clearTimeout(RT);RT=setTimeout(function(){if(ON)paint();},120);}
+function draw(j){
+  var s=svg();G=document.createElementNS(NS,'g');G.setAttribute('class','fs-g');G.id='fs-g';
+  GROUPS=groups(j);s.appendChild(G);paint();
+  if(!MO&&window.MutationObserver){MO=new MutationObserver(later);MO.observe(s,{attributes:true,attributeFilter:['viewBox']});window.addEventListener('resize',later);}
+  return GROUPS.reduce(function(a,g){return a+g.rows.length;},0);
 }
 function waitMap(){
   return new Promise(function(ok,no){var t0=Date.now();(function tick(){
@@ -122,13 +145,12 @@ function note(h){var n=document.getElementById('an-fs-note');if(!n)return;n.inne
 function toggle(btn){
   style();ON=!ON;btn.setAttribute('aria-pressed',ON?'true':'false');
   if(!ON){if(G)G.style.display='none';close();note('');return Promise.resolve();}
-  if(G){G.style.display='';size();note(G.getAttribute('data-note'));return Promise.resolve();}
+  if(G){G.style.display='';paint();note(G.getAttribute('data-note'));return Promise.resolve();}
   note('Loading farms for sale.');
   return Promise.all([load(),waitMap()]).then(function(r){
-    var j=r[0], n=draw(j), b=Object.keys(j.brokers).length, k=j.listings.length;
-    var h='<b>Farms for sale:</b> '+num(k)+' listing'+(k===1?'':'s')+' from '+b+' broker'+(b===1?'':'s')+', '+n+' dot'+(n===1?'':'s')+' on the map. '
-      +'Each dot sits at the county center, not the farm\'s location; tap one for its listings. '+esc(credit(j))
-      +' Asking prices as listed; $ an acre is the asking price over the acres unless the broker lists its own. '
+    var j=r[0], placed=draw(j), b=Object.keys(j.brokers).length, k=j.listings.length;
+    var h='<b>Farms for sale:</b> '+num(k)+' listing'+(k===1?'':'s')+' from '+b+' broker'+(b===1?'':'s')+(placed<k?', '+num(placed)+' on this map':'')+'. '
+      +'Each dot sits at the county center, not the farm\'s location; a number counts listings close together. Tap a dot, or pick a state to spread them out. '+esc(credit(j))+' '
       +'Land brokers: <a href="/land-brokers">list your farms and ranches free</a>.';
     G.setAttribute('data-note',h);if(ON)note(h);else G.style.display='none';
     try{gaEvent('atlas_farms_for_sale',{n:k});}catch(e){}
