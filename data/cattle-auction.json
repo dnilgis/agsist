@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T14:40:16Z",
+ "updated": "2026-12-02T01:54:24Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": [
   300,
@@ -275,7 +275,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -521,7 +521,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -724,7 +724,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -951,7 +951,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -964,7 +964,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -1601,7 +1601,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -1748,7 +1748,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -1761,9 +1761,74 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 977,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 23,
+        "avg_wt": 345,
+        "cwt": 554.78,
+        "per_head": 1912.07,
+        "lo": 500.0,
+        "hi": 610.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 25,
+        "avg_wt": 443,
+        "cwt": 460.71,
+        "per_head": 2041.68,
+        "lo": 410.0,
+        "hi": 520.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 20,
+        "avg_wt": 546,
+        "cwt": 397.01,
+        "per_head": 2169.64,
+        "lo": 370.0,
+        "hi": 430.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 31,
+        "avg_wt": 345,
+        "cwt": 468.21,
+        "per_head": 1616.54,
+        "lo": 420.0,
+        "hi": 520.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 33,
+        "avg_wt": 448,
+        "cwt": 389.69,
+        "per_head": 1744.05,
+        "lo": 360.0,
+        "hi": 420.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 24,
+        "avg_wt": 542,
+        "cwt": 340.17,
+        "per_head": 1844.72,
+        "lo": 320.0,
+        "hi": 360.0,
+        "rows": 2
+       }
+      }
+     },
+     "noted_head": 0
+    },
     {
      "date": "2026-11-30",
      "receipts": 926,
@@ -1873,102 +1938,10 @@
       }
      },
      "noted_head": 20
-    },
-    {
-     "date": "2026-11-16",
-     "receipts": 1433,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 33,
-        "avg_wt": 343,
-        "cwt": 535.62,
-        "per_head": 1835.73,
-        "lo": 465.0,
-        "hi": 630.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 19,
-        "avg_wt": 432,
-        "cwt": 439.6,
-        "per_head": 1898.13,
-        "lo": 395.0,
-        "hi": 475.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 3,
-        "avg_wt": 530,
-        "cwt": 403.32,
-        "per_head": 2137.6,
-        "lo": 400.0,
-        "hi": 405.0,
-        "rows": 1
-       },
-       "700": {
-        "head": 1,
-        "avg_wt": 700,
-        "cwt": 290.0,
-        "per_head": 2030.0,
-        "lo": 290.0,
-        "hi": 290.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 47,
-        "avg_wt": 346,
-        "cwt": 461.99,
-        "per_head": 1600.17,
-        "lo": 415.0,
-        "hi": 510.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 25,
-        "avg_wt": 446,
-        "cwt": 377.84,
-        "per_head": 1683.64,
-        "lo": 340.0,
-        "hi": 425.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 6,
-        "avg_wt": 531,
-        "cwt": 328.35,
-        "per_head": 1743.52,
-        "lo": 295.0,
-        "hi": 355.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 4,
-        "avg_wt": 623,
-        "cwt": 283.81,
-        "per_head": 1767.41,
-        "lo": 275.0,
-        "hi": 305.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 1,
-        "avg_wt": 735,
-        "cwt": 240.0,
-        "per_head": 1764.0,
-        "lo": 240.0,
-        "hi": 240.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 5
     }
    ],
-   "slug": "1608",
-   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1608"
+   "slug": "1419",
+   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1419"
   },
   {
    "name": "Bloomfield Livestock Market",
@@ -2239,7 +2212,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -2424,7 +2397,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -2723,7 +2696,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -3058,7 +3031,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -3429,7 +3402,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -3708,7 +3681,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -3971,7 +3944,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -3984,7 +3957,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -4585,7 +4558,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -4598,7 +4571,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -5150,7 +5123,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -5503,7 +5476,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -5784,7 +5757,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -5996,7 +5969,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -6455,9 +6428,9 @@
    "slug": "2048",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2048",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "ok": false,
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -6669,7 +6642,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -6941,7 +6914,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -6954,7 +6927,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -6989,7 +6962,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -7306,7 +7279,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -7359,7 +7332,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -7802,7 +7775,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -8245,7 +8218,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -8258,9 +8231,195 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 2236,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 6,
+        "avg_wt": 379,
+        "cwt": 543.41,
+        "per_head": 2059.52,
+        "lo": 540.0,
+        "hi": 545.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 48,
+        "avg_wt": 460,
+        "cwt": 537.72,
+        "per_head": 2471.5,
+        "lo": 515.0,
+        "hi": 552.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 108,
+        "avg_wt": 551,
+        "cwt": 458.19,
+        "per_head": 2525.83,
+        "lo": 432.0,
+        "hi": 479.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 423,
+        "avg_wt": 638,
+        "cwt": 410.73,
+        "per_head": 2620.6,
+        "lo": 381.0,
+        "hi": 429.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 283,
+        "avg_wt": 753,
+        "cwt": 362.74,
+        "per_head": 2729.95,
+        "lo": 335.0,
+        "hi": 386.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 55,
+        "avg_wt": 824,
+        "cwt": 339.42,
+        "per_head": 2796.82,
+        "lo": 338.0,
+        "hi": 342.0,
+        "rows": 1
+       }
+      },
+      "steers|1-2": {
+       "400": {
+        "head": 13,
+        "avg_wt": 470,
+        "cwt": 475.64,
+        "per_head": 2235.51,
+        "lo": 460.0,
+        "hi": 485.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 32,
+        "avg_wt": 569,
+        "cwt": 400.92,
+        "per_head": 2280.47,
+        "lo": 365.0,
+        "hi": 422.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 59,
+        "avg_wt": 651,
+        "cwt": 375.16,
+        "per_head": 2444.12,
+        "lo": 354.0,
+        "hi": 398.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 57,
+        "avg_wt": 721,
+        "cwt": 352.41,
+        "per_head": 2540.88,
+        "lo": 345.0,
+        "hi": 360.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 17,
+        "avg_wt": 366,
+        "cwt": 522.91,
+        "per_head": 1913.85,
+        "lo": 515.0,
+        "hi": 530.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 93,
+        "avg_wt": 467,
+        "cwt": 457.64,
+        "per_head": 2138.49,
+        "lo": 444.0,
+        "hi": 480.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 196,
+        "avg_wt": 567,
+        "cwt": 400.84,
+        "per_head": 2270.78,
+        "lo": 380.0,
+        "hi": 443.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 293,
+        "avg_wt": 645,
+        "cwt": 361.96,
+        "per_head": 2333.11,
+        "lo": 349.0,
+        "hi": 380.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 72,
+        "avg_wt": 759,
+        "cwt": 329.42,
+        "per_head": 2499.95,
+        "lo": 318.0,
+        "hi": 337.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 9,
+        "avg_wt": 808,
+        "cwt": 317.0,
+        "per_head": 2561.36,
+        "lo": 317.0,
+        "hi": 317.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 13,
+        "avg_wt": 374,
+        "cwt": 495.78,
+        "per_head": 1854.22,
+        "lo": 495.0,
+        "hi": 500.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 22,
+        "avg_wt": 474,
+        "cwt": 429.31,
+        "per_head": 2034.93,
+        "lo": 420.0,
+        "hi": 440.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 37,
+        "avg_wt": 583,
+        "cwt": 369.99,
+        "per_head": 2157.04,
+        "lo": 363.0,
+        "hi": 375.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 167
+    },
     {
      "date": "2026-11-19",
      "receipts": 3681,
@@ -8464,187 +8623,10 @@
       }
      },
      "noted_head": 552
-    },
-    {
-     "date": "2026-11-12",
-     "receipts": 2206,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 17,
-        "avg_wt": 348,
-        "cwt": 533.67,
-        "per_head": 1859.7,
-        "lo": 525.0,
-        "hi": 550.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 48,
-        "avg_wt": 454,
-        "cwt": 497.14,
-        "per_head": 2257.0,
-        "lo": 476.0,
-        "hi": 510.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 97,
-        "avg_wt": 519,
-        "cwt": 426.55,
-        "per_head": 2212.62,
-        "lo": 370.0,
-        "hi": 445.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 156,
-        "avg_wt": 652,
-        "cwt": 377.8,
-        "per_head": 2464.7,
-        "lo": 350.0,
-        "hi": 403.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 82,
-        "avg_wt": 748,
-        "cwt": 348.55,
-        "per_head": 2606.61,
-        "lo": 335.0,
-        "hi": 357.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 133,
-        "avg_wt": 865,
-        "cwt": 328.01,
-        "per_head": 2837.6,
-        "lo": 318.0,
-        "hi": 337.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "400": {
-        "head": 3,
-        "avg_wt": 440,
-        "cwt": 480.0,
-        "per_head": 2112.0,
-        "lo": 480.0,
-        "hi": 480.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 37,
-        "avg_wt": 547,
-        "cwt": 368.14,
-        "per_head": 2012.31,
-        "lo": 331.0,
-        "hi": 408.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 4,
-        "avg_wt": 610,
-        "cwt": 372.0,
-        "per_head": 2269.2,
-        "lo": 372.0,
-        "hi": 372.0,
-        "rows": 1
-       },
-       "700": {
-        "head": 3,
-        "avg_wt": 793,
-        "cwt": 300.0,
-        "per_head": 2379.0,
-        "lo": 300.0,
-        "hi": 300.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "400": {
-        "head": 84,
-        "avg_wt": 443,
-        "cwt": 461.5,
-        "per_head": 2043.77,
-        "lo": 405.0,
-        "hi": 490.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 93,
-        "avg_wt": 541,
-        "cwt": 382.82,
-        "per_head": 2072.07,
-        "lo": 364.0,
-        "hi": 394.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 109,
-        "avg_wt": 656,
-        "cwt": 346.93,
-        "per_head": 2274.38,
-        "lo": 327.0,
-        "hi": 365.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 194,
-        "avg_wt": 769,
-        "cwt": 319.82,
-        "per_head": 2457.93,
-        "lo": 310.0,
-        "hi": 327.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 52,
-        "avg_wt": 808,
-        "cwt": 315.0,
-        "per_head": 2545.2,
-        "lo": 315.0,
-        "hi": 315.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 4,
-        "avg_wt": 341,
-        "cwt": 427.0,
-        "per_head": 1456.07,
-        "lo": 427.0,
-        "hi": 427.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 8,
-        "avg_wt": 472,
-        "cwt": 360.0,
-        "per_head": 1699.2,
-        "lo": 360.0,
-        "hi": 360.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 5,
-        "avg_wt": 546,
-        "cwt": 347.0,
-        "per_head": 1894.62,
-        "lo": 347.0,
-        "hi": 347.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 487
     }
    ],
-   "slug": "1892",
-   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1892"
+   "slug": "1894",
+   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1894"
   },
   {
    "name": "Blue Grass Stockyards",
@@ -8880,7 +8862,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -9081,7 +9063,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -9092,6 +9074,42 @@
    "lon": -86.45,
    "id": "bowling-green-ky-united",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 98,
+     "classes": {
+      "heifers|1-2": {
+       "300": {
+        "head": 4,
+        "avg_wt": 353,
+        "cwt": 417.46,
+        "per_head": 1473.65,
+        "lo": 415.0,
+        "hi": 420.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 3,
+        "avg_wt": 412,
+        "cwt": 385.0,
+        "per_head": 1586.2,
+        "lo": 385.0,
+        "hi": 385.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 3,
+        "avg_wt": 512,
+        "cwt": 320.0,
+        "per_head": 1638.4,
+        "lo": 320.0,
+        "hi": 320.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 0
+    },
     {
      "date": "2026-11-17",
      "receipts": 545,
@@ -9183,33 +9201,6 @@
       }
      },
      "noted_head": 168
-    },
-    {
-     "date": "2026-11-03",
-     "receipts": 32,
-     "classes": {
-      "heifers|1-2": {
-       "400": {
-        "head": 1,
-        "avg_wt": 455,
-        "cwt": 360.0,
-        "per_head": 1638.0,
-        "lo": 360.0,
-        "hi": 360.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 2,
-        "avg_wt": 645,
-        "cwt": 285.0,
-        "per_head": 1838.25,
-        "lo": 285.0,
-        "hi": 285.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 0
     }
    ],
    "slug": "2188",
@@ -9217,7 +9208,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -9427,7 +9418,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -9438,6 +9429,116 @@
    "lon": -83.71,
    "id": "flemingsburg-ky",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 233,
+     "classes": {
+      "steers|1-2": {
+       "300": {
+        "head": 2,
+        "avg_wt": 362,
+        "cwt": 424.69,
+        "per_head": 1539.5,
+        "lo": 420.0,
+        "hi": 430.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 15,
+        "avg_wt": 453,
+        "cwt": 416.27,
+        "per_head": 1884.04,
+        "lo": 397.5,
+        "hi": 440.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 19,
+        "avg_wt": 569,
+        "cwt": 355.28,
+        "per_head": 2020.05,
+        "lo": 337.5,
+        "hi": 361.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 27,
+        "avg_wt": 662,
+        "cwt": 338.93,
+        "per_head": 2244.75,
+        "lo": 321.0,
+        "hi": 350.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 2,
+        "avg_wt": 773,
+        "cwt": 319.0,
+        "per_head": 2465.87,
+        "lo": 318.0,
+        "hi": 320.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 1,
+        "avg_wt": 825,
+        "cwt": 321.0,
+        "per_head": 2648.25,
+        "lo": 321.0,
+        "hi": 321.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "400": {
+        "head": 3,
+        "avg_wt": 432,
+        "cwt": 347.54,
+        "per_head": 1501.37,
+        "lo": 342.5,
+        "hi": 357.5,
+        "rows": 1
+       },
+       "500": {
+        "head": 12,
+        "avg_wt": 536,
+        "cwt": 334.51,
+        "per_head": 1792.14,
+        "lo": 320.0,
+        "hi": 345.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 10,
+        "avg_wt": 634,
+        "cwt": 297.79,
+        "per_head": 1887.07,
+        "lo": 280.0,
+        "hi": 310.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 11,
+        "avg_wt": 726,
+        "cwt": 298.76,
+        "per_head": 2168.71,
+        "lo": 272.5,
+        "hi": 303.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 1,
+        "avg_wt": 875,
+        "cwt": 249.0,
+        "per_head": 2178.75,
+        "lo": 249.0,
+        "hi": 249.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 38
+    },
     {
      "date": "2026-11-24",
      "receipts": 106,
@@ -9538,116 +9639,6 @@
       }
      },
      "noted_head": 0
-    },
-    {
-     "date": "2026-11-17",
-     "receipts": 437,
-     "classes": {
-      "steers|1-2": {
-       "300": {
-        "head": 1,
-        "avg_wt": 395,
-        "cwt": 435.0,
-        "per_head": 1718.25,
-        "lo": 435.0,
-        "hi": 435.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 24,
-        "avg_wt": 440,
-        "cwt": 407.73,
-        "per_head": 1795.03,
-        "lo": 387.5,
-        "hi": 420.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 4,
-        "avg_wt": 560,
-        "cwt": 342.68,
-        "per_head": 1918.18,
-        "lo": 340.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 7,
-        "avg_wt": 651,
-        "cwt": 330.37,
-        "per_head": 2149.26,
-        "lo": 327.0,
-        "hi": 334.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 5,
-        "avg_wt": 755,
-        "cwt": 323.88,
-        "per_head": 2444.67,
-        "lo": 316.0,
-        "hi": 331.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 3,
-        "avg_wt": 835,
-        "cwt": 300.0,
-        "per_head": 2505.0,
-        "lo": 300.0,
-        "hi": 300.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 5,
-        "avg_wt": 366,
-        "cwt": 392.53,
-        "per_head": 1436.66,
-        "lo": 382.5,
-        "hi": 407.5,
-        "rows": 1
-       },
-       "400": {
-        "head": 9,
-        "avg_wt": 479,
-        "cwt": 350.09,
-        "per_head": 1676.93,
-        "lo": 344.0,
-        "hi": 367.5,
-        "rows": 1
-       },
-       "500": {
-        "head": 32,
-        "avg_wt": 561,
-        "cwt": 327.97,
-        "per_head": 1840.01,
-        "lo": 310.0,
-        "hi": 336.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 3,
-        "avg_wt": 618,
-        "cwt": 280.8,
-        "per_head": 1735.34,
-        "lo": 275.0,
-        "hi": 292.5,
-        "rows": 1
-       },
-       "700": {
-        "head": 8,
-        "avg_wt": 711,
-        "cwt": 303.06,
-        "per_head": 2154.76,
-        "lo": 275.0,
-        "hi": 307.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 132
     }
    ],
    "slug": "2195",
@@ -9655,7 +9646,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -9874,7 +9865,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -10120,7 +10111,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -10357,7 +10348,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -10493,7 +10484,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -10730,7 +10721,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -10743,9 +10734,119 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 1753,
+     "classes": {
+      "steers|1-2": {
+       "300": {
+        "head": 6,
+        "avg_wt": 372,
+        "cwt": 500.48,
+        "per_head": 1860.11,
+        "lo": 485.0,
+        "hi": 510.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 5,
+        "avg_wt": 447,
+        "cwt": 434.72,
+        "per_head": 1944.94,
+        "lo": 425.0,
+        "hi": 437.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 10,
+        "avg_wt": 533,
+        "cwt": 387.4,
+        "per_head": 2064.84,
+        "lo": 379.0,
+        "hi": 401.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 29,
+        "avg_wt": 665,
+        "cwt": 337.9,
+        "per_head": 2247.76,
+        "lo": 321.0,
+        "hi": 349.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 30,
+        "avg_wt": 738,
+        "cwt": 319.32,
+        "per_head": 2357.76,
+        "lo": 303.0,
+        "hi": 327.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 55,
+        "avg_wt": 843,
+        "cwt": 312.16,
+        "per_head": 2630.91,
+        "lo": 291.0,
+        "hi": 320.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "400": {
+        "head": 24,
+        "avg_wt": 471,
+        "cwt": 358.81,
+        "per_head": 1689.98,
+        "lo": 350.0,
+        "hi": 379.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 48,
+        "avg_wt": 571,
+        "cwt": 332.83,
+        "per_head": 1899.48,
+        "lo": 315.0,
+        "hi": 347.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 44,
+        "avg_wt": 638,
+        "cwt": 322.33,
+        "per_head": 2056.18,
+        "lo": 309.0,
+        "hi": 327.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 2,
+        "avg_wt": 772,
+        "cwt": 292.5,
+        "per_head": 2258.1,
+        "lo": 292.5,
+        "hi": 292.5,
+        "rows": 1
+       },
+       "800": {
+        "head": 4,
+        "avg_wt": 865,
+        "cwt": 281.85,
+        "per_head": 2438.0,
+        "lo": 267.0,
+        "hi": 287.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 1076
+    },
     {
      "date": "2026-11-30",
      "receipts": 557,
@@ -10864,84 +10965,10 @@
       }
      },
      "noted_head": 189
-    },
-    {
-     "date": "2026-11-24",
-     "receipts": 654,
-     "classes": {
-      "steers|1-2": {
-       "400": {
-        "head": 1,
-        "avg_wt": 455,
-        "cwt": 410.0,
-        "per_head": 1865.5,
-        "lo": 410.0,
-        "hi": 410.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 6,
-        "avg_wt": 528,
-        "cwt": 385.87,
-        "per_head": 2038.67,
-        "lo": 385.0,
-        "hi": 390.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 6,
-        "avg_wt": 654,
-        "cwt": 311.45,
-        "per_head": 2036.88,
-        "lo": 307.5,
-        "hi": 320.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 12,
-        "avg_wt": 759,
-        "cwt": 324.07,
-        "per_head": 2459.16,
-        "lo": 302.0,
-        "hi": 330.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "500": {
-        "head": 6,
-        "avg_wt": 557,
-        "cwt": 321.64,
-        "per_head": 1792.58,
-        "lo": 307.5,
-        "hi": 330.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 3,
-        "avg_wt": 666,
-        "cwt": 292.5,
-        "per_head": 1948.05,
-        "lo": 292.5,
-        "hi": 292.5,
-        "rows": 1
-       },
-       "700": {
-        "head": 1,
-        "avg_wt": 740,
-        "cwt": 263.0,
-        "per_head": 1946.2,
-        "lo": 263.0,
-        "hi": 263.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 341
     }
    ],
-   "slug": "2127",
-   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2127"
+   "slug": "2128",
+   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2128"
   },
   {
    "name": "Bluegrass Stockyard",
@@ -11168,7 +11195,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -11396,7 +11423,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -11588,7 +11615,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -11834,7 +11861,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -12071,7 +12098,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -12308,7 +12335,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -12388,7 +12415,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -12598,7 +12625,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -12609,6 +12636,125 @@
    "lon": -85.21,
    "id": "springfield-ky",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 1126,
+     "classes": {
+      "steers|1-2": {
+       "300": {
+        "head": 12,
+        "avg_wt": 372,
+        "cwt": 455.47,
+        "per_head": 1696.64,
+        "lo": 447.5,
+        "hi": 465.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 36,
+        "avg_wt": 468,
+        "cwt": 451.2,
+        "per_head": 2113.63,
+        "lo": 420.0,
+        "hi": 457.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 25,
+        "avg_wt": 553,
+        "cwt": 389.17,
+        "per_head": 2150.23,
+        "lo": 360.0,
+        "hi": 422.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 33,
+        "avg_wt": 651,
+        "cwt": 348.82,
+        "per_head": 2269.85,
+        "lo": 335.0,
+        "hi": 360.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 54,
+        "avg_wt": 742,
+        "cwt": 335.16,
+        "per_head": 2485.94,
+        "lo": 326.0,
+        "hi": 342.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 9,
+        "avg_wt": 850,
+        "cwt": 308.75,
+        "per_head": 2625.37,
+        "lo": 308.0,
+        "hi": 311.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 7,
+        "avg_wt": 329,
+        "cwt": 363.38,
+        "per_head": 1196.05,
+        "lo": 350.0,
+        "hi": 411.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 35,
+        "avg_wt": 447,
+        "cwt": 394.71,
+        "per_head": 1764.93,
+        "lo": 367.5,
+        "hi": 414.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 62,
+        "avg_wt": 554,
+        "cwt": 332.59,
+        "per_head": 1841.92,
+        "lo": 320.0,
+        "hi": 347.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 61,
+        "avg_wt": 641,
+        "cwt": 310.46,
+        "per_head": 1990.78,
+        "lo": 303.0,
+        "hi": 319.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 9,
+        "avg_wt": 728,
+        "cwt": 266.88,
+        "per_head": 1941.98,
+        "lo": 260.0,
+        "hi": 275.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 3,
+        "avg_wt": 856,
+        "cwt": 250.0,
+        "per_head": 2140.0,
+        "lo": 250.0,
+        "hi": 250.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 294
+    },
     {
      "date": "2026-11-17",
      "receipts": 856,
@@ -12727,125 +12873,6 @@
       }
      },
      "noted_head": 249
-    },
-    {
-     "date": "2026-11-10",
-     "receipts": 973,
-     "classes": {
-      "steers|1-2": {
-       "300": {
-        "head": 3,
-        "avg_wt": 344,
-        "cwt": 452.74,
-        "per_head": 1555.91,
-        "lo": 440.0,
-        "hi": 465.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 5,
-        "avg_wt": 477,
-        "cwt": 422.45,
-        "per_head": 2015.1,
-        "lo": 410.0,
-        "hi": 425.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 23,
-        "avg_wt": 547,
-        "cwt": 367.37,
-        "per_head": 2009.49,
-        "lo": 360.0,
-        "hi": 385.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 45,
-        "avg_wt": 644,
-        "cwt": 346.15,
-        "per_head": 2230.82,
-        "lo": 323.0,
-        "hi": 367.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 22,
-        "avg_wt": 756,
-        "cwt": 317.47,
-        "per_head": 2401.52,
-        "lo": 301.0,
-        "hi": 335.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 9,
-        "avg_wt": 841,
-        "cwt": 306.16,
-        "per_head": 2574.79,
-        "lo": 300.0,
-        "hi": 310.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 4,
-        "avg_wt": 345,
-        "cwt": 390.97,
-        "per_head": 1348.84,
-        "lo": 380.0,
-        "hi": 400.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 37,
-        "avg_wt": 454,
-        "cwt": 359.27,
-        "per_head": 1631.59,
-        "lo": 342.5,
-        "hi": 375.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 63,
-        "avg_wt": 549,
-        "cwt": 321.34,
-        "per_head": 1765.58,
-        "lo": 309.0,
-        "hi": 330.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 44,
-        "avg_wt": 629,
-        "cwt": 309.39,
-        "per_head": 1946.07,
-        "lo": 291.0,
-        "hi": 320.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 4,
-        "avg_wt": 719,
-        "cwt": 253.65,
-        "per_head": 1823.74,
-        "lo": 250.0,
-        "hi": 265.0,
-        "rows": 1
-       },
-       "800": {
-        "head": 3,
-        "avg_wt": 852,
-        "cwt": 242.62,
-        "per_head": 2067.12,
-        "lo": 240.0,
-        "hi": 246.0,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 225
     }
    ],
    "slug": "2209",
@@ -12853,7 +12880,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -13045,7 +13072,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -13264,7 +13291,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -13561,7 +13588,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -13959,7 +13986,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -14438,7 +14465,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -14818,7 +14845,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -15252,7 +15279,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -15641,7 +15668,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -15967,7 +15994,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -15978,6 +16005,183 @@
    "lon": -89.65,
    "id": "jackson-mo",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 619,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 21,
+        "avg_wt": 340,
+        "cwt": 494.83,
+        "per_head": 1680.77,
+        "lo": 450.0,
+        "hi": 535.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 27,
+        "avg_wt": 454,
+        "cwt": 418.99,
+        "per_head": 1902.24,
+        "lo": 385.0,
+        "hi": 462.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 57,
+        "avg_wt": 561,
+        "cwt": 385.22,
+        "per_head": 2160.7,
+        "lo": 362.0,
+        "hi": 415.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 26,
+        "avg_wt": 637,
+        "cwt": 347.12,
+        "per_head": 2210.61,
+        "lo": 340.0,
+        "hi": 350.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 11,
+        "avg_wt": 742,
+        "cwt": 332.01,
+        "per_head": 2462.33,
+        "lo": 320.0,
+        "hi": 350.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 6,
+        "avg_wt": 378,
+        "cwt": 434.9,
+        "per_head": 1643.92,
+        "lo": 430.0,
+        "hi": 440.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 7,
+        "avg_wt": 481,
+        "cwt": 355.34,
+        "per_head": 1709.19,
+        "lo": 340.0,
+        "hi": 400.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 2,
+        "avg_wt": 610,
+        "cwt": 325.0,
+        "per_head": 1982.5,
+        "lo": 325.0,
+        "hi": 325.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 16,
+        "avg_wt": 350,
+        "cwt": 448.61,
+        "per_head": 1567.89,
+        "lo": 407.0,
+        "hi": 500.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 48,
+        "avg_wt": 451,
+        "cwt": 381.45,
+        "per_head": 1721.31,
+        "lo": 350.0,
+        "hi": 417.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 45,
+        "avg_wt": 543,
+        "cwt": 356.5,
+        "per_head": 1934.03,
+        "lo": 340.0,
+        "hi": 370.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 14,
+        "avg_wt": 626,
+        "cwt": 329.07,
+        "per_head": 2058.55,
+        "lo": 305.0,
+        "hi": 365.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 13,
+        "avg_wt": 748,
+        "cwt": 305.13,
+        "per_head": 2283.79,
+        "lo": 280.0,
+        "hi": 312.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 3,
+        "avg_wt": 832,
+        "cwt": 287.41,
+        "per_head": 2391.25,
+        "lo": 275.0,
+        "hi": 300.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 4,
+        "avg_wt": 375,
+        "cwt": 401.73,
+        "per_head": 1506.49,
+        "lo": 400.0,
+        "hi": 407.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 5,
+        "avg_wt": 423,
+        "cwt": 337.94,
+        "per_head": 1429.49,
+        "lo": 330.0,
+        "hi": 350.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 5,
+        "avg_wt": 551,
+        "cwt": 324.58,
+        "per_head": 1787.77,
+        "lo": 300.0,
+        "hi": 362.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 11,
+        "avg_wt": 651,
+        "cwt": 292.52,
+        "per_head": 1904.85,
+        "lo": 275.0,
+        "hi": 310.0,
+        "rows": 2
+       }
+      }
+     },
+     "noted_head": 32
+    },
     {
      "date": "2026-11-17",
      "receipts": 556,
@@ -16127,174 +16331,6 @@
       }
      },
      "noted_head": 46
-    },
-    {
-     "date": "2026-11-10",
-     "receipts": 445,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 14,
-        "avg_wt": 352,
-        "cwt": 489.28,
-        "per_head": 1724.37,
-        "lo": 435.0,
-        "hi": 535.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 8,
-        "avg_wt": 444,
-        "cwt": 423.3,
-        "per_head": 1877.86,
-        "lo": 400.0,
-        "hi": 495.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 14,
-        "avg_wt": 539,
-        "cwt": 374.73,
-        "per_head": 2018.19,
-        "lo": 350.0,
-        "hi": 385.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 24,
-        "avg_wt": 621,
-        "cwt": 336.41,
-        "per_head": 2089.11,
-        "lo": 330.0,
-        "hi": 357.0,
-        "rows": 1
-       },
-       "700": {
-        "head": 4,
-        "avg_wt": 744,
-        "cwt": 329.82,
-        "per_head": 2453.86,
-        "lo": 320.0,
-        "hi": 360.0,
-        "rows": 1
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 13,
-        "avg_wt": 341,
-        "cwt": 399.82,
-        "per_head": 1361.55,
-        "lo": 355.0,
-        "hi": 430.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 4,
-        "avg_wt": 462,
-        "cwt": 359.28,
-        "per_head": 1661.69,
-        "lo": 325.0,
-        "hi": 380.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 7,
-        "avg_wt": 524,
-        "cwt": 331.29,
-        "per_head": 1736.43,
-        "lo": 275.0,
-        "hi": 366.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 12,
-        "avg_wt": 359,
-        "cwt": 382.26,
-        "per_head": 1373.26,
-        "lo": 369.0,
-        "hi": 417.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 10,
-        "avg_wt": 441,
-        "cwt": 354.89,
-        "per_head": 1565.09,
-        "lo": 340.0,
-        "hi": 390.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 20,
-        "avg_wt": 528,
-        "cwt": 345.0,
-        "per_head": 1822.97,
-        "lo": 325.0,
-        "hi": 360.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 4,
-        "avg_wt": 630,
-        "cwt": 309.98,
-        "per_head": 1952.87,
-        "lo": 300.0,
-        "hi": 325.0,
-        "rows": 1
-       },
-       "800": {
-        "head": 3,
-        "avg_wt": 880,
-        "cwt": 270.0,
-        "per_head": 2376.0,
-        "lo": 270.0,
-        "hi": 270.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 3,
-        "avg_wt": 355,
-        "cwt": 358.54,
-        "per_head": 1272.82,
-        "lo": 340.0,
-        "hi": 385.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 9,
-        "avg_wt": 449,
-        "cwt": 336.6,
-        "per_head": 1511.71,
-        "lo": 300.0,
-        "hi": 360.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 4,
-        "avg_wt": 546,
-        "cwt": 314.62,
-        "per_head": 1719.38,
-        "lo": 300.0,
-        "hi": 325.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 5,
-        "avg_wt": 620,
-        "cwt": 294.36,
-        "per_head": 1825.03,
-        "lo": 287.0,
-        "hi": 300.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 3
     }
    ],
    "slug": "3484",
@@ -16302,7 +16338,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -16727,7 +16763,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -16738,6 +16774,237 @@
    "lon": -94.05,
    "id": "kingsville-mo",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 2957,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 6,
+        "avg_wt": 395,
+        "cwt": 486.17,
+        "per_head": 1920.37,
+        "lo": 460.0,
+        "hi": 540.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 105,
+        "avg_wt": 461,
+        "cwt": 474.43,
+        "per_head": 2186.31,
+        "lo": 450.0,
+        "hi": 507.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 142,
+        "avg_wt": 554,
+        "cwt": 426.58,
+        "per_head": 2363.84,
+        "lo": 402.5,
+        "hi": 445.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 339,
+        "avg_wt": 668,
+        "cwt": 373.07,
+        "per_head": 2491.43,
+        "lo": 358.0,
+        "hi": 413.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 78,
+        "avg_wt": 723,
+        "cwt": 354.82,
+        "per_head": 2566.96,
+        "lo": 338.0,
+        "hi": 366.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 270,
+        "avg_wt": 861,
+        "cwt": 342.74,
+        "per_head": 2950.3,
+        "lo": 335.0,
+        "hi": 352.5,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 17,
+        "avg_wt": 384,
+        "cwt": 507.33,
+        "per_head": 1946.64,
+        "lo": 480.0,
+        "hi": 520.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 43,
+        "avg_wt": 466,
+        "cwt": 445.53,
+        "per_head": 2074.83,
+        "lo": 410.0,
+        "hi": 500.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 72,
+        "avg_wt": 562,
+        "cwt": 391.48,
+        "per_head": 2202.08,
+        "lo": 370.0,
+        "hi": 435.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 68,
+        "avg_wt": 657,
+        "cwt": 358.2,
+        "per_head": 2353.3,
+        "lo": 345.0,
+        "hi": 380.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 15,
+        "avg_wt": 752,
+        "cwt": 338.76,
+        "per_head": 2548.6,
+        "lo": 327.0,
+        "hi": 355.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 54,
+        "avg_wt": 819,
+        "cwt": 337.5,
+        "per_head": 2764.12,
+        "lo": 337.5,
+        "hi": 337.5,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 25,
+        "avg_wt": 375,
+        "cwt": 489.85,
+        "per_head": 1836.94,
+        "lo": 470.0,
+        "hi": 500.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 65,
+        "avg_wt": 454,
+        "cwt": 423.59,
+        "per_head": 1923.44,
+        "lo": 392.5,
+        "hi": 470.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 128,
+        "avg_wt": 544,
+        "cwt": 382.87,
+        "per_head": 2084.72,
+        "lo": 350.0,
+        "hi": 396.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 49,
+        "avg_wt": 643,
+        "cwt": 345.52,
+        "per_head": 2221.33,
+        "lo": 333.0,
+        "hi": 360.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 230,
+        "avg_wt": 716,
+        "cwt": 347.11,
+        "per_head": 2484.74,
+        "lo": 331.0,
+        "hi": 348.5,
+        "rows": 2
+       },
+       "800": {
+        "head": 6,
+        "avg_wt": 816,
+        "cwt": 314.0,
+        "per_head": 2562.24,
+        "lo": 314.0,
+        "hi": 314.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 8,
+        "avg_wt": 381,
+        "cwt": 402.8,
+        "per_head": 1534.67,
+        "lo": 385.0,
+        "hi": 412.5,
+        "rows": 1
+       },
+       "400": {
+        "head": 18,
+        "avg_wt": 458,
+        "cwt": 416.94,
+        "per_head": 1908.22,
+        "lo": 376.0,
+        "hi": 450.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 45,
+        "avg_wt": 552,
+        "cwt": 350.2,
+        "per_head": 1931.54,
+        "lo": 320.0,
+        "hi": 385.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 31,
+        "avg_wt": 644,
+        "cwt": 331.46,
+        "per_head": 2133.55,
+        "lo": 322.5,
+        "hi": 337.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 15,
+        "avg_wt": 765,
+        "cwt": 318.62,
+        "per_head": 2437.44,
+        "lo": 312.0,
+        "hi": 326.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 20,
+        "avg_wt": 848,
+        "cwt": 294.55,
+        "per_head": 2497.75,
+        "lo": 289.0,
+        "hi": 300.0,
+        "rows": 2
+       }
+      }
+     },
+     "noted_head": 300
+    },
     {
      "date": "2026-11-24",
      "receipts": 751,
@@ -16851,210 +17118,6 @@
       }
      },
      "noted_head": 122
-    },
-    {
-     "date": "2026-11-17",
-     "receipts": 2364,
-     "classes": {
-      "steers|1": {
-       "400": {
-        "head": 15,
-        "avg_wt": 478,
-        "cwt": 449.13,
-        "per_head": 2148.64,
-        "lo": 437.5,
-        "hi": 502.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 56,
-        "avg_wt": 564,
-        "cwt": 400.41,
-        "per_head": 2257.15,
-        "lo": 372.5,
-        "hi": 450.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 99,
-        "avg_wt": 630,
-        "cwt": 368.01,
-        "per_head": 2318.34,
-        "lo": 348.0,
-        "hi": 386.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 42,
-        "avg_wt": 743,
-        "cwt": 339.97,
-        "per_head": 2524.52,
-        "lo": 336.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 291,
-        "avg_wt": 856,
-        "cwt": 328.32,
-        "per_head": 2810.25,
-        "lo": 324.5,
-        "hi": 341.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 6,
-        "avg_wt": 375,
-        "cwt": 535.0,
-        "per_head": 2006.25,
-        "lo": 535.0,
-        "hi": 535.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 15,
-        "avg_wt": 463,
-        "cwt": 399.31,
-        "per_head": 1847.2,
-        "lo": 382.5,
-        "hi": 420.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 57,
-        "avg_wt": 533,
-        "cwt": 377.62,
-        "per_head": 2013.0,
-        "lo": 357.5,
-        "hi": 405.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 12,
-        "avg_wt": 614,
-        "cwt": 344.11,
-        "per_head": 2112.84,
-        "lo": 340.0,
-        "hi": 347.5,
-        "rows": 1
-       },
-       "700": {
-        "head": 45,
-        "avg_wt": 758,
-        "cwt": 322.1,
-        "per_head": 2440.11,
-        "lo": 316.0,
-        "hi": 329.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 131,
-        "avg_wt": 835,
-        "cwt": 322.55,
-        "per_head": 2694.53,
-        "lo": 320.0,
-        "hi": 325.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 14,
-        "avg_wt": 389,
-        "cwt": 430.59,
-        "per_head": 1675.0,
-        "lo": 384.0,
-        "hi": 495.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 17,
-        "avg_wt": 477,
-        "cwt": 400.13,
-        "per_head": 1908.62,
-        "lo": 377.5,
-        "hi": 422.5,
-        "rows": 1
-       },
-       "500": {
-        "head": 52,
-        "avg_wt": 538,
-        "cwt": 374.85,
-        "per_head": 2015.74,
-        "lo": 350.0,
-        "hi": 395.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 122,
-        "avg_wt": 639,
-        "cwt": 345.17,
-        "per_head": 2204.41,
-        "lo": 325.0,
-        "hi": 357.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 363,
-        "avg_wt": 742,
-        "cwt": 336.88,
-        "per_head": 2500.55,
-        "lo": 315.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 10,
-        "avg_wt": 836,
-        "cwt": 294.0,
-        "per_head": 2457.84,
-        "lo": 294.0,
-        "hi": 294.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "400": {
-        "head": 17,
-        "avg_wt": 492,
-        "cwt": 358.44,
-        "per_head": 1763.52,
-        "lo": 347.5,
-        "hi": 365.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 29,
-        "avg_wt": 532,
-        "cwt": 354.29,
-        "per_head": 1883.98,
-        "lo": 320.0,
-        "hi": 375.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 22,
-        "avg_wt": 616,
-        "cwt": 333.62,
-        "per_head": 2055.1,
-        "lo": 320.0,
-        "hi": 341.0,
-        "rows": 1
-       },
-       "800": {
-        "head": 17,
-        "avg_wt": 830,
-        "cwt": 289.41,
-        "per_head": 2402.1,
-        "lo": 289.0,
-        "hi": 290.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 275
     }
    ],
    "slug": "1815",
@@ -17062,7 +17125,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -17406,7 +17469,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -17714,7 +17777,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -18121,7 +18184,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -18364,7 +18427,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -18789,7 +18852,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -18802,7 +18865,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -19459,7 +19522,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -19794,7 +19857,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -20183,7 +20246,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -20196,7 +20259,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -21033,7 +21096,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -21062,7 +21125,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -21075,7 +21138,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -21215,9 +21278,177 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 2475,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 5,
+        "avg_wt": 323,
+        "cwt": 680.0,
+        "per_head": 2196.4,
+        "lo": 680.0,
+        "hi": 680.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 80,
+        "avg_wt": 450,
+        "cwt": 529.54,
+        "per_head": 2381.92,
+        "lo": 491.0,
+        "hi": 615.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 392,
+        "avg_wt": 542,
+        "cwt": 456.05,
+        "per_head": 2471.39,
+        "lo": 421.0,
+        "hi": 489.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 347,
+        "avg_wt": 651,
+        "cwt": 401.75,
+        "per_head": 2615.67,
+        "lo": 375.0,
+        "hi": 419.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 18,
+        "avg_wt": 723,
+        "cwt": 369.31,
+        "per_head": 2670.11,
+        "lo": 360.0,
+        "hi": 372.0,
+        "rows": 1
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 20,
+        "avg_wt": 382,
+        "cwt": 557.97,
+        "per_head": 2131.45,
+        "lo": 547.5,
+        "hi": 585.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 10,
+        "avg_wt": 462,
+        "cwt": 472.46,
+        "per_head": 2182.76,
+        "lo": 467.5,
+        "hi": 479.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 10,
+        "avg_wt": 525,
+        "cwt": 425.61,
+        "per_head": 2234.45,
+        "lo": 422.5,
+        "hi": 430.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 18,
+        "avg_wt": 640,
+        "cwt": 360.57,
+        "per_head": 2309.08,
+        "lo": 330.0,
+        "hi": 385.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 19,
+        "avg_wt": 319,
+        "cwt": 546.14,
+        "per_head": 1743.63,
+        "lo": 530.0,
+        "hi": 550.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 175,
+        "avg_wt": 455,
+        "cwt": 465.71,
+        "per_head": 2117.4,
+        "lo": 447.5,
+        "hi": 525.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 223,
+        "avg_wt": 551,
+        "cwt": 394.72,
+        "per_head": 2174.14,
+        "lo": 376.0,
+        "hi": 432.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 14,
+        "avg_wt": 640,
+        "cwt": 359.79,
+        "per_head": 2301.39,
+        "lo": 347.0,
+        "hi": 380.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 30,
+        "avg_wt": 338,
+        "cwt": 509.0,
+        "per_head": 1720.42,
+        "lo": 500.0,
+        "hi": 510.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 11,
+        "avg_wt": 442,
+        "cwt": 450.0,
+        "per_head": 1989.0,
+        "lo": 450.0,
+        "hi": 450.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 4,
+        "avg_wt": 585,
+        "cwt": 402.0,
+        "per_head": 2351.7,
+        "lo": 402.0,
+        "hi": 402.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 9,
+        "avg_wt": 643,
+        "cwt": 337.5,
+        "per_head": 2170.12,
+        "lo": 337.5,
+        "hi": 337.5,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 543
+    },
     {
      "date": "2026-11-24",
      "receipts": 1019,
@@ -21264,53 +21495,6 @@
       }
      },
      "noted_head": 410
-    },
-    {
-     "date": "2026-11-17",
-     "receipts": 3557,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 5,
-        "avg_wt": 388,
-        "cwt": 570.0,
-        "per_head": 2211.6,
-        "lo": 570.0,
-        "hi": 570.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 30,
-        "avg_wt": 505,
-        "cwt": 460.07,
-        "per_head": 2323.35,
-        "lo": 459.0,
-        "hi": 463.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 70,
-        "avg_wt": 627,
-        "cwt": 400.42,
-        "per_head": 2510.63,
-        "lo": 396.5,
-        "hi": 404.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "800": {
-        "head": 29,
-        "avg_wt": 883,
-        "cwt": 311.86,
-        "per_head": 2753.72,
-        "lo": 310.0,
-        "hi": 313.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 2092
     }
    ],
    "slug": "1773",
@@ -21326,7 +21510,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -21715,7 +21899,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -22408,7 +22592,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -22734,7 +22918,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -22747,7 +22931,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -23431,7 +23615,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -23703,7 +23887,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -24011,7 +24195,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -24272,7 +24456,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -24643,7 +24827,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -24656,7 +24840,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -24883,7 +25067,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -24894,6 +25078,156 @@
    "lon": -100.77,
    "id": "north-platte-ne",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 2198,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 26,
+        "avg_wt": 381,
+        "cwt": 546.35,
+        "per_head": 2081.59,
+        "lo": 540.0,
+        "hi": 560.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 97,
+        "avg_wt": 474,
+        "cwt": 506.66,
+        "per_head": 2404.04,
+        "lo": 486.0,
+        "hi": 540.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 260,
+        "avg_wt": 557,
+        "cwt": 460.41,
+        "per_head": 2564.37,
+        "lo": 440.0,
+        "hi": 482.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 260,
+        "avg_wt": 625,
+        "cwt": 413.38,
+        "per_head": 2581.81,
+        "lo": 370.0,
+        "hi": 432.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 77,
+        "avg_wt": 707,
+        "cwt": 375.29,
+        "per_head": 2653.3,
+        "lo": 364.0,
+        "hi": 386.0,
+        "rows": 1
+       }
+      },
+      "steers|1-2": {
+       "500": {
+        "head": 21,
+        "avg_wt": 581,
+        "cwt": 423.73,
+        "per_head": 2461.87,
+        "lo": 418.0,
+        "hi": 431.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 39,
+        "avg_wt": 633,
+        "cwt": 402.92,
+        "per_head": 2550.48,
+        "lo": 400.0,
+        "hi": 409.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 9,
+        "avg_wt": 351,
+        "cwt": 515.0,
+        "per_head": 1807.65,
+        "lo": 515.0,
+        "hi": 515.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 67,
+        "avg_wt": 465,
+        "cwt": 440.6,
+        "per_head": 2047.56,
+        "lo": 427.5,
+        "hi": 447.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 126,
+        "avg_wt": 560,
+        "cwt": 386.98,
+        "per_head": 2168.68,
+        "lo": 366.0,
+        "hi": 411.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 91,
+        "avg_wt": 655,
+        "cwt": 353.57,
+        "per_head": 2316.54,
+        "lo": 336.0,
+        "hi": 378.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 17,
+        "avg_wt": 749,
+        "cwt": 324.0,
+        "per_head": 2426.76,
+        "lo": 324.0,
+        "hi": 324.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 84,
+        "avg_wt": 851,
+        "cwt": 311.42,
+        "per_head": 2650.49,
+        "lo": 305.0,
+        "hi": 316.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "400": {
+        "head": 28,
+        "avg_wt": 468,
+        "cwt": 411.29,
+        "per_head": 1924.84,
+        "lo": 400.0,
+        "hi": 419.0,
+        "rows": 1
+       },
+       "500": {
+        "head": 5,
+        "avg_wt": 595,
+        "cwt": 355.0,
+        "per_head": 2112.25,
+        "lo": 355.0,
+        "hi": 355.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 241
+    },
     {
      "date": "2026-11-17",
      "receipts": 2500,
@@ -25043,156 +25377,6 @@
       }
      },
      "noted_head": 172
-    },
-    {
-     "date": "2026-11-03",
-     "receipts": 2061,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 7,
-        "avg_wt": 359,
-        "cwt": 457.5,
-        "per_head": 1642.42,
-        "lo": 457.5,
-        "hi": 457.5,
-        "rows": 1
-       },
-       "400": {
-        "head": 139,
-        "avg_wt": 468,
-        "cwt": 516.17,
-        "per_head": 2416.7,
-        "lo": 500.0,
-        "hi": 542.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 333,
-        "avg_wt": 562,
-        "cwt": 440.83,
-        "per_head": 2476.09,
-        "lo": 420.0,
-        "hi": 471.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 266,
-        "avg_wt": 647,
-        "cwt": 392.11,
-        "per_head": 2536.67,
-        "lo": 369.0,
-        "hi": 416.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 13,
-        "avg_wt": 749,
-        "cwt": 355.5,
-        "per_head": 2662.7,
-        "lo": 355.5,
-        "hi": 355.5,
-        "rows": 1
-       }
-      },
-      "steers|1-2": {
-       "400": {
-        "head": 73,
-        "avg_wt": 472,
-        "cwt": 422.1,
-        "per_head": 1993.43,
-        "lo": 417.0,
-        "hi": 435.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 40,
-        "avg_wt": 574,
-        "cwt": 412.77,
-        "per_head": 2369.28,
-        "lo": 401.0,
-        "hi": 442.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 84,
-        "avg_wt": 669,
-        "cwt": 359.55,
-        "per_head": 2404.08,
-        "lo": 355.5,
-        "hi": 381.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 29,
-        "avg_wt": 364,
-        "cwt": 489.0,
-        "per_head": 1779.96,
-        "lo": 489.0,
-        "hi": 489.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 109,
-        "avg_wt": 458,
-        "cwt": 426.39,
-        "per_head": 1951.47,
-        "lo": 400.0,
-        "hi": 448.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 77,
-        "avg_wt": 542,
-        "cwt": 387.13,
-        "per_head": 2097.79,
-        "lo": 360.0,
-        "hi": 392.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 8,
-        "avg_wt": 684,
-        "cwt": 325.0,
-        "per_head": 2223.0,
-        "lo": 325.0,
-        "hi": 325.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 5,
-        "avg_wt": 393,
-        "cwt": 420.0,
-        "per_head": 1650.6,
-        "lo": 420.0,
-        "hi": 420.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 36,
-        "avg_wt": 467,
-        "cwt": 376.0,
-        "per_head": 1756.75,
-        "lo": 362.5,
-        "hi": 397.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 6,
-        "avg_wt": 570,
-        "cwt": 360.0,
-        "per_head": 2052.0,
-        "lo": 360.0,
-        "hi": 360.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 103
     }
    ],
    "slug": "3653",
@@ -25200,7 +25384,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -25213,7 +25397,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -25906,7 +26090,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -26185,7 +26369,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -26619,7 +26803,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -27071,7 +27255,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -27496,7 +27680,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -27867,7 +28051,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -28173,7 +28357,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -28634,7 +28818,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -29113,7 +29297,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -29368,7 +29552,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -29381,12 +29565,12 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
      "date": "2026-11-30",
-     "receipts": 6200,
+     "receipts": 6295,
      "classes": {
       "steers|1": {
        "300": {
@@ -30155,7 +30339,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -30168,7 +30352,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -30834,7 +31018,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -30847,7 +31031,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -31486,7 +31670,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -31803,7 +31987,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -32138,7 +32322,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -32419,7 +32603,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -32763,7 +32947,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -32776,7 +32960,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -33353,7 +33537,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -33366,7 +33550,7 @@
    "status": {
     "ok": false,
     "note": "report 1952 title 'FEEDER CATTLE STEERS - Medium and Large 1 (Per Cwt / Actual Wt) Head Wt Range' does not name this barn",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -33692,7 +33876,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -33938,7 +34122,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -34318,7 +34502,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -34626,7 +34810,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -34637,6 +34821,219 @@
    "lon": -102.21,
    "id": "wildorado-tx",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 2350,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 28,
+        "avg_wt": 368,
+        "cwt": 549.11,
+        "per_head": 2018.36,
+        "lo": 537.5,
+        "hi": 590.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 74,
+        "avg_wt": 466,
+        "cwt": 473.19,
+        "per_head": 2203.17,
+        "lo": 455.0,
+        "hi": 510.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 212,
+        "avg_wt": 574,
+        "cwt": 433.35,
+        "per_head": 2487.71,
+        "lo": 425.5,
+        "hi": 462.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 153,
+        "avg_wt": 609,
+        "cwt": 415.52,
+        "per_head": 2530.52,
+        "lo": 415.0,
+        "hi": 418.5,
+        "rows": 1
+       },
+       "700": {
+        "head": 42,
+        "avg_wt": 780,
+        "cwt": 334.23,
+        "per_head": 2606.99,
+        "lo": 334.0,
+        "hi": 335.0,
+        "rows": 1
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 6,
+        "avg_wt": 317,
+        "cwt": 543.26,
+        "per_head": 1722.13,
+        "lo": 540.0,
+        "hi": 550.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 51,
+        "avg_wt": 437,
+        "cwt": 462.27,
+        "per_head": 2019.39,
+        "lo": 422.5,
+        "hi": 480.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 22,
+        "avg_wt": 579,
+        "cwt": 370.98,
+        "per_head": 2147.97,
+        "lo": 367.5,
+        "hi": 385.0,
+        "rows": 1
+       },
+       "600": {
+        "head": 63,
+        "avg_wt": 673,
+        "cwt": 334.35,
+        "per_head": 2248.75,
+        "lo": 332.0,
+        "hi": 370.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 7,
+        "avg_wt": 786,
+        "cwt": 310.0,
+        "per_head": 2436.6,
+        "lo": 310.0,
+        "hi": 310.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 119,
+        "avg_wt": 831,
+        "cwt": 322.68,
+        "per_head": 2681.79,
+        "lo": 317.0,
+        "hi": 325.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 40,
+        "avg_wt": 345,
+        "cwt": 497.91,
+        "per_head": 1716.56,
+        "lo": 442.5,
+        "hi": 550.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 114,
+        "avg_wt": 471,
+        "cwt": 444.26,
+        "per_head": 2092.21,
+        "lo": 420.0,
+        "hi": 460.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 27,
+        "avg_wt": 576,
+        "cwt": 367.15,
+        "per_head": 2113.57,
+        "lo": 359.0,
+        "hi": 400.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 13,
+        "avg_wt": 620,
+        "cwt": 363.0,
+        "per_head": 2250.6,
+        "lo": 363.0,
+        "hi": 363.0,
+        "rows": 1
+       },
+       "700": {
+        "head": 23,
+        "avg_wt": 762,
+        "cwt": 317.0,
+        "per_head": 2415.54,
+        "lo": 317.0,
+        "hi": 317.0,
+        "rows": 1
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 7,
+        "avg_wt": 347,
+        "cwt": 485.15,
+        "per_head": 1683.47,
+        "lo": 447.5,
+        "hi": 500.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 78,
+        "avg_wt": 458,
+        "cwt": 411.7,
+        "per_head": 1885.58,
+        "lo": 402.0,
+        "hi": 420.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 44,
+        "avg_wt": 552,
+        "cwt": 358.85,
+        "per_head": 1980.37,
+        "lo": 342.5,
+        "hi": 365.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 3,
+        "avg_wt": 627,
+        "cwt": 332.5,
+        "per_head": 2084.78,
+        "lo": 332.5,
+        "hi": 332.5,
+        "rows": 1
+       },
+       "700": {
+        "head": 77,
+        "avg_wt": 751,
+        "cwt": 312.71,
+        "per_head": 2348.45,
+        "lo": 311.0,
+        "hi": 313.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 61,
+        "avg_wt": 862,
+        "cwt": 299.0,
+        "per_head": 2577.38,
+        "lo": 299.0,
+        "hi": 299.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 112
+    },
     {
      "date": "2026-11-17",
      "receipts": 731,
@@ -34786,138 +35183,6 @@
       }
      },
      "noted_head": 60
-    },
-    {
-     "date": "2026-11-10",
-     "receipts": 710,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 6,
-        "avg_wt": 387,
-        "cwt": 522.66,
-        "per_head": 2022.69,
-        "lo": 510.0,
-        "hi": 535.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 33,
-        "avg_wt": 452,
-        "cwt": 485.98,
-        "per_head": 2197.36,
-        "lo": 470.0,
-        "hi": 508.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 27,
-        "avg_wt": 539,
-        "cwt": 423.0,
-        "per_head": 2279.97,
-        "lo": 423.0,
-        "hi": 423.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 6,
-        "avg_wt": 629,
-        "cwt": 370.0,
-        "per_head": 2327.3,
-        "lo": 370.0,
-        "hi": 370.0,
-        "rows": 1
-       },
-       "700": {
-        "head": 12,
-        "avg_wt": 728,
-        "cwt": 333.5,
-        "per_head": 2427.88,
-        "lo": 333.5,
-        "hi": 333.5,
-        "rows": 1
-       }
-      },
-      "steers|1-2": {
-       "400": {
-        "head": 2,
-        "avg_wt": 483,
-        "cwt": 410.0,
-        "per_head": 1980.3,
-        "lo": 410.0,
-        "hi": 410.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 2,
-        "avg_wt": 572,
-        "cwt": 390.0,
-        "per_head": 2230.8,
-        "lo": 390.0,
-        "hi": 390.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 8,
-        "avg_wt": 622,
-        "cwt": 350.0,
-        "per_head": 2177.0,
-        "lo": 350.0,
-        "hi": 350.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 8,
-        "avg_wt": 365,
-        "cwt": 474.57,
-        "per_head": 1732.18,
-        "lo": 470.0,
-        "hi": 480.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 17,
-        "avg_wt": 440,
-        "cwt": 434.59,
-        "per_head": 1911.43,
-        "lo": 427.0,
-        "hi": 455.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 16,
-        "avg_wt": 524,
-        "cwt": 364.8,
-        "per_head": 1911.55,
-        "lo": 355.0,
-        "hi": 372.0,
-        "rows": 1
-       }
-      },
-      "heifers|1-2": {
-       "400": {
-        "head": 4,
-        "avg_wt": 443,
-        "cwt": 380.0,
-        "per_head": 1683.4,
-        "lo": 380.0,
-        "hi": 380.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 12,
-        "avg_wt": 618,
-        "cwt": 330.0,
-        "per_head": 2039.4,
-        "lo": 330.0,
-        "hi": 330.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 242
     }
    ],
    "slug": "3365",
@@ -34925,7 +35190,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -35260,7 +35525,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -35503,7 +35768,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -35605,7 +35870,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -35616,6 +35881,116 @@
    "lon": -108.38,
    "id": "riverton-wy",
    "sales": [
+    {
+     "date": "2026-12-01",
+     "receipts": 930,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 9,
+        "avg_wt": 384,
+        "cwt": 600.0,
+        "per_head": 2304.0,
+        "lo": 600.0,
+        "hi": 600.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 55,
+        "avg_wt": 456,
+        "cwt": 477.51,
+        "per_head": 2176.04,
+        "lo": 457.5,
+        "hi": 505.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 224,
+        "avg_wt": 563,
+        "cwt": 440.61,
+        "per_head": 2480.79,
+        "lo": 415.0,
+        "hi": 475.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 103,
+        "avg_wt": 643,
+        "cwt": 376.91,
+        "per_head": 2423.36,
+        "lo": 362.5,
+        "hi": 393.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 32,
+        "avg_wt": 724,
+        "cwt": 343.12,
+        "per_head": 2484.19,
+        "lo": 328.0,
+        "hi": 360.0,
+        "rows": 1
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 15,
+        "avg_wt": 322,
+        "cwt": 408.75,
+        "per_head": 1316.17,
+        "lo": 400.0,
+        "hi": 420.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 21,
+        "avg_wt": 439,
+        "cwt": 441.96,
+        "per_head": 1939.59,
+        "lo": 427.0,
+        "hi": 452.5,
+        "rows": 2
+       },
+       "500": {
+        "head": 58,
+        "avg_wt": 576,
+        "cwt": 379.55,
+        "per_head": 2186.37,
+        "lo": 375.0,
+        "hi": 391.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 31,
+        "avg_wt": 642,
+        "cwt": 319.63,
+        "per_head": 2050.67,
+        "lo": 312.5,
+        "hi": 327.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 7,
+        "avg_wt": 718,
+        "cwt": 335.0,
+        "per_head": 2405.3,
+        "lo": 335.0,
+        "hi": 335.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 8,
+        "avg_wt": 814,
+        "cwt": 301.0,
+        "per_head": 2450.14,
+        "lo": 301.0,
+        "hi": 301.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 73
+    },
     {
      "date": "2026-11-24",
      "receipts": 1224,
@@ -35709,165 +36084,6 @@
       }
      },
      "noted_head": 131
-    },
-    {
-     "date": "2026-11-17",
-     "receipts": 1609,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 119,
-        "avg_wt": 380,
-        "cwt": 542.08,
-        "per_head": 2058.32,
-        "lo": 512.5,
-        "hi": 570.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 138,
-        "avg_wt": 438,
-        "cwt": 520.74,
-        "per_head": 2283.41,
-        "lo": 500.0,
-        "hi": 533.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 146,
-        "avg_wt": 529,
-        "cwt": 465.34,
-        "per_head": 2459.34,
-        "lo": 390.0,
-        "hi": 499.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 161,
-        "avg_wt": 639,
-        "cwt": 383.87,
-        "per_head": 2454.55,
-        "lo": 361.0,
-        "hi": 398.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 39,
-        "avg_wt": 734,
-        "cwt": 345.74,
-        "per_head": 2537.76,
-        "lo": 312.5,
-        "hi": 364.5,
-        "rows": 2
-       },
-       "800": {
-        "head": 44,
-        "avg_wt": 854,
-        "cwt": 332.83,
-        "per_head": 2842.68,
-        "lo": 319.5,
-        "hi": 339.5,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "400": {
-        "head": 7,
-        "avg_wt": 451,
-        "cwt": 445.0,
-        "per_head": 2006.95,
-        "lo": 445.0,
-        "hi": 445.0,
-        "rows": 1
-       },
-       "500": {
-        "head": 23,
-        "avg_wt": 546,
-        "cwt": 435.43,
-        "per_head": 2377.45,
-        "lo": 433.0,
-        "hi": 440.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 41,
-        "avg_wt": 372,
-        "cwt": 479.81,
-        "per_head": 1783.5,
-        "lo": 476.0,
-        "hi": 500.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 127,
-        "avg_wt": 454,
-        "cwt": 425.88,
-        "per_head": 1932.01,
-        "lo": 402.5,
-        "hi": 452.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 147,
-        "avg_wt": 566,
-        "cwt": 366.01,
-        "per_head": 2070.47,
-        "lo": 350.0,
-        "hi": 398.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 25,
-        "avg_wt": 638,
-        "cwt": 327.68,
-        "per_head": 2089.3,
-        "lo": 315.0,
-        "hi": 337.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 14,
-        "avg_wt": 747,
-        "cwt": 315.01,
-        "per_head": 2353.11,
-        "lo": 309.0,
-        "hi": 320.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 28,
-        "avg_wt": 858,
-        "cwt": 300.31,
-        "per_head": 2576.63,
-        "lo": 288.5,
-        "hi": 315.0,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 10,
-        "avg_wt": 316,
-        "cwt": 442.5,
-        "per_head": 1398.3,
-        "lo": 442.5,
-        "hi": 442.5,
-        "rows": 1
-       },
-       "400": {
-        "head": 8,
-        "avg_wt": 493,
-        "cwt": 400.0,
-        "per_head": 1972.0,
-        "lo": 400.0,
-        "hi": 400.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 41
     }
    ],
    "slug": "2104",
@@ -35875,7 +36091,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -36121,7 +36337,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   }
  ],
@@ -36598,7 +36814,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -36849,7 +37065,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -37101,7 +37317,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -37513,7 +37729,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -37952,7 +38168,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -38400,7 +38616,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -38821,7 +39037,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -39269,7 +39485,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -39499,7 +39715,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -39723,7 +39939,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -40189,7 +40405,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -40455,7 +40671,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -40679,7 +40895,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -40943,7 +41159,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -41263,7 +41479,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -41720,7 +41936,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -41729,7 +41945,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    },
    "sales": [
     {
@@ -42589,7 +42805,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -42638,7 +42854,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43113,7 +43329,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43543,7 +43759,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   }
  ],
@@ -43660,7 +43876,7 @@
    "status": {
     "ok": false,
     "note": "a steers line with no readable price: 'Beef Str 200#-400# – 300-450 LT'",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43747,7 +43963,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43762,7 +43978,7 @@
    "status": {
     "ok": false,
     "note": "not read: the barn has posted no report since 2024-10-15",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43777,7 +43993,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43792,7 +44008,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43879,7 +44095,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43894,7 +44110,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43909,7 +44125,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -43924,7 +44140,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44011,7 +44227,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44098,7 +44314,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44113,7 +44329,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44128,7 +44344,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44143,7 +44359,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44158,7 +44374,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44171,6 +44387,55 @@
    "sale": "Fri; special feeder sales Mon, October to February",
    "site": "https://www.lanesborosalescommission.com/special-feeder-cattle-auction",
    "sales": [
+    {
+     "date": "2026-11-30",
+     "receipts": 1414,
+     "ranges": [
+      {
+       "sex": "heifers",
+       "lo": 300,
+       "hi": 500,
+       "plo": 400.0,
+       "phi": 450.0
+      },
+      {
+       "sex": "heifers",
+       "lo": 500,
+       "hi": 700,
+       "plo": 320.0,
+       "phi": 425.0
+      },
+      {
+       "sex": "heifers",
+       "lo": 700,
+       "hi": 900,
+       "plo": 240.0,
+       "phi": 310.0
+      },
+      {
+       "sex": "steers",
+       "lo": 300,
+       "hi": 500,
+       "plo": 440.0,
+       "phi": 507.5
+      },
+      {
+       "sex": "steers",
+       "lo": 500,
+       "hi": 700,
+       "plo": 365.0,
+       "phi": 456.0
+      },
+      {
+       "sex": "steers",
+       "lo": 700,
+       "hi": 900,
+       "plo": 300.0,
+       "phi": 365.0
+      }
+     ],
+     "source_url": "https://www.lanesborosalescommission.com/special-feeder-cattle-auction"
+    },
     {
      "date": "2026-11-16",
      "receipts": 1046,
@@ -44219,61 +44484,12 @@
       }
      ],
      "source_url": "https://www.lanesborosalescommission.com/special-feeder-cattle-auction"
-    },
-    {
-     "date": "2026-11-02",
-     "receipts": 1154,
-     "ranges": [
-      {
-       "sex": "heifers",
-       "lo": 300,
-       "hi": 500,
-       "plo": 355.0,
-       "phi": 440.0
-      },
-      {
-       "sex": "heifers",
-       "lo": 500,
-       "hi": 700,
-       "plo": 319.0,
-       "phi": 410.0
-      },
-      {
-       "sex": "heifers",
-       "lo": 700,
-       "hi": 900,
-       "plo": 285.0,
-       "phi": 308.0
-      },
-      {
-       "sex": "steers",
-       "lo": 300,
-       "hi": 500,
-       "plo": 400.0,
-       "phi": 485.0
-      },
-      {
-       "sex": "steers",
-       "lo": 500,
-       "hi": 700,
-       "plo": 340.0,
-       "phi": 434.0
-      },
-      {
-       "sex": "steers",
-       "lo": 700,
-       "hi": 900,
-       "plo": 287.5,
-       "phi": 374.5
-      }
-     ],
-     "source_url": "https://www.lanesborosalescommission.com/special-feeder-cattle-auction"
     }
    ],
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44288,7 +44504,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44303,7 +44519,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44318,7 +44534,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   },
   {
@@ -44333,7 +44549,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-01T14:40:16Z"
+    "checked": "2026-12-02T01:54:24Z"
    }
   }
  ]
