@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:05:33 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 13:05:23 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>December lean hogs rose $2.25 Tuesday to $54.98</title>
+      <link>https://agsist.com/daily/2026-12-02</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-02</guid>
+      <pubDate>Wed, 02 Dec 2026 13:04:39 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>December lean hogs settled at $54.98 Tuesday, their best close since Nov. 16. Cattle and feeders firmed too, so livestock carried the day while grains waited on an overnight wheat bounce.
+• Wheat leads grains overnight
+• Hogs lead livestock Tuesday
+Read more: https://agsist.com/daily/2026-12-02</description>
+    </item>
     <item>
       <title>Corn harvest reaches 97%; the five-year average is 99%</title>
       <link>https://agsist.com/daily/2026-12-01</link>
@@ -335,18 +346,6 @@ Read more: https://agsist.com/daily/2026-11-04</description>
 • Corn and beans edge lower
 • Cattle dip, hogs stay low
 Read more: https://agsist.com/daily/2026-11-03</description>
-    </item>
-    <item>
-      <title>Crude drops 4.6% to $99.38; cattle futures fell Friday</title>
-      <link>https://agsist.com/daily/2026-11-02</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-02</guid>
-      <pubDate>Mon, 02 Nov 2026 11:48:00 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Crude fell 4.6% to **$99.38** on hopes for a US-Iran peace deal, which lets the harvest diesel bill ease for now. Cattle already gave back 2.4% Friday, so a feeder buyer is paying less than a week ago.
-• Crude slides on Iran talk
-• Cattle futures fall hard Friday
-• Grains edge up
-Read more: https://agsist.com/daily/2026-11-02</description>
     </item>
   </channel>
 </rss>

@@ -1,6 +1,6 @@
 {
  "schema": "agsist-daily-edge/1",
- "generated": "2026-12-01T12:04:21Z",
+ "generated": "2026-12-02T13:04:12Z",
  "label": "Only on AGSIST",
  "note": "From the elevator boards AGSIST reads.",
  "facts": [
@@ -8,26 +8,26 @@
    "id": "over_futures_corn",
    "crop": "corn",
    "kind": "over_futures",
-   "sentence": "Of 1,733 elevators AGSIST reads with a fresh corn bid on Dec 1, 156 were paying over futures, most of them in Illinois (27).",
-   "key": "156 were paying over futures",
-   "detail": "1,543 under futures, 34 even. Each board against the futures month it names.",
-   "value": 156,
+   "sentence": "Of 1,851 elevators AGSIST reads with a fresh corn bid on Dec 2, 143 were paying over futures, most of them in Colorado (24).",
+   "key": "143 were paying over futures",
+   "detail": "1,677 under futures, 31 even. Each board against the futures month it names.",
+   "value": 143,
    "unit": "elevators bidding over futures",
    "comparison": "basis now on each board's nearest open delivery, boards posted within 36 hours",
-   "n": 1733,
-   "over": 156,
-   "under": 1543,
-   "even": 34,
+   "n": 1851,
+   "over": 143,
+   "under": 1677,
+   "even": 31,
    "states": [
     {
-     "state": "IL",
-     "name": "Illinois",
-     "n": 27
+     "state": "CO",
+     "name": "Colorado",
+     "n": 24
     },
     {
      "state": "IN",
      "name": "Indiana",
-     "n": 25
+     "n": 21
     },
     {
      "state": "KS",
@@ -37,15 +37,15 @@
     {
      "state": "TX",
      "name": "Texas",
-     "n": 16
+     "n": 13
     },
     {
      "state": "NE",
      "name": "Nebraska",
-     "n": 14
+     "n": 11
     }
    ],
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "source": "AGSIST elevator network, live board basis (merged-index.json)",
    "url": "/cash-bids",
    "link_text": "Cash bids near you"
@@ -55,12 +55,12 @@
   {
    "id": "cash_change_corn",
    "why": "sample",
-   "detail": "115 of 1733 boards with a usable bid posted the same delivery month on 2026-11-27 and 2026-11-30, fewer than 50% of the boards matched"
+   "detail": "1424 boards, under 80% of the 5-day median 1805"
   },
   {
    "id": "cash_change_soybeans",
    "why": "sample",
-   "detail": "122 of 1507 boards with a usable bid posted the same delivery month on 2026-11-27 and 2026-11-30, fewer than 50% of the boards matched"
+   "detail": "1212 boards, under 80% of the 5-day median 1569"
   }
  ]
 }
