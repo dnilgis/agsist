@@ -21,10 +21,6 @@
    "to": "/rain/arkansas",
    "since": "2026-11-17"
   },
-  "rain/california/sutter-county.html": {
-   "to": "/rain/california",
-   "since": "2026-11-12"
-  },
   "rain/florida/hendry-county.html": {
    "to": "/rain/florida",
    "since": "2026-11-28"
@@ -37,17 +33,9 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
-  "rain/georgia/candler-county.html": {
-   "to": "/rain/georgia",
-   "since": "2026-12-01"
-  },
   "rain/georgia/murray-county.html": {
    "to": "/rain/georgia",
    "since": "2026-10-14"
-  },
-  "rain/idaho/lincoln-county.html": {
-   "to": "/rain/idaho",
-   "since": "2026-11-30"
   },
   "rain/indiana/orange-county.html": {
    "to": "/rain/indiana",
