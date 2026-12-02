@@ -40,6 +40,20 @@
    "cheese": 1.4444,
    "whey": 0.7191,
    "release": "2026-11-04"
+  },
+  "2026-11": {
+   "class3": 17.75,
+   "class4": 20.93,
+   "class2": 20.88,
+   "butterfat": 1.346,
+   "protein": 3.1882,
+   "nonfat_solids": 1.8073,
+   "other_solids": 0.4987,
+   "butter": 1.3387,
+   "ndm": 2.0649,
+   "cheese": 1.6773,
+   "whey": 0.751,
+   "release": "2026-12-02"
   }
  }
 }
