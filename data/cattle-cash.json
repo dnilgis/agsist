@@ -1,8 +1,8 @@
 {
  "cutout": {
-  "date": "2026-12-01",
-  "choice": 363.52,
-  "select": 349.14,
+  "date": "2026-12-02",
+  "choice": 366.81,
+  "select": 351.44,
   "source": "USDA AMS LM_XB403, National Daily Boxed Beef Cutout, PM",
   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2453"
  },
@@ -10,12 +10,12 @@
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-01T21:50:46Z"
+   "checked": "2026-12-02T21:47:30Z"
   },
   "fed_steer": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-01T21:50:46Z"
+   "checked": "2026-12-02T21:47:30Z"
   }
  },
  "fed_steer": {
@@ -25,5 +25,5 @@
   "source": "USDA AMS LM_CT150, 5 Area Weekly Weighted Average Direct Slaughter Cattle",
   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2477"
  },
- "updated": "2026-12-01T21:50:46Z"
+ "updated": "2026-12-02T21:47:30Z"
 }

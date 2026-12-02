@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>AGSIST Rain Print</title>
+    <link>https://agsist.com/rain-print</link>
+    <description>Rain Print products from AGSIST</description>
+    <item>
+      <g:id>framed12x18</g:id>
+      <g:title>Rain Print, framed: a year of rain on the farm, 13 x 19</g:title>
+      <g:description>A framed print of one year of rain and snow at the weather station nearest your farm, drawn from NOAA daily records. 13 x 19 in, white mat, glass front, oak or black frame, ready to hang. Made to order. Shipping included in the 50 states.</g:description>
+      <g:link>https://agsist.com/rain-print</g:link>
+      <g:image_link>https://agsist.com/img/rain-print/framed-quilt-1200.jpg</g:image_link>
+      <g:additional_image_link>https://agsist.com/img/rain-print/framed-wall-1200.jpg</g:additional_image_link>
+      <g:additional_image_link>https://agsist.com/img/rain-print/birthyear-1984-1200.jpg</g:additional_image_link>
+      <g:price>89.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>AGSIST</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>500044</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>print12x18</g:id>
+      <g:title>Rain Print: a year of rain on the farm, 13 x 19 print</g:title>
+      <g:description>A print of one year of rain and snow at the weather station nearest your farm, drawn from NOAA daily records. Printed on 13 x 19 in paper, unframed, shipped flat. Made to order. Shipping included in the 50 states.</g:description>
+      <g:link>https://agsist.com/rain-print</g:link>
+      <g:image_link>https://agsist.com/img/rain-print/birthyear-1984-1200.jpg</g:image_link>
+      <g:price>45.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>AGSIST</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>500044</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>digital</g:id>
+      <g:title>Rain Print digital file: a year of rain on the farm</g:title>
+      <g:description>The digital file of a Rain Print: one year of rain and snow at the weather station nearest your farm, from NOAA daily records. 12 x 18 in at 300 dpi, PDF, PNG and JPG, sent by email after you OK the proof.</g:description>
+      <g:link>https://agsist.com/rain-print</g:link>
+      <g:image_link>https://agsist.com/img/rain-print/framed-wall-1200.jpg</g:image_link>
+      <g:price>19.00 USD</g:price>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:brand>AGSIST</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+    </item>
+  </channel>
+</rss>
