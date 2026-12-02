@@ -1,0 +1,58 @@
+prf_grid_hosted: 789 shard files from agsist-data in data/prf/g (try 1)
+ADM for crop year 2027
+  https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/2027/2027_ADM_YTD.zip: 2570 MB in 575s, last modified Tue, 01 Dec 2026 19:58:59 GMT
+  offers: 232184
+  counties: 3070  grids: 13414  (Hawaii left out: 240 grids)
+  rate keys: 722380 from 11156445 rows; keys with more than one rate id: 0
+reading the ADM
+  read in 79s: crop year 2027, checks {'price_rows_without_an_offer': 0, 'county_use_practice_with_two_base_values': 0, 'rate_keys': 722380, 'rate_keys_with_two_rates': 0, 'grids_missing_any_rate': 755}
+index history: 2026 to 2026 for 13414 grids; whole history for 0 new ones
+  1000 of 13414 grids, 0 failed, 49s
+  2000 of 13414 grids, 0 failed, 96s
+  3000 of 13414 grids, 0 failed, 142s
+  4000 of 13414 grids, 0 failed, 194s
+  5000 of 13414 grids, 0 failed, 241s
+  6000 of 13414 grids, 0 failed, 287s
+  7000 of 13414 grids, 0 failed, 333s
+  8000 of 13414 grids, 0 failed, 380s
+  9000 of 13414 grids, 0 failed, 426s
+  10000 of 13414 grids, 0 failed, 474s
+  11000 of 13414 grids, 0 failed, 521s
+  12000 of 13414 grids, 0 failed, 568s
+  13000 of 13414 grids, 0 failed, 616s
+nothing changed; meta.json left as it was
+agrees       half dollar in the protection: Barron WI, grid 30152, Haying, non-irrigated, 90%, 3 ac, factor 100, share 100, 2026, split [0,0,0,50,0,50,0,0,0,0,0]
+agrees       half dollar in the premium: Barron WI, grid 30152, Haying, non-irrigated, 90%, 2657 ac, factor 100, share 100, 2026, split [0,0,0,50,0,50,0,0,0,0,0]
+agrees       half dollar in the subsidy: Barron WI, grid 30152, Haying, non-irrigated, 90%, 82 ac, factor 100, share 100, 2026, split [0,0,0,50,0,50,0,0,0,0,0]
+agrees       half dollar in the indemnity: Barron WI, grid 30152, Haying, non-irrigated, 90%, 4 ac, factor 100, share 100, 1996, split [0,0,0,50,0,50,0,0,0,0,0]
+agrees       half dollar in the indemnity, odd dollar: Barron WI, grid 30152, Haying, non-irrigated, 90%, 2 ac, factor 100, share 100, 1957, split [0,0,0,50,0,50,0,0,0,0,0]
+agrees       half dollar in the indemnity, tells the two rules apart: Barron WI, grid 30152, Haying, non-irrigated, 90%, 6 ac, factor 100, share 100, 1957, split [0,0,0,50,0,50,0,0,0,0,0]
+agrees       random 7: Monroe IN, grid 23275, Haying, non-irrigated, transitional organic, 70%, 2045 ac, factor 73, share 100, 1979, split [0,0,0,0,0,57,0,0,43,0,0]
+agrees       random 8: Pike PA, grid 25421, Haying, irrigated, certified organic, 70%, 1556 ac, factor 115, share 100, 1981, split [0,50,0,0,50,0,0,0,0,0,0]
+agrees       random 9: Echols GA, grid 12788, Haying, non-irrigated, certified organic, 90%, 884 ac, factor 99, share 50, 1969, split [0,0,0,0,0,32,0,32,0,36,0]
+agrees       random 10: Clackamas OR, grid 29732, Haying, irrigated, 75%, 341 ac, factor 78, share 33, 1999, split [23,0,0,0,0,27,0,22,0,0,28]
+agrees       random 11: Martin NC, grid 19113, Haying, irrigated, 90%, 1530 ac, factor 117, share 33, 1984, split [0,0,0,36,0,0,0,0,40,0,24]
+agrees       random 12: Johnson IA, grid 25955, Haying, irrigated, transitional organic, 80%, 2702 ac, factor 136, share 33, 1962, split [0,0,0,40,0,0,37,0,0,0,23]
+agrees       random 13: Sequatchie TN, grid 18480, Haying, irrigated, certified organic, 90%, 1251 ac, factor 124, share 100, 2008, split [0,0,58,0,0,0,42,0,0,0,0]
+agrees       random 14: Noxubee MS, grid 15466, Haying, non-irrigated, certified organic, 70%, 1759 ac, factor 112, share 100, 2005, split [25,0,0,28,0,0,0,25,0,0,22]
+
+asked 14, reached 14, agreed 14, differ 0
+facts.json written 102729 bytes
+prf.html already current
+49 state pages written to prf/
+3070 county views (6.0 MB, largest 4 KB) and forwards (2.2 MB) written to prf/<state>/; 0 stale removed, 0 pointers written; sitemap-prf.xml 49 URLs
+alt: PRF insurance: what grid 30454 in Barron County, Wisconsin would have paid each year from 1951 to 2025, with the premium as a dashed line. Sign-up deadline Dec 1, 2026.
+wrote /home/runner/work/agsist/agsist/img/og/prf.jpg 101603 bytes
+published size 658.1 MB (warn 850, fail 900, Pages limit 1024), measured from the working tree
+  folder               published  budget     tree
+  data                  179.5 MB     300 190.7 MB
+  arc-plc               146.1 MB     150 146.1 MB
+  farmland-atlas        133.2 MB     150 133.2 MB
+  rain                   57.0 MB      62  57.0 MB
+  cash-bids              56.4 MB      60  56.4 MB
+  img                    20.8 MB      25  20.8 MB
+  land-sales             16.7 MB      25  16.7 MB
+  daily                  11.3 MB      30  11.3 MB
+  prf                    10.5 MB      75  10.5 MB
+  (root files)            8.1 MB           8.2 MB
+tree total 669.9 MB; left out of the artifact (NOT_READER_FACING): 11.8 MB; headroom to the 900 MB stop: 241.9 MB
