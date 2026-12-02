@@ -80,8 +80,8 @@
     .lo .srcs li{font-size:.86rem}
     .lo .jump{font-size:.92rem;margin:0 0 1rem}
     .lo-t td.num,.lo-t th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .lo-rates{columns:2;column-gap:1.2rem}
-    .lo-rates table{break-inside:avoid}
+    .lo-rates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 1.2rem;align-items:start}
+    .lo-rates table{margin-top:0}
     .hc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:.8rem .9rem .9rem;margin:0 0 1rem}
     .lo .hc h2{margin:0 0 .5rem;font-size:1.1rem}
     .hc-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:.45rem;align-items:center;margin:0 0 .45rem}
@@ -101,8 +101,8 @@
     .hc.on .hc-nojs{display:none}
     .lo ol.steps{padding-left:1.3rem;margin:0 0 1rem}
     .lo ol.steps li{margin:0 0 .5rem}
-    @media(max-width:560px){.lo-rates{columns:1}}
-    @media(max-width:480px){.lo-answer{padding-left:12px;padding-right:12px}.lo-t th,.lo-t td{padding:.45rem .4rem}.hc{padding:.7rem .6rem .8rem}.hc-row{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr) 40px;gap:.3rem}.hc select,.hc input{font-size:16px;padding:.3rem .3rem}.hc .hc-out{font-size:.9rem}}
+    @media(max-width:560px){.lo-rates{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:480px){.lo-answer{padding-left:12px;padding-right:12px}.lo-t th,.lo-t td{padding:.45rem .4rem}.hc{padding:.7rem .6rem .8rem}.hc-row{grid-template-columns:minmax(0,1.3fr) minmax(0,.75fr) minmax(0,1.15fr) 36px;gap:.3rem}.hc select,.hc input{font-size:16px;padding:.3rem .3rem}.hc .hc-out{font-size:.88rem}}
     @media print{#site-header,#site-footer,.skip,.breadcrumb,[data-signup-ask]{display:none!important}html,body,main{background:#fff!important;color:#000!important}.lo p,.lo li,.lo b{color:#000!important}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Harvest Fuel Relief 2026: Rates, Sign-Up and What USDA Has Said", "description": "Harvest Fuel Relief rates are out: corn $11.70 an acre, soybeans $7.47, wheat $5.31. All 20 rates, a per-acre calculator, how to sign up. Dec 2, 2026.", "author": {"@id":"https://agsist.com/#organization"}, "publisher": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}, "datePublished": "2026-11-13", "dateModified": "2026-12-02", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://agsist.com/harvest-fuel-relief"}}</script>
@@ -147,7 +147,7 @@
       <section class="hc" id="calc" aria-labelledby="calc-h">
         <h2 id="calc-h">What it pays on your acres</h2>
         <p class="hc-nojs">Multiply the rate for each crop in the table below by your 2026 planted acres of that crop, then add the crops up.</p>
-        <div class="hc-row hc-head hc-js" aria-hidden="true"><span>Crop</span><span style="text-align:right">2026 planted acres</span><span style="text-align:right">Before limits</span><span></span></div>
+        <div class="hc-row hc-head hc-js" aria-hidden="true"><span>Crop</span><span style="text-align:right">2026 acres</span><span style="text-align:right">Before limits</span><span></span></div>
         <div id="hc-rows" class="hc-js"></div>
         <button type="button" class="hc-add hc-js" id="hc-add">Add a crop</button>
         <div class="hc-total hc-js" aria-live="polite"><span>Total before limits</span><b id="hc-total">$0.00</b></div>
@@ -393,7 +393,7 @@
     var i=++n,r=document.createElement('div');r.className='hc-row';
     var ls=document.createElement('label');ls.htmlFor='hc-c'+i;ls.textContent='Crop';
     var s=document.createElement('select');s.id='hc-c'+i;
-    rates.forEach(function(x){var o=document.createElement('option');o.value=x[1];o.textContent=x[0]+' ($'+x[1]+')';if(x[0]===crop)o.selected=true;s.appendChild(o);});
+    rates.forEach(function(x){var o=document.createElement('option');o.value=x[1];o.textContent=x[0];if(x[0]===crop)o.selected=true;s.appendChild(o);});
     var la=document.createElement('label');la.htmlFor='hc-a'+i;la.textContent='2026 planted acres';
     var a=document.createElement('input');a.id='hc-a'+i;a.type='text';a.inputMode='decimal';a.autocomplete='off';a.placeholder='Acres';
     var out=document.createElement('span');out.className='hc-out';out.textContent='$0.00';
@@ -405,7 +405,7 @@
   }
   row('Corn');row('Soybeans');
   add.onclick=function(){var used=[].map.call(list.querySelectorAll('select'),function(s){return s.options[s.selectedIndex].text;});
-    var next=rates.filter(function(x){return used.indexOf(x[0]+' ($'+x[1]+')')<0;})[0];row(next?next[0]:rates[0][0]).querySelector('select').focus();sum();};
+    var next=rates.filter(function(x){return used.indexOf(x[0])<0;})[0];row(next?next[0]:rates[0][0]).querySelector('select').focus();sum();};
   box.classList.add('on');sum();
 })();
 </script>
