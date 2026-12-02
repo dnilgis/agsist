@@ -1,4 +1,4 @@
-/* components/home-signup.js: the home page's one email ask, a slim bar (Dec 2, 2026, Sig picked the one-line bar).
+/* components/home-signup.js: the home page's one email ask, a slim one-line bar (Dec 2, 2026).
    Same form, route and list as the town page box (components/cb-signup.js): AGSIST Daily with the saved ZIP,
    POST /subscribe through window.AgsistSignup.subscribe. Source "home-local" with a saved place (the words name the
    town, or the ZIP when no town is saved); "home-plain" without one (the words ask for the top local bid).
@@ -7,7 +7,7 @@
    taken out while the bar shows: one ask on the page. A reader already subscribed gets no bar, and the old ask
    keeps its own rule for that case. No address goes to analytics.
    Phone (520 px and under): the bar sits right above the Farmland sales card, inside the jobs, so it is not far down
-   the page. Wider: under the first dashboard row, where the slot is. */
+   the page. Wider: under the first dashboard row, right after the sitewide sponsor line's slot, which keeps its place under the jobs. */
 (function () {
   'use strict';
   var slot = document.getElementById('hsu');

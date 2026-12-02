@@ -2628,13 +2628,13 @@ html[data-look="bands"] .sec-head,html[data-look="bands"] .m-fold:not(.m-fold--c
 .job-near .pk-panel{padding:12px 0 14px}
 /* Nov 13: one style for every home section title: body font, sentence case, plain text colour, no family colour */
 html[data-theme][data-look] body #main :is(.sec-title,.m-fold>summary.m-fold-sum>span,.wr-k){color:var(--text)!important;font-family:var(--font-body)!important;text-transform:none!important;letter-spacing:0!important}
-/* Dec 2, 2026 (Sig): the top bid tiles and the forecast tile hold a fixed height, so a late, failed or empty read
+/* Dec 2, 2026: the top bid tiles and the forecast tile hold a fixed height, so a late, failed or empty read
    (or a long elevator name or an old-bid line) never moves the page. The elevator name stays on one line with an
    ellipsis; the tiles clip rather than grow. The failed and empty words sit inside the same box. */
 html.has-zip .hb-bid .hb-name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.has-zip .job-near .hb-bid{overflow:hidden}
 html.has-zip .job-near #hb-wx{box-sizing:border-box;height:7.6rem;overflow:hidden}
-/* Dec 2, 2026 (Sig picked the slim bar): the home page's one email ask (components/home-signup.js). A row 44 px tall
+/* Dec 2, 2026: the home page's one email ask (components/home-signup.js). A row 44 px tall
    under words that hold their lines; the slot holds the whole height from first paint, by width and by wording
    (local: the town or ZIP is named, plain: no place). Phone: it sits above the Farmland sales card. */
 .hsu-slot{--n:1;min-height:calc(var(--n)*1.265625rem + 76px)}
@@ -2645,10 +2645,10 @@ html.has-zip .job-near #hb-wx{box-sizing:border-box;height:7.6rem;overflow:hidde
 .hsu-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--n);overflow:hidden;min-height:calc(var(--n)*1.265625rem);margin-bottom:6px;font-size:.9375rem;line-height:1.35}
 .hsu-s{color:var(--text-dim)}
 .hsu-r{display:flex;gap:8px;align-items:stretch}
-.hsu-e{flex:1 1 auto;min-width:0;box-sizing:border-box;min-height:44px;padding:.5rem .7rem;font:inherit;font-size:1rem;color:var(--text);background:var(--surface,#fff);border:1px solid var(--border-2,var(--border));border-radius:var(--r-md,6px)}
+.hsu-e{flex:1 1 auto;min-width:0;box-sizing:border-box;min-height:44px;padding:.5rem .7rem;font:inherit;font-size:1rem;color:var(--text);background:var(--surface,#fff);border:1px solid var(--border-2,var(--border));border-radius:var(--r-md,4px)}
 .hsu-e::placeholder{color:var(--text-dim);opacity:1}
 .hsu-e:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
-.hsu-b{flex:none;min-height:44px;padding:.5rem .9rem;font:inherit;font-size:.9375rem;font-weight:700;color:#0a0c0d;background:var(--gold-fill,var(--gold));border:0;border-radius:var(--r-md,6px);cursor:pointer;white-space:nowrap}
+.hsu-b{flex:none;min-height:44px;padding:.5rem .9rem;font:inherit;font-size:.9375rem;font-weight:700;color:#0a0c0d;background:var(--gold-fill,var(--gold));border:0;border-radius:var(--r-md,4px);cursor:pointer;white-space:nowrap}
 .hsu-b:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .hsu-b[disabled]{opacity:.75;cursor:default}
 .hsu-m{font-size:.875rem;line-height:1.4;color:var(--red)}
