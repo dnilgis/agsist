@@ -21,10 +21,6 @@
    "to": "/rain/arkansas",
    "since": "2026-11-17"
   },
-  "rain/florida/hendry-county.html": {
-   "to": "/rain/florida",
-   "since": "2026-11-28"
-  },
   "rain/florida/okeechobee-county.html": {
    "to": "/rain/florida",
    "since": "2026-11-14"
@@ -77,10 +73,6 @@
    "to": "/rain/mississippi",
    "since": "2026-10-14"
   },
-  "rain/mississippi/grenada-county.html": {
-   "to": "/rain/mississippi",
-   "since": "2026-11-01"
-  },
   "rain/mississippi/pontotoc-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-11-30"
@@ -116,18 +108,6 @@
   "rain/nevada/churchill-county.html": {
    "to": "/rain/nevada",
    "since": "2026-11-28"
-  },
-  "rain/north-carolina/bertie-county.html": {
-   "to": "/rain/north-carolina",
-   "since": "2026-12-01"
-  },
-  "rain/north-carolina/stanly-county.html": {
-   "to": "/rain/north-carolina",
-   "since": "2026-11-12"
-  },
-  "rain/north-dakota/divide-county.html": {
-   "to": "/rain/north-dakota",
-   "since": "2026-11-30"
   },
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
