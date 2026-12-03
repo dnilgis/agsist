@@ -207,7 +207,7 @@ function swhy(c,f){
   var S=SIDE.sales; if(!S.ok) return S.why; var st=sst(c);
   if(!st) return S.d.listed&&S.d.listed[c.state]?'sales here are listed on the land sales pages, not yet counted on this map':'no public sale records here yet';
   var r=srow(f); if(!r) return 'no recorded sale in the window ('+swin(st)+')';
-  if(sn(r)>0) return sbare(sn(r))+': '+SFEW+' (it takes '+smin()+')';
+  if(sn(r)>0) return sbare(sn(r))+': '+SFEW+' (a middle price takes '+smin()+')';
   return scount(r[5])+' in the window, none of bare farm land of '+S.d.min_acres+' acres or more at '+sppa()+' or more an acre';
 }
 // fills for a county with no figure: grey where no state record is read, dots where the state is read and the
@@ -236,7 +236,7 @@ function sCard(L,c,f){
     else h+='<div class="fa-cc-v dim">'+esc(n>0?SFEW.charAt(0).toUpperCase()+SFEW.slice(1):'No bare farm land sale to price')+'</div>';
     var ls=[];
     if(m!=null) ls.push((L.key==='sales_med'?'Median of ':'Median '+money(m)+' an acre, from ')+sbare(n));
-    else if(n>0) ls.push(sbare(n)+': '+SFEW+' (it takes '+smin()+')');
+    else if(n>0) ls.push(sbare(n)+'; a middle price takes '+smin()+' or more');
     else ls.push('None of bare farm land, '+SIDE.sales.d.min_acres+' acres or more at '+sppa()+' or more an acre');
     if(n>0&&r[3]) ls.push((n===1?'Sold ':'Sales from ')+srange(r[3],r[4],mo));
     ls.push(scount(r[5])+' recorded in all, '+swin(st)+(mo?' (sale months)':''));
