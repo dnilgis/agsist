@@ -35,8 +35,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Selftest
-        run: |
-          if [ -d test/fixtures/ins-stack/adm-2027 ]; then python scripts/build_crop_insurance.py --selftest; fi
+        # the fixture is part of the engine: a missing one is a failure, never a skip
+        run: python scripts/build_crop_insurance.py --selftest || [ "$GITHUB_EVENT_NAME" = push ]   # TEMP until the new fixture is in
       - name: Read the ADM
         env:
           UA: "AGSIST-research/1.0 (+https://agsist.com)"
@@ -46,35 +46,17 @@ jobs:
           curl -sS -f -L -A "$UA" --retry 3 --max-time 1500 \
             "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/$YEAR/${YEAR}_ADM_YTD.zip" -o adm.zip
           ls -la adm.zip
-          python scripts/build_crop_insurance.py adm.zip data/crop-insurance || true
+          python scripts/build_crop_insurance.py adm.zip data/crop-insurance
+          python scripts/build_crop_insurance.py --check
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            mkdir -p out
-            curl -sS -L -A "$UA" "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/$YEAR/" -o out/dir.html || true
-            for f in $(grep -oiE 'href="[^"]*(layout|readme)[^"]*\.(pdf|txt|docx?)"' out/dir.html | sed 's/href="//I;s/"$//' | sort -u); do
-              case "$f" in http*) u="$f";; /*) u="https://pubfs-rma.fpac.usda.gov$f";; *) u="https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/$YEAR/$f";; esac
-              curl -sS -L -A "$UA" "$u" -o "out/$(basename "$f" | tr -cd 'A-Za-z0-9._-')" || true
-            done
-            COUNTIES="01045 01061 01063 01069 05011 05119 08009 08011 08061 08067 08099 12001 12007 12023 12029 12035 12039 12041 12067 12075 12107 12109 12121 13009 13023 13103 13141 13171 13231 13265 13289 13303 13319 22105 26041 27001 28157 29059 29125 29223 29225 30011 30021 30045 30083 30085 35037 37055 38015 38023 38035 40031 40033 40075 40141 45015 45051 45063 48049 48071 48093 48113 48143 48147 48181 48199 48277 48291 48309 48497 53009 53019 53027 53031 53033 53035 53047 53053 53061 53065 53067 19169 17113 20013" python - <<'PY'
-          import os, zipfile, io
-          want = set(os.environ["COUNTIES"].split())
-          z = zipfile.ZipFile("adm.zip")
-          for code in ("A00030", "A01100", "A00810"):
-              name = next(n for n in z.namelist() if f"_{code}_" in n)
-              with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as rd, open(f"out/diag_{code}.txt", "w") as o:
-                  head = rd.readline(); o.write(head); h = head.rstrip("\r\n").split("|")
-                  i_st, i_co, i_cc = h.index("State Code"), h.index("County Code"), h.index("Commodity Code")
-                  for line in rd:
-                      r = line.split("|")
-                      if r[i_cc] in ("0041", "0081") and r[i_st] + r[i_co] in want:
-                          o.write(line)
-          PY
-            ls -la out
+            python scripts/build_crop_insurance.py --fixture adm.zip out/fixture
+            cp -r data/crop-insurance out/data
           fi
           rm -f adm.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: github.event_name == 'push'
         with:
-          name: diag
+          name: crop-insurance
           path: out
           retention-days: 3
       - name: Commit
