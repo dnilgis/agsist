@@ -99,6 +99,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
     <a href="#elevators" data-tab="elevators">Elevators</a>
     <a href="#haymow" data-tab="haymow">Haymow</a>
     <a href="#gifts" data-tab="gifts">Gift cards</a>
+    <a href="#bidreports" data-tab="bidreports">Bid reports</a>
   </nav>
 
   <div id="desk"><p id="loading">Reading...</p></div>
@@ -160,7 +161,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
   /* ---------- the tabs: ONE LIST. A tab is its id, its label (the bar above says the same) and
      the page that holds it; Overview is this page's own cards. ---------- */
   var TABS = [['overview', 'Overview', null], ['today', 'Today list', '/desk/today.html'], ['elevators', 'Elevators', '/desk/elevators.html'],
-    ['haymow', 'Haymow', '/desk/haymow.html'], ['gifts', 'Gift cards', '/desk/gifts.html']];
+    ['haymow', 'Haymow', '/desk/haymow.html'], ['gifts', 'Gift cards', '/desk/gifts.html'], ['bidreports', 'Bid reports', '/desk/bid-reports.html']];
   var PAGE = {};
   TABS.forEach(function (t) { PAGE[t[0]] = t[2]; });
   var FRAMES = {};
@@ -626,6 +627,12 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
     h += '<h3>Listing requests</h3><p>' + partOr(D, 'requests', function (q) {
       return (q.pending ? '<span class="red">' + num(q.pending) + ' waiting</span>' : 'None waiting') + ' (' + num(q.created) + ' made, ' + num(q.dismissed) + ' dismissed). <a href="#elevators/requests">Open the requests</a>';
     }) + '</p>' + src('Subs worker, list-your-elevator requests', wAt(D));
+    /* worker v5.76: an older worker has no bid_reports part; say nothing rather than a false zero */
+    if (D.worker && D.worker.ok && D.worker.d && D.worker.d.bid_reports) {
+      h += '<h3>Bid reports from farmers</h3><p>' + partOr(D, 'bid_reports', function (q) {
+        return (q.pending ? '<span class="red">' + num(q.pending) + ' waiting</span>' : 'None waiting') + ' (' + num(q.live) + ' showing now, ' + num(q.new_24h) + ' sent in 24 h). <a href="#bidreports">Open the bid reports</a>';
+      }) + '</p>' + src('Subs worker, bids farmers report', wAt(D));
+    }
     return h;
   }
 

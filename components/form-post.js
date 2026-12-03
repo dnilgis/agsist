@@ -51,15 +51,17 @@
     try { return LIVE_HOSTS[String(window.location.hostname).toLowerCase()] === 1; } catch (e) { return false; }
   }
   var FALLBACK = { 403: 1, 404: 1, 405: 1 };
-  // kinds with a customer list (rain-print-business: the towns box, names and addresses); see WORKER_ONLY above
-  var WORKER_ONLY = { 'rain-print-business': 1 };
+  // kinds with a customer list (rain-print-business: the towns box, names and addresses); see WORKER_ONLY above.
+  // bid-report (worker v5.76, Dec 3, 2026): a bid a farmer reports waits for the owner's approval on the desk,
+  // which only the worker holds; a copy by email would be a report nobody can approve, so it never goes there.
+  var WORKER_ONLY = { 'rain-print-business': 1, 'bid-report': 1 };
 
   // A worker that takes the post but never answers would leave the button on
   // "Sending..." for good (2026-10-14): after 12 seconds the post is given up
   // and goes to Formspree like any other worker failure.
   var TIMEOUT_MS = 12000;
 
-  var OUTBOX_LABEL = { 'rain-print-business': 'your Rain Print business quote request' };
+  var OUTBOX_LABEL = { 'rain-print-business': 'your Rain Print business quote request', 'bid-report': 'your bid report' };
   function workerBody(kind, data) {
     var body = { kind: kind };
     Object.keys(data || {}).forEach(function (k) { body[k] = data[k]; });
