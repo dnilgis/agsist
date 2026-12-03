@@ -16,6 +16,13 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-03-atlas-sales-five",
+   "date": "2026-12-03",
+   "title": "Atlas sale prices need 5 sales",
+   "line": "Farmland Atlas sales map: a county shows a median price only with 5 or more bare farmland sales of 20+ acres. Fewer show the count, with no middle price.",
+   "link": "/farmland-atlas#l=sales_med"
+  },
+  {
    "id": "2026-12-03-basis-own-record",
    "date": "2026-12-03",
    "title": "Today's basis against the elevator's own record",
