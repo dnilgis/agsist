@@ -1,0 +1,28 @@
+{
+ "about": "Land brokers whose listings AGSIST shows, with the permission each gave. Each new broker gives its own permission first. Facts only (place, acres, price, price an acre, status, the dates AGSIST saw them) with a link back to every listing; no photos or descriptions. Not for sale or licensing.",
+ "brokers": [
+  {
+   "id": "llp",
+   "name": "Lee, Lee & Puckitt Associates, Inc.",
+   "short": "LLP Ranch & Land",
+   "website": "https://www.llpranchland.com",
+   "home": "Bronte, Texas",
+   "founded": 1962,
+   "states": [
+    "TX",
+    "NM"
+   ],
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-02",
+    "how": "phone call with the broker",
+    "scope": "current listings as a Farms for sale layer on the Farmland Atlas: facts and a link back, no photos or descriptions"
+   },
+   "robots": {
+    "checked": "2026-12-02",
+    "listings_allowed": true,
+    "note": "everything allowed except /admin/"
+   }
+  }
+ ]
+}
