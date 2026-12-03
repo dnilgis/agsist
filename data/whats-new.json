@@ -2,11 +2,32 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-03-arc-plc-answer-first",
+   "date": "2026-12-03",
+   "title": "ARC or PLC: the answer first, then share or print it",
+   "line": "ARC or PLC county pages now open with the pick for each crop, the expected dollars and the signup date, then Print sheet, Save as PDF, Text, Email and Copy link.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-02-arc-plc-sheet-button",
    "date": "2026-12-02",
    "title": "Counter sheet button on ARC or PLC county pages",
    "line": "Each ARC or PLC county page now has a Counter sheet for the FSA office button right under the crop answers. Print it or save it as a PDF.",
    "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-02-farms-for-sale",
+   "date": "2026-12-02",
+   "title": "Farms for sale on the Farmland Atlas",
+   "line": "A Farms for sale button under the Atlas map shows Texas listings from LLP Ranch & Land by county, each linking to the broker's own listing.",
+   "link": "/farmland-atlas"
+  },
+  {
+   "id": "2026-12-02-home-fixes",
+   "date": "2026-12-02",
+   "title": "Home page: steadier tiles, sale dates, one signup bar",
+   "line": "The home page holds its bid and weather tiles still, says when the farm sale was recorded and how old it is, and has one slim email bar.",
+   "link": "/"
   },
   {
    "id": "2026-12-01-arc-plc-plain-words",

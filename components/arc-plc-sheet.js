@@ -25,7 +25,7 @@
   var c = q('c').replace(/^\/+|\/+$/g, '').toLowerCase(), parts = c.split('/');
   var sslug = parts[0] || '', cslug = parts[1] || '', st = C.states[sslug];
   if (!st || !/^[a-z0-9-]+$/.test(cslug)) {
-    say('<p>Pick a county first. <a href="/arc-plc">Find your county</a>, then tap <b>Counter sheet for the FSA office</b> on its page.</p>');
+    say('<p>Pick a county first. <a href="/arc-plc">Find your county</a>, then tap <b>Print sheet</b> on its page.</p>');
     return;
   }
   var page = '/arc-plc/' + sslug + '/' + cslug, url = SITE + page;

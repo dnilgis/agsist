@@ -83,6 +83,28 @@
 .ap-tp{display:inline-block;font-size:var(--fs-sm);color:var(--text-dim);padding:.05rem .45rem;border:1px solid var(--border-2);border-radius:var(--r-sm)}
 .ap-tp b{color:var(--text)}
 .ap-tcap{position:relative;margin:.3rem 0 0!important}
+/* the lean top (Dec 2, 2026): the pick per crop, big; one dollars line; the signup line; the share and print row */
+.ap-pk{padding:.6rem 0 .65rem;border-top:1px solid var(--border)}
+.ap-pk:first-child{border-top:0;padding-top:.15rem}
+.ap-pk1{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;margin:0!important;line-height:1.15}
+.ap-pkc{font-size:var(--fs-lg);font-weight:700;color:var(--text)}
+.ap-pkb{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--text);line-height:1.1}
+.ap-pk2{margin:.3rem 0 0!important;font-size:var(--fs-md);color:var(--text);font-variant-numeric:tabular-nums}
+.ap-simple .ap-top .ap-deadline{margin:.5rem 0 0;padding:.55rem .75rem;border-left:3px solid var(--brand);background:var(--surface);font-size:var(--fs-md)}
+.ap-share{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 .2rem}
+.ap-share .btn{min-height:44px;min-width:44px;padding:0 .95rem;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:1 1 auto}
+.ap-share .btn:not(.btn-primary){background:transparent;color:var(--text);border-color:var(--border-2)}
+.ap-share [data-ap-sh=copy]{min-width:8.5em}
+.ap-share p{flex:1 1 100%;margin:.1rem 0 0!important;color:var(--text-dim)}
+@media (min-width:620px){.ap-share .btn{flex:0 0 auto}}
+.ap-pkl{font-size:1.45rem}
+.ap-quick .ap-share{margin:.7rem 0 0}
+.ap-why summary{flex-wrap:wrap;gap:.1rem .6rem}
+.ap-why summary .ap-small{font-weight:400;color:var(--text-dim)}
+.ap-wh{margin:.5rem 0 .1rem!important;font-size:var(--fs-sm);font-weight:700;color:var(--text-dim)}
+.ap-why .ap-tl{margin:.2rem 0 .6rem}
+.ap-why .ap-d10{margin:.3rem 0 .6rem;padding-left:1.1rem}
+.ap-why .ap-tcap{margin:.2rem 0 .7rem!important}
 /* a term's note on hover, tap or focus, across the caption's width so it never runs off a phone */
 .ap-g{border-bottom:1px dotted currentColor;cursor:help}
 .ap-g:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
