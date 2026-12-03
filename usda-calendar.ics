@@ -654,17 +654,18 @@ URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-11-arc-plc-2026-signup-deadline@agsist.com
-DTSTAMP:20261027T120000Z
-DTSTART;VALUE=DATE:20261211
+DTSTAMP:20261203T120000Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20261218
 SUMMARY:2026 ARC/PLC signup deadline (FSA)
-DESCRIPTION:Last day to sign 2026 ARC or PLC at your FSA office. Changing y
- our election is optional\, but every farm needs a signed 2026 enrollment c
- ontract. Miss Dec 11 and the farm keeps its 2025 choice but gets no 2026 p
- ayment.\nCompare ARC and PLC for your county: https://agsist.com/arc-plc\n
- Source: https://www.fsa.usda.gov/news-events/news/09-15-2026/usda-announce
- s-2026-2027-enrollment-key-price-revenue-safety-net\nWhat the market price
- d in: https://agsist.com/usda-calendar. Free morning Daily: https://agsist
- .com/daily?utm_source=ics
+DESCRIPTION:Last day to sign 2026 ARC or PLC at your FSA office (USDA exten
+ ded it to Dec 18). Changing your election is optional\, but every farm nee
+ ds a signed 2026 enrollment contract. Miss Dec 18 and the farm keeps its 2
+ 025 choice but gets no 2026 payment.\nCompare ARC and PLC for your county:
+  https://agsist.com/arc-plc\nSource: https://www.fsa.usda.gov/news-events/
+ news/09-15-2026/usda-announces-2026-2027-enrollment-key-price-revenue-safe
+ ty-net\nWhat the market priced in: https://agsist.com/usda-calendar. Free 
+ morning Daily: https://agsist.com/daily?utm_source=ics
 URL:https://agsist.com/arc-plc
 END:VEVENT
 BEGIN:VEVENT
