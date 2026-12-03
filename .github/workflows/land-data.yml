@@ -218,7 +218,7 @@ jobs:
       - name: Maryland sales only
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'md' }}
         timeout-minutes: 20
-        run: python3 scripts/dev/quiet.py transfers-md -- python scripts/fetch_land_sales.py MD || echo "::warning::Maryland sales were not written"
+        run: python3 scripts/dev/quiet.py transfers-md -- python scripts/fetch_land_sales.py MD || echo "::warning::Maryland sales were not written; data/land/checked.json marks the failed read and the Maryland pages say so"
       - name: New Jersey deeds only
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'nj' }}
         timeout-minutes: 45
