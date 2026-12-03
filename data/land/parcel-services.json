@@ -1,59 +1,8 @@
 {
  "about": "Free public government parcel services Field Scout reads at the moment a reader picks a field. Nothing here is a copy of the parcels; each entry is where to ask. scripts/probe_land_services.py checks every entry (fields, a test query, and that the service lets a web page read it) and sets verified and checked_utc. A county or state entry is used only when verified is true; Wisconsin's statewide map is builtin, tried even before the first check, and the page says so when it does not answer.",
- "checked_utc": "2026-11-05T02:59:54Z",
+ "checked_utc": "2026-12-03T10:09:30Z",
  "statewide": {
   "WI": [
-   {
-    "id": "wi-dnr",
-    "verified": true,
-    "name": "Wisconsin statewide parcels (DNR copy of the State Cartographer's map)",
-    "by": "Wisconsin Department of Natural Resources",
-    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0",
-    "about": "https://www.sco.wisc.edu/parcels/data/",
-    "fields": {
-     "pid": [
-      "PARCELID",
-      "TAXPARCELID"
-     ],
-     "owner": [
-      "OWNERNME1",
-      "OWNERNME2"
-     ],
-     "mail": [
-      "PSTLADRESS"
-     ],
-     "site": [
-      "SITEADRESS"
-     ],
-     "land": [
-      "LNDVALUE"
-     ],
-     "imp": [
-      "IMPVALUE"
-     ],
-     "total": [
-      "CNTASSDVALUE"
-     ],
-     "cls": [
-      "PROPCLASS"
-     ],
-     "deed_acres": [
-      "DEEDACRES"
-     ],
-     "gis_acres": [
-      "GISACRES"
-     ],
-     "assd_acres": [
-      "ASSDACRES"
-     ]
-    },
-    "found": "candidate",
-    "notes": [
-     "ok"
-    ],
-    "checked_utc": "2026-11-05T02:59:54Z",
-    "builtin": true
-   },
    {
     "id": "wi-sco",
     "builtin": true,
@@ -122,13 +71,64 @@
      "ok"
     ],
     "data_last_edit": "2026-06-30",
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
+   },
+   {
+    "id": "wi-dnr",
+    "verified": false,
+    "name": "Wisconsin statewide parcels (DNR copy of the State Cartographer's map)",
+    "by": "Wisconsin Department of Natural Resources",
+    "url": "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer/0",
+    "about": "https://www.sco.wisc.edu/parcels/data/",
+    "fields": {
+     "pid": [
+      "PARCELID",
+      "TAXPARCELID"
+     ],
+     "owner": [
+      "OWNERNME1",
+      "OWNERNME2"
+     ],
+     "mail": [
+      "PSTLADRESS"
+     ],
+     "site": [
+      "SITEADRESS"
+     ],
+     "land": [
+      "LNDVALUE"
+     ],
+     "imp": [
+      "IMPVALUE"
+     ],
+     "total": [
+      "CNTASSDVALUE"
+     ],
+     "cls": [
+      "PROPCLASS"
+     ],
+     "deed_acres": [
+      "DEEDACRES"
+     ],
+     "gis_acres": [
+      "GISACRES"
+     ],
+     "assd_acres": [
+      "ASSDACRES"
+     ]
+    },
+    "found": "candidate",
+    "notes": [
+     "metadata did not answer: <urlopen error timed out>"
+    ],
+    "checked_utc": "2026-12-03T10:09:30Z",
+    "builtin": true
    },
    {
     "id": "wi-sco-v11",
     "builtin": true,
     "verified": false,
-    "checked_utc": "2026-11-05T02:59:54Z",
+    "checked_utc": "2026-12-03T10:09:30Z",
     "name": "Wisconsin Statewide Parcel Map (V11, 2025)",
     "by": "Wisconsin Department of Administration and the State Cartographer's Office (V11)",
     "url": "https://services3.arcgis.com/n6uYoouQZW75n5WI/ArcGIS/rest/services/Wisconsin_Statewide_Parcels/FeatureServer/0",
@@ -197,7 +197,7 @@
     "id": "wi-ltsb",
     "builtin": true,
     "verified": false,
-    "checked_utc": "2026-11-05T02:59:54Z",
+    "checked_utc": "2026-12-03T10:09:30Z",
     "name": "Wisconsin Statewide Parcel Map (Legislative Technology Services Bureau copy)",
     "by": "Wisconsin Legislative Technology Services Bureau, same V11 parcels",
     "url": "https://mapservices.legis.wisconsin.gov/arcgis/rest/services/WLIP/Parcels/FeatureServer/0",
@@ -259,7 +259,7 @@
      ]
     },
     "notes": [
-     "metadata did not answer: Remote end closed connection without response"
+     "metadata did not answer: <urlopen error timed out>"
     ]
    }
   ],
@@ -393,74 +393,19 @@
     "notes": [
      "owners in 1 of 87 counties"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    },
    {
     "id": "mn-open",
-    "verified": true,
+    "verified": false,
     "name": "Minnesota parcels, compiled from the counties that share (MnGeo)",
     "by": "Minnesota IT Services, Minnesota Geospatial Information Office",
     "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1",
     "about": "https://gisdata.mn.gov/dataset/plan-parcels-open",
-    "fields": {
-     "pid": [
-      "county_pin",
-      "state_pin"
-     ],
-     "owner": [
-      "owner_name"
-     ],
-     "land": [
-      "emv_land"
-     ],
-     "imp": [
-      "emv_bldg"
-     ],
-     "total": [
-      "emv_total"
-     ],
-     "cls": [
-      "useclass1",
-      "useclass2",
-      "useclass3",
-      "useclass4"
-     ]
-    },
+    "fields": {},
     "found": "candidate",
     "partial": true,
-    "covers": [
-     "27001",
-     "27005",
-     "27017",
-     "27021",
-     "27023",
-     "27025",
-     "27031",
-     "27035",
-     "27037",
-     "27041",
-     "27053",
-     "27059",
-     "27063",
-     "27071",
-     "27073",
-     "27075",
-     "27083",
-     "27097",
-     "27099",
-     "27101",
-     "27111",
-     "27117",
-     "27119",
-     "27123",
-     "27137",
-     "27147",
-     "27149",
-     "27157",
-     "27163",
-     "27169",
-     "27171"
-    ],
+    "covers": [],
     "no_owner_counties": [
      "27003",
      "27007",
@@ -520,9 +465,12 @@
      "27173"
     ],
     "notes": [
-     "owners in 31 of 87 counties"
+     "no pid field (wanted ['county_pin', 'state_pin'])",
+     "no owner field (wanted ['owner_name'])",
+     "named fields not in the layer: county_pin, emv_bldg, emv_land, emv_total, owner_name, state_pin, useclass1, useclass2, useclass3, useclass4",
+     "test parcel has a blank owner (the publisher may withhold owners)"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ]
  },
@@ -571,7 +519,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27059": [
@@ -607,7 +555,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27111": [
@@ -636,7 +584,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27117": [
@@ -675,7 +623,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27123": [
@@ -713,7 +661,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27145": [
@@ -751,7 +699,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27149": [
@@ -781,7 +729,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27155": [
@@ -814,7 +762,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27173": [
@@ -850,7 +798,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19013": [
@@ -884,7 +832,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19155": [
@@ -922,7 +870,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "17093": [
@@ -964,7 +912,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "17143": [
@@ -993,11 +941,11 @@
      ]
     },
     "found": "arcgis-search",
-    "data_last_edit": "2026-10-31",
+    "data_last_edit": "2026-11-14",
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "17043": [
@@ -1023,7 +971,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "17089": [
@@ -1059,7 +1007,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27027": [
@@ -1100,7 +1048,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27131": [
@@ -1139,7 +1087,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "17097": [
@@ -1159,11 +1107,11 @@
      ]
     },
     "found": "arcgis-search",
-    "data_last_edit": "2026-11-02",
+    "data_last_edit": "2026-11-29",
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19163": [
@@ -1210,11 +1158,11 @@
      ]
     },
     "found": "candidate",
-    "data_last_edit": "2026-10-23",
+    "data_last_edit": "2026-11-14",
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "17201": [
@@ -1252,7 +1200,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T02:59:54Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "27113": [
@@ -1282,7 +1230,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:11:26Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19019": [
@@ -1319,7 +1267,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:12:10Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19031": [
@@ -1350,7 +1298,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:12:19Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19097": [
@@ -1380,7 +1328,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:13:56Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19129": [
@@ -1411,7 +1359,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:15:53Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "19169": [
@@ -1444,7 +1392,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:16:18Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "31109": [
@@ -1474,7 +1422,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:27:45Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "31153": [
@@ -1510,7 +1458,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:28:26Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "18141": [
@@ -1542,7 +1490,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:36:46Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "18177": [
@@ -1567,7 +1515,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:37:38Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "39049": [
@@ -1598,7 +1546,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:38:34Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "39055": [
@@ -1628,7 +1576,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:38:40Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "39089": [
@@ -1668,7 +1616,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:39:14Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "39151": [
@@ -1706,7 +1654,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:40:10Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "39153": [
@@ -1739,7 +1687,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:40:16Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "39159": [
@@ -1771,7 +1719,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:40:29Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ],
   "26055": [
@@ -1804,7 +1752,7 @@
     "notes": [
      "ok"
     ],
-    "checked_utc": "2026-11-05T03:50:55Z"
+    "checked_utc": "2026-12-03T10:09:30Z"
    }
   ]
  },
@@ -1900,7 +1848,7 @@
     "url": "https://dnrmaps.wi.gov/arcgis/rest/services/DW_Map_Dynamic/EN_County_Tax_Parcels_WTM_Ext_Dynamic_L16/MapServer",
     "about": "https://www.sco.wisc.edu/parcels/data/",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "in the registry"
      ]
@@ -1915,7 +1863,7 @@
     "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer",
     "about": "https://gisdata.mn.gov/dataset/plan-parcels-open",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "in the registry"
      ]
@@ -1927,7 +1875,7 @@
     "by": "Polk County, Iowa",
     "url": "https://gis4.polkcountyiowa.gov/server/rest/services/Public/Polk_County_Parcels/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "no polygon layer answered: service did not answer: HTTP Error 403: Forbidden"
      ]
@@ -1939,9 +1887,9 @@
     "by": "Marshall County, Iowa",
     "url": "https://gis.marshallcountyia.gov/arcgis/rest/services/WebParcels/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
-      "no polygon layer answered: service did not answer: <urlopen error timed out>"
+      "https://gis.marshallcountyia.gov/arcgis/rest/services/WebParcels/MapServer/0: test query at 42.0358,-92.9608 returned no parcel"
      ]
     }
    },
@@ -1951,7 +1899,7 @@
     "by": "Linn County, Iowa GIS",
     "url": "https://gis.linncountyiowa.gov/ags/rest/services/RealEstate/mapLandRecords/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "no polygon layer answered: service error: {'code': 404, 'message': 'Service not found', 'details': []}; layers: "
      ]
@@ -1963,9 +1911,9 @@
     "by": "Scott County, Iowa GIS",
     "url": "https://services.arcgis.com/ovln19YRWV44nBqV/ArcGIS/rest/services/Cadastral/FeatureServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
-      "https://services.arcgis.com/ovln19YRWV44nBqV/ArcGIS/rest/services/Cadastral/FeatureServer/3: ok"
+      "in the registry"
      ]
     }
    },
@@ -1975,7 +1923,7 @@
     "by": "McLean County, Illinois GIS",
     "url": "https://gis.mcleancountyil.gov/arcgis/rest/services/BnZ/Parcels/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://gis.mcleancountyil.gov/arcgis/rest/services/BnZ/Parcels/MapServer/0: no parcel number and owner fields by name (fields: OBJECTID, PIN, DEED_AC, COMPUTED_AC, ADDED, CHANGED, RETIRED, PAST, INITIALS, CONDOMAX, DATA_SOURCE, GlobalID, Shape, Shape.STArea(), Shape.STLength())"
      ]
@@ -1987,7 +1935,7 @@
     "by": "DuPage County, Illinois GIS",
     "url": "https://gis.dupageco.org/arcgis/rest/services/DuPage_County_IL/ParcelsWithRealEstateCC/MapServer/0",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "in the registry"
      ]
@@ -1999,7 +1947,7 @@
     "by": "Lake County, Illinois",
     "url": "https://maps.lakecountyil.gov/arcgis/rest/services/CCAO/TaxParcelViewerPro/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://maps.lakecountyil.gov/arcgis/rest/services/CCAO/TaxParcelViewerPro/MapServer/9: no parcel number and owner fields by name (fields: OBJECTID, TownshipNumber, RangeNumber, Shape, PAGE, Shape.STArea(), Shape.STLength())"
      ]
@@ -2011,7 +1959,7 @@
     "by": "LaSalle County, Illinois",
     "url": "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://gis.lasallecounty.org/arcgis/rest/services/TaxParcels/MapServer/1: no Access-Control-Allow-Origin for agsist.com; a browser page cannot read it"
      ]
@@ -2023,7 +1971,7 @@
     "by": "Kane County, Illinois",
     "url": "https://gistech.countyofkane.org/arcgis/rest/services/KanePINList/MapServer/0",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "in the registry"
      ]
@@ -2035,9 +1983,9 @@
     "by": "Cook County, Illinois",
     "url": "https://gis12.cookcountyil.gov/traditional/rest/services/CookViewer3Parcels/MapServer/0",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
-      "https://gis12.cookcountyil.gov/traditional/rest/services/CookViewer3Parcels/MapServer/0: no parcel number and owner fields by name (fields: OBJECTID, Shape, GlobalID, PARID, TAXYR, CUR, STATUS, CITYNAME, STATECODE, UNITDESC, UNITNO, LOC2, ZIP1, ZIP2, TAXDIST, XCOORD, YCOORD, USER1, DEACTIVAT, PIN10, street_address, township_number, township_name, latitude, longitude, PIN14_dash, Shape.STArea(), Shape.STLength(), city_state_zip, PIN14, find_my_dist_link, class_info_display, assessor_link, current_procname, current_value_desc, LANDSF, CURRENTVALUE_TOTAL, CURRENTVALUE_LAND, CURRENTVALUE_BLDG, CURRENTVALUE_HIE_TOT, hist_assessval_link, BLDGSQFT, bldg_const_desc, oblique_link, historical_photo_link, clerk_prop_records_link, property_portal_link, hist_sf_mf_imp_chars_link, BCLASS, major_class_description, class_description, BCONST, NBHD, BLDGAGE, created_date, last_edited_date, XMin, XMax, YMin, YMax)"
+      "metadata did not answer: HTTP Error 500: Internal Server Error"
      ]
     }
    },
@@ -2047,9 +1995,9 @@
     "by": "City of Rockford, Illinois",
     "url": "https://rockgis.rockfordil.gov/arcgissvr/rest/services/Parcel_Ownership/MapServer",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
-      "https://rockgis.rockfordil.gov/arcgissvr/rest/services/Parcel_Ownership/MapServer/0: ok"
+      "in the registry"
      ]
     }
    },
@@ -2063,9 +2011,9 @@
     "about": "https://gisdata.mn.gov/dataset/us-mn-state-metrogis-plan-regonal-parcels-2024",
     "terms": "MetroGIS regional parcels: owner and taxpayer names exist for many but not all of the seven counties (dataset metadata); license on the gisdata.mn.gov page, not read yet",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
-      "https://arcgis.metc.state.mn.us/data1/rest/services/parcels/Parcels/FeatureServer/2: owners in 1 of 87 counties"
+      "in the registry"
      ]
     }
    },
@@ -2077,7 +2025,7 @@
     "about": "https://public.gis.olmstedcounty.gov/arcgis/rest/services/Parcels_Addressing/MapServer",
     "terms": "terms not read yet; the probe checks only that it is public, free and lets a web page read it",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://public.gis.olmstedcounty.gov/arcgis/rest/services/Assessor_LandUse_Classification/MapServer/0: no parcel number and owner fields by name (fields: OBJECTID, Classification, created_user, created_date, last_edited_user, last_edited_date, GlobalID, Shape, Shape.STArea(), Shape.STLength())"
      ]
@@ -2091,7 +2039,7 @@
     "about": "https://gis.co.sherburne.mn.us/arcgis/rest/services/Basemap_Tile/MapServer/23",
     "terms": "terms not read yet; the probe checks only that it is public, free and lets a web page read it",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://gis.co.sherburne.mn.us/arcgis/rest/services/ParcelAssessmentSchedule_Pt/MapServer/0: no parcel number and owner fields by name (fields: OBJECTID, Shape, PARCEL, INTERVAL, ADDRESS, YEAR)"
      ]
@@ -2105,7 +2053,7 @@
     "about": "https://publicmaps.co.goodhue.mn.us/arcgis/rest/services/GCUGGIS/PI_Labels/MapServer/1/iteminfo",
     "terms": "terms not read yet; the probe checks only that it is public, free and lets a web page read it",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://publicmaps.co.goodhue.mn.us/arcgis/rest/services/GCUGGIS/PI_Labels/MapServer/0: no parcel number and owner fields by name (fields: OBJECTID, PIN, PIN_TEXT, C0RNGPIN, C0DISTCD, C0NAME1P, C0NAME2P, C0ENTDTW, C0ENTDSC, C0ACRES, C0ADRLN1P, C0ADRLN2P, C0ADRLN3P, C0HSENO1, C0STRNM, C0STRTP, C0STRDIR, C0CITY, C0ZIP, C0SECTN, C0TWNSHP, C0RANGE, C0LOT, C0BLOCK, C0PLATCD, C0PLATDS, FULLSTREET, LEGAL, C0SALEDT, C0SALPRC, FULLURL, TAX_URL, Name, PlatNo, Color, PLAT_URL, Shape_Leng, Shape, Shape_Length, Shape_Area, TaxLink)"
      ]
@@ -2119,7 +2067,7 @@
     "about": "https://gis.co.hubbard.mn.us/arcgis/rest/services/OpenData/TaxParcels/MapServer",
     "terms": "terms not read yet; the probe checks only that it is public, free and lets a web page read it (the directory showed a login link; the probe says if it is open)",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "no polygon layer answered: service error: {'code': 499, 'message': 'Token Required', 'details': []}; layers: "
      ]
@@ -2133,7 +2081,7 @@
     "about": "https://gisdata.mn.gov/dataset/us-mn-co-itasca-plan-parcels",
     "terms": "license on the gisdata.mn.gov dataset page, not read yet",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_co_itasca/plan_parcels/FeatureServer/0: no parcel number and owner fields by name (fields: objectid, polycode, parentpin, acres, twp_city, plat_nbr, prcl_nbr, tax_dist_name, mp_nbr, hstd_choice, taxp_nbr, tao_name, addr_1, addr_2, addr_3, addr_4, section, township, range, udi_fraction, descrip, desc0001, lake_nbr, lake_name, class_code, hstd_code, land_est, building, emv, house_nbr, addr_10001, school_district, Shape__Area, Shape__Length)"
      ]
@@ -2147,7 +2095,7 @@
     "about": "https://gis.minnehahacounty.gov/minnemap/rest/services/Parcels/MapServer/info/iteminfo",
     "terms": "terms not read yet; the probe checks only that it is public, free and lets a web page read it",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "no polygon layer answered: service did not answer: <urlopen error timed out>"
      ]
@@ -2161,7 +2109,7 @@
     "about": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/ParcelsPublic/FeatureServer/info/iteminfo",
     "terms": "item license: 'For use in public applications' (search snippet of the item info; read the item before relying)",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://gis.miottawa.org/arcgis/rest/services/HostedServices/ParcelsPublic/FeatureServer/0: no parcel number and owner fields by name (fields: OBJECTID, ParentPIN, IsCondo, CondoPIN, FinalPIN, FinalPackedPIN, CondoName, CondoUnit, OwnerName, AddressNumber, AddressDir, StreetName, PropertyAddress, PropertyCity, PropertyState, PropertyZip, MailingAddress, MailingCity, MailingState, MailingZip, SchoolDistrict, PropertyClass, GovernmentUnit, LegalDesc, AssessedValue, SEVValue, CappedValue, TaxableValue, StatedArea, Shape__Area, Shape__Length, StreetSuffix, UnitOrApt, SchoolDistrictDescription, PropertyClassDescription, GovernmentUnitDescription, PrincipalResidenceExemption, Acreage, BSA_UID)"
      ]
@@ -2175,9 +2123,9 @@
     "about": "https://gis.kentcountymi.gov/agisprod/rest/services/Open_Data_Kent_Co_Parcels/FeatureServer",
     "terms": "county open data service; terms not read yet; the probe checks only that it is public, free and lets a web page read it",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
-      "no polygon layer answered: service error: {'code': 500, 'message': None, 'details': []}; layers: "
+      "no polygon layer answered: service did not answer: HTTP Error 500: Internal Server Error"
      ]
     }
    },
@@ -2191,7 +2139,7 @@
     "about": "https://www.kansasgis.org/",
     "terms": "terms not read yet; the probe checks only that it is public, free and lets a web page read it",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://services.kgs.ku.edu/arcgis/rest/services/ORKA/KS_ORKA_Extras/MapServer/7: no parcel number and owner fields by name (fields: OBJECTID, ID, SUBNAME, CODE, SHAPE, SHAPE_Length, SHAPE_Area)"
      ]
@@ -2206,7 +2154,7 @@
     "about": "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_2024/FeatureServer/info/iteminfo",
     "terms": "IndianaMap public data; the statewide layer may carry no owner field, in which case the probe says so and it is not used",
     "last": {
-     "checked_utc": "2026-11-05T02:59:54Z",
+     "checked_utc": "2026-12-03T10:09:30Z",
      "notes": [
       "https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_2024/FeatureServer/0: no parcel number and owner fields by name (fields: objectid, state_parcel_id, parcel_id, prop_add, prop_city, prop_state, prop_zip, local_id, nguid, source_featureid, source_originator, loaddate, county_fips, county_id, dlgf_prop_address, dlgf_prop_address_city, dlgf_prop_address_zip, dlgf_prop_class_code, esri_zip, esri_poname, latitude, longitude, valid_tax_code, cnty_tax_dist_cd, tax_county, tax_township, tax_city, tax_school, tax_library, tax_special, SHAPE__Length, SHAPE__Area)"
      ]
@@ -2322,7 +2270,7 @@
   },
   "MN": {
    "parcels_statewide_verified": true,
-   "parcels_counties_verified": 37,
+   "parcels_counties_verified": 13,
    "of": 87
   },
   "IA": {
