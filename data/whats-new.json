@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-03-arc-plc-dec-18",
+   "date": "2026-12-03",
+   "title": "ARC/PLC: 2026 signup now closes Dec 18",
+   "line": "USDA extended the 2026 ARC/PLC signup to Friday, Dec 18 (USDA Farm Service Agency, Dec 2, 2026). The pages, calendar and reminder email now say Dec 18.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-03-arc-plc-answer-first",
    "date": "2026-12-03",
    "title": "ARC or PLC: the answer first, then share or print it",
