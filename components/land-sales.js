@@ -21,7 +21,7 @@
 (function () {
   'use strict';
   if (window.AgLandSales) { window.AgLandSales.scan(); return; }
-  var STATES = { IL: 'illinois', WI: 'wisconsin', IN: 'indiana', VT: 'vermont', NJ: 'new-jersey', FL: 'florida' };
+  var STATES = { IL: 'illinois', WI: 'wisconsin', IN: 'indiana', VT: 'vermont', NJ: 'new-jersey', FL: 'florida', MD: 'maryland' };
   var NAMES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia',
     HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts',
     MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico',
@@ -258,14 +258,18 @@
     var flag = o.flag === 1 ? 'Unusual price: above the county’s usual' : o.flag === -1 ? 'Unusual price: below the county’s usual' : '';
     if (o.cu) flag = (flag ? flag + '; ' : '') + 'Enrolled in current use';   /* Vermont: current use enrollment, a fact per sale */
     var dm = f.dates === 'month' || MONTH[f.st];
-    var when = o.when ? (dm ? mon(o.when) : MON[+o.when.slice(5, 7) - 1] + ' ' + (+o.when.slice(8, 10)) + ', ' + o.when.slice(0, 4) + (o.recorded ? '' : '*')) : '';
+    var when0 = o.when ? (dm ? mon(o.when) : MON[+o.when.slice(5, 7) - 1] + ' ' + (+o.when.slice(8, 10)) + ', ' + o.when.slice(0, 4)) : '';
+    var when = when0 && !dm && !o.recorded ? when0 + '*' : when0;
     var dls = o.ri !== undefined ? ' data-ls="' + esc(JSON.stringify(DCOLS.map(function (k) { return k === 'cu' ? (o.cu ? 1 : 0) : o[k] == null ? null : o[k]; }))) + '"' : '';
     return '<tr data-k="' + esc(o.kind) + '"' + dls + '><td>' + esc(when) + '</td><td>' + esc((o.place ? o.place + ', ' : '') + f.county + ' County, ' + f.st) + '</td>'
       + '<td class="n">' + esc(acresCell(o.acres)) + '</td><td class="n">' + esc(money(o.price)) + '</td><td class="n">' + esc(o.ppa != null ? money(o.ppa) : '') + '</td>'
-      + '<td>' + esc((f.kinds && f.kinds[o.kind]) || '') + '</td><td>' + esc([flag, o.kind === 'a' && o.au ? tractWords(o.au) : ''].filter(Boolean).join('; ')) + '</td>'
+      + '<td>' + esc((f.kinds && f.kinds[o.kind]) || '') + '</td><td>' + esc([flag, o.kind === 'a' && o.au ? tractWords(o.au) : '', srcNote(f.st, when0)].filter(Boolean).join('; ')) + '</td>'
       /* a state whose file names no one (Florida, New Jersey: names null): no button that would load nothing */
       + (NONAMES ? '' : '<td>' + (f.names && o.kind !== 'a' ? '<button type="button" class="ls-nm" data-ls-id="' + esc(o.id) + '" data-ls-f="' + esc(f.names) + '">Show buyer and seller</button>' : '') + '</td>') + '</tr>';
   }
+  /* a sale's source named in words in its note (Maryland, Dec 3, 2026: build_land_sales.SRC_TEXT); never a link (Oct 29) */
+  var SRCT = { MD: 'Maryland SDAT (Maryland Open Data)' };
+  function srcNote(st, w) { return SRCT[st] && w ? SRCT[st] + ', transfer date ' + w : ''; }
   function listRows(f) { var C = f.cols && f.cols.length ? f.cols : LIST_COLS; return (f.s || []).map(function (a) { var o = {}; for (var i = 0; i < C.length; i++) o[C[i]] = a[i]; if (f.lx && f.lx[o.id]) o.lx = f.lx[o.id]; if (f.au && f.au[o.id]) { o.au = f.au[o.id]; if (o.au[1]) AUURL[o.id] = o.au[1]; } return o; }); }
   function fullList(box) {
     if (box.getAttribute('data-ls-done')) return;
@@ -341,7 +345,12 @@
     /* Florida: the Department of Revenue sale data file; month of sale, no recording date, no transfer tax line */
     FL: { form: 'deed', doc: 'Clerk instrument or book and page', deed: 'Sale month', rec: null, place: 'Town',
       pid: 'Parcel number', price: 'Sale price on the Florida sale data file.',
-      cls: { '4': 'Agricultural land', '6': 'Timberland', '7': 'Improved (buildings)' }, bldg: 1, tax: null, extra: [], month: 1 }
+      cls: { '4': 'Agricultural land', '6': 'Timberland', '7': 'Improved (buildings)' }, bldg: 1, tax: null, extra: [], month: 1 },
+    /* Maryland (Dec 3, 2026): the state's real property open data, a parcel's latest sale. No account number, town, legal or
+       name is kept (doc and pid are a hash, so neither is shown), and no link to the state's record (Oct 29). */
+    MD: { form: 'record', doc: null, deed: 'Transfer date', rec: null, recNote: 'Maryland\u2019s file carries the transfer date, not a recording date.', place: null,
+      pid: null, price: 'Consideration on the Maryland SDAT real property record.', legal: 'left out',
+      cls: { '4': 'Agricultural land use', '7': 'Improved at the sale (a house or buildings)' }, bldg: 1, tax: null, taxNote: 'Not in Maryland\u2019s open data file.', extra: [] }
   };
   /* the sale-kind words the fetcher writes after the deed type (scripts/fetch_land_sales.py il_flags, in_flags, wi_flags,
      vt_table, nj_table), in plain sentences */
@@ -466,7 +475,7 @@
     var tillN = 'No state on this site records tillable acres; a soil and crop map of the parcel is the way to judge it.';
     out.push(grp('Sale', [
       T.month ? null : [T.rec ? T.rec : 'Recorded', T.rec ? (s.recorded ? esc(dd) : fromRec('rec', function (v) { return esc(day(v)); })) : miss(NOT_REC),
-        T.rec ? null : 'Indiana’s form carries the sale date, not a recording date.'],
+        T.rec ? null : T.recNote || 'Indiana’s form carries the sale date, not a recording date.'],
       [T.deed, fromRec('date', function (v) { return esc(T.month ? mon(String(v).slice(0, 10)) : day(String(v).slice(0, 10))); }), T.month ? 'Florida’s sale data file gives the month of each sale, not the day.' : null],
       ['Price', s.price != null ? esc(money(s.price)) : miss(NOT_REC), T.price + (g > 1 ? ' ' + g + ' deeds of this parcel within 31 days, counted as one sale at their total price; the record below is the first deed.' : '')],
       ['Price per acre', s.ppa != null ? esc(money(s.ppa)) : miss('not figured'), s.ppa != null ? 'Price over total acres, buildings and all.' : 'The acres are not stated for sure, so no price per acre.'],
@@ -478,8 +487,8 @@
       st === 'WI' ? ['Rights the seller keeps', fromRec('rr', function (v) { return esc(RR[v] || RR.other); })] : null,
       st === 'VT' ? ['Financing', fromRec('fin', function (v) { return esc(v); })] : null,
       st === 'IL' ? ['Personal property in the price', fromRec('pp', function (v) { return +v > 0 ? esc(money(+v)) + ' (taken out of the net price above)' : 'None'; })] : null,
-      [T.doc, fromRec('doc', function (v) { return esc(v); })],
-      FL ? null : [T.tax || 'Transfer tax', !T.tax ? miss(NOT_REC) : wait || gone || (rv('exempt') ? 'Exemption claimed' : 'No exemption claimed'), !T.tax ? 'Indiana’s form carries no transfer tax.' : null],
+      T.doc ? [T.doc, fromRec('doc', function (v) { return esc(v); })] : null,
+      FL ? null : [T.tax || 'Transfer tax', !T.tax ? miss(NOT_REC) : wait || gone || (rv('exempt') ? 'Exemption claimed' : 'No exemption claimed'), !T.tax ? T.taxNote || 'Indiana’s form carries no transfer tax.' : null],
       FL ? ['Market sale', 'Yes, by the rule this site uses', 'The county property appraiser marked it qualified (code 01 or 02), with a price, acres and the whole interest. Taken from public records, not confirmed with the buyer or seller.']
         : ['Market sale', 'Yes, by the rule this site uses', 'A price, acres stated or several parcels, the whole interest and a normal deed: no gift, family or related-party sale, quit claim, court, foreclosure, trade or partition deed, and no tax exemption. Taken from public transfer records, not confirmed with the buyer or seller.']
     ]));
@@ -516,11 +525,11 @@
       : esc(leg));
     var stk = rv('str');
     out.push(grp('Where', [
-      [T.place, s.place ? esc(s.place) : wait || gone || (r && f && f.munis && r.muni != null && f.munis[String(r.muni)] ? esc(f.munis[String(r.muni)][0]) : miss(NOT_REC))],
+      T.place === null ? null : [T.place, s.place ? esc(s.place) : wait || gone || (r && f && f.munis && r.muni != null && f.munis[String(r.muni)] ? esc(f.munis[String(r.muni)][0]) : miss(NOT_REC))],
       ['County', esc(s.county + ' County, ' + st)],
       ['Section, township, range', wait || gone || (stk ? esc(strWords(stk)) : miss(leg ? 'not readable from the legal description' : NOT_REC))],
-      ['Legal description', legHtml, leg && leg.length >= 138 ? 'Our copy keeps the first 140 characters.' : null],
-      [T.pid, fromRec('pid', function (v) { return esc(v); }), rv('np') > 1 ? 'The first parcel; the ' + T.form + ' lists ' + rv('np') + '.' : null],
+      ['Legal description', T.legal ? miss(T.legal) : legHtml, leg && leg.length >= 138 ? 'Our copy keeps the first 140 characters.' : null],
+      T.pid ? [T.pid, fromRec('pid', function (v) { return esc(v); }), rv('np') > 1 ? 'The first parcel; the ' + T.form + ' lists ' + rv('np') + '.' : null] : null,
       ['Street address', miss('left out'), 'An address can point at someone’s home, so it is not shown.']
     ]));
     /* how it compares */
@@ -542,7 +551,7 @@
   }
   var SRC = { IL: 'Illinois Department of Revenue, MyDec transfer declarations', IN: 'Indiana sales disclosure forms', WI: 'Wisconsin Department of Revenue, transfer returns',
     VT: 'Vermont property transfer tax returns', NJ: 'New Jersey deed abstracts (SR-1A) and the 2026 assessment list',
-    FL: 'Florida Department of Revenue, sale data files and the assessment roll' };
+    FL: 'Florida Department of Revenue, sale data files and the assessment roll', MD: 'Maryland SDAT via Maryland Open Data, public domain' };
   function useW(v) { return String(v).replace(/^\d+\.\s*/, ''); }
   function FLAG_BLDG(r) { return r && (/(^|[\s,;/])(1|2|3|7)($|[\s,;/])/.test(String(r.cls || '')) || /(^|; )with buildings(;|$)/.test(String(r.conv || ''))); }
   function strWords(k) {
