@@ -17,6 +17,10 @@ if(cp)cp.addEventListener('click',function(){
   else window.prompt('Copy this link',u);
   try{gaEvent('atlas_county_share',{fips:rec.fips});}catch(e){}
 });
+var cs=document.getElementById('c-sale');
+if(cs&&rec.fips){var go=function(){var s=document.createElement('script');s.src='/components/atlas-listings.js?v=2';
+  s.onload=function(){window.AtlasListings.county(cs,rec.fips);};document.head.appendChild(s);};
+  if(document.readyState==='complete')setTimeout(go,0);else window.addEventListener('load',go);}
 try{gaEvent('atlas_county_page',{fips:rec.fips});}catch(e){}
 [].forEach.call(document.querySelectorAll('a[data-share]'),function(a){a.addEventListener('click',function(){
   if(a.getAttribute('data-share')==='text'){var m=document.querySelector('meta[property="og:image:alt"]'),c=document.querySelector('link[rel=canonical]');
