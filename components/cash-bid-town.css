@@ -18,6 +18,9 @@ table.cbt-t{width:100%;border-collapse:collapse;font-size:.88rem}
 .cbt-t td{padding:6px 6px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top}
 .cbt-t td.n,.cbt-t th.n{text-align:right;white-space:nowrap}
 .cbt-t td.n{font-family:'JetBrains Mono',monospace}
+/* "basis last changed Nov 24" wraps (Dec 3, 2026): kept on one line it widened the Basis column past a phone's card and
+   pushed the basis itself out of view. The builder marks it cbt-since; older pages: the note after the contract line. */
+.cbt-t td.n .cbt-since,.cbt-t td.n .mut+br+.mut{white-space:normal}
 .cbt-t .mut,.cbt-mut{color:var(--text-dim);font-size:.78rem}
 .cbt-note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:12px 15px;font-size:.86rem;line-height:1.65;color:var(--text-muted);margin:16px 0}
 .cbt-note b{color:var(--text)}
