@@ -1,0 +1,28 @@
+/* Bids farmers report (components/bid-report.js; the town-page builder links it). Bump ?v= on any change.
+   .brp-rep is the muted block of approved reports under an elevator: plainly not the elevator's own board. */
+.brp{margin:8px 0 0}
+.brp-open{font:inherit;font-size:.88rem;min-height:44px;padding:0 .2rem;background:none;border:0;color:var(--gold);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.brp-form{margin:8px 0 4px;padding:12px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface2,var(--surface))}
+.brp-form .brp-head{margin:0 0 6px;font-weight:600;color:var(--text)}
+.brp-row{margin:8px 0}
+.brp-two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.brp-two[hidden],.brp-row[hidden]{display:none}
+.brp-form label{display:block;font-size:.85rem;font-weight:600;margin:0 0 3px;color:var(--text)}
+.brp-form input,.brp-form select{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:44px;padding:.3rem .5rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);color:var(--text)}
+.brp-what{border:0;margin:8px 0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+.brp-what legend{font-size:.85rem;font-weight:600;padding:0;margin:0 0 3px;color:var(--text)}
+.brp-what label{display:flex;align-items:center;gap:6px;font-weight:400;min-height:44px;margin:0}
+.brp-what input{width:auto;min-height:0}
+.brp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.brp-note{font-size:.82rem;color:var(--text-muted);margin:8px 0}
+.brp-acts{display:flex;gap:10px;flex-wrap:wrap}
+.brp-send,.brp-cancel{font:inherit;font-weight:600;min-height:44px;padding:0 1rem;border-radius:var(--r-md);cursor:pointer}
+.brp-send{border:1px solid var(--gold);background:var(--gold);color:var(--bg)}
+.brp-send[disabled]{opacity:.6;cursor:default}
+.brp-cancel{border:1px solid var(--border);background:none;color:var(--text)}
+.brp-out{font-size:.88rem;margin:6px 0 0;min-height:1.3em}
+.brp-out.brp-bad{color:var(--red)}
+.brp-out.brp-good{color:var(--green)}
+.brp-rep{margin:8px 0 2px;padding:8px 10px;border-left:3px solid var(--border);color:var(--text-muted);font-size:.85rem}
+.brp-rep p{margin:2px 0}
+.brp-rep b{color:var(--text-dim,var(--text-muted));font-weight:600}
