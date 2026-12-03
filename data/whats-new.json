@@ -58,6 +58,20 @@
    "link": "/hail-map"
   },
   {
+   "id": "2026-12-03-maryland-farm-sales",
+   "date": "2026-12-03",
+   "title": "Maryland farm sales by county",
+   "line": "Recorded Maryland farm sales of 10 acres or more, by county, on the farm sale pages and the Atlas, each with its source and transfer date.",
+   "link": "/land-sales/maryland/"
+  },
+  {
+   "id": "2026-12-03-rain-log",
+   "date": "2026-12-03",
+   "title": "Rain gauge log",
+   "line": "New: a free log for your own rain gauges, with month and year totals beside your county's gauge and estimate for the same days. Saved in your browser, CSV to keep.",
+   "link": "/rain-log"
+  },
+  {
    "id": "2026-12-02-arc-plc-sheet-button",
    "date": "2026-12-02",
    "title": "Counter sheet button on ARC or PLC county pages",
