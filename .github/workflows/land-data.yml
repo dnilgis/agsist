@@ -15,7 +15,7 @@ on:
         type: string
         default: ""
       task:
-        description: "vt (Vermont transfers only, then the summaries and sale pages), nj (New Jersey only, the same way), fl (Florida only, from the prepared files, to agsist-data), services, discover (services + county search in every discover state), discover:MN,IA (only those states), transfers (or sales), all, wi-newest (Wisconsin months not on file yet, plus the newest again), wi-transfers (every Wisconsin month; wi-transfers:N for the newest N), or wi-explore (WI screens to a side branch); map-geo (look up the section centers the farm sale map still lacks, then the pages); layers or layers-discover (dispatch only: check the services the Field Scout on-and-around card reads, save their answers to the raw branch); comp-live (dispatch only: open the live comp report and say whether owner, soil and crop history came back); soil-probe, soil:IL, soil:IN, soil:WI or soil-attrs (dispatch only: section soil for each keyed farm sale, BLM PLSS and USDA SSURGO, answers to the raw branch only); soilr-probe, soilr-all or soilr:IL, soilr:IN, soilr:WI (dispatch only: the same from the gridded soil map and the Cropland Data Layer)"
+        description: "vt (Vermont transfers only, then the summaries and sale pages), nj (New Jersey only, the same way), md (Maryland only, the same way), fl (Florida only, from the prepared files, to agsist-data), services, discover (services + county search in every discover state), discover:MN,IA (only those states), transfers (or sales), all, wi-newest (Wisconsin months not on file yet, plus the newest again), wi-transfers (every Wisconsin month; wi-transfers:N for the newest N), or wi-explore (WI screens to a side branch); map-geo (look up the section centers the farm sale map still lacks, then the pages); layers or layers-discover (dispatch only: check the services the Field Scout on-and-around card reads, save their answers to the raw branch); comp-live (dispatch only: open the live comp report and say whether owner, soil and crop history came back); soil-probe, soil:IL, soil:IN, soil:WI or soil-attrs (dispatch only: section soil for each keyed farm sale, BLM PLSS and USDA SSURGO, answers to the raw branch only); soilr-probe, soilr-all or soilr:IL, soilr:IN, soilr:WI (dispatch only: the same from the gridded soil map and the Cropland Data Layer)"
         type: string
         default: "services"
   schedule:
@@ -211,10 +211,14 @@ jobs:
           if [ -f "$RUNNER_TEMP/agsist-data/land/fl/index.json" ]; then ln -sfn "$RUNNER_TEMP/agsist-data/land" data/land-hosted; echo "Florida county files linked for the builders"; else echo "no Florida county files in this run"; fi
       - name: Build transfers
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all') }}
-        run: python3 scripts/dev/quiet.py transfers -- python scripts/fetch_land_sales.py MN IL IN VT NJ || echo "::warning::no state's transfers were written"
+        run: python3 scripts/dev/quiet.py transfers -- python scripts/fetch_land_sales.py MN IL IN VT NJ MD || echo "::warning::no state's transfers were written"
       - name: Vermont transfers only
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'vt' }}
         run: python3 scripts/dev/quiet.py transfers-vt -- python scripts/fetch_land_sales.py VT || echo "::warning::Vermont transfers were not written"
+      - name: Maryland sales only
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'md' }}
+        timeout-minutes: 20
+        run: python3 scripts/dev/quiet.py transfers-md -- python scripts/fetch_land_sales.py MD || echo "::warning::Maryland sales were not written"
       - name: New Jersey deeds only
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'nj' }}
         timeout-minutes: 45
