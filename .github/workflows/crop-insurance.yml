@@ -1,0 +1,60 @@
+# County crop insurance figures from RMA's actuarial files, started by hand.
+name: Crop insurance county figures
+
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "crop year of the ADM to read"
+        required: true
+        default: "2027"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crop-insurance
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Selftest
+        run: python scripts/build_crop_insurance.py --selftest
+      - name: Read the ADM
+        env:
+          UA: "AGSIST-research/1.0 (+https://agsist.com)"
+          YEAR: ${{ inputs.year || '2027' }}
+        run: |
+          case "$YEAR" in 20[2-9][0-9]) ;; *) echo "bad year"; exit 1;; esac
+          curl -sS -f -L -A "$UA" --retry 3 --max-time 1500 \
+            "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/$YEAR/${YEAR}_ADM_YTD.zip" -o adm.zip
+          ls -la adm.zip
+          python scripts/build_crop_insurance.py adm.zip data/crop-insurance
+          python scripts/build_crop_insurance.py --check
+          rm -f adm.zip
+      - name: Commit
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/crop-insurance
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "data: crop insurance county figures (RMA ADM) [skip ci]"
+          for i in 1 2 3 4 5; do
+            git rebase --abort 2>/dev/null || true
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then exit 0; fi
+            sleep $((20 * i))
+          done
+          echo "push failed after 5 attempts"; exit 1
