@@ -23,6 +23,13 @@
    "link": "/crop-insurance"
   },
   {
+   "id": "2026-12-03-hail-history",
+   "date": "2026-12-03",
+   "title": "Hail history for any address or field, free",
+   "line": "Type a ZIP, town or address on the hail map, or drop a pin: every hail report on file within 1, 5 and 10 miles since 1955, with date, size, distance and source.",
+   "link": "/hail-map"
+  },
+  {
    "id": "2026-12-02-arc-plc-sheet-button",
    "date": "2026-12-02",
    "title": "Counter sheet button on ARC or PLC county pages",
