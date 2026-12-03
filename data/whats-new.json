@@ -16,6 +16,13 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-02-farms-for-sale",
+   "date": "2026-12-02",
+   "title": "Farms for sale on the Farmland Atlas",
+   "line": "A Farms for sale button under the Atlas map shows Texas listings from LLP Ranch & Land by county, each linking to the broker's own listing.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-02-home-fixes",
    "date": "2026-12-02",
    "title": "Home page: steadier tiles, sale dates, one signup bar",

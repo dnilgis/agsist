@@ -47,6 +47,7 @@ Each figure below is read from the same file the site's pages read and carries t
 - [Cattle Futures](https://agsist.com/cattle-futures-prices): live and feeder cattle, the feeder/live ratio and a cost-of-gain break-even
 - [Milk Prices](https://agsist.com/milk-prices): Class III and IV, cheese and butter, and the component formula behind the milk check
 - [Markets](https://agsist.com/markets): grains, livestock, milk, energy and metals in one view
+- [List Your Farms and Ranches](https://agsist.com/land-brokers): how a land broker shows its farms and ranches for sale on the Farmland Atlas free, what is shown (facts and a link back to every listing) and what is never copied, and how to send a feed or a spreadsheet
 - [List Your Elevator](https://agsist.com/list-your-elevator): how an elevator posts its own bids free (a bid sheet, the posting page, or a link to its own board), how a listed elevator fixes its name, town or phone, and the map of every elevator AGSIST tracks
 
 ## What will USDA say, and what moves the price?
