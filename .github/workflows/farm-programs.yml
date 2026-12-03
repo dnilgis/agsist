@@ -1,5 +1,4 @@
-# USDA program deadlines (/farm-programs): reads the Federal Register notices for the grant programs on the
-# page, then rebuilds the page from those and the hand-kept dates. Run by hand only (no schedule yet).
+# Rebuilds /farm-programs from the Federal Register notices and the hand-kept dates; run by hand.
 name: Farm programs
 on:
   workflow_dispatch:
