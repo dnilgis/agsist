@@ -54,7 +54,7 @@ var CSS='.fs-ul{list-style:none;margin:0;padding:0}.fs-li{display:flex;flex-dire
   +'.fs-g circle{fill:var(--gold);stroke:var(--bg,#111);cursor:pointer}.fs-g text{fill:var(--bg,#111);font-weight:700;pointer-events:none;text-anchor:middle;dominant-baseline:central}'
   +'.fs-g g:focus{outline:none}.fs-g g:focus circle,.fs-g g.on circle{stroke:var(--text);}'
   +'.fs-pop{position:absolute;z-index:5;left:.5rem;right:.5rem;bottom:.5rem;max-height:calc(100% - 1rem);overflow:auto;background:var(--surface);'
-  +'border:1px solid var(--border-2,var(--border));border-radius:6px;padding:.5rem .75rem .25rem;box-shadow:0 4px 18px rgba(0,0,0,.35)}'
+  +'border:1px solid var(--border-2,var(--border));border-radius:4px;padding:.5rem .75rem .25rem}'
   +'@media(min-width:700px){.fs-pop{left:auto;right:.5rem;bottom:auto;top:.5rem;width:320px}}'
   +'.fs-ph{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}.fs-ph p{margin:.2rem 0;color:var(--text-muted);font-size:.8rem;line-height:1.35}'
   +'.fs-x{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:4px;min-height:32px;min-width:32px;cursor:pointer;font:600 .85rem inherit}'
