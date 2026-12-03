@@ -175,11 +175,16 @@
     return '<div class="hh-dec" role="img" aria-label="Reports per decade within ' + ring.mi + ' mi: ' +
       ds.map(function (d) { return d.dec + 's ' + d.n; }).join(', ') + '">' +
       ds.map(function (d) { return '<span style="height:' + (d.n ? Math.max(8, Math.round(d.n / peak * 100)) : 0) + '%" title="' + d.dec + 's: ' + d.n + '"></span>'; }).join('') +
-      '</div><div class="hh-dec-l"><span>' + ds[0].dec + 's</span><span>Reports per decade within ' + ring.mi + ' mi</span><span>' + last + 's so far' +
-      (gaps.length ? ', ' + yearList(gaps) + ' not on file' : '') + '</span></div>';
+      '</div><div class="hh-dec-l"><span>' + ds[0].dec + 's</span><span>' + last + 's</span></div>';
+  }
+  function decadeCap(ring, cov) {
+    var ds = decades(ring, cov);
+    if (ds.length < 2 || !ring.n) return '';
+    var last = ds[ds.length - 1].dec, gaps = (cov.gaps || []).filter(function (g) { return g >= last; });
+    return '<p class="hh-dec-c">Reports per decade within ' + ring.mi + ' mi (' + last + 's so far' + (gaps.length ? ', ' + yearList(gaps) + ' not on file' : '') + ')</p>';
   }
 
-  var SHOW = 25;
+  var SHOW = 10;
   /* st: {list, cov, ring (1|5|10), all (bool), label} */
   function html(st) {
     var rs = rings(st.list, [1, 5, 10]), cur = rs.filter(function (r) { return r.mi === st.ring; })[0] || rs[2];
@@ -188,24 +193,24 @@
       var b = r.largest;
       return '<button type="button" class="hh-ring" data-hh-ring="' + r.mi + '" aria-pressed="' + (r === cur) + '">' +
         '<span class="hh-ring-mi">Within ' + r.mi + ' mi</span>' +
-        '<span class="hh-ring-n">' + plural(r.n, 'report') + '</span>' +
+        '<span class="hh-ring-n">' + r.n + ' <small>report' + (r.n === 1 ? '' : 's') + '</small></span>' +
         '<span class="hh-ring-b">' + (r.n ? (b ? 'largest ' + esc(fmtSize(b.size)) + ', ' + esc(fmtDate(b.date)) : 'no size given') : 'none on file') + '</span></button>';
     }).join('');
     var rows = cur.list.slice(0, st.all ? cur.list.length : SHOW).map(function (e) {
-      return '<tr><td>' + esc(fmtDate(e.date)) + '</td><td class="num">' + (e.size != null ? esc(fmtSize(e.size)) : 'no size') + '</td>' +
+      return '<tr><td>' + esc(fmtDate(e.date)) + '<span class="hh-src-s">' + esc(SRC[e.src]) + '</span></td><td class="num">' + (e.size != null ? esc(fmtSize(e.size)) : 'no size') + '</td>' +
         '<td class="num">' + esc(fmtMi(e.mi)) + (e.approx ? ' <span class="hh-approx">county-level spot</span>' : '') + '</td>' +
         '<td class="hh-src">' + esc(SRC[e.src]) + '</td></tr>';
     }).join('');
     var table = cur.n
       ? '<div class="hh-tablewrap"><table class="hh-table"><caption>Every report on file within ' + cur.mi + ' mi, newest first</caption>' +
-        '<thead><tr><th scope="col">Date</th><th scope="col" class="num">Size</th><th scope="col" class="num">Distance</th><th scope="col">Source</th></tr></thead>' +
+        '<thead><tr><th scope="col">Date</th><th scope="col" class="num">Size</th><th scope="col" class="num">Distance</th><th scope="col" class="hh-src-h">Source</th></tr></thead>' +
         '<tbody>' + rows + '</tbody></table></div>' +
         (cur.n > SHOW && !st.all ? '<button type="button" class="hh-more" data-hh-all="1">Show all ' + cur.n + ' reports</button>' : '')
       : '<p class="hh-none">No report on file within ' + cur.mi + ' mi. None were reported, which is not proof that no hail fell.</p>';
     return '<h3 class="hh-h">Every hail report on file near this spot</h3>' +
       '<p class="hh-sum" data-hh-sum>' + esc(sentence(five, st.cov)) + '</p>' +
       '<div class="hh-rings" role="group" aria-label="Distance">' + tiles + '</div>' +
-      decadeStrip(cur, st.cov) +
+      decadeCap(cur, st.cov) + decadeStrip(cur, st.cov) +
       table +
       '<p class="hh-note">Reports are where someone saw hail and called it in, so they cover towns and roads better than open fields: a quiet record is not proof that no hail fell. Distances run from the spot to each report. Radar estimates are not counted here; use the radar check below.</p>' +
       '<p class="hh-srcline">Sources: ' + esc(srcLine(st.cov)) + '</p>';

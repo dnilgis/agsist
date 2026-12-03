@@ -168,7 +168,11 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     .hh-ring-b{font-size:.78rem;color:var(--text-dim);overflow-wrap:anywhere}
     .hh-dec{display:flex;gap:2px;align-items:flex-end;height:40px;margin:.2rem 0 .15rem;border-bottom:1px solid var(--border)}
     .hh-dec span{flex:1;background:var(--brand-fill,var(--brand,#d4a23f));opacity:.7}
-    .hh-dec-l{display:flex;justify-content:space-between;gap:.5rem;font-size:.74rem;color:var(--text-dim);margin:0 0 .6rem}
+    .hh-dec-l{display:flex;justify-content:space-between;gap:.5rem;font-size:.74rem;color:var(--text-dim);margin:0 0 .6rem;white-space:nowrap}
+    .hh-dec-c{font-size:.78rem;color:var(--text-dim);margin:0 0 .2rem}
+    .hh-ring-n small{font-size:.78rem;font-weight:400;color:var(--text-dim)}
+    .hh-src-s{display:none}
+    @media (max-width:560px){.hh-table td.hh-src,.hh-table th.hh-src-h{display:none}.hh-src-s{display:block;font-size:.72rem;color:var(--text-dim)}.hh-table th,.hh-table td{padding:.4rem .45rem}}
     .hh-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-md)}
     .hh-table{width:100%;border-collapse:collapse;font-size:.88rem}
     .hh-table caption{text-align:left;font-size:.8rem;color:var(--text-dim);padding:.45rem .6rem}
