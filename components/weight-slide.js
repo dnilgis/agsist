@@ -55,8 +55,8 @@
   }
 
   /* Chart: price by weight, steers and heifers, a gap where a class is withheld. Returns SVG text. */
-  function chart(doc, geo) {
-    var W = 640, H = 300, L = 52, R = 74, T = 14, B = 34;
+  function chart(doc, geo, narrow) {
+    var W = narrow ? 380 : 640, H = narrow ? 260 : 300, L = 44, R = narrow ? 58 : 74, T = 14, B = 34;
     var st = rows(doc, geo, 'steers'), hf = rows(doc, geo, 'heifers');
     var all = st.concat(hf).filter(function (r) { return r.shown; });
     if (all.length < 2) return '';
@@ -72,7 +72,7 @@
       g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="var(--chart-grid)" stroke-width="1"/>' +
         '<text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" class="ws-ax">$' + v + '</text>';
     }
-    for (var w = x0; w <= x1; w += 100) g += '<text x="' + X(w).toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle" class="ws-ax">' + w + '</text>';
+    for (var w = x0; w <= x1; w += narrow ? 200 : 100) g += '<text x="' + X(w).toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle" class="ws-ax">' + w + '</text>';
     g += '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" class="ws-ax">average weight, lb</text>';
     function series(rs, color, name, key) {
       var path = '', pen = false, dots = '', last = null;
@@ -113,7 +113,7 @@
     var d = S.doc, rs = rows(d, S.geo, S.sex), h = headline(rs), wk = weekWords(d.week);
     var who = S.sex === 'steers' ? 'steers' : 'heifers', place = placeName(d, S.geo);
     var late = d.week.final ? '' : ' Late reports can still land until ' + lab(d.week.final_on) + '.';
-    if (!h) return '<span class="asof">Week of ' + esc(wk) + ': too few ' + who + ' sold at ' + esc(place) + ' to price any weight class.</span>' +
+    if (!h) return '<span class="asof">Week of ' + esc(wk) + ': too few ' + who + ' sold ' + (S.geo === 'us' ? 'at ' : 'in ') + esc(place) + ' to price any weight class.</span>' +
       '<p>A class shows when ' + d.gates.barns + ' or more barns sold ' + int(d.gates.head) + ' or more head in it. Try a region or all barns.</p>';
     var s = '<span class="asof">' + esc(h.label) + ' ' + who + ', ' + esc(place) + ': ' + money(h.p) + ' a cwt, ' + money(h.perHead, 0) + ' a head</span>' +
       '<p>Week of ' + esc(wk) + ', ' + int(h.head) + ' head at ' + h.barns + ' barns, average ' + h.wt + ' lb.';
@@ -127,15 +127,13 @@
   function table() {
     var d = S.doc, rs = rows(d, S.geo, S.sex);
     var h = '<div class="ws-tw"><table class="ws-t"><caption class="ws-cap">' + (S.sex === 'steers' ? 'Steers' : 'Heifers') + ', ' + esc(placeName(d, S.geo)) +
-      ', week of ' + esc(weekWords(d.week)) + '</caption><thead><tr><th scope="col">Weight</th><th scope="col" class="n">$ a cwt</th><th scope="col" class="n">$ a head</th>' +
-      '<th scope="col" class="n">Head<small>barns</small></th><th scope="col" class="n">From prior week</th><th scope="col" class="n">To next 50 lb<small>$ a cwt, added lb</small></th></tr></thead><tbody>';
+      ', week of ' + esc(weekWords(d.week)) + '</caption><thead><tr><th scope="col">Weight<small>head, barns</small></th><th scope="col" class="n">$ a cwt<small>$ a head</small></th>' +
+      '<th scope="col" class="n">From prior week</th><th scope="col" class="n">Next 50 lb<small>$ a cwt; added lb</small></th></tr></thead><tbody>';
     rs.forEach(function (r) {
       var chg = r.chg != null ? signed(r.chg) : r.shown ? '<small>' + (r.prev == null ? 'prior week too few' : 'too few barns in both') + '</small>' : '';
-      var sl = r.slide ? signed(r.slide.drop) + '<small>' + money(r.slide.vog) + ' a lb, ' + r.slide.barns + ' barns</small>' : '<small>' + esc(r.slideWhy) + '</small>';
-      h += '<tr' + (r.shown ? '' : ' class="ws-off"') + '><th scope="row">' + esc(r.label) + (r.shown ? '<small>avg ' + r.wt + ' lb</small>' : '') + '</th>' +
-        '<td class="n">' + (r.shown ? money(r.p) : '-<small>' + esc(r.why) + '</small>') + '</td>' +
-        '<td class="n">' + (r.shown ? money(r.perHead, 0) : '') + '</td>' +
-        '<td class="n">' + int(r.head) + '<small>' + r.barns + '</small></td>' +
+      var sl = r.slide ? signed(r.slide.drop) + '<small>' + money(r.slide.vog) + ' a lb; ' + r.slide.barns + ' barns</small>' : '<small>' + esc(r.slideWhy) + '</small>';
+      h += '<tr' + (r.shown ? '' : ' class="ws-off"') + '><th scope="row">' + esc(r.label) + '<small>' + (r.shown ? 'avg ' + r.wt + ' lb, ' : '') + int(r.head) + ' hd, ' + r.barns + ' barns</small></th>' +
+        '<td class="n">' + (r.shown ? money(r.p) + '<small>' + money(r.perHead, 0) + '</small>' : '-<small>' + esc(r.why) + '</small>') + '</td>' +
         '<td class="n">' + chg + '</td><td class="n">' + sl + '</td></tr>';
     });
     return h + '</tbody></table></div>';
@@ -153,7 +151,7 @@
     var d = S.doc;
     if (!d.data[S.geo]) S.geo = 'us';
     $('ws-answer').innerHTML = answer();
-    var svg = chart(d, S.geo);
+    var svg = chart(d, S.geo, (window.innerWidth || 1000) < 560);
     $('ws-app').innerHTML = picker() +
       (svg ? '<figure class="ws-fig">' + svg + '<figcaption class="ws-key"><span class="ws-k1"></span>Steers <span class="ws-k2"></span>Heifers. Each dot is one 50 lb class at its average weight; a gap is a class with too few sales.</figcaption></figure>'
         : '<p class="ws-need">Too few classes priced here to draw. The table below says why.</p>') +

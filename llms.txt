@@ -113,6 +113,7 @@ Each figure below is read from the same file the site's pages read and carries t
 - [Hay Prices by State](https://agsist.com/hay-prices): This week's USDA AMS hay trades by state, grade and bale type ($ a ton, each report dated), beside USDA NASS monthly prices received for alfalfa, other hay and all hay, every published state, the same month last year and 3 years of history; withheld states say so
 - [The Haymow (hay for sale and wanted)](https://agsist.com/haymow): a free board where farmers post hay, straw and forage for sale or wanted, sorted by distance from a ZIP, with the price per ton worked out from a per-bale price and the poster's bale weight; buyers and sellers call each other, no fees and no cut
 - [Sale Barn Prices](https://agsist.com/cattle-auction-prices): feeder steer and heifer prices by 100 lb weight class (Medium and Large 1 and 1-2), weighted average $/cwt and $/head with head counts, at USDA-reported sale barns and state auction summaries near a ZIP
+- [Feeder cattle price slide by weight](https://agsist.com/feeder-cattle-weight-slide): this week's feeder steer and heifer prices by 50 lb class from 300 to 1,000 lb, for the country, each region and each state, from the USDA AMS single-barn auction reports, with head and barn counts beside every price, the change from the week before and the slide to the next class ($ a cwt and what the added pounds brought); thin classes withheld
 
 ## My ground and programs
 
