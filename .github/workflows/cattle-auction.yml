@@ -78,6 +78,7 @@ jobs:
           python scripts/fetch_cattle_auction.py --selftest
           python scripts/fetch_cull_cows.py --selftest
           python scripts/build_feeder_index.py --selftest
+          python scripts/build_weight_slide.py --selftest
       - name: Probe (raw source capture)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.probe }}
         env:
@@ -97,7 +98,7 @@ jobs:
       - name: Fetch and write data/cattle-auction.json and data/cull-cows.json
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: python scripts/fetch_cattle_auction.py
-      - name: Build data/feeder-index.json
+      - name: Build data/feeder-index.json and data/weight-slide.json
         if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         continue-on-error: true
         env:
@@ -108,7 +109,7 @@ jobs:
           set -e
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          FILES="data/cattle-auction.json data/cull-cows.json data/cattle-auction-raw/listing.json data/feeder-index-store.json data/feeder-index.json"
+          FILES="data/cattle-auction.json data/cull-cows.json data/cattle-auction-raw/listing.json data/feeder-index-store.json data/feeder-index.json data/weight-slide.json"
           rm -rf /tmp/ca && mkdir -p /tmp/ca
           for f in $FILES; do
             [ -e "$f" ] && cp -r --parents "$f" /tmp/ca/ || true
