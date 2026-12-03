@@ -147,7 +147,7 @@ var LAYERS=[
  {key:'we_prio',grp:'Wells and rights',label:'KS: rights, priority year',ramp:'water',unit:'',k:0,needs:'wells',
   v:function(c){return get(c,'wells','priority_year_median');},title:'Kansas: median priority year of active irrigation water rights (older is served first in a shortage)'},
  {key:'sales_med',grp:'Recorded sales',label:'Median sale $/acre',ramp:'gold',unit:'$/acre',money:true,k:0,side:'sales',
-  v:function(c,f){var r=srow(f); return r&&r[0]!=null?r[0]:null;},title:'Median price per acre of recorded farmland sales, last 12 months of each state\'s records (sale count beside every figure)'},
+  v:function(c,f){return smed(srow(f));},title:'Median price per acre of recorded bare farmland sales of 20 acres or more, last 12 months of each state\'s records, where a county has 5 or more (sale count beside every figure)'},
  {key:'sales_n',grp:'Recorded sales',label:'Number of sales',ramp:'green',unit:'sales',k:0,side:'sales',
   v:function(c,f){var r=srow(f); return r?r[5]:null;},title:'Recorded market sales of farmland, last 12 months of each state\'s records'},
  {key:'ten_rent',grp:'Who farms it',label:'Rented, 2022',ramp:'gold',unit:'%',pct:true,k:0,side:'tenure',
@@ -180,9 +180,11 @@ var SIDE={
   rentrev:{url:'/data/cash-rent/national.json', why:'the cash rent file did not load'},
   sales:{url:'/data/land/atlas-layer.json', why:'the recorded sales file did not load'}
 };
-// ---------- recorded farmland sales (Nov 5, 2026): every county with a recorded market sale is shown, no
-// minimum count. The count stands beside every figure and a count under the file's "thin" is marked; never hidden.
-// Row: [median $/acre or null, sales in it, 1 bare land / 2 any 20+ acre sale / 0 none priced, first, last, sales in the window, page]
+// ---------- recorded farmland sales: every county with a recorded market sale is shown and keeps its card and links.
+// The one median rule (Nov 11, 2026): a median only from bare farm land of min_acres or more at min_ppa or more an
+// acre, on min_n (5) or more such sales; fewer show the count and "too few sales for a middle price", never a figure.
+// Sales with buildings or woods never price a county. smed() refuses a median under min_n even from an older file.
+// Row: [median $/acre or null, bare farm land sales of 20+ acres at $500+, 1 priced / 0 not, first, last, sales in the window, page]
 var SMON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function srow(f){ var S=SIDE.sales; return S.ok?S.d.counties[f]||null:null; }
 function sst(c){ var S=SIDE.sales; return S.ok&&c?S.d.states[c.state]||null:null; }
@@ -190,48 +192,55 @@ function sday(iso,month){ var m=SMON[Number(iso.slice(5,7))-1]; return month?m+'
 function srange(a,b,month){ return a===b?sday(a,month):sday(a,month)+' to '+sday(b,month); }
 function swin(st){ return srange(st.cur[0],st.cur[1],true); }
 function scount(n){ return fmt(n,0)+' '+(n===1?'sale':'sales'); }
-function sthin(n){ return n<(SIDE.sales.d.thin||5); }
-function sthinText(n){ return 'based on '+scount(n)+': a thin read'; }
+function smin(){ return Math.max(SIDE.sales.d.min_n||5,5); }
+function sppa(){ return money(SIDE.sales.d.min_ppa||500); }
+// the median of a row, or null: priced bare farm land only, never on fewer than min_n sales
+function smed(r){ return r&&r[0]!=null&&r[2]===1&&r[1]>=smin()?r[0]:null; }
+// "3 sales of bare farm land, 20 acres or more, $500 or more an acre"
+function sbare(n){ return scount(n)+' of bare farm land, '+SIDE.sales.d.min_acres+' acres or more, '+sppa()+' or more an acre'; }
+var SFEW='too few sales for a middle price';
+// the bare farm land count of a row (an older file's "any" row, set 2, counted sales with buildings: none of them bare)
+function sn(r){ return r&&r[2]!==2?r[1]||0:0; }
 // the short tag beside a county's figure in the tip, the rail and the next-door list
-function stag(L,f){ var r=srow(f); if(!r||L.side!=='sales') return ''; if(L.key==='sales_n') return ''; return r[0]==null?'':' · '+scount(r[1])+(sthin(r[1])?', thin':''); }
+function stag(L,f){ var r=srow(f); if(!r||L.side!=='sales'||L.key==='sales_n') return ''; return smed(r)==null?'':' · '+scount(r[1]); }
 function swhy(c,f){
   var S=SIDE.sales; if(!S.ok) return S.why; var st=sst(c);
   if(!st) return S.d.listed&&S.d.listed[c.state]?'sales here are listed on the land sales pages, not yet counted on this map':'no public sale records here yet';
   var r=srow(f); if(!r) return 'no recorded sale in the window ('+swin(st)+')';
-  return scount(r[5])+' in the window, none of '+S.d.min_acres+' acres or more with a price per acre';
+  if(sn(r)>0) return sbare(sn(r))+': '+SFEW+' (a middle price takes '+smin()+')';
+  return scount(r[5])+' in the window, none of bare farm land of '+S.d.min_acres+' acres or more at '+sppa()+' or more an acre';
 }
 // fills for a county with no figure: grey where no state record is read, dots where the state is read and the
-// county had no sale, a hatch where it had sales but none priced as farmland
+// county had no sale, a hatch where it had sales but too few (or none) priced as bare farm land
 function sfill(c,f){ var st=sst(c); if(!st) return '#3b4245'; return srow(f)?'url(#fa-nop)':'url(#fa-zero)'; }
 function sLegend(L,inScope){
-  var S=SIDE.sales.d, sts=Object.keys(S.states).sort(), thin=0, any=0;
-  for(var f in S.counties){ var c=ATLAS.counties[f]; if(!c||!inScope(f)) continue; var r=S.counties[f]; if(L.key==='sales_med'&&r[0]!=null){ if(sthin(r[1])) thin++; if(r[2]===2) any++; } }
+  var S=SIDE.sales.d, sts=Object.keys(S.states).sort(), few=0;
+  for(var f in S.counties){ var c=ATLAS.counties[f]; if(!c||!inScope(f)) continue; var r=S.counties[f]; if(L.key==='sales_med'&&smed(r)==null) few++; }
   var h='<span><span class="sk" style="background:#3b4245"></span>no public sale records here yet</span>'
     +'<span><span class="sk zero"></span>no recorded sale in the window</span>'
-    +(L.key==='sales_med'?'<span><span class="sk nop"></span>sales, none of '+S.min_acres+'+ acres with a price</span>':'');
-  h+='<span class="fa-note">'+(L.key==='sales_med'?'Median price per acre of recorded market sales: bare farm land of '+S.min_acres+' acres or more; a county with none uses its sales of '+S.min_acres+' acres or more with buildings or woods (said in its card). Every county with a sale is colored, whatever the count. '
-      +(thin?fmt(thin,0)+' of these medians rest on fewer than '+S.thin+' sales: a thin read, marked in the card and the lists. ':'')
-      +(any?fmt(any,0)+' use sales with buildings or woods. ':'')
+    +(L.key==='sales_med'?'<span><span class="sk nop"></span>sales, too few for a middle price</span>':'');
+  h+='<span class="fa-note">'+(L.key==='sales_med'?'Median price per acre of recorded market sales of bare farm land, '+S.min_acres+' acres or more at '+sppa()+' or more an acre, where a county has '+smin()+' or more such sales. Sales with buildings or woods are never in it. '
+      +(few?fmt(few,0)+' '+(few===1?'county has':'counties have')+' sales but '+SFEW+': hatched, the count in the card. ':'')
     :'Recorded market sales of farmland in each county. ')
     +'Window, the last 12 months of each state\'s records: '+sts.map(function(k){ var t=S.states[k]; return esc(STATE_NAMES[k]||k)+' '+esc(swin(t))+(t.dates==='month'?' (sale months)':''); }).join('; ')+'. '
     +'Sources: '+sts.map(function(k){ return esc(S.states[k].who||k); }).join(', ')+' transfer records.</span>';
   return h;
 }
 function sCard(L,c,f){
-  var r=srow(f), st=sst(c), h='';
-  if(!r||(L.key==='sales_med'&&r[0]==null)){ h+='<div class="fa-cc-v dim">'+esc(swhy(c,f))+'</div>'; }
+  var r=srow(f), st=sst(c), h='', m=smed(r), n=sn(r);
+  if(!r||!st){ h+='<div class="fa-cc-v dim">'+esc(swhy(c,f))+'</div>'; }
   else {
     var mo=st.dates==='month';
-    if(L.key==='sales_med') h+='<div class="fa-cc-v">'+esc(money(r[0]))+'<span class="fa-cc-u"> an acre</span></div>';
-    else h+='<div class="fa-cc-v">'+esc(scount(r[5]))+'</div>';
+    if(L.key!=='sales_med') h+='<div class="fa-cc-v">'+esc(scount(r[5]))+'</div>';
+    else if(m!=null) h+='<div class="fa-cc-v">'+esc(money(m))+'<span class="fa-cc-u"> an acre</span></div>';
+    else h+='<div class="fa-cc-v dim">'+esc(n>0?SFEW.charAt(0).toUpperCase()+SFEW.slice(1):'No bare farm land sale to price')+'</div>';
     var ls=[];
-    if(r[0]!=null){
-      ls.push((L.key==='sales_med'?'Median of ':'Median '+money(r[0])+' an acre, from ')+scount(r[1])+(r[2]===1?' of bare farm land, '+SIDE.sales.d.min_acres+' acres or more':' of '+SIDE.sales.d.min_acres+' acres or more with buildings or woods (no bare farm land sale in the window)'));
-      ls.push((r[1]===1?'Sold ':'Sales from ')+srange(r[3],r[4],mo));
-      if(sthin(r[1])) ls.push('<b class="fa-thin">'+esc(sthinText(r[1]).replace(/^b/,'B'))+'</b>');
-    } else ls.push('None of '+SIDE.sales.d.min_acres+' acres or more with a price per acre');
+    if(m!=null) ls.push((L.key==='sales_med'?'Median of ':'Median '+money(m)+' an acre, from ')+sbare(n));
+    else if(n>0) ls.push(sbare(n)+'; a middle price takes '+smin()+' or more');
+    else ls.push('None of bare farm land, '+SIDE.sales.d.min_acres+' acres or more at '+sppa()+' or more an acre');
+    if(n>0&&r[3]) ls.push((n===1?'Sold ':'Sales from ')+srange(r[3],r[4],mo));
     ls.push(scount(r[5])+' recorded in all, '+swin(st)+(mo?' (sale months)':''));
-    h+='<div class="fa-cc-r">'+ls.map(function(x){ return x.indexOf('<b')===0?x:esc(x); }).join('<br>')+'</div>';
+    h+='<div class="fa-cc-r">'+ls.map(esc).join('<br>')+'</div>';
   }
   if(st&&r&&r[6]) h+='<a class="fa-cc-print" href="/land-sales/'+esc(st.slug)+'/'+esc(r[6])+'">Land sales in this county</a><a class="fa-cc-print" href="/farmland-atlas/'+esc(st.slug)+'/'+esc(r[6])+'">County page</a>';
   else if(SIDE.sales.ok&&SIDE.sales.d.listed&&SIDE.sales.d.listed[c.state]) h+='<a class="fa-cc-print" href="/land-sales/'+esc(SIDE.sales.d.listed[c.state])+'/">Land sales in '+esc(STATE_NAMES[c.state]||c.state)+'</a>';
@@ -1099,7 +1108,7 @@ function layer(key,opt){
     return {key:L.key, grp:L.grp, label:L.label, title:L.title+(L.slider?', '+DECADES[DEC]:''), n:n, vals:vals, cls:cls,
       unit:L.unit, k:L.k, pct:!!L.pct, money:!!L.money, cost:!!L.cost, doy:!!L.doy, div:!!L.div, log:!!L.log, fixed:!!L.fixed, ramp:L.ramp, slider:!!L.slider,
       natline:L.key==='ten_rent'?tenNatLine():'', note:note, why:why0,
-      salesWords:L.side==='sales'?{ko:'no public sale records here yet', kn:'no recorded sale in the window', kx:SIDE.sales.ok?'sales, none of '+SIDE.sales.d.min_acres+'+ acres with a price':''}:null};
+      salesWords:L.side==='sales'?{ko:'no public sale records here yet', kn:'no recorded sale in the window', kx:SIDE.sales.ok?'sales, too few for a middle price':''}:null};
   });
 }
 function fmtOf(key,v){ var L=layerOf(key); return L?fmtv(L,v):String(v); }
