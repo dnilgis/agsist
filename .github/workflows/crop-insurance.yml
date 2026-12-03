@@ -1,7 +1,6 @@
+# County crop insurance figures from RMA's actuarial files, started by hand.
 name: Crop insurance county figures
 
-# /crop-insurance (the stack planner) reads data/crop-insurance/<ST>.json: county T-yields, expected area yields and
-# the SCO and ECO rates and subsidy from RMA's Actuarial Data Master. Started by hand (no schedule yet).
 on:
   workflow_dispatch:
     inputs:
@@ -32,7 +31,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Selftest
-        # the fixture is part of the engine: a missing one is a failure, never a skip
         run: python scripts/build_crop_insurance.py --selftest
       - name: Read the ADM
         env:

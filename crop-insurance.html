@@ -53,13 +53,13 @@
     .lo .rel{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0;margin:.4rem 0 0}
     .lo .srcs{padding-left:1.1rem}.lo .srcs li{font-size:.88rem;margin:0 0 .5rem}
     .is-f label,.is-lab{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin:0 0 .25rem}
-    .is-f input:not([type=checkbox]),.is-f select{width:100%;box-sizing:border-box;min-height:44px;padding:.45rem .6rem;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px}
+    .is-f input:not([type=checkbox]),.is-f select{width:100%;box-sizing:border-box;min-height:44px;padding:.45rem .6rem;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:4px}
     .is-f small{display:block;font-size:.76rem;line-height:1.35;color:var(--text-muted);margin:.25rem 0 0;min-height:2.7em}
     .is-row{display:flex;gap:.5rem;max-width:22rem}.is-row input{flex:1}
-    .is-f button,.is-seg button,.is-need button{min-height:44px;padding:.4rem .9rem;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;cursor:pointer}
+    .is-f button,.is-seg button,.is-need button{min-height:44px;padding:.4rem .9rem;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer}
     .is-msg{font-size:.85rem!important;min-height:1.6em;margin:.3rem 0 .6rem!important;color:var(--text-muted)!important}
     .is-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.8rem 1rem;margin:0 0 1rem}
-    .is-seg{display:flex}.is-seg button{flex:1;border-radius:0}.is-seg button:first-child{border-radius:6px 0 0 6px}.is-seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+    .is-seg{display:flex}.is-seg button{flex:1;border-radius:0}.is-seg button:first-child{border-radius:4px 0 0 4px}.is-seg button:last-child{border-radius:0 4px 4px 0;border-left:0}
     .is-seg button[aria-pressed=true]{background:var(--gold-fill,var(--gold));color:#111;border-color:var(--gold-fill,var(--gold))}
     .is-chk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.3rem 1.4rem}.is-chk label{display:flex;align-items:center;gap:.45rem;min-height:44px;font-size:.95rem;font-weight:600;margin:0}.is-chk input{width:20px;height:20px}
     .is-out{min-height:52rem}
@@ -114,8 +114,8 @@
       <h1>Crop Insurance Stack Planner: RP, SCO and ECO With ARC-CO</h1>
       <p class="by">For the <span id="is-cy">2027</span> crop year, corn and soybeans, county by county. Rates from RMA&rsquo;s actuarial files.</p>
       <div class="lo-answer" id="answer">
-        <span class="asof">Pick your county to see what SCO and ECO cost per acre on top of your RP policy, and what the whole stack pays beside ARC-CO when the county yield or the harvest price drops.</span>
-        <p>Since the 2025 law change, a farm can carry SCO on acres enrolled in ARC-CO. Starting in 2027, SCO covers from your RP coverage level up to 90% of county revenue, and ECO covers 90% to 95%. RMA pays 80% of the SCO and ECO premium.</p>
+        <span class="asof">What SCO and ECO cost per acre on top of your RP policy, county by county. And what the whole stack pays beside ARC-CO when county yield or harvest price drops.</span>
+        <p>Since the 2025 law change, a farm can carry SCO on acres enrolled in ARC-CO. Starting in 2027, SCO covers from your RP coverage level up to 90% of county revenue. ECO covers 90% to 95%. RMA pays 80% of the SCO and ECO premium.</p>
         <p class="fine">Premiums are estimates from USDA&rsquo;s public rate files; your agent&rsquo;s quote is the binding number.</p>
       </div>
       <div class="sw-slot" id="sw-slot"></div>
@@ -143,21 +143,21 @@
 
       <h2 id="how">How the layers fit</h2>
       <p><b>RP</b> (Revenue Protection) pays on your own farm&rsquo;s revenue. The guarantee is your APH yield times your coverage level times the higher of the projected and harvest prices. It pays when your yield times the harvest price falls short of that.</p>
-      <p><b>SCO</b> (Supplemental Coverage Option) pays on the county, not your farm. Its band runs from your RP coverage level up to 90% of expected county revenue. It starts paying when the county&rsquo;s revenue falls below 90% of expected and pays the whole band when it falls to your coverage level. You must buy an underlying policy such as RP to add it.</p>
+      <p><b>SCO</b> (Supplemental Coverage Option) pays on the county, not your farm. Its band runs from your RP coverage level up to 90% of expected county revenue. It starts paying when county revenue falls below 90% of expected. It pays the whole band when revenue falls to your coverage level. You must buy an underlying policy such as RP to add it.</p>
       <p><b>ECO</b> (Enhanced Coverage Option) is the next band up, 90% to 95% of expected county revenue, also on the county. For 2027 there is one ECO band; the old 90% choice is gone.</p>
-      <p><b>ARC-CO</b> is a USDA farm program, not insurance. It pays on 85% of your base acres when the county&rsquo;s actual revenue falls below 90% of its benchmark revenue, up to 12% of benchmark. Enrolling costs nothing, and a payment comes after the crop&rsquo;s marketing year ends, in the fall of the next year.</p>
+      <p><b>ARC-CO</b> is a USDA farm program, not insurance. It pays on 85% of your base acres when county revenue falls below 90% of its benchmark. The most it pays is 12% of benchmark. Enrolling costs nothing, and a payment comes after the crop&rsquo;s marketing year ends, in the fall of the next year.</p>
       <p>Because SCO, ECO and ARC-CO all pay on county results, they tend to pay in the same years. A farm with its own bad year in a good county year collects from RP only.</p>
 
       <h2 id="method">Method and sources</h2>
       <ul class="srcs">
-        <li><b>SCO.</b> The Supplemental Coverage Option Endorsement for the 2027 crop year (27-SCO), released by RMA in June 2026. Trigger 90% of expected area revenue; protection equals (90% minus your coverage level) times your liability divided by your coverage level; the premium is figured on the projected price; the payment factor is (90% minus the final area ratio) divided by (90% minus your coverage level), no more than 1. The planner&rsquo;s arithmetic reproduces the worked example in section 13 of that endorsement to the dollar.</li>
+        <li><b>SCO.</b> The Supplemental Coverage Option Endorsement for the 2027 crop year (27-SCO), released by RMA in June 2026. It pays below 90% of expected area revenue. Protection is (90% minus your coverage level) times your liability, divided by your coverage level. The premium is figured on the projected price. The payment factor is (90% minus the final area ratio) divided by (90% minus your coverage level), no more than 1. The planner&rsquo;s arithmetic reproduces the worked example in section 13 of that endorsement to the dollar.</li>
         <li><b>ECO.</b> The Enhanced Coverage Option Endorsement for the 2027 crop year (27-ECO), released by RMA in June 2026. One trigger at 95% and a 5% band; not available on acres insured at 95% or under catastrophic coverage. Its section 13 example is reproduced to the dollar.</li>
-        <li><b>SCO with ARC.</b> RMA&rsquo;s 2025 amendment for the One Big Beautiful Bill Act removed the rule that kept SCO off acres enrolled in ARC, for policies with a sales closing date on or after July 1, 2025, and raised the SCO subsidy to 80%.</li>
-        <li><b>Rates, T-yields, expected county yields and subsidy.</b> RMA&rsquo;s Actuarial Data Master for the 2027 crop year: the county transitional yield, the SCO expected county yield, the SCO and ECO base rates for each coverage level, and the subsidy factors. Rates depend on a price volatility factor RMA posts in February; until then the planner uses the 2026 factor and says so.</li>
-        <li><b>RP premium.</b> Not figured. RMA&rsquo;s RP rating combines continuous rating, simulated price and yield draws and unit and historical revenue adjustments that are not published in a form AGSIST could check, so the planner shows only RMA&rsquo;s subsidy share for your units and coverage and takes your agent&rsquo;s quote.</li>
-        <li><b>ARC-CO.</b> The ARC and PLC rule in the Federal Register, Jan 12, 2026: guarantee 90% of benchmark revenue, payment capped at 12%, paid on 85% of base acres, 2025 through 2031. Benchmark yields from FSA&rsquo;s county file; the 2027 benchmark price as on the <a href="/arc-plc">ARC or PLC</a> page. Payments are shown before the sequestration cut.</li>
-        <li><b>Scenarios.</b> Set cases, not forecasts and not odds. The farm yield moves by the same share as the county yield; the season-average price used for ARC-CO is set equal to the harvest price. Real farms and counties do not move together that neatly.</li>
-        <li><b>Projected price.</b> The new-crop futures settle from the AGSIST price feed until RMA publishes the 2027 projected price, the February average of the December corn or November soybean contract.</li>
+        <li><b>SCO with ARC.</b> RMA&rsquo;s 2025 amendment for the One Big Beautiful Bill Act removed the rule that kept SCO off acres enrolled in ARC. It applies to policies with a sales closing date on or after July 1, 2025. It also raised the SCO subsidy to 80%.</li>
+        <li><b>Rates, T-yields, expected county yields and subsidy.</b> RMA&rsquo;s Actuarial Data Master for the 2027 crop year. It gives the county transitional yield, the SCO expected county yield, the SCO and ECO base rates and the subsidy factors. Rates depend on a price volatility factor RMA posts in February; until then the planner uses the 2026 factor and says so.</li>
+        <li><b>RP premium.</b> Not figured. RMA&rsquo;s RP rating uses continuous rating, simulated price and yield draws, and unit and revenue adjustments. That method is not published in a form AGSIST could check. So the planner shows only RMA&rsquo;s subsidy share for your units and coverage, and takes your agent&rsquo;s quote.</li>
+        <li><b>ARC-CO.</b> The ARC and PLC rule in the Federal Register, Jan 12, 2026. The guarantee is 90% of benchmark revenue, the payment is capped at 12%, and it is paid on 85% of base acres, 2025 through 2031. Benchmark yields from FSA&rsquo;s county file; the 2027 benchmark price as on the <a href="/arc-plc">ARC or PLC</a> page. Payments are shown before the sequestration cut.</li>
+        <li><b>Scenarios.</b> Set cases, not forecasts and not odds. The farm yield moves by the same share as the county yield. The marketing-year price used for ARC-CO is set equal to the harvest price. Real farms and counties do not move together that neatly.</li>
+        <li><b>Projected price.</b> The new-crop futures settle from the AGSIST price feed. RMA sets the 2027 projected price from February settles of the December corn or November soybean contract.</li>
       </ul>
       <p class="by">Credits: USDA Risk Management Agency, USDA Farm Service Agency, CME Group futures settles.</p>
 
