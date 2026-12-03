@@ -1,1 +1,1 @@
-Farm sale pages: Maryland's recorded farm sales by county, each with a link to the state's own record (land-sales.js?v=9, here.js?v=71, loader.js?v=31 and CV 119)
+Farm sale pages: Maryland's recorded farm sales by county, each naming its source in words (land-sales.js?v=10, here.js?v=71, loader.js?v=31 and CV 119)

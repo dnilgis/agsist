@@ -258,18 +258,18 @@
     var flag = o.flag === 1 ? 'Unusual price: above the county’s usual' : o.flag === -1 ? 'Unusual price: below the county’s usual' : '';
     if (o.cu) flag = (flag ? flag + '; ' : '') + 'Enrolled in current use';   /* Vermont: current use enrollment, a fact per sale */
     var dm = f.dates === 'month' || MONTH[f.st];
-    var when = o.when ? (dm ? mon(o.when) : MON[+o.when.slice(5, 7) - 1] + ' ' + (+o.when.slice(8, 10)) + ', ' + o.when.slice(0, 4) + (o.recorded ? '' : '*')) : '';
+    var when0 = o.when ? (dm ? mon(o.when) : MON[+o.when.slice(5, 7) - 1] + ' ' + (+o.when.slice(8, 10)) + ', ' + o.when.slice(0, 4)) : '';
+    var when = when0 && !dm && !o.recorded ? when0 + '*' : when0;
     var dls = o.ri !== undefined ? ' data-ls="' + esc(JSON.stringify(DCOLS.map(function (k) { return k === 'cu' ? (o.cu ? 1 : 0) : o[k] == null ? null : o[k]; }))) + '"' : '';
     return '<tr data-k="' + esc(o.kind) + '"' + dls + '><td>' + esc(when) + '</td><td>' + esc((o.place ? o.place + ', ' : '') + f.county + ' County, ' + f.st) + '</td>'
       + '<td class="n">' + esc(acresCell(o.acres)) + '</td><td class="n">' + esc(money(o.price)) + '</td><td class="n">' + esc(o.ppa != null ? money(o.ppa) : '') + '</td>'
-      + '<td>' + esc((f.kinds && f.kinds[o.kind]) || '') + '</td><td>' + [esc([flag, o.kind === 'a' && o.au ? tractWords(o.au) : ''].filter(Boolean).join('; ')), recLink(f.st, o.src)].filter(Boolean).join('; ') + '</td>'
+      + '<td>' + esc((f.kinds && f.kinds[o.kind]) || '') + '</td><td>' + esc([flag, o.kind === 'a' && o.au ? tractWords(o.au) : '', srcNote(f.st, when0)].filter(Boolean).join('; ')) + '</td>'
       /* a state whose file names no one (Florida, New Jersey: names null): no button that would load nothing */
       + (NONAMES ? '' : '<td>' + (f.names && o.kind !== 'a' ? '<button type="button" class="ls-nm" data-ls-id="' + esc(o.id) + '" data-ls-f="' + esc(f.names) + '">Show buyer and seller</button>' : '') + '</td>') + '</tr>';
   }
-  /* the link back to the state's own record of a sale (Maryland, Dec 3, 2026: build_land_sales.SRC_LINK), only to that state's site */
-  var REC = { MD: ['https://sdat.dat.maryland.gov/', 'Maryland record'] };
-  function recUrl(st, u) { var R = REC[st]; return R && typeof u === 'string' && u.indexOf(R[0]) === 0 && !/[\s"'<>]/.test(u) ? u : ''; }
-  function recLink(st, u) { var v = recUrl(st, u); return v ? '<a class="ls-rec" href="' + esc(v) + '" rel="noopener nofollow" target="_blank">' + esc(REC[st][1]) + '</a>' : ''; }
+  /* a sale's source named in words in its note (Maryland, Dec 3, 2026: build_land_sales.SRC_TEXT); never a link (Oct 29) */
+  var SRCT = { MD: 'Maryland SDAT (Maryland Open Data)' };
+  function srcNote(st, w) { return SRCT[st] && w ? SRCT[st] + ', transfer date ' + w : ''; }
   function listRows(f) { var C = f.cols && f.cols.length ? f.cols : LIST_COLS; return (f.s || []).map(function (a) { var o = {}; for (var i = 0; i < C.length; i++) o[C[i]] = a[i]; if (f.lx && f.lx[o.id]) o.lx = f.lx[o.id]; if (f.au && f.au[o.id]) { o.au = f.au[o.id]; if (o.au[1]) AUURL[o.id] = o.au[1]; } return o; }); }
   function fullList(box) {
     if (box.getAttribute('data-ls-done')) return;
@@ -318,7 +318,7 @@
   var DCOLS = ['id', 'when', 'recorded', 'acres', 'price', 'ppa', 'place', 'kind', 'flag', 'cu', 'ri', 'g', 'm', 'lx', 'au'];
   /* the only columns of the county file this panel takes; every other column (the names among them) is never read */
   var KEEP = ['doc', 'date', 'price', 'acres', 'tac', 'np', 'cls', 'conv', 'pid', 'muni', 'legal', 'str', 'exempt', 'ac1', 'rec', 'acx',
-    'pp', 'rr', 'mfl', 'fin', 'use0', 'use1', 'glv', 'avl', 'avb', 'avy', 'lsf', 'yb', 'url'];
+    'pp', 'rr', 'mfl', 'fin', 'use0', 'use1', 'glv', 'avl', 'avb', 'avy', 'lsf', 'yb'];
   var NOT_REC = 'not in the state record', NOT_YET = 'not in our copy yet';
   var KINDW = { f: 'farmland', b: 'with buildings', w: 'forest', s: 'small parcel (under 20 acres)' };
   var MIDW = { b: 'it has buildings', w: 'it is forest land', a: 'the record does not state the acres', s: 'it is under 20 acres',
@@ -347,7 +347,7 @@
       pid: 'Parcel number', price: 'Sale price on the Florida sale data file.',
       cls: { '4': 'Agricultural land', '6': 'Timberland', '7': 'Improved (buildings)' }, bldg: 1, tax: null, extra: [], month: 1 },
     /* Maryland (Dec 3, 2026): the state's real property open data, a parcel's latest sale. No account number, town, legal or
-       name is kept (doc and pid are a hash, so neither is shown); the link back to the state's own record is (url). */
+       name is kept (doc and pid are a hash, so neither is shown), and no link to the state's record (Oct 29). */
     MD: { form: 'record', doc: null, deed: 'Transfer date', rec: null, recNote: 'Maryland\u2019s file carries the transfer date, not a recording date.', place: null,
       pid: null, price: 'Consideration on the Maryland SDAT real property record.', legal: 'left out',
       cls: { '4': 'Agricultural land use', '7': 'Improved at the sale (a house or buildings)' }, bldg: 1, tax: null, taxNote: 'Not in Maryland\u2019s open data file.', extra: [] }
@@ -545,9 +545,7 @@
     ]));
     /* source and names */
     var src = (f && f.source) || SRC[st] || 'The state transfer records';
-    var rl = REC[st] ? (wait || gone || (recLink(st, rv('url')) || miss('no link in the state file'))) : '';
-    out.push('<h3 class="ls-dh">Source</h3><p class="ls-fine">' + esc(src) + (f && f.fetched_utc ? ', read ' + esc(day(String(f.fetched_utc).slice(0, 10))) : '') + '. A public record of one sale, not an appraisal.'
-      + (rl ? ' The state\u2019s own record: ' + rl + '.' : '') + '</p>');
+    out.push('<h3 class="ls-dh">Source</h3><p class="ls-fine">' + esc(src) + (f && f.fetched_utc ? ', read ' + esc(day(String(f.fetched_utc).slice(0, 10))) : '') + '. A public record of one sale, not an appraisal.</p>');
     out.push('<h3 class="ls-dh">Buyer and seller</h3><p>' + (nf ? namesBtnHtml(s.id, nf) : miss(NOT_REC)) + '</p>');
     return out.join('');
   }

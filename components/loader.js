@@ -1072,7 +1072,7 @@
         && !/^\/rent\/(illinois|wisconsin|indiana|vermont|new-jersey)(\.html)?\/?$/.test(location.pathname)
         && !/^\/farmland-atlas\/(indiana|vermont|new-jersey|florida)\/[a-z0-9-]+/.test(location.pathname)) return;
     var s = document.createElement('script');
-    s.src = '/components/land-sales.js?v=9';
+    s.src = '/components/land-sales.js?v=10';
     s.async = true;
     (document.head || document.documentElement).appendChild(s);
   }
