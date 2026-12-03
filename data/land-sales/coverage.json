@@ -8,7 +8,7 @@
   "nondisclosure": "Sale prices not public record",
   "unchecked": "Not checked yet"
  },
- "note": "Checked Oct 27, 2026. Indiana turned on Oct 27, Vermont and New Jersey Oct 29, Florida Nov 5, Maryland Dec 3. A state marked not public record is from the common lists and our own search; where it says to check, we have not read the state law ourselves yet. Auction results are public where a state keeps prices private, and are next on the list for those states.",
+ "note": "Checked Oct 27, 2026. Indiana turned on Oct 27, Vermont and New Jersey Oct 29, Florida Nov 5. A state marked not public record is from the common lists and our own search; where it says to check, we have not read the state law ourselves yet. Auction results are public where a state keeps prices private, and are next on the list for those states.",
  "states": [
   {
    "status": "unchecked",
@@ -182,11 +182,11 @@
    "name": "Maine"
   },
   {
-   "status": "live",
-   "source": "Maryland SDAT real property records via Maryland Open Data, agricultural land use, arms-length sales of 10 acres or more over $10,000, each parcel's latest sale, the last two years",
-   "names": "No",
-   "cadence": "Read here monthly",
-   "terms": "Public domain, free state open data",
+   "status": "unchecked",
+   "source": "Not checked yet. Usually the county recorder, assessor or a state transfer tax form; we look for a free statewide copy first.",
+   "names": "To check",
+   "cadence": "",
+   "terms": "To check",
    "st": "MD",
    "name": "Maryland"
   },
