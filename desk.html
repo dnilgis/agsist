@@ -439,7 +439,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
       var g = s.geo ? geo.filter(function (x) { return x.id === s.geo; })[0] : null;
       if (g) seenGeo[g.id] = 1;
       var portal = S.portals ? S.portals[i] : null;
-      var where = g ? 'Pages about and readers in ' + (g.states || []).join(', ') : (s.placements || []).join(', ').replace(/_/g, ' ');
+      var where = g ? 'Pages about and readers in ' + (g.states || []).join(', ') : (s.billing && s.billing.tier === 'cattle') ? 'Every cattle page (data/cattle-sponsor.json)' : (s.placements || []).join(', ').replace(/_/g, ' ');
       /* the Daily slot draws only while data/sponsor.json is active too (its own switch) */
       var daily = (s.placements || []).indexOf('daily_email') >= 0;
       var st = g ? liveState(g.active, g.start, g.end, s.ended, today)
