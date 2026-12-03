@@ -168,7 +168,7 @@
   function fill(id, noteId, r, noteText) {
     var e = $(id); if (!e) return;
     if (!typed[id]) e.value = r.p === null ? '' : r.p.toFixed(2);
-    set(noteId, esc(typed[id] ? (e.value === '' ? 'Type your price.' : 'Your price. Back to the barn price: the reset button.') : noteText));
+    set(noteId, esc(typed[id] ? (e.value === '' ? 'Type your price.' : 'Your price.') : noteText));
   }
   function prefill() {
     var now = Date.now();
