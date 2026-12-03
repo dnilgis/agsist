@@ -1,31 +1,26 @@
 {
- "about": "USDA program dates read by a person from each program's official page. quote is the page's own words; checked is the day it was read. A dated entry prints only when its quote carries the date (derived: the page states a rule with the month and day, and the year follows from it). State entries use the two-letter state; US means every state.",
+ "about": "USDA program dates, each quoted from a source opened honestly with our own user agent: the Federal Register, the Code of Federal Regulations on govinfo.gov, or farm press (credited Reported by <outlet>, <date>; published is the story's own date). A site that turns automated readers away is never read around: its program has no entry here and shows with no date. quote is the source's own words; checked is the day it was read. A dated entry prints only when its quote carries the date (press: the month and day within a year after the story; derived: a rule with the month and day, the year following from it). State entries use the two-letter state; US means every state.",
  "entries": [
   {
    "program": "arc-plc",
    "label": "2026 election and enrollment",
    "short": "2026 ARC/PLC signup deadline",
-   "opens": "2026-09-16",
-   "deadline": "2026-12-11",
-   "quote": "2026 Election and Enrollment - Sept. 16 through Dec. 11, 2026",
-   "checked": "2026-12-03"
-  },
-  {
-   "program": "arc-plc",
-   "label": "2027 election and enrollment",
-   "short": "2027 ARC/PLC signup deadline",
-   "opens": "2026-11-02",
-   "deadline": "2027-03-15",
-   "quote": "2027 Election and Enrollment - Nov. 2, 2026, through March 15, 2027",
+   "deadline": "2026-12-18",
+   "quote": "The 2026 Ag Risk Coverage and Price Loss Coverage Program sign-up has been extended to December 18.",
+   "published": "2026-11-30",
+   "source": "Reported by Brownfield Ag News, Nov 30, 2026",
+   "source_url": "https://brownfieldagnews.com/news/usda-extends-2026-arc-and-plc-enrollment-deadline/",
    "checked": "2026-12-03"
   },
   {
    "program": "dmc",
    "label": "2027 enrollment",
    "short": "DMC 2027 enrollment deadline",
-   "opens": "2026-10-05",
    "deadline": "2026-12-18",
-   "quote": "2027 Enrollment: Oct. 5 through Dec. 18, 2026",
+   "quote": "Beyond ARC and PLC, the deadline for the 2027 Dairy Margin Coverage (DMC) enrollment is also set for Dec. 18.",
+   "published": "2026-11-30",
+   "source": "Reported by DTN, Nov 30, 2026",
+   "source_url": "https://www.dtnpf.com/agriculture/web/ag/news/article/2026/11/30/arcplc-signup-extended-1-week-risks",
    "checked": "2026-12-03"
   },
   {
@@ -33,7 +28,9 @@
    "label": "applications for the 2025 and 2026 program years",
    "short": "Organic certification cost share deadline",
    "deadline": "2026-12-31",
-   "quote": "December 31, 2026: deadline to apply for OCCSP 2025 and 2026 program years",
+   "quote": "FSA county offices will accept applications for OCCSP payments from producers and handlers for the 2025 and 2026 program years until December 31, 2026.",
+   "source": "Federal Register, Jul 6, 2026 (the OCCSP rule)",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-06/html/2026-13571.htm",
    "checked": "2026-12-03"
   },
   {
@@ -42,7 +39,9 @@
    "short": "ELAP deadline for 2026 losses",
    "deadline": "2027-03-01",
    "derived": true,
-   "quote": "Final Date to Submit an Application for Payment: March 1 after the program year in which the loss occurred.",
+   "quote": "the participant must submit ... to the FSA county office by March 1 after the end of the applicable program year",
+   "source": "7 CFR 1416.107, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol10/xml/CFR-2026-title7-vol10-part1416.xml",
    "checked": "2026-12-03"
   },
   {
@@ -51,7 +50,9 @@
    "short": "LFP deadline for 2026 grazing losses",
    "deadline": "2027-03-01",
    "derived": true,
-   "quote": "Applications must be submitted by March 1 following the end of the calendar year in which the grazing loss occurred.",
+   "quote": "to the administrative FSA county office no later than March 1 after the end of the calendar year in which the grazing loss occurred.",
+   "source": "7 CFR 1416.206, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol10/xml/CFR-2026-title7-vol10-part1416.xml",
    "checked": "2026-12-03"
   },
   {
@@ -60,37 +61,52 @@
    "short": "LIP deadline for 2026 losses",
    "deadline": "2027-03-01",
    "derived": true,
-   "quote": "Final Date to submit a Notice of Loss and Application for Payment March 1 after the program year in which the loss occurred.",
+   "quote": "a completed application for payment ... no later than March 1 after the end of the calendar year in which the eligible loss condition occurred.",
+   "source": "7 CFR 1416.305, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol10/xml/CFR-2026-title7-vol10-part1416.xml",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "arc-plc",
+   "label": "2027 election and enrollment",
+   "short": "2027 ARC/PLC signup deadline",
+   "deadline": "2027-03-15",
+   "quote": "The USDA says the 2027 crop year enrollment deadline remains March 15, 2027.",
+   "published": "2026-11-30",
+   "source": "Reported by Brownfield Ag News, Nov 30, 2026",
+   "source_url": "https://brownfieldagnews.com/news/usda-extends-2026-arc-and-plc-enrollment-deadline/",
    "checked": "2026-12-03"
   },
   {
    "program": "tap",
    "rule": "Apply within 90 days of the disaster, or of the day the loss shows.",
-   "quote": "Application for Payment: Must be submitted within 90 calendar days of the disaster event or when the loss is apparent.",
+   "quote": "must provide an application for payment ... within 90 calendar days of the disaster event or date when the loss ... is apparent to the producer.",
+   "source": "7 CFR 1416.405, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol10/xml/CFR-2026-title7-vol10-part1416.xml",
    "checked": "2026-12-03"
   },
   {
    "program": "nap",
    "rule": "Apply by each crop's own application closing date.",
-   "quote": "Applications must be submitted by the crop-specific application closing date.",
+   "quote": "producers must file an application for coverage under this part by the application closing date.",
+   "source": "7 CFR 1437.7, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol10/xml/CFR-2026-title7-vol10-part1437.xml",
    "checked": "2026-12-03"
   },
   {
    "program": "mal",
    "rule": "Apply by the final loan availability date for the crop.",
-   "quote": "Applications must be submitted by the final loan availability date for the commodity.",
+   "quote": "a producer must execute a note and security agreement or LDP application on or before the applicable final loan availability date",
+   "source": "7 CFR 1421.7, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol10/xml/CFR-2026-title7-vol10-part1421.xml",
    "checked": "2026-12-03"
   },
   {
    "program": "ecp",
-   "rule": "Signup opens after a natural disaster, when FSA announces one.",
-   "quote": "Applications are accepted during announced signup periods following a natural disaster event.",
-   "checked": "2026-12-03"
-  },
-  {
-   "program": "crp",
-   "none": "No CRP signup is open on the FSA page. The fiscal 2026 signups closed between April 17 and May 29, 2026.",
-   "quote": "Continuous CRP: Closed May 1, 2026. General CRP: Closed April 17, 2026. Grassland CRP: May 4, 2026 - May 29, 2026.",
+   "rule": "Signup opens in an enrollment period USDA announces, often after a natural disaster.",
+   "quote": "Subject to the availability of funds, the Deputy Administrator shall provide for an enrollment period for submitting ECP or EFRP cost-share requests.",
+   "source": "7 CFR 701.13, Code of Federal Regulations (Jan 1, 2026 edition)",
+   "source_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol7/xml/CFR-2026-title7-vol7-part701.xml",
    "checked": "2026-12-03"
   }
  ]
