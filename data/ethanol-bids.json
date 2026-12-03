@@ -1,13 +1,13 @@
 {
  "schema": "agsist-ethanol-bids/1",
- "generated": "2026-12-02T21:47:56Z",
+ "generated": "2026-12-03T21:56:02Z",
  "source": "USDA AMS",
  "credit": "USDA AMS, National Daily Ethanol Report and National Weekly Grain Co-Products Report",
  "corn": {
   "report": "National Daily Ethanol Report",
   "slug": "3617",
-  "report_date": "2026-12-02",
-  "published": "2026-12-02 08:13:33",
+  "report_date": "2026-12-03",
+  "published": "2026-12-03 07:44:45",
   "unit": "$/bu",
   "basis_unit": "cents/bu",
   "terms": "#2 yellow corn, delivered to the plant by truck, current delivery",
@@ -18,126 +18,126 @@
     "state_name": "Illinois",
     "region": null,
     "label": "Illinois",
-    "bid_lo": 4.455,
-    "bid_hi": 4.815,
+    "bid_lo": 4.4975,
+    "bid_hi": 4.8575,
     "basis_lo": -15.0,
     "basis_hi": 21.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.6093,
-    "avg_year_ago": 4.4743
+    "avg": 4.6532,
+    "avg_year_ago": 4.415
    },
    {
     "state": "IA",
     "state_name": "Iowa",
     "region": "East",
     "label": "Iowa East",
-    "bid_lo": 4.225,
-    "bid_hi": 4.555,
-    "basis_lo": -38.0,
+    "bid_lo": 4.2975,
+    "bid_hi": 4.5975,
+    "basis_lo": -35.0,
     "basis_hi": -5.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.3858,
-    "avg_year_ago": 4.3446
+    "avg": 4.4321,
+    "avg_year_ago": 4.2804
    },
    {
     "state": "IA",
     "state_name": "Iowa",
     "region": "West",
     "label": "Iowa West",
-    "bid_lo": 4.185,
-    "bid_hi": 4.475,
+    "bid_lo": 4.2275,
+    "bid_hi": 4.5175,
     "basis_lo": -42.0,
     "basis_hi": -13.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.3397,
-    "avg_year_ago": 4.2211
+    "avg": 4.394,
+    "avg_year_ago": 4.1618
    },
    {
     "state": "MN",
     "state_name": "Minnesota",
     "region": null,
     "label": "Minnesota",
-    "bid_lo": 4.005,
-    "bid_hi": 4.325,
+    "bid_lo": 4.0475,
+    "bid_hi": 4.2975,
     "basis_lo": -60.0,
-    "basis_hi": -28.0,
+    "basis_hi": -35.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.17,
-    "avg_year_ago": 4.1267
+    "avg": 4.2042,
+    "avg_year_ago": 4.0617
    },
    {
     "state": "MO",
     "state_name": "Missouri",
     "region": null,
     "label": "Missouri",
-    "bid_lo": 4.335,
-    "bid_hi": 4.605,
+    "bid_lo": 4.3775,
+    "bid_hi": 4.6475,
     "basis_lo": -27.0,
     "basis_hi": 0.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.4575,
-    "avg_year_ago": 4.3125
+    "avg": 4.5,
+    "avg_year_ago": 4.245
    },
    {
     "state": "NE",
     "state_name": "Nebraska",
     "region": null,
     "label": "Nebraska",
-    "bid_lo": 4.055,
-    "bid_hi": 4.805,
+    "bid_lo": 4.0975,
+    "bid_hi": 4.8475,
     "basis_lo": -55.0,
     "basis_hi": 20.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.5003,
-    "avg_year_ago": 4.2129
+    "avg": 4.544,
+    "avg_year_ago": 4.1521
    },
    {
     "state": "OH",
     "state_name": "Ohio",
     "region": null,
     "label": "Ohio",
-    "bid_lo": 4.605,
-    "bid_hi": 4.755,
+    "bid_lo": 4.6475,
+    "bid_hi": 4.8175,
     "basis_lo": 0.0,
-    "basis_hi": 15.0,
+    "basis_hi": 17.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.68,
-    "avg_year_ago": 4.5833
+    "avg": 4.7342,
+    "avg_year_ago": 4.5267
    },
    {
     "state": "SD",
     "state_name": "South Dakota",
     "region": null,
     "label": "South Dakota",
-    "bid_lo": 3.855,
-    "bid_hi": 4.275,
+    "bid_lo": 3.8975,
+    "bid_hi": 4.3175,
     "basis_lo": -75.0,
     "basis_hi": -33.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.0179,
-    "avg_year_ago": 3.8508
+    "avg": 4.0717,
+    "avg_year_ago": 3.7867
    },
    {
     "state": "WI",
     "state_name": "Wisconsin",
     "region": null,
     "label": "Wisconsin",
-    "bid_lo": 4.005,
-    "bid_hi": 4.305,
+    "bid_lo": 4.0475,
+    "bid_hi": 4.3475,
     "basis_lo": -60.0,
     "basis_hi": -30.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.137,
-    "avg_year_ago": 4.038
+    "avg": 4.1795,
+    "avg_year_ago": 3.977
    }
   ]
  },
@@ -351,5 +351,5 @@
    }
   ]
  },
- "daily_line": "Ethanol plants bid $3.85 to $4.82 for corn in 8 states, basis -75 to +21 cents against March futures (USDA AMS, National Daily Ethanol Report, Dec 2, 2026)."
+ "daily_line": "Ethanol plants bid $3.89 to $4.86 for corn in 8 states, basis -75 to +21 cents against March futures (USDA AMS, National Daily Ethanol Report, Dec 3, 2026)."
 }
