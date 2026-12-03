@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#111a0a">
-  <title>Cattle Profit or Loss Calculator: Cow-Calf, Stocker, Fed Cattle | AGSIST</title>
-  <meta name="description" content="Free cattle profit or loss calculators for cow-calf, stocker or backgrounder and fed cattle: breakeven per cwt and profit per head, Iowa State 2026 budget costs, this week's USDA prices filled in.">
+  <title>Cattle Profit or Loss Calculator: Cow-Calf, Stocker, Fed | AGSIST</title>
+  <meta name="description" content="Free cattle profit or loss calculators for cow-calf, stocker and fed cattle: breakeven per cwt and profit per head, with this week's USDA prices filled in.">
   <meta name="author"      content="AGSIST">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical"    href="https://agsist.com/cattle-profit-calculator">
@@ -81,7 +81,7 @@
     @media(max-width:480px){.lo{padding-left:12px;padding-right:12px}.pl-ans{padding-left:12px;padding-right:12px}.pl-grid{gap:.6rem .6rem}.pl-tabs button{font-size:.86rem}}
   </style>
   <noscript><style>.pl-panel[hidden]{display:block!important}.pl-tabs{display:none}</style></noscript>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cattle profit or loss calculator", "url": "https://agsist.com/cattle-profit-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free cattle profit or loss calculators for cow-calf, stocker or backgrounder and fed cattle: breakeven per cwt and profit per head, Iowa State 2026 budget costs, this week's USDA prices filled in.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cattle profit or loss calculator", "url": "https://agsist.com/cattle-profit-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": "Free cattle profit or loss calculators for cow-calf, stocker and fed cattle: breakeven per cwt and profit per head, with this week's USDA prices filled in.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGSIST", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "Sale barn prices", "item": "https://agsist.com/cattle-auction-prices"}, {"@type": "ListItem", "position": 3, "name": "Cattle profit or loss calculator", "item": "https://agsist.com/cattle-profit-calculator"}]}</script>
 </head>
 <body>
@@ -110,7 +110,7 @@
     <article class="lo">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rarr; <a href="/cattle-auction-prices">Sale barn prices</a> &rarr; Profit or loss calculator</nav>
       <h1>Cattle Profit or Loss Calculator</h1>
-      <p class="by">Cow-calf, stocker or backgrounder, and fed cattle. Breakeven a cwt and profit or loss a head, with Iowa State’s 2026 budget costs and this week’s USDA prices filled in. Every number can be changed to your own.</p>
+      <p class="by">Cow-calf, stocker or backgrounder, and fed cattle. Breakeven a cwt and profit or loss a head. Costs come from Iowa State’s 2026 budgets, prices from this week’s USDA reports. Every number can be changed to your own.</p>
       <div class="pl-tabs" role="tablist" aria-label="Which cattle">
         <button type="button" role="tab" id="tab-cow-calf" aria-controls="cow-calf" aria-selected="true">Cow-calf</button>
         <button type="button" role="tab" id="tab-stocker" aria-controls="stocker" aria-selected="false" tabindex="-1">Stocker</button>
@@ -120,7 +120,7 @@
       <noscript><p class="pl-cite">The calculators work in your browser, so they need JavaScript.</p></noscript>
     <section class="pl-panel" id="cow-calf" role="tabpanel" aria-labelledby="tab-cow-calf">
       <h2>Cow-calf profit or loss, a cow a year</h2>
-      <p class="pl-what">What your calves need to bring to cover a year of keeping the cow, and what this year’s calf prices leave you.</p>
+      <p class="pl-what">What your calves need to bring to pay for a year of the cow. And what this week’s calf prices leave you.</p>
       <div class="pl-ans" id="cc-ans" aria-live="polite"><span class="pl-be">Breakeven: -</span><span class="pl-v">Working it out.</span></div>
       <div class="pl-grid">
         <div class="pl-sec">Steer calves</div>
@@ -132,13 +132,13 @@
         <div class="pl-f"><label for="cc-hw">Weight <small>(lb)</small></label><input id="cc-hw" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
         <div class="pl-f pl-wide"><label for="cc-hp">Heifer calf price <small>($ a cwt)</small></label><input id="cc-hp" type="number" inputmode="decimal" min="0" step="any" placeholder="Type your price"><span class="pl-n" id="cc-hp-n" aria-live="polite"></span></div>
         <div class="pl-sec">Costs and cull income, a cow a year</div>
-        <div class="pl-f"><label for="cc-var">Cash costs <small>($)</small></label><input id="cc-var" type="number" inputmode="decimal" min="0" step="any" value="699"></div>
+        <div class="pl-f"><label for="cc-var">Cash costs <small>($)</small></label><input id="cc-var" type="number" inputmode="decimal" min="0" step="any" value="698.98"></div>
         <div class="pl-f"><label for="cc-fix">Fixed costs <small>($)</small></label><input id="cc-fix" type="number" inputmode="decimal" min="0" step="any" value="449"></div>
         <div class="pl-f pl-wide"><label for="cc-cull">Cull cow income <small>($)</small></label><input id="cc-cull" type="number" inputmode="decimal" min="0" step="any" value="425"></div>
       </div>
       <div class="pl-rows" id="cc-rows" aria-live="polite"></div>
       <button type="button" class="pl-reset" data-reset="cow-calf">Back to the budget and this week’s prices</button>
-      <p class="pl-cite">Cost and herd figures: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (Ag Decision Maker File B1-21, revised June 2026), Beef Cow-Calf, one cow unit, hay and pasture, calves sold. Head sold a cow is after keeping replacement heifers (92% calf crop). Cash costs are feed, vet, machinery, marketing, interest and labor; fixed costs are fences and equipment, interest on the herd and the bull.</p>
+      <p class="pl-cite">Cost and herd figures: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (File B1-21, June 2026). Budget used: Beef Cow-Calf, one cow unit, hay and pasture, calves sold. Head sold a cow is after keeping replacement heifers (92% calf crop). Cash costs are feed, vet, machinery, marketing, interest and labor. Fixed costs are fences and equipment, interest on the herd and the bull.</p>
     </section>
     <section class="pl-panel" id="stocker" role="tabpanel" aria-labelledby="tab-stocker" hidden>
       <h2>Stocker or backgrounder profit or loss, a head</h2>
@@ -153,18 +153,18 @@
         <div class="pl-f"><label for="st-sw">Weight <small>(lb)</small></label><input id="st-sw" type="number" inputmode="decimal" min="0" step="any" value="750"></div>
         <div class="pl-f"><label for="st-sp">Feeder price <small>($ a cwt)</small></label><input id="st-sp" type="number" inputmode="decimal" min="0" step="any" placeholder="Type your price"><span class="pl-n" id="st-sp-n" aria-live="polite"></span></div>
         <div class="pl-sec">Costs</div>
-        <div class="pl-f"><label for="st-cog">Cost of gain <small>($ a lb)</small></label><input id="st-cog" type="number" inputmode="decimal" min="0" step="any" value="0.82"></div>
+        <div class="pl-f"><label for="st-cog">Cost of gain <small>($ a lb)</small></label><input id="st-cog" type="number" inputmode="decimal" min="0" step="any" value="0.8213"></div>
         <div class="pl-f"><label for="st-mo">Months owned <small>(months)</small></label><input id="st-mo" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
         <div class="pl-f"><label for="st-int">Interest <small>(% a year)</small></label><input id="st-int" type="number" inputmode="decimal" min="0" step="any" value="7.11"></div>
         <div class="pl-f"><label for="st-dl">Death loss <small>(% of the cost)</small></label><input id="st-dl" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
       </div>
       <div class="pl-rows" id="st-rows" aria-live="polite"></div>
       <button type="button" class="pl-reset" data-reset="stocker">Back to the budget and this week’s prices</button>
-      <p class="pl-cite">Weights, months, interest and death loss: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (Ag Decision Maker File B1-21, revised June 2026), Backgrounding Steer Calves, winter corn and hay ration. Cost of gain is that budget’s feed, vet, machinery, marketing, labor, housing and interest on those costs over the 300 lb it puts on, $246 a head, or $0.82 a lb. Interest on the calf and death loss are figured from the price you pay, so they are left out of it. Compare your cost of gain with what buyers paid for added pounds: <a href="/cattle-auction-prices#vog">value of gain at the sale barns</a>.</p>
+      <p class="pl-cite">Source: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (File B1-21, June 2026). Budget used: Backgrounding Steer Calves, winter corn and hay ration. Cost of gain is the budget’s feed, vet, machinery, marketing, labor, housing and the interest on them: $246.39 a head. Over the 300 lb put on, that is $0.8213 a lb. Interest on the calf and death loss come from the price you pay instead. Set your cost of gain beside what the sale barns paid for added pounds: <a href="/cattle-auction-prices#vog">value of gain</a>.</p>
     </section>
     <section class="pl-panel" id="fed-cattle" role="tabpanel" aria-labelledby="tab-fed-cattle" hidden>
       <h2>Fed cattle profit or loss, a head</h2>
-      <p class="pl-what">Buy a feeder steer, finish it, sell it fed: the live price that covers it, and what this week’s cash trade leaves.</p>
+      <p class="pl-what">Buy a feeder steer, finish it, sell it fed. The live price that covers it, and what this week’s cash trade leaves.</p>
       <div class="pl-ans" id="fd-ans" aria-live="polite"><span class="pl-be">Breakeven: -</span><span class="pl-v">Working it out.</span></div>
       <div class="pl-grid">
         <div class="pl-sec">Buy</div>
@@ -174,23 +174,23 @@
         <div class="pl-f"><label for="fd-sw">Weight <small>(lb)</small></label><input id="fd-sw" type="number" inputmode="decimal" min="0" step="any" value="1350"></div>
         <div class="pl-f"><label for="fd-sp">Fed steer price <small>($ a cwt, live)</small></label><input id="fd-sp" type="number" inputmode="decimal" min="0" step="any" placeholder="Type your price"><span class="pl-n" id="fd-sp-n" aria-live="polite"></span></div>
         <div class="pl-sec">Costs</div>
-        <div class="pl-f"><label for="fd-cog">Cost of gain <small>($ a lb)</small></label><input id="fd-cog" type="number" inputmode="decimal" min="0" step="any" value="0.88"></div>
+        <div class="pl-f"><label for="fd-cog">Cost of gain <small>($ a lb)</small></label><input id="fd-cog" type="number" inputmode="decimal" min="0" step="any" value="0.8784"></div>
         <div class="pl-f"><label for="fd-mo">Months owned <small>(months)</small></label><input id="fd-mo" type="number" inputmode="decimal" min="0" step="any" value="6.5"></div>
         <div class="pl-f"><label for="fd-int">Interest <small>(% a year)</small></label><input id="fd-int" type="number" inputmode="decimal" min="0" step="any" value="7.11"></div>
         <div class="pl-f"><label for="fd-dl">Death loss <small>(% of the cost)</small></label><input id="fd-dl" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
       </div>
       <div class="pl-rows" id="fd-rows" aria-live="polite"></div>
       <button type="button" class="pl-reset" data-reset="fed-cattle">Back to the budget and this week’s prices</button>
-      <p class="pl-cite">Weights, months, interest and death loss: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (Ag Decision Maker File B1-21, revised June 2026), Finishing Yearling Steers, corn and hay ration. Cost of gain is that budget’s feed, vet, machinery, marketing, labor, housing and interest on those costs over the 600 lb it puts on, $527 a head, or $0.88 a lb. Interest on the feeder and death loss are figured from the price you pay. Against the live cattle futures board instead of cash: <a href="/cattle-futures-prices#cost-of-gain-calculator">the cost-of-gain calculator</a>.</p>
+      <p class="pl-cite">Source: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (File B1-21, June 2026). Budget used: Finishing Yearling Steers, corn and hay ration. Cost of gain is the budget’s feed, vet, machinery, marketing, labor, housing and the interest on them: $527.06 a head. Over the 600 lb put on, that is $0.8784 a lb. Interest on the feeder and death loss come from the price you pay. Against the live cattle futures board instead of cash: <a href="/cattle-futures-prices#cost-of-gain-calculator">the cost-of-gain calculator</a>.</p>
     </section>
       <h2>How to read it</h2>
-      <p><b>Breakeven</b> is the sale price, in dollars a hundredweight, that pays every cost on the page. Below it you lose money on each head; above it you make some. The cow-calf tab also gives the breakeven on cash costs alone, which is what keeps the cows this year before fences, equipment and the herd itself are paid for.</p>
-<p><b>Profit or loss</b> uses the prices in the boxes. The barn prices filled in are last week’s averages for that weight class, not a bid for your cattle and not a forecast: your calves’ flesh, fill, lot size and the sale day move the check, and commission and trucking come out of it. A price floor on a later sale is what <a href="/lrp">LRP</a> covers.</p>
+      <p><b>Breakeven</b> is the sale price, in dollars a hundredweight, that pays every cost on the page. Below it you lose money on each head; above it you make some. The cow-calf tab also gives the breakeven on cash costs alone. That keeps the cows this year, before fences, equipment and the herd are paid for.</p>
+<p><b>Profit or loss</b> uses the prices in the boxes. The barn prices filled in are what that weight class brought last week. They are not a bid for your cattle and not a forecast. Flesh, fill, lot size and the sale day move your check, and commission and trucking come out of it. A price floor on a later sale is what <a href="/lrp">LRP</a> covers.</p>
       <details>
         <summary>Sources and terms</summary>
-        <p>Costs: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026, File B1-21, revised June 2026. The budgets are Iowa costs for planning at average or better management; your own records beat them.</p>
-        <p>Feeder and calf prices: USDA AMS Market News, single-barn feeder cattle auction reports, Medium and Large 1 and 1-2, the week’s average for the 50 lb class the weight falls in, with its head and barn count. When the state picked sold too few in that class, its region is used, then all reporting barns, and the line under the price says so. A week more than 16 days past its end is not filled in. Fed steer price: USDA AMS 5-area weekly weighted average, live FOB steers, all grades, under the same 16 days.</p>
-        <p>Left out: shrink, commission and trucking unless you put them in the cost of gain; taxes; your own labor beyond what the budget counts. Decision help only, not a promise of any price.</p>
+        <p>Costs: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026, File B1-21, revised June 2026. The budgets are Iowa costs for planning, at good management. Your own records beat them.</p>
+        <p>Feeder and calf prices: USDA AMS Market News, single-barn feeder cattle auction reports, Medium and Large 1 and 1-2. The price is the week’s weighted price for the 50 lb class the weight falls in, with its head and barn count. When the state picked sold too few in that class, its region is used, then all reporting barns. The line under the price says which. A week more than 16 days past its end is not filled in. Fed steer price: USDA AMS 5-area weekly weighted price, live FOB steers, all grades, under the same 16 days.</p>
+        <p>Left out: shrink, commission and trucking, unless you put them in the cost of gain. Also taxes, and your own labor past what the budget counts. Decision help only, not a promise of any price.</p>
       </details>
       <h2>Related</h2>
       <ul class="rel lo-rel">
