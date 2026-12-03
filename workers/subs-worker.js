@@ -19,7 +19,7 @@
  *     POST /desk/bid-reports   {key, action: approve|reject}: approve only a pending, unexpired report; reject a
  *                              pending or approved one (takes it down). 409 otherwise. {action: "seen", keys}: the
  *                              form digest marks the reports it has told the owner about (n: 1), so each is told once.
- *     GET  /bid-reports/live   approved, unexpired reports, public fields only (id, elev, commodity, cash, basis,
+ *     GET  /bid-reports/live   approved, unexpired reports, public fields only (id, status, elev, commodity, cash, basis,
  *                              contract, delivery, offered, expires): never the ZIP. The town-page builder reads it.
  *   A report expires 3 days after the day offered (shown that day and the 2 after); the builder applies the same rule.
  *   GET /desk adds bid_reports {pending, live, new_24h} (counts only). No new binding or secret.
@@ -3103,7 +3103,7 @@ async function brAll(env) {
 }
 // the public fields of an approved, unexpired report: what the builder may print, nothing more
 function brLiveRow(r) {
-  const o = { id: String(r.key || "").slice(-8), elev: r.elev, commodity: r.commodity, delivery: r.delivery,
+  const o = { id: String(r.key || "").slice(-8), status: r.status, elev: r.elev, commodity: r.commodity, delivery: r.delivery,
     offered: r.offered, expires: brExpires(r.offered) };
   if (typeof r.cash === "number") o.cash = r.cash;
   if (typeof r.basis === "number") { o.basis = r.basis; o.contract = r.contract; }
