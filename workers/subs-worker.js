@@ -5,6 +5,27 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.76 (2026-12-03): BIDS A FARMER REPORTS (Sig, Dec 3). POST /form takes one more kind, bid-report, from the town
+ *   pages (components/bid-report.js): elevator (a directory elevId, e plus 9 of 0-9a-z, or a dir_id of the directory's
+ *   shapes: reg:ST|slug|town, known:<digits> or known:<company>|<name>|<town>|ST, 120 characters at most; the worker
+ *   cannot see the directory, so the cap below bounds made-up ids), commodity (corn, soybeans, wheat, sorghum, oats), a cash price and/or a basis in cents
+ *   with its futures month (YYYY-MM, a month that commodity trades, this month to 24 ahead), each checked against a sane
+ *   range for that commodity, delivery ("now" or YYYY-MM, up to 12 months ahead, as the form offers), offered (YYYY-MM-DD, today or up to 2
+ *   days back, Central time) and an optional 5-digit ZIP. No name; an email, if sent, is dropped before anything is
+ *   stored. It is kept under bidr:<ms>:<rand>, status pending, never under form:, so the form digest never mails one.
+ *   Every field also rides in the key's metadata, so the desk and live reads are list() pages with no per-record get
+ *   (at most 5 pages and 20 gets for a record without metadata). A pending or approved record lives until 2 days after
+ *   it expires; a reject deletes it. Limits: the /form per-address limits, 5 reports per elevator per Central day from
+ *   everyone together (bidrq:<day>:<hmac of the id>:..., 2 days), and at most 200 pending reports in all (429 above). New routes, Bearer LIST_TOKEN only (a ?token= is refused), CORS for
+ *   agsist.com:
+ *     GET  /desk/bid-reports   every stored report with its key, status, expires and expired (desk/bid-reports.html)
+ *     POST /desk/bid-reports   {key, action: approve|reject}: approve only a pending, unexpired report (409
+ *                              otherwise); reject deletes a pending or approved one (takes it down; 404 once gone). {action: "seen", keys}: the
+ *                              form digest marks the reports it has told the owner about (n: 1), so each is told once.
+ *     GET  /bid-reports/live   approved, unexpired reports, public fields only (id, status, elev, commodity, cash, basis,
+ *                              contract, delivery, offered, expires): never the ZIP. The town-page builder reads it.
+ *   A report expires 3 days after the day offered (shown that day and the 2 after); the builder applies the same rule.
+ *   GET /desk adds bid_reports {pending, live, new_24h} (counts only). No new binding or secret.
  * v5.75 (2026-12-01): A TOWN OR COUNTY CARD SIGNUP ADDS THAT ELEVATOR TO THE NEW READER'S DAILY. POST /subscribe
  *   (JSON or form) takes one more optional field, elevator: one elevator id, exactly 8 lowercase hex characters, the whole
  *   raw string (the same id as /daily-elev/set; no trimming, no upper case; the worker holds no list of the network, so a well-formed id nobody uses just
@@ -2825,7 +2846,8 @@ async function deskBundle(env) {
   });
   const ledger = await deskPart(async () => ({ rows: await ledgerAll(env) }));
   return { ok: true, at: new Date(now).toISOString(), daily, notices, lists, briefed, orders, gifts, requests, sponsor_apps, ledger,
-    forms: await deskPart(() => formCounts(env)) };
+    forms: await deskPart(() => formCounts(env)),
+    bid_reports: await deskPart(() => brCounts(env, now)) };   // v5.76: counts only
 }
 
 // ---------- v5.45: GET /count-area, reader counts by area (counts only) ----------
@@ -2966,6 +2988,189 @@ async function formCounts(env) {
   const out = {};
   for (const kind of Object.keys(FORM_KINDS)) out[kind] = (await listKeys(env, "form:" + kind + ":")).length;
   return out;
+}
+
+// ---------- v5.76: bids a farmer reports (components/bid-report.js on the town pages) ----------
+// POST /form {kind: "bid-report", ...} is kept apart from the other forms: under bidr:<ms>:<rand>, never form:, so
+// the form digest never mails one and /form-list never lists one. Nothing shows until the owner approves it on the
+// desk (desk/bid-reports.html, Bearer routes below). A report expires BR_LIVE_DAYS after the day the bid was offered
+// (the builder, scripts/bid_reports.py, enforces the same rule). No name; an email, if one is sent, is dropped
+// before anything is stored. The ZIP is kept for the owner's desk only, never on the live list.
+const BR_KIND = "bid-report";
+// [lowest cash $/bu, highest cash $/bu, lowest basis cents, highest basis cents, futures months]
+const BR_COMMODITY = {
+  corn: [1.5, 12, -250, 150, [3, 5, 7, 9, 12]],
+  soybeans: [4, 30, -300, 200, [1, 3, 5, 7, 8, 9, 11]],
+  wheat: [2, 20, -300, 300, [3, 5, 7, 9, 12]],
+  sorghum: [1, 12, -300, 150, [3, 5, 7, 9, 12]],
+  oats: [1, 10, -300, 300, [3, 5, 7, 9, 12]],
+};
+const BR_LIVE_DAYS = 3;            // shown on the day offered and the 2 days after; gone on the third
+const BR_BACK_DAYS = 2;            // the day offered: today or up to 2 days back (Central time)
+const BR_ELEV_DAY_MAX = 5;         // reports for one elevator in one Central day, from everyone together
+const BR_KEEP_S = 2 * 24 * 3600;   // a pending or approved record is dropped this long after it expires; a reject deletes it
+const BR_PENDING_MAX = 200;        // reports waiting for the desk, from everyone together; new ones are refused above it
+const BR_LIST_PAGES = 5;           // list pages one read may walk (1,000 keys each): the desk GET stays far under 1,000 KV operations
+const BR_GET_MAX = 20;             // records without key metadata read one by one, at most this many per read
+const BR_KEY_RE = /^bidr:\d{10,16}:[0-9a-f]{8}$/;
+// The worker cannot see the elevator directory, so an id only has to have the directory's exact shape; the pending
+// cap and the per-elevator limit bound what made-up ids can do. The builder drops any id not in the directory.
+const BR_ELEV_ID_RE = /^e[0-9a-z]{9}$/;                    // a directory elevId (scripts/fetch_bids.py)
+const BR_DIR_ID_RE = /^(?:reg:[A-Z]{2}\|[A-Za-z0-9]{1,64}\|[A-Za-z0-9]{0,64}|known:\d{1,8}|known:[^|<>"`\\]{1,80}\|[^|<>"`\\]{1,80}\|[^|<>"`\\]{1,60}\|[A-Z]{2})$/;
+const BR_DIR_ID_MAX = 120;                                 // the longest dir_id in the directory is 85 characters
+const BR_DELIVERY_AHEAD = 12, BR_CONTRACT_AHEAD = 24;      // months ahead a delivery month or a futures month may be
+
+function brCtDay(ms) {
+  const p = new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  return /^\d{4}-\d{2}-\d{2}$/.test(p) ? p : new Date(ms).toISOString().slice(0, 10);
+}
+function brAddDays(day, n) {
+  const d = new Date(day + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+function brRealDay(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(s + "T12:00:00Z");
+  return !isNaN(d) && d.toISOString().slice(0, 10) === s;
+}
+// shown while today (Central) is before the day offered plus BR_LIVE_DAYS
+function brExpires(offered) { return brAddDays(offered, BR_LIVE_DAYS); }
+function brExpired(offered, today) { return !brRealDay(String(offered || "")) || today >= brExpires(offered); }
+function brMonthIdx(ym) { return +ym.slice(0, 4) * 12 + (+ym.slice(5, 7) - 1); }
+
+function brClean(b, nowMs) {
+  const one = v => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  const out = {};
+  const elev = one(b.elevator);
+  if (!elev) return { error: "elevator is required" };
+  if (!BR_ELEV_ID_RE.test(elev) && !(elev.length <= BR_DIR_ID_MAX && BR_DIR_ID_RE.test(elev))) return { error: "invalid elevator" };
+  out.elev = elev;
+  const com = one(b.commodity).toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(BR_COMMODITY, com)) return { error: "invalid commodity" };
+  out.commodity = com;
+  const [cLo, cHi, bLo, bHi, months] = BR_COMMODITY[com];
+  const today = brCtDay(nowMs), thisMonth = brMonthIdx(today.slice(0, 7));
+  const cashS = one(b.cash).replace(/^\$\s*/, ""), basisS = one(b.basis).replace(/−/g, "-").replace(/\s*(c|¢|cents?)$/i, "");
+  const contract = one(b.contract);
+  if (!cashS && !basisS) return { error: "a cash price or a basis is required" };
+  if (cashS) {
+    if (!/^\d{1,2}(\.\d{1,4})?$/.test(cashS)) return { error: "invalid cash" };
+    const v = Math.round(Number(cashS) * 10000) / 10000;
+    if (!(v >= cLo && v <= cHi)) return { error: "cash out of range" };
+    out.cash = v;
+  }
+  if (basisS) {
+    if (!/^[+-]?\d{1,3}$/.test(basisS)) return { error: "invalid basis" };
+    const v = Number(basisS);
+    if (!(v >= bLo && v <= bHi)) return { error: "basis out of range" };
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(contract)) return { error: "a basis needs its futures month" };
+    const ci = brMonthIdx(contract);
+    if (!months.includes(+contract.slice(5, 7)) || ci < thisMonth || ci > thisMonth + BR_CONTRACT_AHEAD)
+      return { error: "invalid futures month" };
+    out.basis = v === 0 ? 0 : v;
+    out.contract = contract;
+  } else if (contract) {
+    return { error: "a futures month needs a basis" };
+  }
+  const del = one(b.delivery).toLowerCase();
+  if (del === "now") out.delivery = "now";
+  else if (/^\d{4}-(0[1-9]|1[0-2])$/.test(del) && brMonthIdx(del) >= thisMonth && brMonthIdx(del) <= thisMonth + BR_DELIVERY_AHEAD) out.delivery = del;
+  else return { error: "invalid delivery" };
+  const off = one(b.offered);
+  if (!brRealDay(off) || off > today || off < brAddDays(today, -BR_BACK_DAYS)) return { error: "invalid offered day" };
+  out.offered = off;
+  const zip = one(b.zip);
+  if (zip) {
+    if (!/^\d{5}$/.test(zip)) return { error: "invalid zip" };
+    out.zip = zip;
+  }
+  // b.email and every other field are dropped here: never stored.
+  return { rec: out };
+}
+
+async function brElevDayOk(env, elev, nowMs) {
+  const day = brCtDay(nowMs).replace(/-/g, "");
+  const prefix = "bidrq:" + day + ":" + (await hmac16("bidr-elev|" + elev, env.UNSUB_SECRET)) + ":";
+  const page = await env.SUBS.list({ prefix, limit: 100 });
+  if (page.keys.length >= BR_ELEV_DAY_MAX) return false;
+  const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+  await env.SUBS.put(prefix + nowMs + rnd, "1", { expirationTtl: 2 * 24 * 3600 });
+  return true;
+}
+
+// Every field a desk or live row needs rides in the key's metadata, so one list() serves both views with no get.
+// Short names keep it far under the 1,024-byte metadata limit (the longest id is 120 characters).
+function brMeta(r) {
+  const m = { s: r.status, e: r.elev, c: r.commodity, d: r.delivery, o: r.offered, t: r.ts };
+  if (typeof r.cash === "number") m.ca = r.cash;
+  if (typeof r.basis === "number") { m.b = r.basis; m.k = r.contract; }
+  if (r.zip) m.z = r.zip;
+  if (r.n) m.n = 1;
+  if (r.decided_at) m.x = r.decided_at;
+  return m;
+}
+function brFromMeta(m) {
+  if (!m || typeof m !== "object" || typeof m.s !== "string") return null;
+  const r = { kind: BR_KIND, ts: m.t, status: m.s, elev: m.e, commodity: m.c, delivery: m.d, offered: m.o };
+  if (typeof m.ca === "number") r.cash = m.ca;
+  if (typeof m.b === "number") { r.basis = m.b; r.contract = m.k; }
+  if (m.z) r.zip = m.z;
+  if (m.n) r.n = 1;
+  if (m.x) r.decided_at = m.x;
+  return r;
+}
+// the record lives until its expiry day plus BR_KEEP_S (never less than two minutes ahead, as KV needs)
+function brExpiration(r, nowMs) {
+  const end = brRealDay(String(r.offered || "")) ? Date.parse(brExpires(r.offered) + "T12:00:00Z") / 1000 + BR_KEEP_S : 0;
+  return Math.max(Math.floor(nowMs / 1000) + 120, Math.floor(end));
+}
+async function brPut(env, key, r, nowMs) {
+  await env.SUBS.put(key, JSON.stringify(r), { expiration: brExpiration(r, nowMs), metadata: brMeta(r) });
+}
+// One list() page per 1,000 records, at most BR_LIST_PAGES pages, and at most BR_GET_MAX gets for a record that
+// has no metadata: one read stays under 1,000 KV operations however many records there are.
+async function brAll(env) {
+  const out = [];
+  let cursor, pages = 0, gets = 0;
+  do {
+    const page = await env.SUBS.list({ prefix: "bidr:", cursor });
+    pages++;
+    for (const k of page.keys) {
+      if (!BR_KEY_RE.test(k.name)) continue;
+      let r = brFromMeta(k.metadata);
+      if (!r && gets < BR_GET_MAX) {
+        gets++;
+        try { r = JSON.parse(await env.SUBS.get(k.name)); } catch (e) { r = null; }
+      }
+      if (r && typeof r === "object") { r.key = k.name; out.push(r); }
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor && pages < BR_LIST_PAGES);
+  out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return out;
+}
+async function brPendingCount(env, nowMs) {
+  const today = brCtDay(nowMs);
+  return (await brAll(env)).filter(r => r.status === "pending" && !brExpired(r.offered, today)).length;
+}
+// the public fields of an approved, unexpired report: what the builder may print, nothing more
+function brLiveRow(r) {
+  const o = { id: String(r.key || "").slice(-8), status: r.status, elev: r.elev, commodity: r.commodity, delivery: r.delivery,
+    offered: r.offered, expires: brExpires(r.offered) };
+  if (typeof r.cash === "number") o.cash = r.cash;
+  if (typeof r.basis === "number") { o.basis = r.basis; o.contract = r.contract; }
+  return o;
+}
+async function brCounts(env, nowMs) {
+  const today = brCtDay(nowMs), c = { pending: 0, live: 0, new_24h: 0 };
+  for (const r of await brAll(env)) {
+    const exp = brExpired(r.offered, today);
+    if (r.status === "pending" && !exp) c.pending++;
+    if (r.status === "approved" && !exp) c.live++;
+    if ((r.ts || 0) >= nowMs - 864e5) c.new_24h++;
+  }
+  return c;
 }
 
 // ---------- v5.36: Rain Print order records ----------
@@ -5015,6 +5220,59 @@ async function handle(req, env) {
       const put = await sprPut(env, b);
       return json(put.ok ? put : { ok: false, error: put.error }, put.ok ? 200 : 400, ns);
     }
+    // v5.76: bids farmers report. The desk lists and decides them; the town-page builder reads the live ones.
+    // Bearer only; a ?token= in the address is refused outright.
+    if (path === "/desk/bid-reports" || path === "/bid-reports/live") {
+      const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
+      if (!sig || url.searchParams.has("token")) return json({ ok: false }, 403, ns);
+      const now = Date.now(), today = brCtDay(now);
+      if (path === "/bid-reports/live") {
+        if (req.method !== "GET") return json({ ok: false, error: "GET only" }, 405, ns);
+        const rows = (await brAll(env)).filter(r => r.status === "approved" && !brExpired(r.offered, today)).map(brLiveRow);
+        return json({ ok: true, today, live_days: BR_LIVE_DAYS, reports: rows }, 200, ns);
+      }
+      if (req.method === "GET") {
+        const rows = (await brAll(env)).map(r => Object.assign({}, r, { expires: brExpires(r.offered), expired: brExpired(r.offered, today) }));
+        return json({ ok: true, today, live_days: BR_LIVE_DAYS, rows }, 200, ns);
+      }
+      if (req.method !== "POST") return json({ ok: false, error: "GET or POST" }, 405, ns);
+      let b = {};
+      try { b = await req.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, ns); }
+      const key = String((b && b.key) || ""), act = String((b && b.action) || "");
+      // the form digest marks the reports it has told the owner about (n: 1), so each is mentioned once
+      if (act === "seen") {
+        const keys = Array.isArray(b.keys) ? b.keys.slice(0, 300) : [];
+        const byKey = new Map((await brAll(env)).map(r => [r.key, r]));
+        let marked = 0;
+        for (const k of keys) {
+          if (typeof k !== "string" || !BR_KEY_RE.test(k)) continue;
+          const r = byKey.get(k);
+          if (!r || r.n) continue;
+          r.n = 1;
+          delete r.key;
+          await brPut(env, k, r, now);
+          marked++;
+        }
+        return json({ ok: true, marked }, 200, ns);
+      }
+      if (!BR_KEY_RE.test(key)) return json({ ok: false, error: "key" }, 400, ns);
+      if (act !== "approve" && act !== "reject") return json({ ok: false, error: "action: approve or reject" }, 400, ns);
+      let r = null;
+      try { r = JSON.parse(await env.SUBS.get(key)); } catch (e) { r = null; }
+      if (!r || typeof r !== "object") return json({ ok: false, error: "not found" }, 404, ns);
+      if (act === "approve") {
+        if (r.status !== "pending") return json({ ok: false, error: "already " + r.status }, 409, ns);
+        if (brExpired(r.offered, today)) return json({ ok: false, error: "expired" }, 409, ns);
+      } else {
+        // a reject deletes the record: nothing of it is kept
+        await env.SUBS.delete(key);
+        return json({ ok: true, key, status: "rejected" }, 200, ns);
+      }
+      r.status = "approved";
+      r.decided_at = now;
+      await brPut(env, key, r, now);
+      return json({ ok: true, key, status: r.status }, 200, ns);
+    }
     // v5.59: the owner's desk (desk.html). Bearer only; a ?token= in the address is refused outright.
     if (path === "/desk" || path === "/desk/ledger") {
       const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
@@ -5612,6 +5870,20 @@ async function handle(req, env) {
       if (!b || typeof b !== "object" || Array.isArray(b)) return json({ ok: false, error: "bad json" }, 400, c);
       if (b._gotcha) return json({ ok: true }, 200, c);
       const kind = String(b.kind || "");
+      // v5.76: a bid a farmer reports: its own rules, its own key, never the form digest
+      if (kind === BR_KIND) {
+        const now = Date.now(), v = brClean(b, now);
+        if (v.error) return json({ ok: false, error: v.error }, 400, c);
+        if (!(await formRateOk(req, env))) return json({ ok: false, error: "too many posts; try again in an hour" }, 429, c);
+        const slow = await rateLimit(req, env, path);
+        if (slow) return slow;
+        if ((await brPendingCount(env, now)) >= BR_PENDING_MAX)
+          return json({ ok: false, error: "too many reports are waiting to be checked; please try again tomorrow" }, 429, c);
+        if (!(await brElevDayOk(env, v.rec.elev, now))) return json({ ok: false, error: "enough reports for this elevator today" }, 429, c);
+        const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+        await brPut(env, "bidr:" + now + ":" + rnd, Object.assign({ kind: BR_KIND, ts: now, status: "pending" }, v.rec), now);
+        return json({ ok: true }, 200, c);
+      }
       if (!Object.prototype.hasOwnProperty.call(FORM_KINDS, kind)) return json({ ok: false, error: "unknown form" }, 400, c);
       const v = formClean(kind, b);
       if (v.error) return json({ ok: false, error: v.error }, 400, c);
