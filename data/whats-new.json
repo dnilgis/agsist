@@ -9,6 +9,20 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-03-basis-own-record",
+   "date": "2026-12-03",
+   "title": "Today's basis against the elevator's own record",
+   "line": "Town bid pages: each elevator's card now opens to today's basis beside its own posted record for that delivery month, with its range, middle and recent Fridays.",
+   "link": "/cash-bids"
+  },
+  {
+   "id": "2026-12-03-crop-insurance",
+   "date": "2026-12-03",
+   "title": "Crop insurance stack planner",
+   "line": "New: pick your county to see what SCO and ECO cost on top of RP for 2027 corn and soybeans, and what the stack pays beside ARC-CO if yield or price drops.",
+   "link": "/crop-insurance"
+  },
+  {
    "id": "2026-12-02-arc-plc-sheet-button",
    "date": "2026-12-02",
    "title": "Counter sheet button on ARC or PLC county pages",
