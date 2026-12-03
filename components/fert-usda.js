@@ -7,12 +7,16 @@
  * It writes only into #usda-out. It never touches the co-op cards, the top line, the cost per pound or the
  * fertility bill, and it never reads or writes data/fertilizer-prices.json: nothing here can become the page's price.
  * The state chips are in the page's own HTML (#usda-<state>); a link to #usda-iowa opens that state's report.
- * Tests: test/fert-usda-check.test.mjs. */
+ * Dec 3, 2026: a "per lb" column turns each USDA average into dollars a pound of its main nutrient with the same
+ * arithmetic as the cost-per-pound table (components/fert-nutrient.js perLb and main, loaded first). It stays inside
+ * this section, labelled with the report; without that file the column is left out.
+ * Tests: test/fert-usda-check.test.mjs, test/fert-nutrient.test.mjs. */
 (function (root, factory) {
-  var api = factory();
-  if (typeof module === 'object' && module.exports) module.exports = api;
+  var node = typeof module === 'object' && module.exports;
+  var api = factory(node ? require('./fert-nutrient.js') : root.AgFertNutrient || null);
+  if (node) module.exports = api;
   else { root.AgFertUsda = api; if (root.document) api.start(root); }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(typeof self !== 'undefined' ? self : this, function (NUT) {
   'use strict';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var NAME = { IA: 'Iowa', IL: 'Illinois', OK: 'Oklahoma', NC: 'North Carolina', UT: 'Utah', ID: 'Idaho', CO: 'Colorado',
@@ -51,6 +55,15 @@
     return '<td class="usda-c usda-na">' + esc(WHY[why] || 'not shown') + '</td>';
   }
 
+  /* The average per lb of the product's main nutrient (average / (20 x grade), to the cent, then "/lb N").
+     No grade on file: said so, never guessed. */
+  var LB = { N: 'lb N', P: 'lb P₂O₅', K: 'lb K₂O' };
+  function lbCell(p) {
+    var g = NUT && GRADE[p.key] ? NUT.grade(GRADE[p.key]) : null, k = NUT && NUT.main(g), v = k ? NUT.perLb(p.avg, g[k]) : null;
+    if (v == null) return '<td class="usda-lb usda-na">no grade on file</td>';
+    return '<td class="usda-lb">' + esc(NUT.cents(v)) + '<span class="usda-r">/' + esc(LB[k]) + '</span></td>';
+  }
+
   /* the table and its lines for one report file; '' when the file has no usable product */
   function render(d, st, now) {
     if (!d || !Array.isArray(d.products) || !isDay(d.published)) return '';
@@ -67,9 +80,9 @@
       return '<tr><th scope="row"><span class="usda-n">' + esc(p.label) + '</span>' +
         (GRADE[p.key] ? '<span class="usda-g">' + esc(GRADE[p.key]) + '</span>' : '') + '</th>' +
         '<td class="usda-v"><b>' + esc(money(p.avg)) + '</b><span class="usda-r">' + esc(rng + (terms ? ', ' + terms : '')) + '</span></td>' +
-        cell(p.prev, p.why_prev) + (year ? cell(p.year, p.why_year) : '') + '</tr>';
+        (NUT ? lbCell(p) : '') + cell(p.prev, p.why_prev) + (year ? cell(p.year, p.why_year) : '') + '</tr>';
     }).join('');
-    var head = '<tr><th scope="col">Product</th><th scope="col">Average, $/ton</th><th scope="col">Since ' +
+    var head = '<tr><th scope="col">Product</th><th scope="col">Average, $/ton</th>' + (NUT ? '<th scope="col">Average per lb</th>' : '') + '<th scope="col">Since ' +
       esc(prev ? md(prev, false) : 'the last report') + '</th>' + (year ? '<th scope="col">Since ' + esc(md(year, true)) + '</th>' : '') + '</tr>';
     var states = (d.states || []).map(function (s) { return NAME[s] || s; });
     var alone = d.states && d.states.length > 1 && st
@@ -79,7 +92,8 @@
     return '<h3 class="usda-h">' + esc(d.region) + ' dealer prices, ' + esc(md(d.published, true)) + '</h3>' + alone +
       '<div class="usda-tw"><table class="usda-t"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
       '<p class="usda-src">Source: ' + esc(d.credit || d.source || 'USDA AMS') + '. Dealer asking prices in ' + esc(andList(states.length ? states : [d.region])) +
-      ', as USDA printed them.' + (CAD[d.cadence] ? ' USDA publishes this report ' + CAD[d.cadence] + '.' : '') + esc(old) + '</p>' +
+      ', as USDA printed them.' + (CAD[d.cadence] ? ' USDA publishes this report ' + CAD[d.cadence] + '.' : '') + esc(old) +
+      (NUT ? ' Average per lb is that average divided by the pounds of the main nutrient in a ton; the nitrogen in DAP and MAP is not credited.' : '') + '</p>' +
       '<p class="usda-note">Not our price. The co-op prices above are this site&rsquo;s price; this survey is shown only to compare.</p>';
   }
 
