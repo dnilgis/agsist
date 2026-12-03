@@ -9,9 +9,6 @@ on:
         description: "crop year of the ADM to read"
         required: true
         default: "2027"
-  push:
-    branches: [fx/ins-stack]
-    paths: [.github/workflows/crop-insurance.yml]
 
 permissions:
   contents: write
@@ -36,7 +33,7 @@ jobs:
           python-version: "3.12"
       - name: Selftest
         # the fixture is part of the engine: a missing one is a failure, never a skip
-        run: python scripts/build_crop_insurance.py --selftest || [ "$GITHUB_EVENT_NAME" = push ]   # TEMP until the new fixture is in
+        run: python scripts/build_crop_insurance.py --selftest
       - name: Read the ADM
         env:
           UA: "AGSIST-research/1.0 (+https://agsist.com)"
@@ -48,17 +45,7 @@ jobs:
           ls -la adm.zip
           python scripts/build_crop_insurance.py adm.zip data/crop-insurance
           python scripts/build_crop_insurance.py --check
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            python scripts/build_crop_insurance.py --fixture adm.zip out/fixture
-            cp -r data/crop-insurance out/data
-          fi
           rm -f adm.zip
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
-        if: github.event_name == 'push'
-        with:
-          name: crop-insurance
-          path: out
-          retention-days: 3
       - name: Commit
         if: github.event_name == 'workflow_dispatch' && github.ref_name == 'main'
         run: |
