@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-03T14:06:04Z",
+ "generated": "2026-12-03T15:27:39Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 2103,
-  "towns": 1668
+  "elevators": 2132,
+  "towns": 1684
  },
  "states": {
   "AL": {
@@ -28,24 +28,24 @@
    "towns": 2
   },
   "IA": {
-   "elevators": 499,
-   "towns": 376
+   "elevators": 513,
+   "towns": 379
   },
   "ID": {
    "elevators": 1,
    "towns": 1
   },
   "IL": {
-   "elevators": 241,
+   "elevators": 242,
    "towns": 176
   },
   "IN": {
-   "elevators": 78,
+   "elevators": 77,
    "towns": 61
   },
   "KS": {
-   "elevators": 255,
-   "towns": 184
+   "elevators": 260,
+   "towns": 186
   },
   "KY": {
    "elevators": 11,
@@ -56,16 +56,16 @@
    "towns": 1
   },
   "MI": {
-   "elevators": 24,
-   "towns": 24
+   "elevators": 25,
+   "towns": 25
   },
   "MN": {
-   "elevators": 158,
-   "towns": 132
+   "elevators": 164,
+   "towns": 138
   },
   "MO": {
-   "elevators": 41,
-   "towns": 36
+   "elevators": 42,
+   "towns": 37
   },
   "MT": {
    "elevators": 9,
@@ -84,8 +84,8 @@
    "towns": 1
   },
   "OH": {
-   "elevators": 79,
-   "towns": 70
+   "elevators": 80,
+   "towns": 71
   },
   "OK": {
    "elevators": 81,
@@ -116,8 +116,8 @@
    "towns": 8
   },
   "WI": {
-   "elevators": 105,
-   "towns": 93
+   "elevators": 106,
+   "towns": 95
   },
   "WY": {
    "elevators": 3,

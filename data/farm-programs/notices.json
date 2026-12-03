@@ -1,0 +1,32 @@
+{
+ "read": "2026-12-03",
+ "source": "Federal Register (federalregister.gov), USDA Rural Development notices",
+ "programs": {
+  "reap": {
+   "status": "none",
+   "doc": {
+    "number": "2026-07332",
+    "published": "2026-04-15",
+    "title": "Notice of Rescission of Funding Opportunity for the Rural Energy for America Program",
+    "citation": "91 FR 20090",
+    "url": "https://www.federalregister.gov/documents/2026/04/15/2026-07332/notice-of-rescission-of-funding-opportunity-for-the-rural-energy-for-america-program"
+   },
+   "quote": "The rescission of the NOFO published on October 16, 2024, [89 FR 83449] is effective immediately. The Agency will announce the acceptance of new REAP applications after the updated regulation has been published.",
+   "deadline": null,
+   "checked": "2026-12-03"
+  },
+  "vapg": {
+   "status": "none",
+   "doc": {
+    "number": "2024-00713",
+    "published": "2024-01-17",
+    "title": "Notice of Funding Opportunity for the Value-Added Producer Grants for Fiscal Year 2024",
+    "citation": "89 FR 2919",
+    "url": "https://www.federalregister.gov/documents/2024/01/17/2024-00713/notice-of-funding-opportunity-for-the-value-added-producer-grants-for-fiscal-year-2024"
+   },
+   "quote": "Electronic applications e-filed through https://www.grants.gov must be filed by 11:59 p.m. Eastern Time (ET) on April 11, 2024.",
+   "deadline": "2024-04-11",
+   "checked": "2026-12-03"
+  }
+ }
+}
