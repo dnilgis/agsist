@@ -1,89 +1,89 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-03",
   "marketing_year": "2026/27",
   "note": "USDA FAS Export Sales Reporting.",
   "corn": {
-    "weekly_net_mt": 1588116,
-    "cumulative_mt": 29260720,
+    "weekly_net_mt": 1325053,
+    "cumulative_mt": 32513652,
     "usda_target_mt": null,
     "pct_of_target": null,
-    "report_date": "2026-11-12",
+    "report_date": "2026-11-26",
     "marketing_year": "2026/27",
-    "prev_year_cumulative_mt": 40720461,
-    "prev_year_week": "2025-11-13",
-    "vs_prev_year_pct": -28.1,
-    "unknown_outstanding_mt": 3143933,
-    "released_at": "2026-11-19T13:30:00Z"
+    "prev_year_cumulative_mt": 44355821,
+    "prev_year_week": "2025-11-27",
+    "vs_prev_year_pct": -26.7,
+    "unknown_outstanding_mt": 3320137,
+    "released_at": "2026-12-03T13:30:00Z"
   },
   "soybeans": {
-    "weekly_net_mt": 1500958,
-    "cumulative_mt": 32889552,
+    "weekly_net_mt": 1427074,
+    "cumulative_mt": 35072442,
     "usda_target_mt": null,
     "pct_of_target": null,
-    "report_date": "2026-11-12",
+    "report_date": "2026-11-26",
     "marketing_year": "2026/27",
-    "prev_year_cumulative_mt": 18283862,
-    "prev_year_week": "2025-11-13",
-    "vs_prev_year_pct": 79.9,
+    "prev_year_cumulative_mt": 21652319,
+    "prev_year_week": "2025-11-27",
+    "vs_prev_year_pct": 62.0,
     "china": {
-      "commitments_mt": 17217910,
-      "shipped_mt": 9527910,
-      "outstanding_mt": 7690000,
-      "weekly_net_mt": 580678,
-      "week_ending": "2026-11-12",
+      "commitments_mt": 18312837,
+      "shipped_mt": 10800837,
+      "outstanding_mt": 7512000,
+      "weekly_net_mt": 1015847,
+      "week_ending": "2026-11-26",
       "marketing_year": "2026/27"
     },
-    "unknown_outstanding_mt": 5181150,
-    "released_at": "2026-11-19T13:30:00Z"
+    "unknown_outstanding_mt": 4685500,
+    "released_at": "2026-12-03T13:30:00Z"
   },
   "wheat": {
-    "weekly_net_mt": 344799,
-    "cumulative_mt": 12584234,
+    "weekly_net_mt": 836161,
+    "cumulative_mt": 13985078,
     "usda_target_mt": null,
     "pct_of_target": null,
-    "report_date": "2026-11-12",
+    "report_date": "2026-11-26",
     "marketing_year": "2026/27",
-    "prev_year_cumulative_mt": 18117422,
-    "prev_year_week": "2025-11-13",
-    "vs_prev_year_pct": -30.5,
-    "unknown_outstanding_mt": 291759,
+    "prev_year_cumulative_mt": 18939792,
+    "prev_year_week": "2025-11-27",
+    "vs_prev_year_pct": -26.2,
+    "unknown_outstanding_mt": 944759,
     "classes": {
       "hrw": {
         "label": "HRW",
-        "weekly_net_mt": 109631,
-        "cumulative_mt": 2636092,
-        "prev_year_cumulative_mt": 6674501
+        "weekly_net_mt": 247633,
+        "cumulative_mt": 3056002,
+        "prev_year_cumulative_mt": 6870208
       },
       "srw": {
         "label": "SRW",
-        "weekly_net_mt": -13024,
-        "cumulative_mt": 1763128,
-        "prev_year_cumulative_mt": 2644814
+        "weekly_net_mt": 32316,
+        "cumulative_mt": 1892663,
+        "prev_year_cumulative_mt": 2666598
       },
       "hrs": {
         "label": "HRS",
-        "weekly_net_mt": 115297,
-        "cumulative_mt": 3885376,
-        "prev_year_cumulative_mt": 4505287
+        "weekly_net_mt": 140720,
+        "cumulative_mt": 4207617,
+        "prev_year_cumulative_mt": 4722830
       },
       "white": {
         "label": "White",
-        "weekly_net_mt": 80991,
-        "cumulative_mt": 3885615,
-        "prev_year_cumulative_mt": 3942497
+        "weekly_net_mt": 415492,
+        "cumulative_mt": 4414773,
+        "prev_year_cumulative_mt": 4298433
       },
       "durum": {
         "label": "Durum",
-        "weekly_net_mt": 51904,
+        "weekly_net_mt": 0,
         "cumulative_mt": 414023,
-        "prev_year_cumulative_mt": 350323
+        "prev_year_cumulative_mt": 381723
       }
     },
-    "released_at": "2026-11-19T13:30:00Z"
+    "released_at": "2026-12-03T13:30:00Z"
   },
-  "report_date": "2026-11-12",
-  "fetched": "2026-11-27T13:24:49Z",
-  "released_at": "2026-11-19T13:30:00Z",
+  "report_date": "2026-11-26",
+  "fetched": "2026-12-03T14:02:51Z",
+  "released_at": "2026-12-03T13:30:00Z",
   "released_basis": "schedule",
   "released_rule": "week ending Thursday, released the next Thursday 8:30 am ET (Friday after a Thursday holiday)"
 }
