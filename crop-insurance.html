@@ -70,7 +70,8 @@
     .is-t thead th{font-size:.74rem;color:var(--text-muted)}
     .is-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     .is-t tr.is-tot th,.is-t tr.is-tot td{font-weight:800;border-top:2px solid var(--border)}
-    .is-s tbody th{font-weight:600;font-size:.84rem}
+    .is-s tbody th{font-weight:600;font-size:.84rem}.is-t thead th.n{white-space:normal}
+    @media(max-width:480px){.is-s{font-size:.84rem}.is-s th,.is-s td{padding:.45rem .2rem}}
     .is-ask{font-size:.8rem;color:var(--text-muted);white-space:normal}
     .is-small{font-size:.85rem!important;color:var(--text-muted)!important}
     .is-note{font-weight:700;color:var(--text)!important;border-left:4px solid var(--gold);padding:.2rem 0 .2rem .7rem}
@@ -111,7 +112,7 @@
     <article class="lo">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rarr; Crop insurance stack</nav>
       <h1>Crop Insurance Stack Planner: RP, SCO and ECO With ARC-CO</h1>
-      <p class="by">For the <span id="is-cy">2027</span> crop year, corn and soybeans, county by county. Rates from RMA&rsquo;s actuarial files<span id="is-rel"></span>.</p>
+      <p class="by">For the <span id="is-cy">2027</span> crop year, corn and soybeans, county by county. Rates from RMA&rsquo;s actuarial files.</p>
       <div class="lo-answer" id="answer">
         <span class="asof">Pick your county to see what SCO and ECO cost per acre on top of your RP policy, and what the whole stack pays beside ARC-CO when the county yield or the harvest price drops.</span>
         <p>Since the 2025 law change, a farm can carry SCO on acres enrolled in ARC-CO. Starting in 2027, SCO covers from your RP coverage level up to 90% of county revenue, and ECO covers 90% to 95%. RMA pays 80% of the SCO and ECO premium.</p>
@@ -129,7 +130,7 @@
         <div><label for="is-st">State</label><select id="is-st"><option value="">State</option></select></div>
         <div><label for="is-co">County</label><select id="is-co" disabled><option value="">County</option></select></div>
         <div><span class="is-lab" id="is-cropl">Crop</span><div class="is-seg" id="is-crop" role="group" aria-labelledby="is-cropl"><button type="button" data-c="corn" aria-pressed="true">Corn</button><button type="button" data-c="soybeans" aria-pressed="false">Soybeans</button></div></div>
-        <div id="is-prac" hidden><span class="is-lab" id="is-pracl">Practice</span><div class="is-seg" role="group" aria-labelledby="is-pracl"><button type="button" data-p="n" aria-pressed="true">Non-irrigated</button><button type="button" data-p="i" aria-pressed="false">Irrigated</button></div></div>
+        <div id="is-prac" style="visibility:hidden"><span class="is-lab" id="is-pracl">Practice</span><div class="is-seg" role="group" aria-labelledby="is-pracl"><button type="button" data-p="n" aria-pressed="true">Non-irrigated</button><button type="button" data-p="i" aria-pressed="false">Irrigated</button></div></div>
         <div><label for="is-aph">APH yield, bu an acre</label><input id="is-aph" inputmode="decimal" placeholder="County T-yield"><small>Starts at RMA&rsquo;s county T-yield. Type your own.</small></div>
         <div><label for="is-pp">Projected price, $ a bushel</label><input id="is-pp" inputmode="decimal"><small id="is-ppnote"></small></div>
         <div><label for="is-acres">Acres</label><input id="is-acres" inputmode="numeric" value="500"></div>

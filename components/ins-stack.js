@@ -50,10 +50,15 @@
     var s = $('is-st');
     s.innerHTML = '<option value="">State</option>' + META.states.map(function (k) { return '<option value="' + k + '">' + esc(NAMES[k] || k) + '</option>'; }).join('');
   }
+  /* FSA's spelling where the ARC file has the county (McLean, St. Clair), else RMA's (Mclean, St Clair) */
+  function arcCounty(st, f) { var A = ARCST[st]; if (A && A.c) for (var i = 0; i < A.c.length; i++) if (A.c[i].f === f) return A.c[i]; return null; }
+  function full(st, f) { var a = arcCounty(st, f); return a ? a.n : (ST[st].c[f].n + (st === 'LA' ? ' Parish' : ' County')); }
+  function short(st, f) { return full(st, f).replace(/\s+(County|Parish)$/, ''); }
   function fillCounties(st, fips) {
-    var c = $('is-co'), S = ST[st];
-    var ks = Object.keys(S.c).sort(function (a, b) { return S.c[a].n < S.c[b].n ? -1 : 1; });
-    c.innerHTML = '<option value="">County</option>' + ks.map(function (f) { return '<option value="' + f + '"' + (f === fips ? ' selected' : '') + '>' + esc(S.c[f].n) + '</option>'; }).join('');
+    var c = $('is-co'), S = ST[st], nm = {};
+    Object.keys(S.c).forEach(function (f) { nm[f] = short(st, f); });
+    var ks = Object.keys(S.c).sort(function (a, b) { return nm[a].localeCompare(nm[b]); });
+    c.innerHTML = '<option value="">County</option>' + ks.map(function (f) { return '<option value="' + f + '"' + (f === fips ? ' selected' : '') + '>' + esc(nm[f]) + '</option>'; }).join('');
     c.disabled = false;
   }
 
@@ -67,8 +72,7 @@
   }
 
   function arcEntry() {
-    var A = ARCST[cur.st]; if (!A || !A.c) return null;
-    var c = null; for (var i = 0; i < A.c.length; i++) if (A.c[i].f === cur.fips) { c = A.c[i]; break; }
+    var c = arcCounty(cur.st, cur.fips);
     var list = c && c.k && c.k[cur.crop]; if (!list || !list.length) return null;
     var want = cur.irr === 'i' ? 'irr' : 'non', pick = null;
     list.forEach(function (x) { if (!x.sub && x.d === want) pick = x; });
@@ -76,32 +80,38 @@
     return pick;
   }
 
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function isoDay(t) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t || ''); return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : String(t || ''); }
   function startPrice() {
     var key = FUT[cur.crop], qd = PRICES && PRICES.quotes && PRICES.quotes[key];
-    if (qd && qd.settle > 0 && qd.settle_date) return { p: Math.round(qd.settle) / 100, line: FUTL[cur.crop] + ' futures settled at ' + money(qd.settle / 100) + ' on ' + qd.settle_date + '.' };
+    if (qd && qd.settle > 0 && qd.settle_date) return { p: Math.round(qd.settle * 100) / 10000, line: FUTL[cur.crop] + ' futures settled at $' + (Math.round(qd.settle * 100) / 10000) + ' on ' + isoDay(qd.settle_date) + '.' };
     return null;
   }
 
   function syncInputs() {
     var x = entry();
-    $('is-prac').hidden = !(x && x.k && x.k.n && x.k.i);
+    $('is-prac').style.visibility = (x && x.k && x.k.n && x.k.i) ? '' : 'hidden';   /* kept in the grid so nothing moves */
     ['n', 'i'].forEach(function (p) { var b = d.querySelector('#is-prac [data-p="' + p + '"]'); if (b) b.setAttribute('aria-pressed', String(cur.irr === p)); });
     d.querySelectorAll('#is-crop [data-c]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === cur.crop)); });
     if (x && x.e && !typedAph) $('is-aph').value = String(x.e.t);
     var sp = startPrice();
-    if (!typedPrice) $('is-pp').value = sp ? sp.p.toFixed(2) : '';
+    if (!typedPrice) $('is-pp').value = sp ? String(sp.p) : '';
     $('is-ppnote').textContent = (META.pp && META.pp[cur.crop]) ? 'RMA’s ' + META.cy + ' projected price: ' + money(META.pp[cur.crop]) + '.' :
       (sp ? sp.line + ' RMA sets the ' + META.cy + ' projected price from the February average of that contract; until then, type any price.' :
         'RMA sets the ' + META.cy + ' projected price from the February average of the new-crop futures contract. Type a price.');
   }
 
+  function relDate() {
+    var m = /^(\d{4})(\d{2})(\d{2})$/.exec(META.released || '');
+    return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+  }
   function render() {
     var out = $('is-out');
     if (!META) return;
     if (!cur.st || !cur.fips) { say('Pick a state and county, or type a ZIP code, to see each layer&rsquo;s cost and what it pays.'); return; }
     var x = entry();
     if (!x) { say('No ' + esc(META.cy) + ' corn or soybean SCO and ECO rates in RMA&rsquo;s files for this county.'); return; }
-    if (x.none) { say('RMA&rsquo;s ' + esc(META.cy) + ' files have no ' + (cur.crop === 'corn' ? 'corn' : 'soybean') + ' SCO and ECO rates for ' + esc(x.county.n) + ' County.'); return; }
+    if (x.none) { say('RMA&rsquo;s ' + esc(META.cy) + ' files have no ' + (cur.crop === 'corn' ? 'corn' : 'soybean') + ' SCO and ECO rates for ' + esc(full(cur.st, cur.fips)) + '.'); return; }
     var aph = num('is-aph'), pp = num('is-pp'), acres = num('is-acres'), cov = parseFloat($('is-cov').value), unit = $('is-unit').value;
     var rpq = num('is-rpq'), sco = $('is-sco').checked, eco = $('is-eco').checked;
     if (!(aph > 0 && aph < 1000)) { say('Type an APH yield between 1 and 999 bushels.'); return; }
@@ -123,13 +133,13 @@
       '<tr><th>ECO</th><td>' + (eco ? 'County, 90% to 95%' : 'Not added') + '</td><td class="n">' + (eco ? money(ecoPrem) : '') + '</td><td class="n">' + (eco ? money(ecoPrem * acres, 0) : '') + '</td></tr>' +
       '<tr class="is-tot"><th>Total</th><td>' + (rpPrem != null ? '' : 'SCO and ECO only') + '</td><td class="n">' + money(total) + '</td><td class="n">' + money(total * acres, 0) + '</td></tr>' +
       '</tbody></table></div>' +
-      '<p class="is-small">RP premium is not figured here. ' + (rpSub != null ? 'RMA pays ' + pct(rpSub) + ' of the RP premium at ' + pct(cov) + ' on ' + UNITS[unit] + ' units, so your share is ' + pct(1 - rpSub) + ' of the full premium. ' : '') +
+      '<p class="is-small">' + (rpPrem != null ? 'The RP line is the premium you typed from your agent; this page does not figure RP premium. ' : 'RP premium is not figured here. ') + (rpSub != null ? 'RMA pays ' + pct(rpSub) + ' of the RP premium at ' + pct(cov) + ' on ' + UNITS[unit] + ' units, so your share is ' + pct(1 - rpSub) + ' of the full premium. ' : '') +
       'SCO: ' + money(scoProtForShow(aph, cov, pp)) + ' of protection an acre at a ' + (scoRate * 100).toFixed(2) + '% rate, ' + pct(META.sub.sco) + ' paid by RMA. ' +
-      'ECO: ' + money(M.ecoProtection(aph, pp)) + ' an acre at ' + (ecoRate * 100).toFixed(2) + '%, ' + pct(META.sub.eco) + ' paid by RMA.' + volNote + '</p>' +
+      'ECO: ' + money(M.ecoProtection(aph, pp)) + ' an acre at ' + (ecoRate * 100).toFixed(2) + '%, ' + pct(META.sub.eco) + ' paid by RMA.' + volNote + (relDate() ? ' RMA&rsquo;s ' + META.cy + ' files as of ' + relDate() + '.' : '') + '</p>' +
       '<p class="is-note">Premiums are estimates from USDA&rsquo;s public rate files; your agent&rsquo;s quote is the binding number.</p>';
 
     h += bands(cov, sco, eco, ev);
-    h += scenarios({ aph: aph, cov: cov, pp: pp, eay: e.e, sco: sco, eco: eco }, total, x.county.n);
+    h += scenarios({ aph: aph, cov: cov, pp: pp, eay: e.e, sco: sco, eco: eco }, total, full(cur.st, cur.fips));
     out.removeAttribute('aria-busy');
     out.innerHTML = h;
     try { history.replaceState(null, '', '?fips=' + cur.fips + '&crop=' + cur.crop + (cur.irr === 'i' ? '&irr=1' : '')); } catch (er) {}
@@ -158,17 +168,18 @@
     if (A && cy && cy.bp) o.arc = { by: A.by, bp: cy.bp.value, loan: cy.loan };
     var rows = SCEN.map(function (sv) {
       var s = M.scenario(o, sv[0], sv[1]);
-      var lab = sv[0] === 0 && sv[1] === 0 ? 'Normal county yield, harvest price = projected' :
-        [sv[0] ? 'County yield &minus;' + pct(sv[0]) : '', sv[1] ? 'Harvest price &minus;' + pct(sv[1]) : ''].filter(Boolean).join(', ');
-      return '<tr><th>' + lab + '</th><td class="n">' + money(s.rp) + '</td><td class="n">' + (o.sco ? money(s.sco) : '') + '</td><td class="n">' + (o.eco ? money(s.eco) : '') +
-        '</td><td class="n"><b>' + money(s.total) + '</b></td><td class="n">' + (s.arc != null ? money(s.arc) : 'n/a') + '</td></tr>';
+      var lab = sv[0] === 0 && sv[1] === 0 ? 'No change' :
+        [sv[0] ? 'Yield &minus;' + pct(sv[0]) : '', sv[1] ? 'price &minus;' + pct(sv[1]) : ''].filter(Boolean).join(', ');
+      lab = lab.charAt(0).toUpperCase() + lab.slice(1);
+      return '<tr><th>' + lab + '</th><td class="n">' + money(s.rp, 0) + '</td><td class="n">' + (o.sco ? money(s.sco, 0) : '') + '</td><td class="n">' + (o.eco ? money(s.eco, 0) : '') +
+        '</td><td class="n"><b>' + money(s.total, 0) + '</b></td><td class="n">' + (s.arc != null ? money(s.arc, 0) : 'n/a') + '</td></tr>';
     }).join('');
     return '<h2 id="scenarios">What it pays if</h2>' +
-      '<p class="is-small">Per acre, before premium. Each line moves the county yield from RMA&rsquo;s expected county yield (' + o.eay.toFixed(1) + ' bu) and the harvest price from the projected price; your farm&rsquo;s yield is assumed to fall by the same share from your APH. These are set cases, not forecasts.</p>' +
-      '<div class="is-tw"><table class="is-t is-s"><thead><tr><th>If</th><th class="n">RP</th><th class="n">SCO</th><th class="n">ECO</th><th class="n">Insurance</th><th class="n">ARC-CO a base acre</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p class="is-small">' + (o.arc ? 'ARC-CO: FSA&rsquo;s benchmark yield for ' + esc(cname) + ' County (' + o.arc.by.toFixed(1) + ' bu, the ' + esc((ARC.fsa && ARC.fsa.py) || '') + ' county file) times the estimated ' + META.cy + ' benchmark price (' + money(o.arc.bp) + '), with the county yield moved by the same share from that benchmark and the season-average price set equal to the harvest price. Paid on 85% of base acres, before the sequestration cut. ARC-CO pays on base acres, insurance on planted acres.' :
+      '<p class="is-small">Per acre, before premium, to the dollar. Yield is the county yield; price is the harvest price. Each line moves the county yield from RMA&rsquo;s expected county yield (' + o.eay.toFixed(1) + ' bu) and the harvest price from the projected price; your farm&rsquo;s yield is assumed to fall by the same share from your APH. These are set cases, not forecasts.</p>' +
+      '<div class="is-tw"><table class="is-t is-s"><thead><tr><th>If</th><th class="n">RP</th><th class="n">SCO</th><th class="n">ECO</th><th class="n">All three</th><th class="n">ARC-CO per base acre</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="is-small">' + (o.arc ? 'ARC-CO: FSA&rsquo;s benchmark yield for ' + esc(cname) + ' (' + o.arc.by.toFixed(1) + ' bu, the ' + esc((ARC.fsa && ARC.fsa.py) || '') + ' county file) times the estimated ' + META.cy + ' benchmark price (' + money(o.arc.bp) + '), with the county yield moved by the same share from that benchmark and the season-average price set equal to the harvest price. Paid on 85% of base acres, before the sequestration cut. ARC-CO pays on base acres, insurance on planted acres.' :
         'ARC-CO: no FSA benchmark yield on file for this county and crop.') + '</p>' +
-      (prem > 0 ? '<p class="is-small">Premium in this plan: ' + money(prem) + ' an acre.</p>' : '');
+      '';
   }
 
   function pickCounty(st, fips) {
@@ -184,9 +195,10 @@
     if (!quiet) P.save(zip);
     P.full().then(function (p) {
       if (!p || !p.state || !p.county || META.states.indexOf(p.state) < 0) { $('is-zipmsg').textContent = 'No county found for that ZIP in the rate files. Pick the county below.'; return; }
-      loadState(p.state).then(function (S) {
+      Promise.all([loadState(p.state), loadArc(p.state)]).then(function (r) {
+        var S = r[0];
         var want = cname(p.county), f = '';
-        Object.keys(S.c).forEach(function (k) { if (cname(S.c[k].n) === want) f = k; });
+        Object.keys(S.c).forEach(function (k) { if (cname(S.c[k].n) === want || cname(short(p.state, k)) === want) f = k; });
         $('is-zipmsg').textContent = f ? '' : 'That ZIP is in ' + p.county + ' County, which has no rates on file. Pick a county below.';
         pickCounty(p.state, f);
       });
@@ -213,8 +225,6 @@
       getJSON('/data/prices.json').catch(function () { return null; })]).then(function (r) {
       META = r[0]; ARC = r[1]; PRICES = r[2];
       $('is-cy').textContent = META.cy;
-      var rel = /^(\d{4})(\d{2})(\d{2})$/.exec(META.released || '');
-      if (rel) $('is-rel').textContent = ', last updated ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+rel[2] - 1] + ' ' + (+rel[3]) + ', ' + rel[1];
       fillStates(); bind();
       var f = /^\d{5}$/.test(Q.fips || '') ? Q.fips : '', st = f ? FIPS_ST[f.slice(0, 2)] : '';
       if (st && META.states.indexOf(st) >= 0) return pickCounty(st, f);
