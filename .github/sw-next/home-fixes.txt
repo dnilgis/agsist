@@ -1,1 +1,0 @@
-Home: the top bid and forecast tiles hold a fixed height, the sale card shows its recorded date and age, and one slim email bar replaces the old ask (home.css?v=55, home-land.js?v=5, home-signup.js?v=2)
