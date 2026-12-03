@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111a0a">
+  <title>Rain Gauge Log, Free: Your Readings Beside the County | AGSIST</title>
+  <meta name="description" content="Free rain gauge log: type your readings for each gauge and see month and year totals beside your county's station and estimate for the same days. No account.">
+  <meta name="author"      content="AGSIST">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical"    href="https://agsist.com/rain-log">
+  <meta property="og:type"         content="website">
+  <meta property="og:site_name"    content="AGSIST">
+  <meta property="og:locale"       content="en_US">
+  <meta property="og:title"        content="Rain gauge log: your readings beside the county">
+  <meta property="og:description"  content="Keep your own gauge readings free, with month and year totals beside the county's station and estimate for the same days.">
+  <meta property="og:url"          content="https://agsist.com/rain-log">
+  <meta property="og:image" content="https://agsist.com/img/og/rain-log.jpg?v=887228f7">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rain Gauge Log: Your Readings Beside the County. Your own gauge readings, with month and year totals beside the county&#x27;s gauge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://agsist.com/img/og/rain-log.jpg?v=887228f7">
+  <meta name="twitter:title"       content="Rain gauge log: your readings beside the county">
+  <meta name="twitter:description" content="Keep your own gauge readings free, with month and year totals beside the county's station and estimate for the same days.">
+
+  <script>/* agsist-theme-early: saved theme, else the device's, set before first paint so pages do not flash the wrong color. loader.js applies the same rule. */try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script><script>/* agsist-ga-guard 2026-10-20b: rules in /components/ga-gate.js */(function(w,d,n){var off=false,i,s,u;w.dataLayer=w.dataLayer||[];if(typeof w.gtag!=='function'){w.gtag=function(){w.dataLayer.push(arguments);};}try{off=w.localStorage.getItem('agsist-ga-off')==='1';}catch(e){}if(n.globalPrivacyControl===true){off=true;}u=n.userAgent||'';if(n.webdriver===true||(/HeadlessChrome|PhantomJS|Lighthouse|bot|crawler|spider/i.test(u)&&!/cubot/i.test(u))){off=true;}w.agsistGaOff=off;w.gtag('set','allow_google_signals',false);w.gtag('set','allow_ad_personalization_signals',false);if(off){return;}i=function(){if(s||d.prerendering){return;}s=d.createElement('script');s.src='/components/ga-gate.js?v=1';(d.head||d.documentElement).appendChild(s);};['scroll','pointerdown','keydown','touchstart'].forEach(function(t){w.addEventListener(t,i,{capture:true,passive:true});});})(window,document,navigator);</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KXCTD5Z9H');</script>
+
+
+  <!-- static-nav:fonts -->
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- /static-nav:fonts -->
+  <link rel="preload" href="/components/styles.css?v=31" as="style">
+  <link rel="stylesheet" href="/components/styles.css?v=31">
+  <link rel="icon" href="/img/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+  <style>
+    .lo{max-width:780px;margin:0 auto;padding:1rem 1rem 4rem}
+    .lo .breadcrumb{font-size:.8rem;margin:0 0 .5rem}
+    .lo h1{font-size:clamp(1.35rem,4.3vw,1.95rem);line-height:1.2;margin:0 0 .3rem;color:var(--text)}
+    .lo .by{font-size:.8rem;color:var(--text-muted);margin:0 0 .9rem}
+    .lo h2{font-size:1.2rem;line-height:1.3;margin:2rem 0 .7rem;color:var(--text)}
+    .lo h3{font-size:1rem;line-height:1.3;margin:1.2rem 0 .5rem;color:var(--text)}
+    .lo p,.lo li{font-size:.98rem;line-height:1.6;color:var(--text-dim)}
+    .lo p{margin:0 0 1rem}
+    .lo a{color:var(--link,var(--brand));text-underline-offset:2px;text-decoration:underline}
+    .lo b{color:var(--text)}
+    .lo-answer{background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:0 var(--r-lg) var(--r-lg) 0;padding:.85rem 1rem .9rem;margin:0 0 .9rem}
+    .lo-answer .asof{display:block;font-size:clamp(1.05rem,3.9vw,1.3rem);font-weight:800;line-height:1.3;color:var(--text);margin:0 0 .5rem}
+    .lo-answer p{margin:.3rem 0 0;font-size:.92rem;line-height:1.5;color:var(--text)}
+    .lo .rel{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;padding:0;margin:.4rem 0 0}
+    .lo .srcs{padding-left:1.1rem}.lo .srcs li{font-size:.88rem;margin:0 0 .5rem}
+    .rl-app{min-height:34rem}
+    .rl-f label,.rl-pick label,.rl-yr label{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin:0 0 .25rem}
+    .rl-f input,.rl-f select,.rl-pick select,.rl-yr select{width:100%;box-sizing:border-box;min-height:44px;padding:.45rem .6rem;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:4px}
+    .rl-f small{display:block;font-size:.76rem;line-height:1.35;color:var(--text-muted);margin:.25rem 0 0}
+    .rl-f{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:.2rem 1rem .4rem;margin:0 0 1rem}
+    .rl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.8rem 1rem;margin:0 0 .8rem}
+    .rl-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .8rem}
+    .rl-pick .rl-row select{flex:1 1 12rem;width:auto}
+    .rl-app button,.rl-file{min-height:44px;padding:.4rem .9rem;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center}
+    .rl-app button:disabled{opacity:.5;cursor:default}
+    .rl-app .rl-go{background:var(--gold-fill,var(--gold));color:#111;border-color:var(--gold-fill,var(--gold))}
+    .rl-app .rl-del{border-color:#b54a3c}
+    .rl-file input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+    .rl-file:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+    .rl-yr{max-width:10rem;margin:0 0 .8rem}
+    .rl-msg{font-size:.88rem!important;min-height:1.6em;margin:.2rem 0 .6rem!important;color:var(--text)!important}
+    .rl-err{font-size:.88rem!important;color:var(--text)!important;border-left:4px solid #b54a3c;padding:.2rem 0 .2rem .6rem}
+    .rl-warn,.rl-bring{font-size:.9rem!important;color:var(--text)!important;border-left:4px solid var(--gold);padding:.4rem .7rem;background:var(--surface);margin:0 0 1rem}
+    .rl-bring p{margin:0 0 .5rem;color:var(--text)}
+    .rl-need{padding:.8rem 1rem;border:1px dashed var(--border);border-radius:var(--r-lg);color:var(--text)!important}
+    .rl-small{font-size:.85rem!important;color:var(--text-muted)!important}
+    .rl-tot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin:.4rem 0 .3rem}
+    .rl-tot p{margin:0;display:flex;flex-direction:column}
+    .rl-tot span{font-size:.8rem;color:var(--text-muted)}
+    .rl-tot b{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+    .rl-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .rl-t{border-collapse:collapse;width:100%;font-size:.9rem;margin:.2rem 0 .7rem}
+    .rl-t th,.rl-t td{padding:.5rem .45rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;color:var(--text)}
+    .rl-t thead th{font-size:.74rem;color:var(--text-muted)}
+    .rl-t tbody th{font-weight:600}
+    .rl-t small{display:block;font-size:.74rem;font-weight:400;color:var(--text-muted)}
+    .rl-t .n{text-align:right;font-variant-numeric:tabular-nums}
+    .rl-list summary{cursor:pointer;font-weight:600;color:var(--text);min-height:44px;display:flex;align-items:center}
+    .rl-list ul{list-style:none;padding:0;margin:0 0 1rem}
+    .rl-list li{display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);padding:.15rem 0}
+    .rl-list li span{flex:1}.rl-list li b{font-variant-numeric:tabular-nums}
+    .rl-rp{margin:1.2rem 0}
+    .lo a.rl-rpb{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;font-weight:700;text-decoration:none;color:#111;background:var(--gold-fill,var(--gold));border-radius:4px}
+    .rl-rp .rl-small{margin:.4rem 0 0}
+    .rl-csv{border-top:1px solid var(--border);margin-top:1.4rem}
+    @media(max-width:480px){.lo-answer{padding-left:12px;padding-right:12px}.rl-t th,.rl-t td{padding:.45rem .25rem}.rl-app{min-height:40rem}}
+    @media print{#site-header,#site-footer,.skip,.breadcrumb,.rl-f,.rl-pick,.rl-csv,.rl-rp,.rl-bring{display:none!important}html,body,main{background:#fff!important;color:#000!important}.lo p,.lo li,.lo b,.rl-t th,.rl-t td{color:#000!important}}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rain Gauge Log", "url": "https://agsist.com/rain-log", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "description": "Free rain gauge log: type your readings for each gauge and see month and year totals beside your county's station and estimate for the same days. No account.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGSIST", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "Rain", "item": "https://agsist.com/rain"}, {"@type": "ListItem", "position": 3, "name": "Rain gauge log", "item": "https://agsist.com/rain-log"}]}</script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <div id="site-header">
+<!-- static-nav:header -->
+  <!-- Static header for crawlers and no-JS (loader.js swaps in the live nav). Edit here, then run scripts/inject_static_nav.py. -->
+  <header class="snav" style="border-bottom:1px solid var(--border);background:var(--surface)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <div style="max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem">
+      <a href="/" aria-label="AGSIST Home" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;color:var(--text)">AGSIST</a>
+      <nav aria-label="AGSIST main navigation" style="font-family:'JetBrains Mono',monospace;font-size:0.775rem;line-height:2;color:var(--text-muted)">
+        <b>Prices:</b> Near you: <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · Futures: <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/ag-stocks">Ag stocks</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · Reports: <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a><br>
+        <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a> · <a href="/prf">PRF</a><br>
+        <b>Field:</b> Weather: <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-print">Rain Print</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · Crop: <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · Harvest and bins: <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a><br>
+        <b>Money &amp; Land:</b> Land: <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · Programs: <a href="/arc-plc">ARC or PLC</a> · <a href="/farm-bill">Farm bill</a> · Selling: <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+        <b>Daily:</b> <a href="/daily">Today&rsquo;s briefing</a> · <a href="/daily#past">Past briefings</a><br>
+        <b>My place:</b> <a href="/fast-facts">Everything near me</a><br>
+        <b>More:</b> <a href="/about">About</a> · <a href="/sponsor">Advertise with AGSIST</a> · <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<!-- /static-nav:header -->
+</div>
+  <main id="main" tabindex="-1">
+    <article class="lo">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> &rarr; <a href="/rain">Rain</a> &rarr; Rain gauge log</nav>
+      <h1>Rain Gauge Log: Your Readings Beside the County</h1>
+      <p class="by">Free, no account. Readings stay in this browser.</p>
+      <div class="lo-answer" id="answer">
+        <span class="asof">Type each gauge reading. The log adds up the month and the year, and sets them beside your county&rsquo;s gauge and its county-wide estimate for the same days.</span>
+        <p>Keep as many as 20 gauges, one per field. Save a CSV to keep a copy or move the log to another phone.</p>
+      </div>
+      <div class="sw-slot" id="sw-slot"></div>
+
+      <h2 id="log">Your log</h2>
+      <noscript><p class="rl-need">The log runs in your browser, so it needs JavaScript. County rain without it: <a href="/rain#county">rain by county</a>.</p></noscript>
+      <div class="rl-app" id="rl-app" aria-live="polite" aria-busy="true"><p class="rl-need">Opening the log.</p></div>
+
+      <h2 id="how">How the numbers line up</h2>
+      <ul class="srcs">
+        <li><b>Your gauge.</b> A reading counts on the day you enter it for. From the day the log starts, a day with no reading counts as no rain, the way a paper log is kept. The log starts on the gauge&rsquo;s &ldquo;Logging since&rdquo; day, or on its first reading of the year.</li>
+        <li><b>The county&rsquo;s gauge.</b> The same NOAA station or volunteer gauge the county&rsquo;s rain page uses: a NOAA daily record, or a CoCoRaHS volunteer&rsquo;s report. It is compared over the same days only, from the start of your log to the gauge&rsquo;s latest report. Its day ends when the observer reads it, often in the morning, much like yours. If it missed a day, the row says how many and shows no difference.</li>
+        <li><b>County-wide estimate.</b> The PRISM 4 km weather grid averaged over the county, from Jan 1 to its latest day. It is one total, so a difference shows only when your log covers that whole stretch.</li>
+        <li><b>Where your readings go.</b> Nowhere. They are saved on this device only. The page fetches the site&rsquo;s own county rain files for your gauge&rsquo;s state, nothing more. Clearing site data removes the log, so save a CSV now and then.</li>
+      </ul>
+      <p>A gauge that fills this log by itself is in the works: <a href="/rain-gauge?src=rain-log#waitlist">the rain gauge waitlist</a>.</p>
+      <p class="by">Credits: NOAA daily station records and CoCoRaHS volunteer reports through RCC-ACIS; PRISM (Oregon State University) county-wide estimates.</p>
+
+      <h2>Related</h2>
+      <ul class="rel lo-rel">
+        <li><a href="/rain">Rain and drought</a></li>
+        <li><a href="/rain#fields">Rain at your fields</a></li>
+        <li><a href="/rain-print">Rain Print</a></li>
+        <li><a href="/rain-gauge">Rain gauge waitlist</a></li>
+      </ul>
+    </article>
+</main>
+  <div id="site-footer">
+<!-- static-nav:footer -->
+  <!-- Static footer for crawlers and no-JS (loader.js swaps in the live footer). Edit here, then run scripts/inject_static_nav.py. -->
+  <nav class="snav" aria-label="AGSIST site links" style="max-width:1100px;margin:0 auto;padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:2.1;color:var(--text-muted);text-align:center;border-top:1px solid var(--border)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <b>Daily:</b> <a href="/daily">Today&rsquo;s briefing</a> · <a href="/daily#past">Past briefings</a> · <a href="/rain-print">Rain Print: your farm’s year of rain, framed</a><br>
+    <b>Prices:</b> <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a> · <a href="/usda-quick-stats">USDA crop data by state</a><br>
+    <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a> · <a href="/prf">PRF</a><br>
+    <b>Field:</b> <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a> · <a href="/fast-facts">Fast Facts</a><br>
+    <b>Money &amp; Land:</b> <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · <a href="/arc-plc">ARC or PLC</a> · <a href="/farm-bill">Farm bill</a> · <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+    <b>Work with us:</b> <a href="/sponsor">Advertise</a> · <a href="/rain-print-business">Rain Print for business</a> · <a href="/prf-sponsor">PRF sponsor</a> · <a href="/list-your-elevator">List your elevator, free</a><br>
+    <b>About:</b> <a href="/about">About</a> · <a href="/editorial-standards">Editorial standards</a> · <a href="/contact">Contact</a> · <a href="/changelog">What&rsquo;s new</a><br>
+    <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a> · <a href="/terms">Terms</a>
+  </nav>
+<!-- /static-nav:footer -->
+</div>
+  <script src="/components/loader.js?v=30" defer></script>
+  <script src="/components/rain-log.js?v=1" defer></script>
+  <script src="/components/next-links.js?v=4" defer></script>
+</body>
+</html>
