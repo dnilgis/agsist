@@ -21,7 +21,7 @@
    One-time notices, not the Daily (worker v5.11, POST /notice):
      <div data-signup-ask="Email me when the 2027 county rents for Iowa come out."
           data-topic="rent:ia" data-ok="..."></div>
-     <div data-signup-ask data-deadlines="2026-12-18 2027-03-15"></div>
+     <div data-signup-ask data-deadlines="2026-12-11 2027-03-15"></div>
    data-deadlines lists signup deadlines; the ask offers a reminder a week
    before the first one that is still more than a week off, and hides when
    none is. A notice ask shows to Daily readers too, hides once that notice
