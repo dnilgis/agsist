@@ -482,6 +482,53 @@
     yIn.addEventListener('input', show);
   }
 
-  function boot() { levels(); glossary(); tabs(); finder(); runOpen(); hubs(); payCalc(); }
+  /* The share and print row under the answer (Dec 2, 2026; scripts/build_arc_plc.py share_row). Its links work without
+     this script (the sheet, a Text and an Email with the page address); at the tap, Text and Email take the words on the
+     page: the county, each main crop's pick, its expected dollars and the signup line. Copy link copies the address.
+     Every tap is counted by channel (arc_plc_share: method print, pdf, text, email or copy; names and counts only). */
+  function shareWords() {
+    var h = d.querySelector('h1'), out = [(h ? h.textContent : 'ARC or PLC') + ' for 2026'];
+    [].forEach.call(d.querySelectorAll('#ap-answer .ap-pk'), function (p) {
+      var c = p.querySelector('.ap-pkc'), b = p.querySelector('.ap-pkb'), t = p.querySelector('.ap-tier'), l = p.querySelector('.ap-pk2');
+      out.push(c.textContent + ' ' + b.textContent + (t ? ' (' + t.textContent.toLowerCase() + ')' : '') + '. ' + (l ? l.textContent.replace(/\.?$/, '.') : ''));
+    });
+    var dl = d.querySelector('#ap-answer .ap-deadline');
+    if (dl) out.push(dl.textContent);
+    return out;
+  }
+  function shareRow() {
+    var row = d.getElementById('share');
+    if (!row) return;
+    var url = row.getAttribute('data-url') || location.href.split('#')[0], sh = row.getAttribute('data-sheet') || '';
+    function copied(b, ok) { b.textContent = ok ? 'Link copied' : 'Copy failed'; setTimeout(function () { b.textContent = 'Copy link'; }, 2500); }
+    row.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-ap-sh]');
+      if (!a) return;
+      var ch = a.getAttribute('data-ap-sh'), ws;
+      try { if (typeof w.gtag === 'function') w.gtag('event', 'arc_plc_share', { method: ch, page: location.pathname }); } catch (x) {}
+      if (ch === 'text') {
+        ws = shareWords();
+        a.setAttribute('href', 'sms:?&body=' + encodeURIComponent(ws.join(' ') + ' ' + url));
+      } else if (ch === 'email') {
+        ws = shareWords();
+        a.setAttribute('href', 'mailto:?subject=' + encodeURIComponent(ws[0]) + '&body=' + encodeURIComponent(ws.slice(1).join('\n') +
+          '\n\nThe county page: ' + url + (sh ? '\nThe counter sheet for the FSA office: ' + sh : '') + '\n'));
+      } else if (ch === 'copy') {
+        e.preventDefault();
+        var done = function (ok) { copied(a, ok); };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); }); return; }
+        } catch (x) {}
+        try {
+          var ta = d.createElement('textarea');
+          ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+          d.body.appendChild(ta); ta.select();
+          var ok = d.execCommand('copy'); d.body.removeChild(ta); done(ok);
+        } catch (x) { done(false); }
+      }
+    });
+  }
+
+  function boot() { levels(); glossary(); tabs(); finder(); runOpen(); hubs(); payCalc(); shareRow(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot();
 })(typeof window !== 'undefined' ? window : this, typeof document !== 'undefined' ? document : null);
