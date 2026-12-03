@@ -1,1 +1,0 @@
-Farmland Atlas: the sales map shows a median only on 5 or more bare farmland sales; fewer show the count and too few sales for a middle price (atlas-layers.js?v=6, atlas-now.js?v=15)
