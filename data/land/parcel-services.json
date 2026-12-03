@@ -402,7 +402,30 @@
     "by": "Minnesota IT Services, Minnesota Geospatial Information Office",
     "url": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/1",
     "about": "https://gisdata.mn.gov/dataset/plan-parcels-open",
-    "fields": {},
+    "fields": {
+     "pid": [
+      "county_pin",
+      "state_pin"
+     ],
+     "owner": [
+      "owner_name"
+     ],
+     "land": [
+      "emv_land"
+     ],
+     "imp": [
+      "emv_bldg"
+     ],
+     "total": [
+      "emv_total"
+     ],
+     "cls": [
+      "useclass1",
+      "useclass2",
+      "useclass3",
+      "useclass4"
+     ]
+    },
     "found": "candidate",
     "partial": true,
     "covers": [],

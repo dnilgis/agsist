@@ -1,12 +1,12 @@
 {
  "_": "The numbers the open sponsor spots print, rebuilt from the site's visit counts; do not edit by hand. engaged: engaged visits in the window (a state: visits from that state). views: page views (a state: views of pages about that state).",
  "window": {
-  "start": "2026-11-03",
-  "end": "2026-11-30"
+  "start": "2026-11-04",
+  "end": "2026-12-01"
  },
  "sitewide": {
-  "engaged": 11406,
-  "views": 29170
+  "engaged": 11638,
+  "views": 29717
  },
  "proof": {
   "refreshed": "2026-11-30",
@@ -15,7 +15,7 @@
   "engaged": {
    "start": "2026-10-30",
    "end": "2026-11-28",
-   "total": 11665,
+   "total": 11666,
    "perDay": 389,
    "source": "Google Analytics"
   },
@@ -36,176 +36,176 @@
    "source": "Bing Webmaster AI Performance"
   },
   "states": {
-   "start": "2026-11-01",
-   "end": "2026-11-30",
+   "start": "2026-11-02",
+   "end": "2026-12-01",
    "days": 30,
    "engaged": {
     "AK": 6,
-    "AL": 191,
+    "AL": 187,
     "AR": 90,
-    "AZ": 240,
-    "CA": 493,
-    "CO": 345,
-    "CT": 27,
-    "DC": 26,
-    "DE": 12,
-    "FL": 464,
-    "GA": 228,
-    "HI": 16,
-    "IA": 474,
-    "ID": 78,
-    "IL": 1501,
+    "AZ": 235,
+    "CA": 532,
+    "CO": 351,
+    "CT": 30,
+    "DC": 27,
+    "DE": 13,
+    "FL": 462,
+    "GA": 236,
+    "HI": 15,
+    "IA": 510,
+    "ID": 83,
+    "IL": 1542,
     "IN": 600,
-    "KS": 436,
-    "KY": 105,
-    "LA": 60,
-    "MA": 55,
-    "MD": 80,
+    "KS": 457,
+    "KY": 109,
+    "LA": 65,
+    "MA": 56,
+    "MD": 81,
     "ME": 16,
-    "MI": 215,
-    "MN": 1377,
-    "MO": 407,
-    "MS": 85,
-    "MT": 112,
-    "NC": 158,
-    "ND": 285,
-    "NE": 464,
+    "MI": 223,
+    "MN": 1429,
+    "MO": 428,
+    "MS": 80,
+    "MT": 110,
+    "NC": 165,
+    "ND": 300,
+    "NE": 483,
     "NH": 7,
     "NJ": 70,
-    "NM": 42,
+    "NM": 39,
     "NV": 17,
-    "NY": 199,
-    "OH": 351,
-    "OK": 95,
-    "OR": 101,
+    "NY": 200,
+    "OH": 367,
+    "OK": 101,
+    "OR": 102,
     "PA": 180,
     "RI": 5,
     "SC": 71,
-    "SD": 251,
-    "TN": 115,
-    "TX": 874,
-    "UT": 80,
-    "VA": 334,
-    "VT": 19,
-    "WA": 208,
-    "WV": 20,
-    "WY": 30
+    "SD": 272,
+    "TN": 118,
+    "TX": 889,
+    "UT": 73,
+    "VA": 346,
+    "VT": 20,
+    "WA": 214,
+    "WV": 19,
+    "WY": 28
    },
    "source": "Google Analytics"
   },
   "aiVisits": {
-   "start": "2026-11-01",
-   "end": "2026-11-30",
-   "total": 378,
+   "start": "2026-11-02",
+   "end": "2026-12-01",
+   "total": 386,
    "perDay": 13,
    "source": "Google Analytics (US), visits from links in AI answers"
   }
  },
  "lists": {
-  "asOf": "2026-12-02",
-  "people": 416,
-  "daily": 327
+  "asOf": "2026-12-03",
+  "people": 425,
+  "daily": 334
  },
  "states": {
   "AK": {
    "slug": "alaska",
    "engaged": 5,
-   "views": 15
+   "views": 12
   },
   "AL": {
    "slug": "alabama",
    "engaged": 170,
-   "views": 107
+   "views": 116
   },
   "AR": {
    "slug": "arkansas",
-   "engaged": 77,
-   "views": 212
+   "engaged": 76,
+   "views": 209
   },
   "AZ": {
    "slug": "arizona",
    "engaged": 208,
-   "views": 88
+   "views": 78
   },
   "CA": {
    "slug": "california",
-   "engaged": 460,
-   "views": 295
+   "engaged": 497,
+   "views": 334
   },
   "CO": {
    "slug": "colorado",
-   "engaged": 311,
-   "views": 216
+   "engaged": 315,
+   "views": 211
   },
   "CT": {
    "slug": "connecticut",
-   "engaged": 26,
-   "views": 12
+   "engaged": 29,
+   "views": 11
   },
   "DE": {
    "slug": "delaware",
-   "engaged": 11,
+   "engaged": 12,
    "views": 18
   },
   "FL": {
    "slug": "florida",
-   "engaged": 407,
-   "views": 443
+   "engaged": 402,
+   "views": 406
   },
   "GA": {
    "slug": "georgia",
-   "engaged": 216,
-   "views": 178
+   "engaged": 219,
+   "views": 181
   },
   "HI": {
    "slug": "hawaii",
-   "engaged": 14,
-   "views": 17
+   "engaged": 15,
+   "views": 19
   },
   "IA": {
    "slug": "iowa",
-   "engaged": 444,
-   "views": 849
+   "engaged": 472,
+   "views": 883
   },
   "ID": {
    "slug": "idaho",
-   "engaged": 73,
-   "views": 188
+   "engaged": 78,
+   "views": 198
   },
   "IL": {
    "slug": "illinois",
-   "engaged": 1413,
-   "views": 819
+   "engaged": 1447,
+   "views": 852
   },
   "IN": {
    "slug": "indiana",
-   "engaged": 570,
-   "views": 614
+   "engaged": 577,
+   "views": 624
   },
   "KS": {
    "slug": "kansas",
-   "engaged": 413,
-   "views": 879
+   "engaged": 418,
+   "views": 897
   },
   "KY": {
    "slug": "kentucky",
-   "engaged": 98,
+   "engaged": 105,
    "views": 202
   },
   "LA": {
    "slug": "louisiana",
-   "engaged": 55,
-   "views": 125
+   "engaged": 58,
+   "views": 135
   },
   "MA": {
    "slug": "massachusetts",
-   "engaged": 54,
-   "views": 20
+   "engaged": 55,
+   "views": 23
   },
   "MD": {
    "slug": "maryland",
-   "engaged": 77,
-   "views": 115
+   "engaged": 75,
+   "views": 117
   },
   "ME": {
    "slug": "maine",
@@ -214,43 +214,43 @@
   },
   "MI": {
    "slug": "michigan",
-   "engaged": 206,
-   "views": 325
+   "engaged": 213,
+   "views": 335
   },
   "MN": {
    "slug": "minnesota",
-   "engaged": 1296,
-   "views": 1217
+   "engaged": 1324,
+   "views": 1243
   },
   "MO": {
    "slug": "missouri",
-   "engaged": 390,
-   "views": 530
+   "engaged": 400,
+   "views": 546
   },
   "MS": {
    "slug": "mississippi",
-   "engaged": 75,
-   "views": 131
+   "engaged": 66,
+   "views": 123
   },
   "MT": {
    "slug": "montana",
-   "engaged": 103,
-   "views": 243
+   "engaged": 97,
+   "views": 235
   },
   "NC": {
    "slug": "north-carolina",
-   "engaged": 151,
-   "views": 205
+   "engaged": 159,
+   "views": 228
   },
   "ND": {
    "slug": "north-dakota",
-   "engaged": 264,
-   "views": 656
+   "engaged": 269,
+   "views": 689
   },
   "NE": {
    "slug": "nebraska",
-   "engaged": 436,
-   "views": 763
+   "engaged": 442,
+   "views": 775
   },
   "NH": {
    "slug": "new-hampshire",
@@ -259,43 +259,43 @@
   },
   "NJ": {
    "slug": "new-jersey",
-   "engaged": 68,
+   "engaged": 69,
    "views": 34
   },
   "NM": {
    "slug": "new-mexico",
-   "engaged": 33,
-   "views": 72
+   "engaged": 31,
+   "views": 71
   },
   "NV": {
    "slug": "nevada",
-   "engaged": 15,
-   "views": 14
+   "engaged": 16,
+   "views": 18
   },
   "NY": {
    "slug": "new-york",
-   "engaged": 188,
+   "engaged": 184,
    "views": 127
   },
   "OH": {
    "slug": "ohio",
-   "engaged": 333,
-   "views": 534
+   "engaged": 344,
+   "views": 566
   },
   "OK": {
    "slug": "oklahoma",
-   "engaged": 91,
-   "views": 164
+   "engaged": 96,
+   "views": 165
   },
   "OR": {
    "slug": "oregon",
-   "engaged": 94,
-   "views": 129
+   "engaged": 93,
+   "views": 127
   },
   "PA": {
    "slug": "pennsylvania",
-   "engaged": 167,
-   "views": 191
+   "engaged": 164,
+   "views": 194
   },
   "RI": {
    "slug": "rhode-island",
@@ -304,43 +304,43 @@
   },
   "SC": {
    "slug": "south-carolina",
-   "engaged": 67,
-   "views": 91
+   "engaged": 65,
+   "views": 89
   },
   "SD": {
    "slug": "south-dakota",
-   "engaged": 242,
-   "views": 650
+   "engaged": 257,
+   "views": 674
   },
   "TN": {
    "slug": "tennessee",
-   "engaged": 105,
-   "views": 204
+   "engaged": 106,
+   "views": 209
   },
   "TX": {
    "slug": "texas",
-   "engaged": 820,
-   "views": 519
+   "engaged": 823,
+   "views": 507
   },
   "UT": {
    "slug": "utah",
-   "engaged": 64,
-   "views": 65
+   "engaged": 65,
+   "views": 68
   },
   "VA": {
    "slug": "virginia",
-   "engaged": 319,
-   "views": 197
+   "engaged": 325,
+   "views": 202
   },
   "VT": {
    "slug": "vermont",
-   "engaged": 16,
-   "views": 11
+   "engaged": 18,
+   "views": 15
   },
   "WA": {
    "slug": "washington",
-   "engaged": 197,
-   "views": 224
+   "engaged": 202,
+   "views": 230
   },
   "WI": {
    "slug": "wisconsin",
@@ -349,12 +349,12 @@
   "WV": {
    "slug": "west-virginia",
    "engaged": 18,
-   "views": 26
+   "views": 28
   },
   "WY": {
    "slug": "wyoming",
    "engaged": 27,
-   "views": 40
+   "views": 38
   }
  }
 }
