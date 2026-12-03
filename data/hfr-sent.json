@@ -1,3 +1,9 @@
 {
- "mailings": {}
+ "mailings": {
+  "rates-2026-12": {
+   "complete": true,
+   "date": "2026-12-03",
+   "held": false
+  }
+ }
 }
