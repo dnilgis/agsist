@@ -15,7 +15,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function day(d){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d||'');return m?MON[+m[2]-1]+' '+(+m[3])+', '+m[1]:'';}
 function num(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
 function money(v){return '$'+num(v);}
-function acres(r){if(r.a==null)return 'Acres not stated';var a=(r.a%1?r.a.toString():num(r.a));return (r.ax?'About ':'')+a+' acres';}
+function acres(r){if(r.a==null)return 'Acres not stated';var p=String(r.a).split('.');return (r.ax?'About ':'')+num(+p[0])+(p[1]?'.'+p[1]:'')+' acres';}
 function price(r){
   if(r.p!=null)return money(r.p);
   if(r.pl!=null)return money(r.pl)+' to '+money(r.ph);
@@ -28,12 +28,19 @@ function perAcre(r){
 }
 function status(r){return r.s==='under contract'?'Under contract':'For sale';}
 function place(r){return r.c.join(' and ')+(r.c.length>1?' counties, ':' County, ')+r.st;}
+// a listing not seen for 21 days or more is left out (scripts/land_listings.py STALE_DAYS), by this device's clock, so
+// an index that stopped being rebuilt never keeps showing an old listing as for sale
+var STALE_DAYS=21;
+function fresh(rows){
+  var now=Date.now();
+  return rows.filter(function(r){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(r.seen||'');return m&&(now-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5<STALE_DAYS;});
+}
 function load(){
   if(IDX)return Promise.resolve(IDX);
   if(P)return P;
   var c=window.AbortController?new AbortController():null, t=setTimeout(function(){if(c)c.abort();},10000);
   P=fetch(URL_,c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw new Error('listings');return r.json();})
-    .then(function(j){clearTimeout(t);IDX=j;return j;},function(e){clearTimeout(t);P=null;throw e;});
+    .then(function(j){clearTimeout(t);j.listings=fresh(j.listings);IDX=j;return j;},function(e){clearTimeout(t);P=null;throw e;});
   return P;
 }
 function item(r,brokers){

@@ -43,17 +43,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 851620,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 3961
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:5424-highway-208",
@@ -78,17 +68,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 1260000,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 10012
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:ammons-farm",
@@ -113,17 +93,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 810875,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 2495
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:gaines-county-farm",
@@ -148,17 +118,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 960000,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 3000
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:horn-antler-ranch",
@@ -183,17 +143,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 1700000,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 5667
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:hunters-ridge-ranch",
@@ -220,17 +170,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": null,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": null
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:landers-ranch",
@@ -255,17 +195,7 @@
    "price_note": "subject to survey",
    "status": "under contract",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "under contract",
-     "price": 1115100,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 2950
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:lord-ranch",
@@ -290,17 +220,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 618840,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 7456
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:mcshan-ranch",
@@ -325,17 +245,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 1580122,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 2685
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:miles-farm",
@@ -360,17 +270,7 @@
    "price_note": null,
    "status": "under contract",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "under contract",
-     "price": 350000,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 5785
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:morgan-springs-ranch",
@@ -395,17 +295,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 2700000,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 8232
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:starlight-ridge-ranch",
@@ -430,17 +320,7 @@
    "price_note": "subject to survey",
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 1247500,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 2495
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:swanson-farm",
@@ -465,17 +345,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "active",
-     "price": 1400000,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": 33333
-    }
-   ]
+   "last_seen": "2026-12-02"
   },
   {
    "id": "llp:wheat-hill-ranch",
@@ -500,17 +370,7 @@
    "price_note": null,
    "status": "under contract",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02",
-   "history": [
-    {
-     "date": "2026-12-02",
-     "status": "under contract",
-     "price": null,
-     "price_low": null,
-     "price_high": null,
-     "per_acre": null
-    }
-   ]
+   "last_seen": "2026-12-02"
   }
  ]
 }

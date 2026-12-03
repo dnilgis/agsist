@@ -987,7 +987,7 @@ var b=document.createElement('button');b.type='button';b.id='an-retry';b.textCon
 </script>
 <script>/* Farms for sale (Dec 2, 2026): brokers' listings, loaded only when the button is pressed (components/atlas-listings.js) */
 (function(){var b=document.getElementById('an-fs');if(!b)return;var L=null;b.addEventListener('click',function(){
-  if(window.AtlasListings){window.AtlasListings.toggle(b);return;}if(L)return;L=document.createElement('script');L.src='/components/atlas-listings.js?v=1';
+  if(window.AtlasListings){window.AtlasListings.toggle(b);return;}if(L)return;L=document.createElement('script');L.src='/components/atlas-listings.js?v=2';
   L.onload=function(){window.AtlasListings.toggle(b);};L.onerror=function(){L=null;var n=document.getElementById('an-fs-note');n.textContent='Farms for sale did not load. Try the button again in a minute.';n.hidden=false;};
   document.head.appendChild(L);});})();
 </script>
