@@ -32,7 +32,7 @@
       var o = s.cells[i] || {}, sl = s.slide[i] || null, shown = num(o.p);
       return {
         cls: c, label: classWords(c, step), shown: shown, p: shown ? o.p : null, wt: shown ? o.wt : null,
-        perHead: shown && num(o.wt) ? Math.round(o.p * o.wt) / 100 : null,
+        perHead: shown && num(o.ph) ? o.ph : null, wtShow: shown && num(o.wt) ? Math.round(o.wt) : null,
         head: o.head || 0, barns: o.barns || 0, why: shown ? '' : (o.why || 'too few sales'),
         chg: num(o.chg) ? o.chg : null, prev: num(o.prev) ? o.prev : null, both: o.both || 0,
         slide: sl && num(sl.drop) ? { drop: sl.drop, vog: sl.vog, lb: sl.lb, barns: sl.barns, head: sl.head } : null,
@@ -73,7 +73,7 @@
         '<text x="' + (L - 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end" class="ws-ax">$' + v + '</text>';
     }
     for (var w = x0; w <= x1; w += narrow ? 200 : 100) g += '<text x="' + X(w).toFixed(1) + '" y="' + (H - B + 18) + '" text-anchor="middle" class="ws-ax">' + w + '</text>';
-    g += '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" class="ws-ax">average weight, lb</text>';
+    g += '<text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end" class="ws-ax">weight a head, lb</text>';
     function series(rs, color, name, key) {
       var path = '', pen = false, dots = '', last = null;
       rs.forEach(function (r) {
@@ -116,7 +116,7 @@
     if (!h) return '<span class="asof">Week of ' + esc(wk) + ': too few ' + who + ' sold ' + (S.geo === 'us' ? 'at ' : 'in ') + esc(place) + ' to price any weight class.</span>' +
       '<p>A class shows when ' + d.gates.barns + ' or more barns sold ' + int(d.gates.head) + ' or more head in it. Try a region or all barns.</p>';
     var s = '<span class="asof">' + esc(h.label) + ' ' + who + ', ' + esc(place) + ': ' + money(h.p) + ' a cwt, ' + money(h.perHead, 0) + ' a head</span>' +
-      '<p>Week of ' + esc(wk) + ', ' + int(h.head) + ' head at ' + h.barns + ' barns, average ' + h.wt + ' lb.';
+      '<p>Week of ' + esc(wk) + ', ' + int(h.head) + ' head at ' + h.barns + ' barns, ' + h.wtShow + ' lb a head.';
     if (h.slide) {
       s += ' The next 50 lb class sold ' + (h.slide.drop <= 0 ? money(-h.slide.drop) + ' a cwt less' : money(h.slide.drop) + ' a cwt more') +
         '; the added pounds brought ' + money(h.slide.vog) + ' a lb.';
@@ -130,9 +130,9 @@
       ', week of ' + esc(weekWords(d.week)) + '</caption><thead><tr><th scope="col">Weight<small>head, barns</small></th><th scope="col" class="n">$ a cwt<small>$ a head</small></th>' +
       '<th scope="col" class="n">From prior week</th><th scope="col" class="n">Next 50 lb<small>$ a cwt; added lb</small></th></tr></thead><tbody>';
     rs.forEach(function (r) {
-      var chg = r.chg != null ? signed(r.chg) : r.shown ? '<small>' + (r.prev == null ? 'prior week too few' : 'too few barns in both') + '</small>' : '';
-      var sl = r.slide ? signed(r.slide.drop) + '<small>' + money(r.slide.vog) + ' a lb; ' + r.slide.barns + ' barns</small>' : '<small>' + esc(r.slideWhy) + '</small>';
-      h += '<tr' + (r.shown ? '' : ' class="ws-off"') + '><th scope="row">' + esc(r.label) + '<small>' + (r.shown ? 'avg ' + r.wt + ' lb, ' : '') + int(r.head) + ' hd, ' + r.barns + ' barns</small></th>' +
+      var chg = r.chg != null ? signed(r.chg) + '<small>' + r.both + ' barns in both</small>' : r.shown ? '<small>' + (r.prev == null ? 'prior week too few' : 'too few barns in both') + '</small>' : '';
+      var sl = r.slide ? signed(r.slide.drop) + '<small>' + money(r.slide.vog) + ' a lb; ' + r.slide.barns + ' barns, ' + int(r.slide.head) + ' hd</small>' : '<small>' + esc(r.slideWhy) + '</small>';
+      h += '<tr' + (r.shown ? '' : ' class="ws-off"') + '><th scope="row">' + esc(r.label) + '<small>' + (r.shown ? r.wtShow + ' lb a head, ' : '') + int(r.head) + ' hd, ' + r.barns + ' barns</small></th>' +
         '<td class="n">' + (r.shown ? money(r.p) + '<small>' + money(r.perHead, 0) + '</small>' : '-<small>' + esc(r.why) + '</small>') + '</td>' +
         '<td class="n">' + chg + '</td><td class="n">' + sl + '</td></tr>';
     });
@@ -153,7 +153,7 @@
     $('ws-answer').innerHTML = answer();
     var svg = chart(d, S.geo, (window.innerWidth || 1000) < 560);
     $('ws-app').innerHTML = picker() +
-      (svg ? '<figure class="ws-fig">' + svg + '<figcaption class="ws-key"><span class="ws-k1"></span>Steers <span class="ws-k2"></span>Heifers. Each dot is one 50 lb class at its average weight; a gap is a class with too few sales.</figcaption></figure>'
+      (svg ? '<figure class="ws-fig">' + svg + '<figcaption class="ws-key"><span class="ws-k1"></span>Steers <span class="ws-k2"></span>Heifers. Each dot is one 50 lb class at its weight a head; a gap is a class with too few sales.</figcaption></figure>'
         : '<p class="ws-need">Too few classes priced here to draw. The table below says why.</p>') +
       table() +
       '<p class="ws-src">' + int(d.week.head) + ' feeder steers and heifers at ' + d.week.barns + ' barns in ' + d.week.states + ' states sold in the week. Source: USDA AMS Market News, single-barn auction reports, read ' + esc(lab((d.updated || '').slice(0, 10), true)) + '.</p>';
