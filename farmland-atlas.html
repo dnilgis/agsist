@@ -599,11 +599,11 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
 
   <h1 class="an-h1" id="an-h1">Farmland Atlas: land value, rent and risk by county</h1>
 <!--SEED:an-lede-->
-<p class="an-lede" id="an-lede" data-day="Dec 2, 2026">Drought covers <b>40.2%</b> of the lower 48 states on the map of Nov 24, 2026.</p>
+<p class="an-lede" id="an-lede" data-day="Dec 3, 2026">Drought covers <b>40.2%</b> of the lower 48 states on the map of Nov 24, 2026.</p>
 <!--/SEED:an-lede-->
   <section class="an" id="an" aria-labelledby="an-h1">
 <!--SEED:an-tiles0-->
-<div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">40.2%</b><span class="an-ts">Lower 48 states, map of Nov 24</span></div><div class="an-tile"><span class="an-tl">Sale median, some states</span><b class="an-tb">$9,390</b><span class="an-ts">An acre, last two years, 318 counties: FL, IL, IN, MI, MO, NJ, OH, SD, VT, WI</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">38¢ under</b><span class="an-ts">604 counties, 22 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
+<div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">40.2%</b><span class="an-ts">Lower 48 states, map of Nov 24</span></div><div class="an-tile"><span class="an-tl">Sale median, some states</span><b class="an-tb">$9,340</b><span class="an-ts">An acre, last two years, 317 counties: FL, IL, IN, MI, MO, NJ, OH, SD, VT, WI</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">38¢ under</b><span class="an-ts">601 counties, 22 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
 <!--/SEED:an-tiles0-->
     <div class="an-tiles" id="an-tiles" role="group" aria-label="The five numbers" hidden></div>
     <div class="an-tabs" role="group" aria-label="Questions"><button type="button" class="an-tab" data-q="" aria-pressed="true">All five</button><button type="button" class="an-tab" data-q="weather" aria-pressed="false">Weather</button><button type="button" class="an-tab" data-q="land" aria-pressed="false">Land</button><button type="button" class="an-tab" data-q="grain" aria-pressed="false">Grain</button><button type="button" class="an-tab" data-q="program" aria-pressed="false">Program</button><button type="button" class="an-tab" data-q="risk" aria-pressed="false">Risk</button></div>
@@ -623,7 +623,8 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
 <p class="an-gap" id="an-gap">Not counted: <b>9</b> with no county figure.</p>
 <!--/SEED:an-gap-->
       <p class="an-read" id="an-read" role="status" aria-live="polite">Tap a county for its figure and its page.</p>
-      <div class="an-acts"><a class="pri" id="an-pic" href="/farmland-atlas/states/">Save the U.S. drought picture</a><button type="button" id="an-copy">Copy link to this map</button><span class="fa-note" id="an-copied" role="status"></span></div>
+      <div class="an-acts"><button type="button" id="an-fs" aria-pressed="false" aria-controls="an-fs-note">Farms for sale</button><a class="pri" id="an-pic" href="/farmland-atlas/states/">Save the U.S. drought picture</a><button type="button" id="an-copy">Copy link to this map</button><span class="fa-note" id="an-copied" role="status"></span></div>
+      <p class="fs-note" id="an-fs-note" role="status" hidden></p>
       <a class="fa-mycty" id="fa-mycty" href="/farmland-atlas/states/" hidden></a>
       <form class="fa-quick" id="fa-quick" role="search" aria-label="Open one county's page">
         <input type="search" id="fa-qq" placeholder="One county? e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
@@ -832,6 +833,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
   <section class="fa-sec" id="fa-about">
     <h2>What the Atlas is</h2>
     <p>What this puts on one page for each county: how warm its July nights are and which way they are going; how much of its cropland only works with a pump and where that water comes from; what has destroyed crops there since 1989 and whether the insurance book has paid out more than it took in; what the census says the land is worth and what rent buys of that; how much sits in CRP and when those contracts end; how many weeks of each year since 2000 it spent in drought; how much solar and wind is on the ground and proposed; and, where a state publishes the register, its wells and water rights. Each is its own layer. I never add them together, because a combined score hides which problem the ground has.</p>
+      <p>Farms for sale: the button under the map shows land brokers' current listings by county. Each one links to the listing on the broker's own site. Land brokers can <a href="/land-brokers">list their farms and ranches free</a>.</p>
   </section>
 
 
@@ -982,6 +984,12 @@ setTimeout(function(){if(window.AtlasNowRan)return;var r=document.getElementById
 r.classList.add('failed');var l=document.getElementById('an-lede'),d=l?l.getAttribute('data-day'):'';
 w.textContent='The map did not load.'+(d?' The figures above are from different days; the newest is from '+d+'.':'')+' ';
 var b=document.createElement('button');b.type='button';b.id='an-retry';b.textContent='Try again';b.addEventListener('click',function(){location.reload();});w.appendChild(b);},10000);
+</script>
+<script>/* Farms for sale (Dec 2, 2026): brokers' listings, loaded only when the button is pressed (components/atlas-listings.js) */
+(function(){var b=document.getElementById('an-fs');if(!b)return;var L=null;b.addEventListener('click',function(){
+  if(window.AtlasListings){window.AtlasListings.toggle(b);return;}if(L)return;L=document.createElement('script');L.src='/components/atlas-listings.js?v=2';
+  L.onload=function(){window.AtlasListings.toggle(b);};L.onerror=function(){L=null;var n=document.getElementById('an-fs-note');n.textContent='Farms for sale did not load. Try the button again in a minute.';n.hidden=false;};
+  document.head.appendChild(L);});})();
 </script>
 <script src="/components/next-links.js?v=4" defer></script>
 </body>
