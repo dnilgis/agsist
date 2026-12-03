@@ -18,123 +18,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - name: Directory listings and documents
+      - name: Layout and premium documents
         env:
           UA: "AGSIST-research/1.0 (+https://agsist.com)"
         run: |
           set +e
-          mkdir -p out/docs
-          B=https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master
-          for y in 2026 2027; do
-            curl -sS -L -A "$UA" --max-time 60 "$B/$y/" -o out/list-$y.html
-            grep -o 'href="[^"]*"' out/list-$y.html | sed 's/href="//;s/"$//' > out/list-$y.txt
-            grep -i -E '\.(pdf|docx?|xlsx?|txt|csv)$' out/list-$y.txt | while read f; do
-              case "$f" in http*) u="$f";; /*) u="https://pubfs-rma.fpac.usda.gov$f";; *) u="$B/$y/$f";; esac
-              curl -sS -L -A "$UA" --max-time 120 "$u" -o "out/docs/$y-$(basename "$f")"
-            done
+          mkdir -p out
+          B=https://pubfs-rma.fpac.usda.gov/pub/References
+          curl -sS -L -A "$UA" --max-time 300 "$B/actuarial_data_master/2027/AdmLayout.zip" -o out/AdmLayout-2027.zip
+          curl -sS -L -A "$UA" --max-time 300 "$B/actuarial_data_master/2026/AdmLayout.zip" -o out/AdmLayout-2026.zip
+          curl -sS -L -A "$UA" --max-time 60 "$B/insurance_control_elements/" -o out/ice.html
+          curl -sS -L -A "$UA" --max-time 60 "$B/actuarial_data_master/" -o out/adm-root.html
+          for d in $(grep -o 'href="[^"]*/index.html"' out/ice.html | sed 's/href="\.\///;s/\/index.html"//' | head -20); do
+            curl -sS -L -A "$UA" --max-time 60 "$B/insurance_control_elements/$d/" -o "out/ice-$(echo $d | tr / _).html"
           done
-          curl -sS -L -A "$UA" --max-time 60 "https://pubfs-rma.fpac.usda.gov/pub/References/" -o out/list-refs.html
-          curl -sS -L -A "$UA" --max-time 60 "https://ewebapp.rma.usda.gov/apps/costestimator/" -o out/ce.html
-          grep -o 'src="[^"]*\.js"' out/ce.html | sed 's/src="//;s/"$//' | while read s; do
-            case "$s" in http*) u="$s";; /*) u="https://ewebapp.rma.usda.gov$s";; *) u="https://ewebapp.rma.usda.gov/apps/costestimator/$s";; esac
-            curl -sS -L -A "$UA" --max-time 60 "$u" -o "out/ce-$(basename "$s")"
-          done
-          ls -la out out/docs
-      - name: ADM extracts for three counties
-        env:
-          UA: "AGSIST-research/1.0 (+https://agsist.com)"
-        run: |
-          B=https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master
-          for y in 2027 2026; do
-            curl -sS -L -A "$UA" --retry 3 --max-time 1500 "$B/$y/${y}_ADM_YTD.zip" -o adm-$y.zip || echo "no $y zip"
-            ls -la adm-$y.zip || true
-          done
-          cat > probe.py <<'EOF'
-          import io, json, os, sys, zipfile
-          y = sys.argv[1]
-          z = zipfile.ZipFile(f"adm-{y}.zip")
-          COMM = {"0041", "0081"}
-          CTY = {("19", "169"), ("17", "113"), ("20", "013")}
-          out = f"out/adm-{y}"
-          os.makedirs(out, exist_ok=True)
-          members = []
-          def lines(info):
-              with z.open(info) as raw:
-                  inner = None
-                  if info.filename.lower().endswith(".zip"):
-                      inner = zipfile.ZipFile(io.BytesIO(raw.read()))
-                      for n in inner.namelist():
-                          with inner.open(n) as f:
-                              for b in io.TextIOWrapper(f, encoding="latin-1"):
-                                  yield n, b.rstrip("\r\n")
-                  else:
-                      for b in io.TextIOWrapper(raw, encoding="latin-1"):
-                          yield info.filename, b.rstrip("\r\n")
-          offers = set()
-          ids = {}
-          summary = {}
-          # pass 1: offers
-          for info in z.infolist():
-              members.append([info.filename, info.file_size, info.compress_size])
-          for info in z.infolist():
-              if "A00030" not in info.filename:
-                  continue
-              hdr = None
-              for n, l in lines(info):
-                  p = l.split("|")
-                  if hdr is None:
-                      hdr = {c: i for i, c in enumerate(p)}; continue
-                  if p[hdr["Commodity Code"]] in COMM and (p[hdr["State Code"]], p[hdr["County Code"]]) in CTY:
-                      offers.add(p[hdr["ADM Insurance Offer ID"]])
-          print("offers", len(offers))
-          def scan(round_):
-              for info in z.infolist():
-                  hdr = None; keep = []; n_rows = 0; name = info.filename
-                  if round_ == 2:
-                      h0 = next(lines(info), (None, ""))[1].split("|")
-                      if "ADM Insurance Offer ID" in h0 or not any(c in ids for c in h0):
-                          continue
-                  for n, l in lines(info):
-                      p = l.split("|")
-                      if hdr is None:
-                          hdr = {c: i for i, c in enumerate(p)}; head = l; continue
-                      n_rows += 1
-                      ok = False
-                      if "ADM Insurance Offer ID" in hdr:
-                          ok = p[hdr["ADM Insurance Offer ID"]] in offers
-                      elif round_ == 2 and any(c in ids and p[i] in ids[c] for c, i in hdr.items()):
-                          ok = True
-                      elif "Commodity Code" in hdr:
-                          ok = p[hdr["Commodity Code"]] in COMM
-                          if ok and "State Code" in hdr:
-                              ok = p[hdr["State Code"]] in {s for s, _ in CTY}
-                              if ok and "County Code" in hdr:
-                                  ok = (p[hdr["State Code"]], p[hdr["County Code"]]) in CTY
-                      elif info.file_size < 30_000_000:
-                          ok = True
-                      if ok:
-                          keep.append(l)
-                          if round_ == 1:
-                              for c, i in hdr.items():
-                                  if c.endswith(" ID") and c != "ADM Insurance Offer ID" and i < len(p) and p[i]:
-                                      ids.setdefault(c, set()).add(p[i])
-                  if hdr is None:
-                      continue
-                  base = os.path.basename(name)
-                  summary[base] = {"rows": n_rows, "kept": len(keep), "header": head}
-                  if keep:
-                      with open(os.path.join(out, base + (".r2" if round_ == 2 else "") + ".txt"), "w") as f:
-                          f.write(head + "\n" + "\n".join(keep[:200000]) + "\n")
-          scan(1)
-          print({k: len(v) for k, v in ids.items()})
-          scan(2)
-          json.dump({"members": members, "summary": summary, "ids": {k: len(v) for k, v in ids.items()}},
-                    open(os.path.join(out, "summary.json"), "w"), indent=1)
-          EOF
-          for y in 2027 2026; do
-            [ -s adm-$y.zip ] && python3 probe.py $y
-          done
-          du -sh out
+          ls -la out; unzip -l out/AdmLayout-2027.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         if: always()
         with:
