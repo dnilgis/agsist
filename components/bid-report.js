@@ -1,4 +1,4 @@
-/* Got a bid here? Report it (Sig, Dec 3, 2026; subs worker v5.76, kind bid-report).
+/* Got a bid here? Report it (Dec 3, 2026; subs worker v5.76, kind bid-report).
  *
  * A town page carries one small button per elevator:
  *   <button type="button" class="brp-open" data-bid-report="<elevId or dir_id>" data-name="<elevator>"
