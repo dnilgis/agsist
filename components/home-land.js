@@ -10,6 +10,8 @@
    labeled with its state (and, for a saved state we do not cover yet, "Not yet in <state>").
    NEVER A NAME: only county, acres, $/acre, the date, the county middle and its count are read from the file.
    NO DATA (file missing, malformed, or no state has a lead): the baked plain words stay, the links still work.
+   DATE LINE (Dec 2, 2026): the top line says when the sale was recorded (or sold) and its age in days on the reader's
+   America/Chicago clock; it no longer prints the 30-day window the pick was made from.
    NO LAYOUT SHIFT: the baked words and the sale fill the same lines; css/home.css holds each line's room.
 
    STALE: a state's sale more than 60 days past its window's end is withheld (fresh, the page's own clock).
@@ -31,6 +33,18 @@
     var m = DAY.exec(String(iso || ''));
     return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + (year ? ', ' + m[1] : '') : '';
   }
+  /* the reader's calendar day in America/Chicago, 'YYYY-MM-DD' ('' when the clock is unusable) */
+  function chicagoDay(t) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(t); } catch (e) { return ''; }
+  }
+  /* whole days from an ISO day to the reader's Chicago day; null for a bad date or a date in the future */
+  function ageDays(iso, now) {
+    var a = DAY.exec(String(iso || '')), b = DAY.exec(chicagoDay(now && typeof now.getTime === 'function' && !isNaN(now.getTime()) ? now : new Date()));
+    if (!a || !b) return null;
+    var n = Math.round((Date.UTC(+b[1], +b[2] - 1, +b[3]) - Date.UTC(+a[1], +a[2] - 1, +a[3])) / 864e5);
+    return n >= 0 ? n : null;
+  }
+  function ageWords(n) { return n == null ? '' : n === 0 ? ' (today)' : n === 1 ? ' (yesterday)' : ' (' + n + ' days ago)'; }
   function money(x) { return '$' + Math.round(x).toLocaleString('en-US'); }
   function acres(a) { return (a >= 100 ? Math.round(a) : Math.round(a * 10) / 10).toLocaleString('en-US') + ' acres'; }
   /* a lead the block may print: every field it shows is there and of the right kind */
@@ -64,15 +78,15 @@
   /* the words for each line. Nov 12: the lead never says "Top" or "highest": the pick leaves out sales over twice
      the state's middle and far outside their county's range (Illinois, Oct 30: 3 higher sales left out, so the
      $21,000 shown was not the state's top price). The rule under "How this sale was picked" says how it was chosen. */
-  function words(L, p) {
+  function words(L, p, now) {
     var r = p.lead, name = NAMES[p.st] || p.st;
     var k = (p.mine && !p.covered && NAMES[p.mine] ? 'Not yet in ' + NAMES[p.mine] + '. ' : '')
-      + 'A recent farm sale in ' + name + ', 30 days to ' + day(r.window[1]);
+      + 'A recent farm sale in ' + name + '. ' + (r.basis === 'sale date' ? 'Sold ' : 'Recorded ') + day(r.when, true) + ageWords(ageDays(r.when, now)) + '.';
     var pct = num(r.pct), med = num(r.med), n = num(r.n24);
     var vs = med && n ? ' ' + (pct == null || pct === 0 ? 'At' : Math.abs(pct) + '% ' + (pct > 0 ? 'above' : 'under'))
       + ' the county’s middle, ' + money(med) + ' (' + n + ' sales in 24 months).' : '';
     var src = typeof r.src === 'string' && r.src.length < 80 ? ' ' + r.src + ' records.' : '';
-    var s = acres(r.acres) + ', ' + r.county + ' County, ' + (r.basis === 'sale date' ? 'sold ' : 'recorded ') + day(r.when, true) + '.' + vs + src;
+    var s = acres(r.acres) + ', ' + r.county + ' County.' + vs + src;
     var all = states(L).slice().sort();
     return { k: k, v: money(r.ppa) + ' an acre', s: s, href: r.url, rule: typeof r.rule === 'string' ? r.rule : '',
       all: all.length ? 'Farmland sales by county in ' + all.join(', ') : '' };
@@ -90,7 +104,7 @@
     var all = states(L).slice().sort();
     if (all.length) txt('hl-all-l', 'Farmland sales by county in ' + all.join(', '));
     if (!p) return;                       /* withheld: the plain words and the links stay */
-    var w = words(L, p);
+    var w = words(L, p, new Date());
     txt('hl-k', w.k); txt('hl-s', w.s);
     var v = document.getElementById('hl-v');
     if (v) { v.textContent = w.v.replace(/ an acre$/, ''); var u = document.createElement('span'); u.className = 'hl-u'; u.textContent = ' an acre'; v.appendChild(u); }

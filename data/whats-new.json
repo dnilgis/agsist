@@ -9,6 +9,13 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-02-home-fixes",
+   "date": "2026-12-02",
+   "title": "Home page: steadier tiles, sale dates, one signup bar",
+   "line": "The home page holds its bid and weather tiles still, says when the farm sale was recorded and how old it is, and has one slim email bar.",
+   "link": "/"
+  },
+  {
    "id": "2026-12-01-arc-plc-plain-words",
    "date": "2026-12-01",
    "title": "ARC or PLC county pages say more",
