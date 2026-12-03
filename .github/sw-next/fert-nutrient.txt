@@ -1,1 +1,0 @@
-Fertilizer: cost per pound of nutrient takes your own quote and names the cheapest nitrogen, and the USDA cross-check shows a price per pound (fert-nutrient.js?v=1, fert-usda.js?v=2)
