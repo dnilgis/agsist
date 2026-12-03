@@ -182,11 +182,11 @@
    "name": "Maine"
   },
   {
-   "status": "unchecked",
-   "source": "Not checked yet. Usually the county recorder, assessor or a state transfer tax form; we look for a free statewide copy first.",
-   "names": "To check",
-   "cadence": "",
-   "terms": "To check",
+   "status": "live",
+   "source": "Maryland Department of Assessments and Taxation (SDAT) property sales, published free on Maryland Open Data, parcels assessed as agricultural, latest recorded sale of each parcel",
+   "names": "No",
+   "cadence": "State updates the file regularly; read here monthly",
+   "terms": "Public domain, free state open data",
    "st": "MD",
    "name": "Maryland"
   },
