@@ -93,7 +93,7 @@
     $('is-prac').style.visibility = (x && x.k && x.k.n && x.k.i) ? '' : 'hidden';   /* kept in the grid so nothing moves */
     ['n', 'i'].forEach(function (p) { var b = d.querySelector('#is-prac [data-p="' + p + '"]'); if (b) b.setAttribute('aria-pressed', String(cur.irr === p)); });
     d.querySelectorAll('#is-crop [data-c]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === cur.crop)); });
-    if (x && x.e && !typedAph) $('is-aph').value = String(x.e.t);
+    if (x && x.e && !typedAph) $('is-aph').value = x.e.t ? String(x.e.t) : '';   /* no single county T-yield: the reader types it */
     var sp = startPrice();
     if (!typedPrice) $('is-pp').value = sp ? String(sp.p) : '';
     $('is-ppnote').textContent = (META.pp && META.pp[cur.crop]) ? 'RMA’s ' + META.cy + ' projected price: ' + money(META.pp[cur.crop]) + '.' :
@@ -114,7 +114,8 @@
     if (x.none) { say('RMA&rsquo;s ' + esc(META.cy) + ' files have no ' + (cur.crop === 'corn' ? 'corn' : 'soybean') + ' SCO and ECO rates for ' + esc(full(cur.st, cur.fips)) + '.'); return; }
     var aph = num('is-aph'), pp = num('is-pp'), acres = num('is-acres'), cov = parseFloat($('is-cov').value), unit = $('is-unit').value;
     var rpq = num('is-rpq'), sco = $('is-sco').checked, eco = $('is-eco').checked;
-    if (!(aph > 0 && aph < 1000)) { say('Type an APH yield between 1 and 999 bushels.'); return; }
+    var tnote = x.e.tn && META.t_notes && META.t_notes[x.e.tn] ? esc(META.t_notes[x.e.tn]) + ' Type your own APH yield.' : '';
+    if (!(aph > 0 && aph < 1000)) { say((tnote ? tnote + ' ' : '') + 'Type an APH yield between 1 and 999 bushels.'); return; }
     if (!(pp > 0 && pp < 100)) { say('Type a projected price in dollars a bushel.'); return; }
     if (!(acres > 0)) acres = 1;
     var e = x.e, i = META.covs.indexOf(cov), scoRate = e.s[i], ecoRate = e.x;
@@ -126,7 +127,7 @@
     var ev = aph * pp, volNote = META.vol_src[cur.crop] === String(META.cy) ? '' :
       ' The SCO and ECO rates are read at ' + META.vol_src[cur.crop] + '&rsquo;s price volatility factor (' + META.vol[cur.crop].toFixed(2) + ') until RMA posts the ' + META.cy + ' factor in February.';
 
-    var h = '<h2 id="cost">What each layer costs, per acre</h2>' +
+    var h = (tnote && !typedAph ? '<p class="is-need">' + tnote + '</p>' : '') + '<h2 id="cost">What each layer costs, per acre</h2>' +
       '<div class="is-tw"><table class="is-t"><thead><tr><th>Layer</th><th>Covers</th><th class="n">Farmer pays</th><th class="n">On ' + Math.round(acres).toLocaleString('en-US') + ' ac</th></tr></thead><tbody>' +
       '<tr><th>RP, ' + pct(cov) + ' ' + UNITS[unit] + ' units</th><td>Your farm, to ' + pct(cov) + ' of ' + money(ev, 0) + '</td><td class="n">' + (rpPrem != null ? money(rpPrem) : '<span class="is-ask">your agent&rsquo;s quote</span>') + '</td><td class="n">' + (rpPrem != null ? money(rpPrem * acres, 0) : '') + '</td></tr>' +
       '<tr><th>SCO</th><td>' + (sco ? 'County, ' + pct(cov) + ' to 90%' : 'Not added') + '</td><td class="n">' + (sco ? money(scoPrem) : '') + '</td><td class="n">' + (sco ? money(scoPrem * acres, 0) : '') + '</td></tr>' +
