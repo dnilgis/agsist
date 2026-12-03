@@ -9,7 +9,7 @@
  *   pages (components/bid-report.js): elevator (a directory elevId, e plus 6 to 16 of 0-9a-z, or a dir_id known:/reg:
  *   as the builder's DIR_ID_RE), commodity (corn, soybeans, wheat, sorghum, oats), a cash price and/or a basis in cents
  *   with its futures month (YYYY-MM, a month that commodity trades, this month to 24 ahead), each checked against a sane
- *   range for that commodity, delivery ("now" or YYYY-MM, up to 18 months ahead), offered (YYYY-MM-DD, today or up to 2
+ *   range for that commodity, delivery ("now" or YYYY-MM, up to 12 months ahead, as the form offers), offered (YYYY-MM-DD, today or up to 2
  *   days back, Central time) and an optional 5-digit ZIP. No name; an email, if sent, is dropped before anything is
  *   stored. It is kept under bidr:<ms>:<rand> (30 days), status pending, never under form:, so the form digest never
  *   mails one. Limits: the /form per-address limits, plus 5 reports per elevator per Central day from everyone together
@@ -3009,7 +3009,7 @@ const BR_TTL_S = 30 * 24 * 3600;   // the record (pending, approved or rejected)
 const BR_KEY_RE = /^bidr:\d{10,16}:[0-9a-f]{8}$/;
 const BR_ELEV_ID_RE = /^e[0-9a-z]{6,16}$/;                 // a directory elevId (scripts/fetch_bids.py)
 const BR_DIR_ID_RE = /^(known|reg):[^<>"`\\]{1,190}$/;     // a dir_id (the builder's DIR_ID_RE, the dirid form type)
-const BR_DELIVERY_AHEAD = 18, BR_CONTRACT_AHEAD = 24;      // months ahead a delivery month or a futures month may be
+const BR_DELIVERY_AHEAD = 12, BR_CONTRACT_AHEAD = 24;      // months ahead a delivery month or a futures month may be
 
 function brCtDay(ms) {
   const p = new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
