@@ -30,6 +30,13 @@
    "link": "/crop-insurance"
   },
   {
+   "id": "2026-12-03-farm-programs",
+   "date": "2026-12-03",
+   "title": "USDA program deadlines by state",
+   "line": "One page lists FSA, NRCS and Rural Development deadlines, each quoted from its source with the day it was checked, and a state picker.",
+   "link": "/farm-programs"
+  },
+  {
    "id": "2026-12-03-hail-history",
    "date": "2026-12-03",
    "title": "Hail history for any address or field, free",
