@@ -98,6 +98,7 @@
 .ap-share p{flex:1 1 100%;margin:.1rem 0 0!important;color:var(--text-dim)}
 @media (min-width:620px){.ap-share .btn{flex:0 0 auto}}
 .ap-pkl{font-size:1.45rem}
+.ap-quick .ap-share{margin:.7rem 0 0}
 .ap-why summary{flex-wrap:wrap;gap:.1rem .6rem}
 .ap-why summary .ap-small{font-weight:400;color:var(--text-dim)}
 .ap-wh{margin:.5rem 0 .1rem!important;font-size:var(--fs-sm);font-weight:700;color:var(--text-dim)}

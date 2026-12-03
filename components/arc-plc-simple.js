@@ -494,6 +494,11 @@
     });
     var dl = d.querySelector('#ap-answer .ap-deadline');
     if (dl) out.push(dl.textContent);
+    if (out.length === 1) {
+      /* the hub: its deadline line and the national answer */
+      out[0] = 'ARC or PLC for 2026, by county';
+      [].forEach.call(d.querySelectorAll('.ap-first, #quick-answer .ap-lead'), function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
+    }
     return out;
   }
   function shareRow() {
@@ -508,11 +513,11 @@
       try { if (typeof w.gtag === 'function') w.gtag('event', 'arc_plc_share', { method: ch, page: location.pathname }); } catch (x) {}
       if (ch === 'text') {
         ws = shareWords();
-        a.setAttribute('href', 'sms:?&body=' + encodeURIComponent(ws.join(' ') + ' ' + url));
+        a.setAttribute('href', 'sms:?&body=' + encodeURIComponent(ws[0] + '. ' + ws.slice(1).join(' ') + ' ' + url));
       } else if (ch === 'email') {
         ws = shareWords();
         a.setAttribute('href', 'mailto:?subject=' + encodeURIComponent(ws[0]) + '&body=' + encodeURIComponent(ws.slice(1).join('\n') +
-          '\n\nThe county page: ' + url + (sh ? '\nThe counter sheet for the FSA office: ' + sh : '') + '\n'));
+          '\n\n' + (sh ? 'The county page: ' : 'The page: ') + url + (sh ? '\nThe counter sheet for the FSA office: ' + sh : '') + '\n'));
       } else if (ch === 'copy') {
         e.preventDefault();
         var done = function (ok) { copied(a, ok); };
