@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-03-arc-plc-answer-first",
+   "date": "2026-12-03",
+   "title": "ARC or PLC: the answer first, then share or print it",
+   "line": "ARC or PLC county pages now open with the pick for each crop, the expected dollars and the signup date, then Print sheet, Save as PDF, Text, Email and Copy link.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-02-arc-plc-sheet-button",
    "date": "2026-12-02",
    "title": "Counter sheet button on ARC or PLC county pages",
