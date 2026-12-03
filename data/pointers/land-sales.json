@@ -1153,6 +1153,102 @@
    "to": "/land-sales/kentucky/wayne-county",
    "since": "2026-11-12"
   },
+  "farmland-sales/maryland.html": {
+   "to": "/land-sales/maryland/",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/allegany-county.html": {
+   "to": "/land-sales/maryland/allegany-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/anne-arundel-county.html": {
+   "to": "/land-sales/maryland/anne-arundel-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/baltimore-county.html": {
+   "to": "/land-sales/maryland/baltimore-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/calvert-county.html": {
+   "to": "/land-sales/maryland/calvert-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/caroline-county.html": {
+   "to": "/land-sales/maryland/caroline-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/carroll-county.html": {
+   "to": "/land-sales/maryland/carroll-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/cecil-county.html": {
+   "to": "/land-sales/maryland/cecil-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/charles-county.html": {
+   "to": "/land-sales/maryland/charles-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/dorchester-county.html": {
+   "to": "/land-sales/maryland/dorchester-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/frederick-county.html": {
+   "to": "/land-sales/maryland/frederick-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/garrett-county.html": {
+   "to": "/land-sales/maryland/garrett-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/harford-county.html": {
+   "to": "/land-sales/maryland/harford-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/howard-county.html": {
+   "to": "/land-sales/maryland/howard-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/kent-county.html": {
+   "to": "/land-sales/maryland/kent-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/montgomery-county.html": {
+   "to": "/land-sales/maryland/montgomery-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/prince-georges-county.html": {
+   "to": "/land-sales/maryland/prince-georges-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/queen-annes-county.html": {
+   "to": "/land-sales/maryland/queen-annes-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/somerset-county.html": {
+   "to": "/land-sales/maryland/somerset-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/st-marys-county.html": {
+   "to": "/land-sales/maryland/st-marys-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/talbot-county.html": {
+   "to": "/land-sales/maryland/talbot-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/washington-county.html": {
+   "to": "/land-sales/maryland/washington-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/wicomico-county.html": {
+   "to": "/land-sales/maryland/wicomico-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/maryland/worcester-county.html": {
+   "to": "/land-sales/maryland/worcester-county",
+   "since": "2026-11-12"
+  },
   "farmland-sales/michigan/berrien-county.html": {
    "to": "/land-sales/michigan/berrien-county",
    "since": "2026-11-12"
