@@ -17,7 +17,8 @@
  *   agsist.com:
  *     GET  /desk/bid-reports   every stored report with its key, status, expires and expired (desk/bid-reports.html)
  *     POST /desk/bid-reports   {key, action: approve|reject}: approve only a pending, unexpired report; reject a
- *                              pending or approved one (takes it down). 409 otherwise.
+ *                              pending or approved one (takes it down). 409 otherwise. {action: "seen", keys}: the
+ *                              form digest marks the reports it has told the owner about (n: 1), so each is told once.
  *     GET  /bid-reports/live   approved, unexpired reports, public fields only (id, elev, commodity, cash, basis,
  *                              contract, delivery, offered, expires): never the ZIP. The town-page builder reads it.
  *   A report expires 3 days after the day offered (shown that day and the 2 after); the builder applies the same rule.
@@ -5185,6 +5186,21 @@ async function handle(req, env) {
       let b = {};
       try { b = await req.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, ns); }
       const key = String((b && b.key) || ""), act = String((b && b.action) || "");
+      // the form digest marks the reports it has told the owner about (n: 1), so each is mentioned once
+      if (act === "seen") {
+        const keys = Array.isArray(b.keys) ? b.keys.slice(0, 500) : [];
+        let marked = 0;
+        for (const k of keys) {
+          if (typeof k !== "string" || !BR_KEY_RE.test(k)) continue;
+          let r = null;
+          try { r = JSON.parse(await env.SUBS.get(k)); } catch (e) { r = null; }
+          if (!r || typeof r !== "object" || r.n) continue;
+          r.n = 1;
+          await env.SUBS.put(k, JSON.stringify(r), { expiration: Math.max(Math.floor(now / 1000) + 120, Math.floor((r.ts || now) / 1000) + BR_TTL_S) });
+          marked++;
+        }
+        return json({ ok: true, marked }, 200, ns);
+      }
       if (!BR_KEY_RE.test(key)) return json({ ok: false, error: "key" }, 400, ns);
       if (act !== "approve" && act !== "reject") return json({ ok: false, error: "action: approve or reject" }, 400, ns);
       let r = null;
