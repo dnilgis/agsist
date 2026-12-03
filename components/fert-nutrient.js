@@ -1,4 +1,4 @@
-/* components/fert-nutrient.js: cost per pound of nutrient on /fertilizer (Sig, Dec 2, 2026).
+/* components/fert-nutrient.js: cost per pound of nutrient on /fertilizer (approved Dec 2, 2026).
  *
  * Pure arithmetic on prices the page already shows. A price per ton becomes a price per pound of
  * N, P2O5, K2O or S:  $/lb = $/ton / (2,000 lb x grade %) = $/ton / (20 x grade).
