@@ -4,7 +4,7 @@ name: ARC/PLC refresh
 on:
   schedule:
     - cron: "23 22 * * 1"
-    - cron: "23 6 19 12 *"
+    - cron: "23 6 12 12 *"
     - cron: "23 6 16 3 *"
   workflow_run:
     workflows: ["WASDE watch — grade the report as it lands"]
