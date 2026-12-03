@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 13:05:23 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:52:48 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Live cattle settle down 2.1% as feeders fall limit down</title>
+      <link>https://agsist.com/daily/2026-12-03</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-03</guid>
+      <pubDate>Thu, 03 Dec 2026 11:51:52 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>December live cattle settled at $220.05 on Wednesday, down 2.1% from Tuesday's $224.70 settle. January feeder cattle settled at $325.40 on Wednesday, down 2.5% from Tuesday's $333.90 settle. Feeder cattle fell limit down, and corn and beans were up Wednesday.
+• Cattle and hogs fall Wednesday
+• Grains mixed overnight
+Read more: https://agsist.com/daily/2026-12-03</description>
+    </item>
     <item>
       <title>December lean hogs rose $2.25 Tuesday to $54.98</title>
       <link>https://agsist.com/daily/2026-12-02</link>
@@ -335,17 +346,6 @@ Read more: https://agsist.com/daily/2026-11-05</description>
 • Cattle slip, hogs edge up
 • Crude holds near $95
 Read more: https://agsist.com/daily/2026-11-04</description>
-    </item>
-    <item>
-      <title>Dec corn trades at $4.44½ Tuesday morning, under Monday's $4.48¼ settle</title>
-      <link>https://agsist.com/daily/2026-11-03</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-03</guid>
-      <pubDate>Tue, 03 Nov 2026 13:34:14 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Dec corn is at $4.44½, 3¾ cents under Monday's settle, with harvest 74% done. That is a quiet slide, but it means the bushels still in the field have not changed the price picture yet.
-• Corn and beans edge lower
-• Cattle dip, hogs stay low
-Read more: https://agsist.com/daily/2026-11-03</description>
     </item>
   </channel>
 </rss>
