@@ -1,0 +1,4 @@
+{
+ "_": "THE CATTLE SPONSOR (Dec 3, 2026): one business on every cattle page, sold on /sponsor like a state card ($29 a month, data/rate-card.json topics). Read by components/cattle-sponsor.js on the pages in its CATTLE_PAGES list. scripts/sponsor_book.py writes an entry when a paid booking is approved and ends it when the owner ends the sponsorship; the owner can also edit it by hand. An entry draws only when active is true, topic is cattle, headline, body and an https url are filled in, and today (Central time) is inside start and end (null means no limit). One live entry at a time. Its report entry in data/sponsors.json carries geo: <id>, so the report reads the ad from here and counts it under the slot geo-<id>. Never a price table, never data: the box is labelled Sponsor.",
+ "sponsors": []
+}
