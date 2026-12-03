@@ -414,6 +414,15 @@
     return out.sort(function (a, b) { return a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0; });
   }
 
+  /* the reader's own readings, saved as a file (test/no-data-downloads.test.mjs USER_OWN: only this block may build
+     a file; it holds the gauges and readings the reader typed, never a county, station or PRISM figure) */
+  function saveOwnReadings(w, d, store, day) {
+    var blob = new w.Blob([toCSV(store)], { type: 'text/csv' }), a = d.createElement('a');
+    a.href = w.URL.createObjectURL(blob); a.download = 'rain-log-' + day + '.csv';
+    d.body.appendChild(a); a.click(); a.remove();
+    w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000);
+  }
+
   /* ---------- the page ---------- */
   function boot(w) {
     var d = w.document, app = d.getElementById('rl-app');
@@ -647,13 +656,8 @@
       });
       var sv = $('rl-save');
       if (sv) sv.addEventListener('click', function () {
-        try {
-          var blob = new w.Blob([toCSV(S.store)], { type: 'text/csv' }), a = d.createElement('a');
-          a.href = w.URL.createObjectURL(blob); a.download = 'rain-log-' + today() + '.csv';
-          d.body.appendChild(a); a.click(); a.remove();
-          w.setTimeout(function () { w.URL.revokeObjectURL(a.href); }, 4000);
-          say('CSV saved to your downloads.');
-        } catch (er) { say('Could not save the file in this browser.'); }
+        try { saveOwnReadings(w, d, S.store, today()); say('CSV saved to your downloads.'); }
+        catch (er) { say('Could not save the file in this browser.'); }
       });
       var op = $('rl-open');
       if (op) op.addEventListener('change', function () {
