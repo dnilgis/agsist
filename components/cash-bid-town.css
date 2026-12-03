@@ -82,6 +82,17 @@ h3{font-size:.98rem;margin:16px 0 4px;color:var(--text)}
 .cbt-hb-b.dn{background:#b3503f}
 .cbt-later{margin:8px 0 0}
 .cbt-later summary{cursor:pointer;min-height:44px;box-sizing:border-box;padding:10px 0;color:var(--gold);font-size:.92rem;font-weight:600}
+/* Today's basis against its own record (scripts/basis_position.py): closed on the card, one line and strip per crop */
+.cbt-pos{margin:4px 0 0}
+.cbt-pos summary{cursor:pointer;min-height:44px;box-sizing:border-box;padding:10px 0;color:var(--gold);font-size:.92rem;font-weight:600}
+.cbt-pos ul{list-style:none;margin:0;padding:0}
+.cbt-pos li{margin:0 0 12px;font-size:.88rem;line-height:1.5;color:var(--text)}
+.cbt-pos .cbt-mut{display:block;margin:0 0 6px;line-height:1.5}
+.cbt-pos-t{display:block;position:relative;height:8px;margin:10px 7px 0;border-radius:var(--r-md);background:var(--border)}
+.cbt-pos-t i{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.cbt-pos-t .m{width:2px;height:18px;background:var(--text-muted)}
+.cbt-pos-t .d{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--surface)}
+.cbt-pos-e{display:flex;justify-content:space-between;margin-top:4px;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-dim)}
 .cbt-hb-l{display:block}
 /* wide screens: the town page uses its width (best table and elevator cards side by side) */
 @media (min-width:1000px){
