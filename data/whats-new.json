@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-03-arc-plc-dec-18",
+   "date": "2026-12-03",
+   "title": "ARC/PLC: 2026 signup now closes Dec 18",
+   "line": "USDA extended the 2026 ARC/PLC signup to Friday, Dec 18 (USDA Farm Service Agency, Dec 2, 2026). The pages, calendar and reminder email now say Dec 18.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-03-arc-plc-answer-first",
    "date": "2026-12-03",
    "title": "ARC or PLC: the answer first, then share or print it",
@@ -21,6 +28,13 @@
    "title": "Crop insurance stack planner",
    "line": "New: pick your county to see what SCO and ECO cost on top of RP for 2027 corn and soybeans, and what the stack pays beside ARC-CO if yield or price drops.",
    "link": "/crop-insurance"
+  },
+  {
+   "id": "2026-12-03-hail-history",
+   "date": "2026-12-03",
+   "title": "Hail history for any address or field, free",
+   "line": "Type a ZIP, town or address on the hail map, or drop a pin: every hail report on file within 1, 5 and 10 miles since 1955, with date, size, distance and source.",
+   "link": "/hail-map"
   },
   {
    "id": "2026-12-02-arc-plc-sheet-button",

@@ -1323,8 +1323,13 @@
     "NCEI hail backfill"
    ],
    "touched_by": [
+    "cash-bid-pages",
+    "county rain",
+    "Drought county week",
+    "farmland-atlas-pages",
     "Hail data refresh",
-    "NCEI hail backfill"
+    "NCEI hail backfill",
+    "Monthly county rain email"
    ],
    "cadence": "2 launches monthly, on days 1 and 15 at about 1am, 3am Central",
    "curated": false,

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: "Topic to mail, e.g. arcplc:2026-12-11 (blank = whatever is due today)"
+        description: "Topic to mail, e.g. arcplc:2026-12-18 (blank = whatever is due today)"
         type: string
         default: ""
       dry_run:

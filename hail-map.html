@@ -157,6 +157,33 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     .hm-longterm-dec span{flex:1;background:var(--brand-fill,var(--brand,#d4a23f));opacity:.65;min-height:2px}
     .hm-longterm-dl{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--text-dim,#8a948f)}
     .hm-longterm-src{font-family:'JetBrains Mono',monospace;font-size:0.755rem;color:var(--text-dim,#8a948f);margin-top:.45rem;line-height:1.5}
+    .hm-hh{margin:.2rem 0 .9rem}
+    .hh-h{font-size:.95rem;margin:0 0 .35rem;color:var(--text)}
+    .hh-sum{font-size:1.05rem;line-height:1.5;font-weight:600;margin:0 0 .6rem;color:var(--text)}
+    .hh-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:0 0 .6rem}
+    .hh-ring{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;min-height:44px;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text);font:inherit;padding:.45rem .55rem;cursor:pointer}
+    .hh-ring[aria-pressed="true"]{border-color:var(--brand,var(--gold));box-shadow:inset 0 0 0 1px var(--brand,var(--gold))}
+    .hh-ring-mi{font-size:.78rem;color:var(--text-dim)}
+    .hh-ring-n{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}
+    .hh-ring-b{font-size:.78rem;color:var(--text-dim);overflow-wrap:anywhere}
+    .hh-dec{display:flex;gap:2px;align-items:flex-end;height:40px;margin:.2rem 0 .15rem;border-bottom:1px solid var(--border)}
+    .hh-dec span{flex:1;background:var(--brand-fill,var(--brand,#d4a23f));opacity:.7}
+    .hh-dec-l{display:flex;justify-content:space-between;gap:.5rem;font-size:.74rem;color:var(--text-dim);margin:0 0 .6rem;white-space:nowrap}
+    .hh-dec-c{font-size:.78rem;color:var(--text-dim);margin:0 0 .2rem}
+    .hh-ring-n small{font-size:.78rem;font-weight:400;color:var(--text-dim)}
+    .hh-src-s{display:none}
+    @media (max-width:560px){.hh-table td.hh-src,.hh-table th.hh-src-h{display:none}.hh-src-s{display:block;font-size:.72rem;color:var(--text-dim)}.hh-table th,.hh-table td{padding:.4rem .45rem}}
+    .hh-tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-md)}
+    .hh-table{width:100%;border-collapse:collapse;font-size:.88rem}
+    .hh-table caption{text-align:left;font-size:.8rem;color:var(--text-dim);padding:.45rem .6rem}
+    .hh-table th,.hh-table td{text-align:left;padding:.4rem .6rem;border-top:1px solid var(--border);white-space:nowrap}
+    .hh-table th{color:var(--text-muted);font-weight:600;font-size:.79rem}
+    .hh-table .num{text-align:right;font-variant-numeric:tabular-nums}
+    .hh-src{color:var(--text-dim)}
+    .hh-approx{display:block;font-size:.72rem;color:var(--text-dim)}
+    .hh-more{margin:.5rem 0 0;min-height:44px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text);font:inherit;padding:0 .9rem;cursor:pointer}
+    .hh-none,.hh-note{font-size:.85rem;line-height:1.5;color:var(--text-muted);margin:.5rem 0 0}
+    .hh-srcline{font-size:.78rem;line-height:1.5;color:var(--text-dim);margin:.4rem 0 0}
     .hm-trend{margin:.7rem 0 .9rem;padding:.7rem .85rem;border:1px solid var(--border,rgba(132,160,168,.25));border-radius:var(--r-lg)}
     .hm-trend-bars{display:flex;gap:3px;align-items:flex-end;height:64px;margin:.55rem 0 .15rem}
     .hm-trend-bars span{flex:1;min-height:2px;border-radius:2px 2px 0 0}
@@ -533,6 +560,8 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
             <button type="button" id="hm-point-link">Copy link</button>
           </div>
         </div>
+        <!-- Every report on file near the spot, at 1, 5 and 10 miles (components/hail-history.js) -->
+        <div class="hm-longterm hm-hh" id="hm-longterm" hidden></div>
         <div class="hm-lq" role="group" aria-label="Narrow this report">
           <div class="hm-lq-row">
             <label for="hm-lq-date">Date of loss</label>
@@ -553,7 +582,6 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
         <p class="hm-point-asof" id="hm-point-asof" hidden></p>
         <div id="hm-verdict" class="hm-verdict" hidden role="status"></div>
           <div class="hm-point-stats" id="hm-point-stats"></div>
-        <div class="hm-longterm" id="hm-longterm" hidden></div>
         <div class="hm-trend" id="hm-trend" hidden></div>
         <div class="hm-point-tablewrap"><table class="hm-cty-table" id="hm-point-table"></table></div>
         <div class="hm-swathcheck" id="hm-swathcheck" hidden>
@@ -719,6 +747,8 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
 <!-- /static-nav:footer -->
 </div>
 
+  <script src="/components/places.js?v=1" defer></script>
+  <script src="/components/hail-history.js?v=1" defer></script>
   <script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
   <script src="/vendor/leaflet.heat-0.2.0/leaflet-heat.js"></script>
   <script src="/components/loader.js?v=31" defer></script>
@@ -904,65 +934,61 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     var pin=null, lastLookup=null;
     // ── 70-year record (NCEI Storm Events backfill). Feature-detects its own
     // data: until data/hail/ncei/ exists in the repo, this block stays hidden. ──
-    var nceiIdx=null, nceiTried=false, nceiTiles={};
-    var NC_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    function nceiTileKeys(lat,lon){
-      var r=10/69, keys={}, cl=Math.cos(lat*Math.PI/180)||1e-6;
-      [[0,0],[r,0],[-r,0],[0,r/cl],[0,-r/cl],[r,r/cl],[r,-r/cl],[-r,r/cl],[-r,-r/cl]].forEach(function(d){
-        keys[Math.floor(lat+d[0])+'_'+Math.floor(lon+d[1])]=1; });
-      return Object.keys(keys);
+    var nceiIdx=null, nceiTiles={};
+    /* EVERY REPORT ON FILE, AT 1, 5 AND 10 MILES (Dec 2026). The long NCEI record, the checked SPC
+       years and the preliminary NWS days after them, each row labelled by its source, with one plain
+       sentence on top (components/hail-history.js). A tile that answers 404 has no events; a tile
+       that does not answer at all is named, never counted as a quiet record. */
+    var hhState=null, hhRing=5, hhSeq=0, nceiIdxP=null;
+    function nceiIndex(){
+      if(!nceiIdxP) nceiIdxP=fetch('/data/hail/ncei/index.json').then(function(r){ return r.ok?r.json():null; })
+        .catch(function(){ return null; }).then(function(j){ nceiIdx=(j&&j.years&&j.years.length)?j:null; if(!nceiIdx) nceiIdxP=null; return nceiIdx; });
+      return nceiIdxP;
     }
-    function renderLongTerm(lat,lon){
-      var box=document.getElementById('hm-longterm'); if(!box) return;
-      box.hidden=true;
-      function go(){
-        var keys=nceiTileKeys(lat,lon);
-        Promise.all(keys.map(function(k){
-          if(nceiTiles[k]!==undefined) return Promise.resolve(nceiTiles[k]);
-          return fetch('/data/hail/ncei/tiles/'+k+'.json').then(function(r){ return r.ok?r.json():null; })
-            .catch(function(){ return null; }).then(function(j){ nceiTiles[k]=j; return j; });
-        })).then(function(tiles){
-          var evs=[];
-          tiles.forEach(function(t){ if(!t||!t.e) return;
-            t.e.forEach(function(e){
-              if(haversineMi(lat,lon,e[2]/10000,e[3]/10000)<=10) evs.push(e);
-            });
-          });
-          var y0=nceiIdx.years[0], y1=nceiIdx.cutoff, span=(y1-y0+1);
-          var head='<div class="hm-longterm-h">Long-term record \u00b7 '+y0+'\u2013'+y1+' \u00b7 within 10 mi</div>';
-          /* The live window rolls forward every year while this archive's
-             cutoff stays put, so the hole between them grows. Name it. */
-          var liveStart=(manifest && manifest.years && manifest.years.length) ? manifest.years[0] : null;
-          var gapNote='';
-          if(liveStart && liveStart > y1+1){
-            gapNote = ' ' + (liveStart-1 > y1+1 ? (y1+1)+'\u2013'+(liveStart-1) : String(y1+1)) +
-                      (liveStart-1 > y1+1 ? ' are' : ' is') + ' in neither record.';
-          }
-          var srcline='<div class="hm-longterm-src">'+nceiIdx.source+'. Ends '+y1+'; the live record above starts '+liveStart+'.'+gapNote+' The two are never mixed. Older events can carry town-level location precision.</div>';
-          if(!evs.length){
-            box.innerHTML=head+'<div class="hm-longterm-big">No archived hail events within 10 miles of this point in '+span+' years of records. Before the mid-1990s this archive is sparse and county-keyed, so an empty result says more about reporting than about hail.</div>'+srcline;
-            box.hidden=false; return;
-          }
-          var maxE=evs[0]; evs.forEach(function(e){ if(e[1]>maxE[1]) maxE=e; });
-          var my=Math.floor(maxE[0]/10000), mm=Math.floor(maxE[0]/100)%100;
-          var nDec=Math.floor(y1/10)-Math.floor(y0/10)+1;
-          var dc=new Array(nDec).fill(0), peak=1;
-          evs.forEach(function(e){ var d=Math.floor(Math.floor(e[0]/10000)/10)-Math.floor(y0/10); if(d>=0&&d<nDec){ dc[d]++; if(dc[d]>peak)peak=dc[d]; } });
-          var bars=dc.map(function(n){ return '<span style="height:'+Math.max(6,Math.round(n/peak*100))+'%" title="'+n+' events"></span>'; }).join('');
-          box.innerHTML=head
-            +'<div class="hm-longterm-big"><strong>'+evs.length+'</strong> hail event'+(evs.length===1?'':'s')+' on record \u00b7 largest <strong>'+(maxE[1]/100).toFixed(2)+'\u2033</strong> ('+NC_MON[mm-1]+' '+my+')'+(maxE[4]==='c'?' \u00b7 location approximate':'')+'</div>'
-            +'<div class="hm-longterm-dec">'+bars+'</div>'
-            +'<div class="hm-longterm-dl"><span>'+(Math.floor(y0/10)*10)+'s</span><span>'+(Math.floor(y1/10)*10)+'s</span></div>'
-            +srcline;
-          box.hidden=false;
+    function nceiTile(k){
+      if(nceiTiles[k]!==undefined) return Promise.resolve(nceiTiles[k]);
+      return fetch('/data/hail/ncei/tiles/'+k+'.json').then(function(r){ return r.status===404?{e:[]}:(r.ok?r.json():null); })
+        .catch(function(){ return null; }).then(function(j){ if(j) nceiTiles[k]=j; return j; });
+    }
+    function paintHH(){
+      var box=document.getElementById('hm-longterm'), H=window.AGSIST_HAIL_HISTORY;
+      if(!box||!H||!hhState) return;
+      hhState.ring=hhRing;
+      box.innerHTML=H.html(hhState)+(hhState.missed?'<p class="hh-note"><strong>Part of the 1955 to '+esc(String(hhState.cut||''))+' record did not load</strong>, so those counts may be short. Try the spot again in a minute.</p>':'');
+      box.hidden=false;
+      if(!box.dataset.wired){
+        box.dataset.wired='1';
+        box.addEventListener('click',function(e){
+          var r=e.target.closest('[data-hh-ring]'), m=e.target.closest('[data-hh-all]');
+          if(r){ hhRing=+r.getAttribute('data-hh-ring'); hhState.all=false; paintHH(); ga('hm_history_ring',{mi:hhRing}); }
+          else if(m){ hhState.all=true; paintHH(); }
         });
       }
-      if(nceiIdx){ go(); return; }
-      if(nceiTried) return;
-      nceiTried=true;
-      fetch('/data/hail/ncei/index.json').then(function(r){ return r.ok?r.json():null; })
-        .catch(function(){ return null; })
-        .then(function(j){ nceiIdx=j; if(j && j.years && j.years.length) go(); });
+    }
+    function renderLongTerm(lat,lon){
+      var box=document.getElementById('hm-longterm'), H=window.AGSIST_HAIL_HISTORY;
+      if(!box) return;
+      if(!H){ box.hidden=true; return; }
+      var my=++hhSeq;
+      nceiIndex().then(function(idx){
+        var keys=idx?H.tileKeys(lat,lon,10):[];
+        return Promise.all(keys.map(nceiTile)).then(function(tiles){ return {idx:idx,tiles:tiles}; });
+      }).then(function(r){
+        if(my!==hhSeq) return;
+        var yrs=(manifest&&manifest.years)||[];
+        var src={ncei:r.tiles.filter(Boolean), nceiFirst:r.idx?r.idx.years[0]:null, nceiCutoff:r.idx?r.idx.cutoff:null,
+          spc:yrs.map(function(y){ return evCache[y]; }).filter(Boolean),
+          spcThrough:(manifest&&manifest.generated)?String(manifest.generated).slice(0,10):'', recent:lookupRecent};
+        hhState={list:H.collect(src,lat,lon,10), cov:H.coverage(src), ring:hhRing, all:false,
+          missed:r.tiles.some(function(t){ return !t; }), cut:r.idx?r.idx.cutoff:''};
+        paintHH();
+      });
+    }
+    /* The history lines for the printed report: the sentence and the three rings. */
+    function hhPrint(){
+      var H=window.AGSIST_HAIL_HISTORY; if(!H||!hhState) return '';
+      var rs=H.rings(hhState.list,[1,5,10]);
+      return '<p><strong>Every report on file:</strong> '+esc(H.sentence(rs[1],hhState.cov))+' Within 1 mile: '+rs[0].n+'; within 10 miles: '+rs[2].n+'. Sources: '+esc(H.srcLine(hhState.cov))+'</p>';
     }
     function haversineMi(a,b,c,d){ var R=3958.8,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p,
       s=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);
@@ -970,21 +996,42 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     function wireSearch(){
       var q=document.getElementById('hm-q'), go=document.getElementById('hm-go'), gps=document.getElementById('hm-gps');
       if(!q||!go) return;
+      /* The site's own place lookup (components/places.js, data/places/): a ZIP, a town and state, or a
+         street address read for its ZIP or its town. A street is not matched to the house, so the answer
+         says the point is the ZIP or town centre and a pin on the map gives the exact spot. */
       function search(){
         var v=q.value.trim(); if(!v) return;
+        var H=window.AGSIST_HAIL_HISTORY, PL=window.AGSIST_PLACES;
+        if(!H||!PL){ banner('The place lookup did not load. Tap the map to drop a pin instead.'); return; }
+        var c=H.parse(v, PL.STATES);
+        function done(){ go.disabled=false; go.textContent='Check'; }
+        function show(la,lo,label,note){
+          done();
+          if(note) banner(esc(note)); else clearBanner();
+          map.setView([la,lo],9);
+          runLookup(la,lo,label);
+        }
+        if(c.kind==='point'){ show(c.lat,c.lon,c.lat.toFixed(4)+', '+c.lon.toFixed(4)); return; }
         go.disabled=true; go.textContent='\u2026';
-        fetch('https://nominatim.openstreetmap.org/search?format=json&countrycodes=us&limit=1&q='+encodeURIComponent(v))
-          .then(function(r){return r.json();})
-          .then(function(res){
-            go.disabled=false; go.textContent='Check';
-            if(!res||!res.length){ banner('Couldn\u2019t find that spot. Try a town and state, or a ZIP.'); return; }
-            clearBanner();
-            var la=+res[0].lat, lo=+res[0].lon;
-            map.setView([la,lo],9);
-            searchZip=/^\d{5}$/.test(v)?v:'';
-            runLookup(la,lo,res[0].display_name?String(res[0].display_name).split(',').slice(0,2).join(','):null);
-          })
-          .catch(function(){ go.disabled=false; go.textContent='Check'; banner('Search isn\u2019t responding. Try again in a moment.'); });
+        var stOf=function(r){ for(var k in PL.STATES) if(PL.STATES[k]===r.admin1) return k; return r.st||''; };
+        if(c.kind==='zip'){
+          PL.zip(c.zip).then(function(r){
+            if(!r){ done(); banner('No ZIP '+esc(c.zip)+' in the place lookup. Try the town and state, or tap the map.'); return; }
+            searchZip=c.zip;
+            show(r.latitude,r.longitude,r.name+', '+stOf(r)+' '+c.zip,
+              /^\d{5}(-\d{4})?$/.test(v) ? '' : 'Showing the middle of ZIP '+c.zip+'. Tap the map on your field for the exact spot.');
+          }).catch(function(){ done(); banner('The place lookup did not answer. Try again in a moment, or tap the map.'); });
+          return;
+        }
+        PL.search(c.name,{country:'US',count:20}).then(function(d){
+          var res=((d&&d.results)||[]).filter(function(r){ return !c.st || stOf(r)===c.st; });
+          if(!res.length){ done(); banner('No place called \u201c'+esc(c.name)+'\u201d'+(c.st?' in '+esc(PL.STATES[c.st]||c.st):'')+'. Try a ZIP, or tap the map.'); return; }
+          res.sort(function(a,b){ return (b.population||0)-(a.population||0); });
+          var r=res[0], others=res.length>1 && !c.st;
+          show(r.latitude,r.longitude,r.name+', '+stOf(r),
+            c.street ? 'Showing the middle of '+r.name+', '+stOf(r)+'. A street address is read for its town; tap the map on your field for the exact spot.'
+              : others ? 'Showing '+r.name+', '+stOf(r)+', the largest place by that name. Add the state for another one.' : '');
+        }).catch(function(){ done(); banner('The place lookup did not answer. Try again in a moment, or tap the map.'); });
       }
       go.addEventListener('click', search);
       q.addEventListener('keydown', function(e){ if(e.key==='Enter') search(); });
@@ -1678,6 +1725,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
           '<p class="meta">Location: '+esc(L.label?L.label+' ':'')+'('+L.lat.toFixed(4)+', '+L.lon.toFixed(4)+')'+
           ' &middot; Radius: '+lookupMi+' miles &middot; Window: '+(L.day?fmtDate(L.day):'last '+(manifest&&manifest.years?manifest.years.length:5)+' years')+' &middot; Generated '+new Date().toLocaleDateString()+'</p></div>'+qr+'</div>'+
           '<p><strong>'+L.ev.length+'</strong> NWS hail reports on <strong>'+L.nDays+'</strong> distinct days'+(L.day?'':' ('+(L.nDays/yrSpan()).toFixed(1)+'/yr average)')+'. Largest reported stone: <strong>'+(L.maxMag?L.maxMag.toFixed(2)+'&Prime;':'none recorded')+'</strong>.</p>'+
+          (L.day?'':hhPrint())+
           ((L.swaths&&L.swaths.hits&&L.swaths.hits.length)?('<h2 style="font-size:1.05rem;margin-top:1.2rem">Radar-estimated swaths at this point (NOAA MRMS MESH)</h2><ul>'+L.swaths.hits.map(function(h){ return '<li>'+esc(h.d)+', inside the &ge;'+h.band+'&Prime; estimated band</li>'; }).join('')+'</ul><p style="font-size:.85rem;color:#555">Radar estimates, not measurements; checked against '+L.swaths.checked+' archived storm days.</p>'):'')+
           '<table><thead><tr><th>Date</th><th>Size</th><th>Distance</th><th>Near</th></tr></thead><tbody>'+rows+'</tbody></table>'+
           '<p style="font-size:.9rem;background:#f5f2e8;border:1px solid #d8cfa8;padding:.6rem .8rem;border-radius:var(--r-md)"><strong>Using this for a claim:</strong> this printout confirms the date and the neighborhood. Your own photos confirm the property. Bring both; the adjuster does the rest.</p>'+
