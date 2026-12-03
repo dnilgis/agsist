@@ -5,7 +5,7 @@
 html:not([data-theme="light"]) .cat-spon .cat-spon-tag{color:var(--ad-orange,#e8743a)}
 .cat-spon a[href]{display:inline-block;padding:.55rem 0;margin:-.55rem 0 -.55rem .3rem;color:var(--brand);font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 .cat-spon--sold{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.75rem .9rem .75rem 1rem;font-size:.86rem;border-left-width:5px}
-.cat-spon--sold .cat-spon-tag{display:inline-flex;align-items:center;margin:0;font-size:.72rem;font-weight:800;border:1px solid rgba(var(--ad-orange-rgb,232,116,58),.6);border-radius:var(--r-pill,999px);padding:.15rem .55rem}
+.cat-spon--sold .cat-spon-tag{display:inline-flex;align-items:center;margin:0;font-size:.72rem;font-weight:800;border:1px solid rgba(var(--ad-orange-rgb,232,116,58),.6);border-radius:var(--r-pill);padding:.15rem .55rem}
 .cat-spon--sold .cat-spon-logo{height:28px;width:auto;max-width:110px;object-fit:contain}
 .cat-spon--sold .cat-spon-copy{flex:1 1 16rem;min-width:0}
 .cat-spon--sold .cat-spon-copy b{color:var(--text)}
