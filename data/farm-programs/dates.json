@@ -1,0 +1,97 @@
+{
+ "about": "USDA program dates read by a person from each program's official page. quote is the page's own words; checked is the day it was read. A dated entry prints only when its quote carries the date (derived: the page states a rule with the month and day, and the year follows from it). State entries use the two-letter state; US means every state.",
+ "entries": [
+  {
+   "program": "arc-plc",
+   "label": "2026 election and enrollment",
+   "short": "2026 ARC/PLC signup deadline",
+   "opens": "2026-09-16",
+   "deadline": "2026-12-11",
+   "quote": "2026 Election and Enrollment - Sept. 16 through Dec. 11, 2026",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "arc-plc",
+   "label": "2027 election and enrollment",
+   "short": "2027 ARC/PLC signup deadline",
+   "opens": "2026-11-02",
+   "deadline": "2027-03-15",
+   "quote": "2027 Election and Enrollment - Nov. 2, 2026, through March 15, 2027",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "dmc",
+   "label": "2027 enrollment",
+   "short": "DMC 2027 enrollment deadline",
+   "opens": "2026-10-05",
+   "deadline": "2026-12-18",
+   "quote": "2027 Enrollment: Oct. 5 through Dec. 18, 2026",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "occsp",
+   "label": "applications for the 2025 and 2026 program years",
+   "short": "Organic certification cost share deadline",
+   "deadline": "2026-12-31",
+   "quote": "December 31, 2026: deadline to apply for OCCSP 2025 and 2026 program years",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "elap",
+   "label": "notice of loss and application for 2026 losses",
+   "short": "ELAP deadline for 2026 losses",
+   "deadline": "2027-03-01",
+   "derived": true,
+   "quote": "Final Date to file Notice of Loss and Final Date to Submit an Application for Payment: March 1 after the program year in which the loss occurred.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "lfp",
+   "label": "application for 2026 grazing losses",
+   "short": "LFP deadline for 2026 grazing losses",
+   "deadline": "2027-03-01",
+   "derived": true,
+   "quote": "Applications must be submitted by March 1 following the end of the calendar year in which the grazing loss occurred.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "lip",
+   "label": "notice of loss and application for 2026 losses",
+   "short": "LIP deadline for 2026 losses",
+   "deadline": "2027-03-01",
+   "derived": true,
+   "quote": "Final Date to submit a Notice of Loss and Application for Payment March 1 after the program year in which the loss occurred.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "tap",
+   "rule": "Apply within 90 days of the disaster, or of the day the loss shows.",
+   "quote": "Application for Payment: Must be submitted within 90 calendar days of the disaster event or when the loss is apparent.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "nap",
+   "rule": "Apply by each crop's own application closing date.",
+   "quote": "Applications must be submitted by the crop-specific application closing date.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "mal",
+   "rule": "Apply by the final loan availability date for the crop.",
+   "quote": "Applications must be submitted by the final loan availability date for the commodity.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "ecp",
+   "rule": "Signup opens after a natural disaster, when FSA announces one.",
+   "quote": "Applications are accepted during announced signup periods following a natural disaster event.",
+   "checked": "2026-12-03"
+  },
+  {
+   "program": "crp",
+   "none": "No CRP signup is open on the FSA page. The fiscal 2026 signups closed between April 17 and May 29, 2026.",
+   "quote": "Continuous CRP: Closed May 1, 2026. General CRP: Closed April 17, 2026. Grassland CRP: May 4, 2026 - May 29, 2026.",
+   "checked": "2026-12-03"
+  }
+ ]
+}
