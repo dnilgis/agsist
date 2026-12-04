@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T19:55:30Z",
+ "updated": "2026-12-04T19:55:20Z",
  "rules": {
   "version": "bot-v1.1",
   "registered": "2026-10-03",
@@ -62,8 +62,8 @@
     "graded_on": null,
     "entry_final": true,
     "mark": {
-     "date": "2026-12-03",
-     "close": 464.75
+     "date": "2026-12-04",
+     "close": 460.0
     }
    },
    {
@@ -87,8 +87,8 @@
     "note": "Entry set to the settled 2026-12-01 close 1271.0 (read 1273.25 that evening).",
     "entry_final": true,
     "mark": {
-     "date": "2026-12-03",
-     "close": 1260.25
+     "date": "2026-12-04",
+     "close": 1258.0
     }
    },
    {
@@ -112,8 +112,8 @@
     "note": "Entry set to the settled 2026-12-01 close 591.75 (read 591.25 that evening).",
     "entry_final": true,
     "mark": {
-     "date": "2026-12-03",
-     "close": 589.5
+     "date": "2026-12-04",
+     "close": 583.0
     }
    },
    {
@@ -137,8 +137,8 @@
     "note": "Entry set to the settled 2026-12-01 close 631.25 (read 632.25 that evening).",
     "entry_final": true,
     "mark": {
-     "date": "2026-12-03",
-     "close": 633.75
+     "date": "2026-12-04",
+     "close": 625.25
     }
    }
   ]
@@ -741,8 +741,8 @@
    "note": "Entry set to the settled 2026-11-09 close 439.25 (read 438.75 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 450.0
+    "date": "2026-12-04",
+    "close": 444.25
    }
   },
   {
@@ -766,8 +766,8 @@
    "note": "Entry set to the settled 2026-11-09 close 1188.25 (read 1187.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 1260.25
+    "date": "2026-12-04",
+    "close": 1258.0
    }
   },
   {
@@ -791,8 +791,8 @@
    "note": "Entry set to the settled 2026-11-09 close 588.0 (read 587.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-02",
-    "close": 564.5
+    "date": "2026-12-03",
+    "close": 561.5
    }
   },
   {
@@ -816,8 +816,8 @@
    "note": "Entry set to the settled 2026-11-09 close 632.5 (read 631.75 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 617.0
+    "date": "2026-12-04",
+    "close": 608.0
    }
   },
   {
@@ -840,8 +840,8 @@
    "graded_on": null,
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 450.0
+    "date": "2026-12-04",
+    "close": 444.25
    }
   },
   {
@@ -864,8 +864,8 @@
    "graded_on": null,
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 1260.25
+    "date": "2026-12-04",
+    "close": 1258.0
    }
   },
   {
@@ -889,8 +889,8 @@
    "note": "Entry set to the settled 2026-11-17 close 595.25 (read 595.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-02",
-    "close": 564.5
+    "date": "2026-12-03",
+    "close": 561.5
    }
   },
   {
@@ -913,8 +913,8 @@
    "graded_on": null,
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 617.0
+    "date": "2026-12-04",
+    "close": 608.0
    }
   },
   {
@@ -938,8 +938,8 @@
    "note": "Entry set to the settled 2026-11-23 close 449.75 (read 449.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 464.75
+    "date": "2026-12-04",
+    "close": 460.0
    }
   },
   {
@@ -963,8 +963,8 @@
    "note": "Entry set to the settled 2026-11-23 close 1228.75 (read 1227.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 1260.25
+    "date": "2026-12-04",
+    "close": 1258.0
    }
   },
   {
@@ -988,8 +988,8 @@
    "note": "Entry set to the settled 2026-11-23 close 595.5 (read 594.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 589.5
+    "date": "2026-12-04",
+    "close": 583.0
    }
   },
   {
@@ -1013,8 +1013,8 @@
    "note": "Entry set to the settled 2026-11-23 close 637.5 (read 636.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 633.75
+    "date": "2026-12-04",
+    "close": 625.25
    }
   },
   {
@@ -1037,8 +1037,8 @@
    "graded_on": null,
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 464.75
+    "date": "2026-12-04",
+    "close": 460.0
    }
   },
   {
@@ -1062,8 +1062,8 @@
    "note": "Entry set to the settled 2026-12-01 close 1271.0 (read 1273.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 1260.25
+    "date": "2026-12-04",
+    "close": 1258.0
    }
   },
   {
@@ -1087,8 +1087,8 @@
    "note": "Entry set to the settled 2026-12-01 close 591.75 (read 591.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 589.5
+    "date": "2026-12-04",
+    "close": 583.0
    }
   },
   {
@@ -1112,8 +1112,8 @@
    "note": "Entry set to the settled 2026-12-01 close 631.25 (read 632.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-03",
-    "close": 633.75
+    "date": "2026-12-04",
+    "close": 625.25
    }
   }
  ],
@@ -1177,7 +1177,7 @@
   "after_holiday": null
  },
  "backtest": {
-  "computed": "2026-12-03T19:55:30Z",
+  "computed": "2026-12-04T19:55:20Z",
   "source": "data/cot-deep.json (CFTC disaggregated COT; Yahoo continuous front-month, roll-repaired by cot_calendar.roll_adjust)",
   "source_built": "append 2026-11-24",
   "cutoff": "2026-10-02",
