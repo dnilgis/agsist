@@ -37,7 +37,7 @@
     { p: '/feeder-cattle-weight-slide', n: 'the feeder cattle weight slide' },
     { p: '/cattle-profit-calculator', n: 'the cattle profit calculator' }
   ];
-  var NAME_MAX = 60, HEAD_MAX = 90, BODY_MAX = 160;
+  var NAME_MAX = 80, HEAD_MAX = 90, BODY_MAX = 160;
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   var URL_RE = /^https:\/\/[^\s"'<>\\`]+$/i;
   var LOGO_RE = /^\/img\/sponsors\/(?:[a-z0-9_-]+\/)?[a-z0-9._-]+\.(png|jpe?g|webp)$/i;
