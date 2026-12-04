@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-03-cattle-sponsor",
+   "date": "2026-12-03",
+   "title": "Cattle Sponsor",
+   "line": "New for sale barns, feed and mineral dealers and vets: one sponsor box on every AGSIST cattle page, $29 a month, booked on the Advertise page. It never touches a price.",
+   "link": "/sponsor#cattle"
+  },
+  {
    "id": "2026-12-03-arc-plc-dec-18",
    "date": "2026-12-03",
    "title": "ARC/PLC: 2026 signup now closes Dec 18",
