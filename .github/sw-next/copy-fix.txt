@@ -1,1 +1,0 @@
-Plain copy: futures read, ARC/PLC futures line, custom rates link, home price stamp and comp report wording (futures.js?v=42, arc-plc.js?v=27, custom-rates.js?v=11, home.js?v=34, comp-report.js?v=11)
