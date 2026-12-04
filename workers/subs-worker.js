@@ -5,6 +5,14 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.78 (2026-12-04): THE MONDAY COUNTY LINES HAVE AN OFF SWITCH (Sig, Dec 4: "My county this week" rides the Monday
+ *   Daily for every reader with a ZIP, scripts/send_daily.py load_county_monday). The smallest change, no new route,
+ *   binding or secret: the county lines turned off are now remembered. /daily-cw POST cw=0 stores cw:false (it used to
+ *   drop the field, so "turned off" read the same as "never chose"); /subscribe keeps a stored false unless the request
+ *   sets cw true (a signup box only ever sends true); a /daily-elev save keeps it; /list?format=json adds cw:false to
+ *   those rows. The /daily-cw page names both days; the Monday section's own link adds &w=monday (unsigned, it only
+ *   picks the page: GET still changes nothing), which asks "Turn off the Monday county lines?" with one button. /count's daily_county_week still counts cw true only; it adds
+ *   daily_county_off (a count). Every record without cw:false is byte-for-byte what it was.
  * v5.77 (2026-12-04): CASH FEEDER CATTLE ALERTS AND THE DAILY CATTLE LINE (Sig, Dec 2: cattle tools). Two small changes,
  *   one new emailed route (3 below), no new binding, secret or email type.
  *   1. POST /price-watch-subscribe takes one more kind of symbol beside the futures list: a cash feeder class from
@@ -1537,6 +1545,9 @@ function subBool(v) {
 function cwZip(v) { const z = subZip(v); return z && z !== "00000" ? z : ""; }
 const CW_WHAT = "<p>On Thursdays, when something changed in your county that week, your AGSIST Daily gets a few lines on it: " +
   "drought, the best bid within 30 miles, county basis and recorded land sales. No change, no lines.</p>";
+// v5.78: the Monday lines, for every Daily reader with a ZIP (scripts/send_daily.py load_county_monday)
+const CM_WHAT = "<p>On Mondays your AGSIST Daily has a few lines on your county: the top corn bid within 30 miles, " +
+  "last week's rain, drought, recorded land sales and cash rent.</p>";
 // the holdout (scripts/send_daily.py CW_HOLDOUT_*): said plainly while it runs, gone after
 const CW_TEST_END = Date.UTC(2026, 11, 24);
 const cwTest = () => Date.now() < CW_TEST_END
@@ -1556,6 +1567,8 @@ function subRecord(email, raw) {
     ...(subEl(r.el).length ? { el: subEl(r.el) } : {}),
     // v5.56: only when the reader ticked "Your county this week"
     ...(r.cw === true ? { cw: true } : {}),
+    // v5.78: only when the reader turned the county lines off
+    ...(r.cw === false ? { cw: false } : {}),
     // v5.77: only when the reader asked for the cattle line
     ...(r.cattle === true ? { cattle: true } : {}),
   };
@@ -1658,6 +1671,8 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) {
   else if (isNew && typeof elIn === "string" && elIn.length === 8 && /^[0-9a-f]{8}$/.test(elIn)) rec.el = [elIn];
   // v5.56: "Your county this week", kept only when true; not given = left as it was
   if (cw !== null ? cw : prev.cw === true) rec.cw = true;
+  // v5.78: the county lines turned off stay off until the reader turns them on
+  else if (prev.cw === false && cw !== true) rec.cw = false;
   // v5.77: the cattle line, read like cw
   if (cattle !== null ? cattle : prev.cattle === true) rec.cattle = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
@@ -4289,6 +4304,7 @@ async function handle(req, env) {
       rec.reports = sub.reports !== false;
       if (ids.length) rec.el = ids;
       if (sub.cw === true) rec.cw = true;   // v5.56
+      else if (sub.cw === false) rec.cw = false;   // v5.78
       if (sub.cattle === true) rec.cattle = true;   // v5.77
       await env.SUBS.put("sub:" + d.e, JSON.stringify(rec), { metadata: rec });
       if (b.forget === true) await env.SUBS.delete("dk:" + k);
@@ -4319,8 +4335,12 @@ async function handle(req, env) {
         "<p style=\"color:#666\">Nothing changes until you press the button.</p>");
       if (req.method === "GET") {
         if (sub.cw === true)
-          return htmlPage("Your county this week is on.", "<p>On a Thursday when something changed in your county, your AGSIST Daily has a few lines on it.</p>" +
-            btn("Turn it off", "<input type=\"hidden\" name=\"cw\" value=\"0\">") + "<p style=\"color:#666\">Nothing changes until you press the button.</p>");
+          return htmlPage("Your county this week is on.", "<p>On Mondays your AGSIST Daily has a few lines on your county, and on a Thursday when something changed there, a few more.</p>" +
+            btn("Turn it off", "<input type=\"hidden\" name=\"cw\" value=\"0\">") + "<p style=\"color:#666\">This turns off both. Nothing changes until you press the button.</p>");
+        // v5.78: the Monday section's own link (&w=monday, unsigned: it only picks which page asks) offers the off button
+        if (url.searchParams.get("w") === "monday" && sub.cw !== false)
+          return htmlPage("Turn off the Monday county lines?", CM_WHAT + (sub.cw === true ? "<p>This also turns off the Thursday lines you added.</p>" : "") +
+            btn("Turn them off", "<input type=\"hidden\" name=\"cw\" value=\"0\">") + "<p style=\"color:#666\">Nothing changes until you press the button.</p>");
         return ask("Add what changed in your county on Thursdays?");
       }
       const slow = await rateLimit(req, env, path);
@@ -4343,12 +4363,12 @@ async function handle(req, env) {
         if (k === "src" && addZip) rec.zip = addZip;
       }
       if (addZip && !("zip" in rec)) rec.zip = addZip;
-      if (on) rec.cw = true;
-      if (addZip || on !== (sub.cw === true)) await env.SUBS.put("sub:" + e, JSON.stringify(rec), { metadata: rec });
+      rec.cw = on;   // v5.78: off is kept as cw:false (it used to drop the field)
+      if (addZip || on !== sub.cw) await env.SUBS.put("sub:" + e, JSON.stringify(rec), { metadata: rec });
       return on
-        ? htmlPage("Your county this week is on.", "<p>On a Thursday when something changed in your county, your AGSIST Daily has a few lines on it. No change, no lines.</p>" + cwTest() +
+        ? htmlPage("Your county this week is on.", "<p>On Mondays your AGSIST Daily has a few lines on your county, and on a Thursday when something changed there, a few more. No change, no Thursday lines.</p>" + cwTest() +
             "<p>To stop it, use the same link in any Daily.</p>")
-        : htmlPage("Your county this week is off.", "<p>Your AGSIST Daily goes on as before.</p>");
+        : htmlPage("Your county this week is off.", "<p>No county lines on Mondays or Thursdays. Your AGSIST Daily goes on as before. To turn them back on, use the same link in any Daily.</p>");
     }
 
     // ---------- v5.77: the Daily's "Turn off the cattle line" link ----------
@@ -4504,11 +4524,12 @@ async function handle(req, env) {
       // v5.4: totals for the private dashboard. Counts only, no addresses.
       if (!authed) return json({ ok: false }, 403);
       const subs = await subAll(env);   // v5.13: metadata, as /list
-      let withZip = 0, withEl = 0, withCw = 0, withCattle = 0;
+      let withZip = 0, withEl = 0, withCw = 0, withCattle = 0, cwOff = 0;
       const bySource = {};
       for (const r of subs) {
         if (r.zip) withZip++;
         if (r.cw === true) withCw++;
+        if (r.cw === false) cwOff++;   // v5.78
         if (r.cattle === true) withCattle++;
         if (r.el && r.el.length) withEl++;
         const s = r.src || "(none)";
@@ -4520,6 +4541,7 @@ async function handle(req, env) {
         daily_with_zip: withZip,
         daily_with_elevators: withEl,   // v5.42
         daily_county_week: withCw,      // v5.56
+        daily_county_off: cwOff,        // v5.78
         daily_cattle: withCattle,       // v5.77
         alerts: (await listKeys(env, "alert:")).length,
         ewatch: (await listKeys(env, "ewatch:")).length,
