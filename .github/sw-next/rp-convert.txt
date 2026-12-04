@@ -1,1 +1,0 @@
-Rain Print: on a phone the Pay block on the review sheet is shorter and every control scrolls clear of it, a smaller pinned print, county pages lead with last year's print through Dec 9 (rain-print.js?v=104, rain-county-print.js?v=65, here.js?v=72)
