@@ -283,8 +283,8 @@ button,a,[role="button"]{touch-action:manipulation}
 .fa-loading:not([hidden]){min-height:calc(min(100vw,1180px)*.625 + 220px)}
 .fa-loading .fa-sk-bar{height:44px;margin:0 0 .8rem;border-radius:var(--r-md)}.fa-loading .fa-sk-map{height:calc(min(100vw,1180px)*.625);border-radius:var(--r-md)}
 .fa-cc-u{font-size:.55em;font-weight:600;color:var(--text-dim)}
-.fa-quick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 1rem}
-.fa-quick input{flex:1 1 220px;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-md);padding:.55rem .8rem;font-size:max(16px,.9rem);min-height:44px}
+.fa-quick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
+.fa-quick input{flex:1 1 160px;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-md);padding:.55rem .8rem;font-size:max(16px,.9rem);min-height:44px}
 .fa-quick button,.fa-mycty{padding:.5rem .9rem;border-radius:var(--r-md);border:1px solid var(--gold);background:var(--surface);color:var(--text);font-weight:700;min-height:44px;cursor:pointer}
 .fa-mycty{display:inline-flex;align-items:center;text-decoration:none;margin:0 0 .8rem}
 .fa-mycty[hidden],.fa-quick[hidden]{display:none}
@@ -603,8 +603,8 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
 <!--/SEED:an-lede-->
   <section class="an" id="an" aria-labelledby="an-h1">
     <form class="fa-quick" id="fa-quick" role="search" aria-label="Open one county's page">
-      <input type="search" id="fa-qq" placeholder="One county? e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
-      <button type="submit">Open county page</button>
+      <input type="search" id="fa-qq" placeholder="County, e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
+      <button type="submit">Open its page</button>
       <span class="fa-note" id="fa-qq-status" role="status"></span>
     </form>
 <!--SEED:an-tiles0-->
