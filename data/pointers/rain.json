@@ -45,10 +45,6 @@
    "to": "/rain/iowa",
    "since": "2026-11-12"
   },
-  "rain/kansas/chautauqua-county.html": {
-   "to": "/rain/kansas",
-   "since": "2026-11-24"
-  },
   "rain/kentucky/carter-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-11-30"
@@ -92,10 +88,6 @@
   "rain/missouri/ozark-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
-  },
-  "rain/missouri/pemiscot-county.html": {
-   "to": "/rain/missouri",
-   "since": "2026-11-14"
   },
   "rain/missouri/ripley-county.html": {
    "to": "/rain/missouri",
@@ -157,21 +149,17 @@
    "to": "/rain/texas",
    "since": "2026-10-14"
   },
+  "rain/texas/donley-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-04"
+  },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
   },
-  "rain/texas/somervell-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-11-27"
-  },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
-  },
-  "rain/virginia/fredericksburg-city.html": {
-   "to": "/rain/virginia",
-   "since": "2026-11-25"
   },
   "rain/virginia/richmond-county.html": {
    "to": "/rain/virginia",
