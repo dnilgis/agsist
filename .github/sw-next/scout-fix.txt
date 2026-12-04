@@ -1,0 +1,1 @@
+Field Scout: the answer leads with the nearest corn bid, county rent, land value and rain, with links to the county rain and Atlas pages and spray weather; soils give up after 30 s with Try again (field-scout.js?v=49, field-scout-read.js?v=36, field-scout-land.js?v=21, field-scout.css?v=10)
