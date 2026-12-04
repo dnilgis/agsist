@@ -20,7 +20,7 @@
 .bp-t small{display:block;font-size:.74rem;font-weight:400;color:var(--text-muted)}
 .bp-t .n{text-align:right;font-variant-numeric:tabular-nums}
 .bp-off td,.bp-off th{color:var(--text-muted)}
-.bp-fig{margin:0 0 .8rem}
+.bp-fig{margin:0 0 .8rem;max-width:600px}
 .bp-chart{display:block;width:100%;height:auto}
 .bp-grid{stroke:var(--chart-grid);stroke-width:1}
 .bp-ax{font-size:var(--chart-fs,11px);fill:var(--chart-text)}
