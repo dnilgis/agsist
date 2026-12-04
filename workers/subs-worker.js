@@ -12,8 +12,8 @@
  *   300 to 950, place us, a region id (midwest, nplains, splains, southeast, west) or a lowercase state code, e.g.
  *   fc-s550-ia. An optional source (60 characters, the page that asked) is kept on the alert as src. Such an alert
  *   is not one-shot: scripts/send_price_watch.py mails it at most once a week, for the newest week of the slide,
- *   and records that week with POST /price-watch-mark {email, pid, week: YYYY-MM-DD} (kept on the alert as wk; a
- *   futures alert refuses a week mark). The confirm page's last line says so. Futures alerts answer as before.
+ *   and records that week with POST /price-watch-mark {email, pid, week: YYYY-MM-DD} (kept on the alert as wk, never
+ *   moved back to an older week; a futures alert refuses a week mark). The confirm page's last line says so. Futures alerts answer as before.
  *   2. POST /subscribe (JSON or form) takes one more optional Daily choice, cattle, read like cw: the reader asked
  *   for the cash feeder cattle line in the Daily. Kept on sub:<email> only when true; not given = left as it was;
  *   /list?format=json adds cattle:true to those rows, /count adds daily_cattle (a count), a /daily-elev save keeps it.
@@ -4964,6 +4964,9 @@ async function handle(req, env) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(b.week)) return json({ ok: false, error: "bad week" }, 400);
         if (!(pid in r.w)) return json({ ok: true, skipped: true });   // cancelled while the job ran
         if (!PWATCH_FC.test(String(r.w[pid].symbol || ""))) return json({ ok: false, error: "not weekly" }, 400);
+        // never backwards: an older week than the one kept leaves the record as it is (Fable, Dec 4)
+        const had = String(r.w[pid].wk || "");
+        if (/^\d{4}-\d{2}-\d{2}$/.test(had) && had >= b.week) return json({ ok: true, kept: had });
         r.w[pid].wk = b.week;
       } else if (b.fired) {
         // one-shot: the sender already mailed the hit, so the alert never re-arms.
