@@ -206,7 +206,7 @@ window.__fsRead = function (FSX) {
       ids.map(function(b, i){ return '<div class="fs-section-body" id="'+b+'">'+(i?'':'<div class="fs-loading"><span class="fs-spin"></span>reading</div>')+'</div>'; }).join('')+'</div>';
   }
   // a section's reserved height (the soil card's while it reads) ends when its answer is drawn
-  function setBody(id, html){ var el=document.getElementById(id); if(el){ el.innerHTML=html; el.style.minHeight=''; el.removeAttribute('data-empty'); el.hidden=false; showSec(el); if(id==='fs-soil') soilJump(el); } if(FSX.FIELD && FSX.FIELD.missing && FSX.FIELD.missing[id]){ delete FSX.FIELD.missing[id]; renderMissing(); } }
+  function setBody(id, html){ var el=document.getElementById(id); if(el){ el.innerHTML=html; el.style.minHeight=''; el.removeAttribute('data-empty'); el.removeAttribute('data-off'); el.hidden=false; showSec(el); if(id==='fs-soil') soilJump(el); } if(FSX.FIELD && FSX.FIELD.missing && FSX.FIELD.missing[id]){ delete FSX.FIELD.missing[id]; renderMissing(); } }
   // "Soil of your field" (Fast Facts, fx/soil-everywhere): /field-scout?soil=1#f=<outline> opens the field and,
   // once, brings the soil card into view when it is drawn. A scroll, never a layout change.
   var _soilJumped=false;
@@ -224,7 +224,7 @@ window.__fsRead = function (FSX) {
     'fs-market':'State basis', 'fs-hood':'Who farms around here', 'fs-cond':'State crop condition', 'fs-drought':'Drought',
     'fs-rain':'Rain since Jan 1', 'fs-gdu':'Heat units', 'fs-landval':'Land value' };
   function showSec(el){ var s=el.closest && el.closest('.fs-section'); if(s) s.hidden=false; }
-  function hideSec(id){ var el=document.getElementById(id), s=el&&el.closest&&el.closest('.fs-section'); if(el){ el.innerHTML=''; el.hidden=true; } if(s) s.hidden=true; }
+  function hideSec(id){ var el=document.getElementById(id), s=el&&el.closest&&el.closest('.fs-section'); if(el){ el.innerHTML=''; el.setAttribute('data-off','1'); el.hidden=true; } if(s) s.hidden=true; }
   function setErr(id, msg){
     var el=document.getElementById(id);
     if(FSX.FIELD){ FSX.FIELD.missing=FSX.FIELD.missing||{}; FSX.FIELD.missing[id]=String(msg); }
