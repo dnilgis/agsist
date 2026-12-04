@@ -1,0 +1,55 @@
+/* components/barn-kit.css: the sale report sheet (components/barn-kit.js, Dec 4, 2026), the town bid sheet's family
+   (components/bids-kit.css). Hidden on screen; in print, when html.bks-on is set (the Print sale report button, or any
+   browser print through beforeprint), it is the only thing on paper (the shared shell in components/share-kit.css).
+   One page, US Letter portrait with half-inch margins, fits A4. Black and white: the one accent is the dark gold
+   #8a6514 (5.3:1 on white), never the screen gold. Body 9 pt or more, sources 8 pt. */
+.bks{--sk-w:7.27in}
+@media print{
+  @page{margin:.5in}
+}
+.bks{color:#000;background:#fff;font:9.5pt/1.3 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+.bks *{box-shadow:none;text-shadow:none}
+.bks p,.bks h1,.bks h2{margin:0}
+.bks-bar{height:5pt;background:#8a6514}
+.bks-top{display:flex;align-items:center;gap:.18in;padding:.08in 0 .07in;border-bottom:2.5pt solid #000}
+.bks-ttl{flex:1;min-width:0}
+.bks-kick{font-size:9pt;font-weight:800;color:#8a6514}
+.bks-h1{font-size:22pt;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:.02in 0 .04in!important}
+.bks-date{font-size:10.5pt;font-weight:600}
+.bks-brand{flex:none;text-align:right;align-self:flex-start;padding-right:.04in}
+.bks-logo{height:.34in;display:block;margin:0 0 .03in auto;width:auto;filter:brightness(0)}
+.bks-url{font:800 11pt/1 "JetBrains Mono",ui-monospace,monospace}
+.bks-side{flex:none;width:1.1in;text-align:center;align-self:center}
+.bks-qr svg{width:1in;height:1in;display:block;margin:0 auto}
+.bks-scan{font-size:8pt;font-weight:800;line-height:1.15;margin-top:.02in!important}
+.bks-lead{margin-top:.1in!important;font-size:12pt;font-weight:700;border-left:4pt solid #8a6514;padding:.02in 0 .02in .1in}
+.bks-cls{margin-top:.06in!important;font-size:8.5pt;color:#222}
+.bks-two{display:flex;gap:.2in;margin-top:.06in;align-items:flex-start}
+.bks-sex{flex:1 1 0;min-width:0;break-inside:avoid;page-break-inside:avoid}
+.bks-h{font-size:11.5pt;font-weight:800;line-height:1.2;padding-bottom:.03in;border-bottom:1.5pt solid #000;margin-top:.04in!important}
+.bks-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.bks-t th,.bks-t td{padding:.025in .04in;border-bottom:.5pt solid #bbb;text-align:left;vertical-align:baseline;font-size:9pt;line-height:1.2;white-space:nowrap;overflow:hidden}
+.bks-t thead th{font-size:7.5pt;font-weight:800;color:#333;border-bottom:.75pt solid #000}
+.bks-t tbody th{font-weight:700}
+.bks-t th:nth-child(1){width:21%}.bks-t th:nth-child(2){width:11%}.bks-t th:nth-child(3){width:13%}.bks-t th:nth-child(4){width:21%}
+.bks-t td:nth-child(5){font-size:8pt;letter-spacing:-.01em}
+.bks-n{text-align:right!important}
+.bks-p{font-weight:800;font-size:10pt!important}
+.bks-off th,.bks-off td{color:#555}
+.bks-few{color:#555;font-style:italic}
+.bks-none{font-size:9.5pt;padding:.06in 0}
+.bks-hist{margin-top:.1in;break-inside:avoid;page-break-inside:avoid}
+.bks-chart{margin:.04in 0 0;max-width:3.9in}
+.bks-chart svg{display:block;width:100%;height:auto;max-height:1.35in}
+.bks-chart .bp-grid{stroke:#bbb;stroke-width:1}
+.bks-chart .bp-ax{font-size:11px;fill:#000}
+.bks-chart .bp-lab{font-size:12px;font-weight:700;fill:#000}
+.bks-chart .bp-line{fill:none;stroke:#000;stroke-width:2}
+.bks-chart .bp-dot{fill:#8a6514;stroke:#fff;stroke-width:2}
+.bks-ht{width:100%;border-collapse:collapse;margin-top:.04in;table-layout:fixed}
+.bks-ht th,.bks-ht td{padding:.03in .03in;border-bottom:.5pt solid #bbb;font-size:9pt;text-align:right;white-space:nowrap;overflow:hidden}
+.bks-ht th{text-align:left;font-size:8pt;font-weight:800;width:.7in}
+.bks-live{font-size:10pt;margin-top:.12in!important;border-top:1pt solid #000;padding-top:.05in}
+.bks-live b{display:block;font:700 9.5pt/1.25 "JetBrains Mono",ui-monospace,monospace;}
+.bks-src{font-size:8pt;line-height:1.25;margin-top:.04in!important}
+.bks-na{font-size:8pt;line-height:1.25;margin-top:.03in!important}
