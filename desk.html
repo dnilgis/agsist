@@ -440,13 +440,14 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
       var g = s.geo ? geo.filter(function (x) { return x.id === s.geo; })[0] : null;
       if (g) seenGeo[g.id] = 1;
       var portal = S.portals ? S.portals[i] : null;
-      var where = g ? 'Pages about and readers in ' + (g.states || []).join(', ') : (s.placements || []).join(', ').replace(/_/g, ' ');
+      var where = g ? 'Pages about and readers in ' + (g.states || []).join(', ') : (s.billing && s.billing.tier === 'cattle') ? 'Every cattle page (data/cattle-sponsor.json)' : (s.placements || []).join(', ').replace(/_/g, ' ');
       /* the Daily slot draws only while data/sponsor.json is active too (its own switch) */
       var daily = (s.placements || []).indexOf('daily_email') >= 0;
       var st = g ? liveState(g.active, g.start, g.end, s.ended, today)
         : liveState(daily ? !!(dailySlot && dailySlot.active) && !!s.active : !!s.active, s.start, null, s.ended, today);
-      var file = g ? 'data/geo-sponsors.json' : daily ? 'data/sponsor.json' : 'data/sponsors.json';
-      var key = g ? '"id": "' + g.id + '"' : (file === 'data/sponsor.json' ? 'the top of the file' : '"slug": "' + s.slug + '"');
+      var cattle = !g && s.geo && s.billing && s.billing.tier === 'cattle';
+      var file = g ? 'data/geo-sponsors.json' : cattle ? 'data/cattle-sponsor.json' : daily ? 'data/sponsor.json' : 'data/sponsors.json';
+      var key = g ? '"id": "' + g.id + '"' : cattle ? '"id": "' + s.geo + '"' : (file === 'data/sponsor.json' ? 'the top of the file' : '"slug": "' + s.slug + '"');
       rows.push({ slug: s.slug, name: s.name, where: where, st: st, start: g ? (s.count_from || g.start) : s.start, end: g ? g.end : (s.ended || null),
         free: !!(s.billing && s.billing.free_test), tier: s.billing && s.billing.tier, portal: portal && portal.r ? '/sponsor-report?r=' + encodeURIComponent(portal.r) : null,
         p: portal, file: file, key: key });

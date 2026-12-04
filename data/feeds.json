@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 109,
- "with_known_cadence": 109,
+ "count": 110,
+ "with_known_cadence": 110,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -331,6 +331,26 @@
     "17 15 * * 1,2"
    ],
    "max_gap_hours": 65.6,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/cattle-sponsor.json",
+   "pages": [
+    "desk.html"
+   ],
+   "written_by": [],
+   "touched_by": [
+    "Rebuild Feed Manifest",
+    "Sponsor reports \u2014 yesterday's numbers, from GA4"
+   ],
+   "cadence": "maintained by hand, not on a schedule",
+   "curated": true,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [],
+   "max_gap_hours": null,
    "quiet": null,
    "why_quiet": null
   },
