@@ -7,14 +7,16 @@
  *   <link rel="stylesheet" href="/components/cattle-sponsor.css?v=1"><aside class="cat-spon" data-cattle-spon aria-label="For businesses">
  *   <span class="cat-spon-tag">For businesses</span> <span class="cat-spon-t">Sponsor the cattle pages.<span class="cat-spon-x"> Sale barns,
  *   feed and mineral dealers and vets: your business here, on every AGSIST cattle page.</span></span>
- *   <a href="/sponsor?tier=cattle#cattle">See the spot and ask &rarr;</a></aside><script src="/components/cattle-sponsor.js?v=1" defer></script>
+ *   <a href="/sponsor?tier=cattle#cattle">See the spot and ask &rarr;</a></aside><script src="/components/cattle-sponsor.js?v=2" defer></script>
  *
  * Put it after the page's main content, before its Questions or Related heading: never inside a price table, never
  * above the numbers. test/cattle-sponsor.test.mjs holds every page of CATTLE_PAGES that exists to exactly one block,
  * and every other page to none.
  *
  * CATTLE_PAGES IS THE ONE LIST. A later barn page joins the slot by one line here and one block on the page; the
- * names are the words /sponsor and the rate card show for what the slot covers.
+ * names are the words /sponsor and the rate card show for what the slot covers. An entry with under: true covers
+ * every page below its path (the sale barn pages, /cattle-auction/<state>/ and /cattle-auction/<state>/<barn>,
+ * which their builder writes with the block), not the path itself.
  *
  * When the slot is sold and live (active, inside its dates, Central time) the block becomes the Sponsor box: the
  * label, the name, the sponsor's own line, "A sponsor has no say over any figure here." and one counted link
@@ -35,7 +37,8 @@
     { p: '/cattle-futures-prices', n: 'cattle futures' },
     { p: '/lrp', n: 'LRP' },
     { p: '/feeder-cattle-weight-slide', n: 'the feeder cattle weight slide' },
-    { p: '/cattle-profit-calculator', n: 'the cattle profit calculator' }
+    { p: '/cattle-profit-calculator', n: 'the cattle profit calculator' },
+    { p: '/cattle-auction', n: 'every sale barn page', under: true }
   ];
   var NAME_MAX = 80, HEAD_MAX = 90, BODY_MAX = 160;
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -57,7 +60,10 @@
   }
   function covers(path) {
     var p = norm(path);
-    for (var i = 0; i < CATTLE_PAGES.length; i++) if (CATTLE_PAGES[i].p === p) return true;
+    for (var i = 0; i < CATTLE_PAGES.length; i++) {
+      var c = CATTLE_PAGES[i];
+      if (c.under ? p.indexOf(c.p + '/') === 0 && p.length > c.p.length + 1 : c.p === p) return true;
+    }
     return false;
   }
 
