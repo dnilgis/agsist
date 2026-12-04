@@ -602,6 +602,11 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
 <p class="an-lede" id="an-lede" data-day="Dec 4, 2026">Drought covers <b>37.8%</b> of the lower 48 states on the map of Dec 1, 2026.</p>
 <!--/SEED:an-lede-->
   <section class="an" id="an" aria-labelledby="an-h1">
+    <form class="fa-quick" id="fa-quick" role="search" aria-label="Open one county's page">
+      <input type="search" id="fa-qq" placeholder="One county? e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
+      <button type="submit">Open county page</button>
+      <span class="fa-note" id="fa-qq-status" role="status"></span>
+    </form>
 <!--SEED:an-tiles0-->
 <div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">37.8%</b><span class="an-ts">Lower 48 states, map of Dec 1</span></div><div class="an-tile"><span class="an-tl">Sale median, some states</span><b class="an-tb">$9,230</b><span class="an-ts">An acre, last two years, 335 counties: FL, IL, IN, MD, MI, MO, NJ, OH, SD, VT, WI</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">38¢ under</b><span class="an-ts">595 counties, 23 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
 <!--/SEED:an-tiles0-->
@@ -626,11 +631,6 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
       <div class="an-acts"><button type="button" id="an-fs" aria-pressed="false" aria-controls="an-fs-note">Farms for sale</button><a class="pri" id="an-pic" href="/farmland-atlas/states/">Save the U.S. drought picture</a><button type="button" id="an-copy">Copy link to this map</button><span class="fa-note" id="an-copied" role="status"></span></div>
       <p class="fs-note" id="an-fs-note" role="status" hidden></p>
       <a class="fa-mycty" id="fa-mycty" href="/farmland-atlas/states/" hidden></a>
-      <form class="fa-quick" id="fa-quick" role="search" aria-label="Open one county's page">
-        <input type="search" id="fa-qq" placeholder="One county? e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
-        <button type="submit">Open county page</button>
-        <span class="fa-note" id="fa-qq-status" role="status"></span>
-      </form>
       <section class="an-rail" id="an-rail" aria-label="Counties on this map"></section>
       <details class="an-vd" id="an-vd"><summary>Sources and vintages <span class="an-built">· built <b id="an-built">-</b> · <b id="an-n">-</b><span id="an-nw"> counties</span></span></summary><ul class="an-vint" id="an-vint"></ul></details>
       <div id="an-panel"></div>
@@ -933,7 +933,7 @@ function quickStart(){
   form.addEventListener('submit',function(e){ e.preventDefault(); var raw=qq.value.trim(); if(!raw) return;
     say.textContent='Looking\u2026';
     countyIndex().then(function(idx){
-      if(!idx){ say.textContent='The county list did not load. Tap the county on the map above for its page.'; return; }
+      if(!idx){ say.textContent='The county list did not load. Tap the county on the map below for its page.'; return; }
       var hit=findCounty(idx,raw);
       if(hit.length===1){ gaEvent('atlas_quick',{fips:hit[0][0]}); location.assign(hit[0][2]); return; }
       if(!hit.length){ say.textContent='No county called "'+raw+'" in the Atlas. Try "Name, ST".'; return; }
