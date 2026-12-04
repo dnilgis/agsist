@@ -181,9 +181,27 @@
     }, short);
   }
   /* land first: the nearest posted corn bid (else soybeans), its town and miles; never the buyer */
+  /* when the network's read fails, the row shows the bid the nearest-bid card on this page shows (the
+     same file, the same pick: components/county-near-bid.js), never "not in right now" above a card with a price */
+  function fromCard(nb) {
+    var day = '';
+    try { day = new Date(nb.t).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); } catch (e) {}
+    return { label: 'Nearest bid', value: nb.c + ' ' + nb.crop, date: day,
+      ctx: 'at ' + nb.town + (nb.st ? ', ' + nb.st : '') + ', ' + mi(nb.mi) + ' the county middle, ' + nb.read + '.', src: ['Bids', nb.h || '/cash-bids'] };
+  }
+  var cardWait = false;
   function nearestBid(b, when, partial) {
     var src = ['Bids', '/cash-bids'];
-    if (partial) return { label: 'Nearest bid', value: null, why: 'the elevator network did not answer in time, so the nearest bid is not known right now', src: src };
+    if (partial) {
+      var nb = window.CountyNearBid && window.CountyNearBid.last;
+      if (nb) return fromCard(nb);
+      if (!cardWait) {
+        cardWait = true;
+        document.addEventListener('county:nearbid', function (e) { if (e.detail && FACTS['lf-bid'] && FACTS['lf-bid'].value == null) fill('lf-bid', fromCard(e.detail)); }, { once: true });
+      }
+      return { label: 'Nearest bid', value: null, why: 'the elevator network did not answer in time, so the nearest bid is not known right now', src: src };
+    }
+    cardWait = false;
     var o = (b.corn && b.corn.nearest) ? ['corn', b.corn.nearest] : (b.soybeans && b.soybeans.nearest) ? ['soybeans', b.soybeans.nearest] : null;
     if (!o) return { label: 'Nearest bid', value: null, why: 'no posted corn or soybean bid within 50 mi of ' + FROM, src: src };
     var r = o[1], at = r.town ? r.town + (r.st ? ', ' + r.st : '') : 'an elevator';
