@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 03 Dec 2026 11:52:48 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 12:05:18 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Minnesota corn basis firmed 5 cents in a week</title>
+      <link>https://agsist.com/daily/2026-12-04</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-04</guid>
+      <pubDate>Fri, 04 Dec 2026 12:04:16 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Futures slipped overnight, but cash bids held up better than the screen. Minnesota corn basis firmed 5 cents this week and Nebraska corn did the same, so the corn check in your hand is stronger than flat-price alone suggests.
+• Grains slip overnight
+• Livestock settled higher Thursday
+Read more: https://agsist.com/daily/2026-12-04</description>
+    </item>
     <item>
       <title>Live cattle settle down 2.1% as feeders fall limit down</title>
       <link>https://agsist.com/daily/2026-12-03</link>
@@ -334,18 +345,6 @@ Read more: https://agsist.com/daily/2026-11-06</description>
 • Cattle flat, hogs soft
 • Crude firms as Hormuz fires continue
 Read more: https://agsist.com/daily/2026-11-05</description>
-    </item>
-    <item>
-      <title>Soybeans fall to new lows; four tankers hit mines near Hormuz</title>
-      <link>https://agsist.com/daily/2026-11-04</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-04</guid>
-      <pubDate>Wed, 04 Nov 2026 11:47:40 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Jan soybeans are at $12.03¼ overnight, down 10¾ cents from Tuesday's $12.14 settle, a fresh low for this slide. Four oil tankers hit mines south of the Strait of Hormuz, Iran's Revolutionary Guard said, and WTI is still $95.38.
-• Beans make new lows
-• Cattle slip, hogs edge up
-• Crude holds near $95
-Read more: https://agsist.com/daily/2026-11-04</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,680 @@
+{
+  "headline": "Minnesota corn basis firmed 5 cents in a week",
+  "lead": "Futures slipped overnight, but cash bids held up better than the screen. Minnesota corn basis firmed 5 cents this week and Nebraska corn did the same, so the corn check in your hand is stronger than flat-price alone suggests.",
+  "teaser": "The Economic Research Service cut its estimate from $144 billion, a lower income outlook for grain and livestock farms.",
+  "one_number": {
+    "value": "5¢",
+    "unit": "Minnesota corn basis gain this week",
+    "context": "38 of 59 bids at 42 companies moved."
+  },
+  "sections": [
+    {
+      "title": "Grains slip overnight",
+      "body": "- March corn is at $4.63½ overnight, down 1½¢ from Thursday's $4.65 settle.\n- January soybeans are at $12.52 overnight, down 10¢ from Thursday's $12.62 settle.\n- Ethanol plants bid $3.89 to $4.86 for corn in 8 states, USDA AMS said.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Livestock settled higher Thursday",
+      "body": "- December live cattle settled at $220.80 on Thursday, up 0.3% from Wednesday's $220.05 settle. January feeder cattle settled at $327.575 on Thursday, up 0.7% from Wednesday's $325.40 settle.\n- USDA estimated Thursday's cattle slaughter at 108,000 head.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "USDA lowers 2026 net farm income forecast by $15 billion",
+      "body": "The Economic Research Service cut its estimate from $144 billion, a lower income outlook for grain and livestock farms.",
+      "tag": "MACRO",
+      "link": "https://www.thefencepost.com/news/usda-lowers-net-farm-income-by-15b/",
+      "source": "thefencepost.com",
+      "news_id": "N21"
+    },
+    {
+      "title": "Screwworm cases in the US reach 212",
+      "body": "The count keeps rising, and the new US-Mexico fly program is aimed at stopping it.",
+      "tag": "DISEASE",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT1R5UTR2MGhqWHVaMVNBcXM2MVVDTDRhbHNKLUlJWjJZc3hic081RW5CM2RBX3dIal95c1dNVE5oSF9XSC1jX091bTBzTmJWRVVXSmhrNFNEMl96Sk5ldGlwSS1PSWFsVE40VHVrd2tUTkdSdmFaZFhBUi1CX2Z5QTJ3?oc=5",
+      "source": "Drovers Magazine",
+      "news_id": "N1"
+    },
+    {
+      "title": "Economist expects tight cattle supplies to hold beef prices high through 2027",
+      "body": "Slow heifer retention and strong demand could stretch the cattle cycle, which supports calf and feeder values.",
+      "tag": "LIVESTOCK",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNM0RkMUNyTkFqc09VaFBfMXNjcjROaUxhcTN6WEticTRxOWVoc2RIRF9jNktXZ2FfZEIxaGtZMVNLVlcwejJFWUNZOXdES0xCR2NEemhuVWJrQWVrRlN6SXl1WjNaMnFMekxOSm5DNHZRbFNGMHdMT2pyb251aFNTbVVocFJUekFZRnh1MzEzcG5KOW8?oc=5",
+      "source": "Drovers Magazine",
+      "news_id": "N8"
+    },
+    {
+      "title": "Harvest fuel relief payment rates reviewed by farmdoc",
+      "body": "Farmdoc looks at the per-acre payments USDA announced this week and what they mean for farm budgets.",
+      "tag": "POLICY",
+      "link": "https://farmdocdaily.illinois.edu/2026/12/reviewing-the-harvest-fuel-relief-payments.html",
+      "source": "farmdocdaily.illinois.edu",
+      "news_id": "N3"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Friday, Dec 18",
+      "desc": "2026 ARC/PLC signup deadline at FSA."
+    }
+  ],
+  "source_summary": "AGSIST basis files, CME futures quotes, USDA AMS reports, farm news digest",
+  "date": "Friday, December 4, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 2,
+    "word_count": 248,
+    "news_coverage": {
+      "ok": 20,
+      "total": 26,
+      "items": 114,
+      "dark": [
+        "nass.usda.gov",
+        "agproud.com",
+        "brownfieldagnews.com",
+        "dairyherd.com",
+        "porkbusiness.com",
+        "cpc.ncep.noaa.gov"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "lead": [
+        "5 cents",
+        "$4.63½",
+        "1½¢",
+        "$4.65",
+        "+5¢",
+        "+5¢",
+        "+5¢"
+      ],
+      "sections": [
+        "$4.63½",
+        "1½¢",
+        "$4.65",
+        "$12.52",
+        "10¢",
+        "$12.62",
+        "$220.80",
+        "0.3%",
+        "$220.05",
+        "$327.575",
+        "0.7%",
+        "$325.40"
+      ],
+      "headline": [
+        "5 cents"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.63
+      ],
+      "beans": [
+        12.52
+      ],
+      "wheat": [
+        5.9
+      ],
+      "cattle": [
+        220.8
+      ],
+      "feeders": [
+        327.575
+      ],
+      "hogs": [
+        53.0
+      ],
+      "milk": [
+        17.09
+      ],
+      "meal": [
+        356.0
+      ],
+      "crude": [
+        82.36
+      ],
+      "natgas": [
+        3.66
+      ],
+      "gold": [
+        3679.4
+      ],
+      "silver": [
+        43.83
+      ],
+      "dollar": [
+        105.18
+      ],
+      "sp500": [
+        7405.98
+      ]
+    }
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "locked_prices": {
+    "corn": 4.635,
+    "corn-dec": 4.4775,
+    "beans": 12.52,
+    "beans-nov": 11.9675,
+    "wheat": 5.9075,
+    "oats": 3.6175,
+    "cattle": 220.8,
+    "feeders": 327.57501,
+    "hogs": 53.0,
+    "milk": 17.09,
+    "meal": 356.0,
+    "soyoil": 59.85,
+    "crude": 82.36,
+    "natgas": 3.656,
+    "gold": 3679.3999,
+    "silver": 43.83,
+    "dollar": 105.184,
+    "sp500": 7405.97998,
+    "bitcoin": 51055.07812
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.65,
+      "pct": -0.3226,
+      "kind": "last",
+      "at": "2026-12-04T12:01:11Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "contract": "Mar '27",
+      "prev_net": 0.0025
+    },
+    "corn-dec": {
+      "prev": 4.5,
+      "pct": -0.5,
+      "kind": "last",
+      "at": "2026-12-04T12:01:07Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "prev_net": 0.01
+    },
+    "beans": {
+      "prev": 12.62,
+      "pct": -0.7924,
+      "kind": "last",
+      "at": "2026-12-04T12:01:12Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "contract": "Jan '27",
+      "prev_net": -0.1125
+    },
+    "beans-nov": {
+      "prev": 12.0675,
+      "pct": -0.8287,
+      "kind": "last",
+      "at": "2026-12-04T12:01:08Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "prev_net": -0.0425
+    },
+    "wheat": {
+      "prev": 5.895,
+      "pct": 0.212,
+      "kind": "last",
+      "at": "2026-12-04T12:01:14Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "contract": "Mar '27",
+      "prev_net": -0.035
+    },
+    "oats": {
+      "prev": 3.5875,
+      "pct": 0.8362,
+      "kind": "settle",
+      "date": "2026-12-02",
+      "prev_date": "2026-12-01",
+      "stale": true
+    },
+    "cattle": {
+      "prev": 220.05,
+      "pct": 0.3408,
+      "kind": "settle",
+      "date": "2026-12-03",
+      "prev_date": "2026-12-02",
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 325.4,
+      "pct": 0.6684,
+      "kind": "settle",
+      "date": "2026-12-03",
+      "prev_date": "2026-12-02",
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 52.875,
+      "pct": 0.2364,
+      "kind": "settle",
+      "date": "2026-12-03",
+      "prev_date": "2026-12-02",
+      "contract": "Dec '26"
+    },
+    "milk": {
+      "prev": 17.05,
+      "pct": 0.2346,
+      "kind": "last",
+      "at": "2026-12-04T12:01:20Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "contract": "Dec '26",
+      "prev_net": -0.07
+    },
+    "meal": {
+      "prev": 358.0,
+      "pct": -0.5587,
+      "kind": "last",
+      "at": "2026-12-04T12:01:19Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03",
+      "prev_net": -7.79999
+    },
+    "soyoil": {
+      "prev": 60.24,
+      "pct": -0.6474,
+      "kind": "last",
+      "at": "2026-12-03T19:20:00Z",
+      "date": "2026-12-03",
+      "prev_date": "2026-12-02",
+      "stale": true
+    },
+    "crude": {
+      "prev": 84.36,
+      "pct": -2.3708,
+      "kind": "last",
+      "at": "2026-12-04T12:01:21Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03"
+    },
+    "natgas": {
+      "prev": 3.659,
+      "pct": -0.082,
+      "kind": "last",
+      "at": "2026-12-04T12:01:21Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03"
+    },
+    "gold": {
+      "prev": 3770.8999,
+      "pct": -2.4265,
+      "kind": "last",
+      "at": "2026-12-04T12:01:22Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03"
+    },
+    "silver": {
+      "prev": 45.926,
+      "pct": -4.5639,
+      "kind": "last",
+      "at": "2026-12-04T12:01:22Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03"
+    },
+    "dollar": {
+      "prev": 105.04,
+      "pct": 0.1371,
+      "kind": "last",
+      "at": "2026-12-04T12:01:24Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03"
+    },
+    "sp500": {
+      "prev": 7401.2598,
+      "pct": 0.0638,
+      "kind": "settle",
+      "date": "2026-12-03",
+      "prev_date": "2026-12-02"
+    },
+    "bitcoin": {
+      "prev": 52760.8906,
+      "pct": -3.2331,
+      "kind": "last",
+      "at": "2026-12-04T12:01:24Z",
+      "date": "2026-12-04",
+      "prev_date": "2026-12-03"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-04T12:01:24Z",
+    "quote_session": "2026-12-04",
+    "prev_close_session": "2026-12-03"
+  },
+  "basis_wow": {
+    "print": true,
+    "rows": [
+      {
+        "st": "IN",
+        "name": "Indiana",
+        "crop": "soybeans",
+        "wow": 5.0,
+        "n": 32,
+        "moved": 23,
+        "companies": 17
+      },
+      {
+        "st": "MN",
+        "name": "Minnesota",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 59,
+        "moved": 38,
+        "companies": 42
+      },
+      {
+        "st": "NE",
+        "name": "Nebraska",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 54,
+        "moved": 48,
+        "companies": 27
+      }
+    ],
+    "why": "entered IN:soybeans",
+    "snapshot": "2026-12-04T10:38:57Z"
+  },
+  "edge": {
+    "label": "Only on AGSIST",
+    "generated": "2026-12-04T12:04:16Z",
+    "facts": [
+      {
+        "id": "basis_wow",
+        "kind": "basis_wow",
+        "sentence": "Basis firmed this week: Minnesota corn +5¢ (38 of 59 bids moved), Nebraska corn +5¢ (48 of 54) and Indiana soybeans +5¢ (23 of 32).",
+        "key": "Basis firmed this week",
+        "detail": "Each state's middle change in a week, across bids matched with the same elevator's same delivery and futures month; states with 30 or more such bids from 8 or more companies.",
+        "url": "/basis",
+        "link_text": "Basis by state",
+        "as_of": "2026-12-04"
+      }
+    ]
+  },
+  "chart_series": {
+    "corn": [
+      4.63,
+      4.5675,
+      4.605,
+      4.6475,
+      4.65
+    ],
+    "soybeans": [
+      12.075,
+      12.2075,
+      12.2875,
+      12.34,
+      12.44,
+      12.6625,
+      12.61,
+      12.71,
+      12.7325,
+      12.62
+    ]
+  },
+  "chart_dates": [
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+    ],
+    "soybeans": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+    ]
+  },
+  "chart_window": "Nov 19 - Dec 3",
+  "quote_strip": {
+    "asof": "2026-12-04T12:01:24Z",
+    "session": "2026-12-04",
+    "vs_session": "2026-12-03",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.635,
+        "prev": 4.65,
+        "pct": -0.3226,
+        "kind": "last",
+        "at": "2026-12-04T12:01:11Z"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.52,
+        "prev": 12.62,
+        "pct": -0.7924,
+        "kind": "last",
+        "at": "2026-12-04T12:01:12Z"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.9075,
+        "prev": 5.895,
+        "pct": 0.212,
+        "kind": "last",
+        "at": "2026-12-04T12:01:14Z"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "+2¢ (+0.43%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "−4 1/4¢ (−0.34%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−1 1/2¢ (−0.25%)"
+        }
+      ]
+    },
+    {
+      "label": "Month to date",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "+8 1/4¢ (+1.81%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+1¢ (+0.08%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "+1/2¢ (+0.08%)"
+        }
+      ]
+    }
+  ],
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-04T12:04:16.649142+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 2,
+  "surprises": [
+    {
+      "commodity": "Silver",
+      "key": "silver",
+      "price": "$43.83",
+      "pct_change": -4.5639,
+      "direction": "down",
+      "surprise_magnitude": 1.8
+    },
+    {
+      "commodity": "Gold",
+      "key": "gold",
+      "price": "$3,679",
+      "pct_change": -2.4265,
+      "direction": "down",
+      "surprise_magnitude": 1.6
+    }
+  ],
+  "price_validation_clean": true,
+  "market_closed": false,
+  "market_status_reason": "open",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "agsist_only",
+    "tier": 6,
+    "key": "basis:MN:corn",
+    "value": "5.0",
+    "headline": "Minnesota corn basis firmed 5 cents in a week",
+    "lead": [
+      "Cash corn basis in Minnesota firmed 5 cents over the week, the median of 59 bids at 42 companies; 38 of them moved.",
+      "Basis firmed this week: Minnesota corn +5¢ (38 of 59 bids moved), Nebraska corn +5¢ (48 of 54) and Indiana soybeans +5¢ (23 of 32)."
+    ],
+    "figure": "5 cents",
+    "date": "2026-12-04",
+    "move_date": null,
+    "ledger": [
+      {
+        "id": "basis:IN:soybeans",
+        "value": 5.0,
+        "unit": "cents",
+        "file": "basis-states.json",
+        "key": "IN.soybeans.wow",
+        "as_of": "2026-12-04",
+        "sample": "23 of 32 bids moved, 17 companies",
+        "comparable": "basis_wow",
+        "kind": "weekly",
+        "n": 32,
+        "moved": 23
+      },
+      {
+        "id": "basis:MN:corn",
+        "value": 5.0,
+        "unit": "cents",
+        "file": "basis-states.json",
+        "key": "MN.corn.wow",
+        "as_of": "2026-12-04",
+        "sample": "38 of 59 bids moved, 42 companies",
+        "comparable": "basis_wow",
+        "kind": "weekly",
+        "n": 59,
+        "moved": 38
+      },
+      {
+        "id": "basis:NE:corn",
+        "value": 5.0,
+        "unit": "cents",
+        "file": "basis-states.json",
+        "key": "NE.corn.wow",
+        "as_of": "2026-12-04",
+        "sample": "48 of 54 bids moved, 27 companies",
+        "comparable": "basis_wow",
+        "kind": "weekly",
+        "n": 54,
+        "moved": 48
+      }
+    ],
+    "withheld": []
+  },
+  "writer_headline": "USDA lowers 2026 net farm income forecast by $15 billion",
+  "writer_lead": "Cash corn basis in Minnesota firmed 5 cents over the week, the median of 59 bids at 42 companies; 38 of them moved. Nebraska corn basis also firmed 5 cents, and Indiana soybeans did the same.",
+  "critic_pass": {
+    "version": "2.0",
+    "ran_at": "2026-12-04T12:04:21.331560+00:00",
+    "threshold": 7,
+    "final_scores": {
+      "rule_1_lead_so_what": 4,
+      "rule_2_conviction_earned": 9,
+      "rule_3_lede_no_deferral": 9,
+      "rule_4_watch_conditional": 9,
+      "rule_5_so_what_synthesizes": 8,
+      "rule_6_quiet_days_quiet": 9,
+      "rule_7_yc_honesty": 10,
+      "rule_8_word_budget": 9,
+      "rule_9_voice": 5,
+      "rule_10_forward_test": 3,
+      "rule_11_action_thresholded": 10,
+      "rule_12_one_fact_one_home": 8,
+      "rule_13_level_coherence": 5,
+      "rule_14_one_number_coherence": 9,
+      "rule_15_markdown_not_html": 10,
+      "rule_16_macro_anchoring": 10
+    },
+    "rewrites_applied": [
+      {
+        "pass": 1,
+        "target": "lead",
+        "rule": "rule_10_forward_test",
+        "scores_before": {
+          "rule_1_lead_so_what": 4,
+          "rule_2_conviction_earned": 9,
+          "rule_3_lede_no_deferral": 9,
+          "rule_4_watch_conditional": 9,
+          "rule_5_so_what_synthesizes": 8,
+          "rule_6_quiet_days_quiet": 9,
+          "rule_7_yc_honesty": 10,
+          "rule_8_word_budget": 9,
+          "rule_9_voice": 5,
+          "rule_10_forward_test": 3,
+          "rule_11_action_thresholded": 10,
+          "rule_12_one_fact_one_home": 8,
+          "rule_13_level_coherence": 5,
+          "rule_14_one_number_coherence": 9,
+          "rule_15_markdown_not_html": 10,
+          "rule_16_macro_anchoring": 10
+        }
+      }
+    ],
+    "consistency": [
+      "not fixed, headline: corn firmed but corn is -0.3%"
+    ],
+    "dry_run": false
+  },
+  "first_published_at": "2026-12-04T12:04:16.649142+00:00"
+}
