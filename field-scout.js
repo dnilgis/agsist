@@ -146,7 +146,7 @@
       // Nov 20, 2026 ("tap your field" works on the first try on a phone): zoomed out, a tap is
       // never wasted, it zooms to that spot; zoomed in, a tap is the field on every device (the
       // phone's confirm chip took a second tap). A stray drop is one tap away from gone:
-      // "Draw a different field" heads the read.
+      // Start over in the dock (Dec 4, 2026: it took Clear and Draw a different field).
       if(map.getZoom() < TAP_MIN_ZOOM){
         map.setView(e.latlng, 15);
         if(Date.now()-_zoomHintAt > 4000){ _zoomHintAt=Date.now(); flashHint('Now tap your field'); }
@@ -329,7 +329,6 @@
         drawControl.enable();
       });
     });
-    document.getElementById('fs-clear').addEventListener('click', clearField);
     var so=document.getElementById('fs-startover'); if(so) so.addEventListener('click', function(){ clearField(); flashHint('Tap the map to drop a fresh field'); });
     document.getElementById('fs-gps').addEventListener('click', locateMe);
     document.getElementById('fs-addr-go').addEventListener('click', searchAddr);
@@ -373,7 +372,6 @@
     boxMode=false; setSizer(false); showTracebar(false); hideHint();
     try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
     _activeFieldId=null; _priorSnap=null; removeChangeBanner();
-    document.getElementById('fs-clear').disabled=true;
     var dk=document.querySelector('.fs-dock'); if(dk) dk.classList.remove('has-field');
     document.getElementById('fs-results').hidden=true;
     var _dk=document.getElementById('fs-deck'); if(_dk){ _dk.hidden=true; _dk.innerHTML=''; }
@@ -535,7 +533,6 @@
     activePoly = L.polygon(f.pts.map(function(p){ return L.latLng(p[0],p[1]); }), { color:'#daa520', weight:3, fillColor:'#daa520', fillOpacity:.15 });
     drawnLayer.addLayer(activePoly);
     map.fitBounds(activePoly.getBounds(), { padding:[40,40] });
-    document.getElementById('fs-clear').disabled = false;
     var dk=document.querySelector('.fs-dock'); if(dk) dk.classList.add('has-field');
     dismissInvite();
     runAll(activePoly);
@@ -1022,7 +1019,6 @@
     activePoly = poly;
     drawnLayer.addLayer(poly);
     try { map.fitBounds(poly.getBounds(), { padding:[40,40], maxZoom:16 }); } catch(e){}
-    var cb=document.getElementById('fs-clear'); if(cb) cb.disabled=false;
     var dk=document.querySelector('.fs-dock'); if(dk) dk.classList.add('has-field');
     // the field's chrome goes on now, not when the read script lands: a shared link used to show the
     // example button first and push the rail's notes down (a 0.013 shift at 1280, Nov 20, 2026)

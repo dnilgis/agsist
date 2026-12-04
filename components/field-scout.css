@@ -276,6 +276,7 @@
 
     .fs-fieldhead{padding:1rem 1.2rem;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(var(--brand-rgb,218,165,32),.08),transparent)}
     .fs-chart-title{font-family:'JetBrains Mono',monospace;font-size:0.77rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim);margin-top:.6rem}
+    .fs-answer + .fs-fieldhead{border-top:1px solid var(--border);border-bottom:0;background:none}
     .fs-fh-row{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
     .fs-fh-main{min-width:140px;flex:1 1 auto}
     .fs-fh-btns{display:flex;gap:.4rem;flex-wrap:wrap;min-width:0;flex:1 1 auto;justify-content:flex-end}

@@ -112,11 +112,11 @@ window.__fsRead = function (FSX) {
     var R=document.getElementById('fs-results');
     R.hidden=false;
     R.innerHTML =
-      fieldHead(acres, c) +
       '<div class="fs-section fs-insight-section fs-answer" id="fs-insight-wrap">'+
         '<div class="fs-section-body" id="fs-insight" aria-live="polite">'+answerHtml()+'</div>'+
         '<p class="fs-answer-links" id="fs-answer-links">'+answerLinks()+'</p>'+
       '</div>' +
+      fieldActions() +   // Dec 4, 2026: the answer first, so it starts on a phone's first screen; save and share under it
       (document.getElementById('fs-deck') ? '' : notesSectionHTML());
     var D=document.getElementById('fs-deck');
     if(D){
@@ -142,11 +142,11 @@ window.__fsRead = function (FSX) {
 
     // fire all sources independently — fail soft; each calls recomputeInsight()
     var sb=document.getElementById('fs-save'); if(sb) sb.addEventListener('click', saveCurrentField);
-    var nf=document.getElementById('fs-newfield'); if(nf) nf.addEventListener('click', function(){ var so=document.getElementById('fs-startover'); if(so) so.click(); });
     renderRainLink(c);
-    // on a phone the read scrolls into view once the field opens (the map edge stays above it)
+    // on a phone the read scrolls into view once the field opens (the map edge stays above it); Dec 4, 2026:
+    // the answer now starts on the first screen, so also scroll when its foot is below the screen
     if(window.matchMedia && matchMedia('(max-width:820px)').matches){
-      setTimeout(function(){ var w=document.getElementById('fs-insight-wrap'); if(w && w.getBoundingClientRect().top>window.innerHeight-160){ try{ w.scrollIntoView({ block:'end', behavior:'smooth' }); }catch(e){ w.scrollIntoView(false); } } }, 450);
+      setTimeout(function(){ var w=document.getElementById('fs-insight-wrap'); var r=w&&w.getBoundingClientRect(); if(r && (r.top>window.innerHeight-160 || r.bottom>window.innerHeight)){ try{ w.scrollIntoView({ block:'end', behavior:'smooth' }); }catch(e){ w.scrollIntoView(false); } } }, 450);
     }
     var shb=document.getElementById('fs-share'); if(shb) shb.addEventListener('click', sharePicture);
     var txb=document.getElementById('fs-text'); if(txb) txb.addEventListener('click', textField);
@@ -183,9 +183,9 @@ window.__fsRead = function (FSX) {
       function(){ setErr('fs-land','The parcel and sales part did not load. Check the connection and tap the field again.'); });
   }
 
-  function fieldHead(acres, c){
+  function fieldActions(){
     return '<div class="fs-fieldhead">'+
-      // acres and county are said once, in the answer under these buttons
+      // acres and county are said once, in the answer above these buttons; Start over in the dock draws a new field
       '<div class="fs-fh-row">'+
         '<div class="fs-fh-btns">'+
         '<button class="fs-save-btn" id="fs-save" type="button"><svg class="fs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 17l-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>Save field</button>'+
@@ -193,7 +193,6 @@ window.__fsRead = function (FSX) {
         '<button class="fs-save-btn" id="fs-text" type="button"><svg class="fs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Text it</button>'+
         '<button class="fs-save-btn" id="fs-pic" type="button"><svg class="fs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg>Save picture</button>'+
         '<button class="fs-save-btn" id="fs-report" type="button"><svg class="fs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>Field report</button>'+
-        '<button class="fs-save-btn" id="fs-newfield" type="button"><svg class="fs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/></svg>Draw a different field</button>'+
         '</div>'+
       '</div>'+
     '</div>';
