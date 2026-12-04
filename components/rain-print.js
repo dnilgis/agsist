@@ -1027,11 +1027,12 @@
   }
   /* THE FRAME COLOR (Nov 4): oak, picked first, or black, the same price.
      frameColor(c) -> 'oak' | 'black' (anything else is oak, the default).
-     frameOf(rec) reads a record or order post: no color on it reads black
-     (every framed print sold before Nov 4 was black). */
+     frameOf(rec) reads a record or order post made on this page: no color on it reads oak, the color the page
+     preselects (Dec 4, 2026; it read black, which could name a frame the buyer never saw picked). Records sold before
+     Nov 4 were black; the worker and the mail scripts still read a missing color that way, and this page never sees one. */
   var FRAMES = ['oak', 'black'], FRAME_WORD = { oak: 'Oak', black: 'Black' };
   function frameColor(c) { return FRAMES.indexOf(c) >= 0 ? c : 'oak'; }
-  function frameOf(rec) { return rec && FRAMES.indexOf(rec.frame_color) >= 0 ? rec.frame_color : 'black'; }
+  function frameOf(rec) { return frameColor(rec && rec.frame_color); }
 
   /* Labels in a link that were longer than a date's 13 letters: normalize cuts
      them to fit, so the page says so instead of printing "Our wedding d"
@@ -4768,6 +4769,8 @@
   }
   // the pinned print grows and shrinks (a line under it, the video's buttons): the padding follows it
   try { if (root.ResizeObserver && $('rp-pv')) new root.ResizeObserver(function () { syncStrip(); }).observe($('rp-pv')); } catch (e) {}
+  // a message in the pin (a failed checkout) makes it taller: the panel's padding follows
+  try { if (root.ResizeObserver && $('rp-proof-pin')) new root.ResizeObserver(function () { pinPad(); }).observe($('rp-proof-pin')); } catch (e) {}
   // a switch or button reached by Tab or a jump never sits under the pinned print
   function keepClearOfPin(el) {
     var lim = pinnedBottom(), pv = $('rp-pv');
@@ -4877,8 +4880,27 @@
     else if (w.parentNode !== panel) panel.insertBefore(w, panel.firstChild);
   }
   function phoneSheet() { try { return !!(root.matchMedia && root.matchMedia('(max-width: 899px)').matches); } catch (e) { return false; } }
+  /* THE PINNED PAY BLOCK ON A PHONE (Dec 4, 2026, phone walk-through): with the proof email and call lines in it, the pin
+     took 38% of an 844 px screen and 48% of a 667 px one, hid the frame choice, and "Change something" could never scroll
+     clear of it. On a phone those two lines sit at the end of the panel instead (in order: the email line, then the call
+     line), and on a wide screen they go back into the pin where they were. */
+  function placePinLines() {
+    var pin = $('rp-proof-pin'), after = $('rp-proof-after'), when = $('rp-proof-when'), call = $('rp-proof-call');
+    if (!pin || !after || !when || !call) return;
+    if (phoneSheet()) { if (when.parentNode !== after) { after.appendChild(when); after.appendChild(call); } }
+    else if (when.parentNode !== pin) { pin.insertBefore(when, $('rp-proof-order')); pin.appendChild(call); }
+    pinPad();
+  }
+  // the panel's bottom padding follows the pin's real height (--rp-pin-h), so every control can scroll clear of it
+  function pinPad() {
+    var dlg = $('rp-proof'), pin = $('rp-proof-pin');
+    if (!dlg || !pin) return;
+    var h = Math.ceil(pin.getBoundingClientRect().height);
+    if (h > 0) dlg.style.setProperty('--rp-pin-h', h + 'px');
+  }
   function proofRender() {
     placeName();
+    placePinLines();
     var dlg = $('rp-proof');
     if (!DATA || BLOCKED) { dlg.close && dlg.open && dlg.close(); return; }
     PROOF_VIEW = PICK === 'framed12x18' ? 'framed' : 'print';
@@ -4922,6 +4944,7 @@
     var by = can && !gift && PICK !== 'digital' && !giftYear() && !SETTLE ? arriveBy(OJ().j, PICK, TODAY) : '';
     $('rp-proof-arrive').textContent = by ? 'Should arrive by about ' + dayWords(by) + '.' : '';
     $('rp-proof-arrive').hidden = !by;
+    pinPad();
     // the name, optional, asked here (it was a stop at the order box before): shown when it can still go on the print
     $('rp-pname-wrap').hidden = !can;
     if (doc.activeElement !== $('rp-pname')) $('rp-pname').value = $('rp-name').value;
@@ -5057,6 +5080,7 @@
     pgPull();
     proofRender();
     try { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); } catch (e) { dlg.setAttribute('open', ''); }
+    pinPad();   // measured once the sheet is open and laid out
     try { $('rp-proof-stage').scrollTop = 0; $('rp-proof-stage').scrollLeft = 0; dlg.scrollTop = 0; } catch (e) {}
     ga('rain_print_proof', { style: ST.style, trigger: why === 'pay' || why === 'art_tap' ? why : 'up_close' });
     syncBar(); syncStrip();
@@ -6252,6 +6276,7 @@
     placeNow();
     root.addEventListener('resize', placeNow);
     root.addEventListener('resize', placeName);
+    root.addEventListener('resize', placePinLines);
     root.addEventListener('scroll', later, { passive: true });
     root.addEventListener('resize', later);
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) {

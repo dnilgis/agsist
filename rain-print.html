@@ -633,6 +633,7 @@
   .rp-proof-pin{position:sticky;bottom:0;z-index:2;display:flex;flex-direction:column;gap:10px;margin:0 -20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);border-top:1px solid var(--border-2)}
   .rp-proof-pin .rp-proof-msg{margin:0}
   .rp-proof-pin{margin-top:auto}
+  .rp-proof-after{display:flex;flex-direction:column;gap:10px}.rp-proof-after:empty{display:none}
   .rp-proof-when{margin:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text)}
   .rp-proof-arrive{margin:0;font-size:var(--fs-sm);line-height:1.4;font-weight:600;color:var(--text)}
   .rp-pname{display:block;margin:0}
@@ -696,8 +697,11 @@
     .rp-proof[data-zoom="full"] .rp-proof-stage{height:min(64vh,560px);height:min(64dvh,560px)}
     .rp-proof-view{display:flex;flex-direction:column}
     .rp-proof-mag{position:static;align-self:flex-end;margin:0 12px 12px;box-shadow:none}
-    .rp-proof-panel{overflow:visible;border-left:0;padding:16px 16px calc(200px + env(safe-area-inset-bottom,0px))}
-    /* a phone: the tick and Pay sit on the bottom edge of the screen the whole time the sheet is open */
+    /* the panel ends a pin's height plus a gap below its last line, so every control scrolls clear of the pinned Pay block;
+       --rp-pin-h is the pin's measured height (rain-print.js pinPad), the fallback a typical one */
+    .rp-proof-panel{overflow:visible;border-left:0;padding:16px 16px calc(var(--rp-pin-h,200px) + 16px)}
+    /* a phone: the tick and Pay sit on the bottom edge of the screen the whole time the sheet is open; the proof email line
+       and the call line move out of it to the end of the panel (rain-print.js placePinLines), so the pin stays short */
     .rp-proof-pin{position:fixed;left:0;right:0;bottom:0;margin:0;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
   }
   @media(prefers-reduced-motion:reduce){.rp-proof *{transition:none!important}}
@@ -798,7 +802,8 @@
     /* the print pins under the menu while the options are worked */
     .rp-pv{position:sticky;top:var(--rp-nav,64px);z-index:30;margin:0 -16px;padding:0 0 6px;background:var(--bg);border-bottom:1px solid var(--border)}
     .rp-pv .rp-wall{margin:0;padding:8px 16px 0}
-    .rp-pv .rp-frame{max-width:min(330px,calc((40vh - 100px) * 1.45))}
+    /* about 28% of the screen in all (Dec 4, 2026): the frame takes what is left after the caption and the buttons, never under 140 px wide */
+    .rp-pv .rp-frame{max-width:min(330px,max(140px,calc((28vh - 96px) * 1.45)))}
     .rp-pv .rp-cap{padding:4px 0 6px;gap:.3rem .6rem}
     .rp-pv .rp-cap-l{flex-basis:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .rp-pv .rp-view{width:100%;justify-content:center;flex-wrap:nowrap;gap:.3rem}
@@ -1440,6 +1445,7 @@
           <p class="rp-proof-chg"><button type="button" class="rp-linkbtn" id="rp-proof-change">Change something</button></p>
         </div>
         <p class="rp-proof-help">Use the magnifier to check every word. On the paper the picture is 16.5 x 11 in, on a 13 x 19 sheet.</p>
+        <div class="rp-proof-after" id="rp-proof-after"></div>
         <div class="rp-proof-pin" id="rp-proof-pin">
           <p class="rp-proof-ok" id="rp-proof-ok-wrap">Check the spelling and the dates above.</p>
           <p class="rp-proof-arrive" id="rp-proof-arrive" hidden></p>
@@ -1459,7 +1465,7 @@
   <script src="/components/rp-short.js?v=7" defer></script>
   <script src="/components/rp-canada.js?v=5" defer></script>
   <script src="/components/rain-print-art.js?v=25" defer></script>
-  <script src="/components/rain-print.js?v=103" defer></script>
+  <script src="/components/rain-print.js?v=104" defer></script>
   <script src="/components/rain-print-draw.js?v=5" defer></script>
   <script src="/components/loader.js?v=31" defer></script>
   <script src="/components/rp-gift.js?v=11" defer></script>
