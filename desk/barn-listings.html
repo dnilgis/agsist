@@ -38,6 +38,8 @@ button[disabled]{opacity:.55;cursor:default}
 .got div{font-size:.95rem}
 .got b{display:inline-block;min-width:8.5rem;color:var(--dim);font-weight:600}
 .who{font-size:.9rem;color:var(--dim);margin:.2rem 0}
+.far{color:var(--warn);font-weight:600}
+.bulk{margin:.4rem 0 0}
 .acts{display:flex;gap:10px;margin-top:.5rem;flex-wrap:wrap}
 .out{font-size:.9rem;margin-top:.3rem}
 .out.bad{color:var(--warn)}.out.good{color:var(--ok)}
@@ -58,6 +60,8 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44
 
   <div id="state" class="out" role="status">Reading...</div>
   <h2>Waiting for your yes or no</h2>
+  <p class="bulk"><button type="button" class="no" id="bulk">Reject unknown barns and older repeats</button></p>
+  <div id="bulk-out" class="out" role="status"></div>
   <section id="pending"><p class="empty">Reading...</p></section>
   <h2>Showing now</h2>
   <section id="live"><p class="empty">Reading...</p></section>
@@ -86,10 +90,11 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44
         });
       }, function () { return { ok: false, error: 'Could not reach the worker.' }; });
   }
-  // the barn page the form was sent from: only a path under /cattle-auction/ is linked
+  // the barn's own page, from the worker's barn list (v5.80), never from what the poster sent; an id not on it is flagged
   function pageLink(r) {
-    var p = String(r.page || '');
-    return /^\/cattle-auction\/[a-z-]+\/[a-z0-9-]+$/.test(p) ? ' <a href="' + esc(p) + '" target="_blank" rel="noopener">Open the barn page</a>' : ' (no barn page named)';
+    var p = String(r.barn_page || '');
+    if (r.known === true && /^\/cattle-auction\/[a-z-]+\/[a-z0-9-]+$/.test(p)) return ' <a href="' + esc(p) + '" target="_blank" rel="noopener">Open the barn page</a>';
+    return ' <b class="far">Not a barn on the site: reject it.</b>';
   }
   var ROWS = [['sale', 'Sale day'], ['phone', 'Phone'], ['website', 'Website (shown as text)'], ['notes', 'Consigning and hauling']];
   function card(r, acts) {
@@ -138,6 +143,18 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44
       out.textContent = 'Not saved: ' + ((j && j.error) || 'no answer');
       out.className = 'out bad';
       [].forEach.call(rep.querySelectorAll('button'), function (x) { x.disabled = false; });
+    });
+  });
+  // one tap: every pending listing of a barn not on the site, and every pending one a newer one from the same barn replaces
+  $('bulk').addEventListener('click', function () {
+    var b = $('bulk');
+    b.disabled = true;
+    $('bulk-out').textContent = 'Saving...';
+    call({ action: 'reject-unknown' }).then(function (j) {
+      b.disabled = false;
+      if (j && j.ok) { $('bulk-out').textContent = 'Rejected ' + j.rejected + '.'; $('bulk-out').className = 'out good'; load(); return; }
+      $('bulk-out').textContent = 'Not saved: ' + ((j && j.error) || 'no answer');
+      $('bulk-out').className = 'out bad';
     });
   });
   $('tok').addEventListener('change', load);

@@ -14,6 +14,8 @@
   'use strict';
   var API = 'https://agsist-api.dnilgis.workers.dev/form';
   var MAX = { sale: 120, phone: 30, website: 200, notes: 280 };
+  // a barn's id on the site, the worker's BL_BARN_RE (the state may sit in the middle: bowling-green-ky-united)
+  var BARN_RE = /^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/;
   var form = null, opener = null;
 
   function strip(v) { return String(v || '').replace(/<[^<>]*>/g, ' ').replace(/[<>]/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -75,7 +77,7 @@
     var v = function (n) { return strip(f.elements[n].value); };
     var d = { kind: 'barn-listing', barn: f.getAttribute('data-barn'), sale: v('sale'), phone: v('phone'), website: v('website'),
       notes: v('notes'), email: v('email').toLowerCase(), page: location.pathname.slice(0, 60), _gotcha: f.elements._gotcha.value };
-    if (!/^[a-z0-9](?:[a-z0-9-]{0,44}[a-z0-9])?-[a-z]{2}$/.test(d.barn)) return 'This page has no barn to add to.';
+    if (!BARN_RE.test(d.barn)) return 'This page has no barn to add to.';
     if (!d.sale && !d.phone && !d.website && !d.notes) return 'Add a sale day, a phone, a website or a note.';
     for (var k in MAX) if (d[k].length > MAX[k]) return 'That ' + (k === 'sale' ? 'sale day' : k) + ' is too long.';
     if (d.phone && !phoneOk(d.phone)) return 'Check the phone number: 10 digits with the area code.';
