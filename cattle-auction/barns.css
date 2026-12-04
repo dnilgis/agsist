@@ -32,3 +32,14 @@
 .bp summary{cursor:pointer;font-weight:600;color:var(--text);min-height:44px;display:flex;align-items:center}
 .bp details p{font-size:.85rem;color:var(--text-muted)}
 @media(max-width:480px){.bp{padding-left:12px;padding-right:12px}.bp-answer{padding-left:12px;padding-right:12px}.bp-t{font-size:.84rem}.bp-t th,.bp-t td{padding:.4rem .2rem}}
+/* the share row under the answer (Dec 4, 2026): Share (components/share-bid.js, the town pages' button and its Copy and
+   Text it), Save picture and Print sale report (components/barn-kit.js); the same look as the town pages' row */
+.bp .cbt-share{margin:0 0 .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.9rem}
+.bp .cbt-share-btn{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.4rem .85rem;border:1px solid var(--gold);border-radius:var(--r-md);color:var(--gold);background:transparent;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.bp .cbt-share-btn:hover,.bp .cbt-share-btn:focus-visible{background:var(--surface)}
+.bp .cbt-share-btn[disabled]{opacity:.55;cursor:not-allowed;background:transparent}
+.bp .cbt-share-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.bp .cbt-share-more[hidden]{display:none}
+.bp .cbt-share-more input{flex:1 1 220px;min-width:0;font:inherit;font-size:.85rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text)}
+.bp .cbt-share-msg{color:var(--text-muted);font-size:.85rem}
+.bp .skb-st{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

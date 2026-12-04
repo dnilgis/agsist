@@ -23,6 +23,13 @@
    "link": "/cattle-auction-prices"
   },
   {
+   "id": "2026-12-04-barn-share",
+   "date": "2026-12-04",
+   "title": "Print and share a sale barn report",
+   "line": "New: every sale barn page prints a one-page sale report and saves a phone picture of the latest sale, each price beside its head count and sale date.",
+   "link": "/cattle-auction-prices"
+  },
+  {
    "id": "2026-12-04-bid-reports",
    "date": "2026-12-04",
    "title": "Report a bid you were offered",
@@ -35,6 +42,13 @@
    "title": "Feeder cattle price alerts",
    "line": "New: an email when a feeder class in your state or region sells at your price at the barns, at most once a week, and a weekly cattle line in the Daily.",
    "link": "/feeder-cattle-weight-slide"
+  },
+  {
+   "id": "2026-12-04-friday-chart-steers-heifers",
+   "date": "2026-12-04",
+   "title": "Friday Chart: steers vs heifers by weight",
+   "line": "A 500 to 599 lb steer brought $335 more than a heifer at U.S. auction barns, Nov 23 to 29. Every 50 lb class side by side, to save or print.",
+   "link": "/infographic/"
   },
   {
    "id": "2026-12-03-cattle-sponsor",

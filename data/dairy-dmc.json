@@ -1008,8 +1008,9 @@
  "source": "USDA Farm Service Agency, Dairy Margin Coverage prices and updates",
  "source_url": "https://www.fsa.usda.gov/resources/programs/dairy-margin-coverage-program-dmc/prices-updates",
  "status": {
-  "at": "2026-12-03T21:39:46Z",
-  "ok": true
+  "at": "2026-12-04T15:39:54Z",
+  "ok": false,
+  "why": "TimeoutError: The read operation timed out; archive: URLError: <urlopen error timed out>"
  },
  "via": "archive",
  "withheld": {
