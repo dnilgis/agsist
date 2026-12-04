@@ -5,7 +5,7 @@
   "pages": [
     "/cash-bids", "/breakeven", "/arc-plc", "/prf", "/store-or-sell", "/lrp", "/commodity-loan", "/hail-map",
     "/gdu-calculator", "/field-scout", "/planting-date", "/usda-calendar", "/tariffs", "/hay-prices",
-    "/cattle-auction-prices", "/usda-quick-stats", "/yield-estimator", "/fast-facts", "/glossary", "/spray",
+    "/cattle-auction-prices", "/feeder-cattle-weight-slide", "/cattle-profit-calculator", "/usda-quick-stats", "/yield-estimator", "/fast-facts", "/glossary", "/spray",
     "/fertilizer", "/manure-value", "/nutrient-removal", "/tar-spot", "/grain-bin-calculator", "/grain-emc",
     "/grain-shrink", "/combine-loss", "/harvest-or-wait"
   ]
