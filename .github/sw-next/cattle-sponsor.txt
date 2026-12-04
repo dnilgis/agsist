@@ -1,1 +1,0 @@
-Cattle Sponsor: one sponsor spot on the cattle pages (cattle-sponsor.js?v=1, cattle-sponsor.css?v=1, sponsor-apply.js?v=15)
