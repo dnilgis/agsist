@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c0d">
+  <script>/* agsist-theme-early: saved theme, else the device's, set before first paint so pages do not flash the wrong color. loader.js applies the same rule. */try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script><script>/* agsist-ga-guard 2026-10-20b: rules in /components/ga-gate.js */(function(w,d,n){var off=false,i,s,u;w.dataLayer=w.dataLayer||[];if(typeof w.gtag!=='function'){w.gtag=function(){w.dataLayer.push(arguments);};}try{off=w.localStorage.getItem('agsist-ga-off')==='1';}catch(e){}if(n.globalPrivacyControl===true){off=true;}u=n.userAgent||'';if(n.webdriver===true||(/HeadlessChrome|PhantomJS|Lighthouse|bot|crawler|spider/i.test(u)&&!/cubot/i.test(u))){off=true;}w.agsistGaOff=off;w.gtag('set','allow_google_signals',false);w.gtag('set','allow_ad_personalization_signals',false);if(off){return;}i=function(){if(s||d.prerendering){return;}s=d.createElement('script');s.src='/components/ga-gate.js?v=1';(d.head||d.documentElement).appendChild(s);};['scroll','pointerdown','keydown','touchstart'].forEach(function(t){w.addEventListener(t,i,{capture:true,passive:true});});})(window,document,navigator);</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KXCTD5Z9H');function gaEvent(n,p){try{gtag('event',n,p||{});}catch(e){}}</script>
+  <!-- static-nav:fonts -->
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- /static-nav:fonts -->
+  <link rel="preload" href="/components/styles.css?v=31" as="style">
+  <link rel="stylesheet" href="/components/styles.css?v=31">
+  <link rel="stylesheet" href="/infographic/infographic.css?v=4">
+  <style>.dr-lede{color:var(--text);font-size:1rem;line-height:1.6;margin:8px 0}
+.ig-wrap .ig-big{border-radius:3px}
+.ig-wrap .ig-big b{font-family:Inter,system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.dr-pic{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:1080/1350;border:1px solid var(--border);border-radius:3px;margin:14px 0;background:#0a0c0d}
+.dr-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dr-tools a,.dr-tools button{font:inherit;font-size:.88rem;padding:8px 14px;border-radius:3px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.dr-tools a:hover,.dr-tools button:hover{border-color:var(--gold)}
+.dr-tools .ig-main{border-color:var(--gold);color:var(--gold);font-weight:700}
+.dr-fig{margin:12px 0;max-width:720px}
+.dr-svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+.dr-svg text{fill:var(--text);font-size:14px}
+.dr-svg .dr-s{font-size:16px;font-weight:700;fill:var(--text-muted)}
+.dr-svg .dr-on{fill:var(--text);font-weight:800}
+.dr-svg .dr-k{font-size:12px;fill:var(--text-muted)}
+.dr-svg .dr-v{font-weight:700;font-variant-numeric:tabular-nums}
+.dr-svg .dr-m{fill:var(--text-muted);font-weight:400}
+.dr-trk{fill:var(--surface2)}
+.dr-d3{fill:#964638}
+.dr-d4{fill:#f06850}
+[data-theme="light"] .dr-d3{fill:#f0b4a6}
+[data-theme="light"] .dr-d4{fill:#a8321f}
+.dr-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--text);margin:0 0 8px}
+.dr-sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.dr-cap{caption-side:top;text-align:left;color:var(--text-muted);font-size:.8rem;padding:2px 0 6px}
+.dr-t th{text-transform:none;letter-spacing:0;font-size:.8rem}
+.dr-po{display:none}
+@media print{
+  @page{size:letter portrait;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  body>:not(#main),#site-header,#site-footer,.dr-pic,.dr-tools,.ig-st,.ig-links,.dr-recent,.dr-crumb,details,.ig-facts small{display:none!important}
+  .dr-po{display:block}
+  .ig-wrap{max-width:none;padding:0}
+  .ig-wrap,.ig-wrap *{color:#000!important;border-color:#000!important;background:transparent!important}
+  .ig-wrap h1{font-size:21pt;margin:4pt 0}
+  .ig-wrap h2{font-size:11pt;margin:8pt 0 3pt}
+  .dr-po-top{display:flex;justify-content:space-between;font:700 9.5pt/1.2 Inter,Arial,sans-serif;border-bottom:2pt solid #000;padding-bottom:3pt}
+  .ig-big{border:0;border-left:4pt solid #000!important;padding:2pt 8pt;margin:6pt 0;border-radius:0}
+  .ig-big b{font-size:24pt}
+  .dr-lede{font-size:9.5pt;margin:2pt 0}
+  .ig-facts{font-size:9pt;line-height:1.35;margin:4pt 0}
+  .ig-facts small{font-size:7.5pt}
+  .dr-cols{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:"a c";column-gap:.25in;align-items:start}
+  .dr-b{display:none!important}
+  .dr-a{grid-area:a}.dr-b{grid-area:b}.dr-c{grid-area:c}
+  .dr-src{display:none}
+  .ig-big b{font-family:Inter,Arial,sans-serif;font-weight:800}
+  .dr-t th{font-size:8pt}
+  .dr-fig{margin:4pt 0 2pt;max-width:5.4in}
+  .dr-key{font-size:9pt;margin:0 0 3pt}
+  .dr-svg text{fill:#000!important}
+  .dr-svg .dr-m,.dr-svg .dr-k,.dr-svg .dr-s{fill:#333!important}
+  .dr-trk{fill:#fff!important;stroke:#000;stroke-width:.6}
+  .ig-wrap .dr-d3{fill:#bdbdbd!important;stroke:#000;stroke-width:.6}
+  .ig-wrap .dr-d4{fill:#000!important}
+  .dr-sw,.dr-svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.ig-t{font-size:8pt;line-height:1.15;margin:1pt 0}
+  .ig-t td,.ig-t th{padding:1pt 4pt}
+  .dr-cap{font-size:7.5pt;padding:0 0 2pt;line-height:1.2}
+  .ig-t tr.hi td{font-weight:700}
+  .ig-scroll{overflow:visible}
+  .dr-po-foot{margin-top:6pt;border-top:1pt solid #000;padding-top:4pt;font-size:8pt;line-height:1.35}
+  .dr-po-foot b{font-size:10pt}
+}
+.sh-s{fill:#d4a23f}
+.sh-h{fill:#6096ba}
+[data-theme="light"] .sh-s{fill:#8a6414}
+[data-theme="light"] .sh-h{fill:#3f78a0}
+.dr-svg .sh-v{font-size:11px}
+.sh-t td,.sh-t th{white-space:nowrap}
+@media print{
+  .ig-wrap .sh-s{fill:#000!important}
+  .ig-wrap .sh-h{fill:#bdbdbd!important;stroke:#000;stroke-width:.6}
+  .dr-cols{grid-template-columns:1fr;grid-template-areas:"a"}
+}</style>
+  <link rel="icon" href="/img/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>A 500 to 599 lb steer brought $335 more than a heifer | Friday Chart</title>
+  <meta name="description" content="A 500 to 599 lb steer brought $335 more than a heifer, Dec 4, 2026. Steers 500 to 599 lb averaged $433.09 a cwt and heifers $376.64, a gap of $56.45 a cwt. That is 4,592 steers at 29 barns, averaging 554 lb, and 3,272 heifers at 29 barns, averaging 548 lb.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://agsist.com/infographic/2026-12-04">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AGSIST">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="A 500 to 599 lb steer brought $335 more than a heifer | Friday Chart">
+  <meta property="og:description" content="A 500 to 599 lb steer brought $335 more than a heifer, Dec 4, 2026. Steers 500 to 599 lb averaged $433.09 a cwt and heifers $376.64, a gap of $56.45 a cwt. That is 4,592 steers at 29 barns, averaging 554 lb, and 3,272 heifers at 29 barns, averaging 548 lb.">
+  <meta property="og:url" content="https://agsist.com/infographic/2026-12-04">
+  <meta property="og:image" content="https://agsist.com/infographic/og/2026-12-04.jpg?v=ca1042da">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A 500 to 599 lb steer brought $335 more than a heifer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agsist">
+  <meta name="twitter:title" content="A 500 to 599 lb steer brought $335 more than a heifer | Friday Chart">
+  <meta name="twitter:description" content="A 500 to 599 lb steer brought $335 more than a heifer, Dec 4, 2026. Steers 500 to 599 lb averaged $433.09 a cwt and heifers $376.64, a gap of $56.45 a cwt. That is 4,592 steers at 29 barns, averaging 554 lb, and 3,272 heifers at 29 barns, averaging 548 lb.">
+  <meta name="twitter:image" content="https://agsist.com/infographic/og/2026-12-04.jpg?v=ca1042da">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageObject", "contentUrl": "https://agsist.com/infographic/pic/2026-12-04.png", "url": "https://agsist.com/infographic/2026-12-04", "width": 1080, "height": 1350, "caption": "A 500 to 599 lb steer brought $335 more than a heifer", "datePublished": "2026-12-04", "creditText": "AGSIST, from USDA AMS Market News auction reports", "creator": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "A 500 to 599 lb steer brought $335 more than a heifer", "description": "Steers 500 to 599 lb averaged $433.09 a cwt and heifers $376.64, a gap of $56.45 a cwt. That is 4,592 steers at 29 barns, averaging 554 lb, and 3,272 heifers at 29 barns, averaging 548 lb. The gap was widest at 400 to 449 lb: $71.54 a cwt, on 630 steers at 25 barns and 723 heifers at 25 barns.", "url": "https://agsist.com/infographic/2026-12-04", "datePublished": "2026-12-04", "temporalCoverage": "2026-11-29", "creator": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}, "isBasedOn": [{"@type": "CreativeWork", "name": "USDA AMS Market News auction reports (week of Nov 23 to 29, 2026 (Monday to Sunday sale dates), single-barn feeder cattle reports, Medium and Large 1 and 1-2. Late reports can still land until Dec 9.)"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGSIST", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "Friday Chart", "item": "https://agsist.com/infographic/"}, {"@type": "ListItem", "position": 3, "name": "A 500 to 599 lb steer brought $335 more than a heifer", "item": "https://agsist.com/infographic/2026-12-04"}]}</script>
+</head>
+<body>
+<div id="site-header">
+<!-- static-nav:header -->
+  <!-- Static header for crawlers and no-JS (loader.js swaps in the live nav). Edit here, then run scripts/inject_static_nav.py. -->
+  <header class="snav" style="border-bottom:1px solid var(--border);background:var(--surface)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <div style="max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem">
+      <a href="/" aria-label="AGSIST Home" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;color:var(--text)">AGSIST</a>
+      <nav aria-label="AGSIST main navigation" style="font-family:'JetBrains Mono',monospace;font-size:0.775rem;line-height:2;color:var(--text-muted)">
+        <b>Prices:</b> Near you: <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · Futures: <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/ag-stocks">Ag stocks</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · Reports: <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a><br>
+        <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a> · <a href="/prf">PRF</a><br>
+        <b>Field:</b> Weather: <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-print">Rain Print</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · Crop: <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · Harvest and bins: <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a><br>
+        <b>Money &amp; Land:</b> Land: <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · Programs: <a href="/arc-plc">ARC or PLC</a> · <a href="/farm-bill">Farm bill</a> · Selling: <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+        <b>Daily:</b> <a href="/daily">Today&rsquo;s briefing</a> · <a href="/daily#past">Past briefings</a><br>
+        <b>My place:</b> <a href="/fast-facts">Everything near me</a><br>
+        <b>More:</b> <a href="/about">About</a> · <a href="/sponsor">Advertise with AGSIST</a> · <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<!-- /static-nav:header -->
+</div>
+<main class="ig-wrap" id="main">
+  <p class="ig-sub dr-crumb" style="margin-top:14px"><a href="/infographic/" style="color:var(--text-muted)">Friday Chart</a> <span>&middot; Infographic of the Week</span> &rsaquo; <b style="color:var(--text)">Dec 4, 2026</b></p>
+  <div class="dr-po dr-po-top"><span>AGSIST Friday Chart</span><span>Dec 4, 2026</span></div>
+  <h1>A 500 to 599 lb steer brought $335 more than a heifer</h1>
+  <div class="ig-big"><b>$335</b><span>more a head for a 500 to 599 lb steer than a heifer, U.S. auction barns, week of Nov 23 to 29, 2026</span></div>
+  <p class="dr-lede">What a feeder steer and a feeder heifer brought at U.S. auction barns, by 50 lb weight class. Steers brought more a hundredweight than heifers in every class with enough sales on both sides. Left out for too few sales: 300 to 349 lb, 900 to 949 lb, 950 to 999 lb.</p>
+  <img class="dr-pic" src="/infographic/pic/2026-12-04.png?v=22dea32c" width="1080" height="1350" alt="A 500 to 599 lb steer brought $335 more than a heifer. $335 more a head for a 500 to 599 lb steer than a heifer, U.S. auction barns, week of Nov 23 to 29, 2026. 500 to 599 lb: steers $433.09 a cwt (4,592 hd, 29 barns), heifers $376.64 a cwt (3,272 hd, 29 barns). By class, 350 to 399 lb steers $517.11, heifers $452.55; 400 to 449 lb steers $497.81, heifers $426.27; 450 to 499 lb steers $476.25, heifers $408.60; 500 to 549 lb steers $451.11, heifers $384.15; 550 to 599 lb steers $420.49, heifers $369.12; 600 to 649 lb steers $402.86, heifers $347.91; 650 to 699 lb steers $376.93, heifers $335.68; 700 to 749 lb steers $350.99, heifers $333.13; 750 to 799 lb steers $339.66, heifers $324.08; 800 to 849 lb steers $328.45, heifers $314.14; 850 to 899 lb steers $329.23, heifers $297.47. Source: USDA AMS Market News auction reports, week of Nov 23 to 29, 2026. Late reports can still land until Dec 9.">
+  <div class="dr-tools" id="dr-tools">
+    <a class="ig-main" href="/infographic/pic/2026-12-04.png?v=22dea32c" download="agsist-friday-chart-2026-12-04.png">Save the phone picture</a>
+    <button type="button" id="dr-print">Print the one-page sheet</button>
+  </div>
+  <div class="dr-cols">
+    <div class="dr-a">
+      <h2>The facts</h2>
+      <ul class="ig-facts"><li>Steers 500 to 599 lb averaged $433.09 a cwt and heifers $376.64, a gap of $56.45 a cwt.</li><li>That is 4,592 steers at 29 barns, averaging 554 lb, and 3,272 heifers at 29 barns, averaging 548 lb.</li><li>The gap was widest at 400 to 449 lb: $71.54 a cwt, on 630 steers at 25 barns and 723 heifers at 25 barns.</li></ul>
+      <p class="ig-sub dr-src">Source: USDA AMS Market News auction reports, week of Nov 23 to 29, 2026. Late reports can still land until Dec 9.</p>
+    </div>
+  </div>
+  <div class="dr-po"><figure class="dr-fig"><p class="dr-key"><span><svg class="dr-sw" viewBox="0 0 14 14" aria-hidden="true"><rect class="sh-s" x=".5" y=".5" width="13" height="13"/></svg>Steers</span> <span><svg class="dr-sw" viewBox="0 0 14 14" aria-hidden="true"><rect class="sh-h" x=".5" y=".5" width="13" height="13"/></svg>Heifers</span></p><svg class="dr-svg" viewBox="0 0 720 399" role="img" aria-label="Steer and heifer prices by 50 lb weight class, $ a cwt. 350 to 399 lb: steers $517.11 (361 hd, 21 barns), heifers $452.55 (365 hd, 25 barns); 400 to 449 lb: steers $497.81 (630 hd, 25 barns), heifers $426.27 (723 hd, 25 barns); 450 to 499 lb: steers $476.25 (1,080 hd, 25 barns), heifers $408.60 (1,183 hd, 26 barns); 500 to 549 lb: steers $451.11 (1,988 hd, 27 barns), heifers $384.15 (1,707 hd, 29 barns); 550 to 599 lb: steers $420.49 (2,604 hd, 25 barns), heifers $369.12 (1,565 hd, 25 barns); 600 to 649 lb: steers $402.86 (2,822 hd, 26 barns), heifers $347.91 (1,223 hd, 27 barns); 650 to 699 lb: steers $376.93 (2,720 hd, 25 barns), heifers $335.68 (1,008 hd, 26 barns); 700 to 749 lb: steers $350.99 (1,830 hd, 24 barns), heifers $333.13 (1,017 hd, 20 barns); 750 to 799 lb: steers $339.66 (1,395 hd, 23 barns), heifers $324.08 (1,316 hd, 19 barns); 800 to 849 lb: steers $328.45 (1,493 hd, 19 barns), heifers $314.14 (983 hd, 15 barns); 850 to 899 lb: steers $329.23 (1,833 hd, 15 barns), heifers $297.47 (586 hd, 13 barns)"><text class="dr-k" x="582" y="12" text-anchor="end">$ a cwt</text><text class="dr-k" x="720" y="12" text-anchor="end">Head, barns</text><text class="dr-s" x="0" y="37.0">350 lb</text><rect class="dr-trk" x="70" y="22.0" width="434" height="11"/><rect class="sh-s" x="70" y="22.0" width="408.0" height="11"/><text class="dr-v sh-v" x="582" y="32.0" text-anchor="end">$517.11</text><text class="dr-v dr-m sh-v" x="720" y="32.0" text-anchor="end">361 hd, 21 barns</text><rect class="dr-trk" x="70" y="34.0" width="434" height="11"/><rect class="sh-h" x="70" y="34.0" width="357.1" height="11"/><text class="dr-v sh-v" x="582" y="44.0" text-anchor="end">$452.55</text><text class="dr-v dr-m sh-v" x="720" y="44.0" text-anchor="end">365 hd, 25 barns</text><text class="dr-s" x="0" y="70.0">400 lb</text><rect class="dr-trk" x="70" y="55.0" width="434" height="11"/><rect class="sh-s" x="70" y="55.0" width="392.8" height="11"/><text class="dr-v sh-v" x="582" y="65.0" text-anchor="end">$497.81</text><text class="dr-v dr-m sh-v" x="720" y="65.0" text-anchor="end">630 hd, 25 barns</text><rect class="dr-trk" x="70" y="67.0" width="434" height="11"/><rect class="sh-h" x="70" y="67.0" width="336.4" height="11"/><text class="dr-v sh-v" x="582" y="77.0" text-anchor="end">$426.27</text><text class="dr-v dr-m sh-v" x="720" y="77.0" text-anchor="end">723 hd, 25 barns</text><text class="dr-s" x="0" y="103.0">450 lb</text><rect class="dr-trk" x="70" y="88.0" width="434" height="11"/><rect class="sh-s" x="70" y="88.0" width="375.8" height="11"/><text class="dr-v sh-v" x="582" y="98.0" text-anchor="end">$476.25</text><text class="dr-v dr-m sh-v" x="720" y="98.0" text-anchor="end">1,080 hd, 25 barns</text><rect class="dr-trk" x="70" y="100.0" width="434" height="11"/><rect class="sh-h" x="70" y="100.0" width="322.4" height="11"/><text class="dr-v sh-v" x="582" y="110.0" text-anchor="end">$408.60</text><text class="dr-v dr-m sh-v" x="720" y="110.0" text-anchor="end">1,183 hd, 26 barns</text><text class="dr-s dr-on" x="0" y="136.0">500 lb</text><rect class="dr-trk" x="70" y="121.0" width="434" height="11"/><rect class="sh-s" x="70" y="121.0" width="356.0" height="11"/><text class="dr-v sh-v" x="582" y="131.0" text-anchor="end">$451.11</text><text class="dr-v dr-m sh-v" x="720" y="131.0" text-anchor="end">1,988 hd, 27 barns</text><rect class="dr-trk" x="70" y="133.0" width="434" height="11"/><rect class="sh-h" x="70" y="133.0" width="303.1" height="11"/><text class="dr-v sh-v" x="582" y="143.0" text-anchor="end">$384.15</text><text class="dr-v dr-m sh-v" x="720" y="143.0" text-anchor="end">1,707 hd, 29 barns</text><text class="dr-s dr-on" x="0" y="169.0">550 lb</text><rect class="dr-trk" x="70" y="154.0" width="434" height="11"/><rect class="sh-s" x="70" y="154.0" width="331.8" height="11"/><text class="dr-v sh-v" x="582" y="164.0" text-anchor="end">$420.49</text><text class="dr-v dr-m sh-v" x="720" y="164.0" text-anchor="end">2,604 hd, 25 barns</text><rect class="dr-trk" x="70" y="166.0" width="434" height="11"/><rect class="sh-h" x="70" y="166.0" width="291.3" height="11"/><text class="dr-v sh-v" x="582" y="176.0" text-anchor="end">$369.12</text><text class="dr-v dr-m sh-v" x="720" y="176.0" text-anchor="end">1,565 hd, 25 barns</text><text class="dr-s" x="0" y="202.0">600 lb</text><rect class="dr-trk" x="70" y="187.0" width="434" height="11"/><rect class="sh-s" x="70" y="187.0" width="317.9" height="11"/><text class="dr-v sh-v" x="582" y="197.0" text-anchor="end">$402.86</text><text class="dr-v dr-m sh-v" x="720" y="197.0" text-anchor="end">2,822 hd, 26 barns</text><rect class="dr-trk" x="70" y="199.0" width="434" height="11"/><rect class="sh-h" x="70" y="199.0" width="274.5" height="11"/><text class="dr-v sh-v" x="582" y="209.0" text-anchor="end">$347.91</text><text class="dr-v dr-m sh-v" x="720" y="209.0" text-anchor="end">1,223 hd, 27 barns</text><text class="dr-s" x="0" y="235.0">650 lb</text><rect class="dr-trk" x="70" y="220.0" width="434" height="11"/><rect class="sh-s" x="70" y="220.0" width="297.4" height="11"/><text class="dr-v sh-v" x="582" y="230.0" text-anchor="end">$376.93</text><text class="dr-v dr-m sh-v" x="720" y="230.0" text-anchor="end">2,720 hd, 25 barns</text><rect class="dr-trk" x="70" y="232.0" width="434" height="11"/><rect class="sh-h" x="70" y="232.0" width="264.9" height="11"/><text class="dr-v sh-v" x="582" y="242.0" text-anchor="end">$335.68</text><text class="dr-v dr-m sh-v" x="720" y="242.0" text-anchor="end">1,008 hd, 26 barns</text><text class="dr-s" x="0" y="268.0">700 lb</text><rect class="dr-trk" x="70" y="253.0" width="434" height="11"/><rect class="sh-s" x="70" y="253.0" width="277.0" height="11"/><text class="dr-v sh-v" x="582" y="263.0" text-anchor="end">$350.99</text><text class="dr-v dr-m sh-v" x="720" y="263.0" text-anchor="end">1,830 hd, 24 barns</text><rect class="dr-trk" x="70" y="265.0" width="434" height="11"/><rect class="sh-h" x="70" y="265.0" width="262.9" height="11"/><text class="dr-v sh-v" x="582" y="275.0" text-anchor="end">$333.13</text><text class="dr-v dr-m sh-v" x="720" y="275.0" text-anchor="end">1,017 hd, 20 barns</text><text class="dr-s" x="0" y="301.0">750 lb</text><rect class="dr-trk" x="70" y="286.0" width="434" height="11"/><rect class="sh-s" x="70" y="286.0" width="268.0" height="11"/><text class="dr-v sh-v" x="582" y="296.0" text-anchor="end">$339.66</text><text class="dr-v dr-m sh-v" x="720" y="296.0" text-anchor="end">1,395 hd, 23 barns</text><rect class="dr-trk" x="70" y="298.0" width="434" height="11"/><rect class="sh-h" x="70" y="298.0" width="255.7" height="11"/><text class="dr-v sh-v" x="582" y="308.0" text-anchor="end">$324.08</text><text class="dr-v dr-m sh-v" x="720" y="308.0" text-anchor="end">1,316 hd, 19 barns</text><text class="dr-s" x="0" y="334.0">800 lb</text><rect class="dr-trk" x="70" y="319.0" width="434" height="11"/><rect class="sh-s" x="70" y="319.0" width="259.2" height="11"/><text class="dr-v sh-v" x="582" y="329.0" text-anchor="end">$328.45</text><text class="dr-v dr-m sh-v" x="720" y="329.0" text-anchor="end">1,493 hd, 19 barns</text><rect class="dr-trk" x="70" y="331.0" width="434" height="11"/><rect class="sh-h" x="70" y="331.0" width="247.9" height="11"/><text class="dr-v sh-v" x="582" y="341.0" text-anchor="end">$314.14</text><text class="dr-v dr-m sh-v" x="720" y="341.0" text-anchor="end">983 hd, 15 barns</text><text class="dr-s" x="0" y="367.0">850 lb</text><rect class="dr-trk" x="70" y="352.0" width="434" height="11"/><rect class="sh-s" x="70" y="352.0" width="259.8" height="11"/><text class="dr-v sh-v" x="582" y="362.0" text-anchor="end">$329.23</text><text class="dr-v dr-m sh-v" x="720" y="362.0" text-anchor="end">1,833 hd, 15 barns</text><rect class="dr-trk" x="70" y="364.0" width="434" height="11"/><rect class="sh-h" x="70" y="364.0" width="234.7" height="11"/><text class="dr-v sh-v" x="582" y="374.0" text-anchor="end">$297.47</text><text class="dr-v dr-m sh-v" x="720" y="374.0" text-anchor="end">586 hd, 13 barns</text><text class="dr-l dr-m" x="70.0" y="391.0" text-anchor="start">$0</text><text class="dr-l dr-m" x="148.9" y="391.0" text-anchor="middle">$100</text><text class="dr-l dr-m" x="227.8" y="391.0" text-anchor="middle">$200</text><text class="dr-l dr-m" x="306.7" y="391.0" text-anchor="middle">$300</text><text class="dr-l dr-m" x="385.6" y="391.0" text-anchor="middle">$400</text><text class="dr-l dr-m" x="464.5" y="391.0" text-anchor="middle">$500</text></svg></figure></div>
+  <div class="dr-b">
+    <h2>Steer and heifer prices by 50 lb weight class, $ a cwt</h2><p class="dr-cap">Dollars a hundredweight, U.S. auction barns, week of Nov 23 to 29, 2026. Left out for too few sales: 300 to 349 lb, 900 to 949 lb, 950 to 999 lb.</p><div class="ig-scroll"><table class="ig-t dr-t sh-t"><thead><tr><th>Class</th><th class="n">Steers</th><th class="n">Head</th><th class="n">Barns</th><th class="n">Heifers</th><th class="n">Head</th><th class="n">Barns</th><th class="n">Gap</th></tr></thead><tbody><tr><td>350 to 399 lb</td><td class="n">$517.11</td><td class="n">361</td><td class="n">21</td><td class="n">$452.55</td><td class="n">365</td><td class="n">25</td><td class="n">$64.56</td></tr><tr><td>400 to 449 lb</td><td class="n">$497.81</td><td class="n">630</td><td class="n">25</td><td class="n">$426.27</td><td class="n">723</td><td class="n">25</td><td class="n">$71.54</td></tr><tr><td>450 to 499 lb</td><td class="n">$476.25</td><td class="n">1,080</td><td class="n">25</td><td class="n">$408.60</td><td class="n">1,183</td><td class="n">26</td><td class="n">$67.65</td></tr><tr class="hi"><td>500 to 549 lb</td><td class="n">$451.11</td><td class="n">1,988</td><td class="n">27</td><td class="n">$384.15</td><td class="n">1,707</td><td class="n">29</td><td class="n">$66.96</td></tr><tr class="hi"><td>550 to 599 lb</td><td class="n">$420.49</td><td class="n">2,604</td><td class="n">25</td><td class="n">$369.12</td><td class="n">1,565</td><td class="n">25</td><td class="n">$51.37</td></tr><tr><td>600 to 649 lb</td><td class="n">$402.86</td><td class="n">2,822</td><td class="n">26</td><td class="n">$347.91</td><td class="n">1,223</td><td class="n">27</td><td class="n">$54.95</td></tr><tr><td>650 to 699 lb</td><td class="n">$376.93</td><td class="n">2,720</td><td class="n">25</td><td class="n">$335.68</td><td class="n">1,008</td><td class="n">26</td><td class="n">$41.25</td></tr><tr><td>700 to 749 lb</td><td class="n">$350.99</td><td class="n">1,830</td><td class="n">24</td><td class="n">$333.13</td><td class="n">1,017</td><td class="n">20</td><td class="n">$17.86</td></tr><tr><td>750 to 799 lb</td><td class="n">$339.66</td><td class="n">1,395</td><td class="n">23</td><td class="n">$324.08</td><td class="n">1,316</td><td class="n">19</td><td class="n">$15.58</td></tr><tr><td>800 to 849 lb</td><td class="n">$328.45</td><td class="n">1,493</td><td class="n">19</td><td class="n">$314.14</td><td class="n">983</td><td class="n">15</td><td class="n">$14.31</td></tr><tr><td>850 to 899 lb</td><td class="n">$329.23</td><td class="n">1,833</td><td class="n">15</td><td class="n">$297.47</td><td class="n">586</td><td class="n">13</td><td class="n">$31.76</td></tr></tbody></table></div>
+  </div>
+  <div class="dr-po dr-po-foot">Source: USDA AMS Market News auction reports, week of Nov 23 to 29, 2026. Late reports can still land until Dec 9.<br><b>agsist.com/infographic/2026-12-04</b></div>
+  <details><summary>Sources and terms</summary><ul><li>USDA AMS Market News auction reports: week of Nov 23 to 29, 2026 (Monday to Sunday sale dates), single-barn feeder cattle reports, Medium and Large 1 and 1-2. Late reports can still land until Dec 9.</li></ul><p>Prices are USDA's, averaged over the pounds sold in each class: dollars a hundredweight (cwt, 100 lb). A head's dollars are at the cattle's own average weight. A class or sex with too few sales is left out, never filled in. Facts from the source and plain arithmetic on it, not advice.</p></details>
+  <p class="ig-links ig-sub">Related: <a href="/feeder-cattle-weight-slide">Feeder cattle weight slide</a> &middot; <a href="/infographic/">Every Friday Chart</a></p>
+  <div class="dr-recent"><h2>Recent Friday Charts</h2><ul class="ig-list"><li><a href="/infographic/2026-11-27">63.4% of Arkansas is in exceptional drought</a><time datetime="2026-11-27">Nov 27, 2026</time></li><li><a href="/infographic/2026-11-20">Corn funds&#x27; net position fell 9 weeks in a row</a><time datetime="2026-11-20">Nov 20, 2026</time></li></ul></div>
+</main>
+<div id="site-footer">
+<!-- static-nav:footer -->
+  <!-- Static footer for crawlers and no-JS (loader.js swaps in the live footer). Edit here, then run scripts/inject_static_nav.py. -->
+  <nav class="snav" aria-label="AGSIST site links" style="max-width:1100px;margin:0 auto;padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:2.1;color:var(--text-muted);text-align:center;border-top:1px solid var(--border)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <b>Daily:</b> <a href="/daily">Today&rsquo;s briefing</a> · <a href="/daily#past">Past briefings</a> · <a href="/rain-print">Rain Print: your farm’s year of rain, framed</a><br>
+    <b>Prices:</b> <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a> · <a href="/usda-quick-stats">USDA crop data by state</a><br>
+    <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a> · <a href="/prf">PRF</a><br>
+    <b>Field:</b> <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a> · <a href="/fast-facts">Fast Facts</a><br>
+    <b>Money &amp; Land:</b> <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · <a href="/arc-plc">ARC or PLC</a> · <a href="/farm-bill">Farm bill</a> · <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+    <b>Work with us:</b> <a href="/sponsor">Advertise</a> · <a href="/rain-print-business">Rain Print for business</a> · <a href="/prf-sponsor">PRF sponsor</a> · <a href="/list-your-elevator">List your elevator, free</a><br>
+    <b>About:</b> <a href="/about">About</a> · <a href="/editorial-standards">Editorial standards</a> · <a href="/contact">Contact</a> · <a href="/changelog">What&rsquo;s new</a><br>
+    <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a> · <a href="/terms">Terms</a>
+  </nav>
+<!-- /static-nav:footer -->
+</div>
+<script>(function(){var b=document.getElementById('dr-print');if(b)b.addEventListener('click',function(){window.print();});})();</script>
+<script src="/components/loader.js?v=31" defer></script>
+</body>
+</html>
