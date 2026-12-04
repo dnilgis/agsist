@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-04-barn-pages",
+   "date": "2026-12-04",
+   "title": "A page for every sale barn",
+   "line": "New: each USDA-reported sale barn has its own page with its latest sale by 50 lb class, head beside every price, and its recent sales.",
+   "link": "/cattle-auction-prices"
+  },
+  {
    "id": "2026-12-04-bid-reports",
    "date": "2026-12-04",
    "title": "Report a bid you were offered",
