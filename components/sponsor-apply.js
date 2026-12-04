@@ -6,10 +6,11 @@
  *   numbers                     data/sponsor-spots.json (proof.states: each state's own engaged visits, GA4's own window, updated each day)
  *   sitewide taken              data/sponsor.json (the sitewide sponsor, active)
  *   states taken                data/geo-sponsors.json (a live entry for that state)
+ *   cattle taken                data/cattle-sponsor.json (a live entry: one business on every cattle page, $29 a month, Dec 3, 2026)
  *
  * The form ("Book this spot") goes to the subs worker (/sponsor-apply), which stores
  * tier page|daily: the Sitewide Sponsor travels as tier "daily", a State Sponsor as tier "page"
- * with the slot state-<xx> (scripts/sponsor_apply.py card_tier reads both back). Nothing
+ * with the slot state-<xx>, and the Cattle Sponsor as tier "page" with the slot "cattle" (scripts/sponsor_apply.py card_tier reads all back). Nothing
  * is published from here: the applicant confirms by email, every ad is checked by hand, and it
  * goes live the day the check or wire arrives (live on receipt). If the worker cannot take it, the form offers the same
  * details as an email instead of losing them.
@@ -32,7 +33,7 @@
     var kv = p.split(':');
     return { code: kv[1], slug: kv[0], name: kv[0].split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ') };
   }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
-  var S = { card: null, spots: null, swTaken: false, taken: {} };
+  var S = { card: null, spots: null, swTaken: false, ctTaken: false, taken: {} };
   var preview = /[?&]sponsor-preview=1(?:&|$)/.test(location.search);
   /* ?ref=<slug> from an outreach link (lower case letters, digits and dashes, at most 40; anything else is
      ignored, nothing is stored): it rides on every email link's subject and in the form's note. */
@@ -53,6 +54,7 @@
   function months() { return (S.card && S.card.year_months) || 10; }
   function n(x) { return Number(x).toLocaleString('en-US'); }
   function byCode(c) { return STATES.filter(function (s) { return s.code === c; })[0]; }
+  function topic(id) { return S.card && (S.card.topics || []).filter(function (t) { return t.id === id; })[0]; }
   function statePrice(c) { var t = tier('state'); return t ? ((t.price_by_state && t.price_by_state[c]) || t.price_month) : 0; }
   function soon(c) { var t = tier('state'); return !!(t && (t.opens_soon || []).indexOf(c) >= 0); }
   function stateOpen(c) { return !!c && !soon(c) && !S.taken[c]; }
@@ -95,7 +97,9 @@
     box.hidden = !open;
     if (st) {
       st.hidden = open;
-      st.innerHTML = open ? '' : spot === 'sitewide'
+      st.innerHTML = open ? '' : spot === 'cattle'
+        ? 'Taken right now. <a href="mailto:sig@agsist.com?subject=AGSIST%20cattle%20spot">Ask to be next.</a>'
+        : spot === 'sitewide'
         ? 'Taken right now. <a href="mailto:sig@agsist.com?subject=AGSIST%20sitewide%20spot">Ask to be next.</a>'
         : (c && soon(c) ? 'This state opens soon.' : 'Taken right now.') + ' <a href="mailto:sig@agsist.com?subject=AGSIST%20state%20spot">Ask to be next.</a>';
       refMail(st);
@@ -119,13 +123,18 @@
     var t = (form.querySelector('input[name=tier]:checked') || {}).value;
     $('spa-state-row').hidden = t !== 'state';
     var l2 = $('spa-line2-row');
-    if (l2) l2.hidden = t !== 'state';
+    if (l2) l2.hidden = t !== 'state' && t !== 'cattle';
   }
 
-  /* what is sold right now, read fresh (no cache) at the moment of sending: {sw: bool, taken: {XX: true}} or null */
+  /* the cattle spot is sold: a switched-on entry that has not ended (a start day ahead still counts, like a state) */
+  function cattleSold(d, day) {
+    return !!(d && (d.sponsors || []).some(function (e) { return e && e.active === true && !(e.end && e.end < day); }));
+  }
+
+  /* what is sold right now, read fresh (no cache) at the moment of sending: {sw: bool, ct: bool, taken: {XX: true}} or null */
   function fresh() {
-    return Promise.all([get('/data/sponsor.json?_=' + Date.now()), get('/data/geo-sponsors.json?_=' + Date.now())]).then(function (r) {
-      if (!r[0] || !r[1]) return null;
+    return Promise.all([get('/data/sponsor.json?_=' + Date.now()), get('/data/geo-sponsors.json?_=' + Date.now()), get('/data/cattle-sponsor.json?_=' + Date.now())]).then(function (r) {
+      if (!r[0] || !r[1] || !r[2]) return null;
       var day = today(), taken = {};
       (r[1].sponsors || []).forEach(function (e) {
         if (!e || e.active !== true || !Array.isArray(e.states)) return;
@@ -133,15 +142,16 @@
         e.states.forEach(function (c) { taken[c] = true; });
       });
       var sp = r[0];
-      return { sw: !!(sp && sp.active === true && !sp.is_house_ad && sp.advertiser && !(sp.end && sp.end < day)), taken: taken };
+      return { sw: !!(sp && sp.active === true && !sp.is_house_ad && sp.advertiser && !(sp.end && sp.end < day)), ct: cattleSold(r[2], day), taken: taken };
     });
   }
 
-  Promise.all([get('/data/rate-card.json'), get('/data/sponsor-spots.json'), get('/data/sponsor.json'), get('/data/geo-sponsors.json')]).then(function (r) {
+  Promise.all([get('/data/rate-card.json'), get('/data/sponsor-spots.json'), get('/data/sponsor.json'), get('/data/geo-sponsors.json'), get('/data/cattle-sponsor.json')]).then(function (r) {
     S.card = r[0]; S.spots = r[1];
     var sp = r[2];
     S.swTaken = preview || !!(sp && sp.active === true && !sp.is_house_ad && sp.advertiser);
     var day = today();
+    S.ctTaken = cattleSold(r[4], day);
     ((r[3] && r[3].sponsors) || []).forEach(function (e) {
       if (!e || e.active !== true || !Array.isArray(e.states)) return;
       if (e.start && e.start > day) return;
@@ -159,11 +169,14 @@
     var first = $('spa-state').querySelector('option:not([disabled])');
     if (first) $('spa-state').value = first.value;
     setButtons('sitewide', !S.swTaken, '');
+    setButtons('cattle', !S.ctTaken, '');
     syncState();
     var t = q.get('tier');
     if (t === 'sitewide' || t === 'daily') pick('sitewide');
+    else if (t === 'cattle' && !S.ctTaken) pick('cattle');
     else pick('state', byCode(want) ? want : '');
     if (S.swTaken) { var sr = form.querySelector('input[name=tier][value="sitewide"]'); if (sr) { sr.disabled = true; if (sr.checked) pick('state'); } }
+    if (S.ctTaken) { var cr = form.querySelector('input[name=tier][value="cattle"]'); if (cr) { cr.disabled = true; if (cr.checked) pick('state'); } }
   });
 
   $('sp-state').addEventListener('change', syncState);
@@ -193,15 +206,16 @@
     var s = byCode(c);
     /* check or bank wire only (Nov 13, 2026): the one choice is how often we invoice */
     var pay = (form.querySelector('input[name=pay]:checked') || {}).value === 'year' ? 'yearly invoice, check or bank wire' : 'monthly invoice, check or bank wire';
-    var line2 = t === 'state' && $('spa-line2') ? val('spa-line2').replace(/\s+/g, ' ').slice(0, 160) : '';
-    var p = { tier: t === 'sitewide' ? 'daily' : 'page', slot: t === 'state' && s ? 'state-' + s.code.toLowerCase() : '',
+    var line2 = (t === 'state' || t === 'cattle') && $('spa-line2') ? val('spa-line2').replace(/\s+/g, ' ').slice(0, 160) : '';
+    var p = { tier: t === 'sitewide' ? 'daily' : 'page', slot: t === 'cattle' ? 'cattle' : t === 'state' && s ? 'state-' + s.code.toLowerCase() : '',
       company: val('spa-company'), url: val('spa-url'), headline: val('spa-headline'),
       body: 'How I pay: ' + pay + (REF ? '. Ref: ' + REF : '') + (line2 ? ' Card line: ' + line2 : ''),
       contact: val('spa-contact'), phone: val('spa-phone'), email: val('spa-email'), logo: '',
       terms: $('spa-terms').checked, _gotcha: (form.querySelector('[name=_gotcha]') || {}).value || '', pay: pay };
     var miss = [];
-    if (t !== 'sitewide' && t !== 'state') miss.push('a spot');
+    if (t !== 'sitewide' && t !== 'state' && t !== 'cattle') miss.push('a spot');
     if (t === 'sitewide' && S.swTaken) miss.push('a spot that is open');
+    if (t === 'cattle' && S.ctTaken) miss.push('a spot that is open');
     if (t === 'state' && !stateOpen(c)) miss.push('an open state');
     if (p.company.length < 2) miss.push('your business name');
     if (!p.contact) miss.push('your name');
@@ -211,19 +225,19 @@
     if (!p.terms) miss.push('a tick in the box');
     if (miss.length) { msg('Almost there. Please add ' + miss.join(', ') + '.', true); return; }
     if (preview) { msg('Preview: nothing was sent.'); return; }
-    var what = t === 'sitewide' ? 'Sitewide Sponsor' : 'State Sponsor, ' + (s ? s.name : '');
+    var what = t === 'sitewide' ? 'Sitewide Sponsor' : t === 'cattle' ? 'Cattle Sponsor' : 'State Sponsor, ' + (s ? s.name : '');
     var go = $('spa-go');
     go.disabled = true; msg('Sending...');
     var body = {}; for (var k in p) if (k !== 'pay') body[k] = p[k];
     fresh().then(function (now) {
       /* sold since this page loaded: say so now and send nothing (a null answer, the data not readable, sends: the job checks again) */
-      if (now && ((t === 'sitewide' && now.sw) || (t === 'state' && now.taken[c]))) {
-        if (t === 'sitewide') S.swTaken = true; else S.taken[c] = true;
+      if (now && ((t === 'sitewide' && now.sw) || (t === 'cattle' && now.ct) || (t === 'state' && now.taken[c]))) {
+        if (t === 'sitewide') S.swTaken = true; else if (t === 'cattle') S.ctTaken = true; else S.taken[c] = true;
         go.disabled = false;
         fillSelect($('sp-state'), true); fillSelect($('spa-state'), false);
         var nx = $('spa-state').querySelector('option:not([disabled])'); if (nx) $('spa-state').value = nx.value;
-        if (t === 'sitewide') { setButtons('sitewide', false, ''); } else { syncState(); }
-        msg((t === 'sitewide' ? 'The sitewide spot' : (s ? s.name : 'That state')) + ' was taken while this page was open. Nothing was sent.', true);
+        if (t === 'sitewide') { setButtons('sitewide', false, ''); } else if (t === 'cattle') { setButtons('cattle', false, ''); } else { syncState(); }
+        msg((t === 'sitewide' ? 'The sitewide spot' : t === 'cattle' ? 'The cattle spot' : (s ? s.name : 'That state')) + ' was taken while this page was open. Nothing was sent.', true);
         return null;
       }
       return fetch(WORKER + '/sponsor-apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

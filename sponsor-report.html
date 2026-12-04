@@ -607,7 +607,7 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     var c = d.creative || null, ap = d.approval || null;
     var code = c && c.proof_code;
     var bill = d.billing || {};
-    var tiers = (d.rateCard && d.rateCard.tiers) || [];
+    var tiers = ((d.rateCard && d.rateCard.tiers) || []).concat((d.rateCard && d.rateCard.topics) || []);
     var tierId = bill.tier || (c && c.tier) || null;
     var tier = null;
     tiers.forEach(function (t) { if (t.id === tierId) tier = t; });
@@ -835,7 +835,7 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     h += '<div class="cp-hero-top"><span class="cp-agsist">AG<span>SIST</span></span><span class="cp-eyebrow">Campaign portal</span></div>';
     h += '<h1>' + esc(d.sponsor) + '</h1>';
     /* More than four states read as a count here; every one is named under Your area's readers. */
-    h += '<p class="cp-sub">' + (d.geo ? '<b>State-targeted sponsor</b> &middot; ' + ((d.regions || []).length > 4 ? d.regions.length + ' states' : esc(regionNames(d)))
+    h += '<p class="cp-sub">' + (d.cattle ? '<b>Cattle pages sponsor</b> &middot; one box on every cattle page' : d.geo ? '<b>State-targeted sponsor</b> &middot; ' + ((d.regions || []).length > 4 ? d.regions.length + ' states' : esc(regionNames(d)))
       : (s.tier ? '<b>' + esc(s.tier.name) + '</b> of the AGSIST Daily' : 'Sponsor of the AGSIST Daily')) + '</p>';
 
     /* ONE STATUS, IN A PILL, WITH ONE LINE AND THE NEXT THING TO DO. */
@@ -879,8 +879,8 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
   }
   function adNow(d, s) {
     if (!s.c || !window.AgsistAd) return '';
-    var tab = d.geo ? 'state-page' : 'homepage';
-    return '<div class="cp-adnow"><span class="cp-eyebrow">Your ad, as it ' + (d.demo ? 'would run' : 'runs') + (d.geo ? ' on pages about your states' : ' on the homepage') + '</span>' +
+    var tab = d.cattle ? 'cattle-page' : d.geo ? 'state-page' : 'homepage';
+    return '<div class="cp-adnow"><span class="cp-eyebrow">Your ad, as it ' + (d.demo ? 'would run' : 'runs') + (d.cattle ? ' on the cattle pages' : d.geo ? ' on pages about your states' : ' on the homepage') + '</span>' +
       '<div class="cp-frame">' + (d.geo ? '<div class="geo-spon">' : '') + window.AgsistAd.render(adFields(s), tab) + (d.geo ? '</div>' : '') + '</div></div>';
   }
 
@@ -1084,8 +1084,11 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     ['state-page', 'State pages', 'A page about California, Nevada or Texas: a county rain page, its PRF, ARC/PLC, Atlas, rent, yield, hail map or cash bid pages. Below the main answer, never above it.'],
     ['reader-state', 'Any page', 'Any other agsist.com page, for a reader whose visit is in one of your states. The same ad, in the same place.']
   ];
+  var CATTLE_TAB = ['cattle-page', 'Cattle pages', 'One box on every cattle page: sale barn prices, cattle futures, LRP and the feeder cattle weight slide. Between the answer and the questions, never inside a price table.'];
   function adSection(d, s) {
-    if (d.geo) {
+    if (d.cattle) {
+      TABS = [CATTLE_TAB.slice()];
+    } else if (d.geo) {
       TABS = GEO_TABS.map(function (t) { return t.slice(); });
       TABS.forEach(function (t) { t[2] = t[2].replace('California, Nevada or Texas', regionNames(d).replace(' and ', ' or ')); });
     }
@@ -1134,7 +1137,7 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
       (f.phone ? 'Or call ' + f.phone + '\n' : '') + (f.disclosure || '');
     function show(tab) {
       var html = '';
-      if (tab === 'homepage' || tab === 'daily_page' || tab === 'state-page' || tab === 'reader-state') html = window.AgsistAd ? window.AgsistAd.render(sp, tab) : '';
+      if (tab === 'homepage' || tab === 'daily_page' || tab === 'state-page' || tab === 'reader-state' || tab === 'cattle-page') html = window.AgsistAd ? window.AgsistAd.render(sp, tab) : '';
       else if (tab === 'archive') html = pv.archive || (window.AgsistAd ? window.AgsistAd.render(sp, 'archive') : '');
       else if (tab === 'email') html = pv.email_html ? '<div class="cp-mail"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tbody>' + pv.email_html + '</tbody></table></div>' : '<p class="cp-note">The email preview could not be built on the last run. The wording is exact in the fields below.</p>';
       else html = '<pre class="cp-pre">' + esc(txt) + '</pre>';
@@ -1180,12 +1183,13 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     archive: ['▤', 'The permanent archive', 'Every issue that carries your ad keeps it on its own dated page, agsist.com/daily/YYYY-MM-DD, after the day is over.'],
     daily_email: ['✉', 'The subscriber email', 'In the HTML email and its plain-text part, sent to every subscriber before the market opens.'],
     geo_pages: ['◎', 'Pages about your states', 'Every agsist.com page about one of your states: county rain pages, PRF, ARC/PLC, Farmland Atlas, cash rent, yield, hail map and cash bid pages. Shown to every reader of those pages.'],
+    cattle_pages: ['◎', 'The cattle pages', 'Sale barn prices, cattle futures, LRP and the feeder cattle weight slide. One box, labelled Sponsor, shown to every reader of those pages.'],
     geo_readers: ['⌖', 'Readers in your states', 'Any other agsist.com page, when the visit is in one of your states. We ask our own server once per visit, keep only the state for that visit, and store nothing.']
   };
   function whereSection(d, s) {
-    var list = (d.placements || ['homepage', 'daily_page', 'archive', 'daily_email']).filter(function (k) { return PLACES[k]; });
+    var list = (d.cattle ? ['cattle_pages'] : (d.placements || ['homepage', 'daily_page', 'archive', 'daily_email'])).filter(function (k) { return PLACES[k]; });
     var h = '';
-    if (d.geo) h += '<h3 class="cp-sub3">Your ad, by state</h3><div id="cp-rega-body">' + regAdsBody(d) + '</div>';
+    if (d.geo && !d.cattle) h += '<h3 class="cp-sub3">Your ad, by state</h3><div id="cp-rega-body">' + regAdsBody(d) + '</div>';
     else if (d.byPage && d.byPage.length && !d.withheld) {
       h += '<h3 class="cp-sub3">By page</h3><table class="cp-t"><thead><tr><th>Page</th><th style="text-align:right">Seen</th><th style="text-align:right">Clicks</th>' +
            '<th style="text-align:right">Rate</th></tr></thead><tbody>';
@@ -1203,9 +1207,10 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
       h += '<div class="cp-place"><div class="cp-place-t"><i aria-hidden="true">' + p[0] + '</i>' + esc(p[1]) + '</div><p>' + esc(p[2]) + '</p></div>';
     });
     h += '</div>';
-    if (d.geo) h += '<p class="cp-note">Never on Rain Print, gift or rain gauge pages, and never on a page that already carries a sold page sponsor.</p>';
+    if (d.cattle) h += '<p class="cp-note">One box, labelled Sponsor, never inside a price table.</p>';
+    else if (d.geo) h += '<p class="cp-note">Never on Rain Print, gift or rain gauge pages, and never on a page that already carries a sold page sponsor.</p>';
     else if (s.tier && s.tier.exclusive) h += '<p class="cp-note"><b>Exclusive.</b> ' + esc(s.tier.note || 'One sponsor per issue.') + '</p>';
-    var sum = d.geo ? 'Pages about ' + esc(regionNames(d)) + ', and readers there'
+    var sum = d.cattle ? 'The cattle pages' + (d.byPage && d.byPage.length && !d.withheld ? ' &middot; by page' : '') : d.geo ? 'Pages about ' + esc(regionNames(d)) + ', and readers there'
       : list.length + ' places, every issue' + (d.byPage && d.byPage.length && !d.withheld ? ' &middot; by page' : '');
     return fold('where', d.demo ? 'Where it would run' : 'Where it ran', sum, h);
   }
@@ -1454,12 +1459,12 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
 
   /* ───────────────────────────── links ───────────────────────────── */
   var LINK_NAMES = { homepage: 'Homepage', daily_page: '/daily page', archive: 'Archive pages', daily_email: 'Email', rss: 'RSS feed',
-    'state-page': 'Pages about your states', 'reader-state': 'Readers in your states' };
+    'state-page': 'Pages about your states', 'reader-state': 'Readers in your states', 'cattle-page': 'The cattle pages' };
   function linksSection(d, s) {
     var L = s.c && s.c.links; if (!L || !Object.keys(L).length) return '';
     var h = '<h3 class="cp-sub3" id="links">Tracking links</h3>' +
       '<div class="cp-card"><p class="cp-note" style="margin-top:0">Each place tags its clicks with its own <code>' + (d.geo ? 'utm_content' : 'utm_medium') + '</code>, so you can check every click we count in <b>your</b> analytics.</p><table class="cp-t cp-links"><tbody>';
-    ['homepage', 'daily_page', 'archive', 'daily_email', 'rss', 'state-page', 'reader-state'].forEach(function (k) {
+    ['homepage', 'daily_page', 'archive', 'daily_email', 'rss', 'state-page', 'reader-state', 'cattle-page'].forEach(function (k) {
       if (!L[k]) return;
       h += '<tr><td>' + esc(LINK_NAMES[k] || k) + '</td><td><code>' + esc(L[k]) + '</code></td><td class="n"><button class="cp-copy" type="button" data-copy="' +
            esc(L[k]) + '" aria-label="Copy the ' + esc(LINK_NAMES[k] || k) + ' link">Copy</button></td></tr>';
@@ -1477,8 +1482,8 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
       '<dt>Click rate</dt><dd>Clicks divided by times seen, not by page views, which would flatter it. It is compared only with your own run, never with a number we cannot source.</dd>' +
       '<dt>Readers</dt><dd>Google Analytics 4 counts browsers, not people: one person on a phone and a laptop is two readers, and cleared cookies count again.</dd>' +
       '<dt>Source and timing</dt><dd>Google Analytics 4, read once a day. Numbers end at yesterday, because GA4 keeps adjusting today for hours; a number never changes after you have seen it. Nothing is estimated.</dd>' +
-      (d.geo ? '<dt>State</dt><dd>GA4’s own region for the visit, where Google places the connection. The ad sends no state, and we keep none.</dd>' : '') +
-      (d.geo && !(AUD.a && AUD.a.servers) ? '<dt>Data-center towns</dt><dd>Towns whose “readers” average only seconds are servers, not people. They are taken out of every reader figure; the ones in your states are named under Your area’s readers.</dd>' : '') +
+      (d.geo && !d.cattle ? '<dt>State</dt><dd>GA4’s own region for the visit, where Google places the connection. The ad sends no state, and we keep none.</dd>' : '') +
+      (d.geo && !d.cattle && !(AUD.a && AUD.a.servers) ? '<dt>Data-center towns</dt><dd>Towns whose “readers” average only seconds are servers, not people. They are taken out of every reader figure; the ones in your states are named under Your area’s readers.</dd>' : '') +
       '<dt>Not counted</dt><dd>Our own “sponsor this slot” pitch, people asking to buy an ad, your visits to this page, and these previews.</dd>';
     if (d.totals && d.totals.legacyImpressions) {
       h += '<dt>Before the standard</dt><dd>' + num(d.totals.legacyImpressions) + ' impressions recorded on an older, looser rule are left out of the totals.</dd>';

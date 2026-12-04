@@ -1,0 +1,22 @@
+/* The Cattle Sponsor block (Dec 3, 2026; components/cattle-sponsor.js). Unsold: the quiet open ask, one or two lines.
+   Sold: the same plain Sponsor box as the PRF and page sponsors (the site's ad orange on the label, the rule and the link). */
+.cat-spon{display:block;margin:1.4rem 0;padding:.5rem .8rem;font-size:.8rem;line-height:1.55;color:var(--text-dim);background:var(--surface,transparent);border:1px solid var(--border);border-left:3px solid var(--ad-orange,#e8743a);border-radius:var(--r-md)}
+.cat-spon .cat-spon-tag{font-family:var(--font-body);font-size:.66rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ad-orange-ink,#a8380a);white-space:nowrap;margin-right:.4rem}
+html:not([data-theme="light"]) .cat-spon .cat-spon-tag{color:var(--ad-orange,#e8743a)}
+.cat-spon a[href]{display:inline-block;padding:.55rem 0;margin:-.55rem 0 -.55rem .3rem;color:var(--brand);font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.cat-spon--sold{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;padding:.75rem .9rem .75rem 1rem;font-size:.86rem;border-left-width:5px}
+.cat-spon--sold .cat-spon-tag{display:inline-flex;align-items:center;margin:0;font-size:.72rem;font-weight:800;border:1px solid rgba(var(--ad-orange-rgb,232,116,58),.6);border-radius:var(--r-pill);padding:.15rem .55rem}
+.cat-spon--sold .cat-spon-logo{height:28px;width:auto;max-width:110px;object-fit:contain}
+.cat-spon--sold .cat-spon-copy{flex:1 1 16rem;min-width:0}
+.cat-spon--sold .cat-spon-copy b{color:var(--text)}
+.cat-spon--sold .cat-spon-no{display:block;margin-top:.3rem;font-size:.8rem;color:var(--text-muted)}
+.cat-spon--sold .cat-spon-tel{white-space:nowrap}
+.cat-spon--sold a[href]{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 0 auto;padding:.4rem .95rem;white-space:normal;text-align:center;text-decoration:none;border:1px solid rgba(var(--ad-orange-rgb,232,116,58),.6);border-radius:var(--r-md);color:var(--ad-orange-ink,#a8380a)}
+html:not([data-theme="light"]) .cat-spon--sold a[href]{color:var(--ad-orange,#e8743a)}
+@media(max-width:600px){
+  .cat-spon{padding:.4rem .75rem}
+  .cat-spon .cat-spon-x{display:none}
+  .cat-spon--sold{padding:.65rem .75rem}
+  .cat-spon--sold a[href]{margin:0;width:100%}
+}
+@media print{.cat-spon{display:none!important}}
