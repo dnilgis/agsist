@@ -16,6 +16,8 @@
  *   moved back to an older week; a futures alert refuses a week mark). The confirm page's last line says so. Futures alerts answer as before.
  *   2. POST /subscribe (JSON or form) takes one more optional Daily choice, cattle, read like cw: the reader asked
  *   for the cash feeder cattle line in the Daily. Kept on sub:<email> only when true; not given = left as it was;
+ *   a NEW record with cattle:true and no reports field gets reports:false (the box offers the Daily and the cattle
+ *   line, never the report-day email; an existing record keeps its reports as stored);
  *   /list?format=json adds cattle:true to those rows, /count adds daily_cattle (a count), a /daily-elev save keeps it.
  *   3. The Daily's "Turn off the cattle line" link: /daily-cattle, signed like /daily-cw, ?k=<link id>&t=hmac16(id +
  *   "|ct") (old style ?e=&t= with the address + "|ct" also checks), through the front door (FD_ROUTES,
@@ -1644,7 +1646,9 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) {
   };
   const keepZip = zip || subZip(prev.zip);
   if (keepZip) rec.zip = keepZip;
-  rec.reports = reports !== null ? reports : prev.reports !== false;
+  // v5.77: a NEW reader from the cattle box (cattle:true, no reports field) is not put on the report-day email: the
+  // box offers the Daily and its cattle line, nothing else. An address already on the list keeps its own choice.
+  rec.reports = reports !== null ? reports : isNew && cattle === true ? false : prev.reports !== false;
   // v5.42: a second sign-up keeps the reader's saved elevators.
   if (subEl(prev.el).length) rec.el = subEl(prev.el);
   // v5.75: a town or county card's elevator goes on the record of a NEW reader only (no sub record yet). An address

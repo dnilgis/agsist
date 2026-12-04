@@ -5,7 +5,8 @@
  * week of data/weight-slide.json, only when that class passed the slide's gates. The box starts on what the page
  * shows (steers or heifers, the place, and on the calculator the weight in the open tab) and follows it until the
  * reader changes the box. The price box starts on this week's price for that class when the slide shows one.
- * "Also add" puts the weekly cattle line in the AGSIST Daily (POST /subscribe cattle:true); it is never pre-ticked.
+ * "Also add" puts the weekly cattle line in the AGSIST Daily (POST /subscribe cattle:true, no reports field, so a new
+ * reader is not put on the report-day email); it is never pre-ticked; unticked, nothing goes to /subscribe.
  * data-source is the source tag kept with the alert and the Daily signup. */
 (function () {
   'use strict';
@@ -135,7 +136,7 @@
           var ok = form.querySelector('.fa-ok'); try { ok.focus({ preventScroll: true }); } catch (x) { ok.focus(); }
         };
         if (!daily) return done('');
-        var body = { email: email, source: source, reports: true, cattle: true };
+        var body = { email: email, source: source, cattle: true };   // only what the box says: the Daily and its cattle line
         var z = window.AgsistSignup && window.AgsistSignup.zip ? String(window.AgsistSignup.zip() || '') : '';
         if (/^\d{5}$/.test(z)) body.zip = z;
         post('/subscribe', body).then(function (r2) {
