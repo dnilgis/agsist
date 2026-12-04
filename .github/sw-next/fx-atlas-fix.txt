@@ -1,0 +1,1 @@
+Farmland Atlas: the Land map and Next door lead with the recorded sale median at 5 or more sales, else the 2022 census value, county pages read only nearby bid squares (atlas-now.js?v=17, atlas-now.css?v=13, county-near-bid.js?v=6)

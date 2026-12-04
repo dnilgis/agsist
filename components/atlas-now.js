@@ -346,7 +346,7 @@ var DRS=['D0','D1','D2','D3','D4'];
 // the answer line under the title: the U.S. or the open state, for this map's question's headline map
 function answer(l){
   var A=NOW.ans&&NOW.ans[S.s||'US'], el=$('an-lede'); if(!A||!el) return;
-  var k=l&&A[l.key]?l.key:(l&&l.q?headOf(l.q):'drought'); if(!A[k]&&LAY[k]&&LAY[k].ans) k=LAY[k].ans; if(!A[k]) k='drought';
+  var k=l&&A[l.key]?l.key:(l&&l.q?headOf(l.q):'drought'); if(!A[k]) k='drought';
   if(A[k]) el.innerHTML=strong(A[k]);
   // the counties a state's line leaves out, named under the map (the line itself keeps its height)
   var g=$('an-gap'); if(g){ g.hidden=!A[k+'_gap']; g.innerHTML=A[k+'_gap']?strong(A[k+'_gap']):''; }
@@ -471,7 +471,7 @@ function thumbs(){
 }
 function headOf(q){ return NOW.questions.filter(function(x){return x.key===q;})[0].head; }
 // a question's answer for the view: the open state's own sentence (now.json ans, its headline map), else the U.S. one
-function qsay(q,gap){ var A=S.s&&NOW.ans&&NOW.ans[S.s], k=A&&headOf(q.key); if(k&&LAY[k]&&LAY[k].ans) k=LAY[k].ans; if(gap) return A?A[k+'_gap']:NOW.say[q.key+'_sub']; return A&&A[k]?A[k]:NOW.say[q.key]; }
+function qsay(q,gap){ var A=S.s&&NOW.ans&&NOW.ans[S.s], k=A&&headOf(q.key); if(gap) return A?A[k+'_gap']:NOW.say[q.key+'_sub']; return A&&A[k]?A[k]:NOW.say[q.key]; }
 function side(){
   var box=$('an-side'), h='';
   if(!S.q){
