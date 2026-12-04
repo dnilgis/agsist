@@ -61,7 +61,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44
   <section id="pending"><p class="empty">Reading...</p></section>
   <h2>Showing now</h2>
   <section id="live"><p class="empty">Reading...</p></section>
-  <details id="older-box"><summary>Rejected and expired (last 30 days)</summary><section id="older"></section></details>
+  <details id="older-box"><summary>Expired (kept 2 days after expiry; a rejected report is deleted)</summary><section id="older"></section></details>
 </main>
 <script>
 (function () {
@@ -174,7 +174,7 @@ details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44
       }
       var pend = j.rows.filter(function (r) { return r.status === 'pending' && !r.expired; });
       var live = j.rows.filter(function (r) { return r.status === 'approved' && !r.expired; });
-      var older = j.rows.filter(function (r) { return r.status === 'rejected' || r.expired; });
+      var older = j.rows.filter(function (r) { return r.expired; });
       $('state').textContent = pend.length + ' waiting, ' + live.length + ' showing now. Read ' + ct(Date.now()) + '.';
       fill('pending', pend, '<button type="button" data-act="approve">Approve</button><button type="button" class="no" data-act="reject">Reject</button>', 'Nothing waiting.');
       fill('live', live, '<button type="button" class="no" data-act="reject">Take it down</button>', 'No farmer report is showing.');

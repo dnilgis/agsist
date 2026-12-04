@@ -76,6 +76,9 @@ jobs:
       - name: Build pages from the network feed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # bids farmers reported (worker v5.76 GET /bid-reports/live, Bearer): approved and unexpired only; none when unreadable
+          LIST_URL: ${{ secrets.LIST_URL }}
+          LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
         run: python scripts/build_cash_bid_pages.py --print-new /tmp/new-urls.txt
 
       - name: Sponsor slot list

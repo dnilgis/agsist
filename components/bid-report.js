@@ -3,6 +3,7 @@
  * A town page carries one small button per elevator:
  *   <button type="button" class="brp-open" data-bid-report="<elevId or dir_id>" data-name="<elevator>"
  *     aria-expanded="false">Got a bid here? Report it</button>
+ * data-name is optional: without it the form names the card's heading or the list row's first words (cardName).
  * This script (loaded once, deferred) opens one shared form under the button pressed: crop, a cash price or a basis
  * with its futures month, delivery, the day it was offered (today or up to 2 days back, Central time) and an
  * optional ZIP. No name and no email. It posts through components/form-post.js (agsistFormPost, loaded here on the
@@ -129,13 +130,20 @@
     var b = owner; owner = null;
     try { b.focus(); } catch (e) {}
   }
+  /* The town pages leave data-name off (the name is already on the card): the card's heading, else the list row's
+     own first words, up to a colon. */
+  function cardName(btn) {
+    var sec = btn.closest && btn.closest('section'), li = btn.closest && btn.closest('li'), h = sec && sec.querySelector('h2');
+    if (li) { var n = li.firstChild; return n && n.nodeType === 3 ? String(n.nodeValue).split(':')[0].trim().slice(0, 120) : ''; }
+    return h ? String(h.textContent).trim().slice(0, 120) : '';
+  }
   function open(btn) {
     if (owner === btn) { close(); return; }
     if (owner) owner.setAttribute('aria-expanded', 'false');
     if (!form) form = build();
     owner = btn;
     form.reset();
-    form.querySelector('.brp-head').textContent = 'Report a bid you were offered at ' + (btn.getAttribute('data-name') || 'this elevator') + '.';
+    form.querySelector('.brp-head').textContent = 'Report a bid you were offered at ' + (btn.getAttribute('data-name') || cardName(btn) || 'this elevator') + '.';
     form.querySelector('.brp-send').disabled = false;
     fillContracts(); fillDays(); what(); out('');
     var at = btn.closest ? (btn.closest('p,div') || btn) : btn;
