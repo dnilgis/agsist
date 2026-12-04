@@ -1,1 +1,0 @@
-Farmland Atlas: the sales map key counts the same hatched counties the map draws (atlas-layers.js?v=7, atlas-now.js?v=16)
