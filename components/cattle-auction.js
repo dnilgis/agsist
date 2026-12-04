@@ -152,7 +152,7 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
@@ -177,6 +177,11 @@
     if (!v.ok) return '<p class="sb-src sb-vogno">Value of gain not shown: ' + esc(v.why) + '.</p>';
     return '<p class="sb-vog"><b>Value of gain ' + money(v.vog) + ' a lb</b> from ' + v.light.avg_wt + ' to ' + v.heavy.avg_wt + ' lb ' + sexWord() + ': ' +
       money(v.heavy.per_head, 0) + ' a head minus ' + money(v.light.per_head, 0) + ', over ' + v.lb + ' lb. <a href="#vog">Background or sell?</a></p>';
+  }
+  /* the barn's own page (/cattle-auction/<state>/<barn>: its sales by 50 lb class and its recent sales), named in the barn file */
+  function pageLink(b) {
+    return typeof b.page === 'string' && /^\/cattle-auction\/[a-z-]+\/[a-z0-9-]+$/.test(b.page)
+      ? '<p class="sb-page"><a href="' + esc(b.page) + '">' + esc(b.name) + ' sales and price history &rarr;</a></p>' : '';
   }
   function card(b, mi) {
     var s0 = b.sales[0], key = S.sex + '|' + S.grade;
@@ -204,7 +209,7 @@
       h += '</tbody></table></div>' + vogLine(valueOfGain(s0, key, today()));
     }
     h += '<p class="sb-src">' + (s0.noted_head ? s0.noted_head + ' head with a note on the report (value added, fleshy, unweaned and the like) are left out of the averages. ' : '') +
-      'Reported by USDA AMS, not the barn.</p></section>';
+      'Reported by USDA AMS, not the barn.</p>' + pageLink(b) + '</section>';
     return h;
   }
 

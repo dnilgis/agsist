@@ -1,4 +1,5 @@
-/* Cash feeder cattle price alert (Dec 4, 2026): one box on /feeder-cattle-weight-slide and /cattle-profit-calculator.
+/* Cash feeder cattle price alert (Dec 4, 2026): one box on /feeder-cattle-weight-slide and /cattle-profit-calculator,
+ * and on each sale barn page (/cattle-auction/<state>/..., data-page="barn" data-geo="st-<ST>": the box starts on the state).
  *   <div data-feeder-alert data-source="page:feeder-cattle-weight-slide" data-page="slide"></div>
  * It is the site's price alert, not a new list: POST /price-watch-subscribe (subs worker v5.77) with the symbol
  * fc-<s|h><class>-<place>, double opt-in, sent by scripts/send_price_watch.py at most once a week, for the newest
@@ -51,7 +52,7 @@
     var n = Math.floor(Math.random() * 1e6);
     el.className = (el.className ? el.className + ' ' : '') + 'fa';
     el.innerHTML = '<h2>Email me when the sale barn price reaches my number</h2>' +
-      '<p>' + (page === 'calc' ? 'The weekly sale barn price this page fills in' : 'The weekly cash price from the slide above') + ', for one class and place. At most one email a week while it is there, until you stop it.</p>' +
+      '<p>' + (page === 'calc' ? 'The weekly sale barn price this page fills in' : page === 'barn' ? 'The weekly cash price for the state, from all its USDA sale barn reports' : 'The weekly cash price from the slide above') + ', for one class and place. At most one email a week while it is there, until you stop it.</p>' +
       '<form novalidate><div class="fa-row">' +
       '<select id="fa-s' + n + '" class="fa-s" aria-label="Steers or heifers">' + opt('steers', 'Steers') + opt('heifers', 'Heifers') + '</select>' +
       '<select id="fa-c' + n + '" class="fa-c" aria-label="Weight class">' + classes.map(function (c) { return opt(c, c + ' to ' + (c + step - 1) + ' lb'); }).join('') + '</select>' +
@@ -98,7 +99,9 @@
       } else if (on) sex = on.getAttribute('data-sex') === 'heifers' ? 'heifers' : 'steers';
       S.value = sex;
       D.value = dir;
+      var fixed = el.getAttribute('data-geo');   // a barn page: its state
       if (sel && sel.value && doc.data && doc.data[sel.value]) G.value = sel.value;
+      else if (fixed && doc.data && doc.data[fixed]) G.value = fixed;
       var c = page === 'calc' ? classOf(wt) : null;
       if (c === null) c = classes.indexOf(550) >= 0 ? 550 : classes[0];
       C.value = String(c);
