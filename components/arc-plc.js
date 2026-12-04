@@ -380,8 +380,8 @@
       function has(x) { return !!x && (Array.isArray(x) ? x.indexOf(key) >= 0 : Object.prototype.hasOwnProperty.call(x, key)); }
       var bad = fut && (has(fut.stale_keys) || has(fut.withheld_keys) || has(fut.retired_keys));
       if (!qv || bad || !(qv.close > 0)) { el.innerHTML = 'You set the price. We do not forecast it.'; return; }
-      el.innerHTML = esc(c.futures.label) + ' today, not adjusted: <b>' + money(Math.round(qv.close) / 100) + '</b>. ' +
-        '<span class="ap-fut-note">A futures price, not a forecast of the season-average price, which usually runs below futures by about the national basis.</span> ' +
+      el.innerHTML = esc(c.futures.label) + ' today, as traded: <b>' + money(Math.round(qv.close) / 100) + '</b>. ' +
+        '<span class="ap-fut-note">The season-average price usually runs below futures by about the national basis.</span> ' +
         (w.AgAsOf ? w.AgAsOf.html(fut.fetched, 'prices', { prefix: 'Futures as of' }) : '');
       links();
     }
