@@ -1,0 +1,1 @@
+Field Scout answers first: nearest corn bid, county rent, land value, rain and links; soils stop after 30 s with Try again; the land sale ask uses the email's states; on a phone, buttons go under the answer, and Start over replaces Clear (field-scout.js?v=49, field-scout-read.js?v=36, field-scout-land.js?v=21, field-scout.css?v=10)
