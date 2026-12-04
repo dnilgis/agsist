@@ -253,12 +253,14 @@
   function getDoc(u) {
     return fetch(u, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : (r.status === 404 ? 404 : null); }, function () { return null; });
   }
-  /* those squares as one doc (a 404 square is empty); none answering: the whole file */
+  /* those squares as one doc (a 404 square is empty: no board there); a square that errors, or none answering: the
+     whole file, so a lost square never hides a nearer board */
   function load(lat, lon) {
     var ks = cellsFor(lat, lon);
     return Promise.all(ks.map(function (k) { return getDoc(CELL_DIR + k + '.json'); })).then(function (docs) {
       var got = docs.filter(function (d) { return d && d !== 404 && d.v === 1 && d.b; });
-      if (!got.length) return getDoc(FILE).then(function (d) { return d && d !== 404 ? d : null; });
+      if (!got.length || got.length + docs.filter(function (d) { return d === 404; }).length < docs.length)
+        return getDoc(FILE).then(function (d) { return d && d !== 404 ? d : null; });
       var b = [];
       got.forEach(function (d) { b = b.concat(d.b); });
       return { v: 1, generated: got[0].generated, hol: got[0].hol || [], b: b };
