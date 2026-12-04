@@ -32,7 +32,7 @@
     var place = REGIONS[geo] ? geo : String(geo || '').replace(/^st-/, '').toLowerCase();
     return 'fc-' + (sex === 'heifers' ? 'h' : 's') + cls + '-' + place;
   }
-  var CSS = '.fa{margin:22px 0;padding:14px 12px;border:1px solid var(--border,#d8d2c4);border-radius:6px;font-family:var(--font-body,Inter,system-ui,sans-serif)}' +
+  var CSS = '.fa{margin:22px 0;padding:14px 12px;border:1px solid var(--border,#d8d2c4);border-radius:4px;font-family:var(--font-body,Inter,system-ui,sans-serif)}' +
     '.fa h2{font-size:1.05rem;margin:0 0 6px}.fa p{margin:6px 0;font-size:.9rem}.fa-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}' +
     '.fa select,.fa input{font:inherit;font-size:16px;padding:8px;border:1px solid var(--border,#c9c2b3);border-radius:4px;background:var(--bg,#fff);color:var(--text,#14100a);min-height:44px;max-width:100%}' +
     '.fa-p{width:6.5em}.fa-pr{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.fa-e{flex:1 1 14em;min-width:0}.fa button{font:inherit;min-height:44px;padding:8px 18px;cursor:pointer;border-radius:4px;border:1px solid var(--green,#2f6b3a);background:var(--green,#2f6b3a);color:#fff}' +
