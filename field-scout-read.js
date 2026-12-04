@@ -307,13 +307,15 @@ window.__fsRead = function (FSX) {
     var gen = FSX.fieldGen, t0 = Date.now(), done = false;
     var wkt = wktPolygon(poly);
     var box = document.getElementById('fs-soil');
-    if(box){ box.style.minHeight=''; box.hidden=false; showSec(box); box.innerHTML='<div class="fs-loading"><span class="fs-spin"></span>Reading soils</div>'; }
+    // a short line, in the room the answered card takes (the Story card answered, Nov 20, 2026), so nothing
+    // under it moves when the survey lands
+    if(box){ box.style.minHeight=(window.matchMedia && matchMedia('(max-width:559px)').matches) ? '45rem' : '33rem'; box.hidden=false; showSec(box); box.innerHTML='<div class="fs-loading"><span class="fs-spin"></span>Reading soils</div>'; }
     function live(){ return !done && gen===FSX.fieldGen; }
     function give(msg){
       if(!live()) return; done=true;
       if(FSX.FIELD){ FSX.FIELD.missing=FSX.FIELD.missing||{}; FSX.FIELD.missing['fs-soil']=String(msg); renderMissing(); }
       var el=document.getElementById('fs-soil');
-      if(el){ el.hidden=false; showSec(el); el.innerHTML='<p class="fs-soil-retry">Soils didn&rsquo;t load. <button type="button" class="fs-linkbtn" id="fs-soil-again">Try again</button></p>';
+      if(el){ el.style.minHeight=''; el.hidden=false; showSec(el); el.innerHTML='<p class="fs-soil-retry">Soils didn&rsquo;t load. <button type="button" class="fs-linkbtn" id="fs-soil-again">Try again</button></p>';
         var b=document.getElementById('fs-soil-again'); if(b) b.addEventListener('click', function(){
           if(gen!==FSX.fieldGen) return;
           if(FSX.FIELD.missing) delete FSX.FIELD.missing['fs-soil']; renderMissing(); recomputeInsight();
