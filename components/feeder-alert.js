@@ -32,16 +32,17 @@
     var place = REGIONS[geo] ? geo : String(geo || '').replace(/^st-/, '').toLowerCase();
     return 'fc-' + (sex === 'heifers' ? 'h' : 's') + cls + '-' + place;
   }
-  var CSS = '.fa{margin:22px 0;padding:14px 12px;border:1px solid var(--border,#d8d2c4);border-radius:6px;min-height:236px;font-family:var(--font-body,Inter,system-ui,sans-serif)}' +
+  var CSS = '.fa{margin:22px 0;padding:14px 12px;border:1px solid var(--border,#d8d2c4);border-radius:6px;font-family:var(--font-body,Inter,system-ui,sans-serif)}' +
     '.fa h2{font-size:1.05rem;margin:0 0 6px}.fa p{margin:6px 0;font-size:.9rem}.fa-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}' +
     '.fa select,.fa input{font:inherit;font-size:16px;padding:8px;border:1px solid var(--border,#c9c2b3);border-radius:4px;background:var(--bg,#fff);color:var(--text,#14100a);min-height:44px;max-width:100%}' +
-    '.fa-p{width:7.5em}.fa-e{flex:1 1 14em;min-width:0}.fa button{font:inherit;min-height:44px;padding:8px 18px;cursor:pointer;border-radius:4px;border:1px solid var(--green,#2f6b3a);background:var(--green,#2f6b3a);color:#fff}' +
+    '.fa-p{width:6.5em}.fa-pr{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.fa-e{flex:1 1 14em;min-width:0}.fa button{font:inherit;min-height:44px;padding:8px 18px;cursor:pointer;border-radius:4px;border:1px solid var(--green,#2f6b3a);background:var(--green,#2f6b3a);color:#fff}' +
     '.fa-now,.fa-m{color:var(--text-muted,#5b5546);font-size:.85rem}.fa-d{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin:6px 0}.fa-d input{min-height:auto;margin-top:3px}' +
     '.fa-ok{color:var(--green,#2f6b3a)}@media(max-width:480px){.fa{padding:12px}.fa-row select{flex:1 1 40%}}';
 
   function mount(el, doc) {
     if (!el || el.getAttribute('data-fa')) return;
     el.setAttribute('data-fa', '1');
+    el.style.minHeight = '';   // the page held the box's room until now
     var page = el.getAttribute('data-page') || 'slide', source = String(el.getAttribute('data-source') || 'page:' + location.pathname.replace(/^\/|\.html$/g, '')).slice(0, 60);
     var step = doc.class_lb || 50, classes = doc.classes || [];
     var geos = (doc.geos || []).filter(function (g) { return g && g.id; });
@@ -49,17 +50,17 @@
     var n = Math.floor(Math.random() * 1e6);
     el.className = (el.className ? el.className + ' ' : '') + 'fa';
     el.innerHTML = '<h2>Email me when the sale barn price reaches my number</h2>' +
-      '<p>The weekly cash price from the weight slide above, for one class and place. At most one email a week while it is there, until you stop it.</p>' +
+      '<p>' + (page === 'calc' ? 'The weekly sale barn price this page fills in' : 'The weekly cash price from the slide above') + ', for one class and place. At most one email a week while it is there, until you stop it.</p>' +
       '<form novalidate><div class="fa-row">' +
       '<select id="fa-s' + n + '" class="fa-s" aria-label="Steers or heifers">' + opt('steers', 'Steers') + opt('heifers', 'Heifers') + '</select>' +
       '<select id="fa-c' + n + '" class="fa-c" aria-label="Weight class">' + classes.map(function (c) { return opt(c, c + ' to ' + (c + step - 1) + ' lb'); }).join('') + '</select>' +
       '<select id="fa-g' + n + '" class="fa-g" aria-label="Where">' + geos.map(function (g) { return opt(g.id, g.name); }).join('') + '</select></div>' +
       '<div class="fa-row"><select id="fa-dir' + n + '" class="fa-dir" aria-label="At or above, or at or below">' + opt('above', 'At or above') + opt('below', 'At or below') + '</select>' +
-      '<label for="fa-p' + n + '">$</label><input id="fa-p' + n + '" class="fa-p" type="text" inputmode="decimal" autocomplete="off"><span>a cwt</span></div>' +
+      '<span class="fa-pr"><label for="fa-p' + n + '">$</label><input id="fa-p' + n + '" class="fa-p" type="text" inputmode="decimal" autocomplete="off"><span>a cwt</span></span></div>' +
       '<p class="fa-now" aria-live="polite"></p>' +
       '<div class="fa-row"><input id="fa-e' + n + '" class="fa-e" aria-label="Email" type="email" autocomplete="email" inputmode="email" placeholder="your@email.com">' +
       '<button type="submit">Set alert</button></div>' +
-      '<label class="fa-d"><input type="checkbox" class="fa-daily"> Also add the weekly feeder steer price to my free AGSIST Daily email (for your state when we have your ZIP)</label>' +
+      '<label class="fa-d"><input type="checkbox" class="fa-daily"> Also put the weekly feeder steer price in my free AGSIST Daily email</label>' +
       '<p class="fa-m" role="status" aria-live="polite"></p></form>';
     var S = el.querySelector('.fa-s'), C = el.querySelector('.fa-c'), G = el.querySelector('.fa-g'), D = el.querySelector('.fa-dir'),
       P = el.querySelector('.fa-p'), E = el.querySelector('.fa-e'), M = el.querySelector('.fa-m'), NOW = el.querySelector('.fa-now'), form = el.querySelector('form');
