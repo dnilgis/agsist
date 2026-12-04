@@ -1,2 +1,1 @@
-Search and links: search finds custom rates and PRF state pages, every sale barn and the Friday Chart, sale barns get their own group, PRF sits under Money & Land in every menu copy, one breadcrumb style (search.js, header-fallback.html, footer.html, footer-fallback.html)
-Phone menu: the most-read lines first inside each group (components/header.html), approved by Sig on Dec 4.
+Search and links: search finds custom rates and PRF state pages, every sale barn and the Friday Chart, sale barns get their own group, PRF sits under Money & Land in every menu copy, one breadcrumb style, the phone menu lists the most-read first (header.html, search.js, header-fallback.html, footer.html, footer-fallback.html)
