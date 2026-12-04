@@ -1610,7 +1610,7 @@ function dtNote(k,q){
   if(tn)return 'Last trade '+tn;
   if(!stale&&(q.close_kind||null)===(B.close_kind||null)&&qd===bd)return '';
   var dl=md(qd),t=q.close_kind==='settle'?(dl?dl+' settle':'Settle'):q.close_kind==='last'?'Last trade'+(dl?' '+dl:''):(dl?'As of '+dl:'');
-  if(stale)t+=(t?', ':'')+'not updated this run';
+  if(stale)t=dl?'As of '+dl+(q.close_kind==='settle'?' settle':''):'Last price on file';
   return t;
 }
 function setDt(host,cls,t,before){
