@@ -283,8 +283,8 @@ button,a,[role="button"]{touch-action:manipulation}
 .fa-loading:not([hidden]){min-height:calc(min(100vw,1180px)*.625 + 220px)}
 .fa-loading .fa-sk-bar{height:44px;margin:0 0 .8rem;border-radius:var(--r-md)}.fa-loading .fa-sk-map{height:calc(min(100vw,1180px)*.625);border-radius:var(--r-md)}
 .fa-cc-u{font-size:.55em;font-weight:600;color:var(--text-dim)}
-.fa-quick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 1rem}
-.fa-quick input{flex:1 1 220px;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-md);padding:.55rem .8rem;font-size:max(16px,.9rem);min-height:44px}
+.fa-quick{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 .75rem}
+.fa-quick input{flex:1 1 160px;min-width:0;background:var(--surface);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-md);padding:.55rem .8rem;font-size:max(16px,.9rem);min-height:44px}
 .fa-quick button,.fa-mycty{padding:.5rem .9rem;border-radius:var(--r-md);border:1px solid var(--gold);background:var(--surface);color:var(--text);font-weight:700;min-height:44px;cursor:pointer}
 .fa-mycty{display:inline-flex;align-items:center;text-decoration:none;margin:0 0 .8rem}
 .fa-mycty[hidden],.fa-quick[hidden]{display:none}
@@ -561,7 +561,7 @@ details.fa-arith .body a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="/components/src-fold.css?v=2">
-<link rel="stylesheet" href="/components/atlas-now.css?v=12">
+<link rel="stylesheet" href="/components/atlas-now.css?v=13">
 <noscript><style>.an-wait{display:none}</style></noscript>
 <script>/* a link to a state: its answer line can run to three lines on a phone, so the line holds that room from the first paint;
    a link to another map: the baked U.S. drought key, caption and note are not that map's, so the map column waits unseen */
@@ -602,8 +602,13 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
 <p class="an-lede" id="an-lede" data-day="Dec 4, 2026">Drought covers <b>37.8%</b> of the lower 48 states on the map of Dec 1, 2026.</p>
 <!--/SEED:an-lede-->
   <section class="an" id="an" aria-labelledby="an-h1">
+    <form class="fa-quick" id="fa-quick" role="search" aria-label="Open one county's page">
+      <input type="search" id="fa-qq" placeholder="County, e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
+      <button type="submit">Open its page</button>
+      <span class="fa-note" id="fa-qq-status" role="status"></span>
+    </form>
 <!--SEED:an-tiles0-->
-<div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">37.8%</b><span class="an-ts">Lower 48 states, map of Dec 1</span></div><div class="an-tile"><span class="an-tl">Sale median, some states</span><b class="an-tb">$9,230</b><span class="an-ts">An acre, last two years, 335 counties: FL, IL, IN, MD, MI, MO, NJ, OH, SD, VT, WI</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">36¢ under</b><span class="an-ts">611 counties, 23 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
+<div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">37.8%</b><span class="an-ts">Lower 48 states, map of Dec 1</span></div><div class="an-tile"><span class="an-tl">Sale median, some states</span><b class="an-tb">$9,230</b><span class="an-ts">An acre, last two years, 335 counties: FL, IL, IN, MD, MI, MO, NJ, OH, SD, VT, WI</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">36¢ under</b><span class="an-ts">610 counties, 23 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
 <!--/SEED:an-tiles0-->
     <div class="an-tiles" id="an-tiles" role="group" aria-label="The five numbers" hidden></div>
     <div class="an-tabs" role="group" aria-label="Questions"><button type="button" class="an-tab" data-q="" aria-pressed="true">All five</button><button type="button" class="an-tab" data-q="weather" aria-pressed="false">Weather</button><button type="button" class="an-tab" data-q="land" aria-pressed="false">Land</button><button type="button" class="an-tab" data-q="grain" aria-pressed="false">Grain</button><button type="button" class="an-tab" data-q="program" aria-pressed="false">Program</button><button type="button" class="an-tab" data-q="risk" aria-pressed="false">Risk</button></div>
@@ -626,11 +631,6 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
       <div class="an-acts"><button type="button" id="an-fs" aria-pressed="false" aria-controls="an-fs-note">Farms for sale</button><a class="pri" id="an-pic" href="/farmland-atlas/states/">Save the U.S. drought picture</a><button type="button" id="an-copy">Copy link to this map</button><span class="fa-note" id="an-copied" role="status"></span></div>
       <p class="fs-note" id="an-fs-note" role="status" hidden></p>
       <a class="fa-mycty" id="fa-mycty" href="/farmland-atlas/states/" hidden></a>
-      <form class="fa-quick" id="fa-quick" role="search" aria-label="Open one county's page">
-        <input type="search" id="fa-qq" placeholder="One county? e.g. Story, IA" autocomplete="off" aria-label="Open one county's page">
-        <button type="submit">Open county page</button>
-        <span class="fa-note" id="fa-qq-status" role="status"></span>
-      </form>
       <section class="an-rail" id="an-rail" aria-label="Counties on this map"></section>
       <details class="an-vd" id="an-vd"><summary>Sources and vintages <span class="an-built">· built <b id="an-built">-</b> · <b id="an-n">-</b><span id="an-nw"> counties</span></span></summary><ul class="an-vint" id="an-vint"></ul></details>
       <div id="an-panel"></div>
@@ -944,7 +944,7 @@ function quickStart(){
   form.addEventListener('submit',function(e){ e.preventDefault(); var raw=qq.value.trim(); if(!raw) return;
     say.textContent='Looking\u2026';
     countyIndex().then(function(idx){
-      if(!idx){ say.textContent='The county list did not load. Tap the county on the map above for its page.'; return; }
+      if(!idx){ say.textContent='The county list did not load. Tap the county on the map below for its page.'; return; }
       var hit=findCounty(idx,raw);
       if(hit.length===1){ gaEvent('atlas_quick',{fips:hit[0][0]}); location.assign(hit[0][2]); return; }
       if(!hit.length){ say.textContent='No county called "'+raw+'" in the Atlas. Try "Name, ST".'; return; }
@@ -988,7 +988,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var h=(location.hash||'').replace(/^#/,'').split('&').filter(function(p){return p&&p.slice(0,2)!=='l=';});h.push('l=afida');location.hash=h.join('&');
 });})();
 </script>
-  <script src="/components/atlas-now.js?v=16" defer></script>
+  <script src="/components/atlas-now.js?v=17" defer></script>
 <script>/* if the map script itself does not come (an error, a dead connection), after 10 s the map box says so with Try
    again (a reload), as the script does for its data, and a linked map's column shows again (atlas-now.css .failed) */
 setTimeout(function(){if(window.AtlasNowRan)return;var r=document.getElementById('an'),w=document.getElementById('an-wait');if(!r||!w)return;
