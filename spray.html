@@ -48,52 +48,7 @@
 <link rel="manifest" href="/manifest.json">
 <style>
 /* Inlined from spray__5_.css to match the site-wide CSS pattern (shared styles.css + inline page styles). */
-/* ====================================================================
-   AGSIST Spray Advisory — /css/spray.css
-   Page-specific styles for spray.html
-   Shared base: /components/styles.css (already loaded first)
-
-   Brand alignment v10 — 2026-03-04
-
-   v12 FIXES (2026-04-09):
-   FIX v12-1: .main overflow-x:hidden → clip — hidden creates a BFC which
-              breaks position:sticky children (ticker strip, nav). Matches
-              the same fix applied to styles.css globally in the April 9 session.
-   FIX v12-2: .sc overflow:hidden REMOVED — killed iOS touch scroll on .day-strip
-              child inside sidebar card (same iOS BFC pattern as .window-wrap v11-1)
-   FIX v12-3: Font floor enforcement — .hr-badge (.6→.62rem), .nt-badge (.58→.62rem),
-              .day-name/.day-rating/.day-wind at 380px (.55/.55/.58→.62rem)
-   FIX v12-4: .day-strip overflow-x:auto + .day-item min-width:48px — 5-day strip
-              now scrolls on narrow phones instead of wrapping/collapsing
-
-   v11 FIXES (iOS Safari scroll / grid blowout):
-   FIX v11-1: .window-wrap overflow:hidden REMOVED — killed iOS touch scroll on .hourly-scroll
-   FIX v11-2: .mix-card overflow:hidden REMOVED — killed iOS touch scroll on .nozzle-table-wrap
-   FIX v11-3: .pg mobile grid-template-columns: 1fr → minmax(0,1fr) — 1fr has auto min-size
-              which allowed nozzle table (min-width:520px) to blow out viewport
-   FIX v11-4: .nozzle-table-wrap max-width:100% added as belt-and-suspenders
-   FIX v11-5: .pg > div { min-width:0 } — anonymous left column missing this, could expand past viewport
-
-   v10 FIXES (mobile overflow):
-   FIX v10-1: overflow-x:hidden fallback before clip (iOS <16 compat)
-   FIX v10-2: overscroll-behavior-x:none (prevent horizontal bounce)
-   FIX v10-3: box-sizing on .hero, .main, .pg, .jump-nav
-   FIX v10-4: .jump-nav max-width:100% + scroll fade ::after hint
-   FIX v10-5: .pg max-width:100% (was 1200px — caused blowout)
-   FIX v10-6: overflow-wrap:break-word on all text containers
-   FIX v10-7: body width:100% explicit constraint
-
-   MOBILE AUDIT FIXES (2026-03-03):
-   FIX M1: iOS Safari overflow — overflow:clip on html/body, 100% not 100vw
-   FIX M2: .main wrapper — overflow-x control on <main>
-   FIX M3: Safe area insets for notched iPhones (landscape)
-   FIX M4: Jump-nav touch targets enlarged to ≥36px
-   FIX M5: .edu-grid 1-col breakpoint moved to 768px
-   FIX M6: Nozzle table scroll indicator gradient — FIXED v9: removed conflicting position
-   FIX M7: Status panel text sizing at 380px
-   FIX M8: Mix step numbers smaller at 380px
-   FIX M9: Checklist checkbox sizing for mobile
-   ==================================================================== */
+/* Spray page styles; the shared base is /components/styles.css. */
 
 /* ── Fallback vars (in case styles.css doesn't define them) ───── */
 
@@ -112,13 +67,13 @@ body {
   width: 100%;
 }
 
-/* FIX M2 + v12-1: .main — overflow-x:clip (NOT hidden)
+/* FIX M2 + v12-1: .main: overflow-x:clip (NOT hidden)
    overflow-x:hidden creates a Block Formatting Context which breaks
    position:sticky children (ticker strip, site nav).
    overflow-x:clip does not create a BFC. */
 .main {
   overflow-x: hidden;  /* fallback iOS <16 */
-  overflow-x: clip;    /* v12: no BFC — sticky children work correctly */
+  overflow-x: clip;    /* v12: no BFC: sticky children work correctly */
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -373,7 +328,7 @@ body {
   background: var(--surface); border: var(--card-bw) solid var(--border);
   border-radius: var(--r-md,3px); padding: 1.1rem;
   margin-bottom: 1.5rem;
-  /* overflow:hidden intentionally OMITTED — kills iOS touch scroll on .hourly-scroll child */
+  /* overflow:hidden intentionally OMITTED: kills iOS touch scroll on .hourly-scroll child */
 }
 .window-head {
   font-family:var(--font-body);
@@ -512,7 +467,7 @@ body {
 .mix-card {
   background: var(--surface); border: var(--card-bw) solid var(--border);
   border-radius: var(--r-md,3px); padding: 1.5rem;
-  /* overflow:hidden intentionally OMITTED — kills iOS touch scroll on .nozzle-table-wrap child */
+  /* overflow:hidden intentionally OMITTED: kills iOS touch scroll on .nozzle-table-wrap child */
 }
 .mix-intro {
   font-size:1rem; color: var(--text-dim); line-height: 1.75;
@@ -657,7 +612,7 @@ body {
   background: var(--surface); border: var(--card-bw) solid var(--border);
   border-radius: var(--r-md,3px); padding: 1.1rem 1.2rem;
   min-width: 0;
-  /* overflow:hidden intentionally OMITTED — kills iOS touch scroll on .day-strip child.
+  /* overflow:hidden intentionally OMITTED: kills iOS touch scroll on .day-strip child.
      border-radius does not require overflow:hidden in modern browsers. */
 }
 .sc-title {
