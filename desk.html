@@ -100,6 +100,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
     <a href="#haymow" data-tab="haymow">Haymow</a>
     <a href="#gifts" data-tab="gifts">Gift cards</a>
     <a href="#bidreports" data-tab="bidreports">Bid reports</a>
+    <a href="#barnlistings" data-tab="barnlistings">Barn listings</a>
   </nav>
 
   <div id="desk"><p id="loading">Reading...</p></div>
@@ -161,7 +162,8 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
   /* ---------- the tabs: ONE LIST. A tab is its id, its label (the bar above says the same) and
      the page that holds it; Overview is this page's own cards. ---------- */
   var TABS = [['overview', 'Overview', null], ['today', 'Today list', '/desk/today.html'], ['elevators', 'Elevators', '/desk/elevators.html'],
-    ['haymow', 'Haymow', '/desk/haymow.html'], ['gifts', 'Gift cards', '/desk/gifts.html'], ['bidreports', 'Bid reports', '/desk/bid-reports.html']];
+    ['haymow', 'Haymow', '/desk/haymow.html'], ['gifts', 'Gift cards', '/desk/gifts.html'], ['bidreports', 'Bid reports', '/desk/bid-reports.html'],
+    ['barnlistings', 'Barn listings', '/desk/barn-listings.html']];
   var PAGE = {};
   TABS.forEach(function (t) { PAGE[t[0]] = t[2]; });
   var FRAMES = {};
@@ -633,6 +635,12 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
       h += '<h3>Bid reports from farmers</h3><p>' + partOr(D, 'bid_reports', function (q) {
         return (q.pending ? '<span class="red">' + num(q.pending) + ' waiting</span>' : 'None waiting') + ' (' + num(q.live) + ' showing now, ' + num(q.new_24h) + ' sent in 24 h). <a href="#bidreports">Open the bid reports</a>';
       }) + '</p>' + src('Subs worker, bids farmers report', wAt(D));
+    }
+    /* worker v5.79: an older worker has no barn_listings part; say nothing rather than a false zero */
+    if (D.worker && D.worker.ok && D.worker.d && D.worker.d.barn_listings) {
+      h += '<h3>Sale barn listings</h3><p>' + partOr(D, 'barn_listings', function (q) {
+        return (q.pending ? '<span class="red">' + num(q.pending) + ' waiting</span>' : 'None waiting') + ' (' + num(q.live) + ' showing now). <a href="#barnlistings">Open the barn listings</a>';
+      }) + '</p>' + src('Subs worker, details sale barns send', wAt(D));
     }
     return h;
   }
