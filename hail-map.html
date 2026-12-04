@@ -772,7 +772,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
 
     // Approximate state bounding boxes [minLng,minLat,maxLng,maxLat] for a
     // dependency-free "which state is the map centered on" lookup. Imperfect near
-    // borders by design — the dropdown is the precise fallback.
+    // borders by design: the dropdown is the precise fallback.
     var STATE_BBOX = {
       AL:[-88.47,30.22,-84.89,35.01],AZ:[-114.82,31.33,-109.04,37.00],AR:[-94.62,33.00,-89.64,36.50],
       CA:[-124.41,32.53,-114.13,42.01],CO:[-109.06,36.99,-102.04,41.00],CT:[-73.73,40.98,-71.79,42.05],
@@ -820,7 +820,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
          repository. CARTO began serving a watermarked "API KEY REQUIRED" tile
          with a 200 status in September 2026, which no check here could see
          because nothing had failed. Natural Earth 1:50m, public domain, US and
-         Canada, 73KB — less than one screen of the tiles it replaces.
+         Canada, 73KB: less than one screen of the tiles it replaces.
          Rebuilt by build/make_outline.sh. */
       outlineP=fetch('/data/us-states.geo.json').then(function(r){ return r.ok?r.json():null; })
         .catch(function(){ return null; });
@@ -1292,10 +1292,10 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     function fmtDate(iso){
       var s=String(iso||'').replace(/\//g,'-');
       var d=new Date(s+'T12:00:00Z');
-      if(isNaN(d.getTime())) return s;   // never print "Invalid Date" — the raw string beats a lie
+      if(isNaN(d.getTime())) return s;   // never print "Invalid Date": the raw string beats a lie
       return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
     }
-    /* YEAR-BY-YEAR TREND. Same evAll the panel already uses —
+    /* YEAR-BY-YEAR TREND. Same evAll the panel already uses,
        radius-filtered, not day-filtered, so the chart answers "how has this
        spot trended" even when a date-of-loss narrows the table above it.
        Bars come from manifest.years, the same file list the heatmap loads,
@@ -1358,7 +1358,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
       return best;
     }
     // == STORM VERDICT: plain-English answer for the recent past, before the history ==
-    // Panel finding: most visitors arrive asking "what happened at MY spot LAST NIGHT" —
+    // Panel finding: most visitors arrive asking "what happened at MY spot LAST NIGHT",
     // so on every lookup we auto-test the last 30 days of archived swaths (plus the
     // rolling last-24h layer if loaded) at the pin and lead with the answer.
     /* NWS size classes, the same ones the FAQ on this page uses: 1.00 quarter,
@@ -1637,7 +1637,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     }
     // ── Hail alerts (LIVE): email + pin + radius → subs worker KV. The nightly
     // checker (alert-check.yml, after mesh.yml) tests every watch area against
-    // the new swath day and emails hits — estimates flagged as estimates. ──
+    // the new swath day and emails hits: estimates flagged as estimates. ──
     var alertsWired=false;
     // WIRE ON LOAD. This box started life hidden and was revealed by the first
     // map lookup, so wiring it inside runLookup() was correct then. On
@@ -2055,7 +2055,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
         }).catch(function(){ warnInflight=false; markWarnStale(); });
     }
     // A failed or malformed poll used to leave the last count on screen
-    // under the word "NOW", indefinitely — "3 HAIL WARNINGS NOW" from an API
+    // under the word "NOW", indefinitely: "3 HAIL WARNINGS NOW" from an API
     // that had been down for an hour. Say stale instead of pretending live.
     function markWarnStale(){
       var btn=document.getElementById('hm-warnbtn');
@@ -2092,7 +2092,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
     }
     function warnNote(nb){
       var noteTxt=warnCount+' active hail-tagged warning'+(warnCount===1?'':'s')+(warnStates?', '+esc(warnStates):'')+'.';
-      // a11y: only rewrite the aria-live note when the situation actually changed —
+      // a11y: only rewrite the aria-live note when the situation actually changed,
       // rewriting every 90s poll made screen readers re-announce it forever and
       // destroyed the Zoom button mid-use if it had focus.
       if(nb && nb.getAttribute('data-note')!==noteTxt){
@@ -2584,7 +2584,7 @@ try{(function(d){var q=new URLSearchParams(location.search),h=true,v=String(q.ge
         .then(function(d){
           if(!d || !d.states){ countyEmpty('County rankings are being prepared.'); return; }
           // Upstream county names arrive with mixed casing ("Dane" vs "DANE"),
-          // which splits one county into two rows — merge case-insensitively.
+          // which splits one county into two rows: merge case-insensitively.
           for(var st2 in d.states){
             var seen={}, merged=[];
             d.states[st2].forEach(function(r){

@@ -5,6 +5,35 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.80 (2026-12-04): BARN LISTINGS TAKE REAL BARNS ONLY (the checker on v5.79). The worker holds the site's barn list
+ *   (BL_BARNS, id to page, written by scripts/barn_listings.py worker-ids; test/barn-listing-worker.test.mjs holds it equal
+ *   to the barns the page builder makes pages for): a barn id not on it is refused with 400 before any limit or count,
+ *   so made-up ids can no longer fill the queue. The id rule takes ids with the state in the middle
+ *   (bowling-green-ky-united). A pending listing now lives 30 days (an approved one still has no expiry). Status and
+ *   barn ride in each key's metadata, so a post counts the queue with one list() and no get per listing. The desk
+ *   rows add barn_page and known from that list; POST /desk/barn-listings {action: "reject-unknown"} deletes every
+ *   pending listing of a barn not on the list and every pending one a newer pending listing of the same barn replaces.
+ *   GET /barn-listings/live answers 503 when any approved listing cannot be read, so the job keeps the committed file
+ *   rather than drop a listing. No new binding or secret.
+ * v5.79 (2026-12-04): A SALE BARN ADDS ITS OWN DETAILS, FREE (Sig, Dec 4: "Is this your barn?" on every sale barn page;
+ *   no paid per-barn slot, no outreach). POST /form takes one more kind, barn-listing (components/barn-listing.js on
+ *   /cattle-auction/<state>/<barn>): barn (the barn's id on the site, letters, digits and dashes ending in its state,
+ *   e.g. ozark-ar; the worker cannot see the barn list, so the builder, scripts/barn_listings.py, drops any id that is
+ *   not a barn with a page), sale (the regular sale days and time, 120), phone (10 digits or more, 30), website (200,
+ *   shown on the page as plain text, never a link), notes (consignment or hauling, 280), email (required: for the owner
+ *   only, never shown or listed publicly) and page. At least one of sale, phone, website or notes. Every field has HTML
+ *   tags stripped and is one line. Stored like every form (form:barn-listing:<ms>:<rand>, so the form digest mails the
+ *   owner) with status pending. Limits: the /form per-address limits, 3 posts per barn per Central day from everyone
+ *   together (blrq:<day>:<hmac of the id>:..., 2 days), at most 100 pending in all (429 above). Nothing shows until the
+ *   owner approves it. New routes, Bearer LIST_TOKEN only (a ?token= is refused), CORS for agsist.com:
+ *     GET  /desk/barn-listings   every barn listing with its key and status (desk/barn-listings.html)
+ *     POST /desk/barn-listings   {key, action: approve|reject}: approve only a pending one (409 otherwise); it is then
+ *                                kept with no expiry, and an older approved listing of the same barn is deleted (one per
+ *                                barn). reject deletes a pending or approved one (takes it down; 404 once gone).
+ *     GET  /barn-listings/live   approved listings, public fields only (id, barn, sale, phone, website, notes, added: the
+ *                                Central day it was sent): never the email or the page. The cattle auction job writes
+ *                                them to data/barn-listings.json for the barn pages.
+ *   GET /desk adds barn_listings {pending, live} (counts only). No new binding or secret.
  * v5.78 (2026-12-04): THE MONDAY COUNTY LINES HAVE AN OFF SWITCH (Sig, Dec 4: "My county this week" rides the Monday
  *   Daily for every reader with a ZIP, scripts/send_daily.py load_county_monday). The smallest change, no new route,
  *   binding or secret: the county lines turned off are now remembered. /daily-cw POST cw=0 stores cw:false (it used to
@@ -1989,6 +2018,10 @@ const FORM_KINDS = {
   "prf-sponsor": {
     business: [120, true], name: [80, true], email: [254, true, "email"], phone: [30, false, "phone"],
     states: [200, true, "prfstates"], line: [120], website: [320, false, "url"], message: [1000, false, "text"], page: [60],
+  },  // v5.79: a sale barn adds its own details (components/barn-listing.js). The owner approves each one on the desk.
+  "barn-listing": {
+    barn: [48, true, "barnid"], sale: [120, false, "plain"], phone: [30, false, "phone"], website: [200, false, "blurl"],
+    notes: [280, false, "plain"], email: [254, true, "email"], page: [60, false, "plain"],
   },
 };
 // v5.22: the states AGSIST has PRF pages for (data/prf/meta.json; Hawaii is left out).
@@ -2025,6 +2058,11 @@ function formClean(kind, b) {
                         : v.replace(/[\u0000-\u001f\u007f]/g, " ");
     v = v.trim();
     if (!v) { if (req) return { error: f + " is required" }; continue; }
+    // v5.79: HTML tags (and any stray angle bracket) come out first, then the length check; a field left empty is unset
+    if (type === "plain" || type === "barnid" || type === "blurl") {
+      v = v.replace(/<[^<>]*>/g, " ").replace(/[<>]/g, " ").replace(/\s+/g, " ").trim();
+      if (!v) { if (req) return { error: f + " is required" }; continue; }
+    }
     // v5.63: a frame color that is not oak or black, any length, is left off; the order still goes
     if (type === "rpframe") { v = v.toLowerCase(); if (RP_FRAMES.includes(v)) out[f] = v; continue; }
     if (v.length > max) return { error: f + " is too long" };
@@ -2070,6 +2108,17 @@ function formClean(kind, b) {
       if (!v) return { error: "invalid " + f };
     } else if (type === "elhow") {
       if (!EL_HOW.includes(v)) return { error: "invalid " + f };
+    } else if (type === "barnid") {
+      v = v.toLowerCase();
+      if (!BL_BARN_RE.test(v)) return { error: "invalid " + f };
+      if (typeof own(BL_BARNS, v) !== "string") return { error: "not a barn on the site" };   // v5.80
+    } else if (type === "blurl") {
+      // shown as plain text only; a web address with no credentials, quotes or spaces
+      if (/["'`\\\s]/.test(v)) return { error: "invalid " + f };
+      if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+      try { const u = new URL(v); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".") || u.username || u.password) throw 0; }
+      catch (e) { return { error: "invalid " + f }; }
+      if (v.length > max) return { error: f + " is too long" };
     } else if (type === "dirid") {
       if (!/^(known|reg):[^<>"`\\]{1,190}$/.test(v)) return { error: "invalid " + f };
     } else if (type === "url") {
@@ -2079,6 +2128,10 @@ function formClean(kind, b) {
       if (v.length > max) return { error: f + " is too long" };
     }
     out[f] = v;
+  }
+  if (kind === BL_KIND) {
+    if (!out.sale && !out.phone && !out.website && !out.notes) return { error: "add a sale day, phone, website or note" };
+    out.status = "pending";
   }
   if (kind === "rain-print-order") {
     // v5.23: the logo the design code carries is the one on the print
@@ -2890,7 +2943,8 @@ async function deskBundle(env) {
   const ledger = await deskPart(async () => ({ rows: await ledgerAll(env) }));
   return { ok: true, at: new Date(now).toISOString(), daily, notices, lists, briefed, orders, gifts, requests, sponsor_apps, ledger,
     forms: await deskPart(() => formCounts(env)),
-    bid_reports: await deskPart(() => brCounts(env, now)) };   // v5.76: counts only
+    bid_reports: await deskPart(() => brCounts(env, now)),   // v5.76: counts only
+    barn_listings: await deskPart(() => blCounts(env)) };    // v5.79: counts only
 }
 
 // ---------- v5.45: GET /count-area, reader counts by area (counts only) ----------
@@ -3213,6 +3267,339 @@ async function brCounts(env, nowMs) {
     if (r.status === "approved" && !exp) c.live++;
     if ((r.ts || 0) >= nowMs - 864e5) c.new_24h++;
   }
+  return c;
+}
+
+// ---------- v5.79: a sale barn adds its own details (components/barn-listing.js on the barn pages) ----------
+// Stored like every form (form:barn-listing:..., FORM_KINDS above), so the form digest mails the owner; a status field
+// (pending, approved) decides what the barn page may show. Nothing shows until the owner approves it on the desk
+// (desk/barn-listings.html). The email is for the owner only: never on the live list.
+const BL_KIND = "barn-listing";
+const BL_PREFIX = "form:" + BL_KIND + ":";
+// a barn's id on the site (scripts/cattle_auction_sources.json): lowercase letters, digits and inner dashes, 48 at most
+// (v5.80: the state may sit in the middle, bowling-green-ky-united). The same rule is in components/barn-listing.js and
+// scripts/barn_listings.py; test/barn-listing-worker.test.mjs holds the three equal.
+const BL_BARN_RE = /^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/;
+const BL_BARN_DAY_MAX = 3;     // posts for one barn in one Central day, from everyone together
+const BL_PENDING_MAX = 100;    // listings waiting for the desk, from everyone together; new ones are refused above it
+const BL_PENDING_TTL_S = 30 * 24 * 3600;   // v5.80: a pending listing is dropped after 30 days; an approved one is kept
+const BL_GET_MAX = 20;         // records without key metadata read one by one when counting, at most this many
+// v5.80: every barn with a page on the site, id to page. Written by `python3 scripts/barn_listings.py worker-ids --write`;
+// test/barn-listing-worker.test.mjs fails when it drifts from the page builder's barns.
+// BL_BARNS start
+const BL_BARNS = {
+  "aberdeen-sd": "/cattle-auction/south-dakota/hub-city-livestock-auction-aberdeen",
+  "ada-ok": "/cattle-auction/oklahoma/southern-oklahoma-livestock-ada",
+  "albany-ky": "/cattle-auction/kentucky/blue-grass-stockyards-albany",
+  "amarillo-tx": "/cattle-auction/texas/amarillo-livestock-auction",
+  "apache-ok": "/cattle-auction/oklahoma/apache-livestock-auction",
+  "arab-al": "/cattle-auction/alabama/arab-livestock-market",
+  "arcadia-fl": "/cattle-auction/florida/arcadia-stockyard",
+  "ash-flat-ar": "/cattle-auction/arkansas/ash-flat-livestock",
+  "ashburn-ga": "/cattle-auction/georgia/turner-county-stockyard-ashburn",
+  "ashville-al": "/cattle-auction/alabama/ashville-stockyard",
+  "athens-ga": "/cattle-auction/georgia/northeast-georgia-livestock-athens",
+  "athens-tn": "/cattle-auction/tennessee/athens-livestock-market",
+  "bassett-ne": "/cattle-auction/nebraska/bassett-livestock-auction",
+  "bath-ny": "/cattle-auction/ny/empire-livestock-bath",
+  "beaver-ok": "/cattle-auction/oklahoma/beaver-livestock-auction",
+  "belen-nm": "/cattle-auction/new-mexico/cattlemens-livestock-belen",
+  "billings-blc-mt": "/cattle-auction/montana/billings-livestock-commission",
+  "billings-mt": "/cattle-auction/montana/public-auction-yards-billings",
+  "blackstone-va": "/cattle-auction/virginia/southside-livestock-blackstone",
+  "bloomfield-ia": "/cattle-auction/iowa/bloomfield-livestock-market",
+  "bowling-green-ky-cattlemans": "/cattle-auction/kentucky/cattlemans-livestock-bowling-green",
+  "bowling-green-ky-united": "/cattle-auction/kentucky/united-producers-inc-bowling-green",
+  "bowling-green-mo": "/cattle-auction/missouri/eastern-mo-commission-company-bowling-green",
+  "brookhaven-ms": "/cattle-auction/mississippi/lincoln-county-livestock-brookhaven",
+  "brundidge-al": "/cattle-auction/alabama/south-alabama-stockyards-brundidge",
+  "brush-co": "/cattle-auction/colorado/livestock-exchange-brush",
+  "buckhannon-wv": "/cattle-auction/west-virginia/buckhannon-stockyards",
+  "burwell-ne": "/cattle-auction/nebraska/burwell-livestock-market",
+  "butler-mo": "/cattle-auction/missouri/mo-kan-livestock-market-butler",
+  "calhoun-ga": "/cattle-auction/georgia/calhoun-stockyard",
+  "cambridge-ny": "/cattle-auction/ny/cambridge-livestock",
+  "campbellsville-ky": "/cattle-auction/kentucky/blue-grass-stockyards-campbellsville",
+  "canandaigua-ny": "/cattle-auction/ny/canandaigua-stockyards",
+  "canton-nc": "/cattle-auction/north-carolina/wnc-regional-livestock-center-canton",
+  "carnesville-ga": "/cattle-auction/georgia/franklin-county-livestock-carnesville",
+  "carrollton-ga": "/cattle-auction/georgia/carroll-county-livestock-carrollton",
+  "carthage-tn": "/cattle-auction/tennessee/smith-county-commission-carthage",
+  "cedar-city-ut": "/cattle-auction/utah/cedar-livestock-cedar-city",
+  "centerville-ia": "/cattle-auction/iowa/appanoose-county-livestock-centerville",
+  "chadbourn-nc": "/cattle-auction/north-carolina/southeastern-auction-co-chadbourn",
+  "clarinda-ia": "/cattle-auction/iowa/clarinda-livestock-auction",
+  "clovis-nm": "/cattle-auction/new-mexico/clovis-livestock",
+  "columbia-tn": "/cattle-auction/tennessee/columbia-livestock-center-upi",
+  "como-ms": "/cattle-auction/mississippi/lipscomb-brothers-livestock-como",
+  "congerville-il": "/cattle-auction/illinois/reel-livestock-congerville",
+  "cord-ar": "/cattle-auction/arkansas/cattlemens-livestock-exchange-cord",
+  "crawford-ne": "/cattle-auction/nebraska/crawford-livestock-market",
+  "creston-ia": "/cattle-auction/iowa/creston-livestock-auction",
+  "crossville-tn": "/cattle-auction/tennessee/crossville-stockyard",
+  "cuba-mo": "/cattle-auction/missouri/interstate-regional-stockyards-cuba",
+  "cullman-al": "/cattle-auction/alabama/cullman-stockyard",
+  "culpeper-va": "/cattle-auction/virginia/culpeper",
+  "dalhart-tx": "/cattle-auction/texas/cattlemens-livestock-dalhart",
+  "darlington-sc": "/cattle-auction/south-carolina/low-country-livestock-exchange-darlington",
+  "denison-ia": "/cattle-auction/iowa/denison-livestock-auction",
+  "dickinson-nd": "/cattle-auction/north-dakota/stockmens-livestock-exchange-dickinson",
+  "dickson-tn": "/cattle-auction/tennessee/dickson-regional-livestock-center",
+  "dodge-city-ks": "/cattle-auction/kansas/winter-livestock-dodge-city",
+  "donalsonville-ga": "/cattle-auction/georgia/seminole-livestock-exchange-donalsonville",
+  "dothan-al": "/cattle-auction/alabama/dothan-livestock",
+  "dublin-va": "/cattle-auction/virginia/pulaski-livestock-dublin",
+  "dunlap-ia": "/cattle-auction/iowa/dunlap-livestock-auction",
+  "eastanollee-ga": "/cattle-auction/georgia/eastanollee-livestock",
+  "eighty-four-pa": "/cattle-auction/pennsylvania/84-livestock-auction-eighty-four",
+  "el-reno-ok": "/cattle-auction/oklahoma/okc-west-livestock-auction-el-reno",
+  "ericson-ne": "/cattle-auction/nebraska/ericson-livestock-market",
+  "exeter-mo": "/cattle-auction/missouri/four-state-stockyards-exeter",
+  "fairview-il": "/cattle-auction/illinois/fairview-livestock",
+  "farmington-mo": "/cattle-auction/missouri/farmington-regional-stockyards",
+  "fayetteville-tn": "/cattle-auction/tennessee/united-producers-fayetteville",
+  "fitzgerald-ga": "/cattle-auction/georgia/south-central-livestock-fitzgerald",
+  "flemingsburg-ky": "/cattle-auction/kentucky/farmers-stockyards-flemingsburg",
+  "florence-al": "/cattle-auction/alabama/tennessee-valley-livestock-florence",
+  "forest-ms": "/cattle-auction/mississippi/tadlock-stockyard-forest",
+  "fort-pierre-sd": "/cattle-auction/south-dakota/fort-pierre-livestock-auction",
+  "frisco-city-al": "/cattle-auction/alabama/frisco-city-stockyard",
+  "front-royal-va": "/cattle-auction/virginia/virginia-livestock-front-royal",
+  "giddings-tx": "/cattle-auction/texas/giddings-livestock-commission",
+  "glasgow-ky": "/cattle-auction/kentucky/farmers-regional-livestock-market-glasgow",
+  "glenwood-ar": "/cattle-auction/arkansas/mcgrew-livestock-auction-glenwood",
+  "gordon-ne": "/cattle-auction/nebraska/gordon-livestock-market",
+  "green-city-mo": "/cattle-auction/missouri/green-city-livestock-auction",
+  "green-forest-ar": "/cattle-auction/arkansas/green-forest-stockyards",
+  "greencastle-pa": "/cattle-auction/pennsylvania/greencastle-livestock-market",
+  "greeneville-vs-tn": "/cattle-auction/tennessee/volunteer-stockyards-greeneville",
+  "greensboro-ga": "/cattle-auction/georgia/duvall-livestock-greensboro",
+  "greenville-il": "/cattle-auction/illinois/greenville-livestock-auction",
+  "grenada-ms": "/cattle-auction/mississippi/glenwild-stockyard-grenada",
+  "guthrie-ky": "/cattle-auction/kentucky/ky-tn-livestock-market-guthrie",
+  "hagerstown-md": "/cattle-auction/md/four-states-livestock-sales-hagerstown",
+  "harned-ky": "/cattle-auction/kentucky/united-producers-inc-harned",
+  "harrisonburg-svl-va": "/cattle-auction/virginia/shenandoah-valley-livestock-harrisonburg",
+  "harrisonburg-va": "/cattle-auction/virginia/rockingham-livestock-harrisonburg",
+  "hattiesburg-ms": "/cattle-auction/mississippi/southeast-mississippi-livestock-hattiesburg",
+  "hawkinsville-ga": "/cattle-auction/georgia/pulaski-county-stockyard-hawkinsville",
+  "heber-springs-ar": "/cattle-auction/arkansas/cleburne-county-livestock-heber-springs",
+  "herreid-sd": "/cattle-auction/south-dakota/herreid-livestock-market",
+  "hope-ar": "/cattle-auction/arkansas/hope-livestock",
+  "hopkinsville-ky": "/cattle-auction/kentucky/christian-co-livestock-hopkinsville",
+  "houston-ms": "/cattle-auction/mississippi/peoples-livestock-auction-houston",
+  "humeston-ia": "/cattle-auction/iowa/central-plains-stockyards-humeston",
+  "huntingdon-tn": "/cattle-auction/tennessee/dickson-regional-livestock-west-huntingdon",
+  "imperial-ne": "/cattle-auction/nebraska/imperial-livestock-market",
+  "jackson-ga": "/cattle-auction/georgia/jackson-regional-stockyards",
+  "jackson-mo": "/cattle-auction/missouri/semo-livestock-sales-jackson",
+  "joplin-mo": "/cattle-auction/missouri/joplin-regional-stockyards-carthage",
+  "kearney-ne": "/cattle-auction/nebraska/huss-livestock-market-kearney",
+  "kilpatrick-al": "/cattle-auction/alabama/sand-mountain-stockyards-kilpatrick",
+  "kingdom-city-mo": "/cattle-auction/missouri/callaway-livestock-center-kingdom-city",
+  "kingsville-mo": "/cattle-auction/missouri/kingsville-livestock-auction",
+  "knoxville-ia": "/cattle-auction/iowa/knoxville-regional-livestock",
+  "knoxville-tn": "/cattle-auction/tennessee/knoxville-livestock-auction-center",
+  "kosciusko-ms": "/cattle-auction/mississippi/johnson-stockyard-kosciusko",
+  "la-junta-co": "/cattle-auction/colorado/winter-livestock-la-junta",
+  "la-junta-lc-co": "/cattle-auction/colorado/la-junta-livestock-commission",
+  "lafayette-tn": "/cattle-auction/tennessee/browning-livestock-market-lafayette",
+  "lake-city-fl": "/cattle-auction/florida/columbia-livestock-auction-lake-city",
+  "lakeland-fl": "/cattle-auction/florida/cattlemens-livestock-auction-lakeland",
+  "lamoni-ia": "/cattle-auction/iowa/lamoni-livestock-auction-market",
+  "laurens-sc": "/cattle-auction/south-carolina/laurens-livestock-exchange",
+  "ledbetter-ky": "/cattle-auction/kentucky/livingston-co-livestock-market-ledbetter",
+  "letohatchee-al": "/cattle-auction/alabama/mid-state-stockyards-letohatchee",
+  "lexington-ky": "/cattle-auction/kentucky/blue-grass-stockyards-lexington",
+  "lexington-ne": "/cattle-auction/nebraska/lexington-livestock-market",
+  "lineville-al": "/cattle-auction/alabama/clay-county-livestock-auction-lineville",
+  "logansport-in": "/cattle-auction/indiana/stoney-pike-livestock-logansport",
+  "lucedale-ms": "/cattle-auction/mississippi/lucedale-livestock-producers",
+  "macon-mo": "/cattle-auction/missouri/lolli-brothers-livestock-market-macon",
+  "macon-ms": "/cattle-auction/mississippi/macon-stockyard",
+  "madison-fl": "/cattle-auction/florida/townsend-livestock-auction-madison",
+  "mandan-nd": "/cattle-auction/north-dakota/kist-livestock-auction-mandan",
+  "marlington-wv": "/cattle-auction/west-virginia/pocahontas-producers-co-op-association-marlington",
+  "marshall-va": "/cattle-auction/virginia/fauquier-livestock-exchange-marshall",
+  "mcalester-ok": "/cattle-auction/oklahoma/mcalester-union-stockyards",
+  "mccook-ne": "/cattle-auction/nebraska/tri-state-livestock-auction-mccook",
+  "mcminnville-tn": "/cattle-auction/tennessee/warren-county-livestock-mcminnville",
+  "meridian-ms": "/cattle-auction/mississippi/meridian-stock-yards",
+  "middleburg-pa": "/cattle-auction/pennsylvania/middleburg-livestock-auction",
+  "miles-city-mt": "/cattle-auction/montana/miles-city-livestock-commission",
+  "mitchell-sd": "/cattle-auction/south-dakota/mitchell-livestock",
+  "mobridge-sd": "/cattle-auction/south-dakota/mobridge-livestock-exchange",
+  "moneta-va": "/cattle-auction/virginia/springlake-stockyard-moneta",
+  "monroe-ut": "/cattle-auction/utah/r-livestock-connection-monroe",
+  "monterey-va": "/cattle-auction/virginia/monterey-stockyard",
+  "moorefield-wv": "/cattle-auction/west-virginia/south-branch-valley-livestock-exchange-moorefield",
+  "moulton-al": "/cattle-auction/alabama/valley-livestock-moulton",
+  "moultrie-ga": "/cattle-auction/georgia/moultrie-livestock",
+  "mount-sterling-ky": "/cattle-auction/kentucky/bluegrass-stockyard-mt-sterling",
+  "napoleon-nd": "/cattle-auction/north-dakota/napoleon-livestock",
+  "new-brockton-al": "/cattle-auction/alabama/coffee-county-stockyards-new-brockton",
+  "new-cambria-mo": "/cattle-auction/missouri/new-cambria-livestock-market",
+  "new-holland-pa": "/cattle-auction/pennsylvania/new-holland-sale-stable",
+  "north-platte-ne": "/cattle-auction/nebraska/north-platte-stockyards",
+  "north-wilkesboro-nc": "/cattle-auction/north-carolina/wilkes-livestock-exchange-north-wilkesboro",
+  "norwood-nc": "/cattle-auction/north-carolina/stanly-county-livestock-market-norwood",
+  "oak-park-ga": "/cattle-auction/georgia/southern-livestock-oak-park",
+  "ogallala-ne": "/cattle-auction/nebraska/ogallala-livestock-auction-market",
+  "okc-ok": "/cattle-auction/oklahoma/oklahoma-national-stockyards-oklahoma-city",
+  "okeechobee-fl": "/cattle-auction/florida/okeechobee-livestock-market",
+  "opp-al": "/cattle-auction/alabama/opp-livestock",
+  "orangeburg-sc": "/cattle-auction/south-carolina/orangeburg-stockyards",
+  "osceola-mo": "/cattle-auction/missouri/wheeler-livestock-auction-osceola",
+  "owensboro-ky": "/cattle-auction/kentucky/kentuckiana-livestock-market-owensboro",
+  "owenton-ky": "/cattle-auction/kentucky/united-producers-inc-owenton",
+  "ozark-ar": "/cattle-auction/arkansas/i-40-livestock-ozark",
+  "palmyra-mo": "/cattle-auction/missouri/f-and-t-livestock-market-palmyra",
+  "paradise-pa": "/cattle-auction/pennsylvania/vintage-sale-stables-paradise",
+  "paris-ky": "/cattle-auction/kentucky/paris-stockyards",
+  "philadelphia-ms": "/cattle-auction/mississippi/east-mississippi-livestock-company-philadelphia",
+  "philip-sd": "/cattle-auction/south-dakota/philip-livestock-auction",
+  "phillipsburg-mo": "/cattle-auction/missouri/mid-missouri-stockyards-phillipsburg",
+  "pratt-ks": "/cattle-auction/kansas/winter-livestock-pratt",
+  "pulaski-tn": "/cattle-auction/tennessee/pulaski-stockyard",
+  "radiant-va": "/cattle-auction/virginia/radiant-livestock",
+  "ratcliff-ar": "/cattle-auction/arkansas/county-line-sale-ratcliff",
+  "richmond-ky": "/cattle-auction/kentucky/blue-grass-stockyards-richmond",
+  "ripley-wv": "/cattle-auction/west-virginia/jackson-county-regional-ripley",
+  "riverton-wy": "/cattle-auction/wyoming/winter-livestock-auction-riverton",
+  "roanoke-al": "/cattle-auction/alabama/roanoke-stockyards",
+  "roanoke-va": "/cattle-auction/virginia/roanoke-hollins",
+  "rockville-in": "/cattle-auction/indiana/indianapolis-stockyards-rockville",
+  "roswell-nm": "/cattle-auction/new-mexico/roswell-livestock",
+  "russell-ia": "/cattle-auction/iowa/russell-livestock-market",
+  "russell-springs-ky": "/cattle-auction/kentucky/russell-co-stockyard-russell-springs",
+  "russellville-al": "/cattle-auction/alabama/northwest-alabama-livestock-russellville",
+  "rustburg-va": "/cattle-auction/virginia/lynchburg-livestock-rustburg",
+  "salina-ks": "/cattle-auction/kansas/farmers-and-ranchers-livestock-salina",
+  "salina-ut": "/cattle-auction/utah/producers-livestock-auction-salina",
+  "saluda-sc": "/cattle-auction/south-carolina/saluda-stockyards",
+  "saluda-sle-sc": "/cattle-auction/south-carolina/saluda-livestock-exchange",
+  "san-angelo-tx": "/cattle-auction/texas/producers-livestock-auction-san-angelo",
+  "savannah-tn": "/cattle-auction/tennessee/hardin-county-stockyard-savannah",
+  "searcy-ar": "/cattle-auction/arkansas/arkansas-cattle-auction-searcy",
+  "shelby-nc": "/cattle-auction/north-carolina/cleveland-county-agriculture-and-livestock-exchange-shelby",
+  "sheldon-ia": "/cattle-auction/iowa/sheldon-livestock",
+  "shipshewana-in": "/cattle-auction/indiana/shipshewana-livestock-auction",
+  "sigourney-ia": "/cattle-auction/iowa/keoco-auction-company-sigourney",
+  "siler-city-nc": "/cattle-auction/north-carolina/carolina-stockyards-siler-city",
+  "siloam-springs-ar": "/cattle-auction/arkansas/benton-county-sale-barn-siloam-springs",
+  "smithfield-nc": "/cattle-auction/north-carolina/powell-livestock-company-smithfield",
+  "smiths-grove-ky": "/cattle-auction/kentucky/farmers-regional-livestock-auction-of-glasgow-smiths-grove",
+  "somerset-ky": "/cattle-auction/kentucky/lake-cumberland-livestock-somerset",
+  "springfield-ky": "/cattle-auction/kentucky/washington-co-cattle-sale-springfield",
+  "springfield-mo": "/cattle-auction/missouri/springfield-livestock-marketing-center",
+  "springville-in": "/cattle-auction/indiana/springville-feeder-cattle-auction",
+  "st-onge-sd": "/cattle-auction/south-dakota/st-onge-livestock-auction",
+  "stanford-ky": "/cattle-auction/kentucky/blue-grass-south-stockyards-stanford",
+  "sterling-co": "/cattle-auction/colorado/sterling-livestock-commission",
+  "sweetwater-tn": "/cattle-auction/tennessee/east-tennessee-livestock-center-sweetwater",
+  "tama-ia": "/cattle-auction/iowa/tama-livestock-auction",
+  "terra-alta-wv": "/cattle-auction/west-virginia/preston-farmers-market-terra-alta",
+  "thomaston-ga": "/cattle-auction/georgia/upson-county-livestock-thomaston",
+  "thomasville-ga": "/cattle-auction/georgia/thomasville-stockyard",
+  "tina-mo": "/cattle-auction/missouri/tina-livestock-market",
+  "topeka-in": "/cattle-auction/indiana/topeka-livestock-auction",
+  "toppenish-wa": "/cattle-auction/washington/toppenish-livestock-auction",
+  "torrington-wy": "/cattle-auction/wyoming/torrington-livestock",
+  "trenton-tn": "/cattle-auction/tennessee/trenton-regional-stockyards",
+  "tulia-tx": "/cattle-auction/texas/tulia-livestock-auction",
+  "tulsa-ok": "/cattle-auction/oklahoma/tulsa-stockyards",
+  "turnersburg-nc": "/cattle-auction/north-carolina/harward-brothers-livestock-market-turnersburg",
+  "tylertown-ms": "/cattle-auction/mississippi/livestock-producers-sale-barn-tylertown",
+  "uniontown-al": "/cattle-auction/alabama/alabama-livestock-auction-uniontown",
+  "unionville-mo": "/cattle-auction/missouri/unionville-livestock-market",
+  "unionville-tn": "/cattle-auction/tennessee/mid-south-regional-livestock-center-unionville",
+  "upton-ky": "/cattle-auction/kentucky/mid-kentucky-livestock-market-upton",
+  "valentine-ne": "/cattle-auction/nebraska/valentine-livestock-auction",
+  "vienna-mo": "/cattle-auction/missouri/south-central-regional-stockyards-vienna",
+  "vincennes-in": "/cattle-auction/indiana/united-producers-vincennes",
+  "walnut-il": "/cattle-auction/illinois/walnut-livestock-auction",
+  "washington-ga": "/cattle-auction/georgia/wilkes-county-stockyard-washington",
+  "west-plains-mo": "/cattle-auction/missouri/ozarks-regional-stockyards-west-plains",
+  "west-point-ms": "/cattle-auction/mississippi/cattlemens-stockyard-west-point",
+  "west-point-ne": "/cattle-auction/nebraska/west-point-livestock-auction",
+  "weston-wv": "/cattle-auction/west-virginia/weston-livestock-marketing",
+  "wildorado-tx": "/cattle-auction/texas/lonestar-stockyards-wildorado",
+  "williamston-sc": "/cattle-auction/south-carolina/upstate-livestock-exchange-williamston",
+  "winchester-va": "/cattle-auction/virginia/farmers-livestock-exchange-winchester",
+  "windsor-mo": "/cattle-auction/missouri/windsor-livestock-auction",
+  "winona-ms": "/cattle-auction/mississippi/winona-stockyard",
+  "woodward-ok": "/cattle-auction/oklahoma/woodward-livestock-auction",
+  "worthing-sd": "/cattle-auction/south-dakota/sioux-falls-regional-livestock-worthing",
+  "worthington-in": "/cattle-auction/indiana/white-river-valley-feeder-auction-association-worthington",
+  "wytheville-va": "/cattle-auction/virginia/appalachian-regional-livestock-wytheville",
+};
+// BL_BARNS end
+
+function blMeta(r) { return { s: r.status === "approved" ? "approved" : "pending", b: String(r.barn || "") }; }
+function blPutOpts(r) {
+  const meta = { metadata: blMeta(r) };
+  if (r.status === "approved") return meta;   // kept with no expiry while it shows
+  const exp = Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor((r.ts || Date.now()) / 1000) + BL_PENDING_TTL_S);
+  return Object.assign(meta, { expiration: exp });
+}
+async function blPut(env, key, r) { await env.SUBS.put(key, JSON.stringify(r), blPutOpts(r)); }
+// {key, status, barn} for every stored listing from list() pages and their metadata; a record with no metadata (none
+// are written without it since v5.80) is read, at most BL_GET_MAX of them, and an unread one counts as pending.
+async function blKeys(env) {
+  const out = [];
+  let cursor, gets = 0;
+  do {
+    const page = await env.SUBS.list({ prefix: BL_PREFIX, cursor });
+    for (const k of page.keys) {
+      if (!FORM_KEY_RE.test(k.name)) continue;
+      const m = k.metadata;
+      if (m && typeof m === "object" && typeof m.s === "string") { out.push({ key: k.name, status: m.s === "approved" ? "approved" : "pending", barn: String(m.b || "") }); continue; }
+      let r = null;
+      if (gets < BL_GET_MAX) { gets++; try { r = JSON.parse(await env.SUBS.get(k.name)); } catch (e) { r = null; } }
+      out.push({ key: k.name, status: r && r.status === "approved" ? "approved" : "pending", barn: String((r && r.barn) || "") });
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return out;
+}
+// every stored listing in full, newest first. An approved one that cannot be read throws (the live list then answers
+// 503 and the job keeps its committed file), never a silent drop; a pending one that cannot be read is left out.
+async function blAll(env) {
+  const out = [];
+  for (const k of await blKeys(env)) {
+    let r = null, failed = false;
+    try { r = JSON.parse(await env.SUBS.get(k.key)); } catch (e) { failed = true; }
+    if (!r || typeof r !== "object" || Array.isArray(r)) {
+      if (k.status === "approved" && (failed || r !== null)) throw new Error("an approved barn listing could not be read");
+      continue;   // gone between the list and the get
+    }
+    r.key = k.key;
+    if (r.status !== "approved") r.status = "pending";
+    r.known = typeof own(BL_BARNS, r.barn) === "string";
+    r.barn_page = r.known ? BL_BARNS[r.barn] : "";
+    out.push(r);
+  }
+  out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return out;
+}
+async function blBarnDayOk(env, barn, nowMs) {
+  const day = brCtDay(nowMs).replace(/-/g, "");
+  const prefix = "blrq:" + day + ":" + (await hmac16("barnl|" + barn, env.UNSUB_SECRET)) + ":";
+  const page = await env.SUBS.list({ prefix, limit: 100 });
+  if (page.keys.length >= BL_BARN_DAY_MAX) return false;
+  const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+  await env.SUBS.put(prefix + nowMs + rnd, "1", { expirationTtl: 2 * 24 * 3600 });
+  return true;
+}
+// the public fields of an approved listing: what the barn page may print, nothing more (never the email or the page)
+function blLiveRow(r) {
+  const o = { id: String(r.key || "").slice(-8), barn: r.barn, added: brCtDay(r.ts || 0) };
+  for (const f of ["sale", "phone", "website", "notes"]) if (typeof r[f] === "string" && r[f]) o[f] = r[f];
+  return o;
+}
+async function blCounts(env) {
+  const c = { pending: 0, live: 0 };
+  for (const k of await blKeys(env)) c[k.status === "approved" ? "live" : "pending"]++;
   return c;
 }
 
@@ -5385,6 +5772,56 @@ async function handle(req, env) {
       await brPut(env, key, r, now);
       return json({ ok: true, key, status: r.status }, 200, ns);
     }
+    // v5.79: sale barn listings. The desk lists and decides them; the cattle auction job reads the live ones.
+    // Bearer only; a ?token= in the address is refused outright.
+    if (path === "/desk/barn-listings" || path === "/barn-listings/live") {
+      const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
+      if (!sig || url.searchParams.has("token")) return json({ ok: false }, 403, ns);
+      if (path === "/barn-listings/live") {
+        if (req.method !== "GET") return json({ ok: false, error: "GET only" }, 405, ns);
+        let all;
+        try { all = await blAll(env); } catch (e) { return json({ ok: false, error: "a listing could not be read; keep what you have" }, 503, ns); }
+        return json({ ok: true, listings: all.filter(r => r.status === "approved" && r.known).map(blLiveRow) }, 200, ns);
+      }
+      if (req.method === "GET") {
+        try { return json({ ok: true, rows: await blAll(env) }, 200, ns); }
+        catch (e) { return json({ ok: false, error: "a listing could not be read; try again" }, 503, ns); }
+      }
+      if (req.method !== "POST") return json({ ok: false, error: "GET or POST" }, 405, ns);
+      let b = {};
+      try { b = await req.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, ns); }
+      const key = String((b && b.key) || ""), act = String((b && b.action) || "");
+      // v5.80: one tap clears the queue of made-up barns and of listings a newer one from the same barn replaces
+      if (act === "reject-unknown") {
+        const pend = (await blKeys(env)).filter(k => k.status === "pending").sort((x, y) => (x.key < y.key ? 1 : -1));   // newest first
+        const seen = new Set();
+        let rejected = 0;
+        for (const k of pend) {
+          const dup = seen.has(k.barn);
+          seen.add(k.barn);
+          if (dup || typeof own(BL_BARNS, k.barn) !== "string") { await env.SUBS.delete(k.key); rejected++; }
+        }
+        return json({ ok: true, rejected }, 200, ns);
+      }
+      if (!key.startsWith(BL_PREFIX) || !FORM_KEY_RE.test(key)) return json({ ok: false, error: "key" }, 400, ns);
+      if (act !== "approve" && act !== "reject") return json({ ok: false, error: "action: approve or reject" }, 400, ns);
+      let r = null;
+      try { r = JSON.parse(await env.SUBS.get(key)); } catch (e) { r = null; }
+      if (!r || typeof r !== "object" || Array.isArray(r)) return json({ ok: false, error: "not found" }, 404, ns);
+      if (act === "reject") {
+        // a reject deletes the record: nothing of it is kept, and the page drops it at its next build
+        await env.SUBS.delete(key);
+        return json({ ok: true, key, status: "rejected" }, 200, ns);
+      }
+      if (r.status === "approved") return json({ ok: false, error: "already approved" }, 409, ns);
+      if (typeof own(BL_BARNS, String(r.barn || "")) !== "string") return json({ ok: false, error: "not a barn on the site" }, 409, ns);
+      r.status = "approved";
+      r.decided_at = Date.now();
+      // kept with no expiry while it shows; one listing per barn, so an older approved one of the same barn goes
+      await blPut(env, key, r);
+      for (const o of await blKeys(env)) if (o.key !== key && o.status === "approved" && o.barn === r.barn) await env.SUBS.delete(o.key);
+      return json({ ok: true, key, status: r.status }, 200, ns);
+    }
     // v5.59: the owner's desk (desk.html). Bearer only; a ?token= in the address is refused outright.
     if (path === "/desk" || path === "/desk/ledger") {
       const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
@@ -5999,6 +6436,19 @@ async function handle(req, env) {
       if (!Object.prototype.hasOwnProperty.call(FORM_KINDS, kind)) return json({ ok: false, error: "unknown form" }, 400, c);
       const v = formClean(kind, b);
       if (v.error) return json({ ok: false, error: v.error }, 400, c);
+      // v5.79: a barn listing: everyone together may post 3 a day for one barn, and at most 100 wait for the desk
+      if (kind === BL_KIND) {
+        if (!(await formRateOk(req, env))) return json({ ok: false, error: "too many posts; try again in an hour" }, 429, c);
+        const slow = await rateLimit(req, env, path);
+        if (slow) return slow;
+        if ((await blCounts(env)).pending >= BL_PENDING_MAX)
+          return json({ ok: false, error: "too many listings are waiting to be checked; please try again tomorrow" }, 429, c);
+        if (!(await blBarnDayOk(env, v.rec.barn, Date.now()))) return json({ ok: false, error: "enough posts for this barn today" }, 429, c);
+        const ts = Date.now();
+        const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+        await blPut(env, BL_PREFIX + ts + ":" + rnd, Object.assign({ kind, ts, n: 0 }, v.rec));
+        return json({ ok: true }, 200, c);
+      }
       if (kind === "sponsor-feedback") {
         const sf = await sponsorFeedback(env, b, v.rec);
         if (sf.error) return json({ ok: false, error: sf.error }, 400, c);
@@ -6047,7 +6497,8 @@ async function handle(req, env) {
         r.n = 1;
         // Keep the original one-year expiry; a put without one would drop it.
         const exp = Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor((r.ts || Date.now()) / 1000) + FORM_TTL_S);
-        await env.SUBS.put(k, JSON.stringify(r), { expiration: exp });
+        // v5.79/v5.80: a barn listing keeps its own expiry (none while approved, 30 days pending) and its metadata
+        await env.SUBS.put(k, JSON.stringify(r), r.kind === BL_KIND ? blPutOpts(r) : { expiration: exp });
         marked++;
       }
       return json({ ok: true, marked });
