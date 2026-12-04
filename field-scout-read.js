@@ -112,11 +112,11 @@ window.__fsRead = function (FSX) {
     var R=document.getElementById('fs-results');
     R.hidden=false;
     R.innerHTML =
+      fieldActions() +   // first in the rail on a desktop, as before; on a phone the CSS puts it under the answer (Dec 4, 2026)
       '<div class="fs-section fs-insight-section fs-answer" id="fs-insight-wrap">'+
         '<div class="fs-section-body" id="fs-insight" aria-live="polite">'+answerHtml()+'</div>'+
         '<p class="fs-answer-links" id="fs-answer-links">'+answerLinks()+'</p>'+
       '</div>' +
-      fieldActions() +   // Dec 4, 2026: the answer first, so it starts on a phone's first screen; save and share under it
       (document.getElementById('fs-deck') ? '' : notesSectionHTML());
     var D=document.getElementById('fs-deck');
     if(D){
@@ -185,7 +185,7 @@ window.__fsRead = function (FSX) {
 
   function fieldActions(){
     return '<div class="fs-fieldhead">'+
-      // acres and county are said once, in the answer above these buttons; Start over in the dock draws a new field
+      // acres and county are said once, in the answer; Start over in the dock draws a new field
       '<div class="fs-fh-row">'+
         '<div class="fs-fh-btns">'+
         '<button class="fs-save-btn" id="fs-save" type="button"><svg class="fs-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 17l-5.3 2.8 1-5.8L3.5 9.7l5.9-.9z"/></svg>Save field</button>'+

@@ -222,7 +222,7 @@
   FSLand.SALES_LIVE = ['IL', 'IN', 'WI', 'VT', 'NJ', 'FL'];
   FSLand.LAND_HOST = { FL: 'https://dnilgis.github.io/agsist-data/land/fl/' };
   FSLand.landBase = function (st) { st = String(st || '').toUpperCase(); return FSLand.LAND_HOST[st] || '/data/land/' + st.toLowerCase() + '/'; };
-  FSLand.EMAIL_ST = ['IL', 'WI', 'IN', 'VT', 'NJ'];   // the land sale email's states, as components/land-sales.js EMAIL and the ask's own words name them
+  FSLand.EMAIL_ST = ['IL', 'WI', 'IN', 'VT', 'NJ', 'FL'];   // written by scripts/build_land_alert_states.py from scripts/land_alert.py STATES; do not edit by hand
   FSLand.salesLive = function (st) { return FSLand.SALES_LIVE.indexOf(String(st || '').toUpperCase()) >= 0; };
   FSLand.FOREST_STATES = ['WI', 'VT', 'FL'];   // states whose records carry a forest class (Vermont and Florida: timberland)
   FSLand.isForest = function (c, st) {
@@ -1587,7 +1587,7 @@
         var reg = x[0] || {}, co = x[1];
         if (!co) { set('fl-parcel', '<div class="fl-empty"><b>We could not place this field in a county.</b><p class="fl-note">Parcel lines and sales need the county. Try the field again in a minute.</p></div>'); set('fl-comps', ''); return; }
         S.st = co.abbr;
-        // the monthly land sale email covers FSLand.EMAIL_ST only (components/land-sales.js EMAIL): its ask
+        // the monthly land sale email covers FSLand.EMAIL_ST only (scripts/land_alert.py STATES, written here by scripts/build_land_alert_states.py): its ask
         // (components/land-alert.js, placed after #fl-ask-on) shows for a field in one of them, never elsewhere
         var at = document.getElementById('fl-ask-at'); if (at && FSLand.EMAIL_ST.indexOf(co.abbr) >= 0) at.id = 'fl-ask-on';
         return (co.fips ? Promise.resolve(co.fips) : fipsOf(co.abbr, co.name)).then(function (fips) {
