@@ -5,6 +5,25 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.79 (2026-12-04): A SALE BARN ADDS ITS OWN DETAILS, FREE (Sig, Dec 4: "Is this your barn?" on every sale barn page;
+ *   no paid per-barn slot, no outreach). POST /form takes one more kind, barn-listing (components/barn-listing.js on
+ *   /cattle-auction/<state>/<barn>): barn (the barn's id on the site, letters, digits and dashes ending in its state,
+ *   e.g. ozark-ar; the worker cannot see the barn list, so the builder, scripts/barn_listings.py, drops any id that is
+ *   not a barn with a page), sale (the regular sale days and time, 120), phone (10 digits or more, 30), website (200,
+ *   shown on the page as plain text, never a link), notes (consignment or hauling, 280), email (required: for the owner
+ *   only, never shown or listed publicly) and page. At least one of sale, phone, website or notes. Every field has HTML
+ *   tags stripped and is one line. Stored like every form (form:barn-listing:<ms>:<rand>, so the form digest mails the
+ *   owner) with status pending. Limits: the /form per-address limits, 3 posts per barn per Central day from everyone
+ *   together (blrq:<day>:<hmac of the id>:..., 2 days), at most 100 pending in all (429 above). Nothing shows until the
+ *   owner approves it. New routes, Bearer LIST_TOKEN only (a ?token= is refused), CORS for agsist.com:
+ *     GET  /desk/barn-listings   every barn listing with its key and status (desk/barn-listings.html)
+ *     POST /desk/barn-listings   {key, action: approve|reject}: approve only a pending one (409 otherwise); it is then
+ *                                kept with no expiry, and an older approved listing of the same barn is deleted (one per
+ *                                barn). reject deletes a pending or approved one (takes it down; 404 once gone).
+ *     GET  /barn-listings/live   approved listings, public fields only (id, barn, sale, phone, website, notes, added: the
+ *                                Central day it was sent): never the email or the page. The cattle auction job writes
+ *                                them to data/barn-listings.json for the barn pages.
+ *   GET /desk adds barn_listings {pending, live} (counts only). No new binding or secret.
  * v5.78 (2026-12-04): THE MONDAY COUNTY LINES HAVE AN OFF SWITCH (Sig, Dec 4: "My county this week" rides the Monday
  *   Daily for every reader with a ZIP, scripts/send_daily.py load_county_monday). The smallest change, no new route,
  *   binding or secret: the county lines turned off are now remembered. /daily-cw POST cw=0 stores cw:false (it used to
@@ -1989,6 +2008,10 @@ const FORM_KINDS = {
   "prf-sponsor": {
     business: [120, true], name: [80, true], email: [254, true, "email"], phone: [30, false, "phone"],
     states: [200, true, "prfstates"], line: [120], website: [320, false, "url"], message: [1000, false, "text"], page: [60],
+  },  // v5.79: a sale barn adds its own details (components/barn-listing.js). The owner approves each one on the desk.
+  "barn-listing": {
+    barn: [48, true, "barnid"], sale: [120, false, "plain"], phone: [30, false, "phone"], website: [200, false, "blurl"],
+    notes: [280, false, "plain"], email: [254, true, "email"], page: [60, false, "plain"],
   },
 };
 // v5.22: the states AGSIST has PRF pages for (data/prf/meta.json; Hawaii is left out).
@@ -2025,6 +2048,11 @@ function formClean(kind, b) {
                         : v.replace(/[\u0000-\u001f\u007f]/g, " ");
     v = v.trim();
     if (!v) { if (req) return { error: f + " is required" }; continue; }
+    // v5.79: HTML tags (and any stray angle bracket) come out first, then the length check; a field left empty is unset
+    if (type === "plain" || type === "barnid" || type === "blurl") {
+      v = v.replace(/<[^<>]*>/g, " ").replace(/[<>]/g, " ").replace(/\s+/g, " ").trim();
+      if (!v) { if (req) return { error: f + " is required" }; continue; }
+    }
     // v5.63: a frame color that is not oak or black, any length, is left off; the order still goes
     if (type === "rpframe") { v = v.toLowerCase(); if (RP_FRAMES.includes(v)) out[f] = v; continue; }
     if (v.length > max) return { error: f + " is too long" };
@@ -2070,6 +2098,16 @@ function formClean(kind, b) {
       if (!v) return { error: "invalid " + f };
     } else if (type === "elhow") {
       if (!EL_HOW.includes(v)) return { error: "invalid " + f };
+    } else if (type === "barnid") {
+      v = v.toLowerCase();
+      if (!BL_BARN_RE.test(v)) return { error: "invalid " + f };
+    } else if (type === "blurl") {
+      // shown as plain text only; a web address with no credentials, quotes or spaces
+      if (/["'`\\\s]/.test(v)) return { error: "invalid " + f };
+      if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+      try { const u = new URL(v); if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".") || u.username || u.password) throw 0; }
+      catch (e) { return { error: "invalid " + f }; }
+      if (v.length > max) return { error: f + " is too long" };
     } else if (type === "dirid") {
       if (!/^(known|reg):[^<>"`\\]{1,190}$/.test(v)) return { error: "invalid " + f };
     } else if (type === "url") {
@@ -2079,6 +2117,10 @@ function formClean(kind, b) {
       if (v.length > max) return { error: f + " is too long" };
     }
     out[f] = v;
+  }
+  if (kind === BL_KIND) {
+    if (!out.sale && !out.phone && !out.website && !out.notes) return { error: "add a sale day, phone, website or note" };
+    out.status = "pending";
   }
   if (kind === "rain-print-order") {
     // v5.23: the logo the design code carries is the one on the print
@@ -2890,7 +2932,8 @@ async function deskBundle(env) {
   const ledger = await deskPart(async () => ({ rows: await ledgerAll(env) }));
   return { ok: true, at: new Date(now).toISOString(), daily, notices, lists, briefed, orders, gifts, requests, sponsor_apps, ledger,
     forms: await deskPart(() => formCounts(env)),
-    bid_reports: await deskPart(() => brCounts(env, now)) };   // v5.76: counts only
+    bid_reports: await deskPart(() => brCounts(env, now)),   // v5.76: counts only
+    barn_listings: await deskPart(() => blCounts(env)) };    // v5.79: counts only
 }
 
 // ---------- v5.45: GET /count-area, reader counts by area (counts only) ----------
@@ -3213,6 +3256,49 @@ async function brCounts(env, nowMs) {
     if (r.status === "approved" && !exp) c.live++;
     if ((r.ts || 0) >= nowMs - 864e5) c.new_24h++;
   }
+  return c;
+}
+
+// ---------- v5.79: a sale barn adds its own details (components/barn-listing.js on the barn pages) ----------
+// Stored like every form (form:barn-listing:..., FORM_KINDS above), so the form digest mails the owner; a status field
+// (pending, approved) decides what the barn page may show. Nothing shows until the owner approves it on the desk
+// (desk/barn-listings.html). The email is for the owner only: never on the live list.
+const BL_KIND = "barn-listing";
+const BL_PREFIX = "form:" + BL_KIND + ":";
+// a barn's id on the site (scripts/cattle_auction_sources.json): letters, digits and dashes, ending in its state
+const BL_BARN_RE = /^[a-z0-9](?:[a-z0-9-]{0,44}[a-z0-9])?-[a-z]{2}$/;
+const BL_BARN_DAY_MAX = 3;     // posts for one barn in one Central day, from everyone together
+const BL_PENDING_MAX = 100;    // listings waiting for the desk, from everyone together; new ones are refused above it
+
+async function blAll(env) {
+  const out = [];
+  for (const k of await listKeys(env, BL_PREFIX)) {
+    if (!FORM_KEY_RE.test(k)) continue;
+    let r = null;
+    try { r = JSON.parse(await env.SUBS.get(k)); } catch (e) { r = null; }
+    if (r && typeof r === "object" && !Array.isArray(r)) { r.key = k; if (r.status !== "approved") r.status = "pending"; out.push(r); }
+  }
+  out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  return out;
+}
+async function blBarnDayOk(env, barn, nowMs) {
+  const day = brCtDay(nowMs).replace(/-/g, "");
+  const prefix = "blrq:" + day + ":" + (await hmac16("barnl|" + barn, env.UNSUB_SECRET)) + ":";
+  const page = await env.SUBS.list({ prefix, limit: 100 });
+  if (page.keys.length >= BL_BARN_DAY_MAX) return false;
+  const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+  await env.SUBS.put(prefix + nowMs + rnd, "1", { expirationTtl: 2 * 24 * 3600 });
+  return true;
+}
+// the public fields of an approved listing: what the barn page may print, nothing more (never the email or the page)
+function blLiveRow(r) {
+  const o = { id: String(r.key || "").slice(-8), barn: r.barn, added: brCtDay(r.ts || 0) };
+  for (const f of ["sale", "phone", "website", "notes"]) if (typeof r[f] === "string" && r[f]) o[f] = r[f];
+  return o;
+}
+async function blCounts(env) {
+  const c = { pending: 0, live: 0 };
+  for (const r of await blAll(env)) c[r.status === "approved" ? "live" : "pending"]++;
   return c;
 }
 
@@ -5385,6 +5471,39 @@ async function handle(req, env) {
       await brPut(env, key, r, now);
       return json({ ok: true, key, status: r.status }, 200, ns);
     }
+    // v5.79: sale barn listings. The desk lists and decides them; the cattle auction job reads the live ones.
+    // Bearer only; a ?token= in the address is refused outright.
+    if (path === "/desk/barn-listings" || path === "/barn-listings/live") {
+      const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
+      if (!sig || url.searchParams.has("token")) return json({ ok: false }, 403, ns);
+      if (path === "/barn-listings/live") {
+        if (req.method !== "GET") return json({ ok: false, error: "GET only" }, 405, ns);
+        return json({ ok: true, listings: (await blAll(env)).filter(r => r.status === "approved").map(blLiveRow) }, 200, ns);
+      }
+      if (req.method === "GET") return json({ ok: true, rows: await blAll(env) }, 200, ns);
+      if (req.method !== "POST") return json({ ok: false, error: "GET or POST" }, 405, ns);
+      let b = {};
+      try { b = await req.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, ns); }
+      const key = String((b && b.key) || ""), act = String((b && b.action) || "");
+      if (!key.startsWith(BL_PREFIX) || !FORM_KEY_RE.test(key)) return json({ ok: false, error: "key" }, 400, ns);
+      if (act !== "approve" && act !== "reject") return json({ ok: false, error: "action: approve or reject" }, 400, ns);
+      let r = null;
+      try { r = JSON.parse(await env.SUBS.get(key)); } catch (e) { r = null; }
+      if (!r || typeof r !== "object" || Array.isArray(r)) return json({ ok: false, error: "not found" }, 404, ns);
+      if (act === "reject") {
+        // a reject deletes the record: nothing of it is kept, and the page drops it at its next build
+        await env.SUBS.delete(key);
+        return json({ ok: true, key, status: "rejected" }, 200, ns);
+      }
+      if (r.status === "approved") return json({ ok: false, error: "already approved" }, 409, ns);
+      if (!BL_BARN_RE.test(String(r.barn || ""))) return json({ ok: false, error: "no barn id" }, 409, ns);
+      r.status = "approved";
+      r.decided_at = Date.now();
+      // kept with no expiry while it shows; one listing per barn, so an older approved one of the same barn goes
+      await env.SUBS.put(key, JSON.stringify(r));
+      for (const o of await blAll(env)) if (o.key !== key && o.status === "approved" && o.barn === r.barn) await env.SUBS.delete(o.key);
+      return json({ ok: true, key, status: r.status }, 200, ns);
+    }
     // v5.59: the owner's desk (desk.html). Bearer only; a ?token= in the address is refused outright.
     if (path === "/desk" || path === "/desk/ledger") {
       const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
@@ -5999,6 +6118,19 @@ async function handle(req, env) {
       if (!Object.prototype.hasOwnProperty.call(FORM_KINDS, kind)) return json({ ok: false, error: "unknown form" }, 400, c);
       const v = formClean(kind, b);
       if (v.error) return json({ ok: false, error: v.error }, 400, c);
+      // v5.79: a barn listing: everyone together may post 3 a day for one barn, and at most 100 wait for the desk
+      if (kind === BL_KIND) {
+        if (!(await formRateOk(req, env))) return json({ ok: false, error: "too many posts; try again in an hour" }, 429, c);
+        const slow = await rateLimit(req, env, path);
+        if (slow) return slow;
+        if ((await blCounts(env)).pending >= BL_PENDING_MAX)
+          return json({ ok: false, error: "too many listings are waiting to be checked; please try again tomorrow" }, 429, c);
+        if (!(await blBarnDayOk(env, v.rec.barn, Date.now()))) return json({ ok: false, error: "enough posts for this barn today" }, 429, c);
+        const ts = Date.now();
+        const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+        await env.SUBS.put(BL_PREFIX + ts + ":" + rnd, JSON.stringify(Object.assign({ kind, ts, n: 0 }, v.rec)), { expirationTtl: FORM_TTL_S });
+        return json({ ok: true }, 200, c);
+      }
       if (kind === "sponsor-feedback") {
         const sf = await sponsorFeedback(env, b, v.rec);
         if (sf.error) return json({ ok: false, error: sf.error }, 400, c);
@@ -6047,7 +6179,8 @@ async function handle(req, env) {
         r.n = 1;
         // Keep the original one-year expiry; a put without one would drop it.
         const exp = Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor((r.ts || Date.now()) / 1000) + FORM_TTL_S);
-        await env.SUBS.put(k, JSON.stringify(r), { expiration: exp });
+        // v5.79: an approved barn listing has no expiry while it shows; marking it keeps that
+        await env.SUBS.put(k, JSON.stringify(r), r.kind === BL_KIND && r.status === "approved" ? undefined : { expiration: exp });
         marked++;
       }
       return json({ ok: true, marked });
