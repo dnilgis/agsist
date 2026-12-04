@@ -9,6 +9,13 @@
    "link": "/cash-bids"
   },
   {
+   "id": "2026-12-04-barn-listing",
+   "date": "2026-12-04",
+   "title": "Is this your barn?",
+   "line": "New: a sale barn can add its own sale day, phone and consigning notes to its page, free. Each one is checked first and shows as added by the barn.",
+   "link": "/cattle-auction-prices"
+  },
+  {
    "id": "2026-12-04-barn-pages",
    "date": "2026-12-04",
    "title": "A page for every sale barn",
@@ -56,6 +63,13 @@
    "title": "Your county in the Monday Daily",
    "line": "Every Monday Daily now has a few lines on your county if you saved a ZIP: top corn bid within 30 mi, last week's rain, drought, land sales, rent. A link turns it off.",
    "link": "/daily"
+  },
+  {
+   "id": "2026-12-04-plain-copy",
+   "date": "2026-12-04",
+   "title": "Plainer words",
+   "line": "The futures pages drop the canned monthly notes and keep the numbers. Rent and ARC/PLC pages move extra caveats into Sources and terms.",
+   "link": "/corn-futures-prices"
   },
   {
    "id": "2026-12-04-rp-convert",

@@ -67,7 +67,7 @@
     /* light mode: dark text on the light-theme --green read 3.8:1; white reads 5.1:1 */
     [data-theme="light"] .pill-group input:checked + label, [data-theme="light"] .sticky-bar-copy { color: #fff; }
     [data-theme="light"] .mkt-link, [data-theme="light"] .field-hint { opacity: 1; }
-    /* v2: minmax(0,1fr) on ALL grid column definitions — bare 1fr can overflow on iOS Safari */
+    /* v2: minmax(0,1fr) on ALL grid column definitions: bare 1fr can overflow on iOS Safari */
     .input-grid { display: grid; gap: 12px; margin-bottom: 16px; }
     .input-grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .input-grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
@@ -142,7 +142,7 @@
       .faq-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 500px) {
-      /* DO NOT reduce input font-size below 1rem — triggers iOS auto-zoom */
+      /* DO NOT reduce input font-size below 1rem: triggers iOS auto-zoom */
       .input-grid.cols-2, .input-grid.cols-3 { grid-template-columns: 1fr !important; }
       .pill-group label { font-size:0.75rem; padding: 7px 4px; }
       .moist-grid { grid-template-columns: 1fr; }
@@ -906,7 +906,7 @@
     $('sb-bu').textContent=fN(packedBu)+' bu';
     $('sb-val').textContent=netVal!==null?'$'+fN(netVal):(mktP>0?NA:'enter price');
 
-    // v2: rAF-wrapped SVG draw — avoids blocking main thread on every slider pixel
+    // v2: rAF-wrapped SVG draw: avoids blocking main thread on every slider pixel
     if(!_rafPending){
       _rafPending=true;
       requestAnimationFrame(function(){
@@ -1181,7 +1181,7 @@
   toggleShape();
   calc();
 
-  // v2: GA usage tracking — one calc_use per session on first real interaction.
+  // v2: GA usage tracking: one calc_use per session on first real interaction.
   // Bound after the initial programmatic calc() so page-load never counts.
   (function(){
     var fired=false;

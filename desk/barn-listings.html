@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<script src="/components/desk-frame.js?v=1"></script>
+<title>Barn listing desk | AGSIST</title>
+<!-- The owner's desk for sale barn listings (subs worker v5.79, Dec 4, 2026). A tab of /desk; not linked
+     from anywhere else and noindex. Every call needs LIST_TOKEN, sent only in the Authorization header, never in an
+     address; the box starts filled with the desk's token when this browser keeps one (agsist-elev-admin-token) and
+     this page never stores it. Nothing a barn sends shows on its page until it is approved here; the cattle auction
+     job reads the approved ones and the barn page shows them as "Added by the barn on (day)" from its next build.
+     The contact email is for the owner only: shown here, never on a page. No analytics on this page. -->
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--text:#1E2125;--dim:#5E6475;--line:#d6d9d2;--accent:#2B5C8A;--warn:#A8321E;--ok:#2f6b3a;--r-md:4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1c1a;--panel:#252623;--text:#e9edeb;--dim:#b4b8b1;--line:#3a3c37;--accent:#8db6d8;--warn:#e08a78;--ok:#8fc79a}}
+:root[data-theme="dark"]{--bg:#1b1c1a;--panel:#252623;--text:#e9edeb;--dim:#b4b8b1;--line:#3a3c37;--accent:#8db6d8;--warn:#e08a78;--ok:#8fc79a}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 12px 60px}
+h1{font-size:1.35rem;margin:0 0 .3rem}
+h2{font-size:1.05rem;margin:1.2rem 0 .4rem}
+p{margin:.3rem 0;color:var(--dim)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin:12px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin:.2rem 0 .15rem}
+input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:44px;padding:.35rem .5rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);color:var(--text)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 1rem;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.no{background:transparent;color:var(--warn);border-color:var(--warn)}
+button[disabled]{opacity:.55;cursor:default}
+:root[data-theme="dark"] button:not(.no){color:#10151a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button:not(.no){color:#10151a}}
+.rep{border-top:1px solid var(--line);padding:10px 0}
+.rep:first-of-type{border-top:0;padding-top:0}
+.rep h3{font-size:1rem;margin:0 0 .15rem}
+.got{margin:.3rem 0;display:grid;gap:.15rem}
+.got div{font-size:.95rem}
+.got b{display:inline-block;min-width:8.5rem;color:var(--dim);font-weight:600}
+.who{font-size:.9rem;color:var(--dim);margin:.2rem 0}
+.far{color:var(--warn);font-weight:600}
+.bulk{margin:.4rem 0 0}
+.acts{display:flex;gap:10px;margin-top:.5rem;flex-wrap:wrap}
+.out{font-size:.9rem;margin-top:.3rem}
+.out.bad{color:var(--warn)}.out.good{color:var(--ok)}
+.empty{color:var(--dim)}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<main>
+  <h1>Barn listing desk</h1>
+  <p>Details sale barns send from "Is this your barn?" on their page: sale day, phone, website and consigning or hauling notes. Nothing shows until you approve it. An approved one shows on that barn's page as "Added by the barn on (day)". It shows from the next barn page build, twice a weekday. A newer approved listing replaces the barn's older one. The contact email is only for you; it never shows on a page.</p>
+
+  <section data-desk-tok>
+    <label for="tok">Token (LIST_TOKEN)</label>
+    <input id="tok" type="password" autocomplete="off" spellcheck="false">
+    <p>This page never stores it. Never put it in a link.</p>
+  </section>
+
+  <div id="state" class="out" role="status">Reading...</div>
+  <h2>Waiting for your yes or no</h2>
+  <p class="bulk"><button type="button" class="no" id="bulk">Reject unknown barns and older repeats</button></p>
+  <div id="bulk-out" class="out" role="status"></div>
+  <section id="pending"><p class="empty">Reading...</p></section>
+  <h2>Showing now</h2>
+  <section id="live"><p class="empty">Reading...</p></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://agsist-api.dnilgis.workers.dev/desk/barn-listings';
+  var $ = function (id) { return document.getElementById(id); };
+  try { $('tok').value = localStorage.getItem('agsist-elev-admin-token') || ''; } catch (e) {}
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]; }); }
+  function ct(t) {
+    var d = new Date(t);
+    return isNaN(d) ? '' : d.toLocaleString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT';
+  }
+  function call(body) {
+    var tok = $('tok').value.trim();
+    if (!tok) return Promise.resolve({ ok: false, error: 'Paste the token to see this.' });
+    return fetch(API, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, cache: 'no-store', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok } })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.status === 403) return { ok: false, error: 'The token was not accepted.' };
+          if (r.status === 404 && !j.error) return { ok: false, error: 'The worker has no barn listings yet (v5.79 not deployed).' };
+          return j;
+        });
+      }, function () { return { ok: false, error: 'Could not reach the worker.' }; });
+  }
+  // the barn's own page, from the worker's barn list (v5.80), never from what the poster sent; an id not on it is flagged
+  function pageLink(r) {
+    var p = String(r.barn_page || '');
+    if (r.known === true && /^\/cattle-auction\/[a-z-]+\/[a-z0-9-]+$/.test(p)) return ' <a href="' + esc(p) + '" target="_blank" rel="noopener">Open the barn page</a>';
+    return ' <b class="far">Not a barn on the site: reject it.</b>';
+  }
+  var ROWS = [['sale', 'Sale day'], ['phone', 'Phone'], ['website', 'Website (shown as text)'], ['notes', 'Consigning and hauling']];
+  function card(r, acts) {
+    var d = document.createElement('div');
+    d.className = 'rep';
+    d.innerHTML = '<h3>' + esc(r.barn) + '</h3>' +
+      '<p class="who">Sent ' + esc(ct(r.ts)) + '.' + pageLink(r) + '</p>' +
+      '<div class="got">' + ROWS.filter(function (x) { return r[x[0]]; }).map(function (x) { return '<div><b>' + esc(x[1]) + '</b> ' + esc(r[x[0]]) + '</div>'; }).join('') + '</div>' +
+      '<p class="who">Contact (never shown): ' + esc(r.email || 'none') + '</p>' +
+      (acts ? '<div class="acts">' + acts + '</div><div class="out" role="status"></div>' : '');
+    d.setAttribute('data-key', r.key);
+    return d;
+  }
+  function fill(id, rows, acts, none) {
+    var box = $(id);
+    box.innerHTML = '';
+    if (!rows.length) { box.innerHTML = '<p class="empty">' + esc(none) + '</p>'; return; }
+    rows.forEach(function (r) { box.appendChild(card(r, acts)); });
+  }
+  function load() {
+    $('state').textContent = 'Reading...';
+    $('state').className = 'out';
+    call().then(function (j) {
+      if (!j || j.ok !== true || !Array.isArray(j.rows)) {
+        $('state').textContent = (j && j.error) || 'The worker sent something unexpected.';
+        $('state').className = 'out bad';
+        ['pending', 'live'].forEach(function (id) { $(id).innerHTML = '<p class="empty">Nothing read.</p>'; });
+        return;
+      }
+      var pend = j.rows.filter(function (r) { return r.status !== 'approved'; });
+      var live = j.rows.filter(function (r) { return r.status === 'approved'; });
+      $('state').textContent = pend.length + ' waiting, ' + live.length + ' showing now. Read ' + ct(Date.now()) + '.';
+      fill('pending', pend, '<button type="button" data-act="approve">Approve</button><button type="button" class="no" data-act="reject">Reject</button>', 'Nothing waiting.');
+      fill('live', live, '<button type="button" class="no" data-act="reject">Take it down</button>', 'No barn listing is showing.');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-act]');
+    if (!b) return;
+    var rep = b.closest('.rep'), out = rep.querySelector('.out');
+    [].forEach.call(rep.querySelectorAll('button'), function (x) { x.disabled = true; });
+    out.textContent = 'Saving...';
+    out.className = 'out';
+    call({ key: rep.getAttribute('data-key'), action: b.getAttribute('data-act') }).then(function (j) {
+      if (j && j.ok) { out.textContent = j.status === 'approved' ? 'Approved. It shows on the barn page at the next barn page build.' : 'Taken off. It will not show.'; out.className = 'out good'; setTimeout(load, 1200); return; }
+      out.textContent = 'Not saved: ' + ((j && j.error) || 'no answer');
+      out.className = 'out bad';
+      [].forEach.call(rep.querySelectorAll('button'), function (x) { x.disabled = false; });
+    });
+  });
+  // one tap: every pending listing of a barn not on the site, and every pending one a newer one from the same barn replaces
+  $('bulk').addEventListener('click', function () {
+    var b = $('bulk');
+    b.disabled = true;
+    $('bulk-out').textContent = 'Saving...';
+    call({ action: 'reject-unknown' }).then(function (j) {
+      b.disabled = false;
+      if (j && j.ok) { $('bulk-out').textContent = 'Rejected ' + j.rejected + '.'; $('bulk-out').className = 'out good'; load(); return; }
+      $('bulk-out').textContent = 'Not saved: ' + ((j && j.error) || 'no answer');
+      $('bulk-out').className = 'out bad';
+    });
+  });
+  $('tok').addEventListener('change', load);
+  load();
+})();
+</script>
+</body>
+</html>
