@@ -1,6 +1,6 @@
 {
  "schema": "agsist-audience/2",
- "built": "2026-12-04T08:02:02+00:00",
+ "built": "2026-12-04T12:10:54+00:00",
  "ranges": [
   {
    "id": "7d",
@@ -6024,8 +6024,8 @@
     "d": "2026-12-02",
     "users": 800,
     "engaged": 572,
-    "gClicks": null,
-    "gImpr": null,
+    "gClicks": 715,
+    "gImpr": 36195,
     "bClicks": 183,
     "bImpr": 5694
    }
@@ -6038,81 +6038,93 @@
    "rows": [
     {
      "q": "agsist",
-     "clicks": 47,
-     "impr": 85,
+     "clicks": 49,
+     "impr": 89,
      "pos": 1.0
     },
     {
      "q": "grain prices at local elevators",
-     "clicks": 30,
-     "impr": 684,
+     "clicks": 32,
+     "impr": 714,
      "pos": 2.8
+    },
+    {
+     "q": "custom farming rates 2026",
+     "clicks": 19,
+     "impr": 333,
+     "pos": 4.9
     },
     {
      "q": "cash rents by county per acre",
      "clicks": 18,
-     "impr": 237,
+     "impr": 240,
      "pos": 3.3
     },
     {
-     "q": "custom farming rates 2026",
+     "q": "custom farming rates 2026 per acre",
      "clicks": 18,
-     "impr": 315,
-     "pos": 4.9
+     "impr": 360,
+     "pos": 5.5
     },
     {
-     "q": "custom farming rates 2026 per acre",
-     "clicks": 16,
-     "impr": 345,
-     "pos": 5.6
+     "q": "frontier coop ceresco ne",
+     "clicks": 15,
+     "impr": 28,
+     "pos": 6.1
     },
     {
      "q": "free grain bin calculator with cone",
-     "clicks": 13,
-     "impr": 28,
+     "clicks": 14,
+     "impr": 29,
      "pos": 1.8
     },
     {
      "q": "bunge cash bids",
      "clicks": 12,
-     "impr": 600,
-     "pos": 5.3
+     "impr": 649,
+     "pos": 5.1
     },
     {
      "q": "prf insurance calculator",
      "clicks": 12,
-     "impr": 119,
+     "impr": 121,
      "pos": 10.6
+    },
+    {
+     "q": "adm grand ledge",
+     "clicks": 11,
+     "impr": 231,
+     "pos": 10.1
     },
     {
      "q": "poet preston",
      "clicks": 11,
-     "impr": 261,
-     "pos": 8.8
+     "impr": 272,
+     "pos": 8.7
     },
     {
      "q": "winchester ag cash bids today",
      "clicks": 11,
-     "impr": 45,
+     "impr": 47,
      "pos": 2.2
     },
     {
-     "q": "adm grand ledge",
+     "q": "iowa custom rates 2026",
      "clicks": 10,
-     "impr": 217,
-     "pos": 10.1
-    },
-    {
-     "q": "frontier coop ceresco ne",
-     "clicks": 10,
-     "impr": 23,
-     "pos": 6.3
+     "impr": 818,
+     "pos": 4.7
     },
     {
      "q": "louis dreyfus upper sandusky cash bids",
      "clicks": 10,
-     "impr": 68,
+     "impr": 76,
      "pos": 4.4
+    },
+    {
+     "q": "poet grain cash bids today",
+     "clicks": 10,
+     "impr": 221,
+     "pos": 4.0
     },
     {
      "q": "usda cash rent by county per acre",
@@ -6121,40 +6133,28 @@
      "pos": 2.0
     },
     {
-     "q": "iowa custom rates 2026",
+     "q": "scott coop cash bids",
      "clicks": 9,
-     "impr": 775,
-     "pos": 4.8
-    },
-    {
-     "q": "poet grain cash bids today",
-     "clicks": 9,
-     "impr": 205,
-     "pos": 4.1
+     "impr": 53,
+     "pos": 3.0
     },
     {
      "q": "adm winona cash bids",
      "clicks": 8,
-     "impr": 113,
-     "pos": 5.4
+     "impr": 116,
+     "pos": 5.3
     },
     {
      "q": "flash grain",
      "clicks": 8,
-     "impr": 641,
+     "impr": 677,
      "pos": 3.6
     },
     {
-     "q": "iowa custom farm rates 2026",
+     "q": "grain prices at local elevators today",
      "clicks": 8,
-     "impr": 240,
-     "pos": 4.0
-    },
-    {
-     "q": "pasture rental rates by county",
-     "clicks": 8,
-     "impr": 99,
-     "pos": 3.4
+     "impr": 207,
+     "pos": 2.4
     }
    ],
    "country": "US"
@@ -6221,7 +6221,7 @@
     {
      "q": "grain prices",
      "clicks": 5,
-     "impr": 61
+     "impr": 72
     },
     {
      "q": "harvest fuel relief program 2026",
@@ -6268,9 +6268,9 @@
   }
  },
  "email": {
-  "subscribers": 338,
+  "subscribers": 339,
   "asOf": "2026-12-04",
-  "people": 430
+  "people": 431
  },
  "returns": {
   "through": "2026-12-02",
@@ -7179,41 +7179,41 @@
   "ga4": {
    "ok": true,
    "through": "2026-12-02",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "gsc": {
    "ok": true,
    "site": "sc-domain:agsist.com",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "email": {
    "ok": true,
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "returns": {
    "ok": true,
    "through": "2026-12-02",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "cotKit": {
    "ok": true,
    "through": "2026-12-02",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "aiVisits": {
    "ok": true,
    "through": "2026-12-02",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   },
   "fieldKit": {
    "ok": true,
    "through": "2026-12-02",
-   "fetched": "2026-12-04T08:02:02+00:00"
+   "fetched": "2026-12-04T12:10:54+00:00"
   }
  }
 }
