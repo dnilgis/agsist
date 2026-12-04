@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-04-atlas-sale-lead",
+   "date": "2026-12-04",
+   "title": "Farmland Atlas leads with real sales",
+   "line": "The Land map and Next door show a county's recorded sale median at 5 or more sales in two years, else its 2022 census value.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-04-barn-links",
    "date": "2026-12-04",
    "title": "Sale barns on town bid pages",
