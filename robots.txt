@@ -47,3 +47,4 @@ Sitemap: https://agsist.com/sitemap-prf.xml
 Sitemap: https://agsist.com/sitemap-rain.xml
 Sitemap: https://agsist.com/sitemap-news.xml
 Sitemap: https://agsist.com/sitemap-land-sales.xml
+Sitemap: https://agsist.com/cattle-auction/sitemap.xml
