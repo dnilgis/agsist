@@ -1,1 +1,0 @@
-Bid reports on town pages: a button under each elevator and the farmer reports that were checked, the form names the card (bid-report.js?v=2)
