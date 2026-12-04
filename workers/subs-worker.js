@@ -4768,12 +4768,6 @@ async function handle(req, env) {
       if (b.confirm_mailed) {
         if (!(wid in r.pend)) return json({ ok: true, skipped: true });
         r.pend[wid].m = 1;
-      } else if (typeof b.week === "string") {
-        // v5.77: a cash feeder alert was mailed for this week; it stays set (never for a futures alert)
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(b.week)) return json({ ok: false, error: "bad week" }, 400);
-        if (!(pid in r.w)) return json({ ok: true, skipped: true });   // cancelled while the job ran
-        if (!PWATCH_FC.test(String(r.w[pid].symbol || ""))) return json({ ok: false, error: "not weekly" }, 400);
-        r.w[pid].wk = b.week;
       } else if (b.fired) {
         // v5.3 one-shot target: the sender already mailed the hit, so it is removed, never re-armed.
         if (!(wid in r.w)) return json({ ok: true, skipped: true });   // unsubscribed while the job ran
@@ -4916,6 +4910,12 @@ async function handle(req, env) {
       if (b.confirm_mailed) {
         if (!(pid in r.pend)) return json({ ok: true, skipped: true });
         r.pend[pid].m = 1;
+      } else if (typeof b.week === "string") {
+        // v5.77: a cash feeder alert was mailed for this week; it stays set (never for a futures alert)
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(b.week)) return json({ ok: false, error: "bad week" }, 400);
+        if (!(pid in r.w)) return json({ ok: true, skipped: true });   // cancelled while the job ran
+        if (!PWATCH_FC.test(String(r.w[pid].symbol || ""))) return json({ ok: false, error: "not weekly" }, 400);
+        r.w[pid].wk = b.week;
       } else if (b.fired) {
         // one-shot: the sender already mailed the hit, so the alert never re-arms.
         if (!(pid in r.w)) return json({ ok: true, skipped: true });   // cancelled while the job ran
