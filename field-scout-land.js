@@ -222,6 +222,7 @@
   FSLand.SALES_LIVE = ['IL', 'IN', 'WI', 'VT', 'NJ', 'FL'];
   FSLand.LAND_HOST = { FL: 'https://dnilgis.github.io/agsist-data/land/fl/' };
   FSLand.landBase = function (st) { st = String(st || '').toUpperCase(); return FSLand.LAND_HOST[st] || '/data/land/' + st.toLowerCase() + '/'; };
+  FSLand.EMAIL_ST = ['IL', 'WI', 'IN', 'VT', 'NJ'];   // the land sale email's states, as components/land-sales.js EMAIL and the ask's own words name them
   FSLand.salesLive = function (st) { return FSLand.SALES_LIVE.indexOf(String(st || '').toUpperCase()) >= 0; };
   FSLand.FOREST_STATES = ['WI', 'VT', 'FL'];   // states whose records carry a forest class (Vermont and Florida: timberland)
   FSLand.isForest = function (c, st) {
@@ -1569,7 +1570,7 @@
       if (S.lines && FSX.map) { FSX.map.removeLayer(S.lines); S.lines = null; }
       var b = body(); if (!b) return;
       b.innerHTML = '<div id="fl-parcel"><div class="fs-loading"><span class="fs-spin"></span>reading parcel lines</div></div>' +
-        '<h4 style="margin:.9rem 0 .2rem">Sold land nearby</h4><div id="fl-comps"><div class="fs-loading"><span class="fs-spin"></span>reading</div></div>' +
+        '<h4 style="margin:.9rem 0 .2rem">Sold land nearby</h4><div id="fl-comps"><div class="fs-loading"><span class="fs-spin"></span>reading</div></div><div id="fl-ask-at"></div>' +
         '<h4 style="margin:.9rem 0 .2rem">Flood, wetlands, terrain</h4>' + layerButtons() + '<div id="fl-flood"><div class="fs-loading"><span class="fs-spin"></span>reading</div></div><div id="fl-wet"></div><div id="fl-relief"></div>' +
         '<p class="fl-note"><a class="fl-btn" style="display:inline-block;text-decoration:none" id="fl-report" href="/field-report?f=' + encodeURIComponent(pts.map(function (q) { return q.lat.toFixed(5) + ',' + q.lng.toFixed(5); }).join('~')) + '" target="_blank" rel="noopener">Printable land report</a> Free, no sign-up.</p>';
       Array.prototype.forEach.call(b.querySelectorAll('[data-lyr]'), function (el) { el.addEventListener('click', function () { toggleLayer(el.getAttribute('data-lyr'), el); }); });
@@ -1586,6 +1587,9 @@
         var reg = x[0] || {}, co = x[1];
         if (!co) { set('fl-parcel', '<div class="fl-empty"><b>We could not place this field in a county.</b><p class="fl-note">Parcel lines and sales need the county. Try the field again in a minute.</p></div>'); set('fl-comps', ''); return; }
         S.st = co.abbr;
+        // the monthly land sale email covers FSLand.EMAIL_ST only (components/land-sales.js EMAIL): its ask
+        // (components/land-alert.js, placed after #fl-ask-on) shows for a field in one of them, never elsewhere
+        var at = document.getElementById('fl-ask-at'); if (at && FSLand.EMAIL_ST.indexOf(co.abbr) >= 0) at.id = 'fl-ask-on';
         return (co.fips ? Promise.resolve(co.fips) : fipsOf(co.abbr, co.name)).then(function (fips) {
           if (!live()) return;
           S.fips = fips;

@@ -1097,9 +1097,10 @@
   var _peek={};
 
   // ── utils ───────────────────────────────────────────────────────────
-  function postJSON(url, body){
+  // ms: how long to wait before giving up (45 s unless the caller has less time left)
+  function postJSON(url, body, ms){
     var opt={ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) }, id=null;
-    if(typeof AbortController!=='undefined'){ var ctrl=new AbortController(); opt.signal=ctrl.signal; id=setTimeout(function(){ try{ctrl.abort();}catch(e){} }, 45000); }
+    if(typeof AbortController!=='undefined'){ var ctrl=new AbortController(); opt.signal=ctrl.signal; id=setTimeout(function(){ try{ctrl.abort();}catch(e){} }, ms||45000); }
     return fetch(url, opt)
       .then(function(r){ clearTimeout(id); if(!r.ok) throw new Error(r.status); return r.json(); }, function(e){ clearTimeout(id); throw e; });
   }
@@ -1118,7 +1119,7 @@
   // touch or key press, or when a field is picked. The print report, boundary
   // export and note photos are field-scout-extras.js, fetched on their buttons.
   // Both reach this file's variables through FSX (getters, so always the live value).
-  var FS_READ_SRC='/field-scout-read.js?v=35', FS_EXTRAS_SRC='/field-scout-extras.js?v=9';
+  var FS_READ_SRC='/field-scout-read.js?v=36', FS_EXTRAS_SRC='/field-scout-extras.js?v=9';
   var RM=null, XM=null, _rmP=null, _xmP=null;
   var FSX=Object.defineProperties({}, {
     map:{get:function(){ return map; }, set:function(v){ map=v; }},

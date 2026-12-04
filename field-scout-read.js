@@ -115,6 +115,7 @@ window.__fsRead = function (FSX) {
       fieldHead(acres, c) +
       '<div class="fs-section fs-insight-section fs-answer" id="fs-insight-wrap">'+
         '<div class="fs-section-body" id="fs-insight" aria-live="polite">'+answerHtml()+'</div>'+
+        '<p class="fs-answer-links" id="fs-answer-links">'+answerLinks()+'</p>'+
       '</div>' +
       (document.getElementById('fs-deck') ? '' : notesSectionHTML());
     var D=document.getElementById('fs-deck');
@@ -168,7 +169,7 @@ window.__fsRead = function (FSX) {
 
   // ── Parcel, owner, transfers, sold land, flood and wetlands: field-scout-land.js,
   // fetched only when a field is picked (it is not on the first screen).
-  var FS_LAND_SRC='/field-scout-land.js?v=20', _landP=null, LAND=null;
+  var FS_LAND_SRC='/field-scout-land.js?v=21', _landP=null, LAND=null;
   function loadLand(poly){
     if(LAND) LAND.clear();
     if(!_landP) _landP=new Promise(function(ok, no){
@@ -221,11 +222,14 @@ window.__fsRead = function (FSX) {
   var MISS_LABEL = { 'fs-soil':'Soil', 'fs-rot':'Crop history', 'fs-wx':'Weather and drought', 'fs-wxnow':'Weather now', 'fs-season':'Rain since Jan 1', 'fs-hailb':'Hail reports',
     'fs-vigor':'Satellite', 'fs-bids':'Bids nearby', 'fs-rent':'Cash rent', 'fs-land':'Parcel, owner and sales', 'fs-atlas':'County record',
     'fs-market':'State basis', 'fs-hood':'Who farms around here', 'fs-cond':'State crop condition', 'fs-drought':'Drought',
-    'fs-rain':'Rain since Jan 1', 'fs-gdu':'Heat units' };
+    'fs-rain':'Rain since Jan 1', 'fs-gdu':'Heat units', 'fs-landval':'Land value' };
   function showSec(el){ var s=el.closest && el.closest('.fs-section'); if(s) s.hidden=false; }
+  function hideSec(id){ var el=document.getElementById(id), s=el&&el.closest&&el.closest('.fs-section'); if(el){ el.innerHTML=''; el.hidden=true; } if(s) s.hidden=true; }
   function setErr(id, msg){
     var el=document.getElementById(id);
     if(FSX.FIELD){ FSX.FIELD.missing=FSX.FIELD.missing||{}; FSX.FIELD.missing[id]=String(msg); }
+    // no county record means no county land value: say it once, with the same reason
+    if(id==='fs-atlas' && FSX.FIELD && FSX.FIELD.landVal===undefined && !(FSX.FIELD.county&&FSX.FIELD.county.atlasFips)){ FSX.FIELD.landVal=null; FSX.FIELD.missing['fs-landval']=String(msg); }
     if(el){
       el.innerHTML=''; el.style.minHeight=''; el.setAttribute('data-empty','1'); el.hidden=true;
       var s=el.closest && el.closest('.fs-section');
@@ -284,37 +288,56 @@ window.__fsRead = function (FSX) {
   // resolves { d, s, c, countyError, direct:true } from USDA directly, { error } when USDA refused
   // or did not answer (a non-200, an XML exception, a network or browser refusal), or null when
   // components/soil-read.js itself did not load
-  function soilDirect(wkt){
+  function soilDirect(wkt, ms){
     return soilLib().then(function(S){
-      return S.askField(wkt, 25000).then(function(rows){
+      return S.askField(wkt, ms).then(function(rows){
         var s=S.summarize(rows);
         if(!s || !s.area) return { d:{ ext:true, Table:rows }, s:s, c:null, direct:true };
-        return S.askCounty(s.area, 15000).then(function(r){ return { c:S.county(r) }; }, function(e){ return { c:null, e:e }; })
+        return S.askCounty(s.area, 8000).then(function(r){ return { c:S.county(r) }; }, function(e){ return { c:null, e:e }; })
           .then(function(k){ return { d:{ ext:true, Table:rows }, s:s, c:k.c, countyError:k.e||null, direct:true }; });
       }, function(e){ return { error:e }; });
     }, function(){ return null; });
   }
-  function loadSoil(poly, tries){
-    var gen = FSX.fieldGen;
+  // Dec 4, 2026 (panel, the scout seat): one try, SOIL_CAP_MS in all. It was USDA 25 s, then the
+  // worker 45 s, then both again: up to 141 s behind a 45rem empty box on a slow phone. Now a short
+  // "Reading soils" line while it reads, the worker only with the time USDA left, and when the cap
+  // passes or both fail, one plain line with a Try again button (the reason is named once under
+  // "Not shown for this field"). A late answer after the cap is dropped; Try again asks afresh.
+  var SOIL_CAP_MS=30000, SOIL_DIRECT_MS=20000, SOIL_WORKER_MIN_MS=5000;
+  function loadSoil(poly){
+    var gen = FSX.fieldGen, t0 = Date.now(), done = false;
     var wkt = wktPolygon(poly);
-    // hold the soil card's room while it reads (a three-unit Iowa answer is about 540 px tall at
-    // 1280 and 820 px on a phone, from 49 px reading), so the cards after it hardly move
     var box = document.getElementById('fs-soil');
-    if(box && !tries) box.style.minHeight = (window.matchMedia && matchMedia('(max-width:559px)').matches) ? '45rem' : '33rem';   // the Story card answered, Nov 20, 2026 (the method notes now in the fold)
+    if(box){ box.style.minHeight=''; box.hidden=false; showSec(box); box.innerHTML='<div class="fs-loading"><span class="fs-spin"></span>Reading soils</div>'; }
+    function live(){ return !done && gen===FSX.fieldGen; }
+    function give(msg){
+      if(!live()) return; done=true;
+      if(FSX.FIELD){ FSX.FIELD.missing=FSX.FIELD.missing||{}; FSX.FIELD.missing['fs-soil']=String(msg); renderMissing(); }
+      var el=document.getElementById('fs-soil');
+      if(el){ el.hidden=false; showSec(el); el.innerHTML='<p class="fs-soil-retry">Soils didn&rsquo;t load. <button type="button" class="fs-linkbtn" id="fs-soil-again">Try again</button></p>';
+        var b=document.getElementById('fs-soil-again'); if(b) b.addEventListener('click', function(){
+          if(gen!==FSX.fieldGen) return;
+          if(FSX.FIELD.missing) delete FSX.FIELD.missing['fs-soil']; renderMissing(); recomputeInsight();
+          loadSoil(poly);
+        }); }
+      recomputeInsight();   // the answer drops the soils it will not get
+    }
+    var cap = setTimeout(function(){ give('No soil read for this field: the USDA soil survey (SSURGO) did not answer within '+Math.round(SOIL_CAP_MS/1000)+' seconds.'); }, SOIL_CAP_MS);
     var why = null;
-    soilDirect(wkt)
+    soilDirect(wkt, SOIL_DIRECT_MS)
       .then(function(dir){
-        if(gen !== FSX.fieldGen) return;
-        if(dir && !dir.error) return drawSoil(dir.d, dir, null);
+        if(!live()) return;
+        if(dir && !dir.error){ done=true; clearTimeout(cap); return drawSoil(dir.d, dir, null); }
         why = dir && dir.error;
-        return postJSON(FS_WORKER + '/soil', { wkt: wkt }).then(function(d){ if(gen === FSX.fieldGen) drawSoil(d, null, why); });
+        var left = SOIL_CAP_MS - (Date.now()-t0);
+        if(left < SOIL_WORKER_MIN_MS) throw new Error('no time left');
+        return postJSON(FS_WORKER + '/soil', { wkt: wkt }, left).then(function(d){ if(live()){ done=true; clearTimeout(cap); drawSoil(d, null, why); } });
       })
       .catch(function(){
-        if(gen!==FSX.fieldGen) return;
-        // SSURGO upstream flakes transiently (502/504): retry once before giving up.
-        if(!tries){ setTimeout(function(){ if(gen===FSX.fieldGen) loadSoil(poly, 1); }, 1500); return; }
-        if(why && window.AgSoil){ setErr('fs-soil','No soil read for this field. USDA Soil Data Access: '+esc(window.AgSoil.reason(why))+'. The Field Scout server did not answer either. Tap the field again to retry.'); return; }
-        setErr('fs-soil','No soil read for this field: the USDA soil survey (SSURGO) did not answer. Tap the field again to retry.');
+        if(!live()) return;
+        clearTimeout(cap);
+        if(why && window.AgSoil){ give('No soil read for this field. USDA Soil Data Access: '+esc(window.AgSoil.reason(why))+'. The Field Scout server did not answer either.'); return; }
+        give('No soil read for this field: the USDA soil survey (SSURGO) did not answer.');
       });
   }
   function drawSoil(d, dir, directErr){
@@ -804,6 +827,8 @@ window.__fsRead = function (FSX) {
     var st=String(cy.abbr).toLowerCase();
     return Promise.all([getJSON('/data/rain/'+st+'.json'), getJSON('/data/rain/daily/'+st+'.json').catch(function(){ return null; })]).then(function(x){
       var R=x[0], D=x[1], f=String(cy.fips), rec=R&&R.counties&&R.counties[f], via=null;
+      // a county with its own gauge has a county rain page; else the state's rain page lists its neighbors
+      if(R&&R.counties&&FSX.FIELD&&FSX.FIELD.county===cy){ FSX.FIELD.rainHas = R.counties[f] ? 'county' : 'state'; recomputeInsight(); }
       if(!rec && R && R.none && R.none[f] && R.none[f].near && R.counties[R.none[f].near]){ via=R.none[f].near; rec=R.counties[via]; }
       // Nov 17: a gauge with a total but no NOAA normal (a CoCoRaHS gauge, often) still gives the card its total; only the comparison goes
       if(!rec || rec.total==null || !rec.station) return null;
@@ -829,8 +854,6 @@ window.__fsRead = function (FSX) {
   // Pure: the clock and the data come in as arguments, so the tests run it as it stands.
   var SEASON_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function isoLabel(iso){ var m=/^\d{4}-(\d\d)-(\d\d)/.exec(String(iso||'')); return m ? SEASON_MON[+m[1]-1]+' '+(+m[2]) : ''; }
-  // "the 1991-2020 normal" for gauge rain; the GDU line keeps its own "N-year average"
-  function pLbl(se){ return se&&se.pLbl ? 'the '+se.pLbl : 'normal'; }
   // Heat units from Jan 1 (base 50 F, 86 F cap) for this year and the years before, all cut at the
   // same calendar day. cutoffIso (the rain gauge's last day) pulls the heat units back to the same day
   // when it is earlier than the last grid day, so the card compares like with like. frost: the first
@@ -865,50 +888,6 @@ window.__fsRead = function (FSX) {
     if(md>='11-01') return { phase:'after', why:'calendar', frost:null };
     if(md<((s&&s.plantMD)||'05-01')) return { phase:'before', why:'planting', frost:null };
     return { phase:'in', why:null, frost:null };
-  }
-  // The one plain sentence under the two figures. In season it is the crop's read; after the
-  // freeze or harvest it describes the season that was; before planting, the ground going in.
-  // It states what has happened and never what the weather will do.
-  function seasonSay(s, ph){
-    if(!s) return '';
-    var wet=s.pDep!=null&&s.pDep>=1, dry=s.pDep!=null&&s.pDep<=-1, hot=s.gDep!=null&&s.gDep>=75, cool=s.gDep!=null&&s.gDep<=-75, say='';
-    var phase=ph?ph.phase:'in';
-    if(phase==='before'){
-      var rp='', hp='';
-      if(s.pDep!=null){
-        rp = wet ? 'Rain since Jan 1 is running '+s.pDep.toFixed(1)+'″ above '+pLbl(s)+', so the ground goes into planting wetter than usual. '
-           : dry ? 'Rain since Jan 1 is running '+Math.abs(s.pDep).toFixed(1)+'″ below '+pLbl(s)+', so the ground goes into planting drier than usual. '
-           : 'Rain since Jan 1 is close to '+pLbl(s)+'. ';
-      }
-      if(s.gDep!=null){
-        hp = hot ? 'Heat units so far are ahead of the last '+s.n+' years.' : cool ? 'Heat units so far are behind the last '+s.n+' years.' : 'Heat units so far are close to the last '+s.n+' years.';
-      }
-      if(!rp && !hp) return '';
-      return 'Planting is still ahead and the season is not decided. '+rp+hp+' Neither says how summer will go.';
-    }
-    if(phase==='after'){
-      var lead = ph.frost ? 'The season ended with the first hard freeze, '+isoLabel(ph.frost)+'. ' : 'The season is over. ';
-      if(hot&&dry) say='It ran hot and dry: heat ran ahead of the last '+s.n+' years and rain finished behind normal, the combination that tests a crop. The combine has the answer.';
-      else if(hot&&wet) say='It ran warm and well-watered: fast development with moisture to back it, about the best combination there is.';
-      else if(cool&&wet) say='It ran cool and wet: development ran behind, and low ground may have struggled with the surplus.';
-      else if(cool&&dry) say='It ran cool and dry: slow development, though the moisture deficit bit less at that pace.';
-      else if(hot) say='Heat ran ahead of the last '+s.n+' years, so development was ahead of the calendar.';
-      else if(cool) say='Heat units lagged the last '+s.n+' years, so development ran a few days behind.';
-      else if(wet) say='Rain finished ahead of '+pLbl(s)+' at the county gauge: moisture was banked, not a limiting factor.';
-      else if(dry) say='Rain finished behind '+pLbl(s)+' at the county gauge, a shortfall to weigh against this year’s yield.';
-      else if(s.pDep!=null&&s.gDep!=null) say='Rain was close to normal and heat close to the last '+s.n+' years, an unremarkable season in the best sense.';
-      return say ? lead+say : '';
-    }
-    if(hot&&dry) say='A hot, dry season so far: the crop is developing fast into a moisture deficit, the combination to watch closest.';
-    else if(hot&&wet) say='Warm and well-watered, fast development with moisture to back it. About the best combination there is.';
-    else if(cool&&wet) say='A cool, wet season: development is running behind, and low ground may be struggling with the surplus.';
-    else if(cool&&dry) say='Cool and dry: slow development, but the moisture deficit bites less at this pace.';
-    else if(hot) say='Heat is running ahead of the last '+s.n+' years; development is ahead of the calendar.';
-    else if(cool) say='Heat units are lagging the last '+s.n+' years. Expect development a few days behind.';
-    else if(wet) say='Rain is running ahead of '+pLbl(s)+' at the county gauge: moisture is banked, not a limiting factor so far.';
-    else if(dry) say='Rain is running behind '+pLbl(s)+' at the county gauge, not acute yet, but the deficit is the number to watch.';
-    else if(s.pDep!=null&&s.gDep!=null) say='Rain is close to normal and heat close to the last '+s.n+' years, an unremarkable season in the best sense.';
-    return say;
   }
   // Satellite passes the page will not call crop vigor. The mean over a field comes from the pixels
   // the mask lets through; snow, haze or a thin slice of the field can leave a sliver (a tree line, a
@@ -958,7 +937,10 @@ window.__fsRead = function (FSX) {
     var rainP = waitCountyFips(20000).then(function(cy){ return cy ? gaugeRain(cy) : null; }).catch(function(){ return null; });
     var gduP = gridRows(c).catch(function(){ return null; });
     rainP.then(function(r){
-      if(gen!==FSX.fieldGen || !r || !r.wk) return;
+      if(gen!==FSX.fieldGen || !r) return;
+      // the answer's rain line needs only the gauge, not the heat-unit grid
+      FSX.FIELD.gauge=r; if(FSX.FIELD.season===undefined) recomputeInsight();
+      if(!r.wk) return;
       var w=window.__fsWx||{}; w.wk=r.wk.inches.toFixed(2); w.wkAt=r.wk.through; w.wkStn=r.station; w.wkMi=r.mi; window.__fsWx=w;
       if(!w.err) FSX.FIELD.weather=w; renderWx();
     });
@@ -1573,7 +1555,7 @@ window.__fsRead = function (FSX) {
       var near=nearestPerElev(flat.filter(function(x){ return re.test(x.commodity) && !SPECIALTY.test(x.commodity) && x.dist!=null; }));
       return near.sort(function(a,b){ return a.dist-b.dist; })[0] || null;
     }
-    if(FSX.FIELD) { FSX.FIELD.bids = { corn:corn, bean:bean, nearCorn:nearestConv(/corn/i), nearBean:nearestConv(/bean|soy/i), zip:zip, count:flat.length }; recomputeInsight(); if(FSX.FIELD._rentRedraw) FSX.FIELD._rentRedraw(); }   // the rent card's gross line needs the bid
+    if(FSX.FIELD) { FSX.FIELD.bids = { corn:corn, bean:bean, nearCorn:nearestConv(/corn/i), nearBean:nearestConv(/bean|soy/i), zip:zip, count:flat.length, at:d&&d.at||null }; recomputeInsight(); if(FSX.FIELD._rentRedraw) FSX.FIELD._rentRedraw(); }   // the rent card's gross line needs the bid
     var shown=(function(){
       var groups={}; flat.forEach(function(x){ var g=x.commodity.toLowerCase(); (groups[g]=groups[g]||[]).push(x); });
       var out=[]; Object.keys(groups).forEach(function(g){ out=out.concat(nearestPerElev(groups[g])); });
@@ -2011,7 +1993,7 @@ window.__fsRead = function (FSX) {
         if(abbr && f.properties && f.properties.st && f.properties.st!==abbr) return false;
         var gm=f.geometry; if(!gm) return false;
         var polys=gm.type==='Polygon'?[gm.coordinates]:gm.type==='MultiPolygon'?gm.coordinates:[];
-        if(polys.some(inPoly)){ hit={fips:String(f.id), name:f.properties&&f.properties.name, st:f.properties&&f.properties.st}; return true; }
+        if(polys.some(inPoly)){ hit={fips:String(f.id), name:f.properties&&f.properties.name, st:f.properties&&f.properties.st, u:f.properties?f.properties.u:undefined}; return true; }
         return false;
       });
       return hit;
@@ -2026,8 +2008,8 @@ window.__fsRead = function (FSX) {
   // not load or the point falls in no county (offshore, Canada, a sliver the simplified lines
   // miss).
   var A2N={}; Object.keys(N2A).forEach(function(n){ A2N[N2A[n]]=n; });
-  function countyStart(gen, c, cty, abbr, stFull, fips, via){
-    FSX.FIELD.county = { name:cty, st:stFull, abbr:abbr, fips:fips||null, via:via };
+  function countyStart(gen, c, cty, abbr, stFull, fips, via, u){
+    FSX.FIELD.county = { name:cty, st:stFull, abbr:abbr, fips:fips||null, via:via, u:u };
     var rl=document.getElementById('fs-rainlink'); if(rl) renderRainLink(c);   // the Field Rain name carries the county
     try{ if(typeof FSX.onCounty==='function') FSX.onCounty(FSX.FIELD.county); }catch(e){}
     loadRentCard(gen, abbr, cty, stFull);
@@ -2041,7 +2023,7 @@ window.__fsRead = function (FSX) {
     fipsByPoint(c, null).then(function(h){
       if(gen!==FSX.fieldGen) return;
       var abbr=h&&h.st, stFull=abbr&&A2N[abbr];
-      if(h&&h.name&&stFull){ countyStart(gen, c, h.name, abbr, stFull, h.fips, 'boundary'); return; }
+      if(h&&h.name&&stFull){ countyStart(gen, c, h.name, abbr, stFull, h.fips, 'boundary', h.u); return; }
       countyByNominatim(c, gen);
     }, function(){ if(gen===FSX.fieldGen) countyByNominatim(c, gen); });
   }
@@ -2055,10 +2037,10 @@ window.__fsRead = function (FSX) {
         var stFull=ad.state, abbr=N2A[stFull]||(iso&&iso[1]);
         // Virginia's independent cities carry no county in OSM; NASS lists them as "X City".
         var cty=(ad.county||(abbr==='VA'&&ad.city?ad.city+' City':'')).replace(/\s+(County|Parish|Borough|Census Area)$/i,'');
-        if(!abbr||!cty){ ['fs-rent','fs-market','fs-hood','fs-cond','fs-atlas'].forEach(function(id){ setErr(id, 'This spot didn’t resolve to a US county; the county and state layers only cover the fifty states.'); }); return; }
+        if(!abbr||!cty){ ['fs-rent','fs-market','fs-hood','fs-cond','fs-atlas','fs-landval'].forEach(function(id){ setErr(id, 'This spot didn’t resolve to a US county; the county and state layers only cover the fifty states.'); }); return; }
         countyStart(gen, c, cty, abbr, stFull, null, 'nominatim');
       })
-      .catch(function(){ if(gen!==FSX.fieldGen) return; ['fs-rent','fs-market','fs-hood','fs-cond','fs-atlas'].forEach(function(id){ setErr(id, ERR_ALL); }); });
+      .catch(function(){ if(gen!==FSX.fieldGen) return; ['fs-rent','fs-market','fs-hood','fs-cond','fs-atlas','fs-landval'].forEach(function(id){ setErr(id, ERR_ALL); }); });
   }
   function loadRentCard(gen, abbr, cty, stFull){
     getJSON('/data/cash-rent/'+abbr+'.json').then(function(d){
@@ -2094,7 +2076,9 @@ window.__fsRead = function (FSX) {
       // Atlas, its county sheet and this report now print one number for a county; before, this
       // card printed the /cash-rent trend (Story IA 3.9 bu/yr) while the sheet printed another.
       var lv=recentLevel(ad&&ad['yield']);
-      var bid=FSX.FIELD.bids&&FSX.FIELD.bids.corn?FSX.FIELD.bids.corn.cash:null;
+      // the gross line prices corn at the bid the answer and the bid card show first: the nearest
+      // elevator's, named with its miles (Dec 4, 2026; it was the best bid of the most-quoted month, unnamed)
+      var nb=FSX.FIELD.bids&&FSX.FIELD.bids.nearCorn, bid=nb&&isFinite(nb.cash)?nb.cash:null;
       var yl=null, ylab='';
       if(lv){ yl=lv.avg; ylab='County corn, recent level: <strong>'+lv.avg.toFixed(1)+' bu/ac</strong> ('+lv.from+'–'+lv.to+', high and low year dropped)'; }
       else if(cornY&&cornY.trend){ yl=Math.round(cornY.trend); ylab='County corn trend: <strong>'+yl+' bu/ac</strong>'+(cornY.last!=null?' (recent county average: '+cornY.last+' bu)':''); }
@@ -2109,9 +2093,9 @@ window.__fsRead = function (FSX) {
       else if(pt&&pt.v!=null&&pt.b==='all'){ ylShare=yl; }
       else if(!pt&&!irrSeen){ ylShare=yl; }
       if(yl){
-        var bm=FSX.FIELD.bids&&FSX.FIELD.bids.corn&&FSX.FIELD.bids.corn.mon;
+        var bm=nb&&nb.mon;
         var money = !bid ? '' : ylShare
-          ? ' At $'+bid.toFixed(2)+' nearby corn'+(bm?' ('+bm+' delivery)':'')+', a corn year grosses $'+Math.round(ylShare*bid).toLocaleString('en-US')+'/ac'+shareWhy+' and rent takes '+Math.round(val/(ylShare*bid)*100)+'% of it.'
+          ? ' At $'+bid.toFixed(2)+' corn at '+esc(nb.elev)+(nb.dist!=null?', '+Math.round(nb.dist)+' mi':'')+(bm?' ('+esc(bm)+' delivery)':'')+', a corn year grosses $'+Math.round(ylShare*bid).toLocaleString('en-US')+'/ac'+shareWhy+' and rent takes '+Math.round(val/(ylShare*bid)*100)+'% of it.'
           : ' Rent share not shown: this county\u2019s corn yield mixes irrigated and dryland acres, so dividing dryland rent by it would understate the share.';
         html+='<p class="fs-cline">'+ylab+'.'+money+' <a class="fs-act-link" href="/cash-lease?st='+abbr+'" target="_blank" rel="noopener">Run this lease in Cash Lease &rarr;</a></p>';
       }
@@ -2161,9 +2145,51 @@ window.__fsRead = function (FSX) {
     if(ok(Lv)&&Lv.cattle&&Lv.cattle.value!=null) rows.push(['Cattle and calves', n0(Lv.cattle.value)+' head', '2022 census']);
     return rows;
   }
+  // ── The county's land value for the answer (Dec 4, 2026, the Atlas rule): the middle of the
+  // county's recorded farm sales with their count where it has SALE_MIN_N or more in the Atlas's 24-month
+  // window (data/land-sales/map/<st>.json, Florida's data/land-sales/fl.json, the files the Atlas map
+  // reads), in the states whose sales are recorded transfers; elsewhere the 2022 census value, labelled. The census value the Atlas holds back (it moved
+  // far off the counties next door) is held back here too.
+  var SALE_MIN_N=5;   // build_land_summary.MIN_N, FSLand.MIN_N: under 5 sales, no middle price
+  var _saleSt={};
+  function mdyMon(iso){ var m=/^(\d{4})-(\d{2})/.exec(String(iso||'')); return m ? MON[+m[2]-1]+' '+m[1] : ''; }
+  function saleCounties(st){
+    st=String(st||'').toLowerCase();
+    if(!_saleSt[st]) _saleSt[st]=getJSON(st==='fl' ? '/data/land-sales/fl.json' : '/data/land-sales/map/'+st+'.json', 20000).then(function(d){
+      var by={};
+      if(st==='fl'){ Object.keys(d&&d.counties||{}).forEach(function(f){ var c=d.counties[f], u=c&&c.usual||{}; by[f]={ med:u.med, n:u.n, w:c&&c.w24 }; }); }
+      // auction results (basis 'auction': IA, KY, MI, MO, NE, OH, OK, PA, SD, WA) are not recorded sales: census there
+      else if(d && d.ccols && d.counties && d.basis!=='auction'){ var cc=d.ccols; d.counties.forEach(function(row){ var r={}; cc.forEach(function(k,i){ r[k]=row[i]; }); by[String(r.fips)]={ med:r.med, n:r.n, w:d.w24 }; }); }
+      return by;
+    }, function(){ return null; });
+    return _saleSt[st];
+  }
+  function landValue(gen, fips){
+    var cy=FSX.FIELD&&FSX.FIELD.county; if(!cy||!fips||FSX.FIELD.landVal!==undefined||cy.landFips===fips) return;
+    cy.landFips=fips;
+    saleCounties(cy.abbr).then(function(by){
+      if(gen!==FSX.fieldGen) return;
+      var r=by&&by[fips];
+      if(r && r.med && typeof r.n==='number' && r.n>=SALE_MIN_N){
+        var w=Array.isArray(r.w)?r.w:null;
+        FSX.FIELD.landVal={ kind:'sale', med:+r.med, n:r.n, from:w?mdyMon(w[0]):'', to:w?mdyMon(w[1]):'' };
+        recomputeInsight(); return;
+      }
+      return atlasCounty(fips).then(function(d){
+        if(gen!==FSX.fieldGen) return;
+        var V=d&&d.value;
+        if(V && V.status==='ok' && V.latest!=null && !V.flag){ FSX.FIELD.landVal={ kind:'census', v:+V.latest, year:V.latest_year||2022 }; recomputeInsight(); return; }
+        FSX.FIELD.landVal=null;
+        setErr('fs-landval', !d ? 'could not read: the Farmland Atlas county record did not load.'
+          : V && V.flag ? 'the 2022 census value moved far off the counties next door, so the Atlas holds it back.'
+          : 'no recorded sales or census land value for this county.');
+      });
+    });
+  }
   function atlasCard(gen, fips){
     if(!fips||!FSX.FIELD||!FSX.FIELD.county||FSX.FIELD.county.atlasFips===fips) return;
     FSX.FIELD.county.atlasFips=fips;
+    landValue(gen, fips);
     atlasCounty(fips).then(function(d){
       if(gen!==FSX.fieldGen) return;
       if(!d){ setErr('fs-atlas','The county’s Farmland Atlas record didn’t load; refresh in a minute.'); return; }
@@ -2243,7 +2269,7 @@ window.__fsRead = function (FSX) {
           if(!fips){ fips=trec.k; if(FSX.FIELD.county) FSX.FIELD.county.fips=fips; }
           atlasCard(gen, fips);
           html+=bigline(pct+'%','blue','rented ground','');
-          html+='<p class="fs-cline">'+esc(cty)+' Co farms rent <strong>'+Math.round(rented).toLocaleString('en-US')+' of '+Math.round(denom).toLocaleString('en-US')+' acres</strong> ('+ly+' census)'+(pct>=60?', landlord country, and rents show it.':'.')+'</p>';
+          html+='<p class="fs-cline">'+esc(cty)+' Co farms rent <strong>'+Math.round(rented).toLocaleString('en-US')+' of '+Math.round(denom).toLocaleString('en-US')+' acres</strong> ('+ly+' census).</p>';
           FSX.FIELD.county.tenure={ pct:pct, rented:rented, total:denom, year:ly };
         }
       }
@@ -2269,10 +2295,14 @@ window.__fsRead = function (FSX) {
   function loadCondCard(gen, abbr, stFull){
     Promise.all([
       getJSON('/data/conditions/conditions.json').catch(function(){ return null; }),
-      getJSON('/data/cond-yield/fit.json').catch(function(){ return null; })
+      getJSON('/data/cond-yield/fit.json').catch(function(){ return null; }),
+      getJSON('/data/crop-progress.json').catch(function(){ return null; })
     ]).then(function(res){
       if(gen!==FSX.fieldGen) return;
-      var c=res[0], f=res[1];
+      var c=res[0], f=res[1], cp=res[2];
+      // out of season (crop-progress.json in_season false, the rule the home page and Fast Facts use)
+      // the last rating is a past season's: the card is left out, as a closed season, not a failed read
+      if(cp && cp.in_season===false){ hideSec('fs-cond'); return; }
       var isBeans = thisYearBeans();
       var haveSoy = c&&c.crops&&c.crops.soybeans;
       var cropKey = (isBeans&&haveSoy)?'soybeans':'corn', cropWord = cropKey;
@@ -2310,10 +2340,37 @@ window.__fsRead = function (FSX) {
     return names.sort(function(a,b){ return b.ac-a.ac; }).slice(0,3).map(function(x){ return { name:x.name, ac:x.ac, pct: tot>0 ? Math.round(x.ac/tot*100) : null }; });
   }
   function nccpiParts(s){ var p=[]; if(s.nccpiCorn!=null) p.push('corn '+s.nccpiCorn.toFixed(2)); if(s.nccpiSoy!=null) p.push('soybeans '+s.nccpiSoy.toFixed(2)); return p.join(', '); }
+  // Dec 4, 2026 (panel, the scout seat): the lines a farmer acts on lead the answer, from what has
+  // loaded: the nearest elevator's corn bid, the county rent, the county land value and the rain at the
+  // county gauge. A part on its way says "reading"; one that did not answer is left out here and named
+  // once under "Not shown for this field".
+  function answerAct(){
+    var F=FSX.FIELD||{}, cy=F.county, M=F.missing||{}, se=F.season, b=F.bids, out=[];
+    var W='<span class="fs-ans-wait">reading</span>';
+    function li(k, v){ out.push('<li><b>'+k+'</b> '+v+'</li>'); }
+    var nc=b&&b.nearCorn;
+    if(nc && isFinite(nc.cash)){
+      // the board's own posted day; else the day of the copy it came from (the bid card's source line says which)
+      var pd=postedDay(nc.posted), cd=!pd&&b.at?postedDay(b.at):'';
+      li('Corn', '<b>$'+nc.cash.toFixed(2)+'</b> at '+esc(nc.elev)+(nc.dist!=null?', '+Math.round(nc.dist)+' mi':'')+(nc.mon?', '+esc(nc.mon.replace(/ ’\d\d$/,''))+' delivery':'')+(pd?', posted '+esc(pd):cd?', as of '+esc(cd):''));
+    } else if(!b && !M['fs-bids']) li('Corn', W);
+    var rt=cy&&cy.rent;
+    if(rt && rt.val!=null) li('Rent', '<b>$'+Math.round(rt.val)+'/ac</b> non-irrigated, '+rt.year+' USDA county survey');
+    else if(!M['fs-rent']) li('Rent', W);
+    var lv=F.landVal;
+    if(lv && lv.kind==='sale') li('Land', '<b>$'+Math.round(lv.med).toLocaleString('en-US')+'/ac</b>, the middle of '+lv.n+' recorded farm sales'+(lv.from?', '+lv.from+' to '+lv.to:''));
+    else if(lv && lv.kind==='census') li('Land', '<b>$'+Math.round(lv.v).toLocaleString('en-US')+'/ac</b>, '+lv.year+' census');
+    else if(lv===undefined && !M['fs-landval']) li('Land', W);
+    var g=F.gauge;
+    if(!(se && se.pNow!=null) && g && g.total!=null) se={ pNow:g.total, thru:g.thru, pct:g.pct, station:g.station, mi:g.mi };
+    if(se && se.pNow!=null) li('Rain', '<b>'+se.pNow.toFixed(1)+' in</b> since Jan 1'+(se.thru?' through '+esc(isoLabel(se.thru)):'')+(se.pct!=null?', '+Math.round(se.pct)+'% of normal':'')+(se.station?' at '+esc(se.station)+(se.mi!=null?', '+Math.round(se.mi)+' mi':''):''));
+    else if(se===undefined && !M['fs-season']) li('Rain', W);
+    return out.length ? '<ul class="fs-answer-act">'+out.join('')+'</ul>' : '';
+  }
   function answerHtml(){
-    var F=FSX.FIELD||{}, s=F.soil, r=F.rotation, d=F.drought, se=F.season, cy=F.county, M=F.missing||{};
+    var F=FSX.FIELD||{}, s=F.soil, r=F.rotation, d=F.drought, cy=F.county, M=F.missing||{};
     var W='<span class="fs-ans-wait">reading</span>', out=[];
-    out.push('<b>'+(F.acres!=null?(+F.acres).toFixed(1):'')+' acres</b>'+(cy&&cy.name?' in '+esc(cy.name)+' County, '+esc(cy.st||cy.abbr||''):''));
+    var lead='<p class="fs-answer-lead"><b>'+(F.acres!=null?(+F.acres).toFixed(1):'')+' acres</b>'+(cy&&cy.name?' in '+esc(cy.name)+' County, '+esc(cy.st||cy.abbr||''):'')+'.</p>';
     if(s && s.classes && s.classes.length){
       var parts=nccpiParts(s);
       // CSR2 next to NCCPI where USDA rates it (Iowa), the soil card's own figure
@@ -2335,20 +2392,41 @@ window.__fsRead = function (FSX) {
         out.push('Last 3 years on USDA&rsquo;s crop map: '+(nm[0]===nm[1]&&nm[1]===nm[2] ? nm[0]+', '+r.years[n-3]+' to '+r.years[n-1] : last3.join(', ')));
       }
     } else if(r==null && !M['fs-rot']) out.push('Last 3 crops: '+W);
-    var wx=[];
-    if(d && d.cat!=null) wx.push((d.cat==='None'?'No drought':/D0/.test(d.cat)?'Abnormally dry, D0':esc(d.cat.replace(/ \((D\d)\)$/, ' drought, $1')))+' ('+(d.approx?'county-wide, ':'')+(usdmWeek(d.wk)?usdmWeek(d.wk)+' map':'this week’s map')+')');
-    else if(d==null && !M['fs-drought']) wx.push('Drought: '+W);
-    if(se && se.pNow!=null) wx.push((wx.length?'rain':'Rain')+' since Jan 1 '+se.pNow.toFixed(1)+' in'+(se.pct!=null?', '+Math.round(se.pct)+'% of normal':''));
-    else if(se===undefined && !M['fs-season']) wx.push((wx.length?'rain':'Rain')+' since Jan 1: '+W);
-    if(wx.length) out.push(wx.join('; '));
-    return '<p class="fs-answer-p">'+out.join('. ')+'.</p>';
+    if(d && d.cat!=null) out.push((d.cat==='None'?'No drought':/D0/.test(d.cat)?'Abnormally dry, D0':esc(d.cat.replace(/ \((D\d)\)$/, ' drought, $1')))+' ('+(d.approx?'county-wide, ':'')+(usdmWeek(d.wk)?usdmWeek(d.wk)+' map':'this week’s map')+')');
+    else if(d==null && !M['fs-drought']) out.push('Drought: '+W);
+    return lead + answerAct() + '<p class="fs-answer-p">'+(out.length?out.join('. ')+'.':'')+'</p>';
+  }
+  // The county's own pages share one path: the Farmland Atlas sheet (scripts/build_atlas_pages.py,
+  // slugify of the county's label) and the county rain page (scripts/county_rain.py takes the Atlas slug).
+  // Built from the county boundary file's name and unit, so no fetch is needed.
+  function fsSlug(t){
+    t=String(t||''); try{ t=t.normalize('NFKD').replace(/[̀-ͯ]/g,''); }catch(e){}
+    t=t.toLowerCase().replace(/&/g,' and ').replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    return t||'x';
+  }
+  function countyPath(cy){
+    if(!cy || !cy.name || !cy.st || cy.via!=='boundary') return null;
+    var u = cy.u==null ? 'County' : cy.u;
+    return fsSlug(cy.st)+'/'+fsSlug(u ? cy.name+' '+u : cy.name);
+  }
+  // Under the answer: the county rain page, the county on the Farmland Atlas, spray weather at this field
+  function answerLinks(){
+    var F=FSX.FIELD||{}, cy=F.county, p=countyPath(cy), out=[];
+    if(cy && cy.st && F.rainHas==='county' && p) out.push('<a href="/rain/'+p+'">County rain</a>');
+    else if(cy && cy.st && F.rainHas) out.push('<a href="/rain/'+fsSlug(cy.st)+'">'+esc(cy.st)+' rain by county</a>');
+    if(p) out.push('<a href="/farmland-atlas/'+p+'">County on the Farmland Atlas</a>');
+    else if(cy && cy.fips) out.push('<a href="/farmland-atlas#'+esc(cy.fips)+'">County on the Farmland Atlas</a>');
+    if(F.lat!=null && F.lng!=null) out.push('<a href="/spray?f='+(+F.lat).toFixed(4)+','+(+F.lng).toFixed(4)+'">Spray weather at this field</a>');
+    return out.join(' <span aria-hidden="true">&middot;</span> ');
   }
   function recomputeInsight(){
     if(!FSX.FIELD) return;
     var el=document.getElementById('fs-insight'); if(!el) return;
     var h=answerHtml(); if(el.innerHTML!==h) el.innerHTML=h;
+    var lk=document.getElementById('fs-answer-links'), lh=answerLinks(); if(lk && lk.innerHTML!==lh) lk.innerHTML=lh;
     // the field report and the changed-since check read this; it holds facts only, no verdict
-    FSX.FIELD.read = { verdict:null, flags:[], lines:[h.replace(/^<p[^>]*>|<\/p>$/g,'')] };
+    var lines=[]; h.replace(/<(p|li)[^>]*>([\s\S]*?)<\/\1>/g, function(a, t, x){ if(x) lines.push(x); return a; });
+    FSX.FIELD.read = { verdict:null, flags:[], lines:lines };
     if(h.indexOf('fs-ans-wait')<0){ scheduleSettle(); warmPicture(); }
   }
 
