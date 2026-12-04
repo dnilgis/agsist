@@ -1,16 +1,15 @@
 {
-  "updated": "2026-12-03T21:54:59Z",
+  "updated": "2026-12-04T22:02:28Z",
   "corn": {
-    "pct": 42,
-    "cur": 4.5,
+    "pct": 34,
+    "cur": 4.4425,
     "lo": 3.6775,
     "hi": 8.1825,
-    "median": 4.6412,
-    "n": 262,
+    "median": 4.64,
+    "n": 261,
     "years": 5,
-    "read": "At the 42nd percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 34th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 261 weekly closes, continuous front-month).",
     "hist": [
-      5.86,
       5.885,
       5.9325,
       6.0575,
@@ -272,20 +271,19 @@
       4.345,
       4.4675
     ],
-    "hist_from": "2021-11-29",
+    "hist_from": "2021-12-06",
     "hist_to": "2026-11-30"
   },
   "soybean": {
     "pct": 55,
-    "cur": 12.6025,
+    "cur": 12.58,
     "lo": 9.3875,
     "hi": 17.455,
-    "median": 12.075,
-    "n": 262,
+    "median": 12.0575,
+    "n": 261,
     "years": 5,
-    "read": "At the 55th percentile of the last 5 years \u2014 right around the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 55th percentile of the last 5 years \u2014 right around the 5-year midpoint (n = 261 weekly closes, continuous front-month).",
     "hist": [
-      12.6725,
       12.6775,
       12.8525,
       13.32,
@@ -547,20 +545,19 @@
       12.2075,
       12.6625
     ],
-    "hist_from": "2021-11-29",
+    "hist_from": "2021-12-06",
     "hist_to": "2026-11-30"
   },
   "wheat": {
-    "pct": 32,
-    "cur": 5.645,
+    "pct": 33,
+    "cur": 5.615,
     "lo": 4.985,
     "hi": 13.48,
-    "median": 6.0175,
-    "n": 262,
+    "median": 6.0025,
+    "n": 261,
     "years": 5,
-    "read": "At the 32nd percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 33rd percentile of the last 5 years \u2014 below the 5-year midpoint (n = 261 weekly closes, continuous front-month).",
     "hist": [
-      7.945,
       7.82,
       7.75,
       8.1475,
@@ -822,20 +819,19 @@
       5.7425,
       5.665
     ],
-    "hist_from": "2021-11-29",
+    "hist_from": "2021-12-06",
     "hist_to": "2026-11-30"
   },
   "cattle": {
-    "pct": 75,
-    "cur": 220.875,
+    "pct": 73,
+    "cur": 218.9,
     "lo": 131.575,
     "hi": 257.45,
-    "median": 184.2625,
-    "n": 262,
+    "median": 184.275,
+    "n": 261,
     "years": 5,
-    "read": "At the 75th percentile of the last 5 years \u2014 historically high \u2014 above most of the last 5 years (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 73rd percentile of the last 5 years \u2014 above the 5-year midpoint (n = 261 weekly closes, continuous front-month).",
     "hist": [
-      137.675,
       136.85,
       134.75,
       137.05,
@@ -1097,20 +1093,19 @@
       223.0,
       224.35
     ],
-    "hist_from": "2021-11-29",
+    "hist_from": "2021-12-06",
     "hist_to": "2026-11-30"
   },
   "feeders": {
-    "pct": 75,
-    "cur": 327.925,
+    "pct": 74,
+    "cur": 324.025,
     "lo": 153.125,
     "hi": 375.5,
     "median": 249.625,
-    "n": 262,
+    "n": 261,
     "years": 5,
-    "read": "At the 75th percentile of the last 5 years \u2014 historically high \u2014 above most of the last 5 years (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 74th percentile of the last 5 years \u2014 above the 5-year midpoint (n = 261 weekly closes, continuous front-month).",
     "hist": [
-      164.125,
       164.875,
       160.25,
       163.45,
@@ -1372,7 +1367,7 @@
       335.425,
       331.2
     ],
-    "hist_from": "2021-11-29",
+    "hist_from": "2021-12-06",
     "hist_to": "2026-11-30"
   }
 }

@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T21:00:08+00:00",
- "count": 25,
+ "updated": "2026-12-04T21:28:03+00:00",
+ "count": 26,
  "added": 1,
  "state": {
   "px": {
@@ -25,10 +25,25 @@
    "soymeal": {
     "side": "max",
     "rd": "September 29, 2026"
+   },
+   "kcwheat": {
+    "side": "min",
+    "rd": "December 01, 2026"
    }
   }
  },
  "items": [
+  {
+   "id": "cot:December 01, 2026:kcwheat:min",
+   "kind": "positioning",
+   "headline": "Managed money holds its biggest kc wheat net short in a year",
+   "detail": "Net -31,420 contracts as of December 01, 2026, from -24,157 the week before.",
+   "significance": "high",
+   "url": "/cot",
+   "source": "CFTC Commitments of Traders",
+   "day_only": true,
+   "ts": "2026-12-04T12:00:00+00:00"
+  },
   {
    "id": "cot:November 24, 2026:soyoil:flip",
    "kind": "positioning",
