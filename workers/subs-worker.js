@@ -6,7 +6,7 @@
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
  * v5.77 (2026-12-04): CASH FEEDER CATTLE ALERTS AND THE DAILY CATTLE LINE (Sig, Dec 2: cattle tools). Two small changes,
- *   no new route, binding, secret or email type.
+ *   one new emailed route (3 below), no new binding, secret or email type.
  *   1. POST /price-watch-subscribe takes one more kind of symbol beside the futures list: a cash feeder class from
  *   /feeder-cattle-weight-slide, fc-<s|h><class>-<place>: s steers or h heifers, class one of the 50 lb classes
  *   300 to 950, place us, a region id (midwest, nplains, splains, southeast, west) or a lowercase state code, e.g.
@@ -17,6 +17,12 @@
  *   2. POST /subscribe (JSON or form) takes one more optional Daily choice, cattle, read like cw: the reader asked
  *   for the cash feeder cattle line in the Daily. Kept on sub:<email> only when true; not given = left as it was;
  *   /list?format=json adds cattle:true to those rows, /count adds daily_cattle (a count), a /daily-elev save keeps it.
+ *   3. The Daily's "Turn off the cattle line" link: /daily-cattle, signed like /daily-cw, ?k=<link id>&t=hmac16(id +
+ *   "|ct") (old style ?e=&t= with the address + "|ct" also checks), through the front door (FD_ROUTES,
+ *   agsist.com/e?a=daily-cattle). GET changes nothing: it asks with one button. POST with cattle=0, or with no
+ *   field, removes cattle from sub:<email>; cattle=1 puts it back (the off page offers that). Every other field and
+ *   its order are kept as stored. /fd/daily-cattle passes its POST body (256 bytes at most) through, as
+ *   /fd/daily-cw does, so the front door's button sends the page's hidden cattle field. Rate limited. Nothing logged.
  * v5.76 (2026-12-03): BIDS A FARMER REPORTS (Sig, Dec 3). POST /form takes one more kind, bid-report, from the town
  *   pages (components/bid-report.js): elevator (a directory elevId, e plus 9 of 0-9a-z, or a dir_id of the directory's
  *   shapes: reg:ST|slug|town, known:<digits> or known:<company>|<name>|<town>|ST, 120 characters at most; the worker
@@ -1269,6 +1275,7 @@ const LINK_TAILS = {
   "/notice-unsubscribe": () => "",
   "/daily-elev": () => "|de",
   "/daily-cw": () => "|cw",   // v5.57
+  "/daily-cattle": () => "|ct",   // v5.77
   "/watch-confirm": q => "|c|" + (q.get("f") || "").trim(),
   "/watch-unsubscribe": q => { const f = (q.get("f") || "").trim(); return f ? "|w|" + f : "|w"; },
   "/elevator-watch-confirm": q => "|ec|" + (q.get("w") || "").trim().toLowerCase(),
@@ -1460,6 +1467,7 @@ const RATE = {
   // v5.42: a reader links a browser once and saves a few times a day; a
   // 24-character random key cannot be walked at 60 tries an hour.
   "/daily-elev": [10, 30, 300], "/daily-elev/me": [60, 300, 3000], "/daily-elev/set": [60, 300, 3000],
+  "/daily-cattle": [10, 30, 300],   // v5.77: the cattle line's off link
 };
 // Within one Worker isolate the hourly count is exact (JavaScript runs one
 // request at a time), so a burst that lands before KV has caught up is still
@@ -1821,7 +1829,7 @@ function stopInvalid(status) {
 // v5.48: the page's parts ride on the Response, so /fd/<route> can answer them as JSON.
 const FD_PAGE = Symbol("fdPage");
 function fdMark(r, msg, extraHtml, status) { r[FD_PAGE] = { msg, extraHtml: extraHtml || "", status: status || 200 }; return r; }
-const FD_ROUTES = new Set(["/unsubscribe", "/alert-unsubscribe", "/notice-unsubscribe", "/daily-elev", "/daily-cw",
+const FD_ROUTES = new Set(["/unsubscribe", "/alert-unsubscribe", "/notice-unsubscribe", "/daily-elev", "/daily-cw", "/daily-cattle",
   "/watch-confirm", "/watch-unsubscribe", "/elevator-watch-confirm", "/elevator-watch-unsubscribe",
   "/price-watch-confirm", "/price-watch-unsubscribe", "/rp-remind/stop", "/sponsor-confirm", "/sponsor-decide"]);
 function fdText(h) {
@@ -1864,7 +1872,7 @@ async function fdRoute(req, env, url) {
   for (const k of ["CF-Connecting-IP", "Origin", "User-Agent"]) if (req.headers.get(k)) hd.set(k, req.headers.get(k));
   // v5.57: /daily-cw takes its ZIP in the POST body (never the link); no other route gets a body
   let body;
-  if (route === "/daily-cw" && req.method === "POST") {
+  if ((route === "/daily-cw" || route === "/daily-cattle") && req.method === "POST") {   // v5.77: and /daily-cattle's hidden field
     let raw = "";
     try { raw = await req.text(); } catch (x) { raw = ""; }
     if (raw.length > 256) return json({ ok: false, error: "too large" }, 413, h);
@@ -4337,6 +4345,47 @@ async function handle(req, env) {
         ? htmlPage("Your county this week is on.", "<p>On a Thursday when something changed in your county, your AGSIST Daily has a few lines on it. No change, no lines.</p>" + cwTest() +
             "<p>To stop it, use the same link in any Daily.</p>")
         : htmlPage("Your county this week is off.", "<p>Your AGSIST Daily goes on as before.</p>");
+    }
+
+    // ---------- v5.77: the Daily's "Turn off the cattle line" link ----------
+    // Signed like /daily-cw (t = hmac16(address or link id + "|ct")). GET changes nothing; POST removes cattle
+    // (cattle=1 puts it back). Every other field is kept as stored, in its order.
+    if (path === "/daily-cattle") {
+      const e = (url.searchParams.get("e") || "").trim().toLowerCase();
+      const t = url.searchParams.get("t") || "";
+      if (!(EMAIL_RE.test(e) && safeEq(t, await hmac16(e + "|ct", env.UNSUB_SECRET)))) return htmlPage("That link isn't valid.", "", 403);
+      if (req.method !== "GET" && req.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      const action = act(e, t);
+      let sub = null;
+      try { const v = await env.SUBS.get("sub:" + e); sub = v ? JSON.parse(v) : null; } catch (x) { sub = null; }
+      if (!sub || typeof sub !== "object" || Array.isArray(sub))
+        return htmlPage("This address is not on AGSIST Daily.", "<p><a href=\"https://agsist.com/daily\">Sign up on agsist.com</a>, then use the link in your next email.</p>");
+      const btn = (label, v) => "<form method=\"POST\" action=\"" + action + "\"><input type=\"hidden\" name=\"cattle\" value=\"" + v + "\">" +
+        "<button type=\"submit\" style=\"font:inherit;padding:10px 22px;cursor:pointer\">" + label + "</button></form>";
+      const wait = "<p style=\"color:#666\">Nothing changes until you press the button.</p>";
+      const offPage = () => htmlPage("The cattle line is off.", "<p>Your AGSIST Daily goes on as before, without the feeder cattle line.</p>" +
+        btn("Turn it back on", "1") + wait);
+      if (req.method === "GET") {
+        if (sub.cattle !== true) return offPage();
+        return htmlPage("Turn off the cattle line?", "<p>Your AGSIST Daily has a line on cash feeder steer prices near you. The rest of the Daily goes on as before.</p>" +
+          btn("Turn off the cattle line", "0") + wait);
+      }
+      const slow = await rateLimit(req, env, path);
+      if (slow) return slow;
+      let inV = null;
+      try {
+        const ct = req.headers.get("Content-Type") || "";
+        if (ct.includes("json")) { const b = await req.json(); if (b && typeof b === "object") inV = b.cattle; }
+        else if (ct.includes("form")) { const f = await req.formData(); inV = f.get("cattle"); }
+      } catch (x) { /* a button press with no body: turn it off */ }
+      const on = subBool(inV) === true;
+      const rec = {};
+      for (const k of Object.keys(sub)) if (k !== "cattle") rec[k] = sub[k];
+      if (on) rec.cattle = true;
+      if (on !== (sub.cattle === true)) await env.SUBS.put("sub:" + e, JSON.stringify(rec), { metadata: rec });
+      return on
+        ? htmlPage("The cattle line is on.", "<p>When a week of feeder sales is in, your AGSIST Daily has one line on it.</p><p>To stop it, use the link at the bottom of any Daily.</p>")
+        : offPage();
     }
 
     // ---------- WATCH A COUNTY ----------
