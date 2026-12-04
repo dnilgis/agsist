@@ -11,17 +11,18 @@
  *
  * Entry shape: [type, title, sub, url, keywords]
  *   type 0 page, 1 state page, 2 town, 3 county, 4 futures, 5 elevator,
- *   6 town with no page of its own, 7 county rain page (Nov 12, 2026)
+ *   6 town with no page of its own, 7 county rain page (Nov 12, 2026),
+ *   8 sale barn (Dec 4, 2026)
  */
 (function () {
   'use strict';
   if (window.AgsistSearch) return;
 
-  var GROUPS = ['Pages and tools', 'State pages', 'Cash bid towns', 'Farmland atlas counties', 'Futures contracts', 'Elevators', 'Nearby bid towns', 'Rain by county'];
-  var BASE_W = [6, 3, 2, 1, 1, 0, 0, 1];
+  var GROUPS = ['Pages and tools', 'State pages', 'Cash bid towns', 'Farmland atlas counties', 'Futures contracts', 'Elevators', 'Nearby bid towns', 'Rain by county', 'Sale barns'];
+  var BASE_W = [6, 3, 2, 1, 1, 0, 0, 1, 1];
   // words a type answers to, weaker than its own title and keywords
-  var TYPE_WORDS = ['', 'state', 'town cash bids bid elevator', 'county atlas farmland land value rent', 'futures contract', 'elevator elevators coop', 'town cash bids bid', 'county rain rainfall'];
-  var SHOW = [6, 5, 5, 5, 4, 5, 4, 4];
+  var TYPE_WORDS = ['', 'state', 'town cash bids bid elevator', 'county atlas farmland land value rent', 'futures contract', 'elevator elevators coop', 'town cash bids bid', 'county rain rainfall', 'sale barn barns auction cattle'];
+  var SHOW = [6, 5, 5, 5, 4, 5, 4, 4, 5];
   var MAX_ED = function (n) { return n >= 8 ? 2 : n >= 4 ? 1 : 0; };
   var STATE_ABBR = { 'alabama': 'AL', 'alaska': 'AK', 'arizona': 'AZ', 'arkansas': 'AR', 'california': 'CA', 'colorado': 'CO', 'connecticut': 'CT', 'delaware': 'DE', 'florida': 'FL', 'georgia': 'GA', 'hawaii': 'HI', 'idaho': 'ID', 'illinois': 'IL', 'indiana': 'IN', 'iowa': 'IA', 'kansas': 'KS', 'kentucky': 'KY', 'louisiana': 'LA', 'maine': 'ME', 'maryland': 'MD', 'massachusetts': 'MA', 'michigan': 'MI', 'minnesota': 'MN', 'mississippi': 'MS', 'missouri': 'MO', 'montana': 'MT', 'nebraska': 'NE', 'nevada': 'NV', 'new-hampshire': 'NH', 'new-jersey': 'NJ', 'new-mexico': 'NM', 'new-york': 'NY', 'north-carolina': 'NC', 'north-dakota': 'ND', 'ohio': 'OH', 'oklahoma': 'OK', 'oregon': 'OR', 'pennsylvania': 'PA', 'rhode-island': 'RI', 'south-carolina': 'SC', 'south-dakota': 'SD', 'tennessee': 'TN', 'texas': 'TX', 'utah': 'UT', 'vermont': 'VT', 'virginia': 'VA', 'washington': 'WA', 'west-virginia': 'WV', 'wisconsin': 'WI', 'wyoming': 'WY' };
 
@@ -59,7 +60,7 @@
   function stateOf(e) {
     var m = /\b([A-Z]{2})$/.exec(e.type === 5 ? e.sub : e.title);
     if ((e.type === 2 || e.type === 3 || e.type === 5 || e.type === 6 || e.type === 7) && m) return m[1];
-    if (e.type === 1) { var p = /^\/[a-z-]+\/([a-z-]+)/.exec(e.url); return p ? STATE_ABBR[p[1]] || '' : ''; }
+    if (e.type === 1 || e.type === 8) { var p = /^\/[a-z-]+\/([a-z-]+)/.exec(e.url); return p ? STATE_ABBR[p[1]] || '' : ''; }
     return '';
   }
   // Every distinct word in the index gets an id once; a typed word is then
