@@ -104,8 +104,8 @@ var CROPS={
     rollNote:'Front-month contract just rolled to the next month; day-change comparisons span two contracts until the new month has a clean close.',
     pricedWord:'new crop',
     rpHarvestWord:'Harvest price (Oct avg) still setting.',
-    dollarHi:'is high, so US soybeans costs more in other currencies',
-    dollarLo:'is low, so US soybeans costs less in other currencies',
+    dollarHi:'is high, so US soybeans cost more in other currencies',
+    dollarLo:'is low, so US soybeans cost less in other currencies',
     tv:'CAPITALCOM:SOYBEAN',
     seasSuffix:'',
     prices:function(q,data,front){
