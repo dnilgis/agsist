@@ -751,21 +751,37 @@
     var note = 'One email, when it is on this page' + (s ? ' (now: the ' + svy(sv(st)) + ')' : '') + '. Nothing else.';
     /* Dec 4, 2026 (top tool asks): the site's one signup component draws the ask (components/signup-ask.js), so it
        looks and works like every other notice ask: the same topic and source, "Also send the morning briefing" left
-       empty, and no second Daily bar on the page while it shows. data-ask-tag reads its rate apart from the old form's.
-       The plain form below stays for a page where that script did not load. */
+       empty, and no second Daily bar on the page while it shows. If that script is not here yet, its own scan mounts
+       the ask when it arrives (before it decides on the bar). data-ask-tag reads its rate apart from the old form's.
+       The plain form below is only for a page where that script never loads. */
     var A = window.AgsistSignup;
-    if (A && A.mount) {
-      box.className = 'crt-sa';
-      box.hidden = false;
-      box.innerHTML = '<div data-signup-ask="' + esc('Email me when ' + what + ' is out') + '" data-topic="customrates:' + st.toLowerCase() + '"'
-        + ' data-source="page:custom-rates" data-ask-tag="cr-ask" data-btn="Email me once"'
-        + ' data-ok="' + esc('Done. One email when ' + what + ' is on this page.') + '" data-note="' + esc(note) + '"></div>';
-      var ask = box.firstChild;
-      A.mount(ask);
-      /* asked for already in this browser: the component hides the ask, and the empty box goes too */
-      if (ask.hidden) { box.hidden = true; box.innerHTML = ''; }
-      return;
-    }
+    box.className = 'crt-sa';
+    box.hidden = false;
+    box.innerHTML = '<div data-signup-ask="' + esc('Email me when ' + what + ' is out') + '" data-topic="customrates:' + st.toLowerCase() + '"'
+      + ' data-source="page:custom-rates" data-ask-tag="cr-ask" data-btn="Email me once"'
+      + ' data-ok="' + esc('Done. One email when ' + what + ' is on this page.') + '" data-note="' + esc(note) + '"></div>';
+    var ask = box.firstChild;
+    if (A && A.mount) { A.mount(ask); noticeGone(box, ask); return; }
+    noticeWait(st);
+  }
+  /* asked for already in this browser: the component hides the ask, and the empty box goes too */
+  function noticeGone(box, ask) { if (ask.hidden) { box.hidden = true; box.innerHTML = ''; } }
+  var waiting = 0;
+  function noticeWait(st) {
+    clearInterval(waiting);
+    var tries = 0;
+    waiting = setInterval(function () {
+      var box = $('cr-notice'), ask = box && box.querySelector('[data-signup-ask]');
+      if (!ask || S.st !== st) { clearInterval(waiting); return; }
+      if (ask.getAttribute('data-sa-ready')) { clearInterval(waiting); noticeGone(box, ask); return; }
+      if (window.AgsistSignup && window.AgsistSignup.mount) { clearInterval(waiting); window.AgsistSignup.mount(ask); noticeGone(box, ask); return; }
+      if (++tries >= 40) { clearInterval(waiting); noticePlain(box, st); }
+    }, 250);
+  }
+  /* the signup script did not load in 10 seconds: a plain form posts the same notice */
+  function noticePlain(box, st) {
+    var s = S.b.states[sv(st)], name = stName(st);
+    var what = s ? name + '\'s next custom rate survey' : (/^[AEIO]/.test(name) ? 'an ' : 'a ') + name + ' custom rate survey';
     box.className = 'crt';
     box.hidden = false;
     box.innerHTML = '<p class="crt-h"><b>Email me when ' + esc(what) + ' is out</b></p>' +
@@ -790,20 +806,6 @@
         var ok = box.querySelector('.crt-ok'); if (ok && ok.focus) ok.focus();
       });
     });
-    noticeWait();
-  }
-  /* the signup script loads after this one (components/loader.js): once it is here, draw the ask with it, unless the
-     reader has started typing in the plain form */
-  var waiting = 0;
-  function noticeWait() {
-    if (waiting) return;
-    var tries = 0;
-    waiting = setInterval(function () {
-      if (!window.AgsistSignup && ++tries < 40) return;
-      clearInterval(waiting); waiting = 0;
-      var box = $('cr-notice'), em = box && box.querySelector('.crt-in');
-      if (window.AgsistSignup && em && !em.value && document.activeElement !== em) noticeDraw();
-    }, 250);
   }
 
   /* ---- wiring ---- */

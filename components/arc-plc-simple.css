@@ -219,4 +219,8 @@
 @media (max-width:340px){.ap-ask{min-height:215px}}
 @media (min-width:640px){.ap-ask{min-height:172px}}
 @media (min-width:900px){.ap-ask{min-height:141px}}
+.ap-ask-hub{min-height:172px}
+@media (max-width:340px){.ap-ask-hub{min-height:182px}}
+@media (min-width:640px){.ap-ask-hub{min-height:151px}}
+@media (min-width:900px){.ap-ask-hub{min-height:123px}}
 .ap-ask:has(> [hidden]){min-height:0;margin:0}
