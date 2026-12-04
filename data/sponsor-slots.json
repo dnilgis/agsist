@@ -171,6 +171,14 @@
    "state": "AL"
   },
   {
+   "id": "cash-bids-arizona",
+   "page": "/cash-bids/arizona",
+   "name": "Arizona cash bids",
+   "pitch": "Your name beside the cash bids on the Arizona page and every Arizona town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "AZ"
+  },
+  {
    "id": "cash-bids-arkansas",
    "page": "/cash-bids/arkansas",
    "name": "Arkansas cash bids",
@@ -179,12 +187,36 @@
    "state": "AR"
   },
   {
+   "id": "cash-bids-california",
+   "page": "/cash-bids/california",
+   "name": "California cash bids",
+   "pitch": "Your name beside the cash bids on the California page and every California town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "CA"
+  },
+  {
    "id": "cash-bids-colorado",
    "page": "/cash-bids/colorado",
    "name": "Colorado cash bids",
    "pitch": "Your name beside the cash bids on the Colorado page and every Colorado town page. One category-exclusive slot.",
    "tier": "state",
    "state": "CO"
+  },
+  {
+   "id": "cash-bids-connecticut",
+   "page": "/cash-bids/connecticut",
+   "name": "Connecticut cash bids",
+   "pitch": "Your name beside the cash bids on the Connecticut page and every Connecticut town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "CT"
+  },
+  {
+   "id": "cash-bids-delaware",
+   "page": "/cash-bids/delaware",
+   "name": "Delaware cash bids",
+   "pitch": "Your name beside the cash bids on the Delaware page and every Delaware town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "DE"
   },
   {
    "id": "cash-bids-florida",
@@ -259,6 +291,22 @@
    "state": "LA"
   },
   {
+   "id": "cash-bids-maryland",
+   "page": "/cash-bids/maryland",
+   "name": "Maryland cash bids",
+   "pitch": "Your name beside the cash bids on the Maryland page and every Maryland town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "MD"
+  },
+  {
+   "id": "cash-bids-massachusetts",
+   "page": "/cash-bids/massachusetts",
+   "name": "Massachusetts cash bids",
+   "pitch": "Your name beside the cash bids on the Massachusetts page and every Massachusetts town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "MA"
+  },
+  {
    "id": "cash-bids-michigan",
    "page": "/cash-bids/michigan",
    "name": "Michigan cash bids",
@@ -273,6 +321,14 @@
    "pitch": "Your name beside the cash bids on the Minnesota page and every Minnesota town page. One category-exclusive slot.",
    "tier": "state",
    "state": "MN"
+  },
+  {
+   "id": "cash-bids-mississippi",
+   "page": "/cash-bids/mississippi",
+   "name": "Mississippi cash bids",
+   "pitch": "Your name beside the cash bids on the Mississippi page and every Mississippi town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "MS"
   },
   {
    "id": "cash-bids-missouri",
@@ -299,12 +355,36 @@
    "state": "NE"
   },
   {
+   "id": "cash-bids-new-jersey",
+   "page": "/cash-bids/new-jersey",
+   "name": "New Jersey cash bids",
+   "pitch": "Your name beside the cash bids on the New Jersey page and every New Jersey town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "NJ"
+  },
+  {
+   "id": "cash-bids-new-mexico",
+   "page": "/cash-bids/new-mexico",
+   "name": "New Mexico cash bids",
+   "pitch": "Your name beside the cash bids on the New Mexico page and every New Mexico town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "NM"
+  },
+  {
    "id": "cash-bids-new-york",
    "page": "/cash-bids/new-york",
    "name": "New York cash bids",
    "pitch": "Your name beside the cash bids on the New York page and every New York town page. One category-exclusive slot.",
    "tier": "state",
    "state": "NY"
+  },
+  {
+   "id": "cash-bids-north-carolina",
+   "page": "/cash-bids/north-carolina",
+   "name": "North Carolina cash bids",
+   "pitch": "Your name beside the cash bids on the North Carolina page and every North Carolina town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "NC"
   },
   {
    "id": "cash-bids-north-dakota",
@@ -377,6 +457,30 @@
    "pitch": "Your name beside the cash bids on the Texas page and every Texas town page. One category-exclusive slot.",
    "tier": "state",
    "state": "TX"
+  },
+  {
+   "id": "cash-bids-utah",
+   "page": "/cash-bids/utah",
+   "name": "Utah cash bids",
+   "pitch": "Your name beside the cash bids on the Utah page and every Utah town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "UT"
+  },
+  {
+   "id": "cash-bids-vermont",
+   "page": "/cash-bids/vermont",
+   "name": "Vermont cash bids",
+   "pitch": "Your name beside the cash bids on the Vermont page and every Vermont town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "VT"
+  },
+  {
+   "id": "cash-bids-virginia",
+   "page": "/cash-bids/virginia",
+   "name": "Virginia cash bids",
+   "pitch": "Your name beside the cash bids on the Virginia page and every Virginia town page. One category-exclusive slot.",
+   "tier": "state",
+   "state": "VA"
   },
   {
    "id": "cash-bids-washington",
