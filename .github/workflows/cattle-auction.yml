@@ -79,6 +79,7 @@ jobs:
           python scripts/fetch_cull_cows.py --selftest
           python scripts/build_feeder_index.py --selftest
           python scripts/build_weight_slide.py --selftest
+          python scripts/barn_listings.py --selftest
       - name: Probe (raw source capture)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.probe }}
         env:
@@ -104,12 +105,19 @@ jobs:
         env:
           MARS_API_KEY: ${{ secrets.MARS_API_KEY }}
         run: python scripts/build_feeder_index.py
+      - name: Barn listings approved on the desk
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
+        continue-on-error: true
+        env:
+          LIST_URL: ${{ secrets.LIST_URL }}
+          LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
+        run: python scripts/barn_listings.py fetch
       - name: Commit if changed (race-tolerant)
         run: |
           set -e
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          FILES="data/cattle-auction.json data/cull-cows.json data/cattle-auction-raw/listing.json data/feeder-index-store.json data/feeder-index.json data/cattle-auction-history.json data/weight-slide.json"
+          FILES="data/cattle-auction.json data/cull-cows.json data/cattle-auction-raw/listing.json data/feeder-index-store.json data/feeder-index.json data/cattle-auction-history.json data/barn-listings.json data/weight-slide.json"
           rm -rf /tmp/ca && mkdir -p /tmp/ca
           for f in $FILES; do
             [ -e "$f" ] && cp -r --parents "$f" /tmp/ca/ || true
