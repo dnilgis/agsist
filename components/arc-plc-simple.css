@@ -212,3 +212,11 @@
 
 /* method-note fallback until the shared rule in styles.css lands; :where() has zero specificity, so styles.css wins */
 :where(.method-note){font-size:.8rem;line-height:1.55;color:var(--text-muted);margin-top:.75rem}
+/* Dec 4, 2026 (top tool asks): the deadline reminder ask right after the answer (build_arc_plc.py ask_slot). The box holds
+   the ask's height before components/signup-ask.js fills it, so the share row and the calculator do not move; an ask
+   already made in this browser is hidden by that script and its box gives the room back. */
+.ap-ask{margin:.8rem 0 .2rem;min-height:194px}
+@media (max-width:340px){.ap-ask{min-height:215px}}
+@media (min-width:640px){.ap-ask{min-height:172px}}
+@media (min-width:900px){.ap-ask{min-height:141px}}
+.ap-ask:has(> [hidden]){min-height:0;margin:0}
