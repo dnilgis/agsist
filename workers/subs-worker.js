@@ -5,6 +5,18 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.77 (2026-12-04): CASH FEEDER CATTLE ALERTS AND THE DAILY CATTLE LINE (Sig, Dec 2: cattle tools). Two small changes,
+ *   no new route, binding, secret or email type.
+ *   1. POST /price-watch-subscribe takes one more kind of symbol beside the futures list: a cash feeder class from
+ *   /feeder-cattle-weight-slide, fc-<s|h><class>-<place>: s steers or h heifers, class one of the 50 lb classes
+ *   300 to 950, place us, a region id (midwest, nplains, splains, southeast, west) or a lowercase state code, e.g.
+ *   fc-s550-ia. An optional source (60 characters, the page that asked) is kept on the alert as src. Such an alert
+ *   is not one-shot: scripts/send_price_watch.py mails it at most once a week, for the newest week of the slide,
+ *   and records that week with POST /price-watch-mark {email, pid, week: YYYY-MM-DD} (kept on the alert as wk; a
+ *   futures alert refuses a week mark). The confirm page's last line says so. Futures alerts answer as before.
+ *   2. POST /subscribe (JSON or form) takes one more optional Daily choice, cattle, read like cw: the reader asked
+ *   for the cash feeder cattle line in the Daily. Kept on sub:<email> only when true; not given = left as it was;
+ *   /list?format=json adds cattle:true to those rows, /count adds daily_cattle (a count), a /daily-elev save keeps it.
  * v5.76 (2026-12-03): BIDS A FARMER REPORTS (Sig, Dec 3). POST /form takes one more kind, bid-report, from the town
  *   pages (components/bid-report.js): elevator (a directory elevId, e plus 9 of 0-9a-z, or a dir_id of the directory's
  *   shapes: reg:ST|slug|town, known:<digits> or known:<company>|<name>|<town>|ST, 120 characters at most; the worker
@@ -1534,6 +1546,8 @@ function subRecord(email, raw) {
     ...(subEl(r.el).length ? { el: subEl(r.el) } : {}),
     // v5.56: only when the reader ticked "Your county this week"
     ...(r.cw === true ? { cw: true } : {}),
+    // v5.77: only when the reader asked for the cattle line
+    ...(r.cattle === true ? { cattle: true } : {}),
   };
 }
 // v5.42: the elevator ids a Daily record may carry: 8 hex, no repeats, 6 at most.
@@ -1595,8 +1609,8 @@ async function subTs(env, email) {
 function retryable(req) {
   return new Response("temporarily unavailable", { status: 503, headers: Object.assign({ "Content-Type": "text/plain;charset=utf-8", "Cache-Control": "no-store" }, cors(req)) });
 }
-async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
-  const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn);
+async function putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) {
+  const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn), cattle = subBool(catIn);
   src = String(src || "").slice(0, 60);
   // v5.75: the record is "new" only when the read worked and found nothing (get returned null). A read that throws, or a
   // stored value that is not a JSON object, is NOT new and NOT blank: the record is left exactly as it is (it used to
@@ -1632,6 +1646,8 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn) {
   else if (isNew && typeof elIn === "string" && elIn.length === 8 && /^[0-9a-f]{8}$/.test(elIn)) rec.el = [elIn];
   // v5.56: "Your county this week", kept only when true; not given = left as it was
   if (cw !== null ? cw : prev.cw === true) rec.cw = true;
+  // v5.77: the cattle line, read like cw
+  if (cattle !== null ? cattle : prev.cattle === true) rec.cattle = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
   return "";
 }
@@ -4002,17 +4018,17 @@ async function handle(req, env) {
 
     // ---------- daily briefing: subscribe ----------
     if (path === "/subscribe" && req.method === "POST") {
-      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null;
+      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null, catIn = null;
       const ct = req.headers.get("Content-Type") || "";
       try {
         if (ct.includes("json")) {
           const b = await req.json();
           email = b.email || ""; src = b.source || ""; trap = b._gotcha || "";
-          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at); elIn = b.elevator;
+          zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at); elIn = b.elevator; catIn = b.cattle;
         } else {
           const f = await req.formData();
           email = f.get("email") || ""; src = f.get("source") || ""; trap = f.get("_gotcha") || "";
-          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at")); elIn = f.get("elevator");
+          zipIn = f.get("zip"); repIn = f.get("reports"); cwIn = f.get("cw"); qa = queuedAt(f.get("queued_age_ms"), f.get("queued_at")); elIn = f.get("elevator"); catIn = f.get("cattle");
         }
       } catch (e) { /* validation below */ }
       email = String(email).trim().toLowerCase();
@@ -4023,7 +4039,7 @@ async function handle(req, env) {
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or from before this address's record: nothing written
       if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true }, 200, cors(req));
-      if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn) === "retry") return retryable(req);
+      if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) === "retry") return retryable(req);
       return json({ ok: true }, 200, cors(req));
     }
 
@@ -4261,6 +4277,7 @@ async function handle(req, env) {
       rec.reports = sub.reports !== false;
       if (ids.length) rec.el = ids;
       if (sub.cw === true) rec.cw = true;   // v5.56
+      if (sub.cattle === true) rec.cattle = true;   // v5.77
       await env.SUBS.put("sub:" + d.e, JSON.stringify(rec), { metadata: rec });
       if (b.forget === true) await env.SUBS.delete("dk:" + k);
       return json({ ok: true, n: ids.length }, 200, c);
@@ -4434,11 +4451,12 @@ async function handle(req, env) {
       // v5.4: totals for the private dashboard. Counts only, no addresses.
       if (!authed) return json({ ok: false }, 403);
       const subs = await subAll(env);   // v5.13: metadata, as /list
-      let withZip = 0, withEl = 0, withCw = 0;
+      let withZip = 0, withEl = 0, withCw = 0, withCattle = 0;
       const bySource = {};
       for (const r of subs) {
         if (r.zip) withZip++;
         if (r.cw === true) withCw++;
+        if (r.cattle === true) withCattle++;
         if (r.el && r.el.length) withEl++;
         const s = r.src || "(none)";
         bySource[s] = (bySource[s] || 0) + 1;
@@ -4449,6 +4467,7 @@ async function handle(req, env) {
         daily_with_zip: withZip,
         daily_with_elevators: withEl,   // v5.42
         daily_county_week: withCw,      // v5.56
+        daily_cattle: withCattle,       // v5.77
         alerts: (await listKeys(env, "alert:")).length,
         ewatch: (await listKeys(env, "ewatch:")).length,
         pwatch: (await listKeys(env, "pwatch:")).length,
@@ -4749,6 +4768,12 @@ async function handle(req, env) {
       if (b.confirm_mailed) {
         if (!(wid in r.pend)) return json({ ok: true, skipped: true });
         r.pend[wid].m = 1;
+      } else if (typeof b.week === "string") {
+        // v5.77: a cash feeder alert was mailed for this week; it stays set (never for a futures alert)
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(b.week)) return json({ ok: false, error: "bad week" }, 400);
+        if (!(pid in r.w)) return json({ ok: true, skipped: true });   // cancelled while the job ran
+        if (!PWATCH_FC.test(String(r.w[pid].symbol || ""))) return json({ ok: false, error: "not weekly" }, 400);
+        r.w[pid].wk = b.week;
       } else if (b.fired) {
         // v5.3 one-shot target: the sender already mailed the hit, so it is removed, never re-armed.
         if (!(wid in r.w)) return json({ ok: true, skipped: true });   // unsubscribed while the job ran
@@ -4769,6 +4794,10 @@ async function handle(req, env) {
     // forever because the sender has no quote for its symbol. Widen both
     // lists together, never just one.
     const PWATCH_SYMBOLS = new Set(["corn", "corn-dec", "beans", "beans-nov", "wheat", "cattle"]);
+    // v5.77: a cash feeder class on the weight slide (scripts/send_price_watch.py FC_SYMBOL, the same pattern):
+    // steers or heifers, a 50 lb class from 300 to 950, the country, a region or a state. Mailed at most once a week.
+    const PWATCH_FC = /^fc-[sh](?:[3-9][05]0)-(?:us|midwest|nplains|splains|southeast|west|[a-z]{2})$/;
+    const pwOk = (sym) => PWATCH_SYMBOLS.has(sym) || PWATCH_FC.test(sym);
     async function getPWatch(e) {
       const v = await env.SUBS.get("pwatch:" + e);
       const r = v ? JSON.parse(v) : {};
@@ -4791,11 +4820,12 @@ async function handle(req, env) {
       const direction = String(b.direction || "").trim().toLowerCase();
       const target_cents = Number(b.target_cents);
       const label = oneLine(b.label, 120);
+      const src = oneLine(b.source, 60);   // v5.77: the page that asked, kept on the alert
       if (!EMAIL_RE.test(email) || email.length > 254)
         return json({ ok: false, error: "invalid email" }, 400, cors(req));
       if (!/^[a-f0-9]{8,16}$/.test(pid))
         return json({ ok: false, error: "invalid alert id" }, 400, cors(req));
-      if (!PWATCH_SYMBOLS.has(symbol))
+      if (!pwOk(symbol))
         return json({ ok: false, error: "invalid symbol" }, 400, cors(req));
       if (direction !== "above" && direction !== "below")
         return json({ ok: false, error: "invalid direction" }, 400, cors(req));
@@ -4816,6 +4846,7 @@ async function handle(req, env) {
         if (Object.keys(r.w).length + Object.keys(r.pend).length >= PWATCH_MAX)
           return json({ ok: false, error: "limit" }, 429, cors(req));
         r.pend[pid] = { ts: now, m: 0, symbol, direction, target_cents: Math.round(target_cents), label };
+        if (src) r.pend[pid].src = src;
         await putPWatch(email, r);
       }
       return json({ ok: true }, 200, cors(req));
@@ -4851,7 +4882,10 @@ async function handle(req, env) {
           const rec = r.pend[p];
           delete r.pend[p];
           r.w[p] = { symbol: rec.symbol, direction: rec.direction, target_cents: rec.target_cents, label: rec.label };
+          if (rec.src) r.w[p].src = rec.src;
           await putPWatch(e, r);
+          if (PWATCH_FC.test(String(rec.symbol || "")))   // v5.77: a cash feeder class recurs, at most weekly
+            return htmlPage("Alert set for " + escHtml(rec.label) + ". You will get at most one email a week, for a week whose price reaches yours, until you cancel it.");
           return htmlPage("Alert set for " + escHtml(rec.label) + ". You will get one email the day it crosses your price, then it clears itself.");
         }
         if (p) { delete r.pend[p]; delete r.w[p]; } else { r.pend = {}; r.w = {}; }
