@@ -8,7 +8,8 @@
    The page sets the room the card will fill (a min-height on .nbc-w), and only where an elevator is in reach, so the
    card drawing in moves nothing.
 
-   When the page has loaded and the browser is idle, this reads /cash-bids/near-bid.json (each elevator's plain
+   When the page has loaded and the browser is idle, this reads the squares of /cash-bids/near-bid/ its reach touches
+   (Dec 4, 2026; the whole /cash-bids/near-bid.json, 719 KB, only when no square answers) (each elevator's plain
    current corn and soybean bid, the time it was read, the moment it stops counting, and the town's ZIP), takes the
    nearest elevator within MAX_MI that has a bid still counting on THIS reader's clock, and draws one card: elevator,
    town, miles from the county middle, price, basis and its futures month, delivery, "read Tue 2:05 pm CT", a link
@@ -220,6 +221,12 @@
     }
     el.innerHTML = cardHtml(hit, place, family, now, hol);
     el.className = 'nbc nbc-w nbc-on';
+    /* for the land block's Nearest bid row when its own read fails (county-home.js) */
+    var top = hit.rows[0];
+    var last = { crop: top[0], c: top[2].c, v: top[2].v, n: hit.b.n, town: hit.b.t, st: hit.b.s, mi: hit.mi, t: top[2].t,
+      read: readLabel(top[2].t, now, hol), h: hit.b.h };
+    window.CountyNearBid.last = last;
+    try { document.dispatchEvent(new CustomEvent('county:nearbid', { detail: last })); } catch (e) {}
     ga('near_bid_shown', { source: 'near-bid:' + family });
     if (el.querySelector('[data-bid-alerts]')) loadSignup();
   }
@@ -230,18 +237,49 @@
     el.innerHTML = '<p class="nbc-none">The nearest bid did not load just now. <a href="/cash-bids">See cash bids</a></p>';
   }
 
+  /* the squares (build_cash_bid_pages.near_bid_cells) a reach of MAX_MI from (lat, lon) touches */
+  var CELL = 2, CELL_DIR = '/cash-bids/near-bid/';
+  function cellsFor(lat, lon) {
+    var dl = MAX_MI / 69, dn = MAX_MI / (69 * Math.max(0.2, Math.cos((Math.abs(lat) + dl) * Math.PI / 180)));
+    var out = [], seen = {};
+    for (var a = Math.floor((lat - dl) / CELL) * CELL; a <= lat + dl; a += CELL) {
+      for (var o = Math.floor((lon - dn) / CELL) * CELL; o <= lon + dn; o += CELL) {
+        var k = a + '_' + o;
+        if (!seen[k]) { seen[k] = 1; out.push(k); }
+      }
+    }
+    return out;
+  }
+  function getDoc(u) {
+    return fetch(u, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : (r.status === 404 ? 404 : null); }, function () { return null; });
+  }
+  /* those squares as one doc (a 404 square is empty); none answering: the whole file */
+  function load(lat, lon) {
+    var ks = cellsFor(lat, lon);
+    return Promise.all(ks.map(function (k) { return getDoc(CELL_DIR + k + '.json'); })).then(function (docs) {
+      var got = docs.filter(function (d) { return d && d !== 404 && d.v === 1 && d.b; });
+      if (!got.length) return getDoc(FILE).then(function (d) { return d && d !== 404 ? d : null; });
+      var b = [];
+      got.forEach(function (d) { b = b.concat(d.b); });
+      return { v: 1, generated: got[0].generated, hol: got[0].hol || [], b: b };
+    });
+  }
+
   var started = false;
   function start() {
     if (started) return;
     started = true;
     var els = document.querySelectorAll('section.nbc[data-nb-lat]');
     if (!els.length || typeof fetch !== 'function') return;
-    fetch(FILE, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
-      Array.prototype.forEach.call(els, function (el) { if (!doc || doc.v !== 1) failed(el); else draw(el, doc); });
-    }).catch(function () { Array.prototype.forEach.call(els, failed); });
+    Array.prototype.forEach.call(els, function (el) {
+      var lat = parseFloat(el.getAttribute('data-nb-lat')), lon = parseFloat(el.getAttribute('data-nb-lon'));
+      (isNaN(lat) || isNaN(lon) ? getDoc(FILE) : load(lat, lon)).then(function (doc) {
+        if (!doc || doc === 404 || doc.v !== 1) failed(el); else draw(el, doc);
+      }).catch(function () { failed(el); });
+    });
   }
 
-  window.CountyNearBid = { pick: pick, towns: towns, readLabel: readLabel, miles: miles, cardHtml: cardHtml, MAX_MI: MAX_MI, FILE: FILE, _start: start };
+  window.CountyNearBid = { pick: pick, towns: towns, readLabel: readLabel, miles: miles, cardHtml: cardHtml, cellsFor: cellsFor, MAX_MI: MAX_MI, FILE: FILE, CELL_DIR: CELL_DIR, _start: start };
   /* on demand: after the page has loaded and the browser is idle, never in the way of the answer */
   function later() { if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 4000 }); else setTimeout(start, 800); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);

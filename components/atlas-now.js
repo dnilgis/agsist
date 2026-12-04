@@ -646,5 +646,16 @@ function start(){
     root.classList.add('failed'); wait(false);
   });
 }
-start();
+/* Dec 4, 2026 (panel, atlas seat): now.json (about 1.2 MB, 230 KB on the wire) no longer races the page's first paint.
+   The answer, tiles, key and caption are baked into the page; the data loads once the page has loaded and the browser
+   is idle (at most a second later), at once for a link that opens a layer, state or county, or on the reader's first
+   touch or key in the map box. */
+function soon(){
+  var go_=function(){ start(); };
+  if(location.hash.length>1||/[?&](m|s|c|fips)=/.test(location.search)){ start(); return; }
+  root.addEventListener('pointerdown',go_,{once:true}); root.addEventListener('keydown',go_,{once:true});
+  var idle=function(){ if(window.requestIdleCallback) requestIdleCallback(go_,{timeout:1000}); else setTimeout(go_,200); };
+  if(document.readyState==='complete') idle(); else window.addEventListener('load',idle,{once:true});
+}
+soon();
 })();
