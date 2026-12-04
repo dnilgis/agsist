@@ -11,17 +11,15 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=41"></script>
+     <script src="/components/futures.js?v=42"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
 
 /* ── per-crop configuration ──────────────────────────────────────────────── */
-var MONTH_TIPS={
-  corn:['January usually pays carry; elevators set basis while farmers watch the corn/bean ratio','February: planting talk starts, and the corn/bean ratio gets watched closely','March: acreage decisions firm up ahead of the Prospective Plantings report','April: weather risk starts to get priced in as planting gets close','May is weather market season. Forecasts can move prices day to day','June pollination risk keeps markets sensitive to temperature and moisture outlooks','July crop condition scores increasingly determine the price range for the rest of the season','August is early harvest pressure season as combines begin rolling in the South','September: harvest gets going, and new-crop supply and basis lead the market','October is peak harvest; the most new-crop supply reaches the market; see the seasonal chart for how recent years actually traded this month','November wraps up harvest; storage and carry decisions take over from harvest sales','December is a quieter positioning month; year-end basis can firm as commercials reduce inventory risk'],
-  soybean:['January is South American harvest pressure season. Watch Brazil crop estimates closely','February marks peak South American harvest; US basis is typically under competitive export pressure','March is a transition month as South American exports compete while US planting plans take shape','April brings corn/bean ratio decisions and early US planting weather focus','May builds new-crop weather premium as US soybean planting accelerates','June: pod-set weather can move prices hard from one forecast to the next','July crop condition scores increasingly lock in the price range for the remainder of the season','August pod-fill conditions are critical: dry weather now can move prices fast','September: harvest starts and new-crop supply begins to reach the market','October is peak US harvest supply; see the seasonal chart for how recent years actually traded this month','November post-harvest: South American planting underway, watch early growing season weather','December: early South American weather starts to shape next year\'s global supply'],
-  wheat:['January: winter wheat is dormant; the Southern Hemisphere harvest sets the supply picture','February: winter wheat begins to break dormancy; cold stress is the risk to watch','March: global supply questions build ahead of Northern Hemisphere planting','April frost risk premium can add volatility as winter wheat breaks dormancy and heads out','May is pre-harvest season: wheat is heading, quality risk keeps buyers attentive','June: SRW harvest begins and new-crop supply arrives; see the seasonal chart for how recent years traded','July is peak harvest; combines roll across the Northern Hemisphere','August is the post-harvest recovery window; old crop clears and new positions begin building','September: global buyers restock after the Northern Hemisphere harvest','October: winter wheat goes in, and stand establishment and early crop reports lead','November: wheat goes dormant and the year\'s global supply gets clearer','December Southern Hemisphere harvest updates and year-end fund positioning drive market direction']
-};
+/* The ratio's plain key (Dec 4, 2026, copy panel): the canned month blurbs and "neutral territory" lines are gone;
+   the read keeps the numbers (52-week position, the ratio, the dollar index). */
+function ratioWord(r){return r<2.4?'under 2.4: corn tends to pay more per acre':r<2.6?'2.4 to 2.6: no clear edge to either crop':'over 2.6: soybeans tend to pay more per acre';}
 /* One set of words for where a price sits in its 52-week range, used by every line
    on the page: quartiles at 25 and 75, halves at 50. "Mid-range" is not one of them
    (it was printed at the 74th percentile, audit N13, Oct 17). */
@@ -43,8 +41,8 @@ var CROPS={
     rollNote:'The nearby contract just rolled to the next month; day-change comparisons span two contracts until the new month has a clean close.',
     pricedWord:'new crop',
     rpHarvestWord:'Harvest price (Oct avg) still setting.',
-    dollarHi:'is a headwind for US corn export competitiveness',
-    dollarLo:'is providing a tailwind for US corn export demand',
+    dollarHi:'is high, so US corn costs more in other currencies',
+    dollarLo:'is low, so US corn costs less in other currencies',
     tv:'CAPITALCOM:CORN',
     seasSuffix:' Major USDA reports and weather events override any seasonal pattern.',
     prices:function(q,data,front){
@@ -54,7 +52,7 @@ var CROPS={
         var bz=document.getElementById('bz'+(cornBu<4?0:cornBu<4.75?1:cornBu<5.5?2:3));
         if(bz)bz.classList.add('active');
       }
-      renderRatio(data,function(r){return r<2.4?'Corn favored: historically the stronger per-acre plant':r<2.6?'Neutral zone: local costs and rotation should decide':'Beans favored: soybeans historically pay more per acre';});
+      renderRatio(data,function(r){return r<2.4?'Under 2.4: corn tends to pay more per acre':r<2.6?'2.4 to 2.6: no clear edge to either crop':'Over 2.6: soybeans tend to pay more per acre';});
       // S2: new-crop at a glance: the corn-dec benchmark (the next live Dec, which
       // rolls on its own; the label is read from its ticker). Hidden when the key is missing.
       var cornDec=q[newCropKey('corn','dec',q)]||q['corn-dec'];
@@ -85,7 +83,7 @@ var CROPS={
       var PR=plantingRatio(data);
       if(PR){
         var r2=PR.value,rl=' ('+PR.label+')';
-        sp.push(r2<2.4?'the <strong>corn/bean ratio at '+r2.toFixed(2)+':1</strong>'+rl+' historically favors corn in most rotation budgets':r2<2.6?'the <strong>corn/bean ratio at '+r2.toFixed(2)+':1</strong>'+rl+' sits in neutral territory: local costs and rotation should decide acreage':'the <strong>corn/bean ratio at '+r2.toFixed(2)+':1</strong>'+rl+' gives soybeans the historical edge for flexible acres');
+        sp.push('the <strong>corn/bean ratio is '+r2.toFixed(2)+':1</strong>'+rl+', '+ratioWord(r2));
       }
       return sp;
     }
@@ -106,8 +104,8 @@ var CROPS={
     rollNote:'Front-month contract just rolled to the next month; day-change comparisons span two contracts until the new month has a clean close.',
     pricedWord:'new crop',
     rpHarvestWord:'Harvest price (Oct avg) still setting.',
-    dollarHi:'is a headwind for US soybean export competitiveness',
-    dollarLo:'is supporting US soybean export demand',
+    dollarHi:'is high, so US soybeans costs more in other currencies',
+    dollarLo:'is low, so US soybeans costs less in other currencies',
     tv:'CAPITALCOM:SOYBEAN',
     seasSuffix:'',
     prices:function(q,data,front){
@@ -131,7 +129,7 @@ var CROPS={
         cEl.innerHTML=cH+(cS?' &middot; '+cS:'')+' &middot; <a href="/corn-futures-prices">Corn futures</a>';
         cEl.style.display='';
       }
-      renderRatio(data,function(r){return r<2.4?'Corn favored: soybeans historically the weaker per-acre choice':r<2.6?'Neutral: an even acre split is common at these levels':'Beans favored: soybeans historically earn more per acre';});
+      renderRatio(data,function(r){return r<2.4?'Under 2.4: corn tends to pay more per acre':r<2.6?'2.4 to 2.6: no clear edge to either crop':'Over 2.6: soybeans tend to pay more per acre';});
       var BC=boardCrush(q,front),cw=document.getElementById('crush-card');
       if(BC){
         if(cw)cw.style.display='';
@@ -150,7 +148,7 @@ var CROPS={
       var PR=plantingRatio(data);
       if(PR){
         var r2=PR.value,rl=' ('+PR.label+')';
-        sp.push(r2<2.4?'the <strong>corn/bean ratio at '+r2.toFixed(2)+':1</strong>'+rl+' historically signals corn as the stronger per-acre choice this season':r2<2.6?'the <strong>corn/bean ratio at '+r2.toFixed(2)+':1</strong>'+rl+' is in neutral territory: an even acre split is common at these levels':'the <strong>corn/bean ratio at '+r2.toFixed(2)+':1</strong>'+rl+' gives soybeans the historical per-acre edge');
+        sp.push('the <strong>corn/bean ratio is '+r2.toFixed(2)+':1</strong>'+rl+', '+ratioWord(r2));
       }
       var BC2=boardCrush(q,front);
       if(BC2){
@@ -179,8 +177,8 @@ var CROPS={
     rollNote:'Front-month contract just rolled to the next month; day-change comparisons span two contracts until the new month has a clean close.',
     pricedWord:'the 2026 crop',
     rpHarvestWord:'Harvest price still setting.',
-    dollarHi:'is a headwind for US wheat export competitiveness against Black Sea origins',
-    dollarLo:'is improving US wheat export competitiveness on global tenders',
+    dollarHi:'is high, so US wheat costs more in other currencies',
+    dollarLo:'is low, so US wheat costs less in other currencies',
     tv:'CAPITALCOM:WHEAT',
     seasSuffix:' Black Sea supply and weather events can override any seasonal pattern.',
     cotClasses:[['wheat','Chicago SRW (ZW)'],['kcwheat','KC HRW (KE)'],['mplswheat','Mpls HRS (MWE)']],
@@ -503,10 +501,10 @@ function buildCropPhrases(cropData){
     var diff=cp.planting_pct-cp.planting_prev_year;
     if(Math.abs(diff)>5){
       var tag;
-      if(diff<-15)tag='significantly behind pace, historically supportive for prices';
-      else if(diff<0)tag='running behind pace';
-      else if(diff>15)tag='running well ahead of pace: modest bearish bias';
-      else tag='running ahead of pace';
+      if(diff<-15)tag='well behind last year';
+      else if(diff<0)tag='behind last year';
+      else if(diff>15)tag='well ahead of last year';
+      else tag='ahead of last year';
       phrases.push('with planting at <strong>'+cp.planting_pct+'% complete vs '+cp.planting_prev_year+'% prior year</strong>, '+tag);
     }
   }
@@ -2125,10 +2123,8 @@ AG.json('/data/prices.json')
     CROP.prices(q,data,front);
 
     var sp=CROP.read(q,data,front,heroLabel,F.nearby);
-    var mo=new Date().getMonth();
-    sp.push(MONTH_TIPS[window.AGSIST_FUTURES][mo]);
     var dol=q.dollar;
-    if(dol&&dol.close){if(dol.close>104)sp.push('the <strong>dollar at '+dol.close.toFixed(1)+'</strong> '+CROP.dollarHi);else if(dol.close<100)sp.push('the <strong>dollar at '+dol.close.toFixed(1)+'</strong> '+CROP.dollarLo);}
+    if(dol&&dol.close){if(dol.close>104)sp.push('the <strong>US dollar index at '+dol.close.toFixed(1)+'</strong> '+CROP.dollarHi);else if(dol.close<100)sp.push('the <strong>US dollar index at '+dol.close.toFixed(1)+'</strong> '+CROP.dollarLo);}
     if(sp.length){window.__agsistMR.base=sp;if(front&&front.close!=null){window.__agsistMR.breakeven=getBreakevenPhrase(front.close/100);}renderMarketRead();}
     /* v15: freshness timers. Fall back gracefully if loader.js timer module didn't load. */
     if(window.AgAsOf&&data.fetched){
