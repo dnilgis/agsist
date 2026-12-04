@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-04-cattle-alerts",
+   "date": "2026-12-04",
+   "title": "Feeder cattle price alerts",
+   "line": "New: an email when a feeder class in your state or region sells at your price at the barns, at most once a week, and a weekly cattle line in the Daily.",
+   "link": "/feeder-cattle-weight-slide"
+  },
+  {
    "id": "2026-12-03-cattle-sponsor",
    "date": "2026-12-03",
    "title": "Cattle Sponsor",
