@@ -55,6 +55,7 @@
 .bp .bl-box .bl-ask{margin:.3rem 0 0;font-size:.85rem}
 .bp .bl-ask a{display:inline-flex;align-items:center;min-height:44px}
 .bp .bl-form{border:1px solid var(--border);border-radius:var(--r-lg);padding:.75rem 12px;margin:0 0 .9rem;background:var(--surface)}
+.bp .bl-box .bl-form{border:0;border-top:1px solid var(--border);border-radius:0;padding:.6rem 0 0;margin:.4rem 0 0;background:none}
 .bp .bl-form p{font-size:.85rem;margin:0 0 .6rem}
 .bp .bl-form label{display:block;font-size:.85rem;font-weight:600;color:var(--text);margin:.55rem 0 .2rem}
 .bp .bl-form label small{font-weight:400;color:var(--text-muted)}
