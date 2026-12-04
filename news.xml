@@ -5,8 +5,16 @@
     <link>https://agsist.com/daily</link>
     <description>Dated grain and livestock market events the moment they are measurable: USDA report surprises, one-year positioning extremes, 52-week highs and lows, crop rating swings. Measured, not aggregated.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 21:00:08 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 21:28:03 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/news.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Managed money holds its biggest kc wheat net short in a year</title>
+      <link>https://agsist.com/cot</link>
+      <description>Net -31,420 contracts as of December 01, 2026, from -24,157 the week before.</description>
+      <guid isPermaLink="false">agsist-news-cot:December 01, 2026:kcwheat:min</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0000</pubDate>
+      <source url="https://agsist.com/news.xml">CFTC Commitments of Traders</source>
+    </item>
     <item>
       <title>Managed money flipped net short in soybean oil</title>
       <link>https://agsist.com/cot</link>
