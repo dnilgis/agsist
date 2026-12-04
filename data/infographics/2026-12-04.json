@@ -1,0 +1,315 @@
+{
+ "date": "2026-12-04",
+ "slug": "2026-12-04",
+ "kind": "steer-heifer",
+ "topic": "livestock",
+ "related_page": "/feeder-cattle-weight-slide",
+ "title": "A 500 to 599 lb steer brought $335 more than a heifer",
+ "lede": [
+  "What a feeder steer and a feeder heifer brought at U.S. auction barns, by 50 lb weight class.",
+  "Steers brought more a hundredweight than heifers in every class with enough sales on both sides.",
+  "Left out for too few sales: 300 to 349 lb, 900 to 949 lb, 950 to 999 lb."
+ ],
+ "big": {
+  "value": 335,
+  "exact": 335.21,
+  "unit": "$",
+  "label": "more a head for a 500 to 599 lb steer than a heifer, U.S. auction barns, week of Nov 23 to 29, 2026"
+ },
+ "chart": {
+  "type": "pairs",
+  "title": "Steer and heifer prices by 50 lb weight class, $ a cwt",
+  "unit": "$/cwt",
+  "axis": {
+   "x": "Dollars a hundredweight",
+   "y": "Weight class"
+  },
+  "series": [
+   "Steers",
+   "Heifers"
+  ],
+  "rows": [
+   {
+    "lb": 350,
+    "label": "350 to 399 lb",
+    "steers": {
+     "p": 517.11,
+     "head": 361,
+     "barns": 21,
+     "wt": 376.84,
+     "ph": 1948.66
+    },
+    "heifers": {
+     "p": 452.55,
+     "head": 365,
+     "barns": 25,
+     "wt": 375.05,
+     "ph": 1697.3
+    },
+    "gap": 64.56
+   },
+   {
+    "lb": 400,
+    "label": "400 to 449 lb",
+    "steers": {
+     "p": 497.81,
+     "head": 630,
+     "barns": 25,
+     "wt": 426.6,
+     "ph": 2123.67
+    },
+    "heifers": {
+     "p": 426.27,
+     "head": 723,
+     "barns": 25,
+     "wt": 422.51,
+     "ph": 1801.05
+    },
+    "gap": 71.54
+   },
+   {
+    "lb": 450,
+    "label": "450 to 499 lb",
+    "steers": {
+     "p": 476.25,
+     "head": 1080,
+     "barns": 25,
+     "wt": 478.9,
+     "ph": 2280.75
+    },
+    "heifers": {
+     "p": 408.6,
+     "head": 1183,
+     "barns": 26,
+     "wt": 474.43,
+     "ph": 1938.55
+    },
+    "gap": 67.65
+   },
+   {
+    "lb": 500,
+    "label": "500 to 549 lb",
+    "steers": {
+     "p": 451.11,
+     "head": 1988,
+     "barns": 27,
+     "wt": 526.11,
+     "ph": 2373.35
+    },
+    "heifers": {
+     "p": 384.15,
+     "head": 1707,
+     "barns": 29,
+     "wt": 525.15,
+     "ph": 2017.39
+    },
+    "gap": 66.96
+   },
+   {
+    "lb": 550,
+    "label": "550 to 599 lb",
+    "steers": {
+     "p": 420.49,
+     "head": 2604,
+     "barns": 25,
+     "wt": 575.03,
+     "ph": 2417.95
+    },
+    "heifers": {
+     "p": 369.12,
+     "head": 1565,
+     "barns": 25,
+     "wt": 572.61,
+     "ph": 2113.65
+    },
+    "gap": 51.37
+   },
+   {
+    "lb": 600,
+    "label": "600 to 649 lb",
+    "steers": {
+     "p": 402.86,
+     "head": 2822,
+     "barns": 26,
+     "wt": 623.39,
+     "ph": 2511.37
+    },
+    "heifers": {
+     "p": 347.91,
+     "head": 1223,
+     "barns": 27,
+     "wt": 624.46,
+     "ph": 2172.59
+    },
+    "gap": 54.95
+   },
+   {
+    "lb": 650,
+    "label": "650 to 699 lb",
+    "steers": {
+     "p": 376.93,
+     "head": 2720,
+     "barns": 25,
+     "wt": 675.38,
+     "ph": 2545.72
+    },
+    "heifers": {
+     "p": 335.68,
+     "head": 1008,
+     "barns": 26,
+     "wt": 674.25,
+     "ph": 2263.28
+    },
+    "gap": 41.25
+   },
+   {
+    "lb": 700,
+    "label": "700 to 749 lb",
+    "steers": {
+     "p": 350.99,
+     "head": 1830,
+     "barns": 24,
+     "wt": 723.58,
+     "ph": 2539.71
+    },
+    "heifers": {
+     "p": 333.13,
+     "head": 1017,
+     "barns": 20,
+     "wt": 728.47,
+     "ph": 2426.75
+    },
+    "gap": 17.86
+   },
+   {
+    "lb": 750,
+    "label": "750 to 799 lb",
+    "steers": {
+     "p": 339.66,
+     "head": 1395,
+     "barns": 23,
+     "wt": 772.36,
+     "ph": 2623.39
+    },
+    "heifers": {
+     "p": 324.08,
+     "head": 1316,
+     "barns": 19,
+     "wt": 771.12,
+     "ph": 2499.04
+    },
+    "gap": 15.58
+   },
+   {
+    "lb": 800,
+    "label": "800 to 849 lb",
+    "steers": {
+     "p": 328.45,
+     "head": 1493,
+     "barns": 19,
+     "wt": 825.13,
+     "ph": 2710.17
+    },
+    "heifers": {
+     "p": 314.14,
+     "head": 983,
+     "barns": 15,
+     "wt": 822.24,
+     "ph": 2583.03
+    },
+    "gap": 14.31
+   },
+   {
+    "lb": 850,
+    "label": "850 to 899 lb",
+    "steers": {
+     "p": 329.23,
+     "head": 1833,
+     "barns": 15,
+     "wt": 876.42,
+     "ph": 2885.42
+    },
+    "heifers": {
+     "p": 297.47,
+     "head": 586,
+     "barns": 13,
+     "wt": 873.94,
+     "ph": 2599.7
+    },
+    "gap": 31.76
+   }
+  ],
+  "left_out": [
+   {
+    "lb": 300,
+    "label": "300 to 349 lb",
+    "why": "too few steer and heifer sales"
+   },
+   {
+    "lb": 900,
+    "label": "900 to 949 lb",
+    "why": "too few heifer sales"
+   },
+   {
+    "lb": 950,
+    "label": "950 to 999 lb",
+    "why": "too few heifer sales"
+   }
+  ],
+  "highlight": [
+   500,
+   550
+  ],
+  "pooled": {
+   "label": "500 to 599 lb",
+   "steers": {
+    "p": 433.09,
+    "head": 4592,
+    "barns": 29,
+    "wt": 553.85,
+    "ph": 2398.64
+   },
+   "heifers": {
+    "p": 376.64,
+    "head": 3272,
+    "barns": 29,
+    "wt": 547.85,
+    "ph": 2063.43
+   },
+   "gap_cwt": 56.45,
+   "gap_head": 335.21
+  },
+  "week": {
+   "start": "2026-11-23",
+   "end": "2026-11-29",
+   "final": false,
+   "final_on": "2026-12-09"
+  }
+ },
+ "facts": [
+  {
+   "text": "Steers 500 to 599 lb averaged $433.09 a cwt and heifers $376.64, a gap of $56.45 a cwt.",
+   "source": "USDA AMS Market News auction reports, week of Nov 23 to 29, 2026",
+   "date": "2026-11-29"
+  },
+  {
+   "text": "That is 4,592 steers at 29 barns, averaging 554 lb, and 3,272 heifers at 29 barns, averaging 548 lb.",
+   "source": "USDA AMS Market News auction reports, week of Nov 23 to 29, 2026",
+   "date": "2026-11-29"
+  },
+  {
+   "text": "The gap was widest at 400 to 449 lb: $71.54 a cwt, on 630 steers at 25 barns and 723 heifers at 25 barns.",
+   "source": "USDA AMS Market News auction reports, week of Nov 23 to 29, 2026",
+   "date": "2026-11-29"
+  }
+ ],
+ "late": "Late reports can still land until Dec 9.",
+ "sources": [
+  {
+   "name": "USDA AMS Market News auction reports",
+   "url": "https://mymarketnews.ams.usda.gov",
+   "period": "week of Nov 23 to 29, 2026 (Monday to Sunday sale dates), single-barn feeder cattle reports, Medium and Large 1 and 1-2. Late reports can still land until Dec 9."
+  }
+ ],
+ "data_date": "2026-11-29"
+}
