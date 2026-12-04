@@ -1,1 +1,0 @@
-Cattle profit or loss calculators: cow-calf, stocker and fed cattle breakeven a cwt (cattle-pl.js?v=1)
