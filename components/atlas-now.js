@@ -72,9 +72,12 @@ function val(f,l){ var r=ROWS[f]; if(l.lead){ if(!r) return null; var c=r[COL[le
   var v=r?r[COL[l.col]]:null; return typeof v==='number'?v:null; }
 // the Land map: a county leads with its recorded sale median (5+ sales in 24 months), never an
 // auction one, else its 2022 census value; outlined (ks) or not (kcn), and the key and its line say which
-function led(f,l){ var r=ROWS[f], s=r&&r[COL[l.lead.sale]], st=STATE_OF[f]; return typeof s==='number'&&!!st&&(NOW.dates.sale_auc||[]).indexOf(st)<0; }
-function ledLine(f,l,v){ var r=ROWS[f], w=(NOW.dates.sales||{})[STATE_OF[f]];
-  return led(f,l)?'Recorded sale median, '+r[COL.sn]+' sales'+(w?', '+monW(w[0])+' to '+monW(w[1]):'')+': '+show(v,l):'2022 census: '+show(v,l); }
+function auc(f){ var st=STATE_OF[f]; return !st||(NOW.dates.sale_auc||[]).indexOf(st)>=0; }
+function led(f,l){ var r=ROWS[f], s=r&&r[COL[l.lead.sale]]; return typeof s==='number'&&!auc(f); }
+// a sale median names its kind, count and window: recorded sales, or farm auctions in a state we read only that way
+function saleLine(f,l,v){ var r=ROWS[f], w=(NOW.dates.sales||{})[STATE_OF[f]], ww=w?', '+monW(w[0])+' to '+monW(w[1]):'';
+  return auc(f)?'Farm auction median, '+r[COL.sn]+' auction sales'+ww+': '+show(v,l):'Recorded sale median, '+r[COL.sn]+' sales'+ww+': '+show(v,l); }
+function ledLine(f,l,v){ return led(f,l)?saleLine(f,l,v):'2022 census: '+show(v,l); }
 function monW(iso){ var d=new Date(String(iso).slice(0,10)+'T12:00:00Z'); return isNaN(d)?String(iso):d.toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}); }
 function gap(f,l){ var r=ROWS[f], g=r&&l.gcol?r[COL[l.gcol]]:null; return typeof g==='string'?g:null; }
 function money(v,dp){ return '$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp}); }
@@ -196,6 +199,7 @@ function line(f,l){
   if(v==null) return (l.gaps&&l.gaps[g])||'No figure';
   if(l.zero&&v===0) return l.label+': '+l.zero.toLowerCase();
   if(l.lead) return ledLine(f,l,v);
+  if(l.key==='sale') return saleLine(f,l,v);
   return l.label+when(f,l)+': '+show(v,l)+(l.key==='basis'?' '+NOW.dates.basis_vs+' futures':l.key==='sbasis'?' '+NOW.dates.sbasis_vs+' futures':'');
 }
 // the years or day a county figure is for, beside its label (Nov 18 outside review: a ratio and an ARC-CO gap with no
@@ -319,8 +323,8 @@ function paint(){
   $('an-maptitle').textContent=l.label;
   var leg=l.old?(OL[l.key].natline||'')+'<span>'+esc(OL[l.key].title)+'.</span> '+(OL[l.key].why?'<span>'+esc(OL[l.key].why)+'.</span> ':'')+(OL[l.key].note||''):strong(l.legend);
   // a partial map zoomed to a state it does not cover says so first, with the states it does (Nov 18 outside review)
-  if(!l.old&&(COVER[l.key]||l.cover)&&S.s&&isOut(l)){ var nm=NOW.states[S.s]&&NOW.states[S.s].name||S.s, sl=l.key==='sale'?(NOW.dates.sale_list||[]):[];
-    leg='<span class="an-nost">'+esc(l.key==='sale'?'No recorded farm sales for '+nm+' on this map: we read them in '+sl.join(', ')+' only.':'No elevator bids we read in '+nm+' yet.')+'</span> '+leg; }
+  if(!l.old&&(COVER[l.key]||l.cover)&&S.s&&isOut(l)){ var nm=NOW.states[S.s]&&NOW.states[S.s].name||S.s, sl=l.key==='sale'?(NOW.dates.sale_list||[]):[], sa=NOW.dates.sale_auc||[];
+    leg='<span class="an-nost">'+esc(l.key==='sale'?'No farm sales for '+nm+' on this map: we read recorded sales in '+sl.join(', ')+(sa.length?' and farm auctions in '+sa.join(', '):'')+' only.':'No elevator bids we read in '+nm+' yet.')+'</span> '+leg; }
   $('an-legend').innerHTML=leg;
   // the rented map brings the census tenure table with it, as the old rented layer did (the fold under the map)
   if(l.key==='rented'){ var tf=$('fa-tenure'); if(tf&&!tf.open) tf.open=true; }
