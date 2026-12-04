@@ -1,1 +1,0 @@
-Sale barn pages: Share, Save picture and Print sale report on each barn page (barn-kit.js?v=1, barn-kit.css?v=1, barns.css?v=3)
