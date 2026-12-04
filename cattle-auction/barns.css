@@ -43,3 +43,28 @@
 .bp .cbt-share-more input{flex:1 1 220px;min-width:0;font:inherit;font-size:.85rem;padding:.35rem .5rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text)}
 .bp .cbt-share-msg{color:var(--text-muted);font-size:.85rem}
 .bp .skb-st{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the barn's own details and "Is this your barn?" (Dec 4, 2026; scripts/barn_listings.py, components/barn-listing.js) */
+.bp .bl-box{border:1px solid var(--border);border-radius:var(--r-lg);padding:.75rem 12px .6rem;margin:0 0 .9rem;background:var(--surface)}
+.bp .bl-box h2{font-size:1rem;margin:0 0 .4rem}
+.bp .bl-box dl{margin:0;display:grid;gap:.35rem}
+.bp .bl-box dl div{display:grid;grid-template-columns:minmax(7.5rem,auto) 1fr;gap:0 .75rem}
+.bp .bl-box dt{font-size:.82rem;color:var(--text-muted)}
+.bp .bl-box dd{margin:0;font-size:.95rem;color:var(--text);overflow-wrap:anywhere}
+.bp .bl-box .bl-by{font-size:.8rem;color:var(--text-muted);margin:.5rem 0 0}
+.bp .bl-ask{margin:0 0 .9rem;font-size:.9rem}
+.bp .bl-box .bl-ask{margin:.3rem 0 0;font-size:.85rem}
+.bp .bl-ask a{display:inline-flex;align-items:center;min-height:44px}
+.bp .bl-form{border:1px solid var(--border);border-radius:var(--r-lg);padding:.75rem 12px;margin:0 0 .9rem;background:var(--surface)}
+.bp .bl-form p{font-size:.85rem;margin:0 0 .6rem}
+.bp .bl-form label{display:block;font-size:.85rem;font-weight:600;color:var(--text);margin:.55rem 0 .2rem}
+.bp .bl-form label small{font-weight:400;color:var(--text-muted)}
+.bp .bl-form input,.bp .bl-form textarea{box-sizing:border-box;width:100%;min-height:44px;font:inherit;font-size:16px;padding:.4rem .55rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);color:var(--text)}
+.bp .bl-form textarea{min-height:5.5rem;resize:vertical}
+.bp .bl-form .bl-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bp .bl-form .bl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:.8rem}
+.bp .bl-form button{min-height:44px;padding:0 1rem;font:inherit;font-weight:700;border-radius:var(--r-md);border:1px solid var(--gold);cursor:pointer}
+.bp .bl-form button[type=submit]{background:var(--gold);color:#111}
+.bp .bl-form button[type=button]{background:transparent;color:var(--text)}
+.bp .bl-form button[disabled]{opacity:.55;cursor:default}
+.bp .bl-form .bl-st{font-size:.88rem;color:var(--text)}
+.bp .bl-form .bl-st.bad{color:var(--red,#e08a78)}
