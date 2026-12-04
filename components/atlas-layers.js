@@ -213,9 +213,10 @@ function swhy(c,f){
 // fills for a county with no figure: grey where no state record is read, dots where the state is read and the
 // county had no sale, a hatch where it had sales but too few (or none) priced as bare farm land
 function sfill(c,f){ var st=sst(c); if(!st) return '#3b4245'; return srow(f)?'url(#fa-nop)':'url(#fa-zero)'; }
-function sLegend(L,inScope){
+// the key's count of hatched counties comes from the same classes the map draws (cls: 'kx' is the hatch)
+function sLegend(L,cls){
   var S=SIDE.sales.d, sts=Object.keys(S.states).sort(), few=0;
-  for(var f in S.counties){ var c=ATLAS.counties[f]; if(!c||!inScope(f)) continue; var r=S.counties[f]; if(L.key==='sales_med'&&smed(r)==null) few++; }
+  if(L.key==='sales_med') for(var f in cls||{}){ if(cls[f]==='kx') few++; }
   var h='<span><span class="sk" style="background:#3b4245"></span>no public sale records here yet</span>'
     +'<span><span class="sk zero"></span>no recorded sale in the window</span>'
     +(L.key==='sales_med'?'<span><span class="sk nop"></span>sales, too few for a middle price</span>':'');
@@ -1103,7 +1104,7 @@ function layer(key,opt){
         cls[g]=!sst(cc)?'ko':(L.key==='sales_med'&&srow(g))?'kx':'kn'; }
     }
     var note='', why0=L.sidecar&&HEATD_WHY?HEATD_WHY:(L.side&&!SIDE[L.side].ok?SIDE[L.side].why:'');
-    if(L.side==='sales'&&SIDE.sales.ok){ var h=sLegend(L,all); note=h.slice(h.indexOf('<span class="fa-note">')); }
+    if(L.side==='sales'&&SIDE.sales.ok){ var h=sLegend(L,cls); note=h.slice(h.indexOf('<span class="fa-note">')); }
     if(L.side==='rentrev'&&SIDE.rentrev.ok) note=rrevLegend(vals,all);
     return {key:L.key, grp:L.grp, label:L.label, title:L.title+(L.slider?', '+DECADES[DEC]:''), n:n, vals:vals, cls:cls,
       unit:L.unit, k:L.k, pct:!!L.pct, money:!!L.money, cost:!!L.cost, doy:!!L.doy, div:!!L.div, log:!!L.log, fixed:!!L.fixed, ramp:L.ramp, slider:!!L.slider,
