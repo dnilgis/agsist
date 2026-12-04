@@ -700,14 +700,14 @@
 /* Dec 4, 2026: acres and county, then the four lines a farmer acts on (corn bid, rent, land, rain), then
    the soils, crops and drought; each part holds its room the same way, so a line landing or dropping
    out moves nothing under it. Links to the county's rain and Atlas pages and spray weather follow. */
-.fs-answer-lead{ margin:0 0 .45rem; font-size:1.05rem; line-height:1.45; color:var(--text); }
-.fs-answer-act{ list-style:none; margin:0 0 .6rem; padding:0; font-size:.95rem; line-height:1.45; color:var(--text); min-height:calc(1.45em * 8 + .9rem); }
+.fs-answer-lead{ margin:0 0 .45rem; font-size:1.05rem; line-height:1.45; color:var(--text); min-height:calc(1.45em * 2); }
+.fs-answer-act{ list-style:none; margin:0 0 .6rem; padding:0; font-size:.95rem; line-height:1.45; color:var(--text); min-height:calc(1.45em * 9 + 1.2rem); }
 .fs-answer-act li{ margin:0 0 .3rem; padding-left:3.4rem; text-indent:-3.4rem; }
 .fs-answer-act li > b:first-child{ display:inline-block; width:3.4rem; text-indent:0; color:var(--text-muted); font-weight:600; font-size:.85rem; text-transform:uppercase; letter-spacing:.03em; }
 .fs-answer-p{ margin:0; font-size:1rem; line-height:1.55; color:var(--text); min-height:calc(1.55em * 8); }
 @media(max-width:380px){ .fs-answer-p{ min-height:calc(1.55em * 9); } }
 .fs-answer-p b{ color:var(--text); font-weight:700; }
-.fs-answer-links{ margin:0; padding:0 1.2rem 1rem; font-size:.875rem; line-height:1.6; min-height:calc(1.6em * 2); }
+.fs-answer-links{ margin:0; padding:0 1.2rem 1rem; font-size:.875rem; line-height:1.6; min-height:calc(1.6em * 2 + 1rem); }
 .fs-answer-links a{ color:var(--brand,var(--gold)); }
 .fs-soil-retry{ margin:0; font-size:.9rem; color:var(--text-muted); }
 .fs-ans-wait{ color:var(--text-muted); font-style:italic; }
