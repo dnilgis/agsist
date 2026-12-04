@@ -70,7 +70,7 @@ function isOld(k){ return !!k&&!LAY[k]; }
 // a county's figure (a number) and its gap code (a word); the newer maps keep both in one column, never both at once
 function val(f,l){ var r=ROWS[f]; if(l.lead){ if(!r) return null; var c=r[COL[led(f,l)?l.lead.sale:l.lead.census]]; return typeof c==='number'?c:null; }
   var v=r?r[COL[l.col]]:null; return typeof v==='number'?v:null; }
-// the Land map (Sig, Dec 4, 2026): a county leads with its recorded sale median (5+ sales in 24 months), never an
+// the Land map: a county leads with its recorded sale median (5+ sales in 24 months), never an
 // auction one, else its 2022 census value; outlined (ks) or not (kcn), and the key and its line say which
 function led(f,l){ var r=ROWS[f], s=r&&r[COL[l.lead.sale]], st=STATE_OF[f]; return typeof s==='number'&&!!st&&(NOW.dates.sale_auc||[]).indexOf(st)<0; }
 function ledLine(f,l,v){ var r=ROWS[f], w=(NOW.dates.sales||{})[STATE_OF[f]];
@@ -656,7 +656,7 @@ function start(){
     root.classList.add('failed'); wait(false);
   });
 }
-/* Dec 4, 2026 (panel, atlas seat): now.json (about 1.2 MB, 230 KB on the wire) no longer races the page's first paint.
+/* now.json (about 1.2 MB, 230 KB on the wire) no longer races the page's first paint.
    The answer, tiles, key and caption are baked into the page; the data loads once the page has loaded and the browser
    is idle (at most a second later), at once for a link that opens a layer, state or county, or on the reader's first
    touch or key in the map box. */

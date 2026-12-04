@@ -181,7 +181,7 @@
     }, short);
   }
   /* land first: the nearest posted corn bid (else soybeans), its town and miles; never the buyer */
-  /* Dec 4, 2026: when the network's read fails, the row shows the bid the nearest-bid card on this page shows (the
+  /* when the network's read fails, the row shows the bid the nearest-bid card on this page shows (the
      same file, the same pick: components/county-near-bid.js), never "not in right now" above a card with a price */
   function fromCard(nb) {
     var day = '';

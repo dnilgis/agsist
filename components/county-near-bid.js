@@ -9,7 +9,7 @@
    card drawing in moves nothing.
 
    When the page has loaded and the browser is idle, this reads the squares of /cash-bids/near-bid/ its reach touches
-   (Dec 4, 2026; the whole /cash-bids/near-bid.json, 719 KB, only when no square answers) (each elevator's plain
+   (the whole /cash-bids/near-bid.json, 719 KB, only when no square answers) (each elevator's plain
    current corn and soybean bid, the time it was read, the moment it stops counting, and the town's ZIP), takes the
    nearest elevator within MAX_MI that has a bid still counting on THIS reader's clock, and draws one card: elevator,
    town, miles from the county middle, price, basis and its futures month, delivery, "read Tue 2:05 pm CT", a link
