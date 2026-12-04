@@ -32,7 +32,7 @@
      print is drawn, false when it is not (the enhanced chart stays). The county page's own
      #rc-print mounts itself, as before. */
   root.AgRainCountyPrint = { unpack: unpack, daysOf: daysOf, usualOf: usualOf, mount: mount };   // for test/rain-county-print.test.mjs
-  var ART = '/components/rain-print-art.js?v=25', ENGINE = '/components/rain-print.js?v=103';
+  var ART = '/components/rain-print-art.js?v=25', ENGINE = '/components/rain-print.js?v=104';
   // "Watch it draw" (2026-10-20): loaded only when a reader taps it
   var DRAW = '/components/rain-print-draw.js?v=5';
   var MISS_BLOCK = 31, MIN_DAYS = 60;
@@ -254,7 +254,13 @@
     if (!t) {
       try { t = new root.Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { t = ''; }
     }
-    if (t && t > b.getAttribute('data-until')) b.classList.add('rc-buy-late');
+    if (!(t && t > b.getAttribute('data-until'))) return;
+    b.classList.add('rc-buy-late');
+    /* Dec 4, 2026: through the cutoff last year's button leads (first, gold); past it that button leaves the row and this
+       year's becomes the gold one. The line is still held unseen when this runs (before the print draws), so nothing moves. */
+    var ly = b.querySelector('.rc-ly'), mk = b.querySelector('.rc-mk');
+    if (ly) ly.style.display = 'none';
+    if (mk) { mk.classList.remove('btn-secondary'); mk.classList.add('btn-primary'); }
   }
   if (doc && doc.getElementById('rc-print')) { track(); dateClause(); }
   var own = doc && doc.getElementById('rc-print');
