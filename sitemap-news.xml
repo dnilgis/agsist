@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- AGSIST Daily issues from the last two days, for Google News. Written by scripts/generate_daily.py on every publish; an empty list is normal on a quiet weekend. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-  <url><loc>https://agsist.com/daily/2026-12-04</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-04T06:04:16-06:00</news:publication_date><news:title>Minnesota corn basis firmed 5 cents in a week</news:title></news:news></url>
+  <url><loc>https://agsist.com/daily/2026-12-04</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-04T06:04:16-06:00</news:publication_date><news:title>Iowa corn basis firms 6½¢ in a week; futures slip</news:title></news:news></url>
   <url><loc>https://agsist.com/daily/2026-12-03</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-03T05:51:52-06:00</news:publication_date><news:title>Live cattle settle down 2.1% as feeders fall limit down</news:title></news:news></url>
-  <url><loc>https://agsist.com/daily/2026-12-02</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-02T07:04:39-06:00</news:publication_date><news:title>December lean hogs rose $2.25 Tuesday to $54.98</news:title></news:news></url>
 </urlset>
