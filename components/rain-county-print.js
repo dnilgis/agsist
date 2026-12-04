@@ -254,7 +254,13 @@
     if (!t) {
       try { t = new root.Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { t = ''; }
     }
-    if (t && t > b.getAttribute('data-until')) b.classList.add('rc-buy-late');
+    if (!(t && t > b.getAttribute('data-until'))) return;
+    b.classList.add('rc-buy-late');
+    /* Dec 4, 2026: through the cutoff last year's button leads (first, gold); past it that button leaves the row and this
+       year's becomes the gold one. The line is still held unseen when this runs (before the print draws), so nothing moves. */
+    var ly = b.querySelector('.rc-ly'), mk = b.querySelector('.rc-mk');
+    if (ly) ly.style.display = 'none';
+    if (mk) { mk.classList.remove('btn-secondary'); mk.classList.add('btn-primary'); }
   }
   if (doc && doc.getElementById('rc-print')) { track(); dateClause(); }
   var own = doc && doc.getElementById('rc-print');
