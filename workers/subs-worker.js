@@ -8,8 +8,8 @@
  * v5.78 (2026-12-04): THE MONDAY COUNTY LINES HAVE AN OFF SWITCH (Sig, Dec 4: "My county this week" rides the Monday
  *   Daily for every reader with a ZIP, scripts/send_daily.py load_county_monday). The smallest change, no new route,
  *   binding or secret: the county lines turned off are now remembered. /daily-cw POST cw=0 stores cw:false (it used to
- *   drop the field, so "turned off" read the same as "never chose"); /subscribe keeps a stored false unless the request
- *   sets cw true (a signup box only ever sends true); a /daily-elev save keeps it; /list?format=json adds cw:false to
+ *   drop the field, so "turned off" read the same as "never chose"); /subscribe always keeps a stored false (an unsigned
+ *   post never turns the lines back on; only the signed /daily-cw link does); a /daily-elev save keeps it; /list?format=json adds cw:false to
  *   those rows. The /daily-cw page names both days; the Monday section's own link adds &w=monday (unsigned, it only
  *   picks the page: GET still changes nothing), which asks "Turn off the Monday county lines?" with one button. /count's daily_county_week still counts cw true only; it adds
  *   daily_county_off (a count). Every record without cw:false is byte-for-byte what it was.
@@ -1670,9 +1670,9 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) {
   // The whole raw string must be exactly 8 lowercase hex characters (checked before any trimming or case folding).
   else if (isNew && typeof elIn === "string" && elIn.length === 8 && /^[0-9a-f]{8}$/.test(elIn)) rec.el = [elIn];
   // v5.56: "Your county this week", kept only when true; not given = left as it was
-  if (cw !== null ? cw : prev.cw === true) rec.cw = true;
-  // v5.78: the county lines turned off stay off until the reader turns them on
-  else if (prev.cw === false && cw !== true) rec.cw = false;
+  // v5.78: the county lines turned off stay off; only the reader's signed /daily-cw link turns them back on
+  if (prev.cw === false) rec.cw = false;
+  else if (cw !== null ? cw : prev.cw === true) rec.cw = true;
   // v5.77: the cattle line, read like cw
   if (cattle !== null ? cattle : prev.cattle === true) rec.cattle = true;
   await env.SUBS.put("sub:" + email, JSON.stringify(rec), { metadata: rec });
