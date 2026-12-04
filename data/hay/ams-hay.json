@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T23:25:11Z",
+ "updated": "2026-12-04T23:19:02Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, state hay reports",
  "note": "Confirmed trades as AMS reports them, $ per ton, by grade and bale type. Each report has its own date. Not blended with the NASS monthly prices in hay-prices.json.",
  "reports": [
@@ -159,9 +159,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3183",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3183.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -335,9 +335,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3050",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3050.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -347,7 +347,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -566,9 +566,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2935",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2935.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -1497,9 +1497,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2885",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2885.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -1507,9 +1507,9 @@
    "state": "IA",
    "state_name": "Iowa",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    },
    "title": "Iowa Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
@@ -1690,7 +1690,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -1699,8 +1699,8 @@
    "state_name": "Missouri",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -1784,9 +1784,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3095",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3095.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -1795,8 +1795,8 @@
    "state_name": "Texas",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -1885,9 +1885,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2905",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2905.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -2046,9 +2046,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3236",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3236.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -2056,9 +2056,9 @@
    "state": "MT",
    "state_name": "Montana",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    },
    "title": "Montana Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 11/27/2026",
@@ -2283,9 +2283,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3056",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3056.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -2639,9 +2639,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3057",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3057.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -2905,9 +2905,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3058",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3058.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3101,9 +3101,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2904",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2904.pdf",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3111,9 +3111,9 @@
    "state": "UT",
    "state_name": "Utah",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    },
    "title": "Utah Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 11/20/2026",
@@ -3347,9 +3347,9 @@
    "state": "NV",
    "state_name": "Nevada",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-03T23:25:11Z"
+    "ok": false,
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    },
    "title": "Nevada Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 11/13/2026",
@@ -3404,8 +3404,8 @@
    "state_name": "Arizona",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3414,8 +3414,8 @@
    "state_name": "New Mexico",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3424,8 +3424,8 @@
    "state_name": "Tennessee",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3434,8 +3434,8 @@
    "state_name": "Kentucky",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3444,8 +3444,8 @@
    "state_name": "Pennsylvania",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3455,7 +3455,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3465,7 +3465,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3475,7 +3475,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3484,8 +3484,8 @@
    "state_name": "Illinois",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3620,8 +3620,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2246.pdf",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -3631,7 +3631,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 10 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -4051,8 +4051,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2243.pdf",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -4367,8 +4367,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2244.pdf",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -4518,8 +4518,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2245.pdf",
    "status": {
     "ok": false,
-    "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-03T23:25:11Z"
+    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+    "checked": "2026-12-04T23:19:02Z"
    }
   },
   {
@@ -4529,7 +4529,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 5 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-03T23:25:11Z"
+    "checked": "2026-12-04T23:19:02Z"
    }
   }
  ]
