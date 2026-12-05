@@ -1,6 +1,10 @@
 {
  "about": "Pointer pages for retired pages: path, where it sends readers, and the date retired.",
  "pointers": {
+  "rain/alabama/bullock-county.html": {
+   "to": "/rain/alabama",
+   "since": "2026-12-05"
+  },
   "rain/alabama/marengo-county.html": {
    "to": "/rain/alabama",
    "since": "2026-11-30"
@@ -65,6 +69,10 @@
    "to": "/rain/michigan",
    "since": "2026-11-12"
   },
+  "rain/minnesota/jackson-county.html": {
+   "to": "/rain/minnesota",
+   "since": "2026-12-05"
+  },
   "rain/mississippi/copiah-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-10-14"
@@ -85,21 +93,25 @@
    "to": "/rain/missouri",
    "since": "2026-10-14"
   },
+  "rain/missouri/daviess-county.html": {
+   "to": "/rain/missouri",
+   "since": "2026-12-05"
+  },
+  "rain/missouri/mississippi-county.html": {
+   "to": "/rain/missouri",
+   "since": "2026-12-05"
+  },
   "rain/missouri/ozark-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
   },
+  "rain/missouri/pemiscot-county.html": {
+   "to": "/rain/missouri",
+   "since": "2026-12-05"
+  },
   "rain/missouri/ripley-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
-  },
-  "rain/nebraska/perkins-county.html": {
-   "to": "/rain/nebraska",
-   "since": "2026-11-15"
-  },
-  "rain/nevada/churchill-county.html": {
-   "to": "/rain/nevada",
-   "since": "2026-11-28"
   },
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
@@ -156,6 +168,10 @@
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
+  },
+  "rain/texas/madison-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-05"
   },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
