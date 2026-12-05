@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:19:02Z",
+ "updated": "2026-12-05T16:09:24Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, state hay reports",
  "note": "Confirmed trades as AMS reports them, $ per ton, by grade and bale type. Each report has its own date. Not blended with the NASS monthly prices in hay-prices.json.",
  "reports": [
@@ -159,9 +159,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3183",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3183.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -335,9 +335,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3050",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3050.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -347,7 +347,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -566,9 +566,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2935",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2935.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -1497,9 +1497,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2885",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2885.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -1507,9 +1507,9 @@
    "state": "IA",
    "state_name": "Iowa",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    },
    "title": "Iowa Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
@@ -1690,7 +1690,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -1699,8 +1699,8 @@
    "state_name": "Missouri",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -1784,9 +1784,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3095",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3095.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -1795,8 +1795,8 @@
    "state_name": "Texas",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -1885,9 +1885,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2905",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2905.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -2046,9 +2046,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3236",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3236.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -2056,9 +2056,9 @@
    "state": "MT",
    "state_name": "Montana",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    },
    "title": "Montana Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 11/27/2026",
@@ -2283,9 +2283,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3056",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3056.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -2293,111 +2293,36 @@
    "state": "OR",
    "state_name": "Oregon",
    "title": "Oregon Direct Hay Report",
-   "heading": "Direct Hay Weighted Average Report for week ending 11/20/2026",
-   "date": "2026-11-20",
-   "week_ending": "2026-11-20",
-   "last_reported": "2026-11-02",
+   "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
+   "date": "2026-12-04",
+   "week_ending": "2026-12-04",
+   "last_reported": "2026-11-16",
    "tons": {
     "hay": {
-     "week": 6367.0,
-     "last": 8844.0,
-     "year": 5350.0
+     "week": 5380.0,
+     "last": 6367.0,
+     "year": 1925.0
     },
     "total": {
-     "week": 6367.0,
-     "last": 8844.0,
-     "year": 5350.0
+     "week": 5380.0,
+     "last": 6367.0,
+     "year": 1925.0
     }
    },
-   "comment": "Compared to the last report, Movement has been steady throughout the whole state for all qualities of hay. Demand for hay in Oregon has been steady as most of the state got rain or a little snow this past week. A lot of 3 rd crop got rained on in the windrow and in the bale. A few producers are starting to get sold out for the season. According to the U.S.",
+   "comment": "Compared to the last report, movement has been steady throughout the whole state for all qualities of hay. Demand for hay in Oregon has been steady as most of the state got rain this past week. According to the U.S. Drought Monitor, 85.82% of the state is in a moderate drought or worse, 45.44% of the state is in a Severe drought or worse, 16.59% of the state is in an extreme drought.",
    "rows": [
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Supreme",
-     "basis": "trade",
-     "region": "Crook/Deschutes/Jefferson/Wasco Counties",
-     "bale": "Small Square 3 Tie",
-     "qty": 45.0,
-     "lo": 350.0,
-     "hi": 350.0,
-     "avg": 350.0,
-     "freight": "F.O.B.-Stables",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa",
+     "commodity": "Orchard Grass",
      "grade": "Premium",
      "basis": "trade",
      "region": "Crook/Deschutes/Jefferson/Wasco Counties",
      "bale": "Small Square 3 Tie",
      "qty": 25.0,
-     "lo": 290.0,
-     "hi": 290.0,
-     "avg": 290.0,
-     "freight": "F.O.B.-Stables",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa/Orchard Mix",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Crook/Deschutes/Jefferson/Wasco Counties",
-     "bale": "Small Square",
-     "qty": 15.0,
-     "lo": 350.0,
-     "hi": 350.0,
-     "avg": 350.0,
-     "freight": "F.O.B.-Stables",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Mixed Grass",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Crook/Deschutes/Jefferson/Wasco Counties",
-     "bale": "Small Square",
-     "qty": 77.0,
      "lo": 300.0,
-     "hi": 350.0,
-     "avg": 340.26,
-     "freight": "F.O.B.-Stables",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Orchard/Bluegrass",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Crook/Deschutes/Jefferson/Wasco Counties",
-     "bale": "Small Square 3 Tie",
-     "qty": 50.0,
-     "lo": 330.0,
-     "hi": 330.0,
-     "avg": 330.0,
-     "freight": "F.O.B.-Stables",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Triticale",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Crook/Deschutes/Jefferson/Wasco Counties",
-     "bale": "Small Square 3 Tie",
-     "qty": 25.0,
-     "lo": 250.0,
-     "hi": 250.0,
-     "avg": 250.0,
+     "hi": 300.0,
+     "avg": 300.0,
      "freight": "F.O.B.-Stables",
      "desc": "Eastern Oregon"
     },
@@ -2434,27 +2359,12 @@
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "Crook/Deschutes/Jefferson/Wasco Counties",
-     "bale": "Large Square 3x4",
-     "qty": 350.0,
-     "lo": 225.0,
-     "hi": 225.0,
-     "avg": 225.0,
-     "freight": "F.O.B.",
-     "desc": "3rd Cut"
-    },
-    {
-     "kind": "hay",
-     "organic": false,
      "commodity": "Triticale",
      "grade": "Premium",
      "basis": "trade",
      "region": "Crook/Deschutes/Jefferson/Wasco Counties",
      "bale": "Large Square 3x4",
-     "qty": 240.0,
+     "qty": 250.0,
      "lo": 180.0,
      "hi": 180.0,
      "avg": 180.0,
@@ -2464,32 +2374,17 @@
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Barley",
+     "commodity": "Alfalfa",
      "grade": "Good",
      "basis": "trade",
      "region": "Klamath Basin",
      "bale": "Large Square 3x4",
-     "qty": 200.0,
-     "lo": 150.0,
-     "hi": 150.0,
-     "avg": 150.0,
-     "freight": "F.O.B.",
-     "desc": "Beardless"
-    },
-    {
-     "kind": "hay",
-     "organic": true,
-     "commodity": "Alfalfa",
-     "grade": "Supreme",
-     "basis": "trade",
-     "region": "Lake County",
-     "bale": "Large Square 3x4",
-     "qty": 300.0,
-     "lo": 285.0,
-     "hi": 285.0,
-     "avg": 285.0,
-     "freight": "F.O.B.-Export",
-     "desc": "2nd Cut"
+     "qty": 250.0,
+     "lo": 250.0,
+     "hi": 250.0,
+     "avg": 250.0,
+     "freight": "F.O.B.-Dairy",
+     "desc": "4th Cut"
     },
     {
      "kind": "hay",
@@ -2500,21 +2395,6 @@
      "region": "Lake County",
      "bale": "Large Square 3x4",
      "qty": 500.0,
-     "lo": 250.0,
-     "hi": 250.0,
-     "avg": 250.0,
-     "freight": "F.O.B.",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Lake County",
-     "bale": "Small Square",
-     "qty": 125.0,
      "lo": 250.0,
      "hi": 250.0,
      "avg": 250.0,
@@ -2540,16 +2420,16 @@
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
-     "grade": "Good",
+     "grade": "Premium",
      "basis": "trade",
      "region": "Lake County",
-     "bale": "Large Square 3x4",
-     "qty": 300.0,
-     "lo": 215.0,
-     "hi": 215.0,
-     "avg": 215.0,
+     "bale": "Small Square",
+     "qty": 30.0,
+     "lo": 240.0,
+     "hi": 240.0,
+     "avg": 240.0,
      "freight": "F.O.B.",
-     "desc": ""
+     "desc": "2nd Cut"
     },
     {
      "kind": "hay",
@@ -2558,13 +2438,43 @@
      "grade": "Premium",
      "basis": "trade",
      "region": "Lake County",
-     "bale": "Large Square 3x4",
+     "bale": "Small Square",
      "qty": 25.0,
-     "lo": 210.0,
-     "hi": 210.0,
-     "avg": 210.0,
+     "lo": 250.0,
+     "hi": 250.0,
+     "avg": 250.0,
      "freight": "F.O.B.",
      "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": true,
+     "commodity": "Alfalfa",
+     "grade": "Premium",
+     "basis": "trade",
+     "region": "Lake County",
+     "bale": "Large Square 3x4",
+     "qty": 300.0,
+     "lo": 255.0,
+     "hi": 255.0,
+     "avg": 255.0,
+     "freight": "F.O.B.",
+     "desc": "Rain Damage / 3rd Cut"
+    },
+    {
+     "kind": "hay",
+     "organic": true,
+     "commodity": "Alfalfa",
+     "grade": "Good",
+     "basis": "trade",
+     "region": "Lake County",
+     "bale": "Large Square 3x4",
+     "qty": 200.0,
+     "lo": 225.0,
+     "hi": 225.0,
+     "avg": 225.0,
+     "freight": "F.O.B.",
+     "desc": "Retail/Stable / 3rd Cut"
     },
     {
      "kind": "hay",
@@ -2580,58 +2490,13 @@
      "avg": 240.0,
      "freight": "Delivered-Dairy",
      "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa/Grass Mix",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Northeast",
-     "bale": "Small Square",
-     "qty": 200.0,
-     "lo": 250.0,
-     "hi": 250.0,
-     "avg": 250.0,
-     "freight": "F.O.B.-Stables",
-     "desc": "1st Cut"
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa/Grass Mix",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "Northeast",
-     "bale": "Small Square",
-     "qty": 30.0,
-     "lo": 200.0,
-     "hi": 200.0,
-     "avg": 200.0,
-     "freight": "F.O.B.-Farm/Ranch",
-     "desc": "1st Cut"
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Grass",
-     "grade": "Premium",
-     "basis": "trade",
-     "region": "Northeast",
-     "bale": "Small Square",
-     "qty": 60.0,
-     "lo": 250.0,
-     "hi": 250.0,
-     "avg": 250.0,
-     "freight": "F.O.B.-Stables",
-     "desc": "2nd Cut"
     }
    ],
-   "per_bale_tables": 4,
+   "per_bale_tables": 3,
    "skipped": {
     "ask": 0,
     "contract": 0,
-    "other_unit": 4
+    "other_unit": 3
    },
    "kind": "direct",
    "biweekly": false,
@@ -2639,9 +2504,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3057",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3057.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -2905,9 +2770,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3058",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3058.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -2915,53 +2780,33 @@
    "state": "CA",
    "state_name": "California",
    "title": "California Direct Hay Report",
-   "heading": "Direct Hay Weighted Average Report for week ending 11/20/2026",
-   "date": "2026-11-20",
-   "week_ending": "2026-11-20",
-   "last_reported": "2026-11-02",
+   "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
+   "date": "2026-12-04",
+   "week_ending": "2026-12-04",
+   "last_reported": "2026-11-16",
    "tons": {
     "hay": {
-     "week": 2450.0,
-     "last": 3030.0,
-     "year": 1700.0
-    },
-    "straw": {
-     "week": 0.0,
-     "last": 0.0,
-     "year": 150.0
+     "week": 4205.0,
+     "last": 2450.0,
+     "year": 2025.0
     },
     "total": {
-     "week": 2450.0,
-     "last": 3030.0,
-     "year": 1850.0
+     "week": 4205.0,
+     "last": 2450.0,
+     "year": 2025.0
     }
    },
-   "comment": "Compared to last report: Trade activity and demand were good on retail and dairy hay. Prices remain steady. The next available hay report will be Friday, December 04, 2026.",
+   "comment": "Compared to last report: Trade activity and demand were good on retail and dairy hay. Prices on retail hay are up $10/ton with tight supplies. The next available hay report will be Friday, December 18, 2026.",
    "rows": [
     {
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
-     "grade": "Fair/Good",
-     "basis": "trade",
-     "region": "Central San Joaquin Valley",
-     "bale": "Large Square 3x4",
-     "qty": 75.0,
-     "lo": 175.0,
-     "hi": 200.0,
-     "avg": 191.67,
-     "freight": "F.O.B.-Dairy",
-     "desc": "Excessive Moisture / New Crop"
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Premium/Supreme",
+     "grade": "Supreme",
      "basis": "trade",
      "region": "North Inter-Mountains",
      "bale": "Large Square 3x4",
-     "qty": 225.0,
+     "qty": 200.0,
      "lo": 255.0,
      "hi": 255.0,
      "avg": 255.0,
@@ -2971,32 +2816,17 @@
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Good",
+     "commodity": "Wheat",
+     "grade": "Fair/Good",
      "basis": "trade",
      "region": "North Inter-Mountains",
      "bale": "Large Square 3x4",
-     "qty": 225.0,
-     "lo": 190.0,
-     "hi": 190.0,
-     "avg": 190.0,
+     "qty": 530.0,
+     "lo": 145.0,
+     "hi": 145.0,
+     "avg": 145.0,
      "freight": "F.O.B.-Dairy",
-     "desc": "Weedy / New Crop"
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "North Inter-Mountains",
-     "bale": "Large Square 3x4",
-     "qty": 300.0,
-     "lo": 210.0,
-     "hi": 215.0,
-     "avg": 213.75,
-     "freight": "F.O.B.-Dairy",
-     "desc": "New Crop"
+     "desc": ""
     },
     {
      "kind": "hay",
@@ -3006,10 +2836,10 @@
      "basis": "trade",
      "region": "Southeast",
      "bale": "Small Square 3 Tie",
-     "qty": 200.0,
+     "qty": 450.0,
      "lo": 330.0,
-     "hi": 330.0,
-     "avg": 330.0,
+     "hi": 340.0,
+     "avg": 335.56,
      "freight": "F.O.B.-Retail",
      "desc": ""
     },
@@ -3021,10 +2851,10 @@
      "basis": "trade",
      "region": "Southeast",
      "bale": "Small Square 3 Tie",
-     "qty": 300.0,
-     "lo": 310.0,
-     "hi": 310.0,
-     "avg": 310.0,
+     "qty": 800.0,
+     "lo": 325.0,
+     "hi": 330.0,
+     "avg": 326.88,
      "freight": "F.O.B.-Retail",
      "desc": "New Crop"
     },
@@ -3035,28 +2865,43 @@
      "grade": "Good",
      "basis": "trade",
      "region": "Southeast",
-     "bale": "Small Square 3 Tie",
-     "qty": 275.0,
-     "lo": 275.0,
-     "hi": 300.0,
-     "avg": 293.18,
-     "freight": "F.O.B.-Retail",
-     "desc": ""
+     "bale": "Large Square 3x4",
+     "qty": 875.0,
+     "lo": 230.0,
+     "hi": 230.0,
+     "avg": 230.0,
+     "freight": "F.O.B.-Dairy",
+     "desc": "New Crop"
     },
     {
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
-     "grade": "Good",
+     "grade": "Fair/Good",
      "basis": "trade",
      "region": "Southeast",
      "bale": "Large Square 3x4",
-     "qty": 175.0,
-     "lo": 210.0,
-     "hi": 210.0,
-     "avg": 210.0,
+     "qty": 450.0,
+     "lo": 205.0,
+     "hi": 220.0,
+     "avg": 213.33,
      "freight": "F.O.B.-Dairy",
-     "desc": "5th Cut"
+     "desc": "New Crop"
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
+     "grade": "Fair/Good",
+     "basis": "trade",
+     "region": "Southeast",
+     "bale": "Small Square 3 Tie",
+     "qty": 500.0,
+     "lo": 230.0,
+     "hi": 255.0,
+     "avg": 242.5,
+     "freight": "F.O.B.-Retail",
+     "desc": "New Crop"
     },
     {
      "kind": "hay",
@@ -3066,34 +2911,34 @@
      "basis": "trade",
      "region": "Southeast",
      "bale": "Large Square 3x4",
-     "qty": 600.0,
-     "lo": 210.0,
-     "hi": 210.0,
-     "avg": 210.0,
+     "qty": 100.0,
+     "lo": 190.0,
+     "hi": 195.0,
+     "avg": 192.5,
      "freight": "F.O.B.-Dairy",
-     "desc": "New Crop"
+     "desc": "Grassy / New Crop"
     },
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Giant Bermuda Grass",
-     "grade": "Premium",
+     "commodity": "Alfalfa",
+     "grade": "Fair",
      "basis": "trade",
      "region": "Southeast",
-     "bale": "Small Square 3 Tie",
-     "qty": 75.0,
-     "lo": 280.0,
-     "hi": 280.0,
-     "avg": 280.0,
-     "freight": "F.O.B.-Retail",
+     "bale": "Large Square 3x4",
+     "qty": 300.0,
+     "lo": 210.0,
+     "hi": 215.0,
+     "avg": 212.5,
+     "freight": "F.O.B.-Dairy",
      "desc": "New Crop"
     }
    ],
-   "per_bale_tables": 11,
+   "per_bale_tables": 15,
    "skipped": {
     "ask": 0,
     "contract": 0,
-    "other_unit": 11
+    "other_unit": 15
    },
    "kind": "direct",
    "biweekly": false,
@@ -3101,9 +2946,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2904",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2904.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3111,58 +2956,43 @@
    "state": "UT",
    "state_name": "Utah",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    },
    "title": "Utah Direct Hay Report",
-   "heading": "Direct Hay Weighted Average Report for week ending 11/20/2026",
-   "date": "2026-11-20",
-   "week_ending": "2026-11-20",
-   "last_reported": "2026-11-02",
+   "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
+   "date": "2026-12-04",
+   "week_ending": "2026-12-04",
+   "last_reported": "2026-11-16",
    "tons": {
     "hay": {
-     "week": 6080.0,
-     "last": 2490.0,
-     "year": 4000.0
+     "week": 6929.0,
+     "last": 6080.0,
+     "year": 9350.0
     },
     "total": {
-     "week": 6080.0,
-     "last": 2490.0,
-     "year": 4000.0
+     "week": 6929.0,
+     "last": 6080.0,
+     "year": 9350.0
     }
    },
-   "comment": "Compared to the last report, Demand is moderate for all qualities of hay. Movement has been moderate throughout the whole state. Utah got some snow or rain this weekend all over the state and producers are hoping this is just the beginning of a great snow year. Some producers are holding onto their hay waiting to see what prices do while others are selling what they can now. Prices have been steady.",
+   "comment": "Compared to the last report, demand is moderate for all qualities of hay. Movement has been light throughout the whole state. Utah got some rain this weekend all over the state. Prices have been steady. According to the U.S. drought monitor website, 34.71% of the state is in a Moderate drought or worse, 4.99% is in a Severe drought or worse, 0% is in an Extreme drought.",
    "rows": [
     {
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
-     "grade": "Supreme",
+     "grade": "Premium",
      "basis": "trade",
      "region": "Central",
      "bale": "Large Square 3x4",
-     "qty": 800.0,
-     "lo": 270.0,
-     "hi": 270.0,
-     "avg": 270.0,
-     "freight": "F.O.B.",
+     "qty": 5000.0,
+     "lo": 250.0,
+     "hi": 260.0,
+     "avg": 253.0,
+     "freight": "F.O.B.-Dairy",
      "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Supreme",
-     "basis": "trade",
-     "region": "Central",
-     "bale": "Large Square 3x4",
-     "qty": 800.0,
-     "lo": 240.0,
-     "hi": 240.0,
-     "avg": 240.0,
-     "freight": "F.O.B.-Export",
-     "desc": "2nd Cut"
     },
     {
      "kind": "hay",
@@ -3218,9 +3048,9 @@
      "region": "South",
      "bale": "Large Square 3x4",
      "qty": 50.0,
-     "lo": 275.0,
-     "hi": 275.0,
-     "avg": 275.0,
+     "lo": 300.0,
+     "hi": 300.0,
+     "avg": 300.0,
      "freight": "F.O.B.-Farm/Ranch",
      "desc": ""
     },
@@ -3232,42 +3062,27 @@
      "basis": "trade",
      "region": "South",
      "bale": "Large Square 3x4",
-     "qty": 2400.0,
-     "lo": 265.0,
-     "hi": 270.0,
-     "avg": 266.75,
-     "freight": "F.O.B.",
+     "qty": 4.0,
+     "lo": 280.0,
+     "hi": 280.0,
+     "avg": 280.0,
+     "freight": "F.O.B.-Dairy",
      "desc": "4th Cut"
     },
     {
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
-     "grade": "Premium",
+     "grade": "Supreme",
      "basis": "trade",
      "region": "South",
      "bale": "Large Square 3x4",
-     "qty": 125.0,
-     "lo": 255.0,
-     "hi": 255.0,
-     "avg": 255.0,
+     "qty": 300.0,
+     "lo": 270.0,
+     "hi": 270.0,
+     "avg": 270.0,
      "freight": "F.O.B.",
-     "desc": "Rain Damage"
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "South",
-     "bale": "Large Square 3x4",
-     "qty": 50.0,
-     "lo": 240.0,
-     "hi": 240.0,
-     "avg": 240.0,
-     "freight": "F.O.B.",
-     "desc": ""
+     "desc": "4th Cut"
     },
     {
      "kind": "hay",
@@ -3291,12 +3106,12 @@
      "grade": "Premium",
      "basis": "trade",
      "region": "South",
-     "bale": "Large Square 3x4",
-     "qty": 55.0,
-     "lo": 340.0,
-     "hi": 340.0,
-     "avg": 340.0,
-     "freight": "F.O.B.-Retail",
+     "bale": "Small Square",
+     "qty": 25.0,
+     "lo": 300.0,
+     "hi": 300.0,
+     "avg": 300.0,
+     "freight": "F.O.B.-Stables",
      "desc": ""
     },
     {
@@ -3317,15 +3132,15 @@
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Forage Mix-Three Way",
-     "grade": "Premium",
+     "commodity": "Triticale",
+     "grade": "Good",
      "basis": "trade",
      "region": "South",
      "bale": "Large Square 3x4",
-     "qty": 400.0,
-     "lo": 235.0,
-     "hi": 235.0,
-     "avg": 235.0,
+     "qty": 150.0,
+     "lo": 200.0,
+     "hi": 200.0,
+     "avg": 200.0,
      "freight": "F.O.B.",
      "desc": ""
     }
@@ -3347,9 +3162,9 @@
    "state": "NV",
    "state_name": "Nevada",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "ok": true,
+    "note": "",
+    "checked": "2026-12-05T16:09:24Z"
    },
    "title": "Nevada Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 11/13/2026",
@@ -3404,8 +3219,8 @@
    "state_name": "Arizona",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3414,8 +3229,8 @@
    "state_name": "New Mexico",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3424,8 +3239,8 @@
    "state_name": "Tennessee",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3434,8 +3249,8 @@
    "state_name": "Kentucky",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3444,8 +3259,8 @@
    "state_name": "Pennsylvania",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3455,7 +3270,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3465,7 +3280,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3475,7 +3290,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3484,8 +3299,8 @@
    "state_name": "Illinois",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3620,8 +3435,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2246.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -3631,7 +3446,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 10 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -4051,8 +3866,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2243.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -4367,8 +4182,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2244.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -4518,8 +4333,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2245.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-    "checked": "2026-12-04T23:19:02Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2026-12-05T16:09:24Z"
    }
   },
   {
@@ -4529,7 +4344,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 5 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-04T23:19:02Z"
+    "checked": "2026-12-05T16:09:24Z"
    }
   }
  ]
