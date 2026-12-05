@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 21:40:06 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 12:12:06 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Funds buy soybeans a second week, now net long 146,347</title>
+      <link>https://agsist.com/daily/2026-12-05</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 12:11:15 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Funds have bought soybeans two weeks running and now hold a 146,347 contract net long. They are buying while the price slips, so Friday's $12.58 close has their money behind it.
+• Grains and oilseeds
+• Livestock and dairy
+Read more: https://agsist.com/daily/2026-12-05</description>
+    </item>
     <item>
       <title>Iowa corn basis firms 6½¢ in a week; futures slip</title>
       <link>https://agsist.com/daily/2026-12-04</link>
@@ -333,18 +344,6 @@ Read more: https://agsist.com/daily/2026-11-07</description>
 • Hogs and cattle fall
 • Grains hold steady, wheat lower
 Read more: https://agsist.com/daily/2026-11-06</description>
-    </item>
-    <item>
-      <title>Midterms hand Democrats Congress; Dec corn is at $4.47¼ overnight</title>
-      <link>https://agsist.com/daily/2026-11-05</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-05</guid>
-      <pubDate>Thu, 05 Nov 2026 11:48:20 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Democrats took Congress with wins in farm states, but December corn barely moved overnight at $4.47¼. Nobody is pricing the farm bill yet. Today's corn price still comes from harvest supply and export demand.
-• Grains edge up before export sales
-• Cattle flat, hogs soft
-• Crude firms as Hormuz fires continue
-Read more: https://agsist.com/daily/2026-11-05</description>
     </item>
   </channel>
 </rss>
