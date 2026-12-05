@@ -3,6 +3,7 @@
    placed after its main content (never above the fold, at most one a page):
 
      <p class="rp-promo" data-rain-print-promo hidden></p>            the gift line (promote + window)
+     <p class="rp-promo" data-rain-print-promo data-late hidden></p>  the gift line, then the late line (late window; /cash-bids)
      <p class="rp-promo" data-rain-print-promo="briefing" hidden></p> the briefing line (promote + window + briefing_line)
      <aside class="rp-card" data-rain-print-promo="card" hidden></aside>  the homepage card (promote)
      <p class="rp-promo" data-rain-print-promo="see" hidden></p>      "See a year of rain here as a print" (promote)
@@ -16,6 +17,12 @@
      "promote_from" / "promote_until"    YYYY-MM-DD, America/Chicago, inclusive (the gift line)
      "framed_christmas_cutoff"           the card's Christmas wording runs promote_from..this date
      "briefing_line": "..."              optional; the one line on /daily (null = none)
+     "late_until"                        YYYY-MM-DD, at most Dec 24 of the framed cutoff's year: the late window runs
+                                         the day after framed_christmas_cutoff through this date, America/Chicago,
+                                         inclusive, and only on days the gift window is over (Dec 5, 2026, fx/rp-late)
+     "briefing_line_late": "..."         the /daily line in the late window (null = none)
+     "cash_bids_line_late": "..."        the gift line in the late window, only on an element with data-late
+                                         (/cash-bids); a plain gift line stays empty after promote_until
      "gauge_hook": {line, link}          the rain gauge's one line and link label, used wherever
                                          the gauge is linked (2026-10-23); missing or bad = no gauge line
      "gauge_window": {from, until, rain_print_until}
@@ -70,6 +77,22 @@
     return !!(cfg && cfg.promote === true && ISO.test(cfg.promote_from || '') && ISO.test(cfg.promote_until || '') &&
               today >= cfg.promote_from && today <= cfg.promote_until);
   }
+  // the late window (Dec 5, 2026: late shoppers): the day after the framed order-by date through late_until, never
+  // past Dec 24 of that year, and only once the gift window is over. A bad or missing date means no late window.
+  function lateOn(cfg, today) {
+    var fc = cfg && cfg.framed_christmas_cutoff, lu = cfg && cfg.late_until;
+    if (!cfg || cfg.promote !== true || !ISO.test(fc || '') || !ISO.test(lu || '') || !ISO.test(today || '')) return false;
+    if (lu > fc.slice(0, 4) + '-12-24' || isOn(cfg, today)) return false;
+    return today > fc && today <= lu;
+  }
+  function lateText(cfg, key) { var t = cfg && cfg[key]; return typeof t === 'string' && t.trim() && !/[\u2013\u2014]/.test(t) ? t.trim() : ''; }
+  // the late line for a placement ('briefing' or the plain gift line with data-late), or ''
+  function lateLine(cfg, mode, today, late) {
+    if (!lateOn(cfg, today)) return '';
+    if (mode === 'briefing') return lateText(cfg, 'briefing_line_late');
+    if (mode === '' && late) return lateText(cfg, 'cash_bids_line_late');
+    return '';
+  }
   function shortDate(iso) { var p = iso.split('-').map(Number); return MON[p[1] - 1] + ' ' + p[2]; }
   // The source tag a link to /rain-print carries (the rule rain-print.html applies before it reports src=).
   var SRC_OK = /^(?!(?:\D*\d){5})[a-z][a-z0-9-]{0,23}$/;
@@ -104,7 +127,8 @@
   }
   // "auto-gift" (Dec 1, 2026): the gift line while the gift window runs, the plain "auto" line the rest of the time
   function resolveMode(cfg, mode, today) { return mode === 'auto-gift' ? (isOn(cfg, today) ? '' : 'auto') : mode; }
-  function lineFor(cfg, mode, today) {
+  // late: the element opted in to the late line (data-late); only the plain gift line takes it
+  function lineFor(cfg, mode, today, late) {
     mode = resolveMode(cfg, mode, today);
     if (mode === 'auto') { mode = autoMode(cfg, today); if (!mode) return ''; }
     if (mode === 'gauge') { var h = gaugeHook(cfg); return h ? h.line + ' ' + h.link + '.' : ''; }
@@ -112,7 +136,7 @@
       if (!cfg || cfg.promote !== true) return '';
       return 'See a year of rain at your place, drawn as a print for the wall.';
     }
-    if (!isOn(cfg, today)) return '';
+    if (!isOn(cfg, today)) return lateLine(cfg, mode, today, late);
     if (mode === 'briefing') return typeof cfg.briefing_line === 'string' ? cfg.briefing_line.trim() : '';
     var by = ISO.test(cfg.framed_christmas_cutoff || '') ? cfg.framed_christmas_cutoff : cfg.promote_until;
     if (mode === 'land') return 'For the landlord or the tenant: a year of rain on the home farm or the rented ground, printed for the wall. Order framed by ' + shortDate(by) + '.';
@@ -157,7 +181,13 @@
     if (/^\d{5}$/.test(String(zip || '')) && y > 1900) return '/rain-print?place=' + zip + '&year=' + (y - 1);
     return '/rain-print';
   }
-  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, xmasLine: xmasLine, seeHref: seeHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
+  // Where the late line points: this year's print of the saved ZIP when known (it orders as a gift card), else the page.
+  function lateHref(zip, today) {
+    var y = parseInt(String(today || '').slice(0, 4), 10);
+    if (/^\d{5}$/.test(String(zip || '')) && y > 1900) return '/rain-print?place=' + zip + '&year=' + y;
+    return '/rain-print';
+  }
+  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, lateOn: lateOn, lateLine: lateLine, xmasLine: xmasLine, seeHref: seeHref, lateHref: lateHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AgsistRainPromo = api;
 
@@ -225,9 +255,10 @@
         Array.prototype.forEach.call(el.querySelectorAll('a'), function (a) { track(a, 'rain_print_promo_click'); });
         continue;
       }
-      var t = lineFor(cfg, mode, today);
+      var t = lineFor(cfg, mode, today, el.hasAttribute('data-late'));
       if (!t) continue;
       if (mode === 'auto') { mode = autoMode(cfg, today); place = 'auto-' + mode; }
+      else if ((mode === '' || mode === 'briefing') && !isOn(cfg, today)) place += '-late';   // the late line counts on its own
       css();
       if (mode === 'gauge') {
         // the hook's line, then its link label as the link (gauge_hook)
@@ -237,7 +268,7 @@
         track(el.querySelector('a'), 'rain_gauge_promo_click');
         continue;
       }
-      var href = mode === 'see' ? seeHref(savedZip(), today) : '/rain-print';
+      var href = mode === 'see' ? seeHref(savedZip(), today) : /-late$/.test(place) ? lateHref(savedZip(), today) : '/rain-print';
       var tagged = withSrc(withFrom(href, 'promo-' + place.replace(/[^a-z0-9-]/g, '')), srcTag(el.getAttribute('data-src'), root.location && root.location.pathname));
       el.innerHTML = '<a href="' + esc(tagged) + '" data-from="promo-' + esc(place.replace(/[^a-z0-9-]/g, '')) + '" data-placement="' + esc(place) + '">' + esc(t) + '</a>';
       el.hidden = false;
