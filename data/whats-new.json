@@ -72,6 +72,13 @@
    "link": "/daily"
   },
   {
+   "id": "2026-12-04-nav-fix",
+   "date": "2026-12-04",
+   "title": "Search and links",
+   "line": "Search finds custom rates and PRF by state, every sale barn and the Friday Chart; the sale barn page lists every state, and /tools has the cattle tools.",
+   "link": "/cattle-auction-prices"
+  },
+  {
    "id": "2026-12-04-plain-copy",
    "date": "2026-12-04",
    "title": "Plainer words",
