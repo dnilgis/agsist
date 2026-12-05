@@ -4916,13 +4916,13 @@
   function proofAlt() {
     return designRows().filter(function (r) { return r[0] !== 'Style'; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('. ') + '.';
   }
-  /* Where the sheet's name box sits: on a phone right under the title bar, where the open sheet shows it (the panel's own
-     first screen is under the pinned Pay block there); on a wide screen first in the panel. */
+  /* Where the sheet's name box sits (Dec 5, 2026, the phone buy path): after the print and the price, at every width.
+     It was right under the title bar on a phone (Dec 1), so the first thing the sheet asked for was a name nobody
+     needs; the print and what it costs come first now, then the optional name. */
   function placeName() {
-    var dlg = $('rp-proof'), w = $('rp-pname-wrap'), body = dlg.querySelector('.rp-proof-body'), panel = dlg.querySelector('.rp-proof-panel');
-    if (!w || !body || !panel) return;
-    if (phoneSheet()) { if (w.nextElementSibling !== body) dlg.insertBefore(w, body); }
-    else if (w.parentNode !== panel) panel.insertBefore(w, panel.firstChild);
+    var w = $('rp-pname-wrap'), fr = $('rp-pframe-wrap');
+    if (!w || !fr || !fr.parentNode) return;
+    if (w.previousElementSibling !== fr) fr.parentNode.insertBefore(w, fr.nextSibling);
   }
   function phoneSheet() { try { return !!(root.matchMedia && root.matchMedia('(max-width: 899px)').matches); } catch (e) { return false; } }
   /* THE PINNED PAY BLOCK ON A PHONE (Dec 4, 2026, phone walk-through): with the proof email and call lines in it, the pin
@@ -4980,6 +4980,8 @@
       : PICK === 'digital' ? 'You see a proof first; the full file comes once you approve it.'
       : 'You see a proof first, and get a full refund any time before I print.';
     $('rp-proof-ok-wrap').hidden = !can;
+    // "and the dates" only when the reader marked days on the print (Dec 5, 2026)
+    $('rp-proof-ok-wrap').textContent = ST.markers && ST.markers.length ? 'Check the spelling and the dates above.' : 'Check the spelling above.';
     var when = can && !gift ? payWhen(PICK, TODAY) : '';
     $('rp-proof-when').textContent = when;
     $('rp-proof-when').hidden = !when;

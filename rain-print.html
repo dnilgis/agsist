@@ -642,7 +642,6 @@
   .rp-pname{display:block;margin:0}
   .rp-pname input{width:100%;box-sizing:border-box;min-height:40px}
   /* a phone: the name box sits right under the title bar (placeName), so it is on screen when the sheet opens, above the pinned Pay block */
-  @media(max-width:899px){.rp-proof>.rp-pname{padding:8px 16px 10px;background:var(--surface);border-bottom:1px solid var(--border)}}
   .rp-proof-ok{margin:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text)}
   .rp-proof-first{margin:0;font-size:var(--fs-xs);color:var(--text-dim);text-align:center}
   .rp-proof-call{margin:0;font-size:var(--fs-xs);color:var(--text-dim);text-align:center;line-height:1.5}
@@ -1418,7 +1417,6 @@
         <button type="button" class="rp-proof-mag" id="rp-proof-zoom" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="rp-proof-zoom-t">Actual size</span></button>
       </div>
       <div class="rp-proof-panel">
-        <label class="field rp-pname" id="rp-pname-wrap"><span>Name on the print (optional)</span><input id="rp-pname" type="text" maxlength="24" placeholder="The Johnson Farm" autocomplete="off"></label>
         <div class="rp-pprod"><span class="rp-popt-l" id="rp-pprod-l">You get</span><div class="rp-pseg rp-pseg3" role="radiogroup" aria-labelledby="rp-pprod-l">
           <label><input type="radio" name="rp-pproduct" value="framed12x18"><span>Framed <b data-price="framed12x18">$89</b></span></label>
           <label><input type="radio" name="rp-pproduct" value="print12x18"><span>Print <b data-price="print12x18">$45</b></span></label>
@@ -1428,6 +1426,7 @@
           <label><input type="radio" name="rp-pframe" value="oak" checked><span>Oak</span></label>
           <label><input type="radio" name="rp-pframe" value="black"><span>Black</span></label>
         </div></div>
+        <label class="field rp-pname" id="rp-pname-wrap"><span>Name on the print (optional)</span><input id="rp-pname" type="text" maxlength="24" placeholder="The Johnson Farm" autocomplete="off"></label>
         <div><h3>Check the details</h3><dl class="rp-proof-sum" id="rp-proof-sum"></dl><dl class="rp-proof-sum" id="rp-pg-sum" hidden></dl></div>
         <div class="rp-pgift" id="rp-pgift" hidden>
           <label class="rp-check"><input type="checkbox" id="rp-pg-on"><span>This is a gift</span></label>
@@ -1450,7 +1449,7 @@
         <p class="rp-proof-help">Use the magnifier to check every word. On the paper the picture is 16.5 x 11 in, on a 13 x 19 sheet.</p>
         <div class="rp-proof-after" id="rp-proof-after"></div>
         <div class="rp-proof-pin" id="rp-proof-pin">
-          <p class="rp-proof-ok" id="rp-proof-ok-wrap">Check the spelling and the dates above.</p>
+          <p class="rp-proof-ok" id="rp-proof-ok-wrap">Check the spelling above.</p>
           <p class="rp-proof-arrive rp-proof-xmas" id="rp-proof-xmas" hidden></p>
           <p class="rp-proof-arrive" id="rp-proof-arrive" hidden></p>
           <p class="rp-proof-when" id="rp-proof-when" hidden></p>
