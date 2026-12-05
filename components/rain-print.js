@@ -3687,7 +3687,7 @@
        station that missed too many days) searches around that spot too, so a
        station town the lookup can't find still draws, from the nearest good record. */
     var ll = LINK_LL && LINK_LL.place === ST.place ? LINK_LL : null;
-    var done = function () { if (my === reqToken) { art.removeAttribute('aria-busy'); DRAWING = false; go.disabled = go.hasAttribute('data-gift-lock'); sel.disabled = STATIONS.length < 2 || sel.hasAttribute('data-gift-lock'); showBuy(canOrder()); } };
+    var done = function () { if (my === reqToken) { art.removeAttribute('aria-busy'); DRAWING = false; go.disabled = go.hasAttribute('data-gift-lock'); sel.disabled = STATIONS.length < 2 || sel.hasAttribute('data-gift-lock'); showBuy(canOrder()); if (NOW_JUMP === my) { NOW_JUMP = 0; (root.requestAnimationFrame || setTimeout)(function () { showNow(0); }); } } };
     // the town lookup starts now, beside rain-print.json, not after it (2026-10-15)
     var geoEarly = ST.place ? geocode(ST.place).then(function (h) { return { h: h }; }, function (x) { return { x: x }; }) : null;
     Promise.resolve(PRICES_P).then(function () {
@@ -3913,6 +3913,8 @@
         // a phone: the keyboard goes once the print is drawn, so the town box doesn't hold the page (2026-10-15)
         if (phone() && doc.activeElement === $('rp-place')) try { $('rp-place').blur(); } catch (err) {}
         if (e && !e.auto && !artShown) showArt();
+        // a phone: once the draw is done, the order box comes up under the pinned print (showNow)
+        if (e && !e.auto && phone()) NOW_JUMP = my;
       }
       if (ST.records) recordsReady().then(function (ok) { if (ok && DATA && my === reqToken) render(); });
       extrasLoad(my);
@@ -4147,10 +4149,37 @@
     else if (wall.nextElementSibling !== box) wall.parentNode.insertBefore(box, wall.nextSibling);
   }
   /* rain_print_buy_shown: once a visit, when the block is on screen after the draw was counted, so the
-     funnel reads draw, then shown, then buy */
-  var NOW_IN = false, DRAW_SENT = false;
+     funnel reads draw, then shown, then buy. On screen means at least half of it can be seen (Dec 5, 2026): the
+     observer's 0.5 threshold, and on a phone the part under the pinned print and above the bottom bar, which the
+     observer can't tell (the audit counted a box that sat behind the pinned print as shown). */
+  var NOW_IN = false, DRAW_SENT = false, NOW_JUMP = 0;
+  function nowHalfSeen() {
+    var box = $('rp-now');
+    // a phone, while a box has the keyboard: the pinned print is folded and comes back a moment later, so nothing is measured then
+    if (!box || (phone() && (TYPING || doc.body.classList.contains('rp-typing')))) return false;
+    var r = box.getBoundingClientRect(), bar = $('rp-bar'), h = root.innerHeight || doc.documentElement.clientHeight || 0;
+    if (!(r.height > 0)) return false;
+    var top = Math.max(r.top, pinnedBottom() || navBottom(), 0), bottom = Math.min(r.bottom, bar && !bar.hidden ? bar.getBoundingClientRect().top : h, h);
+    return bottom - top >= r.height / 2;
+  }
+  /* After Draw on a phone (Dec 5, 2026): the reader is down at the town box with the print pinned above it, and the
+     order box sat out of sight above, behind the pin. The page now moves so the box sits right under the pinned print,
+     unless half of it can already be seen. */
+  function showNow(tries) {
+    var box = $('rp-now');
+    if (!box || !phone()) return;
+    tries = tries || 0;
+    /* the town box's keyboard folds the pinned print (rp-typing) and it comes back a moment after the keyboard goes;
+       measured before that, the box looked seen and then went behind it. So this waits for the pin first (2 s at most). */
+    if ((TYPING || doc.body.classList.contains('rp-typing') || !pinnedBottom()) && tries < 20) { setTimeout(function () { showNow(tries + 1); }, 100); return; }
+    syncNow();
+    if (!box.classList.contains('rp-now-on')) return;
+    if (nowHalfSeen()) { nowShown(); return; }
+    var d = box.getBoundingClientRect().top - (pinnedBottom() || navBottom()) - 8;
+    try { root.scrollBy({ top: d, behavior: smooth() }); } catch (e) { try { root.scrollBy(0, d); } catch (e2) {} }
+  }
   function nowShown() {
-    if (NOW_SENT || !NOW_IN || !DRAW_SENT || !$('rp-now').classList.contains('rp-now-on')) return;
+    if (NOW_SENT || !NOW_IN || !DRAW_SENT || !$('rp-now').classList.contains('rp-now-on') || !nowHalfSeen()) return;
     NOW_SENT = true;
     ga('rain_print_buy_shown', { choice: nowMain(), away: AWAY ? 1 : 0 });
   }
@@ -4748,6 +4777,7 @@
     bar.hidden = !on;
     // the room under the page for the bar, also on phones too old for :has() (iOS before 15.4)
     try { doc.body.classList.toggle('rp-bar-on', on); } catch (e) {}
+    nowShown();   // the keyboard went, or the bar changed: the order box may count as seen now
   }
   // the pinned copy is redrawn only while it shows, when the page is idle
   var MINI_T = 0;
@@ -6293,7 +6323,7 @@
   // the phone's pinned copy and bottom bar follow the scroll, the screen size and the keyboard
   (function () {
     var tick = false;
-    var later = function () { if (tick) return; tick = true; (root.requestAnimationFrame || setTimeout)(function () { tick = false; syncStrip(); syncBar(); }); };
+    var later = function () { if (tick) return; tick = true; (root.requestAnimationFrame || setTimeout)(function () { tick = false; syncStrip(); syncBar(); nowShown(); }); };
     placeNow();
     root.addEventListener('resize', placeNow);
     root.addEventListener('resize', placeName);
@@ -6307,8 +6337,9 @@
     }).observe($('rp-pay-wrap'));
     // the funnel: draw, then the order under the print on screen (once a visit), then buy
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) {
-      NOW_IN = es[es.length - 1].isIntersecting; nowShown();
-    }).observe($('rp-now'));
+      var e = es[es.length - 1];
+      NOW_IN = e.isIntersecting && e.intersectionRatio >= 0.5; nowShown();
+    }, { threshold: [0, 0.5, 1] }).observe($('rp-now'));
     var typing = function (el) { return el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(radio|checkbox|button|submit|file)$/i.test(el.type || '') && !$('rp-proof').contains(el); };
     /* The bar goes the moment a box has the keyboard and comes back a moment
        after it leaves, so it never pops up under a finger that is already on
