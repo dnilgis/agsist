@@ -1929,6 +1929,17 @@
       return 'Order by ' + shortDate(cut) + ' for Christmas delivery.';
     return arriveText(j, id, todayIso);
   }
+  /* THE SHORT CHRISTMAS LINE (Dec 5, 2026, the phone buy path): the phone bar and the line by Pay on the review sheet
+     say the real order-by date for the chosen option, from the same cutoff buyLine reads (data/rain-print.json
+     framed_christmas_cutoff, print_christmas_cutoff): "Order by Dec 9 for Christmas". The file, a year still coming in,
+     a gift card already used, or a date outside Oct 1 to the cutoff: nothing. A plain date, never a countdown. */
+  function xmasShort(j, id, todayIso, o) {
+    o = o || {};
+    if (id === 'digital' || o.settle || o.used || o.gift) return '';
+    var cut = String(j && j[id === 'framed12x18' ? 'framed_christmas_cutoff' : id === 'print12x18' ? 'print_christmas_cutoff' : ''] || ''), t = String(todayIso || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cut) || !/^\d{4}-\d{2}-\d{2}$/.test(t) || t < cut.slice(0, 4) + '-10-01' || t > cut) return '';
+    return 'Order by ' + shortDate(cut) + ' for Christmas';
+  }
   function promiseLine(id) {
     return id === 'digital' ? 'You see a proof first. ' + GUARANTEE : 'Numbered and initialed by hand. ' + GUARANTEE;
   }
@@ -1946,7 +1957,7 @@
     return { subject: 'A Rain Print' + (where && yr ? ' of ' + where + ', ' + yr : ''), text: text, body: text + '\n' + String(o.url || '') };
   }
 
-  var api = { buyLine: buyLine, promiseLine: promiseLine, GUARANTEE: GUARANTEE, familyMessage: familyMessage, countyFips: countyFips, encodeCode: encodeCode, decodeCode: decodeCode, toParams: toParams, fromParams: fromParams,
+  var api = { buyLine: buyLine, xmasShort: xmasShort, promiseLine: promiseLine, GUARANTEE: GUARANTEE, familyMessage: familyMessage, countyFips: countyFips, encodeCode: encodeCode, decodeCode: decodeCode, toParams: toParams, fromParams: fromParams,
     designUrl: designUrl, shortUrl: shortUrl, STANDARD_LINK: STANDARD_LINK, SHEET: SHEET, sheetBoxes: sheetBoxes, safeInArt: safeInArt, standardMatrix: standardMatrix, normalize: normalize, defaults: defaults, dayIndex: dayIndex, LIMITS: LIMITS, STYLES: Object.keys(STYLE),
     chicagoToday: chicagoToday, yearMode: yearMode, lastRecorded: lastRecorded, cutoffNote: cutoffNote, xmasTap: xmasTap, GIFT_PREFIX: GIFT_PREFIX,
     bizCutoffNote: bizCutoffNote, bizChristmasLine: bizChristmasLine, bizTownCheck: bizTownCheck, uspsHolidays: uspsHolidays, holidaysFor: holidaysFor, christmasCutoff: christmasCutoff, arriveBy: arriveBy, arriveText: arriveText, addBizDays: addBizDays, shortDate: shortDate, bizRows: bizRows, bizRowFor: bizRowFor, bizRange: bizRange, bizQuote: bizQuote, bizQuoteMax: function (j) { return bizQuoteMax(j, bizTiers(j && j.business_tiers)); }, BIZ_MIN: BIZ_MIN, BIZ_MAX: BIZ_MAX,
@@ -3676,7 +3687,7 @@
        station that missed too many days) searches around that spot too, so a
        station town the lookup can't find still draws, from the nearest good record. */
     var ll = LINK_LL && LINK_LL.place === ST.place ? LINK_LL : null;
-    var done = function () { if (my === reqToken) { art.removeAttribute('aria-busy'); DRAWING = false; go.disabled = go.hasAttribute('data-gift-lock'); sel.disabled = STATIONS.length < 2 || sel.hasAttribute('data-gift-lock'); showBuy(canOrder()); } };
+    var done = function () { if (my === reqToken) { art.removeAttribute('aria-busy'); DRAWING = false; go.disabled = go.hasAttribute('data-gift-lock'); sel.disabled = STATIONS.length < 2 || sel.hasAttribute('data-gift-lock'); showBuy(canOrder()); if (NOW_JUMP === my) { NOW_JUMP = 0; (root.requestAnimationFrame || setTimeout)(function () { showNow(0); }); } } };
     // the town lookup starts now, beside rain-print.json, not after it (2026-10-15)
     var geoEarly = ST.place ? geocode(ST.place).then(function (h) { return { h: h }; }, function (x) { return { x: x }; }) : null;
     Promise.resolve(PRICES_P).then(function () {
@@ -3902,6 +3913,8 @@
         // a phone: the keyboard goes once the print is drawn, so the town box doesn't hold the page (2026-10-15)
         if (phone() && doc.activeElement === $('rp-place')) try { $('rp-place').blur(); } catch (err) {}
         if (e && !e.auto && !artShown) showArt();
+        // a phone: once the draw is done, the order box comes up under the pinned print (showNow)
+        if (e && !e.auto && phone()) NOW_JUMP = my;
       }
       if (ST.records) recordsReady().then(function (ok) { if (ok && DATA && my === reqToken) render(); });
       extrasLoad(my);
@@ -4101,6 +4114,7 @@
     syncMailme(fam && !!DATA && !MAKER);
     syncXmas();
     syncNow();
+    syncBar();   // the bar's order-by line follows the pick
   }
   /* THE ORDER RIGHT UNDER THE PRINT (2026-11-11). Once the reader's own print
      is drawn, the first thing under it is the order: one line with the price
@@ -4135,12 +4149,45 @@
     else if (wall.nextElementSibling !== box) wall.parentNode.insertBefore(box, wall.nextSibling);
   }
   /* rain_print_buy_shown: once a visit, when the block is on screen after the draw was counted, so the
-     funnel reads draw, then shown, then buy */
-  var NOW_IN = false, DRAW_SENT = false;
+     funnel reads draw, then shown, then buy. On screen means at least half of it can be seen (Dec 5, 2026): the
+     observer's 0.5 threshold, and on a phone the part under the pinned print and above the bottom bar, which the
+     observer can't tell (the audit counted a box that sat behind the pinned print as shown). */
+  var NOW_IN = false, DRAW_SENT = false, NOW_JUMP = 0;
+  function nowHalfSeen() {
+    var box = $('rp-now');
+    if (!box) return false;
+    var r = box.getBoundingClientRect(), bar = $('rp-bar'), h = root.innerHeight || doc.documentElement.clientHeight || 0;
+    if (!(r.height > 0)) return false;
+    var top = Math.max(r.top, pinnedBottom() || navBottom(), 0), bottom = Math.min(r.bottom, bar && !bar.hidden ? bar.getBoundingClientRect().top : h, h);
+    return bottom - top >= r.height / 2;
+  }
+  /* After Draw on a phone (Dec 5, 2026): the reader is down at the town box with the print pinned above it, and the
+     order box sat out of sight above, behind the pin. The page now moves so the box sits right under the pinned print,
+     unless half of it can already be seen. */
+  function showNow(tries) {
+    var box = $('rp-now');
+    if (!box || !phone()) return;
+    tries = tries || 0;
+    /* the town box's keyboard folds the pinned print (rp-typing) and it comes back a moment after the keyboard goes;
+       measured before that, the box looked seen and then went behind it. So this waits for the pin first (2 s at most). */
+    if ((TYPING || doc.body.classList.contains('rp-typing') || !pinnedBottom()) && tries < 20) { setTimeout(function () { showNow(tries + 1); }, 100); return; }
+    syncNow();
+    if (!box.classList.contains('rp-now-on')) return;
+    if (nowHalfSeen()) { nowShown(); return; }
+    var d = box.getBoundingClientRect().top - (pinnedBottom() || navBottom()) - 8;
+    try { root.scrollBy({ top: d, behavior: smooth() }); } catch (e) { try { root.scrollBy(0, d); } catch (e2) {} }
+  }
+  // and it stays half in view for a moment (NOW_DWELL ms): a box that only flashed by while the page settled is not counted
+  var NOW_DWELL = 300, NOW_T = 0;
+  function nowReady() { return !NOW_SENT && NOW_IN && DRAW_SENT && $('rp-now').classList.contains('rp-now-on') && nowHalfSeen(); }
   function nowShown() {
-    if (NOW_SENT || !NOW_IN || !DRAW_SENT || !$('rp-now').classList.contains('rp-now-on')) return;
-    NOW_SENT = true;
-    ga('rain_print_buy_shown', { choice: nowMain(), away: AWAY ? 1 : 0 });
+    if (NOW_T || !nowReady()) return;
+    NOW_T = setTimeout(function () {
+      NOW_T = 0;
+      if (!nowReady()) return;
+      NOW_SENT = true;
+      ga('rain_print_buy_shown', { choice: nowMain(), away: AWAY ? 1 : 0 });
+    }, NOW_DWELL);
   }
   function syncNow() {
     var box = $('rp-now');
@@ -4722,6 +4769,7 @@
     }
     if ($('rp-shared-part')) $('rp-shared-part').hidden = !same;
   }
+  function pickXmas(id) { return canOrder() ? xmasShort(OJ().j, id, TODAY, { gift: giftYear(), settle: SETTLE, used: !!(GIFT && GIFT.usable) }) : ''; }
   function syncBar() {
     syncShared();
     var bar = $('rp-bar');
@@ -4730,9 +4778,17 @@
     var paidFor = typeof PAID_SAVED !== 'undefined' && PAID_SAVED && PAID_SAVED.code === encodeCode(ST);
     var on = phone() && canOrder() && !SHOW_EX && !paidFor && !PAY_SEEN && !TYPING && !$('rp-proof').open && !(GIFT && (GIFT.usable || GIFT.prepaid)) && $('rp-order').hidden;
     if (on) $('rp-bar-where').textContent = (META ? META.place : ST.place) + ' ' + ST.year;
+    // the order-by date for the pick (xmasShort) on its own line over the bar; kept while any choice has one, so nothing moves
+    var xs = on ? pickXmas(PICK) : '', xany = on && !!(pickXmas('framed12x18') || pickXmas('print12x18'));
+    bar.classList.toggle('rp-bar-x', xany);
+    $('rp-bar-xmas').textContent = xs || '\u00a0';
+    $('rp-bar-xmas').hidden = !xany;
+    $('rp-bar-xmas').style.visibility = xs ? '' : 'hidden';
+    try { doc.body.classList.toggle('rp-bar-x-on', xany); } catch (e) {}
     bar.hidden = !on;
     // the room under the page for the bar, also on phones too old for :has() (iOS before 15.4)
     try { doc.body.classList.toggle('rp-bar-on', on); } catch (e) {}
+    nowShown();   // the keyboard went, or the bar changed: the order box may count as seen now
   }
   // the pinned copy is redrawn only while it shows, when the page is idle
   var MINI_T = 0;
@@ -4871,13 +4927,13 @@
   function proofAlt() {
     return designRows().filter(function (r) { return r[0] !== 'Style'; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('. ') + '.';
   }
-  /* Where the sheet's name box sits: on a phone right under the title bar, where the open sheet shows it (the panel's own
-     first screen is under the pinned Pay block there); on a wide screen first in the panel. */
+  /* Where the sheet's name box sits (Dec 5, 2026, the phone buy path): after the print and the price, at every width.
+     It was right under the title bar on a phone (Dec 1), so the first thing the sheet asked for was a name nobody
+     needs; the print and what it costs come first now, then the optional name. */
   function placeName() {
-    var dlg = $('rp-proof'), w = $('rp-pname-wrap'), body = dlg.querySelector('.rp-proof-body'), panel = dlg.querySelector('.rp-proof-panel');
-    if (!w || !body || !panel) return;
-    if (phoneSheet()) { if (w.nextElementSibling !== body) dlg.insertBefore(w, body); }
-    else if (w.parentNode !== panel) panel.insertBefore(w, panel.firstChild);
+    var w = $('rp-pname-wrap'), fr = $('rp-pframe-wrap');
+    if (!w || !fr || !fr.parentNode) return;
+    if (w.previousElementSibling !== fr) fr.parentNode.insertBefore(w, fr.nextSibling);
   }
   function phoneSheet() { try { return !!(root.matchMedia && root.matchMedia('(max-width: 899px)').matches); } catch (e) { return false; } }
   /* THE PINNED PAY BLOCK ON A PHONE (Dec 4, 2026, phone walk-through): with the proof email and call lines in it, the pin
@@ -4935,6 +4991,8 @@
       : PICK === 'digital' ? 'You see a proof first; the full file comes once you approve it.'
       : 'You see a proof first, and get a full refund any time before I print.';
     $('rp-proof-ok-wrap').hidden = !can;
+    // "and the dates" only when the reader marked days on the print (Dec 5, 2026)
+    $('rp-proof-ok-wrap').textContent = ST.markers && ST.markers.length ? 'Check the spelling and the dates above.' : 'Check the spelling above.';
     var when = can && !gift ? payWhen(PICK, TODAY) : '';
     $('rp-proof-when').textContent = when;
     $('rp-proof-when').hidden = !when;
@@ -4944,6 +5002,12 @@
     var by = can && !gift && PICK !== 'digital' && !giftYear() && !SETTLE ? arriveBy(OJ().j, PICK, TODAY) : '';
     $('rp-proof-arrive').textContent = by ? 'Should arrive by about ' + dayWords(by) + '.' : '';
     $('rp-proof-arrive').hidden = !by;
+    /* the order-by date next to Pay (Dec 5): its line is kept while any choice still has a date, so a switch to the file
+       (no date) leaves the Pay button where it was */
+    var xs = can && !gift ? pickXmas(PICK) : '', xany = can && !gift && !!(pickXmas('framed12x18') || pickXmas('print12x18'));
+    $('rp-proof-xmas').textContent = xs ? xs + '.' : '\u00a0';
+    $('rp-proof-xmas').hidden = !xany;
+    $('rp-proof-xmas').style.visibility = xs ? '' : 'hidden';
     pinPad();
     // the name, optional, asked here (it was a stop at the order box before): shown when it can still go on the print
     $('rp-pname-wrap').hidden = !can;
@@ -6272,7 +6336,7 @@
   // the phone's pinned copy and bottom bar follow the scroll, the screen size and the keyboard
   (function () {
     var tick = false;
-    var later = function () { if (tick) return; tick = true; (root.requestAnimationFrame || setTimeout)(function () { tick = false; syncStrip(); syncBar(); }); };
+    var later = function () { if (tick) return; tick = true; (root.requestAnimationFrame || setTimeout)(function () { tick = false; syncStrip(); syncBar(); nowShown(); }); };
     placeNow();
     root.addEventListener('resize', placeNow);
     root.addEventListener('resize', placeName);
@@ -6286,8 +6350,9 @@
     }).observe($('rp-pay-wrap'));
     // the funnel: draw, then the order under the print on screen (once a visit), then buy
     if (root.IntersectionObserver) new root.IntersectionObserver(function (es) {
-      NOW_IN = es[es.length - 1].isIntersecting; nowShown();
-    }).observe($('rp-now'));
+      var e = es[es.length - 1];
+      NOW_IN = e.isIntersecting && e.intersectionRatio >= 0.5; nowShown();
+    }, { threshold: [0, 0.5, 1] }).observe($('rp-now'));
     var typing = function (el) { return el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) && !/^(radio|checkbox|button|submit|file)$/i.test(el.type || '') && !$('rp-proof').contains(el); };
     /* The bar goes the moment a box has the keyboard and comes back a moment
        after it leaves, so it never pops up under a finger that is already on
