@@ -1929,6 +1929,17 @@
       return 'Order by ' + shortDate(cut) + ' for Christmas delivery.';
     return arriveText(j, id, todayIso);
   }
+  /* THE SHORT CHRISTMAS LINE (Dec 5, 2026, the phone buy path): the phone bar and the line by Pay on the review sheet
+     say the real order-by date for the chosen option, from the same cutoff buyLine reads (data/rain-print.json
+     framed_christmas_cutoff, print_christmas_cutoff): "Order by Dec 9 for Christmas". The file, a year still coming in,
+     a gift card already used, or a date outside Oct 1 to the cutoff: nothing. A plain date, never a countdown. */
+  function xmasShort(j, id, todayIso, o) {
+    o = o || {};
+    if (id === 'digital' || o.settle || o.used || o.gift) return '';
+    var cut = String(j && j[id === 'framed12x18' ? 'framed_christmas_cutoff' : id === 'print12x18' ? 'print_christmas_cutoff' : ''] || ''), t = String(todayIso || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cut) || !/^\d{4}-\d{2}-\d{2}$/.test(t) || t < cut.slice(0, 4) + '-10-01' || t > cut) return '';
+    return 'Order by ' + shortDate(cut) + ' for Christmas';
+  }
   function promiseLine(id) {
     return id === 'digital' ? 'You see a proof first. ' + GUARANTEE : 'Numbered and initialed by hand. ' + GUARANTEE;
   }
@@ -1946,7 +1957,7 @@
     return { subject: 'A Rain Print' + (where && yr ? ' of ' + where + ', ' + yr : ''), text: text, body: text + '\n' + String(o.url || '') };
   }
 
-  var api = { buyLine: buyLine, promiseLine: promiseLine, GUARANTEE: GUARANTEE, familyMessage: familyMessage, countyFips: countyFips, encodeCode: encodeCode, decodeCode: decodeCode, toParams: toParams, fromParams: fromParams,
+  var api = { buyLine: buyLine, xmasShort: xmasShort, promiseLine: promiseLine, GUARANTEE: GUARANTEE, familyMessage: familyMessage, countyFips: countyFips, encodeCode: encodeCode, decodeCode: decodeCode, toParams: toParams, fromParams: fromParams,
     designUrl: designUrl, shortUrl: shortUrl, STANDARD_LINK: STANDARD_LINK, SHEET: SHEET, sheetBoxes: sheetBoxes, safeInArt: safeInArt, standardMatrix: standardMatrix, normalize: normalize, defaults: defaults, dayIndex: dayIndex, LIMITS: LIMITS, STYLES: Object.keys(STYLE),
     chicagoToday: chicagoToday, yearMode: yearMode, lastRecorded: lastRecorded, cutoffNote: cutoffNote, xmasTap: xmasTap, GIFT_PREFIX: GIFT_PREFIX,
     bizCutoffNote: bizCutoffNote, bizChristmasLine: bizChristmasLine, bizTownCheck: bizTownCheck, uspsHolidays: uspsHolidays, holidaysFor: holidaysFor, christmasCutoff: christmasCutoff, arriveBy: arriveBy, arriveText: arriveText, addBizDays: addBizDays, shortDate: shortDate, bizRows: bizRows, bizRowFor: bizRowFor, bizRange: bizRange, bizQuote: bizQuote, bizQuoteMax: function (j) { return bizQuoteMax(j, bizTiers(j && j.business_tiers)); }, BIZ_MIN: BIZ_MIN, BIZ_MAX: BIZ_MAX,
@@ -4101,6 +4112,7 @@
     syncMailme(fam && !!DATA && !MAKER);
     syncXmas();
     syncNow();
+    syncBar();   // the bar's order-by line follows the pick
   }
   /* THE ORDER RIGHT UNDER THE PRINT (2026-11-11). Once the reader's own print
      is drawn, the first thing under it is the order: one line with the price
@@ -4722,6 +4734,7 @@
     }
     if ($('rp-shared-part')) $('rp-shared-part').hidden = !same;
   }
+  function pickXmas(id) { return canOrder() ? xmasShort(OJ().j, id, TODAY, { gift: giftYear(), settle: SETTLE, used: !!(GIFT && GIFT.usable) }) : ''; }
   function syncBar() {
     syncShared();
     var bar = $('rp-bar');
@@ -4729,7 +4742,9 @@
     // just paid for this very design: no bar asking to pay for it again (it comes back once anything changes)
     var paidFor = typeof PAID_SAVED !== 'undefined' && PAID_SAVED && PAID_SAVED.code === encodeCode(ST);
     var on = phone() && canOrder() && !SHOW_EX && !paidFor && !PAY_SEEN && !TYPING && !$('rp-proof').open && !(GIFT && (GIFT.usable || GIFT.prepaid)) && $('rp-order').hidden;
-    if (on) $('rp-bar-where').textContent = (META ? META.place : ST.place) + ' ' + ST.year;
+    // the second line: the order-by date for the pick while it holds (xmasShort), else the place and year; always there, so nothing moves
+    if (on) $('rp-bar-where').textContent = pickXmas(PICK) || (META ? META.place : ST.place) + ' ' + ST.year;
+    bar.classList.toggle('rp-bar-x', on && !!(pickXmas('framed12x18') || pickXmas('print12x18')));
     bar.hidden = !on;
     // the room under the page for the bar, also on phones too old for :has() (iOS before 15.4)
     try { doc.body.classList.toggle('rp-bar-on', on); } catch (e) {}
@@ -4944,6 +4959,12 @@
     var by = can && !gift && PICK !== 'digital' && !giftYear() && !SETTLE ? arriveBy(OJ().j, PICK, TODAY) : '';
     $('rp-proof-arrive').textContent = by ? 'Should arrive by about ' + dayWords(by) + '.' : '';
     $('rp-proof-arrive').hidden = !by;
+    /* the order-by date next to Pay (Dec 5): its line is kept while any choice still has a date, so a switch to the file
+       (no date) leaves the Pay button where it was */
+    var xs = can && !gift ? pickXmas(PICK) : '', xany = can && !gift && !!(pickXmas('framed12x18') || pickXmas('print12x18'));
+    $('rp-proof-xmas').textContent = xs ? xs + '.' : '\u00a0';
+    $('rp-proof-xmas').hidden = !xany;
+    $('rp-proof-xmas').style.visibility = xs ? '' : 'hidden';
     pinPad();
     // the name, optional, asked here (it was a stop at the order box before): shown when it can still go on the print
     $('rp-pname-wrap').hidden = !can;

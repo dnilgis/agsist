@@ -275,6 +275,9 @@
   .rp-bar-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:var(--fs-sm);line-height:1.3;color:var(--text)}
   .rp-bar-t span{font-size:var(--fs-xs);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rp-bar .btn{flex:none}
+  /* while an order-by date holds, its line may wrap to two and the room for both is kept for every pick (rain-print.js syncBar) */
+  .rp-bar-x .rp-bar-t{height:3.8em;justify-content:center}
+  .rp-bar-x .rp-bar-t span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   @media(min-width:900px){.rp-strip,.rp-bar{display:none!important}}
   /* room under the phone bar so it never hides the end of the page */
   @media(max-width:899px){body:has(#rp-bar:not([hidden])) .rp,body.rp-bar-on .rp{padding-bottom:84px}}
@@ -1448,6 +1451,7 @@
         <div class="rp-proof-after" id="rp-proof-after"></div>
         <div class="rp-proof-pin" id="rp-proof-pin">
           <p class="rp-proof-ok" id="rp-proof-ok-wrap">Check the spelling and the dates above.</p>
+          <p class="rp-proof-arrive rp-proof-xmas" id="rp-proof-xmas" hidden></p>
           <p class="rp-proof-arrive" id="rp-proof-arrive" hidden></p>
           <p class="rp-proof-when" id="rp-proof-when" hidden></p>
           <button type="button" class="btn btn-primary" id="rp-proof-order">Pay $89 at checkout</button>
