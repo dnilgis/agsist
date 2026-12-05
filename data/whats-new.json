@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-05-cattle-menu",
+   "date": "2026-12-05",
+   "title": "Cattle tools in the menu",
+   "line": "The feeder cattle weight slide and the cattle profit calculator are now in the menu and footer under Livestock. The monthly farm sale email offer names Florida.",
+   "link": "/feeder-cattle-weight-slide"
+  },
+  {
    "id": "2026-12-04-atlas-sale-lead",
    "date": "2026-12-04",
    "title": "Farmland Atlas leads with real sales",

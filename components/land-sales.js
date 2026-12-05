@@ -31,7 +31,7 @@
      transfer files are on agsist-data (FSLand.LAND_HOST), and a big county keeps older years in their own files */
   var MONTH = { FL: 1 };
   var HOST = { FL: 'https://dnilgis.github.io/agsist-data/land/fl/' };
-  var EMAIL = { IL: 1, WI: 1, IN: 1, VT: 1, NJ: 1 };   /* the monthly land sale email covers these (Indiana since Oct 27, Vermont and New Jersey Oct 29) */
+  var EMAIL = { IL: 1, WI: 1, IN: 1, VT: 1, NJ: 1, FL: 1 };   // the monthly land sale email covers these: written by scripts/build_land_alert_states.py from scripts/land_alert.py STATES; do not edit by hand
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var NEAR_MI = 25;
   var REMOVE_TO = 'sig@agsist.com';
