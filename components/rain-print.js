@@ -4777,9 +4777,14 @@
     // just paid for this very design: no bar asking to pay for it again (it comes back once anything changes)
     var paidFor = typeof PAID_SAVED !== 'undefined' && PAID_SAVED && PAID_SAVED.code === encodeCode(ST);
     var on = phone() && canOrder() && !SHOW_EX && !paidFor && !PAY_SEEN && !TYPING && !$('rp-proof').open && !(GIFT && (GIFT.usable || GIFT.prepaid)) && $('rp-order').hidden;
-    // the second line: the order-by date for the pick while it holds (xmasShort), else the place and year; always there, so nothing moves
-    if (on) $('rp-bar-where').textContent = pickXmas(PICK) || (META ? META.place : ST.place) + ' ' + ST.year;
-    bar.classList.toggle('rp-bar-x', on && !!(pickXmas('framed12x18') || pickXmas('print12x18')));
+    if (on) $('rp-bar-where').textContent = (META ? META.place : ST.place) + ' ' + ST.year;
+    // the order-by date for the pick (xmasShort) on its own line over the bar; kept while any choice has one, so nothing moves
+    var xs = on ? pickXmas(PICK) : '', xany = on && !!(pickXmas('framed12x18') || pickXmas('print12x18'));
+    bar.classList.toggle('rp-bar-x', xany);
+    $('rp-bar-xmas').textContent = xs || '\u00a0';
+    $('rp-bar-xmas').hidden = !xany;
+    $('rp-bar-xmas').style.visibility = xs ? '' : 'hidden';
+    try { doc.body.classList.toggle('rp-bar-x-on', xany); } catch (e) {}
     bar.hidden = !on;
     // the room under the page for the bar, also on phones too old for :has() (iOS before 15.4)
     try { doc.body.classList.toggle('rp-bar-on', on); } catch (e) {}

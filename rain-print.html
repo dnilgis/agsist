@@ -275,12 +275,17 @@
   .rp-bar-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:var(--fs-sm);line-height:1.3;color:var(--text)}
   .rp-bar-t span{font-size:var(--fs-xs);color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rp-bar .btn{flex:none}
-  /* while an order-by date holds, its line may wrap to two and the room for both is kept for every pick (rain-print.js syncBar) */
-  .rp-bar-x .rp-bar-t{height:3.8em;justify-content:center}
-  .rp-bar-x .rp-bar-t span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  /* the order-by date for the pick, a full-width line over the price and the button (Dec 5, 2026, rain-print.js syncBar);
+     its line is kept while any choice still has a date, so a switch to the file (no date) moves nothing */
+  .rp-bar-x{flex-wrap:wrap;row-gap:4px}
+  .rp-bar-xmas{flex:0 0 100%;font-size:var(--fs-xs);line-height:1.3;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rp-bar-xmas[hidden]{display:none}
+  /* the narrowest phones: a slimmer button keeps "Digital file · $19" on one line, so the bar is one height for every choice */
+  @media(max-width:359px){.rp-bar .btn{padding-left:.75rem;padding-right:.75rem}}
   @media(min-width:900px){.rp-strip,.rp-bar{display:none!important}}
   /* room under the phone bar so it never hides the end of the page */
-  @media(max-width:899px){body:has(#rp-bar:not([hidden])) .rp,body.rp-bar-on .rp{padding-bottom:84px}}
+  @media(max-width:899px){body:has(#rp-bar:not([hidden])) .rp,body.rp-bar-on .rp{padding-bottom:84px}
+    body:has(#rp-bar.rp-bar-x:not([hidden])) .rp,body.rp-bar-on.rp-bar-x-on .rp{padding-bottom:104px}}
 
   /* the draw form */
   .rp-form{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;margin:0 0 .6rem}
@@ -1387,6 +1392,7 @@
       <div class="rp-strip-r"><span id="rp-strip-t"></span><span class="rp-strip-say" id="rp-strip-say" hidden></span><button type="button" class="chip" id="rp-strip-zoom" aria-label="Up close: see the print at full size">Up close</button></div>
     </div>
     <div class="rp-bar" id="rp-bar" hidden>
+      <span class="rp-bar-xmas" id="rp-bar-xmas" hidden></span>
       <div class="rp-bar-t"><b id="rp-bar-what">Framed &middot; $89</b><span id="rp-bar-where"></span></div>
       <button type="button" class="btn btn-primary" id="rp-bar-go">Check it and pay</button>
     </div>
