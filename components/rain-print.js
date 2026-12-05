@@ -4155,8 +4155,7 @@
   var NOW_IN = false, DRAW_SENT = false, NOW_JUMP = 0;
   function nowHalfSeen() {
     var box = $('rp-now');
-    // a phone, while a box has the keyboard: the pinned print is folded and comes back a moment later, so nothing is measured then
-    if (!box || (phone() && (TYPING || doc.body.classList.contains('rp-typing')))) return false;
+    if (!box) return false;
     var r = box.getBoundingClientRect(), bar = $('rp-bar'), h = root.innerHeight || doc.documentElement.clientHeight || 0;
     if (!(r.height > 0)) return false;
     var top = Math.max(r.top, pinnedBottom() || navBottom(), 0), bottom = Math.min(r.bottom, bar && !bar.hidden ? bar.getBoundingClientRect().top : h, h);
@@ -4178,10 +4177,17 @@
     var d = box.getBoundingClientRect().top - (pinnedBottom() || navBottom()) - 8;
     try { root.scrollBy({ top: d, behavior: smooth() }); } catch (e) { try { root.scrollBy(0, d); } catch (e2) {} }
   }
+  // and it stays half in view for a moment (NOW_DWELL ms): a box that only flashed by while the page settled is not counted
+  var NOW_DWELL = 300, NOW_T = 0;
+  function nowReady() { return !NOW_SENT && NOW_IN && DRAW_SENT && $('rp-now').classList.contains('rp-now-on') && nowHalfSeen(); }
   function nowShown() {
-    if (NOW_SENT || !NOW_IN || !DRAW_SENT || !$('rp-now').classList.contains('rp-now-on') || !nowHalfSeen()) return;
-    NOW_SENT = true;
-    ga('rain_print_buy_shown', { choice: nowMain(), away: AWAY ? 1 : 0 });
+    if (NOW_T || !nowReady()) return;
+    NOW_T = setTimeout(function () {
+      NOW_T = 0;
+      if (!nowReady()) return;
+      NOW_SENT = true;
+      ga('rain_print_buy_shown', { choice: nowMain(), away: AWAY ? 1 : 0 });
+    }, NOW_DWELL);
   }
   function syncNow() {
     var box = $('rp-now');

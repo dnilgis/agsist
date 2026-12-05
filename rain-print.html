@@ -639,6 +639,8 @@
   .rp-proof-after{display:flex;flex-direction:column;gap:10px}.rp-proof-after:empty{display:none}
   .rp-proof-when{margin:0;font-size:var(--fs-sm);line-height:1.4;color:var(--text)}
   .rp-proof-arrive{margin:0;font-size:var(--fs-sm);line-height:1.4;font-weight:600;color:var(--text)}
+  /* the order-by date and the arrival date read as one block by Pay (the pin's gap is not between them), so the pin stays short */
+  .rp-proof-xmas:not([hidden])+.rp-proof-arrive:not([hidden]){margin-top:-10px}
   .rp-pname{display:block;margin:0}
   .rp-pname input{width:100%;box-sizing:border-box;min-height:40px}
   /* a phone: the name box sits right under the title bar (placeName), so it is on screen when the sheet opens, above the pinned Pay block */
