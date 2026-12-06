@@ -55,12 +55,8 @@
   function qc(c) { var q = Math.round(Math.abs(c) * 4) / 4, w = Math.floor(q), f = Math.round((q - w) * 100); return (w || !f ? String(w) : '') + FR[f]; }
   function stName(st) { return NM[st] || st; }
   function names(bs) { NM = {}; var s = bs && bs.states; for (var k in s) if (s[k] && s[k].name) NM[k] = s[k].name; }
-  /* Dec 6, 2026: one age rule. A row over the file's stale_days (60) on the reader's day (Central) is not current,
-     even when the file, read on the last weekday, still marks it current (components/fert-pick.js counts the same way). */
-  function ctDay(now) { var t = new Date(now == null ? Date.now() : now); try { return t.toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); } catch (e) { return t.toISOString().slice(0, 10); } }
-  function dayN(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; }
   function coops(doc, places, loc, now) {
-    var names = {}, out = [], t0 = dayN(ctDay(now)), stale = (doc && doc.stale_days) || 60;
+    var names = {}, out = [], t0 = now && Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' })), st = DAY * ((doc && doc.stale_days) || 60);
     ((doc && doc.summary) || []).forEach(function (s) { if (s && s.key) names[s.key] = s.name; });
     var pl = (places && places.coops) || {};
     ((doc && doc.coops) || []).forEach(function (c) {
@@ -68,7 +64,7 @@
       var seen = {}, rows = [];
       (c.rows || []).forEach(function (r) {
         if (!r || !names[r.product] || seen[r.product] || r.stale || (r.flags && r.flags.length) || !good(r.cash) || !isDay(r.date)) return;
-        if (t0 != null && t0 - dayN(r.date) > stale) return;
+        if (t0 - Date.parse(r.date) > st) return;
         seen[r.product] = 1;
         rows.push({ key: r.product, name: names[r.product], cash: r.cash, date: r.date });
       });

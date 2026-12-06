@@ -233,8 +233,11 @@
       '. Counted, but the middle price is shown so one co-op does not pull the figure.</p>' : '';
   }
 
+  /* the co-ops whose prices are on the cards (Dec 6, 2026: a co-op with no current price is in the table below, not here) */
   function credits(d) {
-    return list(d.coops.map(function (c) {
+    var ids = {};
+    d.summary.forEach(function (p) { (p.coops || []).forEach(function (id) { ids[id] = 1; }); });
+    return list(d.coops.filter(function (c) { return ids[c.id]; }).map(function (c) {
       return esc(c.name);
     }));
   }

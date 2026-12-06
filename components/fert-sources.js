@@ -90,8 +90,8 @@
   }
 
   /* The note under "Cheapest of the products priced here". */
-  function coverNote(prices) {
-    var r = rows(prices);
+  function coverNote(prices, today) {
+    var r = rows(prices, today);
     if (!r.length) return 'No product has a live price right now.';
     function list(xs) { return xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
     var groups = {}, order = [];
