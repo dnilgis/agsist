@@ -1479,16 +1479,23 @@ function cmKey(k){var m=/-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(\d\d
    cotton, rice) show the earliest dated contract on file, its price, change,
    range and month together. The continuous series (KE=F) is often a few
    ticks off every dated contract, which left the row saying "Front month"
-   next to a spread figured on Dec '26. */
+   next to a spread figured on Dec '26.
+   Dec 6 2026: once the price run rolls past the front month (first notice),
+   <root>-nearby carries the next contract's ticker (KEH27) while the expiring
+   Dec '26 stays on file; the earliest dated key then priced KC wheat on a
+   dead month beside Chicago's Mar '27. The dated key whose ticker matches the
+   nearby quote wins; earliest only when the file has no nearby to follow. */
 var MI={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 function frontKey(k){
-  if(!D||!D.quotes||!(CFG[k]&&CFG[k].own))return null;var best=null,bt=Infinity;
+  if(!D||!D.quotes||!(CFG[k]&&CFG[k].own))return null;var best=null,bt=Infinity,hit=null;
+  var nb=D.quotes[k+'-nearby'],nt=nb&&nb.ticker?String(nb.ticker):'';
   Object.keys(D.quotes).forEach(function(x){
     var m=/-(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(\d\d)$/.exec(x),y=D.quotes[x];
     if(!m||x.indexOf(k+'-')!==0||x.length!==k.length+6||!y||y.close==null||y.stale===true)return;
+    if(nt&&y.ticker&&String(y.ticker)===nt)hit=x;
     var t=+m[2]*12+MI[m[1]];if(t<bt){bt=t;best=x;}
   });
-  return best;
+  return hit||best;
 }
 function ownQ(k){var fk=frontKey(k);return fk?D.quotes[fk]:(Q[k]||(D&&D.quotes?D.quotes[k]:null));}
 function source(k){
