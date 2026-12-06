@@ -333,7 +333,7 @@
     o = o || {};
     var q = medAt(m, y), p = priceAt(m, y), pl = plast(m), cn = m.cnoun.toLowerCase(), s;
     if (!q) s = y + ': ' + (m.why[String(y)] === 'no survey' ? 'no USDA survey.' : 'no ' + cn + ' published.');
-    else if (q[1] < thinOf(m)) s = y + ': ' + q[1] + ' ' + many(m, q[1]) + ' published (' + (q[1] === 1 ? money(q[2]) : q[1] === 2 ? money(q[2]) + ' and ' + money(q[3]) : money(q[2]) + ' to ' + money(q[3])) + '), too few for a median.';
+    else if (q[1] < thinOf(m)) s = y + ': ' + q[1] + ' ' + many(m, q[1]) + ' published (' + (q[1] === 1 ? money(q[2]) : q[1] === 2 ? money(q[2]) + ' and ' + money(q[3]) : money(q[2]) + ' to ' + money(q[3])) + '), too few for a middle ' + cn + '.';
     else s = y + ': middle ' + cn + ' ' + money(q[0]) + ' an acre (' + q[1] + ' ' + many(m, q[1]) + ', ' + money(q[2]) + ' to ' + money(q[3]) + ').';
     if (m.price.length) {
       if (p != null) s += ' Corn ' + cents(p) + ' a bushel' + (m.prelim.indexOf(y) >= 0 ? ' (preliminary)' : '') + '.';
