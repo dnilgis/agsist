@@ -13,7 +13,8 @@
  * ranked, with each price's source and date, and the plain application differences.
  *
  * The USDA dealer survey (components/fert-usda.js) uses perLb() and main() for its own per-pound
- * column, inside its own cross-check section; nothing from it reaches this table.
+ * column, inside its own cross-check section. Since Dec 6, 2026 (Sig) a product with no current co-op price can
+ * take the survey price for the reader's state, as a row labelled "USDA dealer survey, ..." (fert-sources.js).
  * Tests: test/fert-nutrient.test.mjs (every conversion hand-worked). */
 (function (root, factory) {
   var api = factory();

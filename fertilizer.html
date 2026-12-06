@@ -118,6 +118,9 @@
 .fert-updated-bar strong{color:var(--text)}
 
 
+.fert-lead{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md);padding:.75rem .95rem;margin:0 0 1.1rem}
+.fert-lead .fl-h{margin:0;font-size:1rem;line-height:1.5;color:var(--text)}
+.fert-lead .fl-s{margin:.3rem 0 0;font-size:.85rem;line-height:1.5;color:var(--text-muted)}
 /* Price cards */
 .fert-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:.65rem;margin-bottom:1.25rem}
 .fert-price-card{
@@ -369,6 +372,7 @@
     <div id="fert-coop-bar"><!--BAKE:fert-bar-->Loading co-op prices&hellip;<!--/BAKE--></div>
   </div>
 
+  <!--BAKE:fert-lead--><section class="fert-lead" id="fert-lead" aria-live="polite"><p class="fl-h"><b>USDA dealer survey, Iowa, Nov 27, 2026:</b> UAN 32% $510 a ton.</p><p class="fl-s">No co-op has posted a price for it in the last 60 days. <a href="#usda-check">The whole report</a></p></section><!--/BAKE-->
   <!--BAKE:fert-cards--><section id="fert-coops" aria-labelledby="fert-coops-h"><h2 class="fert-related-title" id="fert-coops-h">What Kansas co-ops are posting</h2><div class="fert-cards"><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Anhydrous ammonia</span><span class="fpc-sym">82-0-0</span></div><div class="fpc-price">$891</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$817 to $965</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Urea</span><span class="fpc-sym">46-0-0</span></div><div class="fpc-price">$724</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$608 to $840</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">UAN 28%</span><span class="fpc-sym">28-0-0</span></div><div class="fpc-price">$459</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$428 to $490</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">DAP</span><span class="fpc-sym">18-46-0</span></div><div class="fpc-price">$946</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$922 to $970</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">MAP</span><span class="fpc-sym">11-52-0</span></div><div class="fpc-price">$980</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">all at $980</div><div class="fpc-loc">newest posted Oct 12, oldest Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Potash</span><span class="fpc-sym">0-0-60</span></div><div class="fpc-price">$463</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$460 to $466</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">10-34-0</span></div><div class="fpc-price">$640</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">one co-op: Mulvane Cooperative Union</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Thio-Sul</span><span class="fpc-sym">12-0-0-26S</span></div><div class="fpc-price">$390</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">one co-op: Mulvane Cooperative Union</div><div class="fpc-loc">newest posted Oct 6</div></div></div><p class="fert-coop-note">Prices from Two Rivers Coop, McCune Farmers Union Coop and Mulvane Cooperative Union. <a href="#fert-coops-more-h">Every co-op and every posted price</a>.</p></section><!--/BAKE-->
   <details class="fert-trend" id="fert-trend"><summary>How the middle price has moved, by product</summary><div class="ft-body"></div></details>
   <aside class="nc-n" data-near-coop="fert" aria-label="Your area"><p><a href="/cash-bids">See this for your area</a></p></aside>
@@ -436,7 +440,7 @@
 
   <section class="usda-x" id="usda-check" aria-labelledby="usda-h">
     <h2 class="fert-related-title" id="usda-h">USDA dealer survey (cross-check, not our price)</h2>
-    <p class="usda-lede">The co-op prices above are this site&rsquo;s fertilizer price, and the calculators here use them. USDA also surveys dealers in some states. Its asking prices are shown here only to compare, and are never mixed into the co-op prices.</p>
+    <p class="usda-lede">The co-op prices above are this site&rsquo;s fertilizer price, and the calculators here use them. USDA also surveys dealers in some states. When no co-op has posted a product in the last 60 days, the survey price for your state leads at the top, labelled USDA, and the calculators use it with that label. It is never mixed into a co-op price.</p>
     <nav class="usda-states" aria-label="USDA report by state">
       <a href="#usda-iowa" id="usda-iowa" data-st="IA">Iowa</a>
       <a href="#usda-illinois" id="usda-illinois" data-st="IL">Illinois</a>
@@ -541,6 +545,7 @@
 <script src="/components/fert-sources.js?v=7"></script>
 <script src="/components/fert-coops.js?v=8"></script>
 <script src="/components/fert-nutrient.js?v=2"></script>
+<script src="/components/fert-pick.js?v=2"></script>
 <script src="/components/fert-trend.js?v=2" defer></script>
 <script src="/components/fert-usda.js?v=2" defer></script>
 <script>/* near-coop: the Your area box loads only for a reader with a saved location */try{if(localStorage.getItem('agsist-wx-loc')||localStorage.getItem('agsist_zip')){var s=document.createElement('script');s.src='/components/near-coop.js?v=5';document.head.appendChild(s);}}catch(e){}</script>
@@ -706,7 +711,7 @@ function ledeWhen(doc,today){
   return 'Right now: '+(rs.length?(rs.length>2?rs.slice(0,-1).join(', ')+' and '+rs[rs.length-1]:rs.join(' and '))+' co-ops only':'co-op prices')+', posted '+when+'.';
 }
 function getJ(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
-Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.json')]).then(function(res){
+Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.json'),getJ('/data/fert-prices/index.json')]).then(function(res){
   var co=res[0],FS=window.FertSources,FC=window.FertCoops,prices=res[1];
   /* Dec 6, 2026: everything below is counted on the reader's own day (Central), so a price that passed 60 days since the
      last weekday read is not shown as current. The cards, the lede and the prices rest on the same rows: the co-op file
@@ -721,12 +726,23 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
   var cur=v&&FS.fromCoops?FS.fromCoops(v):(co&&FC&&FC.empty(co,today))?{prices:[],generated:today}:(prices&&prices.prices)?prices:null;
   if(!cur)throw new Error('no-prices');
   var lw=document.getElementById('fert-lede-when'),lt=ledeWhen(cur,today);if(lw)lw.textContent=lt?' '+lt:'';
-  var fvn=document.getElementById('fv-note');if(fvn)fvn.textContent=FS.coverNote(cur,today);
-  var rows=FS.rows(cur,today);
-  var prods=analyze(rows);STATE.products=prods;
-  var nS=cheapest(prods,'N',straightN);STATE.nCost=nS?nS.cost:null;STATE.nPrice=nS?nS.product.price:null;STATE.nName=nS?nS.name:'urea';STATE.nAsOf=nS?nS.product.as_of||null:null;STATE.nSrc=nS?nS.product.srcLabel||null:null;
-  renderVerdict(prods);renderTable(rows,prods);initCalc();renderAfford();
-  if(window.gtag)gtag('event','fertilizer_view',{products:rows.length});
+  var coopRows=FS.rows(cur,today),have={};coopRows.forEach(function(r){have[r.key]=1;});
+  /* Dec 6, 2026 (Sig, yes): a product with no co-op price 60 days old or less takes the USDA dealer survey price for the
+     reader's state (saved place, else Iowa, the survey box's own first state; a state USDA does not report takes the
+     nearest region, named) in the labelled box above the cards. Every row from it carries "USDA dealer survey, ..." into
+     the cost per pound, the N-to-corn ratio and the fertility bill. A fresh co-op price takes its product back. */
+  var st=(window.AgFertPick&&AgFertPick.visitorState())||'IA',pk=FS.lead&&res[2]?FS.lead(coopRows,res[2],null,st,today).pick:null;
+  return (pk?getJ('/data/fert-prices/'+pk.id+'.json'):Promise.resolve(null)).then(function(rep){
+    var L=pk?FS.lead(coopRows,res[2],rep,st,today):{rows:[],html:''},us=L.rows,lh=L.html,ld=document.getElementById('fert-lead');
+    if(ld){ld.innerHTML=lh;ld.hidden=!lh;}
+    if(lh&&!coopRows.length&&bar&&co&&FC.last){var l=FC.last(co);bar.innerHTML=l?'Last co-op price posted '+FC.shortDate(l,true)+'.':'';}
+    var rows=coopRows.concat(us);
+    var fvn=document.getElementById('fv-note');if(fvn)fvn.textContent=FS.coverNote({prices:rows},today);
+    var prods=analyze(rows);STATE.products=prods;
+    var nS=cheapest(prods,'N',straightN);STATE.nCost=nS?nS.cost:null;STATE.nPrice=nS?nS.product.price:null;STATE.nName=nS?nS.name:'urea';STATE.nAsOf=nS?nS.product.as_of||null:null;STATE.nSrc=nS?nS.product.srcLabel||null:null;
+    renderVerdict(prods);renderTable(rows,prods);initCalc();renderAfford();
+    if(window.gtag)gtag('event','fertilizer_view',{products:rows.length,usda:us.length});
+  });
 }).catch(function(){
   var msg='Price data did not load. Try again.';
   var lw=document.getElementById('fert-lede-when');if(lw)lw.textContent='';

@@ -51,7 +51,7 @@
     }).map(function (p) {
       return { key: p.key, name: p.name, symbol: p.symbol, price: p.price, as_of: p.as_of,
         oldest: isDate(p.oldest) && p.oldest < p.as_of ? p.oldest : p.as_of, src: p.src, region: p.region || null,
-        srcLabel: p.src_label || shortDate(p.as_of) };
+        srcLabel: p.src_label || p.srcLabel || shortDate(p.as_of) };
     });
   }
 
@@ -96,15 +96,78 @@
     function list(xs) { return xs.length < 3 ? xs.join(' and ') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
     var groups = {}, order = [];
     r.forEach(function (x) {
-      var g = (x.region || 'Co-op') + ' co-ops\u2019 middle cash price';   // set as textContent: a real apostrophe, not an entity (2026-10-16)
+      var g = x.src === 'usda' ? 'USDA dealer survey, ' + (x.region || '') + ', not a co-op price'
+        : (x.region || 'Co-op') + ' co-ops\u2019 middle cash price';   // set as textContent: a real apostrophe, not an entity (2026-10-16)
       if (!groups[g]) { groups[g] = []; order.push(g); }
       groups[g].push(x.name);
     });
     return order.map(function (g) { return list(groups[g]) + ': ' + g + '.'; }).join(' ') +
-      ' Each price names its co-ops, region and date.';
+      (r.some(function (x) { return x.src === 'usda'; }) ? ' Each price names its source and date.' : ' Each price names its co-ops, region and date.');
   }
 
-  var api = { rows: rows, fromCoops: fromCoops, coverNote: coverNote, shortDate: shortDate, days: days, STALE_DAYS: STALE_DAYS };
+  /* Dec 6, 2026 (Sig, yes): when no co-op price for a product is 60 days old or less, the USDA dealer survey price for
+     the reader's state leads, in a labelled box, and the calculators may use it only with that label. These helpers
+     only shape a report the page already read; they read no file. A state with no report of its own takes the nearest
+     region USDA reports (the report index's own "nearest" table), named as such. */
+  var ALL = {};
+  ('AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|' +
+    'ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|' +
+    'MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|' +
+    'ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|' +
+    'UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming').split('|').forEach(function (x) { ALL[x.slice(0, 2)] = x.slice(3); });
+  var SHORT = { anhydrous: 'Anhydrous', urea: 'urea', uan28: 'UAN 28%', uan32: 'UAN 32%', dap: 'DAP', map: 'MAP', potash: 'potash', ams: 'AMS',
+    '10-34-0': '10-34-0', thiosul: 'Thio-Sul' };
+  var SYM = { urea: '46-0-0', anhydrous: '82-0-0', uan28: '28-0-0', uan32: '32-0-0', dap: '18-46-0', map: '11-52-0', potash: '0-0-60',
+    ams: '21-0-0-24S', '10-34-0': '10-34-0', thiosul: '12-0-0-26S' };
+  /* {id, own, st} of the report for state st from the report index; null when USDA reports nothing near it. */
+  function usdaPick(idx, st) {
+    st = String(st || '').toUpperCase();
+    var n = idx && idx.nearest && idx.nearest[st];
+    if (n && n.id) return { id: String(n.id), own: !!n.own, st: st };
+    var rs = (idx && idx.reports) || [];
+    for (var i = 0; i < rs.length; i++) if (rs[i] && rs[i].id && (rs[i].states || []).indexOf(st) >= 0) return { id: String(rs[i].id), own: true, st: st };
+    return null;
+  }
+  /* Price rows (the shape rows() returns) from one USDA report, for the product keys given (those with no current co-op
+     price), each labelled "USDA dealer survey, <region>, <date>". None when the report is over 60 days old on today. */
+  function usdaRows(rep, keys, pick, today) {
+    if (!rep || !isDate(rep.published) || !Array.isArray(rep.products) || !pick) return [];
+    var a = days(rep.published, isDate(today) ? today : rep.published);
+    if (a == null || a < 0 || a > STALE_DAYS) return [];
+    var where = rep.region + (pick.own || !ALL[pick.st] ? '' : ', the nearest USDA report to ' + ALL[pick.st]);
+    var label = 'USDA dealer survey, ' + where + ', ' + shortDate(rep.published, true), out = [];
+    ORDER.forEach(function (o) {
+      if ((keys || []).indexOf(o[0]) < 0) return;
+      var p = rep.products.filter(function (x) { return x && (x.key === o[0] || (o[0] === 'thiosul' && x.key === 'ats')) && good(x.avg); })[0];
+      if (p) out.push({ key: o[0], name: o[1], symbol: SYM[o[0]], price: p.avg, as_of: rep.published, oldest: rep.published, src: 'usda',
+        region: rep.region, srcLabel: label });
+    });
+    return out;
+  }
+  /* The box above the co-op cards: "USDA dealer survey, Iowa, Nov 27, 2026: Anhydrous $941.75 a ton, MAP $984 a ton."
+     and one short line under it. partial: some co-op prices are still current. '' with no row. */
+  function usdaLead(us, partial) {
+    if (!us || !us.length) return '';
+    function px(v) { return '$' + (v % 1 ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : v.toLocaleString('en-US')); }
+    var list = us.map(function (r, i) { var n = SHORT[r.key] || r.name; return (i ? n : n.charAt(0).toUpperCase() + n.slice(1)) + ' ' + px(r.price) + ' a ton'; });
+    return '<p class="fl-h"><b>' + esc(us[0].srcLabel) + ':</b> ' + esc(list.join(', ')) + '.</p>' +
+      '<p class="fl-s">No co-op has posted a price' + (partial ? ' for ' + (us.length === 1 ? 'it' : 'these') : '') + ' in the last ' + STALE_DAYS +
+      ' days. <a href="#usda-check">The whole report</a></p>';
+  }
+
+  /* The whole lead for a page: coopRows are the current co-op rows (rows() output); idx the report index; rep the report
+     usdaPick chose (or null); st the reader's state. {rows, html}: the labelled USDA rows for the products with no current
+     co-op price, and the box. One function for the page and the bake (scripts/bake_fert_page.mjs), so they match. */
+  function lead(coopRows, idx, rep, st, today) {
+    var have = {};
+    (coopRows || []).forEach(function (r) { have[r.key] = 1; });
+    var miss = ORDER.map(function (o) { return o[0]; }).filter(function (k) { return !have[k]; });
+    var pk = miss.length ? usdaPick(idx, st) : null;
+    var us = pk && rep && String(rep.id) === pk.id ? usdaRows(rep, miss, pk, today) : [];
+    return { rows: us, html: usdaLead(us, (coopRows || []).length > 0), pick: pk };
+  }
+
+  var api = { rows: rows, lead: lead, usdaPick: usdaPick, usdaRows: usdaRows, usdaLead: usdaLead, ORDER: ORDER, fromCoops: fromCoops, coverNote: coverNote, shortDate: shortDate, days: days, STALE_DAYS: STALE_DAYS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.FertSources = api;
 })(typeof window !== 'undefined' ? window : this);

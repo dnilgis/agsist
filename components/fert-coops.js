@@ -276,13 +276,13 @@
     return n;
   }
   /* The file read, but no co-op price is current (Dec 6, 2026: the Kansas sheets of Oct 6 and Oct 12 pass 60 days).
-     Said plainly, with the last posting date and the way to the labelled USDA cross-check on the page. The USDA
-     survey never stands in for the co-op price (Oct 16 rule; making it the lead is Sig's call). '' for no file. */
+     Said plainly, with the last posting date and the way to the labelled USDA cross-check on the page. When the page
+     draws the USDA lead box (Sig, Dec 6) it replaces this line with the last co-op date. '' for no file. */
   function empty(data, today) {
     if (!data || !Array.isArray(data.coops) || !Array.isArray(data.summary) || valid(data, today)) return '';
     var l = last(data);
     return 'No co-op has posted a price in the last ' + esc(data.stale_days || 60) + ' days.' + (l ? ' Last: ' + esc(shortDate(l, true)) + '.' : '') +
-      ' To compare, see the <a href="#usda-check">USDA dealer survey</a> below.';
+      ' To compare, see the <a href="#usda-check">dealer survey</a> below.';
   }
 
   /* Nov 12, 2026 (SEO audit, item 9): the co-ops are read every weekday, but a co-op changes its posted price only now and
