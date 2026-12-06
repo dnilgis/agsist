@@ -6,11 +6,7 @@
  "publisher": "University of Wisconsin-Madison Division of Extension",
  "survey_year": 2026,
  "collected": "Online survey launched March 2026; 135 Wisconsin farmers, farm managers and custom operators who did, hired or knew custom work in the 2025 season",
- "sources": [
-  {
-   "url": "https://farms.extension.wisc.edu/"
-  }
- ],
+ "sources": [],
  "spread": "minmax",
  "spread_label": "lowest to highest answer",
  "includes": "The reported rates include fuel. Average is the mean of all reported rates; range is the lowest and highest; median is the middle answer; responses is how many usable answers each line had.",
