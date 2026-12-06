@@ -97,7 +97,7 @@
     var L = Math.round(Math.max(fs * 2.6, tl + 10)), R = 6;
     if (!phone) {   // the right gutter holds the end labels: as wide as their longest line, the county name wrapped at 12 font sizes
       var lm = null; for (var yy = to; yy >= from && !lm; yy--) if (hasMed(m, yy)) lm = [yy, medAt(m, yy)];
-      var need = lm ? Math.max(wid('Median ' + m.cnoun.toLowerCase(), fs * 1.06, true), wid(money(lm[1][0]) + ' an acre', fs * 1.06, true), wid(lm[1][1] + ' ' + many(m, lm[1][1]) + ', ' + lm[0], fs)) : 0;
+      var need = lm ? Math.max(wid('Middle ' + m.cnoun.toLowerCase(), fs * 1.06, true), wid(money(lm[1][0]) + ' an acre', fs * 1.06, true), wid(lm[1][1] + ' ' + many(m, lm[1][1]) + ', ' + lm[0], fs)) : 0;
       if (o.county) {
         var lc = null; for (var yc = to; yc >= from && !lc; yc--) if (o.county.v[yc - m.y0] != null) lc = [yc, o.county.v[yc - m.y0]];
         need = Math.max(need, Math.min(wid(o.county.name + ' ' + m.cnoun, fs * 1.06, true), fs * 12), lc ? wid(money(lc[1]) + (lc[0] === to ? '' : ' in ' + lc[0]), fs * 1.06, true) : 0);
@@ -244,7 +244,7 @@
       var ex = g.x(g.to) + g.tw / 2 + 12, lh = fs * 1.32, room = g.R - 16, blocks = [];
       if (ml) {
         var q = medAt(m, ml[0]);
-        blocks.push({ want: g.y(ml[1]), lines: [['Median ' + m.cnoun.toLowerCase(), 'k-i e', true], [money(ml[1]) + ' an acre', 'k-i e', true], [q[1] + ' ' + many(m, q[1]) + ', ' + ml[0], '', false]] });
+        blocks.push({ want: g.y(ml[1]), lines: [['Middle ' + m.cnoun.toLowerCase(), 'k-i e', true], [money(ml[1]) + ' an acre', 'k-i e', true], [q[1] + ' ' + many(m, q[1]) + ', ' + ml[0], '', false]] });
       }
       if (cl) {
         var nm = [], cur = '';
@@ -333,8 +333,8 @@
     o = o || {};
     var q = medAt(m, y), p = priceAt(m, y), pl = plast(m), cn = m.cnoun.toLowerCase(), s;
     if (!q) s = y + ': ' + (m.why[String(y)] === 'no survey' ? 'no USDA survey.' : 'no ' + cn + ' published.');
-    else if (q[1] < thinOf(m)) s = y + ': ' + q[1] + ' ' + many(m, q[1]) + ' published (' + (q[1] === 1 ? money(q[2]) : q[1] === 2 ? money(q[2]) + ' and ' + money(q[3]) : money(q[2]) + ' to ' + money(q[3])) + '), too few for a median.';
-    else s = y + ': median ' + cn + ' ' + money(q[0]) + ' an acre (' + q[1] + ' ' + many(m, q[1]) + ', ' + money(q[2]) + ' to ' + money(q[3]) + ').';
+    else if (q[1] < thinOf(m)) s = y + ': ' + q[1] + ' ' + many(m, q[1]) + ' published (' + (q[1] === 1 ? money(q[2]) : q[1] === 2 ? money(q[2]) + ' and ' + money(q[3]) : money(q[2]) + ' to ' + money(q[3])) + '), too few for a middle ' + cn + '.';
+    else s = y + ': middle ' + cn + ' ' + money(q[0]) + ' an acre (' + q[1] + ' ' + many(m, q[1]) + ', ' + money(q[2]) + ' to ' + money(q[3]) + ').';
     if (m.price.length) {
       if (p != null) s += ' Corn ' + cents(p) + ' a bushel' + (m.prelim.indexOf(y) >= 0 ? ' (preliminary)' : '') + '.';
       else if (pl != null && y > pl) s += ' Corn price not out yet.';
@@ -359,7 +359,7 @@
   }
   function summary(m) {
     var a = null, b = null; for (var y = m.y0; y <= m.y1; y++) if (hasMed(m, y)) { if (!a) a = [y, medAt(m, y)]; b = [y, medAt(m, y)]; }
-    return m.name + ' ' + m.land + ' cash rent by ' + m.cnoun.toLowerCase() + ', ' + m.y0 + ' to ' + m.y1 + ', one dash per ' + m.cnoun.toLowerCase() + ' each year, with the median ' +
+    return m.name + ' ' + m.land + ' cash rent by ' + m.cnoun.toLowerCase() + ', ' + m.y0 + ' to ' + m.y1 + ', one dash per ' + m.cnoun.toLowerCase() + ' each year, with the middle ' +
       m.cnoun.toLowerCase() + (a && b ? ' (' + money(a[1][0]) + ' in ' + a[0] + ', ' + money(b[1][0]) + ' in ' + b[0] + ')' : '') + (m.price.length ? ' and the ' + m.name + ' corn price received each crop year' : '') + '.';
   }
 
