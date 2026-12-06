@@ -13,7 +13,8 @@
  * ranked, with each price's source and date, and the plain application differences.
  *
  * The USDA dealer survey (components/fert-usda.js) uses perLb() and main() for its own per-pound
- * column, inside its own cross-check section; nothing from it reaches this table.
+ * column, inside its own cross-check section. Since Dec 6, 2026 a product with no current co-op price can
+ * take the survey price for the reader's state, as a row labelled "USDA dealer survey, ..." (fert-sources.js).
  * Tests: test/fert-nutrient.test.mjs (every conversion hand-worked). */
 (function (root, factory) {
   var api = factory();
@@ -82,14 +83,22 @@
      that the reader also pays for. */
   function straightN(g) { return !!(g && g.N > 0 && !(g.P > 0) && !(g.K > 0) && !(g.S > 0)); }
 
-  /* rows: FertSources.rows() output ({key, name, symbol, price, as_of, srcLabel}).
-     quotes: {key: number} the reader typed. Returns one line per product: the seven main ones
-     first (present even with no co-op price), then every other product with a grade. */
-  function build(rows, quotes) {
+  /* rows: FertSources.rows() output ({key, name, symbol, price, as_of, oldest, srcLabel}).
+     quotes: {key: number} the reader typed. now (ms, optional): a co-op row whose oldest sheet is over
+     STALE_DAYS old on that day (Central) is not a price here (Dec 6, 2026: one age rule with
+     components/fert-pick.js; the table said "61 days old" on a price the page no longer counts).
+     Returns one line per product: the seven main ones first (present even with no co-op price),
+     then every other product with a grade. */
+  function build(rows, quotes, now) {
     rows = Array.isArray(rows) ? rows : [];
     quotes = quotes || {};
     var byKey = {}, out = [];
-    rows.forEach(function (r) { if (r && r.key && !byKey[r.key]) byKey[r.key] = r; });
+    rows.forEach(function (r) {
+      if (!r || !r.key || byKey[r.key]) return;
+      var a = now != null ? age(r.oldest && r.oldest < r.as_of ? r.oldest : r.as_of, now) : null;
+      if (a != null && a > STALE_DAYS) return;
+      byKey[r.key] = r;
+    });
     function line(key, name, symbol, r) {
       var g = grade(symbol);
       if (!g) return null;
@@ -103,7 +112,7 @@
     }
     MAIN.forEach(function (m) { var l = line(m.key, m.name, m.symbol, byKey[m.key]); if (l) out.push(l); });
     rows.forEach(function (r) {
-      if (!r || !r.key || out.some(function (l) { return l.key === r.key; })) return;
+      if (!r || !r.key || !byKey[r.key] || byKey[r.key] !== r || out.some(function (l) { return l.key === r.key; })) return;
       var l = line(r.key, r.name, r.symbol, r);
       if (l) out.push(l);
     });
@@ -134,12 +143,17 @@
     if (l.per[k] == null) return { cls: 'na nq', text: 'no price', lab: '/' + UNIT[k] };
     return { cls: '', text: cents(l.per[k]), lab: '/' + UNIT[k] };
   }
-  /* Whole days since a posted date, at noon UTC so a time zone never moves the count; null without a date. */
+  /* Whole calendar days from a posted date to the day of now in Central time (the day components/fert-pick.js
+     and scripts/fetch_coop_fert.py count from); null without a date. */
   function age(asof, now) {
-    var d = Date.parse(String(asof) + 'T12:00:00Z');
-    return isNaN(d) || !isFinite(now) ? null : Math.floor((now - d) / 86400000);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(asof));
+    if (!m || !isFinite(now)) return null;
+    var t = new Date(now), d;
+    try { d = t.toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); } catch (e) { d = t.toISOString().slice(0, 10); }
+    var b = d.split('-');
+    return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 864e5);
   }
-  var OLD_DAYS = 30;
+  var OLD_DAYS = 30, STALE_DAYS = 60;
   function old(l, now) { var n = l.used === 'coop' ? age(l.coop.as_of, now) : null; return n != null && n > OLD_DAYS ? n : null; }
   /* The price line under a product's name: the price it is priced at and whose it is, with its age once over 30 days. */
   function src(l, now) {
@@ -184,11 +198,11 @@
     now = isFinite(now) ? now : Date.now();
     var body = doc.getElementById('fert-nutrient-body'), cheap = doc.getElementById('fert-ncheap');
     if (!body) return null;
-    var quotes = {}, lines = build(rows, quotes);
+    var quotes = {}, lines = build(rows, quotes, now);
     body.innerHTML = rowsHtml(lines, now);
     if (cheap) cheap.innerHTML = cheapHtml(lines, now);
     function redraw() {
-      lines = build(rows, quotes);
+      lines = build(rows, quotes, now);
       lines.forEach(function (l) {
         var tr = body.querySelector('tr[data-k="' + l.key + '"]');
         if (!tr) return;
@@ -215,5 +229,5 @@
   }
 
   return { MAIN: MAIN, grade: grade, perLb: perLb, quote: quote, main: main, straightN: straightN, build: build,
-    cheapestN: cheapestN, cell: cell, src: src, age: age, rowsHtml: rowsHtml, cheapHtml: cheapHtml, mount: mount, cents: cents, dollars: dollars };
+    cheapestN: cheapestN, cell: cell, src: src, age: age, STALE_DAYS: STALE_DAYS, rowsHtml: rowsHtml, cheapHtml: cheapHtml, mount: mount, cents: cents, dollars: dollars };
 });

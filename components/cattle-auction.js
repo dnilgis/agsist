@@ -11,8 +11,9 @@
  * shows only after the fetch's parser for it was checked against a saved
  * report; until then the card says so and shows no number.
  *
- * Until the data file exists the page keeps its "prices load after the first
- * USDA read" box. Nothing here invents or fills a number.
+ * The page carries the price glance baked from the data file (bake_seo.py);
+ * when the file does not load, the baked glance stays and the "Prices did not
+ * load" box shows. Nothing here invents or fills a number.
  *
  * The pure functions are exported for test/cattle-auction.test.mjs.
  */
@@ -40,10 +41,14 @@
     return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
   }
   function hasSales(b) { return !!(b && b.sales && b.sales.length && b.sales[0].classes); }
-  function nearest(barns, here, max, within) {
+  /* Barns with a sale, fresh ones first (latest sale within STALE_DAYS of todayIso), then older ones, each group by
+   * miles (Dec 6 audit: Mankato 56001 showed Sheldon IA, last sale Sep 17, above Sioux Falls Nov 30 and Denison
+   * Dec 3). Without todayIso the order is by miles only. */
+  function nearest(barns, here, max, within, todayIso) {
+    function old(b) { return todayIso && daysBetween(b.sales[0].date, todayIso) > STALE_DAYS ? 1 : 0; }
     var list = (barns || []).filter(function (b) { return hasSales(b) && isFinite(b.lat) && isFinite(b.lon); })
-      .map(function (b) { return { barn: b, mi: miles(here, b) }; })
-      .sort(function (x, y) { return x.mi - y.mi; });
+      .map(function (b) { return { barn: b, mi: miles(here, b), old: old(b) }; })
+      .sort(function (x, y) { return x.old - y.old || x.mi - y.mi; });
     var close = list.filter(function (x) { return x.mi <= within; });
     return { list: (close.length ? close : list.slice(0, 3)).slice(0, max), far: !close.length };
   }
@@ -114,6 +119,31 @@
   }
 
 
+  var ST = { AL: 'Alabama', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois',
+    IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota',
+    NE: 'Nebraska', NM: 'New Mexico', OK: 'Oklahoma', OR: 'Oregon', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
+    UT: 'Utah', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming' };
+  /* One glance line (Dec 6: no "today" in the box; a report more than AGE_DAYS old carries its age, e.g. "South
+   * Dakota, report of Nov 23 (13 days old, 31,118 head)"). Pure. */
+  var AGE_DAYS = 7;
+  function glanceItem(x, todayIso) {
+    var age = daysBetween(x.date, todayIso);
+    return '<li><b>' + esc(ST[x.state] || x.state) + '</b>, report of ' + esc(niceDate(x.date).replace(/, \d{4}$/, '')) + ' (' +
+      (age > AGE_DAYS ? age + ' days old, ' : '') + x.receipts.toLocaleString('en-US') + ' head): ' +
+      x.cells.map(function (c) { return c.cls + '-' + (c.cls + 99) + ' lb <b>$' + c.cwt.toFixed(2) + '</b>'; }).join(' &middot; ') + '</li>';
+  }
+
+  /* A place saved anywhere on the site (saved-place.js) when this page has none of its own (Oct 19 rule: "a saved
+   * ZIP still works at once"): {zip} first, else {here, label} from the saved coordinates, else {state}; null
+   * when nothing usable is saved. Pure. */
+  function sitePlace(p) {
+    if (!p || typeof p !== 'object') return null;
+    if (/^\d{5}$/.test(p.zip || '')) return { zip: p.zip };
+    if (p.lat != null && p.lon != null && isFinite(+p.lat) && isFinite(+p.lon)) return { here: { lat: +p.lat, lon: +p.lon }, label: p.town || 'your place' };
+    if (/^[A-Z]{2}$/.test(p.state || '')) return { state: p.state };
+    return null;
+  }
+
   /* Value of gain from one report (2026-10-20, panel seat C): what the barn paid for each pound a
    * calf added, from that report's own lighter and heavier class of the same sex and grade.
    *   (heavy $/head - light $/head) / (heavy avg wt - light avg wt)
@@ -152,7 +182,7 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
@@ -231,21 +261,14 @@
     return h + '</section>';
   }
 
-  var ST = { AL: 'Alabama', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois',
-    IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota',
-    NE: 'Nebraska', NM: 'New Mexico', OK: 'Oklahoma', OR: 'Oregon', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
-    UT: 'Utah', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming' };
   function renderGlance(states) {
     var el = $('sb-glance');
     if (!el) return;
     var g = S.here || S.state ? [] : glance(states, S.sex + '|' + S.grade, today());
     if (!g.length) { el.hidden = true; el.innerHTML = ''; return; } /* no fresh report: its held room goes (sb-gwait comes off in init) */
-    var who = 'Medium and Large ' + S.grade + ' ' + (S.sex === 'steers' ? 'steers' : 'heifers');
-    el.innerHTML = '<p class="sb-gh"><b>Cattle prices today:</b> biggest USDA state auction reports, ' + esc(who) + ', $/cwt</p><ul>' +
-      g.map(function (x) {
-        return '<li><b>' + esc(ST[x.state] || x.state) + '</b>, report of ' + esc(niceDate(x.date).replace(/, \d{4}$/, '')) + ' (' + x.receipts.toLocaleString('en-US') + ' head): ' +
-          x.cells.map(function (c) { return c.cls + '-' + (c.cls + 99) + ' lb <b>$' + c.cwt.toFixed(2) + '</b>'; }).join(' &middot; ') + '</li>';
-      }).join('') + '</ul>';
+    var who = 'Medium and Large ' + S.grade + ' ' + (S.sex === 'steers' ? 'steers' : 'heifers'), t = today();
+    el.innerHTML = '<p class="sb-gh"><b>Latest state auction reports</b>, ' + esc(who) + ', $/cwt</p><ul>' +
+      g.map(function (x) { return glanceItem(x, t); }).join('') + '</ul>';
     el.hidden = false;
   }
 
@@ -268,7 +291,7 @@
       }
       $('sb-head').textContent = inState.length || sum.length || ownIn.length ? 'Barns in ' + S.state : 'No barn on file in ' + S.state + ' yet';
     } else if (S.here) {
-      var n = nearest(barns, S.here, MAX_NEAR, NEAR_MILES);
+      var n = nearest(barns, S.here, MAX_NEAR, NEAR_MILES, today());
       n.list.forEach(function (x) { shown.push(x.barn); h += card(x.barn, x.mi); });
       var no = nearOwn(own, S.here, MAX_NEAR, NEAR_MILES);
       if (no.length) {
@@ -280,6 +303,7 @@
       $('sb-head').textContent = 'Enter a ZIP or pick a state';
     }
     out.innerHTML = h;
+    unhold();
     S.shown = shown.length ? shown : states.slice().sort(function (a, b) { return (b.sales[0].receipts || 0) - (a.sales[0].receipts || 0); });
     renderVog();
     var latest = barns.concat(states).map(function (b) { return b.sales[0].date; }).sort().pop();
@@ -338,7 +362,7 @@
       throw new Error('not in table');
       }); });
     }, Promise.reject()).then(function (p) { if (my !== S.seq) return; S.here = p; S.label = 'ZIP ' + z; status(''); render(); })
-      .catch(function () { if (my === S.seq) status('Could not find ZIP ' + z + '. Check it and try again.', true); });
+      .catch(function () { if (my === S.seq) { unhold(); status('Could not find ZIP ' + z + '. Check it and try again.', true); } });
   }
   function seg(attr, set) {
     var bs = document.querySelectorAll('[' + attr + ']');
@@ -360,6 +384,13 @@
       if (/^\d{5}$/.test(saved.zip || '')) $('sb-zip').value = saved.zip;
       if (/^[A-Z]{2}$/.test(saved.state || '')) S.state = saved.state;
       if ($('vog-cog') && /^\$?\d{0,2}(\.\d{0,3})?$/.test(saved.cog || '')) $('vog-cog').value = saved.cog || '';
+    }
+    if (!$('sb-zip').value && !S.state) {
+      var sp = null;
+      try { sp = sitePlace(root.AgSavedPlace && root.AgSavedPlace.read()); } catch (e) {}
+      if (sp && sp.zip) $('sb-zip').value = sp.zip;
+      else if (sp && sp.here) { S.here = sp.here; S.label = sp.label; }
+      else if (sp && sp.state) S.state = sp.state;
     }
     if ($('vog-cog')) {
       $('vog-cog').addEventListener('input', function () { save(); renderVog(); });
@@ -385,11 +416,21 @@
     }).catch(unwait);
   }
   /* the page holds the controls and the glance from the first paint (sb-wait, sb-gwait in the page); once the file has
-     loaded or failed they take their real state, and without a file the empty box and no heading show */
+     loaded or failed they take their real state. Without a file: no heading, the failure box ("Prices did not load"),
+     and the glance baked into the page (bake_seo.py auction-glance), the only prices there are */
+  /* a saved place: the page held a screen of room for the barn list (sb-zhold) so the cards land without moving what
+     is on screen; it goes once they are drawn or the lookup fails */
+  function unhold() { var a = document.querySelector('.sb-zhold'); if (a) a.classList.remove('sb-zhold'); }
   function unwait() {
     var a = document.querySelector('.sb-wait');
     if (!a) return;
-    if (!S.data) { $('sb-head').textContent = ''; }
+    if (!S.data) {
+      unhold();
+      $('sb-head').textContent = '';
+      $('sb-empty').hidden = false;
+      var g = $('sb-glance');
+      if (g && g.querySelector('li')) g.hidden = false;
+    }
     a.classList.remove('sb-wait', 'sb-gwait');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

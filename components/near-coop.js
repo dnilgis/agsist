@@ -55,8 +55,8 @@
   function qc(c) { var q = Math.round(Math.abs(c) * 4) / 4, w = Math.floor(q), f = Math.round((q - w) * 100); return (w || !f ? String(w) : '') + FR[f]; }
   function stName(st) { return NM[st] || st; }
   function names(bs) { NM = {}; var s = bs && bs.states; for (var k in s) if (s[k] && s[k].name) NM[k] = s[k].name; }
-  function coops(doc, places, loc) {
-    var names = {}, out = [];
+  function coops(doc, places, loc, now) {
+    var names = {}, out = [], t0 = now && Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }));
     ((doc && doc.summary) || []).forEach(function (s) { if (s && s.key) names[s.key] = s.name; });
     var pl = (places && places.coops) || {};
     ((doc && doc.coops) || []).forEach(function (c) {
@@ -64,6 +64,7 @@
       var seen = {}, rows = [];
       (c.rows || []).forEach(function (r) {
         if (!r || !names[r.product] || seen[r.product] || r.stale || (r.flags && r.flags.length) || !good(r.cash) || !isDay(r.date)) return;
+        if (t0 - Date.parse(r.date) > 60 * DAY) return;
         seen[r.product] = 1;
         rows.push({ key: r.product, name: names[r.product], cash: r.cash, date: r.date });
       });
@@ -143,7 +144,7 @@
   }
   function buildFert(o) {
     names(o.basis);
-    var loc = o.loc, now = o.now || Date.now(), list = coops(o.coops, o.places, loc), out = coopLines(list, loc), src = [];
+    var loc = o.loc, now = o.now || Date.now(), list = coops(o.coops, o.places, loc, now), out = coopLines(list, loc), src = [];
     var sc = stateCorn(o.basis, o.prices, loc.state, now), n = cheapN(o.list);
     if (sc && n) {
       var r = n.lb / sc.cash, rf = n.lb / (sc.close / 100);
@@ -153,7 +154,7 @@
     }
     if (list.length) src.unshift('Co-op prices as each co-op posted them. Call to confirm.');
     src.push(milesNote(list));
-    if (!out.length) out.push('No co-op prices or state basis to show for your area right now.');
+    if (!out.length) out.push('<span class="nc-e">No co-op prices or state basis to show for your area right now.</span>');
     return head(loc) + out.map(function (s) { return '<p>' + s + '</p>'; }).join('') + links(loc, sc) + srcLine(src.filter(Boolean));
   }
   function buildNR(o) {
@@ -166,7 +167,7 @@
       out.push('<b>A dry ton of stalks is about ' + (v.pk / sc.cash).toFixed(1) + ' bushels of your corn.</b> Putting its P and K back costs ' + usd2(v.pk) + ' at the co-op prices this page uses; ' + cornWords(sc) + ' is about ' + usd2(sc.cash) + ' cash.');
       src.push('Basis: ' + medOf(sc.n, sc.companies).replace(/^median of \d+ /, '$&AGSIST network ') + ' in ' + esc(sc.name) + ', bids as of ' + ct(sc.asOf) + '.');
     }
-    var list = coops(o.coops, o.places, loc).filter(function (c) { return rowOf(c, 'potash'); });
+    var list = coops(o.coops, o.places, loc, now).filter(function (c) { return rowOf(c, 'potash'); });
     var inSt = list.filter(function (c) { return c.state === loc.state; }), c = inSt[0] || list[0];
     if (c && stover && (c.state === loc.state || (c.mi != null && c.mi <= FAR_MI))) {
       var k = rowOf(c, 'potash'), kLb = k.cash / 1200, ph = rowOf(c, 'map') || rowOf(c, 'dap'), u = rowOf(c, 'urea'), pLb = null;

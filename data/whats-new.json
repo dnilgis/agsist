@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-06-arc-copy",
+   "date": "2026-12-06",
+   "title": "Shorter ARC or PLC answers",
+   "line": "County ARC/PLC cards give a one-program answer in one line, and Your check now reads in four short sentences.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-06-arc-irrigated",
    "date": "2026-12-06",
    "title": "ARC or PLC numbers for irrigated ground",
@@ -9,11 +16,32 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-06-cattle-fix",
+   "date": "2026-12-06",
+   "title": "Sale barn prices use your saved ZIP",
+   "line": "Sale barn prices open on your saved ZIP and list barns with a sale in the last two weeks first.",
+   "link": "/cattle-auction-prices"
+  },
+  {
+   "id": "2026-12-06-fert-usda-lead",
+   "date": "2026-12-06",
+   "title": "Fertilizer prices count from your day",
+   "line": "A co-op price older than 60 days no longer shows as current. When none is left for a product, the USDA dealer survey price for your state leads, labelled.",
+   "link": "/fertilizer"
+  },
+  {
    "id": "2026-12-06-home-wheat-rent",
    "date": "2026-12-06",
    "title": "KC wheat on the next contract, dated bid counts",
    "line": "Home shows KC wheat on the same contract as the Kansas bids after the roll. The bid count line says its day.",
    "link": "/"
+  },
+  {
+   "id": "2026-12-06-manure-no-price",
+   "date": "2026-12-06",
+   "title": "Manure value table fits a phone",
+   "line": "When the co-op price sheets are too old to use, the manure value table now fits a phone screen instead of running off the side.",
+   "link": "/manure-value"
   },
   {
    "id": "2026-12-06-xmas-cashbids-card",

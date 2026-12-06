@@ -1,6 +1,6 @@
 {
  "schema": "agsist-audience/2",
- "built": "2026-12-06T11:46:05+00:00",
+ "built": "2026-12-06T17:19:19+00:00",
  "ranges": [
   {
    "id": "7d",
@@ -6222,11 +6222,6 @@
      "impr": 175
     },
     {
-     "q": "harvestfuel@usda.gov",
-     "clicks": 9,
-     "impr": 150
-    },
-    {
      "q": "grain markets",
      "clicks": 6,
      "impr": 181
@@ -6280,6 +6275,11 @@
      "q": "harvest fuel relief",
      "clicks": 4,
      "impr": 127
+    },
+    {
+     "q": "arc vs plc 2026",
+     "clicks": 4,
+     "impr": 19
     }
    ],
    "country": "worldwide"
@@ -7199,41 +7199,41 @@
   "ga4": {
    "ok": true,
    "through": "2026-12-04",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "gsc": {
    "ok": true,
    "site": "sc-domain:agsist.com",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "email": {
    "ok": true,
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "returns": {
    "ok": true,
    "through": "2026-12-04",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "cotKit": {
    "ok": true,
    "through": "2026-12-04",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "aiVisits": {
    "ok": true,
    "through": "2026-12-04",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   },
   "fieldKit": {
    "ok": true,
    "through": "2026-12-04",
-   "fetched": "2026-12-06T11:46:05+00:00"
+   "fetched": "2026-12-06T17:19:19+00:00"
   }
  }
 }
