@@ -30,15 +30,63 @@
   }
   function good(x) { return typeof x === 'number' && isFinite(x) && x > 0; }
 
-  /* data/fertilizer-prices.json -> [{name, symbol, price, as_of, src, srcLabel}]
-     in the file's order. A row without a real price or date is left out. */
-  function rows(prices) {
+  /* Whole calendar days from iso to today (both YYYY-MM-DD); null without both. */
+  function days(iso, today) {
+    if (!isDate(iso) || !isDate(today)) return null;
+    var a = iso.split('-'), b = today.split('-');
+    return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 864e5);
+  }
+  var STALE_DAYS = 60;   // scripts/fetch_coop_fert.py STALE_DAYS, components/fert-pick.js, components/fert-coops.js
+
+  /* data/fertilizer-prices.json -> [{name, symbol, price, as_of, oldest, src, srcLabel}]
+     in the file's order. A row without a real price or date is left out, and so is a row whose oldest sheet
+     is over 60 days old on today (Dec 6, 2026: one age rule, counted from the reader's day; the file is
+     written on weekdays only). today missing: the file's own build day, else no age check. */
+  function rows(prices, today) {
+    var t = isDate(today) ? today : String((prices && prices.generated) || '').slice(0, 10);
     return ((prices && prices.prices) || []).filter(function (p) {
-      return p && p.name && p.symbol && good(p.price) && isDate(p.as_of);
+      if (!(p && p.name && p.symbol && good(p.price) && isDate(p.as_of))) return false;
+      var a = days(isDate(p.oldest) && p.oldest < p.as_of ? p.oldest : p.as_of, t);
+      return a == null || a <= STALE_DAYS;
     }).map(function (p) {
-      return { key: p.key, name: p.name, symbol: p.symbol, price: p.price, as_of: p.as_of, src: p.src, region: p.region || null,
+      return { key: p.key, name: p.name, symbol: p.symbol, price: p.price, as_of: p.as_of,
+        oldest: isDate(p.oldest) && p.oldest < p.as_of ? p.oldest : p.as_of, src: p.src, region: p.region || null,
         srcLabel: p.src_label || shortDate(p.as_of) };
     });
+  }
+
+  /* The price list from the co-op file itself, as it stands on the reader's day (FertCoops.valid(doc, today)),
+     in data/fertilizer-prices.json's shape and with scripts/build_fert_prices.py build()'s rules and labels, so
+     the cards, the lede and every price below them rest on the same rows (Dec 6, 2026 audit A2). */
+  var ORDER = [['urea', 'Urea'], ['anhydrous', 'Anhydrous ammonia'], ['uan28', 'UAN 28%'], ['uan32', 'UAN 32%'], ['dap', 'DAP'],
+    ['map', 'MAP'], ['potash', 'Potash'], ['ams', 'AMS'], ['10-34-0', '10-34-0'], ['thiosul', 'Thio-Sul']];
+  var STATES = { IA: 'Iowa', IL: 'Illinois', IN: 'Indiana', KS: 'Kansas', MN: 'Minnesota', MO: 'Missouri', ND: 'North Dakota', NE: 'Nebraska',
+    OK: 'Oklahoma', SD: 'South Dakota', TX: 'Texas', CO: 'Colorado', WI: 'Wisconsin' };
+  function span(lo, hi) {
+    if (!isDate(lo) || lo > hi) lo = hi;
+    if (lo === hi) return shortDate(hi, true);
+    return lo.slice(0, 4) === hi.slice(0, 4) ? shortDate(lo) + ' to ' + shortDate(hi, true) : shortDate(lo, true) + ' to ' + shortDate(hi, true);
+  }
+  function fromCoops(d) {
+    if (!d || !Array.isArray(d.summary) || !Array.isArray(d.coops)) return null;
+    var by = {}, sum = {}, out = [];
+    d.coops.forEach(function (c) { if (c && c.id) by[c.id] = c; });
+    d.summary.forEach(function (p) { if (p && p.key) sum[p.key] = p; });
+    ORDER.forEach(function (o) {
+      var p = sum[o[0]];
+      if (!p || !isDate(p.newest) || !p.n) return;
+      var n = p.n, price = n >= 2 ? (p.median != null ? p.median : Math.round((p.low + p.high) / 2 * 100) / 100) : p.low;
+      var sts = [];
+      (p.coops || []).forEach(function (id) { var st = (by[id] || {}).state || '?'; if (sts.indexOf(st) < 0) sts.push(st); });
+      var names = sts.sort().map(function (st) { return STATES[st] || st; });
+      var reg = names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+      var lo = isDate(p.oldest) ? p.oldest : p.newest, label = n === 1
+        ? ((by[(p.coops || [])[0]] || {}).name || 'one co-op') + ', ' + reg + ', posted ' + span(lo, p.newest)
+        : reg + ' co-ops, ' + (n === 2 ? 'average' : 'middle') + ' of ' + n + ', posted ' + span(lo, p.newest);
+      out.push({ key: o[0], name: o[1], symbol: p.symbol, price: price, unit: '$/ton', as_of: p.newest, oldest: lo, src: 'coop', n: n,
+        low: p.low, high: p.high, region: reg, src_label: label });
+    });
+    return { prices: out, generated: d.today || d.generated };
   }
 
   /* The note under "Cheapest of the products priced here". */
@@ -56,7 +104,7 @@
       ' Each price names its co-ops, region and date.';
   }
 
-  var api = { rows: rows, coverNote: coverNote, shortDate: shortDate };
+  var api = { rows: rows, fromCoops: fromCoops, coverNote: coverNote, shortDate: shortDate, days: days, STALE_DAYS: STALE_DAYS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.FertSources = api;
 })(typeof window !== 'undefined' ? window : this);

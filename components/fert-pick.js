@@ -130,7 +130,8 @@
      co-op file does not load). */
   function anon(file, today) {
     var t0 = day(today || isoToday());
-    var list = ((file && file.prices) || []).filter(function (p) { var t = day(p.as_of); return t != null && (t0 == null || (t0 - t) / 864e5 <= 60); }).map(function (p) {
+    /* the same age rule as sheets(): the oldest sheet inside a middle counts (Dec 6, 2026) */
+    var list = ((file && file.prices) || []).filter(function (p) { var t = day(p.as_of), o = day(p.oldest); if (o != null && t != null && o < t) t = o; return t != null && (t0 == null || (t0 - t) / 864e5 <= 60); }).map(function (p) {
       var q = {}; for (var k in p) q[k] = p[k];
       if (p.src === 'coop' && p.n === 1 && p.as_of) {
         q.src_label = 'one ' + (p.region || '') + ' co-op, posted ' + span(p.as_of, p.as_of);

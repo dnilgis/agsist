@@ -48,7 +48,7 @@
       "@type":"WebPage",
       "url":"https://agsist.com/fertilizer",
       "name":"Fertilizer Prices per Ton: What Co-ops Are Posting",
-      "description":"Fertilizer prices for anhydrous, urea, UAN, DAP, potash and more from Kansas and Wisconsin co-ops: the middle cash price they post on their own websites, read each weekday and credited by name. Every price carries its co-ops, region and date.",
+      "description":"Fertilizer prices for anhydrous, urea, UAN, DAP, potash and more from the farm co-ops named on the page: the middle cash price they post on their own websites, read each weekday and credited by name. Every price carries its co-ops, region and date.",
       "isPartOf":{"@type":"WebSite","url":"https://agsist.com/"},
       "breadcrumb":{
         "@type":"BreadcrumbList",
@@ -72,7 +72,7 @@
         {
           "@type":"Question",
           "name":"What is the price of urea fertilizer today?",
-          "acceptedAnswer":{"@type":"Answer","text":"Urea prices move with natural gas costs, global supply and seasonal demand. AGSIST shows the middle cash price that farm co-ops post on their own websites, read each weekday, with the co-ops named and the date each posted. Today the urea price comes from co-ops in Kansas and Wisconsin, so it is theirs, not a national one. Call the co-op to confirm before you buy."}
+          "acceptedAnswer":{"@type":"Answer","text":"Urea prices move with natural gas costs, global supply and seasonal demand. AGSIST shows the middle cash price that farm co-ops post on their own websites, read each weekday, with the co-ops named and the date each posted. It is the price of the co-ops named at the top of the page, not a national one. Call the co-op to confirm before you buy."}
         },
         {
           "@type":"Question",
@@ -117,11 +117,6 @@
 }
 .fert-updated-bar strong{color:var(--text)}
 
-.fert-disclaimer{
-  font-size:0.77rem;color:var(--text-muted);line-height:1.5;
-  padding:.5rem .75rem;background:rgba(255,255,255,.02);border-radius:var(--r-md);
-  border-left:2px solid rgba(255,255,255,.1);margin-bottom:1.1rem;
-}
 
 /* Price cards */
 .fert-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:.65rem;margin-bottom:1.25rem}
@@ -366,19 +361,15 @@
   <div class="fert-hero">
     <div class="fert-eyebrow page-kicker">Input costs &middot; Co-op posted prices, read each weekday</div>
     <h1 class="fert-page-title">Fertilizer Prices</h1>
-    <p class="fert-page-sub page-lede">The middle cash price per ton that farm co-ops post for each product. Every price names its co-ops, region and date.<span id="fert-lede-when"><!--BAKE:fert-lede--> Right now: Kansas co-ops only, posted Oct 6 to Oct 12, 2026.<!--/BAKE--></span></p>
-    <p class="madeby" style="font-size:.8rem;color:var(--text-muted);margin:.3rem 0 .6rem">Data: prices farm co-ops post, read each weekday; each price names its co-op.</p>
+    <p class="fert-page-sub page-lede">The cash price per ton farm co-ops post, each with its co-op and date.<span id="fert-lede-when"><!--BAKE:fert-lede--> Right now: Kansas co-ops only, posted Oct 6 to Oct 12, 2026.<!--/BAKE--></span></p>
+    <p class="madeby" style="font-size:.8rem;color:var(--text-muted);margin:.3rem 0 .6rem">Data: each co-op&rsquo;s own posted cash price, read each weekday. Not a quote: call before you buy.</p>
   </div>
 
   <div class="fert-updated-bar">
     <div id="fert-coop-bar"><!--BAKE:fert-bar-->Loading co-op prices&hellip;<!--/BAKE--></div>
   </div>
 
-  <div class="fert-disclaimer" id="fert-disclaimer">
-    Posted prices, not quotes. Call the co-op or your dealer to confirm before you buy.
-  </div>
-
-  <!--BAKE:fert-cards--><section id="fert-coops" aria-labelledby="fert-coops-h"><h2 class="fert-related-title" id="fert-coops-h">What Kansas co-ops are posting</h2><p class="fert-coops-sub">Each co-op&rsquo;s own posted prices. Cash is each co-op&rsquo;s own (cash, cash discount or cash pickup). Call to confirm.</p><div class="fert-cards"><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Anhydrous ammonia</span><span class="fpc-sym">82-0-0</span></div><div class="fpc-price">$891</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$817 to $965</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Urea</span><span class="fpc-sym">46-0-0</span></div><div class="fpc-price">$724</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$608 to $840</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">UAN 28%</span><span class="fpc-sym">28-0-0</span></div><div class="fpc-price">$459</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$428 to $490</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">DAP</span><span class="fpc-sym">18-46-0</span></div><div class="fpc-price">$946</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$922 to $970</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">MAP</span><span class="fpc-sym">11-52-0</span></div><div class="fpc-price">$980</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">all at $980</div><div class="fpc-loc">newest posted Oct 12, oldest Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Potash</span><span class="fpc-sym">0-0-60</span></div><div class="fpc-price">$463</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$460 to $466</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">10-34-0</span></div><div class="fpc-price">$640</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">one co-op: Mulvane Cooperative Union</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Thio-Sul</span><span class="fpc-sym">12-0-0-26S</span></div><div class="fpc-price">$390</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">one co-op: Mulvane Cooperative Union</div><div class="fpc-loc">newest posted Oct 6</div></div></div><p class="fert-coop-note">Prices from Two Rivers Coop, McCune Farmers Union Coop, Mulvane Cooperative Union, Farmers Coop, Bartlett Co-op Association and Synergy Cooperative. <a href="#fert-coops-more-h">Every co-op and every posted price</a>.</p></section><!--/BAKE-->
+  <!--BAKE:fert-cards--><section id="fert-coops" aria-labelledby="fert-coops-h"><h2 class="fert-related-title" id="fert-coops-h">What Kansas co-ops are posting</h2><div class="fert-cards"><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Anhydrous ammonia</span><span class="fpc-sym">82-0-0</span></div><div class="fpc-price">$891</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$817 to $965</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Urea</span><span class="fpc-sym">46-0-0</span></div><div class="fpc-price">$724</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$608 to $840</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">UAN 28%</span><span class="fpc-sym">28-0-0</span></div><div class="fpc-price">$459</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$428 to $490</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">DAP</span><span class="fpc-sym">18-46-0</span></div><div class="fpc-price">$946</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$922 to $970</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">MAP</span><span class="fpc-sym">11-52-0</span></div><div class="fpc-price">$980</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">all at $980</div><div class="fpc-loc">newest posted Oct 12, oldest Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Potash</span><span class="fpc-sym">0-0-60</span></div><div class="fpc-price">$463</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">average of 2 co-ops</div><div class="fpc-loc">$460 to $466</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">10-34-0</span></div><div class="fpc-price">$640</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">one co-op: Mulvane Cooperative Union</div><div class="fpc-loc">newest posted Oct 6</div></div><div class="fert-price-card fert-coop-card"><div class="fpc-head"><span class="fpc-name">Thio-Sul</span><span class="fpc-sym">12-0-0-26S</span></div><div class="fpc-price">$390</div><div class="fpc-unit">$/ton cash</div><div class="fpc-loc">one co-op: Mulvane Cooperative Union</div><div class="fpc-loc">newest posted Oct 6</div></div></div><p class="fert-coop-note">Prices from Two Rivers Coop, McCune Farmers Union Coop, Mulvane Cooperative Union, Farmers Coop, Bartlett Co-op Association and Synergy Cooperative. <a href="#fert-coops-more-h">Every co-op and every posted price</a>.</p></section><!--/BAKE-->
   <details class="fert-trend" id="fert-trend"><summary>How the middle price has moved, by product</summary><div class="ft-body"></div></details>
   <aside class="nc-n" data-near-coop="fert" aria-label="Your area"><p><a href="/cash-bids">See this for your area</a></p></aside>
 
@@ -512,7 +503,7 @@
 </style>
 <section class="faq agf" aria-labelledby="agf-t">
 <h2 class="agf-t" id="agf-t">Common questions</h2>
-<details><summary>What is the price of urea fertilizer today?</summary><div class="agf-a">Urea prices move with natural gas costs, global supply and seasonal demand. AGSIST shows the middle cash price that farm co-ops post on their own websites, read each weekday, with the co-ops named and the date each posted. Today the urea price comes from co-ops in Kansas and Wisconsin, so it is theirs, not a national one. Call the co-op to confirm before you buy.</div></details>
+<details><summary>What is the price of urea fertilizer today?</summary><div class="agf-a">Urea prices move with natural gas costs, global supply and seasonal demand. AGSIST shows the middle cash price that farm co-ops post on their own websites, read each weekday, with the co-ops named and the date each posted. It is the price of the co-ops named at the top of the page, not a national one. Call the co-op to confirm before you buy.</div></details>
 <details><summary>How does natural gas price affect fertilizer costs?</summary><div class="agf-a">Natural gas is the primary feedstock for nitrogen fertilizers including urea and ammonium sulfate. Higher Henry Hub natural gas prices commonly flow through to urea prices over the following weeks to months as production costs pass through the supply chain.</div></details>
 <details><summary>What is the difference between NOLA barge prices and the prices on this page?</summary><div class="agf-a">NOLA barge prices reflect fertilizer trading at New Orleans barge terminals and are a benchmark for the wholesale market. The prices on this page are retail cash prices co-ops post for farmers. What you pay is your own dealer's delivered price.</div></details>
 <details><summary>When is the best time to buy fertilizer for corn?</summary><div class="agf-a">Historically, fall and early winter (October-December) have offered lower urea and phosphate prices ahead of spring planting demand. However, price timing is difficult: natural gas price direction, global supply disruptions, and tariff policy can override seasonal patterns. Locking in a portion of needs in fall while leaving flexibility for spring is a common approach.</div></details>
@@ -696,10 +687,15 @@ function initCalc(){
 /* The lede says whose prices these are and when they were posted, from the
    file: "Right now: Kansas co-ops only, posted Sep 24 to Oct 12, 2026."
    (2026-10-16 audit: the page read as national prices in anhydrous season.) */
-function ledeWhen(doc){
-  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ds=[],regs={};
+/* Dec 6, 2026: one age rule. A row whose oldest sheet is over 60 days old on today (the reader's day, Central;
+   with none given the file's own build day, so the bake needs no clock) is not counted, as in components/fert-pick.js. */
+function ledeWhen(doc,today){
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ds=[],regs={},D=/^\d{4}-\d{2}-\d{2}$/;
+  var t=D.test(today||'')?today:String(doc&&doc.generated||'').slice(0,10);
+  function dn(x){var a=x.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2])/864e5;}
   (doc&&doc.prices||[]).forEach(function(r){
     if(!r||!validPrice(r.price)||!/^\d{4}-\d{2}-\d{2}$/.test(r.as_of||''))return;
+    if(D.test(t)&&dn(t)-dn(D.test(r.oldest||'')&&r.oldest<r.as_of?r.oldest:r.as_of)>60)return;
     ds.push(r.as_of);if(/^\d{4}-\d{2}-\d{2}$/.test(r.oldest||'')&&r.oldest<r.as_of)ds.push(r.oldest);/* the oldest sheet inside a middle counts (2026-10-17 audit N7: Thio-Sul's Sep 10 sheet) */if(r.src==='coop'&&r.region)String(r.region).split(/, (?:and )?| and /).forEach(function(x){if(x)regs[x]=1;});
   });
   if(!ds.length)return '';
@@ -712,15 +708,21 @@ function ledeWhen(doc){
 function getJ(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.json')]).then(function(res){
   var co=res[0],FS=window.FertSources,FC=window.FertCoops,prices=res[1];
-  var bar=document.getElementById('fert-coop-bar'),bh=FC?FC.bar(co):'';
+  /* Dec 6, 2026: everything below is counted on the reader's own day (Central), so a price that passed 60 days since the
+     last weekday read is not shown as current. The cards, the lede and the prices rest on the same rows: the co-op file
+     as it stands today (FertSources.fromCoops), else the shared price list aged the same way. */
+  var today=FC&&FC.ctToday?FC.ctToday():null;
+  var bar=document.getElementById('fert-coop-bar'),bh=FC?FC.bar(co,today):'';
   if(bar)bar.innerHTML=bh||'Co-op prices did not load, so this page has no fertilizer price right now.';
   /* #fert-coops and #fert-lede-when open baked from these same files (scripts/bake_fert_page.mjs), so the live draw lands on the same boxes (2026-10-19 phone audit: CLS 0.57). Nothing current to show: hidden, as before. */
-  var top=document.getElementById('fert-coops'),th=FC?FC.top(co):'';if(top){if(th){top.innerHTML=th;top.hidden=false;}else{top.hidden=true;top.innerHTML='';}}
-  var more=document.getElementById('fert-coops-more'),mh=FC?FC.more(co):'';if(more&&mh){more.innerHTML=mh;more.hidden=false;}
-  if(!prices||!prices.prices)throw new Error('no-prices');
-  var lw=document.getElementById('fert-lede-when'),lt=ledeWhen(prices);if(lw)lw.textContent=lt?' '+lt:'';
-  var fvn=document.getElementById('fv-note');if(fvn)fvn.textContent=FS.coverNote(prices);
-  var rows=FS.rows(prices);
+  var top=document.getElementById('fert-coops'),th=FC?FC.top(co,today):'';if(top){if(th){top.innerHTML=th;top.hidden=false;}else{top.hidden=true;top.innerHTML='';}}
+  var more=document.getElementById('fert-coops-more'),mh=FC?FC.more(co,today):'';if(more&&mh){more.innerHTML=mh;more.hidden=false;}
+  var v=co&&FC?FC.valid(co,today):null;
+  var cur=v?FS.fromCoops(v):(co&&FC&&FC.empty(co,today))?{prices:[],generated:today}:(prices&&prices.prices)?{prices:FS.rows(prices,today),generated:today}:null;
+  if(!cur)throw new Error('no-prices');
+  var lw=document.getElementById('fert-lede-when'),lt=ledeWhen(cur,today);if(lw)lw.textContent=lt?' '+lt:'';
+  var fvn=document.getElementById('fv-note');if(fvn)fvn.textContent=FS.coverNote(cur);
+  var rows=FS.rows(cur,today);
   var prods=analyze(rows);STATE.products=prods;
   var nS=cheapest(prods,'N',straightN);STATE.nCost=nS?nS.cost:null;STATE.nPrice=nS?nS.product.price:null;STATE.nName=nS?nS.name:'urea';STATE.nAsOf=nS?nS.product.as_of||null:null;STATE.nSrc=nS?nS.product.srcLabel||null:null;
   renderVerdict(prods);renderTable(rows,prods);initCalc();renderAfford();

@@ -55,8 +55,12 @@
   function qc(c) { var q = Math.round(Math.abs(c) * 4) / 4, w = Math.floor(q), f = Math.round((q - w) * 100); return (w || !f ? String(w) : '') + FR[f]; }
   function stName(st) { return NM[st] || st; }
   function names(bs) { NM = {}; var s = bs && bs.states; for (var k in s) if (s[k] && s[k].name) NM[k] = s[k].name; }
-  function coops(doc, places, loc) {
-    var names = {}, out = [];
+  /* Dec 6, 2026: one age rule. A row over the file's stale_days (60) on the reader's day (Central) is not current,
+     even when the file, read on the last weekday, still marks it current (components/fert-pick.js counts the same way). */
+  function ctDay(now) { var t = new Date(now == null ? Date.now() : now); try { return t.toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); } catch (e) { return t.toISOString().slice(0, 10); } }
+  function dayN(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; }
+  function coops(doc, places, loc, now) {
+    var names = {}, out = [], t0 = dayN(ctDay(now)), stale = (doc && doc.stale_days) || 60;
     ((doc && doc.summary) || []).forEach(function (s) { if (s && s.key) names[s.key] = s.name; });
     var pl = (places && places.coops) || {};
     ((doc && doc.coops) || []).forEach(function (c) {
@@ -64,6 +68,7 @@
       var seen = {}, rows = [];
       (c.rows || []).forEach(function (r) {
         if (!r || !names[r.product] || seen[r.product] || r.stale || (r.flags && r.flags.length) || !good(r.cash) || !isDay(r.date)) return;
+        if (t0 != null && t0 - dayN(r.date) > stale) return;
         seen[r.product] = 1;
         rows.push({ key: r.product, name: names[r.product], cash: r.cash, date: r.date });
       });
@@ -143,7 +148,7 @@
   }
   function buildFert(o) {
     names(o.basis);
-    var loc = o.loc, now = o.now || Date.now(), list = coops(o.coops, o.places, loc), out = coopLines(list, loc), src = [];
+    var loc = o.loc, now = o.now || Date.now(), list = coops(o.coops, o.places, loc, now), out = coopLines(list, loc), src = [];
     var sc = stateCorn(o.basis, o.prices, loc.state, now), n = cheapN(o.list);
     if (sc && n) {
       var r = n.lb / sc.cash, rf = n.lb / (sc.close / 100);
@@ -166,7 +171,7 @@
       out.push('<b>A dry ton of stalks is about ' + (v.pk / sc.cash).toFixed(1) + ' bushels of your corn.</b> Putting its P and K back costs ' + usd2(v.pk) + ' at the co-op prices this page uses; ' + cornWords(sc) + ' is about ' + usd2(sc.cash) + ' cash.');
       src.push('Basis: ' + medOf(sc.n, sc.companies).replace(/^median of \d+ /, '$&AGSIST network ') + ' in ' + esc(sc.name) + ', bids as of ' + ct(sc.asOf) + '.');
     }
-    var list = coops(o.coops, o.places, loc).filter(function (c) { return rowOf(c, 'potash'); });
+    var list = coops(o.coops, o.places, loc, now).filter(function (c) { return rowOf(c, 'potash'); });
     var inSt = list.filter(function (c) { return c.state === loc.state; }), c = inSt[0] || list[0];
     if (c && stover && (c.state === loc.state || (c.mi != null && c.mi <= FAR_MI))) {
       var k = rowOf(c, 'potash'), kLb = k.cash / 1200, ph = rowOf(c, 'map') || rowOf(c, 'dap'), u = rowOf(c, 'urea'), pLb = null;
