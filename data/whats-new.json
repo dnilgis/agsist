@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-06-answers-first",
+   "date": "2026-12-06",
+   "title": "Answers come first",
+   "line": "Custom rates, the USDA calendar and the grain bin calculator open on the number. The morning email is AGSIST Daily everywhere.",
+   "link": "/custom-rates"
+  },
+  {
    "id": "2026-12-06-arc-copy",
    "date": "2026-12-06",
    "title": "Shorter ARC or PLC answers",
