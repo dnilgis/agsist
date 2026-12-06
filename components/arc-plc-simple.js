@@ -141,8 +141,10 @@
       big = ly[0]; tw = ly[1];
       /* under 60% with one call across the range (ly[1] is a call): that call is not the same at the PLC yield itself (mm_why held) */
       var held = lo && ly[1] !== 'mismatch';
-      g = !ly[3] ? ly[2] : sameW === 'mismatch' ? ly[2] + ' The county average PLC yield is ' + (lo ? 'under 60% of' : 'above') + ' this ' + ly[3] + ' benchmark' +
-        (held ? ', and the call there is not the same' : '') + ', so there is no one typical farm here.' :
+      /* Dec 6, 2026: "No typical-farm answer" (Nov 10 wording) leads the reason, as mm_why in the build; a one-program
+         answer whose PLC yield line covers every PLC yield has no benchmark (ly[3] ''), so the card prints that line alone */
+      g = !ly[3] ? ly[2] : sameW === 'mismatch' ? ly[2] + ' No typical-farm answer: the county average PLC yield is ' + (lo ? 'under 60% of' : 'above') + ' this ' + ly[3] + ' benchmark' +
+        (held ? ', and the call there is not the same' : '') + '.' :
         (lo ? 'A PLC yield that low is under 60% of the ' : 'A PLC yield that high is above the ') + ly[3] + ' benchmark' + (held ? ', and the call there is not the same' : '') + '. ' + ly[2];
     }
     var oth = '';
@@ -530,7 +532,8 @@
     if (out.length === 1) {
       /* the hub: its deadline line and the national answer */
       out[0] = 'ARC or PLC for 2026, by county';
-      [].forEach.call(d.querySelectorAll('.ap-first, #quick-answer .ap-lead'), function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
+      /* Dec 6, 2026: the box is one line per crop; each goes in as its own line, the "pick your county above" line left out */
+      [].forEach.call(d.querySelectorAll('.ap-first, #quick-answer .ap-lead p:not(.ap-lead-go)'), function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
     }
     return out;
   }
