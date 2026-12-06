@@ -122,6 +122,7 @@
     html:not(.rp-tool-first):not(.rp-from-link) .rp-prices{order:-4}
     html:not(.rp-tool-first):not(.rp-from-link) .rp-xmas-short{order:-3;display:block;margin:.1rem 0 0;min-height:1.45em}
     html:not(.rp-tool-first):not(.rp-from-link) .rp-start{order:-2;margin:.6rem 0 0}
+    html:not(.rp-tool-first):not(.rp-from-link) .rp-trust{order:-1}
     html:not(.rp-tool-first):not(.rp-from-link) .rp-kick{margin-top:1.3rem}
     html:not(.rp-tool-first):not(.rp-from-link) .rp-xmas-top{margin:.1rem 0 .7rem}
   }
@@ -493,6 +494,8 @@
   .rp-gift-line{margin:.6rem 0 .2rem}
   /* phone: start from the first screen (2026-10-17, panels: the town box sat below the fold) */
   .rp-start{margin:.9rem 0 0}
+  /* the trust line under the order box (Sig, Dec 6, 2026): plain text in the page, so its room is there from the first paint */
+  .rp-trust{margin:.5rem 0 0;font-size:var(--fs-sm);line-height:1.45;color:var(--text-dim)}
   .rp-start-note{display:none;margin:.45rem 0 0;font-size:var(--fs-sm);color:var(--text-dim)}
   @media (max-width:899px){.rp-start{margin:.7rem 0 0}.rp-start .btn{width:100%}.rp-start-note{display:block}}
   /* phone (Dec 1, 2026, funnel audit): the layers and the words fold behind one control, so the path reads town, draw,
@@ -922,6 +925,7 @@
       <p class="rp-xmas-top" id="rp-xmas-early" data-pc="2026-12-10" data-fc="2026-12-09" hidden></p>
       <p class="rp-xmas-alt" id="rp-xmas-alt" hidden><button type="button" class="rp-linkbtn" id="rp-xmas-last">Make it last year, by Christmas</button></p>
       <p class="rp-start"><a class="btn btn-primary" id="rp-start" href="#rp-place">Make yours, free</a><span class="rp-start-note">Buying it for someone? You only need their town.</span></p>
+      <p class="rp-trust" id="rp-trust">Made by hand in Chetek, Wisconsin. Proof by email first; full refund any time before I print.</p>
       <script>/* The Christmas line, written before the first paint (Nov 24, 2026). rain-print.js writes it (#rp-xmas-top) once
         the price file is in, and it pushed the page down 43 px at 1280 and 92 px at 390 when it came (0.017 and 0.046 of
         layout shift; 0.038 and 0.064 after the cutoffs, when the one tap under it and the change from the frame to the
