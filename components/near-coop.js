@@ -56,7 +56,7 @@
   function stName(st) { return NM[st] || st; }
   function names(bs) { NM = {}; var s = bs && bs.states; for (var k in s) if (s[k] && s[k].name) NM[k] = s[k].name; }
   function coops(doc, places, loc, now) {
-    var names = {}, out = [], t0 = now && Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' })), st = DAY * ((doc && doc.stale_days) || 60);
+    var names = {}, out = [], t0 = now && Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }));
     ((doc && doc.summary) || []).forEach(function (s) { if (s && s.key) names[s.key] = s.name; });
     var pl = (places && places.coops) || {};
     ((doc && doc.coops) || []).forEach(function (c) {
@@ -64,7 +64,7 @@
       var seen = {}, rows = [];
       (c.rows || []).forEach(function (r) {
         if (!r || !names[r.product] || seen[r.product] || r.stale || (r.flags && r.flags.length) || !good(r.cash) || !isDay(r.date)) return;
-        if (t0 - Date.parse(r.date) > st) return;
+        if (t0 - Date.parse(r.date) > 60 * DAY) return;
         seen[r.product] = 1;
         rows.push({ key: r.product, name: names[r.product], cash: r.cash, date: r.date });
       });
@@ -154,7 +154,7 @@
     }
     if (list.length) src.unshift('Co-op prices as each co-op posted them. Call to confirm.');
     src.push(milesNote(list));
-    if (!out.length) out.push('No co-op prices or state basis to show for your area right now.');
+    if (!out.length) out.push('<span class="nc-e">No co-op prices or state basis to show for your area right now.</span>');
     return head(loc) + out.map(function (s) { return '<p>' + s + '</p>'; }).join('') + links(loc, sc) + srcLine(src.filter(Boolean));
   }
   function buildNR(o) {

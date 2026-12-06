@@ -134,25 +134,30 @@
     if (!rep || !isDate(rep.published) || !Array.isArray(rep.products) || !pick) return [];
     var a = days(rep.published, isDate(today) ? today : rep.published);
     if (a == null || a < 0 || a > STALE_DAYS) return [];
-    var where = rep.region + (pick.own || !ALL[pick.st] ? '' : ', the nearest USDA report to ' + ALL[pick.st]);
+    var where = rep.region + (pick.own || !ALL[pick.st] ? '' : ' (nearest report to ' + ALL[pick.st] + ')');
     var label = 'USDA dealer survey, ' + where + ', ' + shortDate(rep.published, true), out = [];
     ORDER.forEach(function (o) {
       if ((keys || []).indexOf(o[0]) < 0) return;
       var p = rep.products.filter(function (x) { return x && (x.key === o[0] || (o[0] === 'thiosul' && x.key === 'ats')) && good(x.avg); })[0];
       if (p) out.push({ key: o[0], name: o[1], symbol: SYM[o[0]], price: p.avg, as_of: rep.published, oldest: rep.published, src: 'usda',
-        region: rep.region, srcLabel: label });
+        region: rep.region, where: where, srcLabel: label });
     });
     return out;
   }
-  /* The box above the co-op cards: "USDA dealer survey, Iowa, Nov 27, 2026: Anhydrous $941.75 a ton, MAP $984 a ton."
-     and one short line under it. partial: some co-op prices are still current. '' with no row. */
+  /* The box above the co-op cards (Sig's review, Dec 6, 2026): two short heading lines, "USDA dealer survey, Nov 27" and the
+     region ("Oklahoma (nearest report to Kansas)"), then one product a line in this order, whole dollars a ton, at most these
+     six, then one short line. No link to the report (no links to data sources). partial: some co-op prices are current.
+     '' when none of the six has a row (the other products still reach the calculators, labelled). */
+  var BOX = [['anhydrous', 'Anhydrous'], ['urea', 'Urea'], ['uan32', 'UAN 32%'], ['map', 'MAP'], ['dap', 'DAP'], ['potash', 'Potash']];
   function usdaLead(us, partial) {
-    if (!us || !us.length) return '';
-    function px(v) { return '$' + (v % 1 ? v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : v.toLocaleString('en-US')); }
-    var list = us.map(function (r, i) { var n = SHORT[r.key] || r.name; return (i ? n : n.charAt(0).toUpperCase() + n.slice(1)) + ' ' + px(r.price) + ' a ton'; });
-    return '<p class="fl-h"><b>' + esc(us[0].srcLabel) + ':</b> ' + esc(list.join(', ')) + '.</p>' +
-      '<p class="fl-s">No co-op has posted a price' + (partial ? ' for ' + (us.length === 1 ? 'it' : 'these') : '') + ' in the last ' + STALE_DAYS +
-      ' days. <a href="#usda-check">The whole report</a></p>';
+    var by = {}, li = [];
+    (us || []).forEach(function (r) { by[r.key] = r; });
+    BOX.forEach(function (b) { var r = by[b[0]]; if (r) li.push('<li>' + esc(b[1]) + ' <b>$' + Math.round(r.price).toLocaleString('en-US') + '</b> a ton</li>'); });
+    if (!li.length) return '';
+    var r0 = us[0];
+    return '<p class="fl-h">USDA dealer survey, ' + esc(shortDate(r0.as_of)) + '<br>' + esc(r0.where || r0.region || '') + '</p>' +
+      '<ul class="fl-l">' + li.join('') + '</ul>' +
+      '<p class="fl-s">No co-op has posted a price' + (partial ? ' for ' + (li.length === 1 ? 'it' : 'these') : '') + ' in the last ' + STALE_DAYS + ' days.</p>';
   }
 
   /* The whole lead for a page: coopRows are the current co-op rows (rows() output); idx the report index; rep the report
