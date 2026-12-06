@@ -119,13 +119,18 @@
   }
 
 
-  /* The glance's lead words (Dec 6 audit: "Cattle prices today:" headed a South Dakota report 13 days old): "today"
-   * only when its newest report is 3 days old or less. Pure. */
-  var TODAY_DAYS = 3;
-  function glanceHead(g, todayIso) {
-    var newest = (g || []).map(function (x) { return x.date; }).sort().pop();
-    var age = newest ? daysBetween(newest, todayIso) : Infinity;
-    return age >= 0 && age <= TODAY_DAYS ? 'Cattle prices today:' : 'Latest cattle prices:';
+  var ST = { AL: 'Alabama', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois',
+    IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota',
+    NE: 'Nebraska', NM: 'New Mexico', OK: 'Oklahoma', OR: 'Oregon', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
+    UT: 'Utah', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming' };
+  /* One glance line (Dec 6: no "today" in the box; a report more than AGE_DAYS old carries its age, e.g. "South
+   * Dakota, report of Nov 23 (13 days old, 31,118 head)"). Pure. */
+  var AGE_DAYS = 7;
+  function glanceItem(x, todayIso) {
+    var age = daysBetween(x.date, todayIso);
+    return '<li><b>' + esc(ST[x.state] || x.state) + '</b>, report of ' + esc(niceDate(x.date).replace(/, \d{4}$/, '')) + ' (' +
+      (age > AGE_DAYS ? age + ' days old, ' : '') + x.receipts.toLocaleString('en-US') + ' head): ' +
+      x.cells.map(function (c) { return c.cls + '-' + (c.cls + 99) + ' lb <b>$' + c.cwt.toFixed(2) + '</b>'; }).join(' &middot; ') + '</li>';
   }
 
   /* A place saved anywhere on the site (saved-place.js) when this page has none of its own (Oct 19 rule: "a saved
@@ -177,7 +182,7 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { glanceHead: glanceHead, sitePlace: sitePlace, TODAY_DAYS: TODAY_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
@@ -256,21 +261,14 @@
     return h + '</section>';
   }
 
-  var ST = { AL: 'Alabama', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois',
-    IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota',
-    NE: 'Nebraska', NM: 'New Mexico', OK: 'Oklahoma', OR: 'Oregon', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
-    UT: 'Utah', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming' };
   function renderGlance(states) {
     var el = $('sb-glance');
     if (!el) return;
     var g = S.here || S.state ? [] : glance(states, S.sex + '|' + S.grade, today());
     if (!g.length) { el.hidden = true; el.innerHTML = ''; return; } /* no fresh report: its held room goes (sb-gwait comes off in init) */
-    var who = 'Medium and Large ' + S.grade + ' ' + (S.sex === 'steers' ? 'steers' : 'heifers');
-    el.innerHTML = '<p class="sb-gh"><b>' + glanceHead(g, today()) + '</b> biggest USDA state auction reports, ' + esc(who) + ', $/cwt</p><ul>' +
-      g.map(function (x) {
-        return '<li><b>' + esc(ST[x.state] || x.state) + '</b>, report of ' + esc(niceDate(x.date).replace(/, \d{4}$/, '')) + ' (' + x.receipts.toLocaleString('en-US') + ' head): ' +
-          x.cells.map(function (c) { return c.cls + '-' + (c.cls + 99) + ' lb <b>$' + c.cwt.toFixed(2) + '</b>'; }).join(' &middot; ') + '</li>';
-      }).join('') + '</ul>';
+    var who = 'Medium and Large ' + S.grade + ' ' + (S.sex === 'steers' ? 'steers' : 'heifers'), t = today();
+    el.innerHTML = '<p class="sb-gh"><b>Latest state auction reports</b>, ' + esc(who) + ', $/cwt</p><ul>' +
+      g.map(function (x) { return glanceItem(x, t); }).join('') + '</ul>';
     el.hidden = false;
   }
 
