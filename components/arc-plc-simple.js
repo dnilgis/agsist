@@ -201,7 +201,22 @@
     });
     return out;
   }
-  w.AgArcPay = { figure: figure, money: money, note: note, rnd2: rnd2, sheet: sheet };
+  /* Dec 6, 2026: an irrigated option rides compact (calc_pack in the build): "b" names its crop, whose PLC side
+     (PLC yield, unit, 2025 PLC rate, 2026 PLC per unit, 2025 reason) it shares unless it carries its own (null: none);
+     its inputs line is the crop's with its own 2025 ARC-CO rate. -> the whole record, as calc_unpack gives it. */
+  var SHARED = ['u', 'py', 'r25', 'w25', 'f26'], IRE = /^2025 ARC-CO county rate \$[\d,.]+ an acre/;
+  function rec(X, k) {
+    var y = X && X[k];
+    if (!y || !y.b || !X[y.b]) return y;
+    var o = X[y.b], x = {}, j;
+    for (j in y) if (j !== 'b') x[j] = y[j];
+    SHARED.forEach(function (n) { if (!(n in y) && n in o) x[n] = o[n]; });
+    if (!('i' in y) && y.r25a != null && o.i && IRE.test(o.i)) x.i = o.i.replace(IRE, function () { return '2025 ARC-CO county rate ' + money(y.r25a) + ' an acre'; });
+    if (x.w25 === null) delete x.w25;
+    x.d = 'irr';
+    return x;
+  }
+  w.AgArcPay = { figure: figure, money: money, note: note, rnd2: rnd2, sheet: sheet, rec: rec };
 
   if (!d || !d.querySelector) return;
 
@@ -439,7 +454,7 @@
     var sel = q('k'), bIn = q('b'), yIn = q('y');
     function num(el) { var v = parseFloat(String(el.value).replace(/,/g, '')); return isFinite(v) && v >= 0 ? v : null; }
     function show() {
-      var x = X[sel.value];
+      var x = rec(X, sel.value);
       if (!x) return;
       var b = num(bIn), py = num(yIn);
       if (b == null || py == null) { q('note').textContent = 'Type base acres and a PLC yield, as numbers.'; return; }
@@ -472,7 +487,7 @@
     if (pr) pr.addEventListener('click', function () { show(); w.print(); });
     show();
     sel.addEventListener('change', function () {
-      var x = X[sel.value];
+      var x = rec(X, sel.value);
       if (!x) return;
       yIn.value = x.py;
       q('u').textContent = x.u === 'lb' ? 'lb' : 'bu';
