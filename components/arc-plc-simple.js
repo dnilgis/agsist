@@ -141,7 +141,8 @@
       big = ly[0]; tw = ly[1];
       /* under 60% with one call across the range (ly[1] is a call): that call is not the same at the PLC yield itself (mm_why held) */
       var held = lo && ly[1] !== 'mismatch';
-      /* Dec 6, 2026: Sig's words lead the reason ("No typical-farm answer", Nov 10), as mm_why in the build */
+      /* Dec 6, 2026: Sig's words lead the reason ("No typical-farm answer", Nov 10), as mm_why in the build; a one-program
+         answer whose PLC yield line covers every PLC yield has no benchmark (ly[3] ''), so the card prints that line alone */
       g = !ly[3] ? ly[2] : sameW === 'mismatch' ? ly[2] + ' No typical-farm answer: the county average PLC yield is ' + (lo ? 'under 60% of' : 'above') + ' this ' + ly[3] + ' benchmark' +
         (held ? ', and the call there is not the same' : '') + '.' :
         (lo ? 'A PLC yield that low is under 60% of the ' : 'A PLC yield that high is above the ') + ly[3] + ' benchmark' + (held ? ', and the call there is not the same' : '') + '. ' + ly[2];
