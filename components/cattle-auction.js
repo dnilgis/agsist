@@ -305,6 +305,7 @@
       $('sb-head').textContent = 'Enter a ZIP or pick a state';
     }
     out.innerHTML = h;
+    unhold();
     S.shown = shown.length ? shown : states.slice().sort(function (a, b) { return (b.sales[0].receipts || 0) - (a.sales[0].receipts || 0); });
     renderVog();
     var latest = barns.concat(states).map(function (b) { return b.sales[0].date; }).sort().pop();
@@ -363,7 +364,7 @@
       throw new Error('not in table');
       }); });
     }, Promise.reject()).then(function (p) { if (my !== S.seq) return; S.here = p; S.label = 'ZIP ' + z; status(''); render(); })
-      .catch(function () { if (my === S.seq) status('Could not find ZIP ' + z + '. Check it and try again.', true); });
+      .catch(function () { if (my === S.seq) { unhold(); status('Could not find ZIP ' + z + '. Check it and try again.', true); } });
   }
   function seg(attr, set) {
     var bs = document.querySelectorAll('[' + attr + ']');
@@ -419,10 +420,14 @@
   /* the page holds the controls and the glance from the first paint (sb-wait, sb-gwait in the page); once the file has
      loaded or failed they take their real state. Without a file: no heading, the failure box ("Prices did not load"),
      and the glance baked into the page (bake_seo.py auction-glance), the only prices there are */
+  /* a saved place: the page held a screen of room for the barn list (sb-zhold) so the cards land without moving what
+     is on screen; it goes once they are drawn or the lookup fails */
+  function unhold() { var a = document.querySelector('.sb-zhold'); if (a) a.classList.remove('sb-zhold'); }
   function unwait() {
     var a = document.querySelector('.sb-wait');
     if (!a) return;
     if (!S.data) {
+      unhold();
       $('sb-head').textContent = '';
       $('sb-empty').hidden = false;
       var g = $('sb-glance');
