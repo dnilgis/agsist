@@ -23,6 +23,13 @@
    "link": "/cattle-auction-prices"
   },
   {
+   "id": "2026-12-06-fert-usda-lead",
+   "date": "2026-12-06",
+   "title": "Fertilizer prices count from your day",
+   "line": "A co-op price older than 60 days no longer shows as current. When none is left for a product, the USDA dealer survey price for your state leads, labelled.",
+   "link": "/fertilizer"
+  },
+  {
    "id": "2026-12-06-home-wheat-rent",
    "date": "2026-12-06",
    "title": "KC wheat on the next contract, dated bid counts",
