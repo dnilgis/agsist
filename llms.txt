@@ -2,8 +2,8 @@
 
 > AGSIST (agsist.com) is a free, no-login farm market site for working US
 > producers: cash grain bids and basis near you, futures prices, USDA report
-> data, crop size, weather and field conditions, farm programs, and a daily
-> morning briefing. Built and maintained by one person: Sigurd Lindquist,
+> data, crop size, weather and field conditions, farm programs, and AGSIST
+> Daily, a morning email. Built and maintained by one person: Sigurd Lindquist,
 > Certified Crop Adviser (CCA), Chetek, Wisconsin, who also works at Farmers
 > First Agri Service.
 
@@ -137,7 +137,7 @@ Each figure below is read from the same file the site's pages read and carries t
 
 ## Every morning
 
-- [AGSIST Daily](https://agsist.com/daily): today's morning briefing; what just moved: dated market events the moment they are measurable (USDA surprises, positioning extremes, 52-week highs and lows); and every past briefing, by month with a search, each at /daily/YYYY-MM-DD
+- [AGSIST Daily](https://agsist.com/daily): today's issue; what just moved: dated market events the moment they are measurable (USDA surprises, positioning extremes, 52-week highs and lows); and every past briefing, by month with a search, each at /daily/YYYY-MM-DD
 - [AGSIST Homepage](https://agsist.com/): today's prices, the briefing, local bids, weather and the farm and trade odds board
 
 ## About this site
