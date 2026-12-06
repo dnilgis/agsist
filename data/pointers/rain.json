@@ -21,10 +21,6 @@
    "to": "/rain/arkansas",
    "since": "2026-10-14"
   },
-  "rain/arkansas/ouachita-county.html": {
-   "to": "/rain/arkansas",
-   "since": "2026-11-17"
-  },
   "rain/florida/okeechobee-county.html": {
    "to": "/rain/florida",
    "since": "2026-11-14"
@@ -36,6 +32,10 @@
   "rain/georgia/murray-county.html": {
    "to": "/rain/georgia",
    "since": "2026-10-14"
+  },
+  "rain/illinois/edwards-county.html": {
+   "to": "/rain/illinois",
+   "since": "2026-12-06"
   },
   "rain/indiana/orange-county.html": {
    "to": "/rain/indiana",
@@ -105,10 +105,6 @@
    "to": "/rain/missouri",
    "since": "2026-10-14"
   },
-  "rain/missouri/pemiscot-county.html": {
-   "to": "/rain/missouri",
-   "since": "2026-12-05"
-  },
   "rain/missouri/ripley-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
@@ -144,6 +140,10 @@
   "rain/south-dakota/aurora-county.html": {
    "to": "/rain/south-dakota",
    "since": "2026-11-24"
+  },
+  "rain/south-dakota/edmunds-county.html": {
+   "to": "/rain/south-dakota",
+   "since": "2026-12-06"
   },
   "rain/texas/concho-county.html": {
    "to": "/rain/texas",
