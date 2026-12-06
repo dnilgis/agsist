@@ -1179,7 +1179,7 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
   /* ───────────────────────────── where it runs ───────────────────────────── */
   var PLACES = {
     homepage: ['⌂', 'The homepage', 'A labeled sponsor strip with your logo, headline and link near the top of agsist.com, on desktop and phone, and the full ad inside the AGSIST Daily card when a reader opens it.'],
-    daily_page: ['≡', 'The daily briefing page', 'agsist.com/daily, the full morning briefing, under the day’s headline and summary.'],
+    daily_page: ['≡', 'The daily briefing page', 'agsist.com/daily, the full AGSIST Daily, under the day’s headline and summary.'],
     archive: ['▤', 'The permanent archive', 'Every issue that carries your ad keeps it on its own dated page, agsist.com/daily/YYYY-MM-DD, after the day is over.'],
     daily_email: ['✉', 'The subscriber email', 'In the HTML email and its plain-text part, sent to every subscriber before the market opens.'],
     geo_pages: ['◎', 'Pages about your states', 'Every agsist.com page about one of your states: county rain pages, PRF, ARC/PLC, Farmland Atlas, cash rent, yield, hail map and cash bid pages. Shown to every reader of those pages.'],
@@ -1567,7 +1567,7 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     /* KPIs */
     var fourth = a.email
       /* Only an ad that runs in the email is told it does (Root Lot's does not: Oct 28). */
-      ? kpi(num(a.email.subscribers), 'Morning email subscribers', ((d.placements || []).indexOf('daily_email') >= 0 ? 'the briefing your ad runs in' : 'the morning briefing') + ' &middot; ' + esc(fmt(a.email.asOf, true)))
+      ? kpi(num(a.email.subscribers), 'Morning email subscribers', ((d.placements || []).indexOf('daily_email') >= 0 ? 'the briefing your ad runs in' : 'AGSIST Daily') + ' &middot; ' + esc(fmt(a.email.asOf, true)))
       : kpi(num(rows.filter(function (r) { return r.users > 0; }).length), 'States with readers', rows.length === 51 ? 'all 50 and DC' : 'of 50 and DC');
     h += '<div class="cp-kpis">' +
       kpi(num(T.users), 'US readers', live ? 'server towns removed' : 'includes some server traffic') +
@@ -1947,6 +1947,6 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
 })();
 </script>
 <footer class="cp-bottom"><a href="/">agsist.com</a> &middot; <a href="mailto:sig@agsist.com">Contact</a> &middot; <a href="/privacy">Privacy</a></footer>
-<script src="/components/loader.js?v=33" defer></script>
+<script src="/components/loader.js?v=34" defer></script>
 </body>
 </html>

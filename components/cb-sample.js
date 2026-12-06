@@ -97,9 +97,10 @@
         '<button type="button" class="cb-kit-btn" id="cbs-save">Save the picture</button></div>' +
         '<span class="skb-st" id="cbs-save-st" role="status" aria-live="polite"></span></figure>';
     }
-    var line = '<p class="cbs-f">Estimates, not posted bids: ' + (on ? 'futures at ' + esc(on) + ' plus ' : '') + 'each state&rsquo;s median bid at the elevators AGSIST reads' +
+    /* the estimate is the futures settle plus each state's median basis; with no settle date it is the median bid itself */
+    var line = '<p class="cbs-f">Estimates, not posted bids: ' + (on ? 'futures at ' + esc(on) + ' plus each state&rsquo;s median basis' : 'each state&rsquo;s median bid') + ' at the elevators AGSIST reads' +
       (asOf ? ', ' + esc(asOf) : '') + '.</p>';
-    return '<h3 class="cbs-h">Median corn bid by state</h3>' + line + pic +
+    return '<h3 class="cbs-h">Corn bid by state, estimated</h3>' + line + pic +
       '<table class="cbs-t">' + (mine ? '<caption class="cbs-cap">Your state first, then the states with the most elevators</caption>' : '') + '<thead><tr><th scope="col">State</th><th scope="col">Corn</th><th scope="col">Soybeans</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
 
@@ -124,7 +125,7 @@
       try {
         var cv = doc.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
         x.fillStyle = '#0a0c0d'; x.fillRect(0, 0, W, H); x.fillStyle = '#d4a23f'; x.fillRect(0, 0, W, 10);
-        x.textBaseline = 'alphabetic'; x.fillStyle = '#d4a23f'; x.font = '800 44px sans-serif'; x.fillText('Corn, median ' + (map.metric === 'cash' ? 'bid' : 'basis') + ' by state', 40, 90);
+        x.textBaseline = 'alphabetic'; x.fillStyle = '#d4a23f'; x.font = '800 44px sans-serif'; x.fillText(map.metric === 'cash' ? 'Corn bid by state, estimated' : 'Corn, median basis by state', 40, 90);
         x.fillStyle = '#e9edeb'; x.font = '500 28px sans-serif'; x.fillText('Dollars per bushel' + (map.metric === 'cash' ? '' : ', cents under or over futures') + (asOf ? ', ' + asOf : ''), 40, 136);
         x.drawImage(img, 40, 170, 1000, MH);
         var y = 170 + MH + 50, w = 120;
@@ -132,7 +133,7 @@
         RAMP.forEach(function (f, i) { x.fillStyle = f; x.fillRect(190 + i * w, y, w, 34); });
         x.fillStyle = '#e9edeb'; x.fillText(fmtV(map.hi, map.metric), 190 + RAMP.length * w + 16, y + 24);
         x.fillStyle = 'rgba(233,237,235,.82)'; x.font = '500 24px sans-serif';
-        x.fillText('Estimates, not posted bids' + (on ? ': futures at ' + on + ' plus' : ':') + ' each state’s median bid at the elevators AGSIST reads.', 40, y + 96);
+        x.fillText('Estimates, not posted bids' + (on ? ': futures at ' + on + ' plus each state’s median basis' : ': each state’s median bid') + ' at the elevators AGSIST reads.', 40, y + 96);
         x.fillText('Source: AGSIST elevator bids and CME futures via Yahoo Finance. agsist.com/cash-bids', 40, y + 134);
         cv.toBlob(function (b) {
           if (!b) return done(false);
