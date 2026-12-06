@@ -1,10 +1,4 @@
-/* components/near-coop.js: "Your area" on /fertilizer and /nutrient-removal.
-   The page holds <aside class="nc" data-near-coop="fert|nr"> with a link to the
-   ZIP search, and loads this file only when a location is saved (agsist-wx-loc,
-   else agsist_zip). Reads that location, writes and sends nothing about the
-   reader (a ZIP with no point asks the bids site for its two-digit ZIP table,
-   as the cash bids search does). Public files, arithmetic here; a stale or
-   missing number stays missing. Tests: test/near-coop.test.mjs. */
+/* "Your area" on /fertilizer and /nutrient-removal for a saved place; sends nothing about the reader. test/near-coop.test.mjs */
 (function (root) {
   'use strict';
   function medOf(n,m){var s='median of '+n+' elevator'+(n===1?'':'s');return typeof m!=='number'?s:s+', '+m+' compan'+(m===1?'y':'ies');}
@@ -71,7 +65,7 @@
       if (!rows.length) return;
       var p = pl[c.id], mi = null;
       if (p && loc && loc.lat != null && good(Math.abs(p.lat)) && good(Math.abs(p.lng))) mi = miles(loc.lat, loc.lon, p.lat, p.lng);
-      out.push({ id: c.id, name: c.name, town: p ? p.town : (c.town || ''), state: c.state, url: /^https:\/\//.test(c.url || '') ? c.url : '', basis: c.cash_label || 'cash', rows: rows, mi: mi });
+      out.push({ id: c.id, name: c.name, town: p ? p.town : (c.town || ''), state: c.state, basis: c.cash_label || 'cash', rows: rows, mi: mi });
     });
     var st = loc && loc.state;
     out.sort(function (a, b) {
@@ -101,13 +95,18 @@
   function cornWords(sc) {
     return sc.label + ' corn ' + fut(sc.close) + ' (close ' + day(sc.closeDate) + ') ' + (sc.basis < 0 ? 'less' : 'plus') + ' the ' + esc(sc.name) + ' median basis of ' + qc(Math.abs(sc.basis * 100)) + '¢';
   }
+  /* rows 60 days old or less (oldest sheet) on the reader's day */
+  function aged(pl, now) {
+    var t0 = Date.parse(new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }));
+    return pl && pl.prices ? { prices: pl.prices.filter(function (r) { return r && isDay(r.as_of) && t0 - Date.parse(isDay(r.oldest) && r.oldest < r.as_of ? r.oldest : r.as_of) <= 60 * DAY; }) } : null;
+  }
   function cheapN(pl) {
     var best = null;
     ((pl && pl.prices) || []).forEach(function (r) {
       var m = r && /^(\d+(?:\.\d+)?)-0-0\b/.exec(r.symbol || '');
       if (!m || !good(r.price) || !(+m[1] > 0) || !isDay(r.as_of)) return;
       var lb = r.price / (20 * +m[1]);
-      if (!best || lb < best.lb) best = { name: r.name, price: r.price, lb: lb, region: r.region || '', label: r.short_label || r.src_label || day(r.as_of) };
+      if (!best || lb < best.lb) best = { key: r.key, name: r.name, price: r.price, lb: lb, src: r.src || '', label: r.srcLabel || r.src_label || r.short_label || day(r.as_of) };
     });
     return best;
   }
@@ -148,9 +147,9 @@
     var sc = stateCorn(o.basis, o.prices, loc.state, now), n = cheapN(o.list);
     if (sc && n) {
       var r = n.lb / sc.cash, rf = n.lb / (sc.close / 100);
-      out.push('<b>N:corn at ' + esc(sc.name) + ' basis: ' + r.toFixed(3) + '</b>. ' + esc(n.name) + (n.region ? ' (' + esc(n.region) + ' co-ops, middle)' : '') + ' at ' + usd(n.price) + ' a ton is ' + usd2(n.lb) + ' a lb of N. ' +
-        cornWords(sc) + ' is about ' + usd2(sc.cash) + ' cash. On futures alone the ratio is ' + rf.toFixed(3) + '; basis makes N ' + (r > rf ? 'dearer' : 'cheaper') + ' against your corn.');
-      src.push('N: ' + esc(n.label) + '. Basis: ' + medOf(sc.n, sc.companies).replace(/^median of \d+ /, '$&AGSIST network ') + ' in ' + esc(sc.name) + ', bids as of ' + ct(sc.asOf) + '.');
+      out.push('<b>N:corn at ' + esc(sc.name) + ' basis: ' + r.toFixed(3) + '</b>. ' + esc(n.name) + ' at ' + usd(n.price) + ' a ton (' + esc(n.label) + ') is ' + usd2(n.lb) + ' a lb of N. ' +
+        cornWords(sc) + ' is about ' + usd2(sc.cash) + ' cash, so basis makes N ' + (r > rf ? 'dearer' : 'cheaper') + ' against your corn than on futures alone.');
+      src.push('Basis: ' + medOf(sc.n, sc.companies).replace(/^median of \d+ /, '$&AGSIST network ') + ' in ' + esc(sc.name) + ', bids as of ' + ct(sc.asOf) + '.');
     }
     if (list.length) src.unshift('Co-op prices as each co-op posted them. Call to confirm.');
     src.push(milesNote(list));
@@ -185,7 +184,7 @@
   }
   function none() { return '<p class="nc-none"><a href="/cash-bids">See this for your area</a></p>'; }
 
-  var api = { zipState: zipState, readLoc: readLoc, miles: miles, coops: coops, stateCorn: stateCorn, cheapN: cheapN, buildFert: buildFert, buildNR: buildNR, none: none, basisWords: basisWords };
+  var api = { zipState: zipState, readLoc: readLoc, miles: miles, coops: coops, stateCorn: stateCorn, cheapN: cheapN, aged: aged, buildFert: buildFert, buildNR: buildNR, none: none, basisWords: basisWords };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AGSIST_NEAR_COOP = api;
 
@@ -202,7 +201,10 @@
   }
   function fill(el, loc) {
     var mode = el.getAttribute('data-near-coop');
-    Promise.all([get('/data/fertilizer-coops.json'), get('/data/fert-coop-places.json'), get('/data/basis-states.json'), get('/data/prices.json'), get('/data/fertilizer-prices.json'), point(loc)]).then(function (r) {
+    /* /fertilizer's own rows (FertSources.current): one price, one ratio */
+    var raw = function () { return get('/data/fertilizer-prices.json').then(function (p) { return aged(p, Date.now()); }); };
+    var list = Promise.resolve(root.AgFertChoice).then(function (c) { return c && c.rows ? { prices: c.rows } : raw(); }, raw);
+    Promise.all([get('/data/fertilizer-coops.json'), get('/data/fert-coop-places.json'), get('/data/basis-states.json'), get('/data/prices.json'), list, point(loc)]).then(function (r) {
       var o = { loc: r[5], coops: r[0], places: r[1], basis: r[2], prices: r[3], list: r[4], NR: root.NutrientRemoval };
       el.innerHTML = mode === 'nr' ? buildNR(o) : buildFert(o);
     });
