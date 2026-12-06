@@ -60,7 +60,7 @@
     .pl-v{display:block;font-size:.95rem;line-height:1.45;color:var(--text);margin-top:.2rem}
     .pl-up{color:var(--up,#3fa66b);font-weight:800}.pl-dn{color:var(--dn,#d9534f);font-weight:800}.pl-even{font-weight:800}
     .pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem .8rem;margin:0 0 .6rem}
-    .pl-f{display:flex;flex-direction:column;min-width:0}
+    .pl-f{display:flex;flex-direction:column;min-width:0}.pl-f>input{margin-top:auto}
     .pl-f.pl-wide{grid-column:1/-1}
     .pl-f label{font-size:.82rem;font-weight:700;color:var(--text);margin:0 0 .25rem}
     .pl-f label small{font-weight:400;color:var(--text-muted)}
@@ -124,11 +124,11 @@
       <div class="pl-ans" id="cc-ans" aria-live="polite"><span class="pl-be">Breakeven: -</span><span class="pl-v">Working it out.</span></div>
       <div class="pl-grid">
         <div class="pl-sec">Steer calves</div>
-        <div class="pl-f"><label for="cc-sn">Sold a cow <small>(head)</small></label><input id="cc-sn" type="number" inputmode="decimal" min="0" step="any" value="0.46"></div>
+        <div class="pl-f"><label for="cc-sn">Steer calves sold per cow <small>(head)</small></label><input id="cc-sn" type="number" inputmode="decimal" min="0" step="any" value="0.46"></div>
         <div class="pl-f"><label for="cc-sw">Weight <small>(lb)</small></label><input id="cc-sw" type="number" inputmode="decimal" min="0" step="any" value="550"></div>
         <div class="pl-f pl-wide"><label for="cc-sp">Steer calf price <small>($ a cwt)</small></label><input id="cc-sp" type="number" inputmode="decimal" min="0" step="any" placeholder="Type your price"><span class="pl-n" id="cc-sp-n" aria-live="polite"></span></div>
         <div class="pl-sec">Heifer calves</div>
-        <div class="pl-f"><label for="cc-hn">Sold a cow <small>(head)</small></label><input id="cc-hn" type="number" inputmode="decimal" min="0" step="any" value="0.26"></div>
+        <div class="pl-f"><label for="cc-hn">Heifer calves sold per cow <small>(head)</small></label><input id="cc-hn" type="number" inputmode="decimal" min="0" step="any" value="0.26"></div>
         <div class="pl-f"><label for="cc-hw">Weight <small>(lb)</small></label><input id="cc-hw" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
         <div class="pl-f pl-wide"><label for="cc-hp">Heifer calf price <small>($ a cwt)</small></label><input id="cc-hp" type="number" inputmode="decimal" min="0" step="any" placeholder="Type your price"><span class="pl-n" id="cc-hp-n" aria-live="polite"></span></div>
         <div class="pl-sec">Costs and cull income, a cow a year</div>
@@ -138,7 +138,7 @@
       </div>
       <div class="pl-rows" id="cc-rows" aria-live="polite"></div>
       <button type="button" class="pl-reset" data-reset="cow-calf">Back to the budget and this week’s prices</button>
-      <p class="pl-cite">Cost and herd figures: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (File B1-21, June 2026). Budget used: Beef Cow-Calf, one cow unit, hay and pasture, calves sold. Head sold a cow is after keeping replacement heifers (92% calf crop). Cash costs are feed, vet, machinery, marketing, interest and labor. Fixed costs are fences and equipment, interest on the herd and the bull.</p>
+      <p class="pl-cite">Cost and herd figures: Iowa State University Extension and Outreach, Livestock Enterprise Budgets for Iowa, 2026 (File B1-21, June 2026). Budget used: Beef Cow-Calf, one cow unit, hay and pasture, calves sold. Calves sold per cow are after keeping replacement heifers (92% calf crop). Cash costs are feed, vet, machinery, marketing, interest and labor. Fixed costs are fences and equipment, interest on the herd and the bull.</p>
     </section>
     <section class="pl-panel" id="stocker" role="tabpanel" aria-labelledby="tab-stocker" hidden>
       <h2>Stocker or backgrounder profit or loss, a head</h2>
