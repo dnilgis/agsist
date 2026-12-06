@@ -23,8 +23,9 @@
      "briefing_line_late": "..."         the /daily line in the late window (null = none)
      "cash_bids_line_late": "..."        the gift line in the late window, only on an element with data-late
                                          (/cash-bids); a plain gift line stays empty after promote_until
-     "last_day_line": "..."              the /daily line and the data-late line on print_christmas_cutoff's own day, when it
-                                         falls after framed_christmas_cutoff and the gift window is over (Dec 6, 2026)
+     "last_day_line": "..."              the /daily line on print_christmas_cutoff's own day, when it falls after
+                                         framed_christmas_cutoff and the gift window is over (Dec 6, 2026)
+     "cash_bids_line_last_day": "..."    the data-late line (/cash-bids) that day, short enough for its held box
      "gauge_hook": {line, link}          the rain gauge's one line and link label, used wherever
                                          the gauge is linked (2026-10-23); missing or bad = no gauge line
      "gauge_window": {from, until, rain_print_until}
@@ -99,7 +100,7 @@
   function lateText(cfg, key) { var t = cfg && cfg[key]; return typeof t === 'string' && t.trim() && !/[\u2013\u2014]/.test(t) ? t.trim() : ''; }
   // the late line for a placement ('briefing' or the plain gift line with data-late), or ''
   function lateLine(cfg, mode, today, late) {
-    if (lastDayOn(cfg, today)) return mode === 'briefing' || (mode === '' && late) ? lateText(cfg, 'last_day_line') : '';
+    if (lastDayOn(cfg, today)) return mode === 'briefing' ? lateText(cfg, 'last_day_line') : mode === '' && late ? lateText(cfg, 'cash_bids_line_last_day') : '';
     if (!lateOn(cfg, today)) return '';
     if (mode === 'briefing') return lateText(cfg, 'briefing_line_late');
     if (mode === '' && late) return lateText(cfg, 'cash_bids_line_late');
