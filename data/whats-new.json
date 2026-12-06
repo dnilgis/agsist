@@ -2,11 +2,25 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-06-arc-copy",
+   "date": "2026-12-06",
+   "title": "Shorter ARC or PLC answers",
+   "line": "County ARC/PLC cards give a one-program answer in one line, and Your check now reads in four short sentences.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-06-arc-irrigated",
    "date": "2026-12-06",
    "title": "ARC or PLC numbers for irrigated ground",
    "line": "County ARC/PLC pages with both practices now show the irrigated 2025 ARC-CO rate, and Your check has an irrigated crop option.",
    "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-06-cattle-fix",
+   "date": "2026-12-06",
+   "title": "Sale barn prices use your saved ZIP",
+   "line": "Sale barn prices open on your saved ZIP and list barns with a sale in the last two weeks first.",
+   "link": "/cattle-auction-prices"
   },
   {
    "id": "2026-12-06-home-wheat-rent",
