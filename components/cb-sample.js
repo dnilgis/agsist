@@ -100,7 +100,7 @@
     /* the estimate is the futures settle plus each state's median basis; with no settle date it is the median bid itself */
     var line = '<p class="cbs-f">Estimates, not posted bids: ' + (on ? 'futures at ' + esc(on) + ' plus each state&rsquo;s median basis' : 'each state&rsquo;s median bid') + ' at the elevators AGSIST reads' +
       (asOf ? ', ' + esc(asOf) : '') + '.</p>';
-    return '<h3 class="cbs-h">Median corn bid by state</h3>' + line + pic +
+    return '<h3 class="cbs-h">Corn bid by state, estimated</h3>' + line + pic +
       '<table class="cbs-t">' + (mine ? '<caption class="cbs-cap">Your state first, then the states with the most elevators</caption>' : '') + '<thead><tr><th scope="col">State</th><th scope="col">Corn</th><th scope="col">Soybeans</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
 
@@ -125,7 +125,7 @@
       try {
         var cv = doc.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
         x.fillStyle = '#0a0c0d'; x.fillRect(0, 0, W, H); x.fillStyle = '#d4a23f'; x.fillRect(0, 0, W, 10);
-        x.textBaseline = 'alphabetic'; x.fillStyle = '#d4a23f'; x.font = '800 44px sans-serif'; x.fillText('Corn, median ' + (map.metric === 'cash' ? 'bid' : 'basis') + ' by state', 40, 90);
+        x.textBaseline = 'alphabetic'; x.fillStyle = '#d4a23f'; x.font = '800 44px sans-serif'; x.fillText(map.metric === 'cash' ? 'Corn bid by state, estimated' : 'Corn, median basis by state', 40, 90);
         x.fillStyle = '#e9edeb'; x.font = '500 28px sans-serif'; x.fillText('Dollars per bushel' + (map.metric === 'cash' ? '' : ', cents under or over futures') + (asOf ? ', ' + asOf : ''), 40, 136);
         x.drawImage(img, 40, 170, 1000, MH);
         var y = 170 + MH + 50, w = 120;

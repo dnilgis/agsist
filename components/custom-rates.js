@@ -262,7 +262,7 @@
     if (!op) return;
     S.k = k;
     var me = stateVal(op), u = me ? me[1] : op.u, c = cells(op), st = sv(S.st);
-    $('cr-ak').innerHTML = esc(op.label) + ' <small>' + esc(unitLabel(u)) + '</small>';
+    $('cr-ak').textContent = op.label;   /* the unit is said once, beside the number under it */
     var links = ' <a href="#' + esc(k) + '" data-open="' + esc(k) + '">Every state</a> &middot; <a href="#how">How it is figured</a>';
     if (me) {
       var v = me[0], rw = rangeWords(v[1], v[2], u, S.b.states[st].spread), basis = basisOf(op, st, v[4]) ? ' (' + basisOf(op, st, v[4]) + ')' : '';

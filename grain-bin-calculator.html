@@ -222,12 +222,12 @@
 
           <label class="section-label" for="crop" style="display:block">Crop type</label>
           <select id="crop" class="crop-select" onchange="onCropChange();calc()">
-            <option value="corn">Corn (56 lb/bu, 15.5% std)</option>
-            <option value="soybeans">Soybeans (60 lb/bu, 13.0% std)</option>
-            <option value="wheat">Wheat (60 lb/bu, 13.5% std)</option>
-            <option value="barley">Barley (48 lb/bu, 14.5% std)</option>
-            <option value="oats">Oats (32 lb/bu, 14.0% std)</option>
-            <option value="sorghum">Sorghum (56 lb/bu, 14.0% std)</option>
+            <option value="corn">Corn, 56 lb, 15.5%</option>
+            <option value="soybeans">Soybeans, 60 lb, 13.0%</option>
+            <option value="wheat">Wheat, 60 lb, 13.5%</option>
+            <option value="barley">Barley, 48 lb, 14.5%</option>
+            <option value="oats">Oats, 32 lb, 14.0%</option>
+            <option value="sorghum">Sorghum, 56 lb, 14.0%</option>
           </select>
 
           <div class="section-label">Bin shape</div>
@@ -1036,7 +1036,7 @@
     var dry=$('rDryBu').textContent;
     var net=$('rNetVal').textContent;
     var shrink=$('rShrink').textContent;
-    var crop=$('crop').options[$('crop').selectedIndex].text.split(' ')[0];
+    var crop=$('crop').options[$('crop').selectedIndex].text.split(',')[0];   // "Corn, 56 lb, 15.5%": the crop name
     var err=$('calc-err').style.display!=='none'?$('calc-err').textContent:'';
     var line=err?'AGSIST Grain Bin | '+crop+' | '+err:'AGSIST Grain Bin | '+crop+' | '+bu+' bin bu | '+$('rMktBu').textContent+' market bu wet | '+dry+' dry bu | Shrink: '+shrink+(net!==NA?' | Net: '+net:'');
     if(navigator.clipboard){navigator.clipboard.writeText(line).then(function(){showCopied();});}
