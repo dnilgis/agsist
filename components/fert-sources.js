@@ -105,7 +105,7 @@
       (r.some(function (x) { return x.src === 'usda'; }) ? ' Each price names its source and date.' : ' Each price names its co-ops, region and date.');
   }
 
-  /* Dec 6, 2026 (Sig, yes): when no co-op price for a product is 60 days old or less, the USDA dealer survey price for
+  /* Dec 6, 2026: when no co-op price for a product is 60 days old or less, the USDA dealer survey price for
      the reader's state leads, in a labelled box, and the calculators may use it only with that label. These helpers
      only shape a report the page already read; they read no file. A state with no report of its own takes the nearest
      region USDA reports (the report index's own "nearest" table), named as such. */
@@ -144,7 +144,7 @@
     });
     return out;
   }
-  /* The box above the co-op cards (Sig's review, Dec 6, 2026): two short heading lines, "USDA dealer survey, Nov 27" and the
+  /* The box above the co-op cards (Dec 6, 2026): two short heading lines, "USDA dealer survey, Nov 27" and the
      region ("Oklahoma (nearest report to Kansas)"), then one product a line in this order, whole dollars a ton, at most these
      six, then one short line. No link to the report (no links to data sources). partial: some co-op prices are current.
      '' when none of the six has a row (the other products still reach the calculators, labelled). */

@@ -245,7 +245,8 @@ function applyTempGate(score,tempF){
 function scoreToLevel(s){if(s<30)return'low';if(s<55)return'moderate';if(s<75)return'high';return'extreme';}
 (function(){var up=document.getElementById('urea-price-line');function letGo(){if(up)up.classList.remove('up-wait');}
 /* Dec 6, 2026: the co-op price, else the USDA dealer survey price for the reader's state, labelled (components/fert-pick.js
-   load with usda). With neither, one plain line (no held gap under it, Dec 6 review). */
+   load with usda). The files answered with neither price: one plain line, no held gap under it. A failed read lets go
+   of the hold and shows nothing, as before. */
 function none(){if(!up)return;up.innerHTML='Urea: no current price; call your dealer. <a href="/fertilizer">All fertilizer prices</a>.';up.classList.add('up-none');up.hidden=false;}
 try{(window.AgFertPick?AgFertPick.load(undefined,{usda:true}):fetch('/data/fertilizer-prices.json').then(function(r){return r.ok?r.json():null;})).then(function(d){
   var el=up;if(!el){letGo();return;}
@@ -257,7 +258,7 @@ try{(window.AgFertPick?AgFertPick.load(undefined,{usda:true}):fetch('/data/ferti
   var perN=(u.price/(2000*nPct/100)).toFixed(2);
   var src=u.src_label||('co-op cash price, posted '+when);
   el.innerHTML='Looking for the price? Urea: <strong>$'+Math.round(u.price)+'/ton</strong>, '+src+'. $'+Math.round(u.price)+' / ('+'2,000 lb x '+nPct+'% N) = about $'+perN+' per lb N. Call to confirm. <a href="/fertilizer">All fertilizer prices</a>.';
-  el.hidden=false;}).catch(function(){none();letGo();});}catch(e){none();letGo();}})();
+  el.hidden=false;}).catch(letGo);}catch(e){letGo();}})();
 /* Cheapest N per lb, named from the posted co-op prices (data/fertilizer-prices.json), straight N
    products only (N-0-0: urea, anhydrous, UAN). Was a fixed line saying urea is lowest cost per lb N;
    at the site's own posted prices anhydrous is (accuracy pass, Oct 17). Nothing shown without prices. */

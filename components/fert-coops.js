@@ -255,7 +255,7 @@
 
   /* The line under the hero: which region each number is from, the newest
      posted date and the co-op count. */
-  /* Dec 6, 2026 (Sig: answers first, no walls of text): one short line. The region is in the lede and the
+  /* Dec 6, 2026 (answers first, no walls of text): one short line. The region is in the lede and the
      heading, so it is not said a third time here. With nothing current: empty(). */
   function bar(data, today) {
     var d = valid(data, today);
@@ -277,7 +277,7 @@
   }
   /* The file read, but no co-op price is current (Dec 6, 2026: the Kansas sheets of Oct 6 and Oct 12 pass 60 days).
      Said plainly, with the last posting date and the way to the labelled USDA cross-check on the page. When the page
-     draws the USDA lead box (Sig, Dec 6) it replaces this line with the last co-op date. '' for no file. */
+     draws the USDA lead box (Dec 6) it replaces this line with the last co-op date. '' for no file. */
   function empty(data, today) {
     if (!data || !Array.isArray(data.coops) || !Array.isArray(data.summary) || valid(data, today)) return '';
     var l = last(data);

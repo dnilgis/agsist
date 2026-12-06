@@ -142,7 +142,7 @@
     });
     return { updated: file && file.updated || null, state: null, prices: list, per_lb: perLb(list), source: 'co-op posted cash prices' };
   }
-  /* Dec 6, 2026 (Sig: USDA leads, labelled, where no co-op price is current). withUsda(doc, idx, rep, st, today): the doc with
+  /* Dec 6, 2026 (USDA leads, labelled, where no co-op price is current). withUsda(doc, idx, rep, st, today): the doc with
      a USDA dealer survey row added for each product that has no current co-op price, from the report for the reader's
      state (Iowa with no place saved, as on /fertilizer; a state USDA does not report takes the nearest region, named).
      Each row says where it is from: src 'usda', "USDA dealer survey, Iowa, Nov 27, 2026". None from a report over 60

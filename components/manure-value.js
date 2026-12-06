@@ -277,7 +277,7 @@
   /* the product N is priced at, in a sentence: 'urea', or 'anhydrous' when urea has no current price */
   function nWord(pr) { return pr && pr.src && pr.src.n && pr.src.n.key === 'anhydrous' ? 'anhydrous' : 'urea'; }
   /* whose prices, from the sources actually used: "Kansas co-op", "USDA dealer survey", or for a mix
-     "USDA dealer survey and Kansas co-op" (Dec 6 review: the lead must be true for any mix) */
+     "USDA dealer survey and Kansas co-op" (Dec 6, 2026: the lead must be true for any mix) */
   function whose(pr) {
     var us = false, co = [];
     ['n', 'p', 'k'].forEach(function (x) { var s = pr.src[x]; if (!s) return; if (s.src === 'usda') us = true; else if (co.indexOf(s.region || '') < 0) co.push(s.region || ''); });

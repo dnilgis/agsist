@@ -444,7 +444,7 @@
 
   <section class="usda-x" id="usda-check" aria-labelledby="usda-h">
     <h2 class="fert-related-title" id="usda-h">USDA dealer survey (cross-check, not our price)</h2>
-    <p class="usda-lede">The co-op prices above are this site&rsquo;s fertilizer price, and the calculators here use them. USDA also surveys dealers in some states. When no co-op has posted a product in the last 60 days, the survey price for your state leads at the top, labelled USDA, and the calculators use it with that label. It is never mixed into a co-op price.</p>
+    <p class="usda-lede">The co-op prices above are this site&rsquo;s fertilizer price, and the calculators here use them. USDA also surveys dealers in some states. When no co-op has posted a product in the last 60 days, your state&rsquo;s survey price leads at the top, labelled USDA. The calculators use it with that label. It is never mixed into a co-op price.</p>
     <nav class="usda-states" aria-label="USDA report by state">
       <a href="#usda-iowa" id="usda-iowa" data-st="IA">Iowa</a>
       <a href="#usda-illinois" id="usda-illinois" data-st="IL">Illinois</a>
@@ -733,7 +733,7 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
   if(!cur)throw new Error('no-prices');
   var lw=document.getElementById('fert-lede-when'),lt=ledeWhen(cur,today);if(lw)lw.textContent=lt?' '+lt:'';
   var coopRows=FS.rows(cur,today),have={};coopRows.forEach(function(r){have[r.key]=1;});
-  /* Dec 6, 2026 (Sig, yes): a product with no co-op price 60 days old or less takes the USDA dealer survey price for the
+  /* Dec 6, 2026: a product with no co-op price 60 days old or less takes the USDA dealer survey price for the
      reader's state (saved place, else Iowa, the survey box's own first state; a state USDA does not report takes the
      nearest region, named) in the labelled box above the cards. Every row from it carries "USDA dealer survey, ..." into
      the cost per pound, the N-to-corn ratio and the fertility bill. A fresh co-op price takes its product back. */
