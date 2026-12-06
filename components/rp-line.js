@@ -12,7 +12,7 @@
    data-place the place Rain Print draws; none = the reader's saved ZIP, if any
    data-ll    "lat,lon" the page's own center (the town pages), sent as ll= so /rain-print
               searches for stations there, as the county rain pages' links do
-   From data/rain-print.json, written into the tag by the builder (Dec 6, 2026, Sig: the
+   From data/rain-print.json, written into the tag by the builder (Dec 6, 2026: the
    town line offers last year's print for the town through the framed order-by date):
    data-price print12x18   data-framed framed12x18   data-framed-until framed_christmas_cutoff
    data-print-until print_christmas_cutoff   data-late-until late_until
