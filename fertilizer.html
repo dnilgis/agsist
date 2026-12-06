@@ -368,7 +368,7 @@
   <div class="fert-hero">
     <div class="fert-eyebrow page-kicker">Input costs &middot; Co-op posted prices, read each weekday</div>
     <h1 class="fert-page-title">Fertilizer Prices</h1>
-    <p class="fert-page-sub page-lede">Cash prices per ton that farm co-ops post.<span id="fert-lede-when"><!--BAKE:fert-lede--> Right now: Kansas co-ops, Oct 6 to Oct 12; USDA dealer survey, Iowa, Nov 27, for UAN 32%.<!--/BAKE--></span></p>
+    <p class="fert-page-sub page-lede">Cash prices per ton that farm co-ops post.<span id="fert-lede-when"><!--BAKE:fert-lede--> Right now: Kansas co-ops only, posted Oct 6 to Oct 12, 2026; none for UAN 32%.<!--/BAKE--></span></p>
     <p class="madeby" style="font-size:.8rem;color:var(--text-muted);margin:.3rem 0 .6rem">Data: each co-op&rsquo;s posted price, read each weekday. Not a quote: call before you buy.</p>
   </div>
 
@@ -709,21 +709,18 @@ function ledeWhen(doc,today,us){
   });
   function f(d,yr){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);return M[+m[2]-1]+' '+(+m[3])+(yr?', '+m[1]:'');}
   /* Dec 6, 2026 (seat C): us are the labelled USDA rows FertSources.current() chose for the products with no co-op price
-     60 days old or less. The lede names both sources from the same rows as the boxes, the larger side first, dates without
-     the year when both show: "Right now: USDA dealer survey, Iowa, Nov 27; one Kansas co-op, Oct 12, for MAP." */
+     60 days old or less. The lede counts from the same rows as the boxes and never names USDA (only the lead box does):
+     "Right now: one Kansas co-op price in the last 60 days, for MAP, posted Oct 12, 2026." With no co-op price, nothing. */
   var u=(us||[]).filter(function(r){return r&&r.src==='usda'&&validPrice(r.price)&&D.test(r.as_of||'');});
-  if(!ds.length&&!u.length)return '';
+  if(!ds.length)return '';
   function list(xs){return xs.length>2?xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]:xs.join(' and ');}
-  var up=u.length?'USDA dealer survey, '+(u[0].where||u[0].region||'')+', '+f(u[0].as_of,!ds.length):'';
-  if(!ds.length)return 'Right now: '+up+'.';
+  function names(xs){return xs.length>3?xs.length+' products':list(xs.map(function(r){return r.name;}));}
   var nc=(doc.prices||[]).filter(function(r){return r&&validPrice(r.price)&&D.test(r.as_of||'')&&(!D.test(t)||dn(t)-dn(D.test(r.oldest||'')&&r.oldest<r.as_of?r.oldest:r.as_of)<=60);});
   ds.sort();
-  var lo=ds[0],hi=ds[ds.length-1],rs=Object.keys(regs).sort(),yr=!u.length;
-  var when=lo===hi?f(hi,yr):f(lo,yr&&lo.slice(0,4)!==hi.slice(0,4))+' to '+f(hi,yr);
-  if(!u.length)return 'Right now: '+(rs.length?list(rs)+' co-ops only':'co-op prices')+', posted '+when+'.';
-  var cp=(rs.length?(nc.length===1&&nc[0].n===1?'one '+list(rs)+' co-op':list(rs)+' co-ops'):'co-op prices');
-  function names(xs){return xs.length>3?xs.length+' products':list(xs.map(function(r){return r.name;}));}
-  return u.length>nc.length?'Right now: '+up+'; '+cp+', '+when+', for '+names(nc)+'.':'Right now: '+cp+', '+when+'; '+up+', for '+names(u)+'.';
+  var lo=ds[0],hi=ds[ds.length-1],rs=Object.keys(regs).sort(),reg=rs.length?list(rs)+' ':'';
+  var when=lo===hi?f(hi,true):f(lo,lo.slice(0,4)!==hi.slice(0,4))+' to '+f(hi,true);
+  if(u.length>nc.length)return 'Right now: '+(nc.length===1?'one '+reg+'co-op price':reg+'co-op prices')+' in the last 60 days, for '+names(nc)+', posted '+when+'.';
+  return 'Right now: '+(rs.length?list(rs)+' co-ops only':'co-op prices')+', posted '+when+(u.length?'; none for '+names(u):'')+'.';
 }
 function getJ(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 /* The reader's USDA report is read alongside the co-op files, so every box below draws in one pass (no late shift). */

@@ -1,1 +1,1 @@
-Fertilizer: the Your area box prices nitrogen from the same row as the boxes above it, and the top line names the USDA dealer survey when it leads (fert-sources.js?v=8, near-coop.js?v=6)
+Fertilizer: the Your area box prices nitrogen from the same row as the boxes above it, and the top line says how few co-op prices still count (fert-sources.js?v=8, near-coop.js?v=6)
