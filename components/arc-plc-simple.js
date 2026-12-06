@@ -141,8 +141,9 @@
       big = ly[0]; tw = ly[1];
       /* under 60% with one call across the range (ly[1] is a call): that call is not the same at the PLC yield itself (mm_why held) */
       var held = lo && ly[1] !== 'mismatch';
-      g = !ly[3] ? ly[2] : sameW === 'mismatch' ? ly[2] + ' The county average PLC yield is ' + (lo ? 'under 60% of' : 'above') + ' this ' + ly[3] + ' benchmark' +
-        (held ? ', and the call there is not the same' : '') + ', so there is no one typical farm here.' :
+      /* Dec 6, 2026: Sig's words lead the reason ("No typical-farm answer", Nov 10), as mm_why in the build */
+      g = !ly[3] ? ly[2] : sameW === 'mismatch' ? ly[2] + ' No typical-farm answer: the county average PLC yield is ' + (lo ? 'under 60% of' : 'above') + ' this ' + ly[3] + ' benchmark' +
+        (held ? ', and the call there is not the same' : '') + '.' :
         (lo ? 'A PLC yield that low is under 60% of the ' : 'A PLC yield that high is above the ') + ly[3] + ' benchmark' + (held ? ', and the call there is not the same' : '') + '. ' + ly[2];
     }
     var oth = '';
