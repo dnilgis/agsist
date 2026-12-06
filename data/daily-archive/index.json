@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-06",
+      "date_display": "Sunday, December 6, 2026",
+      "headline": "WASDE comes Thursday after a lower Friday for grains",
+      "teaser": "Grains settled lower Friday; the WASDE is Thursday, and the ARC/PLC deadline moves too.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-12-06",
+      "market_closed": true
+    },
+    {
       "date": "2026-12-05",
       "date_display": "Saturday, December 5, 2026",
       "headline": "Funds buy soybeans a second week, now net long 146,347",
@@ -3042,5 +3053,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-05T12:11:20.071327+00:00"
+  "updated": "2026-12-06T12:11:38.011996+00:00"
 }

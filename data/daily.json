@@ -1,66 +1,76 @@
 {
-  "headline": "Funds buy soybeans a second week, now net long 146,347",
-  "lead": "Funds have bought soybeans two weeks running and now hold a 146,347 contract net long. They are buying while the price slips, so Friday's $12.58 close has their money behind it.",
-  "teaser": "Funds added to their soybean long again, while Friday's settles were mostly lower.",
+  "headline": "WASDE comes Thursday after a lower Friday for grains",
+  "lead": "January soybeans settled at $12.58 on Friday, down 4¢ from Thursday's $12.62 settle. The USDA WASDE lands Thursday at 11:00 a.m. CT, and the ARC/PLC signup closes Dec. 18. Both fall in the next 12 days.",
+  "teaser": "Grains settled lower Friday; the WASDE is Thursday, and the ARC/PLC deadline moves too.",
   "one_number": {
-    "value": "32,717",
-    "unit": "soybean contracts funds bought in two weeks",
-    "context": "Managed money added 18,657 contracts in the week to December 1, after buying in the week before. The data is from CFTC."
+    "value": "2.45",
+    "unit": "Nov '27 beans to Dec '27 corn ratio",
+    "context": "That is the ratio for the 2027 crop, built from next year's contracts. Ratio only; it is not a planting call."
   },
   "sections": [
     {
       "title": "Grains and oilseeds",
-      "body": "- March corn settled at $4.60¼ on Friday, down 4¾¢ from Thursday's $4.65 settle.\n- CFTC data show funds net short 85,425 corn contracts as of Tuesday, 12,588 more than the week before.",
+      "body": "- March wheat settled at $5.84½ on Friday, down 5¢ from Thursday's $5.89½ settle.\n- Soybean meal settled at $355.80 on Friday, down 0.6% from Thursday's $358.00 settle.\n- Thune said Thursday the farm bill could ride the year-end funding package.",
       "conviction_level": "low",
       "overnight_surprise": false
     },
     {
       "title": "Livestock and dairy",
-      "body": "- December live cattle settled at $218.55 on Friday, down 1.0% from Thursday's $220.80 settle. January feeder cattle settled at $323.90 on Friday, down 1.1% from Thursday's $327.575 settle.\n- Farmdoc projects tight cattle supplies and high feeding costs into 2027.",
+      "body": "- December lean hogs settled at $54.15 on Friday, up 2.2% from Thursday's $53.00 settle.\n- Drovers says tight cattle supplies keep beef prices high through 2027.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "USDA weighs $8B fuel relief for livestock and specialty crops",
-      "body": "Congress is also debating farm aid. Details on who qualifies and when are not set.",
+      "title": "USDA weighs $8 billion in harvest fuel relief",
+      "body": "The relief would go to livestock and specialty crop growers, while Congress debates farm aid.",
       "tag": "POLICY",
       "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbk1QclVBMXRZY3lqdXdmMkxEX1pmUUpOZTNRekM2Sy1yUmhteGJmeEtmSTdrRGxMTVU1RlVBbS10bGRZM01MbmNOT1dTSkVENjFOaVY0MC11ZjRGUmxiS3dKMzZMZUJwcWRlcktsRlczY1M2UzE5QW1UNWRMcmNfSHFDYmI5eW5yUTFOMVZFZjFjYkNnVWs2YmozTGxGTW1BazJqdno5eVQtV2VlbzNvMGtZTEJWNWk2SjBB?oc=5",
       "source": "AgWeb",
-      "news_id": "N4"
+      "news_id": "N7"
     },
     {
-      "title": "Dozens of farmers are suing fertilizer companies",
-      "body": "The suits bear on what growers pay for inputs.",
-      "tag": "MACRO",
-      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPN3htUWhOY2w5RmVtNW91LVZQMWkwNW0wNU9wcVBXbFVkdjZXeWFsVnVXZmtoeURpRU1sdnVhUVN4Um52Mjlwei1rX2ZwLUgtMGR3a19TZWpPczd1Uk5wOTVTX08wcVVLbmNzSy1LTF9wTEQ5N2JDTTZXelczcDB6S0lON2ViU2lIajFPenlRZWExekhsOVB0QnE2MEdpRzA?oc=5",
-      "source": "Successful Farming",
-      "news_id": "N14"
+      "title": "Farmdoc projects 2027 cattle finishing breakevens",
+      "body": "It covers cost of gain, the feeder-to-fed price ratio and projected feeding returns for next year.",
+      "tag": "LIVESTOCK",
+      "link": "https://farmdocdaily.illinois.edu/2026/12/projected-cattle-finishing-breakeven-prices-for-2027.html",
+      "source": "farmdocdaily.illinois.edu",
+      "news_id": "N9"
+    },
+    {
+      "title": "Farmer disputes the $99 million Deere repair settlement math",
+      "body": "A farmer is challenging how payouts in the right-to-repair settlement were calculated.",
+      "tag": "TECHNOLOGY",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTFp3ZG53QmQ2MGYxSU42N2czcXhvMDVuS29Bcl9CY1doWGM3b3Yxei1feVhidlZXbXNybXZaOEF2Q0VTWWp3UW9qRDBKeFJrbXIyR2lqUmM3Qzd4aXRUX3hZMmwxeGY4bk1mdWU2WmtkdFhLT3BTc3Q5SExFaGpKT2otcjhxcWN4akxvdnY1ZWVQM2ZiOEg5cHVja0dNbU5JdUpwQzNEazM4UQ?oc=5",
+      "source": "AgWeb",
+      "news_id": "N27"
     }
   ],
   "watch_list": [
     {
-      "time": "Friday, Dec 18",
-      "desc": "FSA 2026 ARC/PLC signup deadline."
+      "time": "Thursday, Dec 10, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
     }
   ],
-  "source_summary": "CME settles, CFTC Commitments of Traders, USDA AMS, farm news",
-  "date": "Saturday, December 5, 2026",
+  "source_summary": "CME settlements, USDA calendar, AGSIST news digest",
+  "date": "Sunday, December 6, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
     "overnight_surprises_count": 0,
-    "word_count": 185,
+    "word_count": 205,
     "news_coverage": {
-      "ok": 19,
+      "ok": 17,
       "total": 26,
-      "items": 114,
+      "items": 96,
       "dark": [
         "nass.usda.gov",
         "brownfieldagnews.com",
         "dairyherd.com",
         "porkbusiness.com",
+        "dtnpf.com",
+        "extension.iastate.edu",
         "extension.umn.edu",
         "extension.purdue.edu",
         "cpc.ncep.noaa.gov"
@@ -70,29 +80,26 @@
   "figures": {
     "made": {
       "lead": [
+        "$4.60¼",
+        "4¾¢",
+        "$4.65",
         "$12.58",
         "4¢",
         "$12.62"
       ],
       "sections": [
-        "$4.60¼",
-        "4¾¢",
-        "$4.65",
+        "$5.84½",
+        "5¢",
+        "$5.89½",
         "$355.80",
         "0.6%",
         "$358.00",
-        "$59.29",
-        "0.8%",
-        "$59.77",
-        "$218.55",
-        "1.0%",
-        "$220.80",
-        "$323.90",
-        "1.1%",
-        "$327.575",
         "$54.15",
         "2.2%",
-        "$53.00"
+        "$53.00",
+        "$218.55",
+        "1.0%",
+        "$220.80"
       ]
     },
     "board": {
@@ -334,9 +341,9 @@
         "name": "Iowa",
         "crop": "corn",
         "wow": 5.0,
-        "n": 127,
-        "moved": 102,
-        "companies": 53
+        "n": 138,
+        "moved": 113,
+        "companies": 54
       },
       {
         "st": "IN",
@@ -352,9 +359,9 @@
         "name": "Minnesota",
         "crop": "corn",
         "wow": 5.0,
-        "n": 94,
-        "moved": 85,
-        "companies": 41
+        "n": 99,
+        "moved": 89,
+        "companies": 43
       },
       {
         "st": "NE",
@@ -363,11 +370,11 @@
         "wow": 5.0,
         "n": 114,
         "moved": 94,
-        "companies": 27
+        "companies": 28
       }
     ],
     "why": "the same states within 5 cents of the last print",
-    "snapshot": "2026-12-05T11:06:27Z"
+    "snapshot": "2026-12-06T10:56:48Z"
   },
   "chart_series": {
     "corn": [
@@ -499,132 +506,34 @@
       ]
     }
   ],
-  "week_review": {
-    "title": "The week in review",
-    "head": "Friday vs last Friday",
-    "stamp": "settle each Friday",
-    "friday": "2026-12-04",
-    "prior": "2026-11-27",
-    "rows": [
+  "week_ahead": {
+    "title": "The week ahead",
+    "head": "Reports this week",
+    "monday": "2026-12-07",
+    "items": [
       {
-        "key": "beans-jan27",
-        "name": "Soybeans (Jan)",
-        "now": 1258.0,
-        "prev": 1266.25,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$12.58",
-        "change": "down 8 1/4 cents",
-        "pct": "−0.7%",
-        "line": "Soybeans (Jan) $12.58, down 8 1/4 cents (−0.7%)"
+        "date": "2026-12-10",
+        "day": "Thu Dec 10",
+        "text": "Export Sales, 7:30 AM CT"
       },
       {
-        "key": "cattle-dec26",
-        "name": "Live cattle (Dec)",
-        "now": 218.55,
-        "prev": 224.35,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$218.55",
-        "change": "down $5.80",
-        "pct": "−2.6%",
-        "line": "Live cattle (Dec) $218.55, down $5.80 (−2.6%)"
+        "date": "2026-12-10",
+        "day": "Thu Dec 10",
+        "text": "WASDE and Crop Production, 11:00 AM CT"
       },
       {
-        "key": "feeders-jan27",
-        "name": "Feeder cattle (Jan)",
-        "now": 323.9,
-        "prev": 331.2,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$323.90",
-        "change": "down $7.30",
-        "pct": "−2.2%",
-        "line": "Feeder cattle (Jan) $323.90, down $7.30 (−2.2%)"
-      },
-      {
-        "key": "hogs-dec26",
-        "name": "Lean hogs (Dec)",
-        "now": 54.15,
-        "prev": 50.975,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$54.15",
-        "change": "up $3.18",
-        "pct": "+6.2%",
-        "line": "Lean hogs (Dec) $54.15, up $3.18 (+6.2%)"
+        "date": "2026-12-11",
+        "day": "Fri Dec 11",
+        "text": "COT report, 2:30 PM CT"
       }
     ],
     "lines": [
-      "Soybeans (Jan) $12.58, down 8 1/4 cents (−0.7%)",
-      "Live cattle (Dec) $218.55, down $5.80 (−2.6%)",
-      "Feeder cattle (Jan) $323.90, down $7.30 (−2.2%)",
-      "Lean hogs (Dec) $54.15, up $3.18 (+6.2%)"
+      "Thu Dec 10: Export Sales, 7:30 AM CT",
+      "Thu Dec 10: WASDE and Crop Production, 11:00 AM CT",
+      "Fri Dec 11: COT report, 2:30 PM CT"
     ],
     "notes": [],
-    "source": "CME futures via Yahoo Finance, delayed",
-    "closes": {
-      "corn-mar27": {
-        "root": "corn",
-        "name": "Corn",
-        "contract": "Mar '27",
-        "date": "2026-12-04",
-        "px": 460.25,
-        "kind": "settle",
-        "wk52_hi": 564.0,
-        "wk52_lo": 441.0
-      },
-      "beans-jan27": {
-        "root": "beans",
-        "name": "Soybeans",
-        "contract": "Jan '27",
-        "date": "2026-12-04",
-        "px": 1258.0,
-        "kind": "settle",
-        "wk52_hi": 1350.25,
-        "wk52_lo": 1067.25
-      },
-      "wheat-mar27": {
-        "root": "wheat",
-        "name": "Chicago wheat",
-        "contract": "Mar '27",
-        "date": "2026-12-04",
-        "px": 584.5,
-        "kind": "settle",
-        "wk52_hi": 810.5,
-        "wk52_lo": 572.5
-      },
-      "cattle-dec26": {
-        "root": "cattle",
-        "name": "Live cattle",
-        "contract": "Dec '26",
-        "date": "2026-12-04",
-        "px": 218.55,
-        "kind": "settle",
-        "wk52_hi": 245.9,
-        "wk52_lo": 210.85
-      },
-      "feeders-jan27": {
-        "root": "feeders",
-        "name": "Feeder cattle",
-        "contract": "Jan '27",
-        "date": "2026-12-04",
-        "px": 323.9,
-        "kind": "settle",
-        "wk52_hi": 366.425,
-        "wk52_lo": 296.7
-      },
-      "hogs-dec26": {
-        "root": "hogs",
-        "name": "Lean hogs",
-        "contract": "Dec '26",
-        "date": "2026-12-04",
-        "px": 54.15,
-        "kind": "settle",
-        "wk52_hi": 85.275,
-        "wk52_lo": 49.825
-      }
-    }
+    "source": "USDA and CFTC release calendars"
   },
   "sponsor": {
     "active": false,
@@ -637,7 +546,7 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-05T12:11:15.906487+00:00",
+  "generated_at": "2026-12-06T12:11:37.999222+00:00",
   "generator_version": "5.5.0",
   "surprise_count": 0,
   "surprises": [],
@@ -646,121 +555,41 @@
   "market_status_reason": "weekend",
   "otp_week_ahead": false,
   "theme": {
-    "kind": "report_result",
-    "tier": 1,
-    "key": "COT beans",
-    "value": "146347",
-    "headline": "Funds bought soybeans for a second straight week",
-    "lead": [
-      "Money managers bought 18,657 contracts of soybeans in the week to Tuesday, Dec. 1, CFTC data show.",
-      "That leaves them 146,347 contracts net long.",
-      "Over two weeks they bought 32,717 contracts."
-    ],
-    "figure": "18,657",
-    "date": "2026-12-05",
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2026-12-06",
     "move_date": null,
-    "ledger": [
-      {
-        "id": "cot:beans:net",
-        "value": 146347,
-        "unit": "contracts",
-        "file": "cot-history.json",
-        "key": "beans.net",
-        "as_of": "2026-12-01",
-        "sample": "CFTC managed money",
-        "comparable": "cot:beans",
-        "subject": "soybeans",
-        "kind": "weekly"
-      },
-      {
-        "id": "cot:beans:chg",
-        "value": 18657,
-        "unit": "contracts",
-        "file": "cot-history.json",
-        "key": "beans.net change",
-        "as_of": "2026-12-01",
-        "sample": "CFTC managed money",
-        "comparable": "cot:beans",
-        "subject": "soybeans",
-        "kind": "weekly",
-        "change": 18657
-      },
-      {
-        "id": "cot:beans:total",
-        "value": 32717,
-        "unit": "contracts",
-        "file": "cot-history.json",
-        "key": "beans.net, 2 weeks",
-        "as_of": "2026-12-01",
-        "sample": "CFTC managed money",
-        "comparable": "cot:beans",
-        "subject": "soybeans",
-        "kind": "weekly",
-        "change": 32717
-      },
-      {
-        "id": "scope:cot:beans:streak",
-        "value": 2,
-        "unit": "weeks",
-        "file": "cot-history.json",
-        "key": "beans.net",
-        "as_of": "2026-12-01",
-        "sample": "CFTC managed money",
-        "comparable": "cot:beans",
-        "scope": "streak",
-        "subject": "soybeans",
-        "kind": "history"
-      }
-    ],
+    "ledger": [],
     "withheld": []
   },
   "critic_pass": {
     "version": "2.0",
-    "ran_at": "2026-12-05T12:11:20.038064+00:00",
+    "ran_at": "2026-12-06T12:11:42.835240+00:00",
     "threshold": 7,
     "final_scores": {
-      "rule_1_lead_so_what": 4,
+      "rule_1_lead_so_what": 3,
       "rule_2_conviction_earned": 8,
-      "rule_3_lede_no_deferral": 7,
-      "rule_4_watch_conditional": 9,
+      "rule_3_lede_no_deferral": 3,
+      "rule_4_watch_conditional": 7,
       "rule_5_so_what_synthesizes": 9,
       "rule_6_quiet_days_quiet": 9,
       "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 8,
-      "rule_9_voice": 4,
+      "rule_8_word_budget": 9,
+      "rule_9_voice": 5,
       "rule_10_forward_test": 3,
       "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 3,
-      "rule_13_level_coherence": 9,
-      "rule_14_one_number_coherence": 6,
+      "rule_12_one_fact_one_home": 6,
+      "rule_13_level_coherence": 7,
+      "rule_14_one_number_coherence": 8,
       "rule_15_markdown_not_html": 10,
       "rule_16_macro_anchoring": 10
     },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "lead",
-        "rule": "rule_1_lead_so_what",
-        "scores_before": {
-          "rule_1_lead_so_what": 4,
-          "rule_2_conviction_earned": 8,
-          "rule_3_lede_no_deferral": 7,
-          "rule_4_watch_conditional": 9,
-          "rule_5_so_what_synthesizes": 9,
-          "rule_6_quiet_days_quiet": 9,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 8,
-          "rule_9_voice": 4,
-          "rule_10_forward_test": 3,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 3,
-          "rule_13_level_coherence": 9,
-          "rule_14_one_number_coherence": 6,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 10
-        }
-      }
-    ],
+    "rewrites_applied": [],
     "consistency": [],
     "dry_run": false
   }

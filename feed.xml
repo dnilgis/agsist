@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 12:12:06 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 12:12:28 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>WASDE comes Thursday after a lower Friday for grains</title>
+      <link>https://agsist.com/daily/2026-12-06</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 12:11:37 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>January soybeans settled at $12.58 on Friday, down 4¢ from Thursday's $12.62 settle. The USDA WASDE lands Thursday at 11:00 a.m. CT, and the ARC/PLC signup closes Dec. 18. Both fall in the next 12 days.
+• Grains and oilseeds
+• Livestock and dairy
+Read more: https://agsist.com/daily/2026-12-06</description>
+    </item>
     <item>
       <title>Funds buy soybeans a second week, now net long 146,347</title>
       <link>https://agsist.com/daily/2026-12-05</link>
@@ -333,17 +344,6 @@ Read more: https://agsist.com/daily/2026-11-08</description>
 • Corn and beans bounce, wheat slips
 • Hogs lead livestock lower
 Read more: https://agsist.com/daily/2026-11-07</description>
-    </item>
-    <item>
-      <title>Hog futures fall 4.3% to $55.10; cattle slip 1.7% Thursday</title>
-      <link>https://agsist.com/daily/2026-11-06</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-06</guid>
-      <pubDate>Fri, 06 Nov 2026 11:48:06 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>December hogs settled Thursday at $55.10, down 4.3%, the biggest drop on the board. Live cattle slipped 1.7% to $214.40 and feeders lost 2.1%. With feeding losses at $328 a head, a falling board squeezes feeders and packers both.
-• Hogs and cattle fall
-• Grains hold steady, wheat lower
-Read more: https://agsist.com/daily/2026-11-06</description>
     </item>
   </channel>
 </rss>
