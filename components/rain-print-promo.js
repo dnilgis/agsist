@@ -23,6 +23,9 @@
      "briefing_line_late": "..."         the /daily line in the late window (null = none)
      "cash_bids_line_late": "..."        the gift line in the late window, only on an element with data-late
                                          (/cash-bids); a plain gift line stays empty after promote_until
+     "last_day_line": "..."              the /daily line on print_christmas_cutoff's own day, when it falls after
+                                         framed_christmas_cutoff and the gift window is over (Dec 6, 2026)
+     "cash_bids_line_last_day": "..."    the data-late line (/cash-bids) that day, short enough for its held box
      "gauge_hook": {line, link}          the rain gauge's one line and link label, used wherever
                                          the gauge is linked (2026-10-23); missing or bad = no gauge line
      "gauge_window": {from, until, rain_print_until}
@@ -85,9 +88,19 @@
     if (lu > fc.slice(0, 4) + '-12-24' || isOn(cfg, today)) return false;
     return today > fc && today <= lu;
   }
+  /* The print's last day (Dec 6, 2026): print_christmas_cutoff falls a day after framed_christmas_cutoff and promote_until,
+     so on that day alone a past year's print still arrives for Christmas while every line had moved on to the January gift.
+     That day, with promote on and the gift window over, /daily and the data-late line on /cash-bids say last_day_line
+     (data/rain-print.json) in place of the late line, which starts the next day. */
+  function lastDayOn(cfg, today) {
+    var pc = cfg && cfg.print_christmas_cutoff, fc = cfg && cfg.framed_christmas_cutoff;
+    if (!cfg || cfg.promote !== true || !ISO.test(pc || '') || !ISO.test(fc || '') || !ISO.test(today || '')) return false;
+    return pc > fc && today === pc && !isOn(cfg, today) && !!lateText(cfg, 'last_day_line');
+  }
   function lateText(cfg, key) { var t = cfg && cfg[key]; return typeof t === 'string' && t.trim() && !/[\u2013\u2014]/.test(t) ? t.trim() : ''; }
   // the late line for a placement ('briefing' or the plain gift line with data-late), or ''
   function lateLine(cfg, mode, today, late) {
+    if (lastDayOn(cfg, today)) return mode === 'briefing' ? lateText(cfg, 'last_day_line') : mode === '' && late ? lateText(cfg, 'cash_bids_line_last_day') : '';
     if (!lateOn(cfg, today)) return '';
     if (mode === 'briefing') return lateText(cfg, 'briefing_line_late');
     if (mode === '' && late) return lateText(cfg, 'cash_bids_line_late');
@@ -187,7 +200,7 @@
     if (/^\d{5}$/.test(String(zip || '')) && y > 1900) return '/rain-print?place=' + zip + '&year=' + y;
     return '/rain-print';
   }
-  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, lateOn: lateOn, lateLine: lateLine, xmasLine: xmasLine, seeHref: seeHref, lateHref: lateHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
+  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, lateOn: lateOn, lastDayOn: lastDayOn, lateLine: lateLine, xmasLine: xmasLine, seeHref: seeHref, lateHref: lateHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AgsistRainPromo = api;
 
@@ -258,7 +271,7 @@
       var t = lineFor(cfg, mode, today, el.hasAttribute('data-late'));
       if (!t) continue;
       if (mode === 'auto') { mode = autoMode(cfg, today); place = 'auto-' + mode; }
-      else if ((mode === '' || mode === 'briefing') && !isOn(cfg, today)) place += '-late';   // the late line counts on its own
+      else if ((mode === '' || mode === 'briefing') && !isOn(cfg, today)) place += lastDayOn(cfg, today) ? '-last' : '-late';   // the late and last-day lines count on their own
       css();
       if (mode === 'gauge') {
         // the hook's line, then its link label as the link (gauge_hook)
@@ -268,7 +281,8 @@
         track(el.querySelector('a'), 'rain_gauge_promo_click');
         continue;
       }
-      var href = mode === 'see' ? seeHref(savedZip(), today) : /-late$/.test(place) ? lateHref(savedZip(), today) : '/rain-print';
+      // the last-day line is about a past year: the saved ZIP's last year when known, else the page (it opens on last year)
+      var href = mode === 'see' || /-last$/.test(place) ? seeHref(savedZip(), today) : /-late$/.test(place) ? lateHref(savedZip(), today) : '/rain-print';
       var tagged = withSrc(withFrom(href, 'promo-' + place.replace(/[^a-z0-9-]/g, '')), srcTag(el.getAttribute('data-src'), root.location && root.location.pathname));
       el.innerHTML = '<a href="' + esc(tagged) + '" data-from="promo-' + esc(place.replace(/[^a-z0-9-]/g, '')) + '" data-placement="' + esc(place) + '">' + esc(t) + '</a>';
       el.hidden = false;

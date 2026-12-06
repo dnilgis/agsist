@@ -150,6 +150,8 @@
 .rc-buy-t > span { grid-area: 1 / 1; }
 .rc-buy:not(.rc-buy-late) .rc-b-a { visibility: hidden; }
 .rc-buy-late .rc-b-b, .rc-buy-late .rc-ly { visibility: hidden; }
+/* the print cutoff's own day (Dec 6, 2026; rain-county-print.js adds .rc-buy-last): the last-day text, last year's button kept */
+.rc-buy:not(.rc-buy-last) .rc-b-c, .rc-buy-last .rc-b-b { visibility: hidden; }
 @media (scripting: none) { .rc-buy { display: none; } }
 @media (scripting: enabled) { .rc-print-top:not(.rc-print-on) .rc-buy { visibility: hidden; } }
 /* the second year button (last year by Christmas, this year in January): an outline that reads as a button */

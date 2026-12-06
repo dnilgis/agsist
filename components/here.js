@@ -605,7 +605,7 @@
     drawFingerprint(p);
     drawUnusual(p);
     drawLong(S.county);
-    S.depth = Promise.all([css('/components/rain-county.css?v=20'), drawFirst(p), loadElev(p.fips, S.where)]);
+    S.depth = Promise.all([css('/components/rain-county.css?v=21'), drawFirst(p), loadElev(p.fips, S.where)]);
     return S.depth;
   }
   function drawFingerprint(p) {
@@ -666,7 +666,7 @@
 
   /* The county station's year of rain, drawn by the county rain page's own Rain Print, and
      ranked against the same days of every earlier year the station kept in full (NOAA). */
-  var ACIS = 'https://data.rcc-acis.org/StnData', RCP = '/components/rain-county-print.js?v=66';
+  var ACIS = 'https://data.rcc-acis.org/StnData', RCP = '/components/rain-county-print.js?v=67';
   var porMemo = {};
   function porRows(sid) {
     if (porMemo[sid]) return porMemo[sid];
@@ -743,7 +743,9 @@
     while (w.length > 1 && AIR_W.test(w[w.length - 1])) w.pop();
     return w.join(' ');
   }
-  function rpHref(fig) {
+  // view: the style the print opens on here (Roots on a phone, Staircase wider), as the county page's links carry theirs
+  // (Dec 6, 2026); components/rain-county-print.js moves it when the reader taps the other style
+  function rpHref(fig, view) {
     var st = String(fig.st || '').toUpperCase(), town = rpTown(fig.station && fig.station.name);
     var q = new URLSearchParams();
     q.set('place', town ? town.slice(0, 32 - st.length - 2).replace(/\s+$/, '') + ', ' + st : fig.place);
@@ -751,6 +753,7 @@
     if ((fig.missing || 0) <= RP_MISS_BLOCK && fig.station && fig.station.sid) q.set('station', String(fig.station.sid).replace(/[^A-Za-z0-9 ]/g, '').trim().slice(0, 16));
     var ll = fig.station && fig.station.ll;
     if (ll && isFinite(ll[0]) && isFinite(ll[1])) q.set('ll', (+ll[1]).toFixed(4) + ',' + (+ll[0]).toFixed(4));
+    if (/^r[12]$/.test(view || '')) q.set('view', view);
     q.set('src', 'fast-facts');   // the source tag, for the counts (Nov 20, 2026; rain-print.html reports it)
     return '/rain-print?' + q.toString();
   }
@@ -768,7 +771,7 @@
       (fig.mn ? ' data-mn="' + esc(fig.mn) + '" data-usual="' + fig.usual.toFixed(2) + '" data-norm="' + esc(fig.norm) + '"' : '') + '>' +
       '<div class="rc-print-styles" role="group" aria-label="Print style" hidden><button type="button" data-style="r1" aria-pressed="' + (phone ? 'false' : 'true') + '">Staircase</button><button type="button" data-style="r2" aria-pressed="' + (phone ? 'true' : 'false') + '">Roots</button><button type="button" class="rc-zoom" aria-pressed="false">Up close</button></div>' +
       '<div class="rc-print-art">' + (phone ? '' : chartBox) + '</div><figcaption>' + (phone ? '' : '<span class="rc-cap-chart">' + esc(cap) + '</span>') + '<span class="rc-cap-print" hidden>' + pcap + '</span></figcaption></figure>' +
-      '<p class="h-rp-buy"><a href="' + esc(rpHref(fig)) + '" data-placement="fast-facts">Make this one with your name, from $' + RP_PRICE + ' &rarr;</a></p>';
+      '<p class="h-rp-buy"><a href="' + esc(rpHref(fig, phone ? 'r2' : 'r1')) + '" data-placement="fast-facts">Make this one with your name, from $' + RP_PRICE + ' &rarr;</a></p>';
     var el = $('h-rp'), buy = document.querySelector('.h-rp-buy a');
     if (buy) buy.addEventListener('click', function () { track('rain_print_promo_click', { placement: 'fast-facts', page: location.pathname }); });
     // the chart draws at once (components/rain-chart.js is loaded with the page; loaded here if it is not)
