@@ -245,7 +245,7 @@ function applyTempGate(score,tempF){
 function scoreToLevel(s){if(s<30)return'low';if(s<55)return'moderate';if(s<75)return'high';return'extreme';}
 (function(){var up=document.getElementById('urea-price-line');function letGo(){if(up)up.classList.remove('up-wait');}
 /* Dec 6, 2026: the co-op price, else the USDA dealer survey price for the reader's state, labelled (components/fert-pick.js
-   load with usda). With neither, one plain line in the held box, so nothing below moves. */
+   load with usda). With neither, one plain line (no held gap under it, Dec 6 review). */
 function none(){if(!up)return;up.innerHTML='Urea: no current price; call your dealer. <a href="/fertilizer">All fertilizer prices</a>.';up.classList.add('up-none');up.hidden=false;}
 try{(window.AgFertPick?AgFertPick.load(undefined,{usda:true}):fetch('/data/fertilizer-prices.json').then(function(r){return r.ok?r.json():null;})).then(function(d){
   var el=up;if(!el){letGo();return;}

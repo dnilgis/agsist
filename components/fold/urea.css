@@ -32,10 +32,8 @@
 #p-urea .hero-title span{color: var(--gold);}
 #p-urea .hero-sub{font-size: 1.02rem; line-height: 1.75; color: var(--text-dim); max-width: 560px;}
 @media(scripting:enabled){#p-urea #urea-price-line.up-wait[hidden]{display:block!important;visibility:hidden;min-height:152px}
-#p-urea #urea-price-line.up-none{min-height:152px}
 }
 @media(scripting:enabled) and (max-width:500px){#p-urea #urea-price-line.up-wait[hidden]{min-height:157px}
-#p-urea #urea-price-line.up-none{min-height:157px}
 }
 #p-urea .risk-panel{background: var(--surface); border: var(--card-bw) solid var(--border);
   border-radius: var(--r-md, 6px); padding: 1.5rem; text-align: center;

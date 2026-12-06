@@ -276,6 +276,14 @@
   var NQ = 'no price';
   /* the product N is priced at, in a sentence: 'urea', or 'anhydrous' when urea has no current price */
   function nWord(pr) { return pr && pr.src && pr.src.n && pr.src.n.key === 'anhydrous' ? 'anhydrous' : 'urea'; }
+  /* whose prices, from the sources actually used: "Kansas co-op", "USDA dealer survey", or for a mix
+     "USDA dealer survey and Kansas co-op" (Dec 6 review: the lead must be true for any mix) */
+  function whose(pr) {
+    var us = false, co = [];
+    ['n', 'p', 'k'].forEach(function (x) { var s = pr.src[x]; if (!s) return; if (s.src === 'usda') us = true; else if (co.indexOf(s.region || '') < 0) co.push(s.region || ''); });
+    var cw = co.length === 1 && co[0] ? co[0] + ' co-op' : 'co-op';
+    return us && co.length ? 'USDA dealer survey and ' + cw : us ? 'USDA dealer survey' : cw;
+  }
   /* where the prices are from, for the line under "Where these prices come from" */
   var SRC_COOP = 'Each price is the middle cash price posted by co-ops on their own websites, each with the dates its co-ops posted it. A product the co-ops do not post has no price here.';
   function srcNote(pr) {
@@ -307,7 +315,7 @@
     v['p-nlb'] = pr.pNlb != null ? String(Math.round(pr.pNlb)) : NQ;
     v['p-prod'] = pr.src.p ? pr.src.p.name + ' ' + pr.src.p.symbol : NQ;
     v['p-name'] = pr.src.p ? pr.src.p.name : 'MAP or DAP';
-    v['region-co-op'] = pr.src.n && pr.src.n.src === 'usda' ? 'USDA dealer survey' : pr.src.n && pr.src.n.region ? pr.src.n.region + ' co-op' : 'co-op';
+    v['region-co-op'] = whose(pr);
     v['src-note'] = srcNote(pr);
     v['n-name'] = nWord(pr);
     v['nh3-note'] = nh3Note(data, pr);
