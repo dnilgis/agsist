@@ -55,8 +55,6 @@
   // the gift season the late words belong to (the hidden gift line's season too)
   function inWindow(today) { return ISO.test(today || '') && today >= FROM && today <= UNTIL; }
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
-  // the line's own apostrophe is the curly one (Albany’s), so words from the tag take it too: never a straight and a curly in one line
-  var curly = function (s) { return String(s).replace(/'/g, '\u2019'); };
   var iso = function (d) { return ISO.test(d || '') ? d : ''; };
   var money = function (n) { n = +n; return n > 0 && n < 1000 && Math.round(n) === n ? n : 0; };
   // which words today: 'framed', 'last', 'late' or 'plain'
@@ -89,11 +87,11 @@
   function html(o, today) {
     var ph = phase(o, today);
     if (!ph) return '';
-    var name = curly(String(o.name || '').trim().slice(0, 40)), year = yearFor(o, today), price = money(o.price) || PRICE;
+    var name = String(o.name || '').trim().slice(0, 40), year = yearFor(o, today), price = money(o.price) || PRICE;
     var who = (name ? esc(name) : 'Your farm') + '’s ' + year + ' rain';
     var a = '<a href="' + esc(href(o, today)) + '" data-placement="line-' + esc(SRC.test(o.src || '') ? o.src : 'page') + '">';
     if (ph === 'framed') return a + who + ', framed for the wall</a>: $' + money(o.framed) + ', shipping included. Order by ' + day(o.framedUntil) + ' and it arrives for Christmas.';
-    if (ph === 'last') return a + who + ' as a Rain Print</a>, $' + price + '. ' + esc(curly(String(o.last).trim()));
+    if (ph === 'last') return a + who + ' as a Rain Print</a>, $' + price + '. ' + esc(String(o.last).trim());
     if (ph === 'late') return a + who + ' as a Rain Print</a>, from $' + price + '. Give it for Christmas: a card to give now, the print in January.';
     return a + who + ', drawn as a print for the wall</a>, from $' + price + '.';
   }
