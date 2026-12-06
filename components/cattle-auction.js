@@ -28,6 +28,7 @@
   var PRIOR_DAYS = 21;     // a prior sale older than this is not "last week"
   var MIN_HEAD = 5;        // fewer head than this on either sale: no change shown
   var STALE_DAYS = 14;
+  var GONE_DAYS = 60;      // a barn whose newest sale is older than this is not a "nearest" barn (its page still says when)
 
   /* ---------- pure ---------- */
   function miles(a, b) {
@@ -44,11 +45,16 @@
   /* Barns with a sale, fresh ones first (latest sale within STALE_DAYS of todayIso), then older ones, each group by
    * miles (Dec 6 audit: Mankato 56001 showed Sheldon IA, last sale Sep 17, above Sioux Falls Nov 30 and Denison
    * Dec 3). Without todayIso the order is by miles only. */
+  /* Dec 6 benchmark: a barn whose newest sale is more than GONE_DAYS old (Sheldon IA, Sep 17, 80 days) drops out of
+   * the list; only when no barn has a sale that recent does the list fall back to the old ones, each card with its age. */
   function nearest(barns, here, max, within, todayIso) {
     function old(b) { return todayIso && daysBetween(b.sales[0].date, todayIso) > STALE_DAYS ? 1 : 0; }
-    var list = (barns || []).filter(function (b) { return hasSales(b) && isFinite(b.lat) && isFinite(b.lon); })
-      .map(function (b) { return { barn: b, mi: miles(here, b), old: old(b) }; })
+    function gone(b) { return !!todayIso && daysBetween(b.sales[0].date, todayIso) > GONE_DAYS; }
+    var all = (barns || []).filter(function (b) { return hasSales(b) && isFinite(b.lat) && isFinite(b.lon); })
+      .map(function (b) { return { barn: b, mi: miles(here, b), old: old(b), gone: gone(b) }; })
       .sort(function (x, y) { return x.old - y.old || x.mi - y.mi; });
+    var recent = all.filter(function (x) { return !x.gone; });
+    var list = recent.length ? recent : all;
     var close = list.filter(function (x) { return x.mi <= within; });
     return { list: (close.length ? close : list.slice(0, 3)).slice(0, max), far: !close.length };
   }
@@ -182,7 +188,7 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
