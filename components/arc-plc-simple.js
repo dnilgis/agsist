@@ -371,6 +371,24 @@
       var go2 = function (N) { var x = N.s[st.value]; if (x && slug) { say('Going to ' + esc(o.text) + '.'); w.location.href = '/arc-plc/' + x.slug + '/' + slug; } };
       nav().then(go2).catch(function () { say('That county page did not load. Check the connection and try again.'); });
     });
+    /* the hub with a saved place (Dec 6, 2026): one line in the message slot (it holds its height, so nothing moves):
+       "<County>, <ST>: see your pick", a link to that county's page. No redirect; gone once the reader picks or locates. */
+    function savedLine() {
+      if (st.value || co.hasAttribute('data-fill') || !w.AgSavedPlace || !w.AgSavedPlace.full) return;
+      var mine = function (p) {
+        if (!p || !/^[A-Z]{2}$/.test(p.state || '') || !p.county) return;
+        nav().then(function (N) {
+          var x = N.s[p.state], want = w.AgSavedPlace.county(p.county).toLowerCase(), c = null;
+          if (!x || !x.slug) return;
+          for (var i = 0; i < x.c.length; i++) if (x.c[i][2] && w.AgSavedPlace.county(x.c[i][1]).toLowerCase() === want) { c = x.c[i]; break; }
+          if (!c || st.value || msg.textContent) return;
+          msg.innerHTML = '<a href="/arc-plc/' + esc(x.slug) + '/' + esc(c[2]) + '" data-ap-mine>' + esc(c[1]) + ', ' + esc(p.state) + ': see your pick</a>';
+        }).catch(function () {});
+      };
+      try { w.AgSavedPlace.full().then(mine, function () {}); } catch (e) {}
+    }
+    /* saved-place.js comes after this script: its reader is there once the page has parsed */
+    if (w.AgSavedPlace || d.readyState === 'complete') savedLine(); else d.addEventListener('DOMContentLoaded', savedLine);
     if (!loc) return;
     loc.addEventListener('click', function () {
       if (!navigator.geolocation) { say('This browser cannot share a location. Pick your state and county above.'); return; }
