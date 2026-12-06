@@ -703,7 +703,7 @@
       var note=$('s7-brief-note');
       if(st2&&hl){
         if(!note){note=document.createElement('p');note.id='s7-brief-note';note.className='s7-brief-note';hl.parentNode.insertBefore(note,hl);}
-        note.textContent='Morning briefing'+(stamp?', '+stamp:'')+'. It treats '+shortName(st2.name)+' as still ahead; that report came out '+dateLong(st2.t,'America/New_York')+'.';
+        note.textContent='AGSIST Daily'+(stamp?', '+stamp:'')+'. It treats '+shortName(st2.name)+' as still ahead; that report came out '+dateLong(st2.t,'America/New_York')+'.';
       } else if(note){note.parentNode.removeChild(note);}
     });
   }

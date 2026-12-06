@@ -26,7 +26,7 @@
    before the first one that is still more than a week off, and hides when
    none is. A notice ask shows to Daily readers too, hides once that notice
    is asked for in this browser (agsist_notices), and enrolls nobody in the
-   Daily unless "Also send the morning briefing" is ticked.
+   Daily unless "Also send AGSIST Daily" is ticked.
    That box always starts empty and its ZIP box opens when it is ticked
    (2026-10-19: no ask ever pre-ticks the Daily; data-daily is ignored).
    data-after="YYYY-II" goes with a recurring notice (prf:<grid>): the
@@ -419,7 +419,7 @@
       + '<input class="sa-in" id="' + iid + '" type="email" name="email" autocomplete="email" inputmode="email" placeholder="your@email.com" required aria-describedby="' + mid + '">'
       + (variant === 'hero' ? '</span>' : '')
       + '<button class="sa-b" type="submit">' + esc(BTN) + '</button>'
-      + (withDaily ? '<label class="sa-optin sa-d" for="' + did + '"><input type="checkbox" id="' + did + '"> Also send the morning briefing</label>' : '')
+      + (withDaily ? '<label class="sa-optin sa-d" for="' + did + '"><input type="checkbox" id="' + did + '"> Also send AGSIST Daily</label>' : '')
       + (topic && !withDaily ? '' : '<div class="sa-z"' + (zipLater ? ' hidden' : '') + '><label class="sa-zl" for="' + zid + '">' + ZIP_LABEL + '</label>'
         + '<input class="sa-zin" id="' + zid + '" type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Optional">'
         /* the sample (2026-10-23): this morning's issue, beside the ZIP box so it costs no height */
@@ -494,7 +494,7 @@
         if (res.ok) {
           el.setAttribute('data-sa-done', '1');
           // queued (2026-10-22): the worker was blocked and the signup went to the backup form (loader.js)
-          el.innerHTML = '<p class="sa-ok" tabindex="-1">' + esc(queued(res) || OK + (topic && daily ? ' The morning briefing starts tomorrow.' : '')) + '</p>';
+          el.innerHTML = '<p class="sa-ok" tabindex="-1">' + esc(queued(res) || OK + (topic && daily ? ' AGSIST Daily starts tomorrow.' : '')) + '</p>';
           var ok = el.querySelector('.sa-ok'); try { ok.focus({ preventScroll: true }); } catch (x) { ok.focus(); }
           oneMore(el, { gave: topic ? 'notice' : 'daily', topic: topic, email: email, zip: zipUsed || (topic ? zipStart(el) : ''), reports: topic ? true : reports });
           return;

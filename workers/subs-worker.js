@@ -917,7 +917,7 @@
  *     that ARC/PLC signup deadline; the date must be ahead, within 400 days).
  *     Stored under note:<email> = {ts, t:{topic:{ts, src, sent?}}}, apart from
  *     the daily list: a notice alone never puts anyone on AGSIST Daily or on
- *     /list. daily:true (the page's "Also send the morning briefing" box)
+ *     /list. daily:true (the page's "Also send AGSIST Daily" box)
  *     also writes sub:<email> exactly as /subscribe does, zip and reports
  *     included. Answers {ok:true, topic, daily}. At most 20 topics an address.
  *   GET/POST /notice-unsubscribe?e=&t=[&topic=]  same HMAC as /unsubscribe;

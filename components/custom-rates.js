@@ -234,7 +234,8 @@
   /* the middle across the states, in one sentence, with the reader's state against it */
   function middleLine(op, me) {
     var u = op.u, st = sv(S.st), who = me ? stName(st) + ' is' : '';
-    var t = op.md != null ? 'Middle of ' + op.n + ' state surveys: ' + money(op.md, u) + ' ' + shortUnit(u) + ' (' + span(op.y) + ')' +
+    /* with no state picked the big number above is the middle itself, so the line gives the sample, not the number again */
+    var t = op.md != null ? 'Middle of ' + op.n + ' state surveys' + (me ? ': ' + money(op.md, u) + ' ' + shortUnit(u) : '') + ' (' + span(op.y) + ')' +
       (me && me[2] === 'by' ? '; ' + overUnder(me[0][0], op.md, u, who, 'it') : '') + '.' :
       op.n === 2 ? 'Two current surveys price it the same way, too few for a middle.' : op.n === 1 ? 'One current survey prices it.' : 'No current survey prices it the same way.';
     if (op.lo != null) t += ' States run ' + money(op.lo, u) + ' to ' + money(op.hi, u) + ' ' + shortUnit(u) + '.';
@@ -750,7 +751,7 @@
     var what = s ? name + '\'s next custom rate survey' : (/^[AEIO]/.test(name) ? 'an ' : 'a ') + name + ' custom rate survey';
     var note = 'One email, when it is on this page' + (s ? ' (now: the ' + svy(sv(st)) + ')' : '') + '. Nothing else.';
     /* Dec 4, 2026 (top tool asks): the site's one signup component draws the ask (components/signup-ask.js), so it
-       looks and works like every other notice ask: the same topic and source, "Also send the morning briefing" left
+       looks and works like every other notice ask: the same topic and source, "Also send AGSIST Daily" left
        empty, and no second Daily bar on the page while it shows. If that script is not here yet, its own scan mounts
        the ask when it arrives (before it decides on the bar). data-ask-tag reads its rate apart from the old form's.
        The plain form below is only for a page where that script never loads. */

@@ -97,7 +97,8 @@
         '<button type="button" class="cb-kit-btn" id="cbs-save">Save the picture</button></div>' +
         '<span class="skb-st" id="cbs-save-st" role="status" aria-live="polite"></span></figure>';
     }
-    var line = '<p class="cbs-f">Estimates, not posted bids: ' + (on ? 'futures at ' + esc(on) + ' plus ' : '') + 'each state&rsquo;s median bid at the elevators AGSIST reads' +
+    /* the estimate is the futures settle plus each state's median basis; with no settle date it is the median bid itself */
+    var line = '<p class="cbs-f">Estimates, not posted bids: ' + (on ? 'futures at ' + esc(on) + ' plus each state&rsquo;s median basis' : 'each state&rsquo;s median bid') + ' at the elevators AGSIST reads' +
       (asOf ? ', ' + esc(asOf) : '') + '.</p>';
     return '<h3 class="cbs-h">Median corn bid by state</h3>' + line + pic +
       '<table class="cbs-t">' + (mine ? '<caption class="cbs-cap">Your state first, then the states with the most elevators</caption>' : '') + '<thead><tr><th scope="col">State</th><th scope="col">Corn</th><th scope="col">Soybeans</th></tr></thead><tbody>' + rows + '</tbody></table>';
@@ -132,7 +133,7 @@
         RAMP.forEach(function (f, i) { x.fillStyle = f; x.fillRect(190 + i * w, y, w, 34); });
         x.fillStyle = '#e9edeb'; x.fillText(fmtV(map.hi, map.metric), 190 + RAMP.length * w + 16, y + 24);
         x.fillStyle = 'rgba(233,237,235,.82)'; x.font = '500 24px sans-serif';
-        x.fillText('Estimates, not posted bids' + (on ? ': futures at ' + on + ' plus' : ':') + ' each state’s median bid at the elevators AGSIST reads.', 40, y + 96);
+        x.fillText('Estimates, not posted bids' + (on ? ': futures at ' + on + ' plus each state’s median basis' : ': each state’s median bid') + ' at the elevators AGSIST reads.', 40, y + 96);
         x.fillText('Source: AGSIST elevator bids and CME futures via Yahoo Finance. agsist.com/cash-bids', 40, y + 134);
         cv.toBlob(function (b) {
           if (!b) return done(false);
