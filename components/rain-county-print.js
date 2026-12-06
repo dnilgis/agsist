@@ -151,7 +151,7 @@
     return base + (base.indexOf('?') < 0 ? '?' : '&') + 'view=' + style + hash;
   }
   function styleLinks(style) {
-    doc.querySelectorAll('.rc-buy a, .rc-sell a').forEach(function (a) {
+    doc.querySelectorAll('.rc-buy a, .rc-sell a, .h-rp-buy a').forEach(function (a) {
       // only the links that name this print carry a view (the builder writes it); the bare "any year" link stays bare
       var h = a.getAttribute('href') || '';
       if (!/[?&]view=/.test(h)) return;
@@ -183,7 +183,7 @@
       var el = box.querySelector('svg');
       if (el) { el.removeAttribute('width'); el.removeAttribute('height'); }
       fig.querySelectorAll('button[data-style]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-style') === style ? 'true' : 'false'); });
-      if (fig.id === 'rc-print') styleLinks(style);
+      if (fig.id === 'rc-print' || fig.id === 'h-rp') styleLinks(style);   // the county page, and Fast Facts' print (its .h-rp-buy link)
     }
 
     function getDays(reload) {
