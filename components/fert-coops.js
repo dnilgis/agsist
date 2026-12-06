@@ -16,6 +16,12 @@
  *     the co-op posts; the copy says to call and confirm.
  *   * Only the co-ops' own prices. No other source is drawn or blended in
  *     (2026-10-15 and 16).
+ *   * One age rule (Dec 6, 2026): a price counts while it is stale_days (60) old
+ *     or less on the reader's own day (Central), the rule components/fert-pick.js
+ *     and scripts/fetch_coop_fert.py use. The file is written on weekdays, so a
+ *     price that passes 60 days on a weekend is dropped here and the products are
+ *     summed again from the current rows, exactly as the reader would (reage()).
+ *     With no today given, the file's own read day is used (the bake: no clock).
  */
 (function (root) {
   'use strict';
@@ -41,8 +47,79 @@
   var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
   function count(n, one, many) { return (n < 10 ? WORDS[n] : String(n)) + ' ' + (n === 1 ? one : many); }
 
-  /* The file, or null when it is missing or holds nothing current to show. */
-  function valid(d) {
+  /* Days from a posted date to today, both calendar days (YYYY-MM-DD); null without both. */
+  function days(iso, today) {
+    if (!isDate(iso) || !isDate(today)) return null;
+    var a = iso.split('-'), b = today.split('-');
+    return Math.round((Date.UTC(+b[0], +b[1] - 1, +b[2]) - Date.UTC(+a[0], +a[1] - 1, +a[2])) / 864e5);
+  }
+  /* The reader's day in Central time, the day fert-pick.js counts from. */
+  function ctToday(now) {
+    var t = now == null ? new Date() : new Date(now);
+    try { return t.toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); } catch (e) { return t.toISOString().slice(0, 10); }
+  }
+  function readDay(d) { var g = String((d && d.generated) || '').slice(0, 10); return isDate(g) ? g : null; }
+  function median(xs) {
+    xs = xs.slice().sort(function (a, b) { return a - b; });
+    var n = xs.length;
+    if (!n) return null;
+    return n % 2 ? xs[(n - 1) / 2] : Math.round((xs[n / 2 - 1] + xs[n / 2]) / 2 * 100) / 100;
+  }
+  /* The file as it stands on today: every row aged again (never made younger), and each product summed again
+     from the rows still current, with scripts/fetch_coop_fert.py summarize()'s rules (one price per co-op, its
+     first current dated unflagged row; a middle from min_median co-ops up; far from the others at 3 or more).
+     A product with no current row left is dropped. today missing: the file's own read day (nothing changes). */
+  function reage(d, today) {
+    if (!d || !Array.isArray(d.summary) || !Array.isArray(d.coops)) return d;
+    today = isDate(today) ? today : readDay(d);
+    var stale = d.stale_days || 60, minMed = d.min_median || 2;
+    if (!today || today <= (readDay(d) || '')) return d;
+    var aged = {};   // products with a row that passed stale_days since the file was read
+    var coops = d.coops.map(function (c) {
+      var o = {}, k;
+      for (k in c) if (Object.prototype.hasOwnProperty.call(c, k)) o[k] = c[k];
+      o.rows = (c.rows || []).map(function (r) {
+        var q = {}, j;
+        for (j in r) if (Object.prototype.hasOwnProperty.call(r, j)) q[j] = r[j];
+        var a = days(isDate(r.date) ? r.date : r.first_seen, today);
+        if (a != null && (q.age_days == null || a > q.age_days)) q.age_days = a;
+        q.stale = !!r.stale || a == null || a > stale;
+        if (q.stale && !r.stale) { aged[r.product] = 1; delete q.far_from_others; }
+        return q;
+      });
+      return o;
+    });
+    var summary = [];
+    d.summary.forEach(function (p) {
+      if (!p || !p.key) return;
+      if (!aged[p.key]) { summary.push(p); return; }
+      var picks = [];
+      coops.forEach(function (c) {
+        var r = (c.rows || []).filter(function (x) { return x.product === p.key && good(x.cash) && !x.stale && !(x.flags && x.flags.length) && isDate(x.date); })[0];
+        if (r) picks.push({ c: c, r: r });
+      });
+      if (!picks.length) return;
+      var vals = picks.map(function (x) { return x.r.cash; }), far = [];
+      if (vals.length >= 3) picks.forEach(function (x) {
+        var others = median(picks.filter(function (y) { return y !== x; }).map(function (y) { return y.r.cash; }));
+        if (others && Math.abs(x.r.cash - others) / others > 0.25) far.push(x.c.id);
+      });
+      var ds = picks.map(function (x) { return x.r.date; }).sort();
+      summary.push({ key: p.key, name: p.name, symbol: p.symbol, n: vals.length, median: vals.length >= minMed ? median(vals) : null,
+        low: Math.min.apply(null, vals), high: Math.max.apply(null, vals), oldest: ds[0], newest: ds[ds.length - 1], undated: 0,
+        coops: picks.map(function (x) { return x.c.id; }), far: far });
+    });
+    var states = {}, out = {}, k2;
+    coops.forEach(function (c) { if ((c.rows || []).some(function (r) { return !r.stale; })) states[c.state] = (states[c.state] || 0) + 1; });
+    for (k2 in d) if (Object.prototype.hasOwnProperty.call(d, k2)) out[k2] = d[k2];
+    out.coops = coops; out.summary = summary; out.states = states; out.today = today;
+    out.coops_current = Object.keys(states).reduce(function (n, s) { return n + states[s]; }, 0);
+    return out;
+  }
+
+  /* The file, or null when it is missing or holds nothing current to show (on today; see reage()). */
+  function valid(d, today) {
+    d = reage(d, today);
     if (!d || !Array.isArray(d.summary) || !Array.isArray(d.coops)) return null;
     var s = d.summary.filter(function (p) {
       return p && p.key && p.n >= 1 && good(p.low) && good(p.high) && p.low <= p.high &&
@@ -156,8 +233,11 @@
       '. Counted, but the middle price is shown so one co-op does not pull the figure.</p>' : '';
   }
 
+  /* the co-ops whose prices are on the cards (Dec 6, 2026: a co-op with no current price is in the table below, not here) */
   function credits(d) {
-    return list(d.coops.map(function (c) {
+    var ids = {};
+    d.summary.forEach(function (p) { (p.coops || []).forEach(function (id) { ids[id] = 1; }); });
+    return list(d.coops.filter(function (c) { return ids[c.id]; }).map(function (c) {
       return esc(c.name);
     }));
   }
@@ -175,13 +255,34 @@
 
   /* The line under the hero: which region each number is from, the newest
      posted date and the co-op count. */
-  function bar(data) {
-    var d = valid(data);
-    if (!d) return '';
-    var n = newest(d), reg = regionOf(d);
-    return 'Every price on this page is from <strong>' + esc(reg || 'co-op') + '</strong> co-ops: the middle cash price of ' +
-      count(d.coops_current, 'co-op', 'co-ops') + (n ? ', posted through <strong>' + esc(shortDate(n, true)) + '</strong>' : '') + '.' +
-      ' Read ' + esc(shortDate(String(d.generated || '').slice(0, 10), true)) + '.' + staleNote(d, n);
+  /* Dec 6, 2026 (Sig: answers first, no walls of text): one short line. The region is in the lede and the
+     heading, so it is not said a third time here. With nothing current: empty(). */
+  function bar(data, today) {
+    var d = valid(data, today);
+    if (!d) return empty(data, today);
+    var n = newest(d), ids = {};
+    d.summary.forEach(function (p) { (p.coops || []).forEach(function (id) { ids[id] = 1; }); });
+    /* the co-ops whose prices are on the cards (a co-op read with no price, or none current, is not counted) */
+    return 'From ' + count(Object.keys(ids).length || d.coops_current, 'co-op', 'co-ops') + (n ? ', newest price posted <strong>' + esc(shortDate(n, true)) + '</strong>' : '') +
+      staleNote(d, n) + '. Read ' + esc(shortDate(String(d.generated || '').slice(0, 10), true)) + '.';
+  }
+
+  /* The newest date any co-op row shows with a real cash price and no flag, current or not. */
+  function last(data) {
+    var n = null;
+    ((data && data.coops) || []).forEach(function (c) {
+      (c.rows || []).forEach(function (r) { if (r && good(r.cash) && isDate(r.date) && !(r.flags && r.flags.length) && (!n || r.date > n)) n = r.date; });
+    });
+    return n;
+  }
+  /* The file read, but no co-op price is current (Dec 6, 2026: the Kansas sheets of Oct 6 and Oct 12 pass 60 days).
+     Said plainly, with the last posting date and the way to the labelled USDA cross-check on the page. When the page
+     draws the USDA lead box (Sig, Dec 6) it replaces this line with the last co-op date. '' for no file. */
+  function empty(data, today) {
+    if (!data || !Array.isArray(data.coops) || !Array.isArray(data.summary) || valid(data, today)) return '';
+    var l = last(data);
+    return 'No co-op has posted a price in the last ' + esc(data.stale_days || 60) + ' days.' + (l ? ' Last: ' + esc(shortDate(l, true)) + '.' : '') +
+      ' To compare, see the <a href="#usda-check">dealer survey</a> below.';
   }
 
   /* Nov 12, 2026 (SEO audit, item 9): the co-ops are read every weekday, but a co-op changes its posted price only now and
@@ -190,26 +291,26 @@
   function staleNote(d, n) {
     var g = String(d.generated || '').slice(0, 10);
     if (!isDate(g) || !n) return '';
-    var days = Math.round((Date.parse(g + 'T12:00:00Z') - Date.parse(n + 'T12:00:00Z')) / 86400000);
-    if (!(days > 7)) return '';
-    return ' No co-op has posted a newer price than ' + esc(shortDate(n, false)) + ', so the newest price here is ' + days + ' days old.';
+    var t = isDate(d.today) && d.today > g ? d.today : g;
+    var a = days(n, t);
+    if (!(a > 7)) return '';
+    return ', ' + a + ' days ago';
   }
 
   /* The top of the page: the co-op price cards. '' when there is nothing real. */
-  function top(data) {
-    var d = valid(data);
+  function top(data, today) {
+    var d = valid(data, today);
     if (!d) return '';
     var coops = byId(d), reg = regionOf(d);
     return '<h2 class="fert-related-title" id="fert-coops-h">What ' + esc(reg || '') + (reg ? ' ' : '') + 'co-ops are posting</h2>' +
-      '<p class="fert-coops-sub">Each co-op&rsquo;s own posted prices. Cash is each co-op&rsquo;s own (cash, cash discount or cash pickup). Call to confirm.</p>' +
       '<div class="fert-cards">' + d.summary.map(function (p) { return card(p, coops); }).join('') + '</div>' +
       farNote(d, coops) +
       '<p class="fert-coop-note">Prices from ' + credits(d) + '. <a href="#fert-coops-more-h">Every co-op and every posted price</a>.</p>';
   }
 
   /* Lower down: the co-op table and every posted price. */
-  function more(data) {
-    var d = valid(data);
+  function more(data, today) {
+    var d = valid(data, today);
     if (!d) return '';
     return '<h2 class="fert-related-title" id="fert-coops-more-h">Where the co-op prices come from</h2>' +
       coopTable(d) +
@@ -217,13 +318,13 @@
       detail(d);
   }
 
-  function section(data) {
-    var t = top(data);
-    return t ? t + more(data) : '';
+  function section(data, today) {
+    var t = top(data, today);
+    return t ? t + more(data, today) : '';
   }
 
-  var api = { valid: valid, section: section, top: top, more: more, bar: bar, newest: newest,
-    card: card, posted: posted, shortDate: shortDate };
+  var api = { valid: valid, reage: reage, section: section, top: top, more: more, bar: bar, empty: empty, last: last, newest: newest,
+    card: card, posted: posted, shortDate: shortDate, days: days, ctToday: ctToday, STATE: STATE };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.FertCoops = api;
 })(typeof window !== 'undefined' ? window : this);

@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 110,
- "with_known_cadence": 110,
+ "count": 112,
+ "with_known_cadence": 112,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -1195,6 +1195,56 @@
    "url": null,
    "crons": [],
    "max_gap_hours": null,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/fert-prices/2863.json",
+   "pages": [
+    "fertilizer.html"
+   ],
+   "written_by": [
+    "Fertilizer USDA AMS series"
+   ],
+   "touched_by": [
+    "Fertilizer USDA AMS series"
+   ],
+   "cadence": "3 launches on a fixed schedule at about 10am, 3pm, 8pm Central",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 20 * * 5",
+    "23 1 * * 6",
+    "23 15 * * 1"
+   ],
+   "max_gap_hours": 101.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/fert-prices/index.json",
+   "pages": [
+    "fertilizer.html"
+   ],
+   "written_by": [
+    "Fertilizer USDA AMS series"
+   ],
+   "touched_by": [
+    "Fertilizer USDA AMS series"
+   ],
+   "cadence": "3 launches on a fixed schedule at about 10am, 3pm, 8pm Central",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 20 * * 5",
+    "23 1 * * 6",
+    "23 15 * * 1"
+   ],
+   "max_gap_hours": 101.0,
    "quiet": null,
    "why_quiet": null
   },

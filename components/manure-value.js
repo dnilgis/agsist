@@ -105,12 +105,14 @@
   /* $/lb of N, P2O5 and K2O from fertilizer-prices.json. A product with no
      usable price gives null for its nutrient, never zero. */
   function nutrientPrices(data) {
-    var urea = byKey(data, 'urea');
+    /* N from urea; when urea has no current price, from anhydrous ammonia, named (Dec 6, 2026: the reader's USDA report may
+       carry anhydrous and no urea, Iowa's does) */
+    var urea = ok(byKey(data, 'urea')) ? byKey(data, 'urea') : byKey(data, 'anhydrous');
     var phos = ok(byKey(data, 'map')) ? byKey(data, 'map') : byKey(data, 'dap');
     var pot = byKey(data, 'potash');
     var out = { n: null, p: null, k: null, pRaw: null, pNlb: null, pNcredit: null, src: {} };
     if (ok(urea)) {
-      var gu = grade(urea.symbol) || { N: 46 };
+      var gu = grade(urea.symbol) || { N: urea.key === 'anhydrous' ? 82 : 46 };
       out.n = urea.price / (2000 * gu.N / 100);
       out.src.n = srcOf(urea);
       out.src.n.share = gu.N;
@@ -259,25 +261,42 @@
        ex-*                  the worked example (EXAMPLE) */
   /* The arithmetic behind each $/lb, in words, with the source and date. */
   function derivation(pr) {
-    var s = pr.src, out = { n: NQ, p: NQ, k: NQ };
+    var s = pr.src, out = { n: NQ, p: NQ, k: NQ }, nw = nWord(pr);
     function src(x) { return x.label ? ' (' + x.label + ')' : (x.as_of ? ' (' + day(x.as_of) + ')' : ''); }
-    if (s.n && pr.n != null) out.n = 'Urea ' + s.n.symbol + ' at ' + money(s.n.price) + ' a ton' + src(s.n) + ' / (2,000 lb x ' + s.n.share + '% N) = ' + money(pr.n) + ' a lb of N.';
+    if (s.n && pr.n != null) out.n = s.n.name + ' ' + s.n.symbol + ' at ' + money(s.n.price) + ' a ton' + src(s.n) + ' / (2,000 lb x ' + s.n.share + '% N) = ' + money(pr.n) + ' a lb of N.';
     if (s.p && pr.pRaw != null) {
       var plb = Math.round(2000 * s.p.share / 100);
       out.p = s.p.name + ' ' + s.p.symbol + ' at ' + money(s.p.price) + ' a ton' + src(s.p) +
-        (pr.p != null ? ', less its ' + Math.round(pr.pNlb) + ' lb of N at the urea price (' + money(pr.pNcredit, 0) + '), / ' + plb + ' lb of P2O5 = ' + money(pr.p) + ' a lb of P2O5.'
-          : ' / ' + plb + ' lb of P2O5 = ' + money(pr.pRaw) + ' a lb, with no N credit (urea has no price).');
+        (pr.p != null ? ', less its ' + Math.round(pr.pNlb) + ' lb of N at the ' + nw + ' price (' + money(pr.pNcredit, 0) + '), / ' + plb + ' lb of P2O5 = ' + money(pr.p) + ' a lb of P2O5.'
+          : ' / ' + plb + ' lb of P2O5 = ' + money(pr.pRaw) + ' a lb, with no N credit (no N price).');
     }
     if (s.k && pr.k != null) out.k = 'Potash ' + s.k.symbol + ' at ' + money(s.k.price) + ' a ton' + src(s.k) + ' / (2,000 lb x ' + s.k.share + '% K2O) = ' + money(pr.k) + ' a lb of K2O.';
     return out;
   }
   var NQ = 'no price';
+  /* the product N is priced at, in a sentence: 'urea', or 'anhydrous' when urea has no current price */
+  function nWord(pr) { return pr && pr.src && pr.src.n && pr.src.n.key === 'anhydrous' ? 'anhydrous' : 'urea'; }
+  /* whose prices, from the sources actually used: "Kansas co-op", "USDA dealer survey", or for a mix
+     "USDA dealer survey and Kansas co-op" (Dec 6 review: the lead must be true for any mix) */
+  function whose(pr) {
+    var us = false, co = [];
+    ['n', 'p', 'k'].forEach(function (x) { var s = pr.src[x]; if (!s) return; if (s.src === 'usda') us = true; else if (co.indexOf(s.region || '') < 0) co.push(s.region || ''); });
+    var cw = co.length === 1 && co[0] ? co[0] + ' co-op' : 'co-op';
+    return us && co.length ? 'USDA dealer survey and ' + cw : us ? 'USDA dealer survey' : cw;
+  }
+  /* where the prices are from, for the line under "Where these prices come from" */
+  var SRC_COOP = 'Each price is the middle cash price posted by co-ops on their own websites, each with the dates its co-ops posted it. A product the co-ops do not post has no price here.';
+  function srcNote(pr) {
+    var u = ['n', 'p', 'k'].some(function (x) { return pr.src[x] && pr.src[x].src === 'usda'; });
+    return u ? 'Each price is the middle cash price posted by co-ops on their own websites where one is under 60 days old, else the USDA dealer survey price, each named with its date. A product with neither has no price here.' : SRC_COOP;
+  }
 
   /* 2026-10-16 audit: N here is priced at urea. One line says what it is at
      anhydrous, from the same shared price file (no typed price). Empty when
      either price is missing. */
   function nh3Note(data, pr) {
     var a = byKey(data, 'anhydrous');
+    if (pr.n != null && pr.src.n && pr.src.n.key === 'anhydrous') return 'N is priced at anhydrous ammonia, ' + money(pr.n) + ' a lb: no urea price is current.';
     if (!ok(a) || pr.n == null || !pr.src.n) return '';
     var g = grade(a.symbol) || { N: 82 };
     var nh3 = a.price / (2000 * g.N / 100), pct = Math.round((1 - nh3 / pr.n) * 100);
@@ -296,7 +315,9 @@
     v['p-nlb'] = pr.pNlb != null ? String(Math.round(pr.pNlb)) : NQ;
     v['p-prod'] = pr.src.p ? pr.src.p.name + ' ' + pr.src.p.symbol : NQ;
     v['p-name'] = pr.src.p ? pr.src.p.name : 'MAP or DAP';
-    v['region-co-op'] = pr.src.n && pr.src.n.region ? pr.src.n.region + ' co-op' : 'co-op';
+    v['region-co-op'] = whose(pr);
+    v['src-note'] = srcNote(pr);
+    v['n-name'] = nWord(pr);
     v['nh3-note'] = nh3Note(data, pr);
     v['asof-span'] = span([pr.src.n, pr.src.p, pr.src.k]) || NQ;
     var dv = derivation(pr);
@@ -465,7 +486,7 @@
       if (s.length && root.getAttribute('data-mv-calc') === 'short') {
         var seen = {}, srcs = [];
         ['n', 'p', 'k'].forEach(function (x) { var t = pr.src[x] && (pr.src[x].label || day(pr.src[x].as_of)); if (t && !seen[t]) { seen[t] = 1; srcs.push(t); } });
-        s = ['Price per pound is the ton price over the pounds of nutrient in a ton (N from urea, P from ' + (pr.src.p ? pr.src.p.name : 'MAP') + ' less its N at the urea price, K from potash). Prices: ' + srcs.join('; ').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '.'];
+        s = ['Price per pound is the ton price over the pounds of nutrient in a ton (N from ' + nWord(pr) + ', P from ' + (pr.src.p ? pr.src.p.name : 'MAP') + ' less its N at the ' + nWord(pr) + ' price, K from potash). Prices: ' + srcs.join('; ').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '.'];
       }
       set('price-src', s.length ? s.join(' ') + ' Type your own prices to redo it.' : 'Prices did not load. Type your own prices.');
       set('price-sum', pr.n != null ? '(N ' + money(pr.n) + ', P ' + (pr.p != null ? money(pr.p) : NQ) + ', K ' + (pr.k != null ? money(pr.k) : NQ) + ' a lb)' : '');
@@ -486,7 +507,7 @@
     var roots = d.querySelectorAll('[data-mv-calc]');
     Array.prototype.forEach.call(roots, function (r) { mount(r); });
     /* the reader's own state's co-op sheets first (components/fert-pick.js), else the shared file */
-    var get = w.AgFertPick ? w.AgFertPick.load().then(function (x) { if (!x) throw new Error('no prices'); return x; })
+    var get = w.AgFertPick ? w.AgFertPick.load(undefined, { usda: true }).then(function (x) { if (!x) throw new Error('no prices'); return x; })
       : w.AG && w.AG.json ? w.AG.json('/data/fertilizer-prices.json')
       : fetch('/data/fertilizer-prices.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     get.then(function (data) {

@@ -130,7 +130,8 @@
      co-op file does not load). */
   function anon(file, today) {
     var t0 = day(today || isoToday());
-    var list = ((file && file.prices) || []).filter(function (p) { var t = day(p.as_of); return t != null && (t0 == null || (t0 - t) / 864e5 <= 60); }).map(function (p) {
+    /* the same age rule as sheets(): the oldest sheet inside a middle counts (Dec 6, 2026) */
+    var list = ((file && file.prices) || []).filter(function (p) { var t = day(p.as_of), o = day(p.oldest); if (o != null && t != null && o < t) t = o; return t != null && (t0 == null || (t0 - t) / 864e5 <= 60); }).map(function (p) {
       var q = {}; for (var k in p) q[k] = p[k];
       if (p.src === 'coop' && p.n === 1 && p.as_of) {
         q.src_label = 'one ' + (p.region || '') + ' co-op, posted ' + span(p.as_of, p.as_of);
@@ -141,25 +142,69 @@
     });
     return { updated: file && file.updated || null, state: null, prices: list, per_lb: perLb(list), source: 'co-op posted cash prices' };
   }
+  /* Dec 6, 2026 (Sig: USDA leads, labelled, where no co-op price is current). withUsda(doc, idx, rep, st, today): the doc with
+     a USDA dealer survey row added for each product that has no current co-op price, from the report for the reader's
+     state (Iowa with no place saved, as on /fertilizer; a state USDA does not report takes the nearest region, named).
+     Each row says where it is from: src 'usda', "USDA dealer survey, Iowa, Nov 27, 2026". None from a report over 60
+     days old. Only pages that ask (load(st, {usda: true})) get these rows; the home tile and the Daily stay co-op only. */
+  function usdaRef(idx, st) {
+    var n = idx && idx.nearest && idx.nearest[st];
+    return n && n.id ? { id: String(n.id), own: !!n.own } : null;
+  }
+  function withUsda(doc, idx, rep, st, today) {
+    today = today || isoToday();
+    st = st && NAMES[String(st).toUpperCase()] ? String(st).toUpperCase() : 'IA';
+    var base = doc || { updated: null, state: null, prices: [], source: 'co-op posted cash prices' };
+    var ref = usdaRef(idx, st), t0 = day(today), tp = rep && day(rep.published);
+    if (!ref || !rep || String(rep.id) !== ref.id || tp == null || !Array.isArray(rep.products) || (t0 != null && ((t0 - tp) / 864e5 > 60 || t0 < tp))) return base;
+    var have = {}, add = [];
+    (base.prices || []).forEach(function (p) { have[p.key] = 1; });
+    var where = rep.region + (ref.own ? '' : ' (nearest report to ' + NAMES[st] + ')');
+    ORDER.forEach(function (o) {
+      if (have[o[0]]) return;
+      var u = rep.products.filter(function (x) { return x && (x.key === o[0] || (o[0] === 'thiosul' && x.key === 'ats')) && typeof x.avg === 'number' && x.avg > 0; })[0];
+      if (!u) return;
+      add.push({ key: o[0], name: o[1], symbol: o[2], price: u.avg, unit: '$/ton', as_of: rep.published, oldest: rep.published, src: 'usda',
+        region: rep.region, where: where, states: [], scope: 'usda', state: st,
+        src_label: 'USDA dealer survey, ' + where + ', ' + short(rep.published), short_label: 'USDA dealer survey, ' + where + ', ' + span(rep.published, rep.published, false) });
+    });
+    if (!add.length) return base;
+    var out = {}, k;
+    for (k in base) out[k] = base[k];
+    var all = (base.prices || []).concat(add), pos = {};
+    ORDER.forEach(function (o, i) { pos[o[0]] = i; });
+    all.sort(function (a, b) { return (pos[a.key] == null ? 99 : pos[a.key]) - (pos[b.key] == null ? 99 : pos[b.key]); });
+    out.prices = all; out.per_lb = perLb(all); out.usda = add.map(function (r) { return r.key; });
+    return out;
+  }
   var memo = {};
   function getJSON(u) {
     var w = typeof window !== 'undefined' ? window : null;
     if (w && w.AG && w.AG.json) return w.AG.json(u);
     return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-  /* The doc for state st (undefined: the reader's saved state). Never rejects: null when no file loads. */
-  function load(st) {
+  /* The doc for state st (undefined: the reader's saved state). Never rejects: null when no file loads.
+     opt.usda: add the labelled USDA rows (withUsda) for products with no current co-op price. */
+  function load(st, opt) {
     if (st === undefined) st = visitorState();
-    var k = String(st || '');
+    var us = !!(opt && opt.usda), k = String(st || '') + (us ? '+usda' : '');
     if (memo[k]) return memo[k];
-    memo[k] = getJSON('/data/fertilizer-coops.json').then(function (doc) {
+    var co = getJSON('/data/fertilizer-coops.json').then(function (doc) {
       var c = choose(doc, st);
       if (!c.prices.length) throw new Error('no current sheet');
       return c;
     }).catch(function () {
       return getJSON('/data/fertilizer-prices.json').then(anon).catch(function () { return null; });
     });
+    if (!us) return (memo[k] = co);
+    var s2 = st && NAMES[String(st).toUpperCase()] ? String(st).toUpperCase() : 'IA';
+    var idx = getJSON('/data/fert-prices/index.json').catch(function () { return null; });
+    var rep = idx.then(function (x) { var r = usdaRef(x, s2); return r ? getJSON('/data/fert-prices/' + r.id + '.json').catch(function () { return null; }) : null; });
+    memo[k] = Promise.all([co, idx, rep]).then(function (a) {
+      var d = withUsda(a[0], a[1], a[2], s2);
+      return d && d.prices && d.prices.length ? d : a[0];
+    }).catch(function () { return null; });
     return memo[k];
   }
-  return { choose: choose, load: load, anon: anon, perLb: perLb, visitorState: visitorState, zipState: zipState, span: span, median: median, NAMES: NAMES };
+  return { choose: choose, load: load, anon: anon, withUsda: withUsda, perLb: perLb, visitorState: visitorState, zipState: zipState, span: span, median: median, NAMES: NAMES };
 });
