@@ -368,7 +368,7 @@
   <div class="fert-hero">
     <div class="fert-eyebrow page-kicker">Input costs &middot; Co-op posted prices, read each weekday</div>
     <h1 class="fert-page-title">Fertilizer Prices</h1>
-    <p class="fert-page-sub page-lede">Cash prices per ton that farm co-ops post.<span id="fert-lede-when"><!--BAKE:fert-lede--> Right now: Kansas co-ops only, posted Oct 6 to Oct 12, 2026.<!--/BAKE--></span></p>
+    <p class="fert-page-sub page-lede">Cash prices per ton that farm co-ops post.<span id="fert-lede-when"><!--BAKE:fert-lede--> Right now: Kansas co-ops, posted Oct 6 to Oct 12, 2026; USDA dealer survey, Iowa, Nov 27, 2026, for UAN 32%.<!--/BAKE--></span></p>
     <p class="madeby" style="font-size:.8rem;color:var(--text-muted);margin:.3rem 0 .6rem">Data: each co-op&rsquo;s posted price, read each weekday. Not a quote: call before you buy.</p>
   </div>
 
@@ -698,7 +698,7 @@ function initCalc(){
    (2026-10-16 audit: the page read as national prices in anhydrous season.) */
 /* Dec 6, 2026: one age rule. A row whose oldest sheet is over 60 days old on today (the reader's day, Central;
    with none given the file's own build day, so the bake needs no clock) is not counted, as in components/fert-pick.js. */
-function ledeWhen(doc,today){
+function ledeWhen(doc,today,us){
   var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ds=[],regs={},D=/^\d{4}-\d{2}-\d{2}$/;
   var t=D.test(today||'')?today:String(doc&&doc.generated||'').slice(0,10);
   function dn(x){var a=x.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2])/864e5;}
@@ -707,16 +707,29 @@ function ledeWhen(doc,today){
     if(D.test(t)&&dn(t)-dn(D.test(r.oldest||'')&&r.oldest<r.as_of?r.oldest:r.as_of)>60)return;
     ds.push(r.as_of);if(/^\d{4}-\d{2}-\d{2}$/.test(r.oldest||'')&&r.oldest<r.as_of)ds.push(r.oldest);/* the oldest sheet inside a middle counts (2026-10-17 audit N7: Thio-Sul's Sep 10 sheet) */if(r.src==='coop'&&r.region)String(r.region).split(/, (?:and )?| and /).forEach(function(x){if(x)regs[x]=1;});
   });
-  if(!ds.length)return '';
-  ds.sort();
   function f(d,yr){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);return M[+m[2]-1]+' '+(+m[3])+(yr?', '+m[1]:'');}
-  var lo=ds[0],hi=ds[ds.length-1],rs=Object.keys(regs).sort();
-  var when=lo===hi?f(hi,true):f(lo,lo.slice(0,4)!==hi.slice(0,4))+' to '+f(hi,true);
-  return 'Right now: '+(rs.length?(rs.length>2?rs.slice(0,-1).join(', ')+' and '+rs[rs.length-1]:rs.join(' and '))+' co-ops only':'co-op prices')+', posted '+when+'.';
+  /* Dec 6, 2026 (seat C): us are the labelled USDA rows FertSources.current() chose for the products with no co-op price
+     60 days old or less. The lede names both sources from the same rows as the boxes, the larger side first:
+     "Right now: USDA dealer survey, Iowa, Nov 27, 2026; Kansas co-ops, posted Oct 12, 2026, for MAP." */
+  var u=(us||[]).filter(function(r){return r&&r.src==='usda'&&validPrice(r.price)&&D.test(r.as_of||'');});
+  if(!ds.length&&!u.length)return '';
+  function list(xs){return xs.length>2?xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1]:xs.join(' and ');}
+  var nc=ds.length?(doc.prices||[]).filter(function(r){return r&&validPrice(r.price)&&D.test(r.as_of||'')&&(!D.test(t)||dn(t)-dn(D.test(r.oldest||'')&&r.oldest<r.as_of?r.oldest:r.as_of)<=60);}):[];
+  var cp='';
+  if(ds.length){ds.sort();var lo=ds[0],hi=ds[ds.length-1],rs=Object.keys(regs).sort();
+    var when=lo===hi?f(hi,true):f(lo,lo.slice(0,4)!==hi.slice(0,4))+' to '+f(hi,true);
+    cp=(rs.length?list(rs)+' co-ops':'co-op prices')+(u.length?'':' only')+', posted '+when;}
+  if(!u.length)return 'Right now: '+cp+'.';
+  var up='USDA dealer survey, '+(u[0].where||u[0].region||'')+', '+f(u[0].as_of,true);
+  function names(rs){return rs.length>3?rs.length+' products':list(rs.map(function(r){return r.name;}));}
+  if(!cp)return 'Right now: '+up+'. No co-op price is from the last 60 days.';
+  return u.length>nc.length?'Right now: '+up+'; '+cp+', for '+names(nc)+'.':'Right now: '+cp+'; '+up+', for '+names(u)+'.';
 }
 function getJ(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 /* The reader's USDA report is read alongside the co-op files, so every box below draws in one pass (no late shift). */
 var fertSt=(window.AgFertPick&&AgFertPick.visitorState())||'IA',fertIdx=getJ('/data/fert-prices/index.json');
+/* The chosen rows for the Your area box (components/near-coop.js): it waits on this instead of choosing again. null when nothing loads. */
+var fertDone;window.AgFertChoice=new Promise(function(r){fertDone=r;});
 Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.json'),fertIdx,fertIdx.then(function(x){var p=x&&window.FertSources&&FertSources.usdaPick?FertSources.usdaPick(x,fertSt):null;return p?getJ('/data/fert-prices/'+p.id+'.json'):null;})]).then(function(res){
   var co=res[0],FS=window.FertSources,FC=window.FertCoops,prices=res[1];
   /* Dec 6, 2026: everything below is counted on the reader's own day (Central), so a price that passed 60 days since the
@@ -728,18 +741,19 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
   /* #fert-coops and #fert-lede-when open baked from these same files (scripts/bake_fert_page.mjs), so the live draw lands on the same boxes (2026-10-19 phone audit: CLS 0.57). Nothing current to show: hidden, as before. */
   var top=document.getElementById('fert-coops'),th=FC?FC.top(co,today):'';if(top){if(th){top.innerHTML=th;top.hidden=false;}else{top.hidden=true;top.innerHTML='';}}
   var more=document.getElementById('fert-coops-more'),mh=FC?FC.more(co,today):'';if(more&&mh){more.innerHTML=mh;more.hidden=false;}
-  var v=co&&FC?FC.valid(co,today):null;
-  var cur=v&&FS.fromCoops?FS.fromCoops(v):(co&&FC&&FC.empty(co,today))?{prices:[],generated:today}:(prices&&prices.prices)?prices:null;
-  if(!cur)throw new Error('no-prices');
-  var lw=document.getElementById('fert-lede-when'),lt=ledeWhen(cur,today);if(lw)lw.textContent=lt?' '+lt:'';
-  var coopRows=FS.rows(cur,today),have={};coopRows.forEach(function(r){have[r.key]=1;});
   /* Dec 6, 2026: a product with no co-op price 60 days old or less takes the USDA dealer survey price for the
      reader's state (saved place, else Iowa, the survey box's own first state; a state USDA does not report takes the
      nearest region, named) in the labelled box above the cards. Every row from it carries "USDA dealer survey, ..." into
-     the cost per pound, the N-to-corn ratio and the fertility bill. A fresh co-op price takes its product back. */
-  var st=fertSt,rep=res[3],pk=FS.lead&&res[2]?FS.lead(coopRows,res[2],null,st,today).pick:null;
+     the cost per pound, the N-to-corn ratio and the fertility bill. A fresh co-op price takes its product back.
+     FertSources.current() is the one chooser: the Your area box (components/near-coop.js) calls it with the same files and
+     state, and the lede is built from its rows, so the page shows one price per product and one N:corn ratio. */
+  var C=FS.current?FS.current(FC,co,prices,res[2],res[3],fertSt,today):null;
+  fertDone(C);
+  if(!C)throw new Error('no-prices');
+  var coopRows=C.coop;
   (function(){
-    var L=pk&&rep&&String(rep.id||pk.id)===pk.id?FS.lead(coopRows,res[2],rep,st,today):{rows:[],html:''},us=L.rows,lh=L.html,ld=document.getElementById('fert-lead');
+    var us=C.usda,lh=C.html,ld=document.getElementById('fert-lead');
+    var lw=document.getElementById('fert-lede-when'),lt=ledeWhen(C.doc,today,us);if(lw)lw.textContent=lt?' '+lt:'';
     if(ld){ld.innerHTML=lh;ld.hidden=!lh;}
     if(lh&&!coopRows.length&&bar&&co&&FC.last){var l=FC.last(co);bar.innerHTML=l?'Last co-op price posted '+FC.shortDate(l,true)+'.':'';}
     var rows=coopRows.concat(us);
@@ -750,6 +764,7 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
     if(window.gtag)gtag('event','fertilizer_view',{products:rows.length,usda:us.length});
   })();
 }).catch(function(){
+  fertDone(null);
   var msg='Price data did not load. Try again.';
   var lw=document.getElementById('fert-lede-when');if(lw)lw.textContent='';
   var fv=document.getElementById('fv-cheapest');if(fv)fv.innerHTML='<p class="calc-hint">'+msg+'</p>';
