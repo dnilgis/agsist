@@ -142,19 +142,19 @@
   }
 
   /* The style the reader sees goes with the Rain Print links on the county page (Dec 6, 2026): the page opens on Roots, so
-     its links carry style=r2, and a tap on Staircase or Roots moves every link to that style. /rain-print opens on it, and the
-     review sheet names it (components/rain-print.js fromParams keeps a hand link's other defaults: it has no layout=). */
+     its links carry view=r2, and a tap on Staircase or Roots moves every link to that style. /rain-print opens on it, and the
+     review sheet names it (components/rain-print.js fromParams: view= sets the style and keeps a hand link's defaults). */
   function withStyle(href, style) {
     if (!/^r[12]$/.test(style || '') || !/^\/rain-print(?:[?#]|$)/.test(href || '')) return href;
     var at = href.indexOf('#'), hash = at < 0 ? '' : href.slice(at), base = at < 0 ? href : href.slice(0, at);
-    if (/[?&]style=[^&]*/.test(base)) return base.replace(/([?&])style=[^&]*/, '$1style=' + style) + hash;
-    return base + (base.indexOf('?') < 0 ? '?' : '&') + 'style=' + style + hash;
+    if (/[?&]view=[^&]*/.test(base)) return base.replace(/([?&])view=[^&]*/, '$1view=' + style) + hash;
+    return base + (base.indexOf('?') < 0 ? '?' : '&') + 'view=' + style + hash;
   }
   function styleLinks(style) {
     doc.querySelectorAll('.rc-buy a, .rc-sell a').forEach(function (a) {
-      // only the links that name this print carry a style (the builder writes it); the bare "any year" link stays bare
+      // only the links that name this print carry a view (the builder writes it); the bare "any year" link stays bare
       var h = a.getAttribute('href') || '';
-      if (!/[?&]style=/.test(h)) return;
+      if (!/[?&]view=/.test(h)) return;
       var n = withStyle(h, style);
       if (n !== h) a.setAttribute('href', n);
     });

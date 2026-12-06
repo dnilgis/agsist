@@ -837,13 +837,13 @@
        unless the link says cmp=, normals=0 or records=0. The normals go with the
        30-year comparison only, as the boxes do: a hand link with cmp=station or
        cmp=none leaves them off unless it says normals=1.
-       Dec 6, 2026: a county page's links carry style= (the style its print showed) and are still hand links: the tool's
-       own links always carry layout= with style= (toParams), so a link without layout= is a hand link with any style. */
-    var hand = !(q.get('style') && q.get('layout')), cmp = q.get('cmp') || (hand ? 'normal' : null);
+       Dec 6, 2026: a hand link may say which style opens with view=r1 or view=r2 (the county pages: the style their print
+       showed) and stays a hand link; style= still marks a link the tool made. */
+    var hand = !q.get('style'), view = /^r[12]$/.test(q.get('view') || '') ? q.get('view') : null, cmp = q.get('cmp') || (hand ? 'normal' : null);
     var dflt = function (k, on) { var v = q.get(k); return v === null ? (hand && on ? '1' : null) : v; };
     return normalize({ place: q.get('place'), station: q.get('station'), year: q.get('year'), layout: q.get('layout'),
       palette: q.get('palette'), size: q.get('size'), cmp: cmp, name: q.get('name'), markers: markers, gift: q.get('gift'),
-      style: q.get('style'), dedication: q.get('dedication'), normals: dflt('normals', cmp === 'normal'), records: dflt('records', true),
+      style: q.get('style') || view, dedication: q.get('dedication'), normals: dflt('normals', cmp === 'normal'), records: dflt('records', true),
       logo: q.get('logo'), logoInk: q.get('logoInk'), units: q.get('u'), lang: q.get('lang'),
       // the options: a hand link gets a new visitor's frost marks and hottest and coldest day; a tool link as it was made
       // (crop=, plant=, harvest=, plants=, ghost= of a link made before 2026-10-23 are left out: no crop layers)
