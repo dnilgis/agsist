@@ -196,11 +196,11 @@
 
   <div class="sticky-bar" id="sticky-bar" role="status" aria-live="polite" aria-label="Quick result summary">
     <div>
-      <div class="sticky-bar-label">Total Bushels</div>
+      <div class="sticky-bar-label" id="sb-bu-l">Bin bushels, peaked</div>
       <div class="sticky-bar-bu" id="sb-bu">-</div>
     </div>
     <div>
-      <div class="sticky-bar-label">Net Value</div>
+      <div class="sticky-bar-label" id="sb-val-l">Value after shrink</div>
       <div class="sticky-bar-val" id="sb-val">-</div>
     </div>
     <button class="sticky-bar-copy" id="sb-copy" onclick="copyResult()">Copy</button>
@@ -210,7 +210,7 @@
     <nav class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools">All tools</a> &rsaquo; Grain bin calculator</nav>
     <div class="calc-title"><h1>Grain bin calculator</h1></div>
     <p class="gb-byline">Updated <time datetime="2026-10-16">Oct 16, 2026</time></p>
-    <p class="gb-intro" style="font-size:.95rem;color:var(--text-dim);line-height:1.5;margin:.2rem 0 .8rem">A 30 by 24 ft round bin holds about 13,600 bushels of grain, level full. Free grain bin capacity calculator: type the bin&rsquo;s width (diameter) and its wall height up to where the roof starts (eave height). It shows how many bushels the bin holds and what they weigh, and with a price, what the grain is worth after drying shrink. It starts with a 30 by 24 ft bin. Bin Print, first below, maps your whole bin yard: every bin&rsquo;s bushels, what is in it now and a sheet to print for you or your crew.</p>
+    <p class="gb-intro" style="font-size:.95rem;color:var(--text-dim);line-height:1.5;margin:.2rem 0 .8rem">A 30 by 24 ft round bin holds about 13,600 bushels of grain, level full.</p>
     <script src="/components/grain-bin.js?v=4"></script>
     <script src="/components/grain-shrink.js?v=4"></script>
     <div class="grid-2">
@@ -220,17 +220,17 @@
         <div class="panel-head"><h2>YOUR BIN</h2></div>
         <div class="panel-body">
 
-          <label class="section-label" for="crop" style="display:block">Crop Type</label>
+          <label class="section-label" for="crop" style="display:block">Crop type</label>
           <select id="crop" class="crop-select" onchange="onCropChange();calc()">
-            <option value="corn">Corn (56 lb/bu, 15.5% std)</option>
-            <option value="soybeans">Soybeans (60 lb/bu, 13.0% std)</option>
-            <option value="wheat">Wheat (60 lb/bu, 13.5% std)</option>
-            <option value="barley">Barley (48 lb/bu, 14.5% std)</option>
-            <option value="oats">Oats (32 lb/bu, 14.0% std)</option>
-            <option value="sorghum">Sorghum (56 lb/bu, 14.0% std)</option>
+            <option value="corn">Corn, 56 lb, 15.5%</option>
+            <option value="soybeans">Soybeans, 60 lb, 13.0%</option>
+            <option value="wheat">Wheat, 60 lb, 13.5%</option>
+            <option value="barley">Barley, 48 lb, 14.5%</option>
+            <option value="oats">Oats, 32 lb, 14.0%</option>
+            <option value="sorghum">Sorghum, 56 lb, 14.0%</option>
           </select>
 
-          <div class="section-label">Bin Shape</div>
+          <div class="section-label">Bin shape</div>
           <div class="pill-group">
             <input type="radio" name="shape" id="s-round"  value="round"  checked onchange="toggleShape();calc()">
             <label for="s-round">&#9679; Round</label>
@@ -243,7 +243,7 @@
           <div id="round-inputs">
             <div class="input-grid cols-2">
               <div><label for="diameter">Diameter (ft)</label><input type="number" id="diameter" value="30" inputmode="numeric" oninput="calc()"></div>
-              <div><label for="height">Eave Height (ft)</label><input type="number" id="height" value="24" inputmode="numeric" oninput="calc()"></div>
+              <div><label for="height">Eave height (ft)</label><input type="number" id="height" value="24" inputmode="numeric" oninput="calc()"></div>
             </div>
             <div class="input-grid cols-2">
               <div><label for="floorIn">Aeration floor (in)</label><input type="number" id="floorIn" value="0" min="0" step="1" inputmode="numeric" oninput="calc()"></div>
@@ -254,10 +254,10 @@
           <div id="hopper-inputs" style="display:none">
             <div class="input-grid cols-2">
               <div><label for="hdiameter">Diameter (ft)</label><input type="number" id="hdiameter" value="30" inputmode="numeric" oninput="calc()"></div>
-              <div><label for="hcylheight">Cylinder Height (ft)</label><input type="number" id="hcylheight" value="18" inputmode="numeric" oninput="calc()"></div>
+              <div><label for="hcylheight">Cylinder height (ft)</label><input type="number" id="hcylheight" value="18" inputmode="numeric" oninput="calc()"></div>
             </div>
             <div class="input-grid cols-2">
-              <div><label for="hopperangle">Hopper Angle (&deg;)</label><input type="number" id="hopperangle" value="45" min="30" max="60" inputmode="numeric" oninput="calc()"></div>
+              <div><label for="hopperangle">Hopper angle (&deg;)</label><input type="number" id="hopperangle" value="45" min="30" max="60" inputmode="numeric" oninput="calc()"></div>
               <div style="display:flex;align-items:flex-end;padding-bottom:2px"><span class="field-hint" style="margin:0">Use the angle on your tank&rsquo;s spec sheet.</span></div>
             </div>
           </div>
@@ -271,7 +271,7 @@
           </div>
 
           <div id="surface-wrap">
-            <div class="section-label" id="surface-label">Grain Surface</div>
+            <div class="section-label" id="surface-label">Grain surface</div>
             <div class="pill-group" id="surface-pills">
               <input type="radio" name="surface" id="sf-peaked" value="peaked" checked onchange="calc()">
               <label for="sf-peaked">&#9650; Peaked</label>
@@ -291,7 +291,7 @@
           </div>
 
           <div class="depth-row">
-            <label for="grain-depth">Grain Depth</label>
+            <label for="grain-depth">Grain depth</label>
             <input type="range" id="grain-depth" min="0" max="100" value="100"
               aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="24.0 ft (100%)"
               oninput="onDepth()">
@@ -317,8 +317,8 @@
 
           <div class="section-label">Moisture, drying and packing</div>
           <div class="input-grid cols-2">
-            <div><label for="moistIn">Moisture In (%)</label><input type="number" id="moistIn" value="15.5" step="0.1" inputmode="decimal" oninput="calc()"></div>
-            <div><label for="moistTarget">Target Moisture (%)</label><input type="number" id="moistTarget" value="15.5" step="0.1" inputmode="decimal" oninput="calc()"></div>
+            <div><label for="moistIn">Moisture in (%)</label><input type="number" id="moistIn" value="15.5" step="0.1" inputmode="decimal" oninput="calc()"></div>
+            <div><label for="moistTarget">Target moisture (%)</label><input type="number" id="moistTarget" value="15.5" step="0.1" inputmode="decimal" oninput="calc()"></div>
           </div>
           <div class="input-grid cols-2">
             <div>
@@ -327,7 +327,7 @@
               <p class="rate-hint" data-per="a bushel a point" data-cr-job="dry-corn-pt" data-for="dryingCost" data-round="3" data-what="Custom corn drying" data-note="What custom operators charge to dry corn, fuel and labor in."></p>
             </div>
             <div>
-              <label for="pack">Pack Factor (%)</label>
+              <label for="pack">Pack factor (%)</label>
               <input type="number" id="pack" value="0" step="0.5" inputmode="decimal" oninput="calc()">
             </div>
           </div>
@@ -343,13 +343,13 @@
 
           <div class="action-row">
             <button class="btn-reset" onclick="resetForm()">&#8635; Reset</button>
-            <button class="btn-copy" onclick="copyResult()">Copy Results</button>
-            <button class="btn-copy" onclick="printRecord()" aria-label="Print a dated record of this calculation">Print Record</button>
+            <button class="btn-copy" onclick="copyResult()">Copy results</button>
+            <button class="btn-copy" onclick="printRecord()" aria-label="Print a dated record of this calculation">Print record</button>
           </div>
 
           <!-- SVG bin visualization -->
           <div class="bin-viz-wrap">
-            <div class="bin-viz-label">Cross-Section View</div>
+            <div class="bin-viz-label">Cross-section view</div>
             <svg id="bin-svg" viewBox="0 0 280 310" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
               <defs>
                 <pattern id="grain-tex" width="12" height="12" patternUnits="userSpaceOnUse">
@@ -441,7 +441,7 @@
         <div class="panel-body" aria-live="polite" aria-atomic="true">
           <div id="calc-err" class="field-hint" role="alert" style="display:none;color:#e05c5c;font-weight:700;margin-bottom:8px"></div>
 
-          <div class="section-label">Bushels &amp; Weight</div>
+          <div class="section-label">Bushels and weight</div>
           <div class="result-row"><span class="result-label">Bin bushels (volume)</span><span class="result-value highlight" id="rTotBu" style="font-size:1.2rem">-</span></div>
           <div class="field-hint" id="basis-note"></div>
           <div class="result-row" id="room-eave-row"><span class="result-label" id="rRoomEaveLabel">Room left to the eave (level)</span><span class="result-value" id="rRoomEave">-</span></div>
@@ -452,24 +452,24 @@
 
           <button class="vol-toggle" onclick="toggleVol(this)" aria-expanded="false">&#9654; Show volume breakdown</button>
           <div class="vol-detail" id="vol-detail">
-            <div class="result-row"><span class="result-label" id="rShapeLabel">Cylinder Volume</span><span class="result-value" id="rCylVol">-</span></div>
-            <div class="result-row"><span class="result-label" id="rAdjLabel">Surface Adj.</span><span class="result-value" id="rAdjVol">-</span></div>
-            <div class="result-row"><span class="result-label">Total Volume</span><span class="result-value" id="rTotVol">-</span></div>
+            <div class="result-row"><span class="result-label" id="rShapeLabel">Cylinder volume</span><span class="result-value" id="rCylVol">-</span></div>
+            <div class="result-row"><span class="result-label" id="rAdjLabel">Surface adjustment</span><span class="result-value" id="rAdjVol">-</span></div>
+            <div class="result-row"><span class="result-label">Total volume</span><span class="result-value" id="rTotVol">-</span></div>
           </div>
 
           <div style="height:12px"></div>
-          <div class="section-label">Moisture Shrink</div>
+          <div class="section-label">Moisture shrink</div>
           <div class="result-row"><span class="result-label">Total shrink</span><span class="result-value" id="rShrink">-</span></div>
           <div class="result-row"><span class="result-label">&nbsp;&nbsp;Water</span><span class="result-value" id="rShrinkWater">-</span></div>
           <div class="result-row"><span class="result-label">&nbsp;&nbsp;Handling</span><span class="result-value" id="rShrinkHand">-</span></div>
-          <div class="result-row"><span class="result-label">Dry Bushels</span><span class="result-value" id="rDryBu">-</span></div>
-          <div class="result-row"><span class="result-label">Bushels Lost</span><span class="result-value negative" id="rLost">-</span></div>
+          <div class="result-row"><span class="result-label">Dry bushels</span><span class="result-value" id="rDryBu">-</span></div>
+          <div class="result-row"><span class="result-label">Bushels lost</span><span class="result-value negative" id="rLost">-</span></div>
 
           <div class="value-box">
-            <div class="result-row"><span class="result-label">Gross Value (wet market bu)</span><span class="result-value" id="rGrossVal">enter price</span></div>
+            <div class="result-row"><span class="result-label">Gross value (wet market bu)</span><span class="result-value" id="rGrossVal">enter price</span></div>
             <div class="result-row"><span class="result-label">Value after shrink</span><span class="result-value positive" id="rDryVal">enter price</span></div>
-            <div class="result-row" id="drying-row" style="display:none"><span class="result-label">Drying Cost</span><span class="result-value negative" id="rDryCost">-</span></div>
-            <div class="result-row" style="border-top:2px solid var(--border);padding-top:8px;margin-top:4px"><span class="result-label" style="font-weight:700;color:var(--text)">Net Value</span><span class="result-value" id="rNetVal" style="font-size:1.1rem;font-weight:700;color:var(--gold)">enter price</span></div>
+            <div class="result-row" id="drying-row" style="display:none"><span class="result-label">Drying cost</span><span class="result-value negative" id="rDryCost">-</span></div>
+            <div class="result-row" style="border-top:2px solid var(--border);padding-top:8px;margin-top:4px"><span class="result-label" style="font-weight:700;color:var(--text)">Net value</span><span class="result-value" id="rNetVal" style="font-size:1.1rem;font-weight:700;color:var(--gold)">enter price</span></div>
           </div>
 
           <div style="margin-top:20px">
@@ -496,7 +496,7 @@
     <section id="bin-print" class="by" aria-labelledby="by-h">
       <h2 class="by-h2" id="by-h">Bin Print: map your bin yard</h2>
       <p class="by-lede">Put your bins on a map: each one&rsquo;s bushels, bushels per foot of grain, what is in it now and market bushels, and the yard&rsquo;s total and open space. Print it, or send a crew sheet to your drivers.</p>
-      <div id="by-root" class="by-root"><noscript><p class="by-fine">Bin Print needs JavaScript turned on.</p></noscript></div>
+      <div id="by-root" class="by-root" data-no-gloss><noscript><p class="by-fine">Bin Print needs JavaScript turned on.</p></noscript></div>
       <div class="gb-ask" aria-live="off" aria-atomic="false"><div data-stack data-signup-ask="Email me my top local bid and the markets, every morning" data-source="page:grain-bin-calculator"></div></div>
     </section>
     <script src="/components/share-kit.js?v=1"></script>
@@ -645,7 +645,7 @@
   </nav>
 <!-- /static-nav:footer -->
 </div>
-  <script src="/components/loader.js?v=33"></script>
+  <script src="/components/loader.js?v=34"></script>
   <script src="/components/qr.js?v=11" defer></script>
   <script>
   var G=window.AgGrainBin;   // all the math lives in components/grain-bin.js
@@ -822,7 +822,7 @@
     var testWt    = parseFloat($('testWt').value);     // blank or zero is rejected by inputError
     var gH = grainFt();
 
-    var v, adjLbl='Surface Adj.', r=0, eaveH=0, shapeLabel='Cylinder Volume';
+    var v, adjLbl='Surface adjustment', r=0, eaveH=0, shapeLabel='Cylinder volume';
     if(sh==='round'){
       r=parseFloat($('diameter').value)/2; eaveH=parseFloat($('height').value);
       v=G.roundBin({d:2*r, grainH:gH, surface:sf, peakDeg:peakDeg});
@@ -830,15 +830,15 @@
       r=parseFloat($('hdiameter').value)/2; eaveH=parseFloat($('hcylheight').value);
       // inputError guarantees 0 < angle < 80. The hopper holds its cone even with the cylinder empty.
       v=G.hopperBin({d:2*r, grainH:gH, hopperDeg:parseFloat($('hopperangle').value), surface:sf, peakDeg:peakDeg});
-      shapeLabel='Cylinder + Hopper';
+      shapeLabel='Cylinder + hopper';
     } else {
       eaveH=parseFloat($('rheight').value);
       var cv=parseFloat($('rlength').value)*parseFloat($('rwidth').value)*gH;
       v={cyl:gH>0?cv:0, adj:0, hopper:0, total:gH>0?cv:0};
     }
     if(sh!=='rect'){
-      if(sf==='peaked') adjLbl='Peaked Cone (+)';
-      else if(sf==='draw') adjLbl='Draw Cone (\u2212)';
+      if(sf==='peaked') adjLbl='Peaked cone (+)';
+      else if(sf==='draw') adjLbl='Draw cone (\u2212)';
     }
     var cylVol=v.cyl, adjVol=v.adj, hopperVol=v.hopper, totVol=v.total;
     var packedBu=G.bushels(totVol, pack);                 // bin (volume) bushels
@@ -905,6 +905,9 @@
     // Update sticky bar
     $('sb-bu').textContent=fN(packedBu)+' bu';
     $('sb-val').textContent=netVal!==null?'$'+fN(netVal):(mktP>0?NA:'enter price');
+    // the bar's labels say which count and which value they show: the bushels follow the surface or the dealer count, the value names drying once it is taken off
+    $('sb-bu-l').textContent='Bin bushels, '+(dealer?'dealer count':sh==='rect'?'level':({peaked:'peaked',level:'level',draw:'drawn down'})[sf]);
+    $('sb-val-l').textContent='Value after shrink'+(dryCostTotal>0?' and drying':'');
 
     // v2: rAF-wrapped SVG draw: avoids blocking main thread on every slider pixel
     if(!_rafPending){
@@ -1033,7 +1036,7 @@
     var dry=$('rDryBu').textContent;
     var net=$('rNetVal').textContent;
     var shrink=$('rShrink').textContent;
-    var crop=$('crop').options[$('crop').selectedIndex].text.split(' ')[0];
+    var crop=$('crop').options[$('crop').selectedIndex].text.split(',')[0];   // "Corn, 56 lb, 15.5%": the crop name
     var err=$('calc-err').style.display!=='none'?$('calc-err').textContent:'';
     var line=err?'AGSIST Grain Bin | '+crop+' | '+err:'AGSIST Grain Bin | '+crop+' | '+bu+' bin bu | '+$('rMktBu').textContent+' market bu wet | '+dry+' dry bu | Shrink: '+shrink+(net!==NA?' | Net: '+net:'');
     if(navigator.clipboard){navigator.clipboard.writeText(line).then(function(){showCopied();});}
