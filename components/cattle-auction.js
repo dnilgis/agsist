@@ -128,7 +128,7 @@
     return age >= 0 && age <= TODAY_DAYS ? 'Cattle prices today:' : 'Latest cattle prices:';
   }
 
-  /* A place saved anywhere on the site (saved-place.js) when this page has none of its own (Sig, Oct 19: "a saved
+  /* A place saved anywhere on the site (saved-place.js) when this page has none of its own (Oct 19 rule: "a saved
    * ZIP still works at once"): {zip} first, else {here, label} from the saved coordinates, else {state}; null
    * when nothing usable is saved. Pure. */
   function sitePlace(p) {
