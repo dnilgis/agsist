@@ -247,7 +247,7 @@
             </div>
             <div class="input-grid cols-2">
               <div><label for="floorIn">Aeration floor (in)</label><input type="number" id="floorIn" value="0" min="0" step="1" inputmode="numeric" oninput="calc()"></div>
-              <div style="display:flex;align-items:flex-end;padding-bottom:2px"><span class="field-hint" style="margin:0">The raised floor the fan blows air up through. Measure its height off the concrete; leave 0 if your bin has none. One big bin maker&rsquo;s chart counts a 12 in floor.</span></div>
+              <div style="display:flex;align-items:flex-end;padding-bottom:2px"><span class="field-hint" style="margin:0">The raised floor the fan blows air up through. Measure its height off the concrete; leave 0 if your bin has none. One big bin maker&rsquo;s chart counts a 12 in floor.<span id="floor-cost" hidden></span></span></div>
             </div>
           </div>
 
@@ -724,6 +724,21 @@
     showDepth();
   }
 
+  /* Dec 6: what the aeration floor costs in room: bushels of this bin full to the eave on the concrete (floor 0)
+     less full to the eave on the reader's floor, at the same surface, peak and pack, rounded to 10 bu.
+     test/grain-bin-floor-cost.test.mjs */
+  function floorCostBu(G,d,eaveH,floorIn,sf,peakDeg,pack){
+    var fl=(isFinite(floorIn)&&floorIn>0)?floorIn/12:0;
+    if(!(fl>0)||!(d>0)||!(eaveH>fl)) return null;
+    var full=function(h){return G.bushels(G.roundBin({d:d, grainH:h, surface:sf, peakDeg:peakDeg}).total, pack);};
+    return Math.round((full(eaveH)-full(eaveH-fl))/10)*10;
+  }
+  function floorCost(r,eaveH,sf,peakDeg,pack){
+    var el=$('floor-cost'); if(!el) return;
+    var fi=parseFloat($('floorIn').value), bu=floorCostBu(G,2*r,eaveH,fi,sf,peakDeg,pack);
+    if(bu==null){el.hidden=true; el.textContent=''; return;}
+    el.textContent=' Your '+fi+' in floor costs about '+fN(bu)+' bu.'; el.hidden=false;
+  }
   function floorFt(){var v=parseFloat($('floorIn').value); return (isFinite(v)&&v>0)?v/12:0;}
   // Moving the slider drops a taped "below the eave" reading; typing one sets the depth.
   function onDepth(){$('belowEave').value=''; calc();}  // calc() calls syncDepth() which calls showDepth()
@@ -800,6 +815,7 @@
 
   function calc(){
     syncDepth();
+    var _fc=$('floor-cost'); if(_fc) _fc.hidden=true;   // shown again by floorCost() for a round bin with a floor
     var crop=$('crop').value, sh=shape(), sf=surface(), cr=CROPS[crop];
     var _err=inputError(sh), _errEl=$('calc-err');
     if(_err){
@@ -826,6 +842,7 @@
     if(sh==='round'){
       r=parseFloat($('diameter').value)/2; eaveH=parseFloat($('height').value);
       v=G.roundBin({d:2*r, grainH:gH, surface:sf, peakDeg:peakDeg});
+      floorCost(r,eaveH,sf,peakDeg,pack);
     } else if(sh==='hopper'){
       r=parseFloat($('hdiameter').value)/2; eaveH=parseFloat($('hcylheight').value);
       // inputError guarantees 0 < angle < 80. The hopper holds its cone even with the cylinder empty.
