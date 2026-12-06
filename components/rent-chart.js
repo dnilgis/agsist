@@ -291,17 +291,22 @@
         var peak = m.hot.some(function (r) { if (y < r[0] || y > r[1]) return false; for (var k = r[0]; k <= r[1]; k++) if ((priceAt(m, k) || 0) > p) return false; return true; });
         labs.push({ y: y, p: p, x: x, hot: p > 5, rank: peak ? 0 : y === pl ? 1 : 2 });
       });
-      labs.sort(function (a, b) { return a.rank - b.rank || a.y - b.y; }).forEach(function (l) {
-        if (l.rank === 2 && !every) return;
-        if (g.card && l.rank !== 0) return;   // the picture names only the peaks of the over-$5 years
-        var ly = ysc(l.p) - size * 0.4, s = cents(l.p);
-        if (free(l.x, ly, s, size, 'middle', l.hot)) put(l.x, ly, s, size, (l.hot ? 'k-i' : '') + ' s', 'middle', l.hot, 'price');
-      });
+      // 'not out yet' first: it stays in its own column, and the price labels give way to it
       yrs.forEach(function (y) {
         if (priceAt(m, y) != null || pl == null || y <= pl) return;
         var x = g.x(y), last = y === g.to && !g.phone;   // the last column may reach into the right gutter, so the words stay level
         if (wid('not out', size) <= g.slot - 2 || (last && wid('not out', size) / 2 <= g.slot / 2 + g.R - 4)) { put(x, g.sb - size * 1.5, 'not out', size, 'k-m s', 'middle'); put(x, g.sb - size * 0.35, 'yet', size, 'k-m s', 'middle'); }
         else if (!boxes.some(function (q) { return q.x0 < x + 8 && x - 8 < q.x1 && q.y0 < g.sb && g.sb - 3 - wid('not out', size) < q.y1; })) up(x, g.sb - 3, 'not out', size, 'k-m s');
+      });
+      labs.sort(function (a, b) { return a.rank - b.rank || a.y - b.y; }).forEach(function (l) {
+        if (l.rank === 2 && !every) return;
+        if (g.card && l.rank !== 0) return;   // the picture names only the peaks of the over-$5 years
+        var ly = ysc(l.p) - size * 0.4, s = cents(l.p);
+        // centred over its bar, else ending at the bar's right edge (clear of a 'not out yet' column on its right), else left out
+        [[l.x, 'middle'], [l.x + bw / 2, 'end']].some(function (c) {
+          if (!free(c[0], ly, s, size, c[1], l.hot)) return false;
+          put(c[0], ly, s, size, (l.hot ? 'k-i' : '') + ' s', c[1], l.hot, 'price'); return true;
+        });
       });
     }
     // years along the bottom: every year that fits, always the last; the year read in bold, its neighbours give way
