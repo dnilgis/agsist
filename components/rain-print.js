@@ -836,8 +836,10 @@
        normal, the normals shown and the remarkable days on (2026-10-15),
        unless the link says cmp=, normals=0 or records=0. The normals go with the
        30-year comparison only, as the boxes do: a hand link with cmp=station or
-       cmp=none leaves them off unless it says normals=1. */
-    var hand = !q.get('style'), cmp = q.get('cmp') || (hand ? 'normal' : null);
+       cmp=none leaves them off unless it says normals=1.
+       Dec 6, 2026: a county page's links carry style= (the style its print showed) and are still hand links: the tool's
+       own links always carry layout= with style= (toParams), so a link without layout= is a hand link with any style. */
+    var hand = !(q.get('style') && q.get('layout')), cmp = q.get('cmp') || (hand ? 'normal' : null);
     var dflt = function (k, on) { var v = q.get(k); return v === null ? (hand && on ? '1' : null) : v; };
     return normalize({ place: q.get('place'), station: q.get('station'), year: q.get('year'), layout: q.get('layout'),
       palette: q.get('palette'), size: q.get('size'), cmp: cmp, name: q.get('name'), markers: markers, gift: q.get('gift'),
@@ -1253,6 +1255,19 @@
     });
     return Promise.race([f, race]);
   }
+  /* The draw's own NOAA asks (the station list and a year's days) try once more after a short pause when NOAA answered
+     with a server error, an answer that isn't data, no answer at all, or no answer in FETCH_MS (Dec 6, 2026: 7 of 63
+     draws failed Dec 1 to 5, and most of the classes rain_print_draw_fail can send are these passing NOAA failures).
+     A 4xx, a stopped ask ('stale') or a second failure goes on to the reader as before. */
+  var RETRY_MS = 1200;
+  function retryable(err) { return !!(err && err !== 'stale' && err.retry && !(+err.status >= 400 && +err.status < 500)); }
+  function askJson(url) {
+    var once = function () { return safeFetch(url).then(function (r) { return r.json(); }); };
+    return once().then(null, function (err) {
+      if (!retryable(err)) throw err;
+      return new Promise(function (res) { setTimeout(res, RETRY_MS); }).then(once);
+    });
+  }
   // the town lookup; the page keeps the reader's own pick from a "which one?" list (PICKED) in front of it
   var GEO_CACHE = new Map();   // query -> the town found (a redraw doesn't ask again)
   var GEO_LANG = 'en';         // the language a Canadian town lookup answers its errors in (the page sets it)
@@ -1371,8 +1386,11 @@
     var ask = ca && CA() ? CA().stations(safeFetch, lat, lon, year, caEnv(year)) : stationsAsk(lat, lon, year);
     return ask.then(function (list) { STN_CACHE.set(key, list); return list; });
   }
-  function stationsAsk(lat, lon, year) {
-    var d = 0.6;
+  /* Dec 6, 2026: a box with no station that has the year (the no-station draw failure: open country, or a year few gauges
+     kept) is asked once more twice as wide, so the nearest station with a full year draws, its distance in the list as always. */
+  var WIDE_BOX = 1.2;
+  function stationsAsk(lat, lon, year, wide) {
+    var d = wide || 0.6;
     var box = [lon - d, lat - d, lon + d, lat + d].map(function (x) { return x.toFixed(3); }).join(',');
     var u = 'https://data.rcc-acis.org/StnMeta?' + new URLSearchParams({
       bbox: box,
@@ -1388,7 +1406,7 @@
       (j && j.meta || []).forEach(function (m) { if (m.sids && m.sids[0]) by[cleanSid(m.sids[0])] = m.valid_daterange && m.valid_daterange[0]; });
       return by;
     }).then(null, function () { return null; });
-    return Promise.all([safeFetch(u).then(function (r) { return r.json(); }), snowP]).then(function (res) {
+    return Promise.all([askJson(u), snowP]).then(function (res) {
       var j = res[0], snow = res[1];
       return (j.meta || []).filter(function (m) { return m.ll && m.sids && m.sids[0] && m.valid_daterange && m.valid_daterange[0] && m.valid_daterange[0][0] <= y0 && m.valid_daterange[0][1] >= y1; })
         .map(function (m) {
@@ -1396,7 +1414,7 @@
           return Object.assign({}, m, { sid: sid, km: haversine(lat, lon, m.ll[1], m.ll[0]), snowOk: snow ? spans(snow[sid], y0, y1) : null });
         })
         .sort(function (a, b) { return a.km - b.km; });
-    });
+    }).then(function (list) { return list.length || wide ? list : stationsAsk(lat, lon, year, WIDE_BOX); });
   }
 
   /* THE AUTO PICK (2026-10-15). Chetek 2025 took a
@@ -1549,7 +1567,7 @@
     var open = lastYearOpen(year), key = sid + '|' + year + (open ? '|open' : '');
     if (DAILY_CACHE.has(key)) return Promise.resolve(DAILY_CACHE.get(key));
     var u = 'https://data.rcc-acis.org/StnData?' + new URLSearchParams({ sid: sid, sdate: year + '-01-01', edate: lastDayOf(year), elems: 'pcpn,avgt,snow,maxt,mint', meta: 'name,state,ll' });
-    var ask = isSpot(sid) ? spotYearJson(sid, year) : CA() && CA().isSid(sid) ? CA().yearJson(safeFetch, sid, year, caEnv(year)) : safeFetch(u).then(function (r) { return r.json(); });
+    var ask = isSpot(sid) ? spotYearJson(sid, year) : CA() && CA().isSid(sid) ? CA().yearJson(safeFetch, sid, year, caEnv(year)) : askJson(u);
     return ask.then(function (j) {
       if (j.error || !Array.isArray(j.data)) throw new Error('That station has no rain record for this year. Pick another one under Weather station.');
       var days = [];
