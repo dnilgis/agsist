@@ -50,9 +50,9 @@
            page that printed only the first read 599 on a day it had 935. */
         if (n.readers != null) {
           var when = (d.directoryGenerated || '').slice(0, 16).replace('T', ' ');
+          /* Dec 6: no boards-read tally beside the one count (elevators with a current bid, #cl-bids) */
           foot.textContent += ' We have readers for ' + n.readers.toLocaleString() +
-            ' of them; ' + (n.read || 0).toLocaleString() + ' answered the pass this map ' +
-            'was built from' + (when ? ' (' + when + ' UTC)' : '') + '.';
+            ' of them' + (when ? ' (map built ' + when + ' UTC)' : '') + '.';
         }
       }
 

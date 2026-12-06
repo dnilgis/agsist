@@ -40,13 +40,12 @@
   function paintNet(d) {
     var el = document.getElementById('cl-net');
     var n = d && d.counts;
-    if (!el || !n || typeof n.read !== 'number' || typeof n.known !== 'number') return;
+    if (!el || !n || typeof n.known !== 'number') return;
     var when = fmtCT(d.directoryGenerated || d.generated);
-    el.innerHTML = 'In the read ' + (when ? 'of ' + esc(when) : 'this page was built from') +
-      ', AGSIST read <span class="num">' + n.read.toLocaleString('en-US') + '</span> elevator boards direct. ' +
-      /* wave1-E: the quiet boards are counted too, from the same file (counts.quiet). */
-      (typeof n.quiet === 'number' && n.quiet > 0 ? '<span class="num">' + n.quiet.toLocaleString('en-US') + '</span> more have a reader that did not answer that pass. ' : '') +
-      'It knows <span class="num">' + n.known.toLocaleString('en-US') + '</span> more elevators that have no reader yet. ' +
+    /* Dec 6 (one elevator count): no boards-read tally; the count of elevators with a current bid is #cl-bids. */
+    el.innerHTML = (typeof n.quiet === 'number' && n.quiet > 0 ? 'In the pass ' + (when ? 'of ' + esc(when) : 'this page was built from') +
+      ', <span class="num">' + n.quiet.toLocaleString('en-US') + '</span> elevators with a reader did not answer. ' : '') +
+      'AGSIST knows <span class="num">' + n.known.toLocaleString('en-US') + '</span> more elevators that have no reader yet. ' +
       '<a href="#coverage-map">See the map</a>.';
   }
   /* /elevators#claim: the map and its counts load after the browser has
