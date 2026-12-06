@@ -532,7 +532,8 @@
     if (out.length === 1) {
       /* the hub: its deadline line and the national answer */
       out[0] = 'ARC or PLC for 2026, by county';
-      [].forEach.call(d.querySelectorAll('.ap-first, #quick-answer .ap-lead'), function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
+      /* Dec 6, 2026: the box is one line per crop; each goes in as its own line, the "pick your county above" line left out */
+      [].forEach.call(d.querySelectorAll('.ap-first, #quick-answer .ap-lead p:not(.ap-lead-go)'), function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
     }
     return out;
   }
