@@ -152,7 +152,10 @@
   }
   function styleLinks(style) {
     doc.querySelectorAll('.rc-buy a, .rc-sell a').forEach(function (a) {
-      var h = a.getAttribute('href') || '', n = withStyle(h, style);
+      // only the links that name this print carry a style (the builder writes it); the bare "any year" link stays bare
+      var h = a.getAttribute('href') || '';
+      if (!/[?&]style=/.test(h)) return;
+      var n = withStyle(h, style);
       if (n !== h) a.setAttribute('href', n);
     });
   }
