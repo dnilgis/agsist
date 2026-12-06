@@ -1279,11 +1279,17 @@ try {
       el.textContent = 'elevator-board stats unavailable this load';
       return;
     }
-    var dt = new Date(d.generated);
-    var when = isNaN(dt.getTime()) ? d.generated : dt.toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:'America/Chicago'}) + ' CT';
-    var st = window.AgAsOf ? AgAsOf.html(d.generated, 'bids') : '';
-    el[st ? 'innerHTML' : 'textContent'] = 'Current cash bids from ' + b.elevators.toLocaleString('en-US') + ' elevators in '
-      + b.towns.toLocaleString('en-US') + ' towns · ' + (st || when);
+    /* Dec 6: the stamp always names its day, as /cash-bids does ("Updated Dec 5, 1:21 pm CT"); a bare
+       "Updated 1:37 pm" read as today on a Saturday morning. Not data-asof, so the minute refresh keeps the day. */
+    var dt = new Date(d.generated), when = '';
+    if (!isNaN(dt.getTime())) {
+      var pt = {};
+      try { new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', hour12:true, timeZone:'America/Chicago'}).formatToParts(dt).forEach(function(p){ pt[p.type] = p.value; }); } catch (e) {}
+      if (pt.month && pt.day && pt.hour && pt.minute) when = 'Updated ' + pt.month + ' ' + pt.day + ', ' + pt.hour + ':' + pt.minute + ' ' + String(pt.dayPeriod || '').toLowerCase() + ' CT';
+    }
+    var sn = when && window.AgAsOf && AgAsOf.staleness ? AgAsOf.staleness(d.generated, 'bids') : null;
+    el.textContent = 'Current cash bids from ' + b.elevators.toLocaleString('en-US') + ' elevators in '
+      + b.towns.toLocaleString('en-US') + ' towns' + (when ? ' · ' + when : '') + (sn && sn.stale && sn.note ? ' · ' + sn.note : '');
   }).catch(function(){
     el.textContent = 'elevator-board stats unavailable this load';
   });
@@ -1769,7 +1775,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true);
 <script src="/components/home-yield.js?v=15" defer></script>
 <script src="/components/report-live.js?v=1" defer></script>
 <script src="/components/cot-glance.js?v=6"></script>
-<script src="/components/home.js?v=34"></script>
+<script src="/components/home.js?v=35"></script>
 <script src="/components/home-land.js?v=5" defer></script>
 <script src="/components/happening.js?v=5" defer></script>
 <script src="/components/home-planting.js?v=8" defer></script>
