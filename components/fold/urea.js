@@ -244,10 +244,15 @@ function applyTempGate(score,tempF){
 
 function scoreToLevel(s){if(s<30)return'low';if(s<55)return'moderate';if(s<75)return'high';return'extreme';}
 (function(){var up=document.getElementById('urea-price-line');function letGo(){if(up)up.classList.remove('up-wait');}
-try{(window.AgFertPick?AgFertPick.load():fetch('/data/fertilizer-prices.json').then(function(r){return r.ok?r.json():null;})).then(function(d){
-  letGo();var el=up;if(!el||!d||!d.prices)return;
-  var u=d.prices.filter(function(p){return p.key==='urea';})[0];
-  if(!u||typeof u.price!=='number'||!(u.price>0)||!u.as_of)return;
+/* Dec 6, 2026: the co-op price, else the USDA dealer survey price for the reader's state, labelled (components/fert-pick.js
+   load with usda). The files answered with neither price: one plain line, no held gap under it. A failed read lets go
+   of the hold and shows nothing, as before. */
+function none(){if(!up)return;up.innerHTML='Urea: no current price; call your dealer. <a href="/fertilizer">All fertilizer prices</a>.';up.classList.add('up-none');up.hidden=false;}
+try{(window.AgFertPick?AgFertPick.load(undefined,{usda:true}):fetch('/data/fertilizer-prices.json').then(function(r){return r.ok?r.json():null;})).then(function(d){
+  var el=up;if(!el){letGo();return;}
+  var u=d&&d.prices?d.prices.filter(function(p){return p.key==='urea';})[0]:null;
+  if(!u||typeof u.price!=='number'||!(u.price>0)||!u.as_of||!(parseFloat(String(u.symbol||'').split('-')[0])>0)){none();letGo();return;}
+  letGo();
   var when=new Date(u.as_of+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
   var nPct=parseFloat(String(u.symbol||'').split('-')[0]);if(!(nPct>0))return;
   var perN=(u.price/(2000*nPct/100)).toFixed(2);
@@ -261,13 +266,13 @@ function cheapestN(d){
   var best=null;
   ((d&&d.prices)||[]).forEach(function(p){var m=/^(\d+)-0-0$/.exec(String(p.symbol||''));
     if(!m||p.unit!=='$/ton'||typeof p.price!=='number'||!(p.price>0)||!p.as_of)return;
-    var per=p.price/(2000*(+m[1])/100);if(!best||per<best.per)best={name:p.name,per:per,as_of:p.as_of};});
+    var per=p.price/(2000*(+m[1])/100);if(!best||per<best.per)best={name:p.name,per:per,as_of:p.as_of,usda:p.src==='usda',where:p.where||p.region||''};});
   return best;
 }
-(function(){try{(window.AgFertPick?AgFertPick.load():fetch('/data/fertilizer-prices.json').then(function(r){return r.ok?r.json():null;})).then(function(d){
+(function(){try{(window.AgFertPick?AgFertPick.load(undefined,{usda:true}):fetch('/data/fertilizer-prices.json').then(function(r){return r.ok?r.json():null;})).then(function(d){
   var el=document.getElementById('urea-cheapest-n'),b=cheapestN(d);if(!el||!b)return;
   var when=new Date(b.as_of+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric'});
-  el.textContent=' At posted co-op prices (as of '+when+'), the cheapest N per lb is '+b.name.toLowerCase()+', about $'+b.per.toFixed(2)+'.';
+  el.textContent=(b.usda?' At the USDA dealer survey ('+b.where+', '+when+')':' At posted co-op prices (as of '+when+')')+', the cheapest N per lb is '+b.name.toLowerCase()+', about $'+b.per.toFixed(2)+'.';
   el.hidden=false;}).catch(function(){});}catch(e){}})();
 function scoreToLabel(s){var l=scoreToLevel(s);return{low:'Low Risk',moderate:'Moderate Risk',high:'High Risk',extreme:'Extreme Risk'}[l];}
 function riskColor(level){return{low:'var(--risk-low)',moderate:'var(--risk-mod)',high:'var(--risk-high)',extreme:'var(--risk-extreme)'}[level]||'var(--risk-mod)';}
