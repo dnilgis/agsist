@@ -496,7 +496,8 @@
   .rp-start{margin:.9rem 0 0}
   /* the trust line under the order box (Dec 6, 2026): plain text in the page, so its room is there from the first paint */
   .rp-trust{margin:.5rem 0 0;font-size:var(--fs-sm);line-height:1.45;color:var(--text-dim)}
-  .rp-now .rp-trust{margin:.45rem 0 .5rem}
+  .rp-now .rp-trust{margin:-.3rem 0 .3rem}   /* a wide screen: close under the gift link's tall tap row, so the box still ends on the first screen */
+  @media(max-width:899px){.rp-now .rp-trust{margin:.45rem 0 .5rem}}
   .rp-start-note{display:none;margin:.45rem 0 0;font-size:var(--fs-sm);color:var(--text-dim)}
   @media (max-width:899px){.rp-start{margin:.7rem 0 0}.rp-start .btn{width:100%}.rp-start-note{display:block}}
   /* phone (Dec 1, 2026, funnel audit): the layers and the words fold behind one control, so the path reads town, draw,
