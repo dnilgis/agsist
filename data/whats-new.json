@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-06-home-wheat-rent",
+   "date": "2026-12-06",
+   "title": "KC wheat on the next contract, dated bid counts",
+   "line": "Home shows KC wheat on the same contract as the Kansas bids after the roll. The bid count line says its day.",
+   "link": "/"
+  },
+  {
    "id": "2026-12-05-cattle-menu",
    "date": "2026-12-05",
    "title": "Cattle tools in the menu",
