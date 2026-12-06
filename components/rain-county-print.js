@@ -31,8 +31,8 @@
      /here draws the nearest county station's year with it). It resolves true once the
      print is drawn, false when it is not (the enhanced chart stays). The county page's own
      #rc-print mounts itself, as before. */
-  root.AgRainCountyPrint = { unpack: unpack, daysOf: daysOf, usualOf: usualOf, mount: mount };   // for test/rain-county-print.test.mjs
-  var ART = '/components/rain-print-art.js?v=25', ENGINE = '/components/rain-print.js?v=105';
+  root.AgRainCountyPrint = { unpack: unpack, daysOf: daysOf, usualOf: usualOf, mount: mount, fitDays: fitDays, withStyle: withStyle, clauseState: clauseState };   // for test/rain-county-print.test.mjs
+  var ART = '/components/rain-print-art.js?v=25', ENGINE = '/components/rain-print.js?v=106';
   // "Watch it draw" (2026-10-20): loaded only when a reader taps it
   var DRAW = '/components/rain-print-draw.js?v=5';
   var MISS_BLOCK = 31, MIN_DAYS = 60;
@@ -121,6 +121,45 @@
     return { normal: daily.slice(), daily: daily, cum: cum, total: run };
   }
 
+  /* The days file and the page a day apart (Dec 6, 2026): the page is rebuilt after the day's data run while a browser
+     can still hold yesterday's days file, or the other way round, and the print (and the buy line under it) used to give
+     up on any difference. fitDays(RP, days, D) gives the days to draw, or null:
+       - the same count: the same total as the page, as before;
+       - the file 1 or 2 days ahead: its first data-days days, which are the page's own days, so every number the page
+         prints (total, months, normals) is the print's too; their total must be the page's;
+       - the file 1 or 2 days behind (the case seen: a Dec 5 file under a Dec 6 page): the file's days, drawn as the year
+         so far through its own last day, with no total above the page's; behind: true, and the caller draws no normal
+         (the page's month normals cover days the file lacks, so they cannot be split honestly);
+       - anything more apart: null. */
+  var DAY_SLACK = 2;
+  function fitDays(RP, days, D) {
+    var want = +D.days, total = +D.total, gap = days.length - want;
+    if (!(want > 0) || !isFinite(total) || Math.abs(gap) > DAY_SLACK) return null;
+    if (gap > 0) days = RP.closeOpenS ? RP.closeOpenS(days.slice(0, want)) : days.slice(0, want);
+    var d = RP.derive(days);
+    if (gap >= 0 ? Math.abs(d.total - total) > 0.011 : d.total > total + 0.011) return null;
+    return { days: days, d: d, behind: gap < 0 };
+  }
+
+  /* The style the reader sees goes with the Rain Print links on the county page (Dec 6, 2026): the page opens on Roots, so
+     its links carry view=r2, and a tap on Staircase or Roots moves every link to that style. /rain-print opens on it, and the
+     review sheet names it (components/rain-print.js fromParams: view= sets the style and keeps a hand link's defaults). */
+  function withStyle(href, style) {
+    if (!/^r[12]$/.test(style || '') || !/^\/rain-print(?:[?#]|$)/.test(href || '')) return href;
+    var at = href.indexOf('#'), hash = at < 0 ? '' : href.slice(at), base = at < 0 ? href : href.slice(0, at);
+    if (/[?&]view=[^&]*/.test(base)) return base.replace(/([?&])view=[^&]*/, '$1view=' + style) + hash;
+    return base + (base.indexOf('?') < 0 ? '?' : '&') + 'view=' + style + hash;
+  }
+  function styleLinks(style) {
+    doc.querySelectorAll('.rc-buy a, .rc-sell a, .h-rp-buy a').forEach(function (a) {
+      // only the links that name this print carry a view (the builder writes it); the bare "any year" link stays bare
+      var h = a.getAttribute('href') || '';
+      if (!/[?&]view=/.test(h)) return;
+      var n = withStyle(h, style);
+      if (n !== h) a.setAttribute('href', n);
+    });
+  }
+
   function mount(fig) {
     if (!fig || !fig.dataset) return Promise.resolve(false);
     var D = fig.dataset;
@@ -144,22 +183,37 @@
       var el = box.querySelector('svg');
       if (el) { el.removeAttribute('width'); el.removeAttribute('height'); }
       fig.querySelectorAll('button[data-style]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-style') === style ? 'true' : 'false'); });
+      if (fig.id === 'rc-print' || fig.id === 'h-rp') styleLinks(style);   // the county page, and Fast Facts' print (its .h-rp-buy link)
     }
 
+    function getDays(reload) {
+      return fetch('/data/rain/daily/' + D.st + '.json', reload ? { cache: 'reload' } : undefined).then(function (r) { if (!r.ok) throw new Error('no days'); return r.json(); });
+    }
     function go() {
       return Promise.all([
-        fetch('/data/rain/daily/' + D.st + '.json').then(function (r) { if (!r.ok) throw new Error('no days'); return r.json(); }),
+        getDays(false),
         script(ART, function () { return !!root.AgRainArt; }).then(function () { return script(ENGINE, function () { return !!root.RainPrint; }); }),
         fonts()
       ]).then(function (res) {
-        var j = res[0], RP = root.RainPrint, year = +D.year;
-        var rec = j && j.counties && j.counties[D.fips];
-        if (!rec || +j.year !== year) return false;
-        var days = daysOf(RP, year, rec), d = RP.derive(days);
-        // the print must be this page's year: the same days, the same total
-        if (days.length !== +D.days || Math.abs(d.total - +D.total) > 0.011) return false;
+        var RP = root.RainPrint, year = +D.year;
+        var read = function (j) {
+          var rec = j && j.counties && j.counties[D.fips];
+          return rec && +j.year === year ? daysOf(RP, year, rec) : null;
+        };
+        var days = read(res[0]);
+        // a days file behind the page (a copy held from before the day's run): ask the server once more for today's
+        var again = days && days.length < +D.days ? getDays(true).then(read, function () { return null; }) : Promise.resolve(null);
+        return again.then(function (fresh) { return fresh && fresh.length > days.length ? fresh : days; });
+      }).then(function (days) {
+        var RP = root.RainPrint, year = +D.year;
+        if (!days) return false;
+        // the print must be this page's year: the page's days and total, or a day or two either side (fitDays)
+        var fit = fitDays(RP, days, D);
+        if (!fit) return false;
+        days = fit.days;
+        var d = fit.d;
         if (d.missing > MISS_BLOCK || days.length < MIN_DAYS) return false;
-        state = { RP: RP, days: days, d: d, preview: days.length < (isLeap(year) ? 366 : 365), ov: usualOf(days, D.mn, D.usual) };
+        state = { RP: RP, days: days, d: d, preview: days.length < (isLeap(year) ? 366 : 365), ov: fit.behind ? null : usualOf(days, D.mn, D.usual) };
         /* the style the page ships pressed opens first: Roots on county pages (Oct 28 2026),
            Staircase where a figure presses it (/here) or presses none */
         var pre = fig.querySelector('.rc-print-styles [data-style][aria-pressed="true"]');
@@ -167,7 +221,11 @@
         fig.classList.add('rc-print-on');
         fig.hidden = false;   // a figure shipped hidden (Oct 20 to 27 county pages) shows; since Oct 28 the county one ships shown, the chart in it
         var cap = fig.querySelector('.rc-cap-print'), old = fig.querySelector('.rc-cap-chart');
-        if (cap) cap.hidden = false;
+        if (cap) {
+          // drawn from a days file behind the page: no normal on the print, so the caption leaves out its sentence about it
+          if (fit.behind) { var gi = cap.innerHTML.indexOf(' The gray number'); if (gi > 0) cap.innerHTML = cap.innerHTML.slice(0, gi); }
+          cap.hidden = false;
+        }
         if (old) old.hidden = true;
         var tg = fig.querySelector('.rc-print-styles');
         if (tg) {
@@ -247,6 +305,14 @@
      (data-until, from data/rain-print.json); once the Chicago date is past that day, the plain text shows in its place and the clause
      and its button go unseen, in place (rain-county.css .rc-buy-late), so nothing moves. window.AGSIST_TODAY ("YYYY-MM-DD") is
      set only by tests. */
+  /* '' (through the framed cutoff), 'last' (the print cutoff's own day, when it falls after the framed one, on a page that
+     carries the last-day text: "Last day" is true that day alone) or 'late' (any other day past the framed cutoff).
+     Dates are YYYY-MM-DD, compared as text. */
+  function clauseState(t, until, printUntil, hasLast) {
+    var iso = /^\d{4}-\d{2}-\d{2}$/;
+    if (!(iso.test(t || '') && iso.test(until || '')) || t <= until) return '';
+    return hasLast && iso.test(printUntil || '') && printUntil > until && t === printUntil ? 'last' : 'late';
+  }
   function dateClause() {
     var b = doc.querySelector('.rc-buy[data-until]');
     if (!b) return;
@@ -254,7 +320,11 @@
     if (!t) {
       try { t = new root.Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { t = ''; }
     }
-    if (!(t && t > b.getAttribute('data-until'))) return;
+    var st = clauseState(t, b.getAttribute('data-until'), b.getAttribute('data-print-until'), !!b.querySelector('.rc-b-c'));
+    if (!st) return;
+    /* Dec 6, 2026: the day after the framed cutoff is still the print's last day (print_christmas_cutoff, data-print-until):
+       that day alone the line says so and last year's button stays first and gold; the day after, the late line below. */
+    if (st === 'last') { b.classList.add('rc-buy-last'); return; }
     b.classList.add('rc-buy-late');
     /* Dec 4, 2026: through the cutoff last year's button leads (first, gold); past it that button leaves the row and this
        year's becomes the gold one. The line is still held unseen when this runs (before the print draws), so nothing moves. */
