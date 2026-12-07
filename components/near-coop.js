@@ -146,9 +146,9 @@
     var loc = o.loc, now = o.now || Date.now(), list = coops(o.coops, o.places, loc, now), out = coopLines(list, loc), src = [];
     var sc = stateCorn(o.basis, o.prices, loc.state, now), n = cheapN(o.list);
     if (sc && n) {
-      var r = n.lb / sc.cash, rf = n.lb / (sc.close / 100);
-      out.push('<b>N:corn at ' + esc(sc.name) + ' basis: ' + r.toFixed(3) + '</b>. ' + esc(n.name) + ' at ' + usd(n.price) + ' a ton (' + esc(n.label) + ') is ' + usd2(n.lb) + ' a lb of N. ' +
-        cornWords(sc) + ' is about ' + usd2(sc.cash) + ' cash, so basis makes N ' + (r > rf ? 'dearer' : 'cheaper') + ' against your corn than on futures alone.');
+      /* no ratio here: the page's one N:corn ratio is its own, labelled, under Cheapest (Dec 7, 2026) */
+      out.push('<b>' + esc(n.name) + ' at ' + usd(n.price) + ' a ton is ' + usd2(n.lb) + ' a lb of N</b> (' + esc(n.label) + '). ' +
+        cornWords(sc) + ' is about ' + usd2(sc.cash) + ' cash.');
       src.push('Basis: ' + medOf(sc.n, sc.companies).replace(/^median of \d+ /, '$&AGSIST network ') + ' in ' + esc(sc.name) + ', bids as of ' + ct(sc.asOf) + '.');
     }
     if (list.length) src.unshift('Co-op prices as each co-op posted them. Call to confirm.');
