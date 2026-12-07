@@ -205,13 +205,14 @@
   /* right after the print is drawn: the order, under the print, before the layers and the steps */
   .rp-now{margin:.75rem 0 0;padding:12px 14px 6px;border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:var(--r-md);background:var(--surface)}
   .rp-now:not(.rp-now-on):not(.rp-now-trust),.rp-now-alts[hidden],.rp-now-gift[hidden]{display:none}
-  /* a town link moved the trust line in here (rp-now-trust): until a print draws (or if it never does: town not found,
-     NOAA down, the script blocked) the box shows only that line, as plain text where the box sits, with no empty frame.
-     A phone keeps the box's room while the print may still come (until rp-now-set: rain-print.js sets it once it knows,
-     and the script tag's onerror if the script never loads), so the line never jumps with the loading note. */
+  /* a town link moved the trust line in here (rp-now-trust): if a print never draws (town not found, NOAA down, the
+     script blocked) the box shows only that line, as plain text where the box sits, with no empty frame. That waits for
+     rp-now-set at every width (rain-print.js sets it once it knows, the script tag's onerror if the script never loads):
+     while the print may still come the box stays as before (hidden; a phone keeps its room), so a drawn visit never shows
+     the line alone first and the box never grows around it (checker, Dec 7: 0.021 at 1280). */
+  html:not(.rp-now-set) .rp-now-trust:not(.rp-now-on){display:none}
   html.rp-now-set .rp-now-trust:not(.rp-now-on){margin:.5rem 0 0;padding:0;border:0;background:none}
   html.rp-now-set .rp-now-trust:not(.rp-now-on)>:not(.rp-trust){display:none}
-  @media(min-width:900px){.rp-now-trust:not(.rp-now-on){margin:.5rem 0 0;padding:0;border:0;background:none}.rp-now-trust:not(.rp-now-on)>:not(.rp-trust){display:none}}
   .rp-now-t{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.4;color:var(--text)}
   .rp-now-t b,.rp-now-alt b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
   .rp-now-when{display:block;margin:.2rem 0 0;font-size:var(--fs-sm);font-weight:400;line-height:1.45;color:var(--text-dim)}
