@@ -61,6 +61,10 @@
    "to": "/rain/kentucky",
    "since": "2026-10-14"
   },
+  "rain/louisiana/allen-parish.html": {
+   "to": "/rain/louisiana",
+   "since": "2026-12-07"
+  },
   "rain/louisiana/st-helena-parish.html": {
    "to": "/rain/louisiana",
    "since": "2026-11-10"
@@ -160,10 +164,6 @@
   "rain/texas/delta-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
-  },
-  "rain/texas/donley-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-12-04"
   },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",

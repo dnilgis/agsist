@@ -1,257 +1,257 @@
 {
  "rain": {
-  "v": "b8780496",
-  "alt": "Map of the US by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026: 2,761 counties with a weather station.",
+  "v": "9096d7a4",
+  "alt": "Map of the US by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026: 2,775 counties with a weather station.",
   "t": "normal"
  },
  "rain-ak": {
-  "v": "1082fdd6",
-  "alt": "Map of Alaska by borough or census area, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 13 of 21 boroughs and census areas are wetter than normal, and the typical borough or census area is at 102%.",
+  "v": "5fcfc4c9",
+  "alt": "Map of Alaska by borough or census area, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 12 of 21 boroughs and census areas are wetter than normal, and the typical borough or census area is at 105%.",
   "t": "normal"
  },
  "rain-al": {
-  "v": "f53f75a5",
-  "alt": "Map of Alabama by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 9 of 50 counties are wetter than normal, and the typical county is at 89%.",
+  "v": "f4918cf7",
+  "alt": "Map of Alabama by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 11 of 50 counties are wetter than normal, and the typical county is at 90%.",
   "t": "normal"
  },
  "rain-ar": {
-  "v": "d35d1f62",
-  "alt": "Map of Arkansas by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 1 of 53 counties are wetter than normal, and the typical county is at 68%.",
+  "v": "e754ed9c",
+  "alt": "Map of Arkansas by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 1 of 54 counties are wetter than normal, and the typical county is at 71%.",
   "t": "normal"
  },
  "rain-az": {
-  "v": "802cd83b",
-  "alt": "Map of Arizona by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 8 of 12 counties are wetter than normal, and the typical county is at 130%.",
+  "v": "c78138df",
+  "alt": "Map of Arizona by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 9 of 11 counties are wetter than normal, and the typical county is at 133%.",
   "t": "normal"
  },
  "rain-ca": {
-  "v": "709e5209",
-  "alt": "Map of California by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 11 of 54 counties are wetter than normal, and the typical county is at 90%.",
+  "v": "567252b8",
+  "alt": "Map of California by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 24 of 55 counties are wetter than normal, and the typical county is at 98%.",
   "t": "normal"
  },
  "rain-co": {
-  "v": "ae6a8a7c",
-  "alt": "Map of Colorado by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 20 of 54 counties are wetter than normal, and the typical county is at 88%.",
+  "v": "842e7dd6",
+  "alt": "Map of Colorado by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 23 of 56 counties are wetter than normal, and the typical county is at 90%.",
   "t": "normal"
  },
  "rain-ct": {
-  "v": "5e526c7e",
-  "alt": "Map of Connecticut by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 4 of 7 counties are wetter than normal, and the typical county is at 101%.",
+  "v": "a978dfeb",
+  "alt": "Map of Connecticut by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 3 of 7 counties are wetter than normal, and the typical county is at 100%.",
   "t": "normal"
  },
  "rain-de": {
-  "v": "6a0009e1",
-  "alt": "Map of Delaware by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 1 of 2 counties are wetter than normal.",
+  "v": "fb4d0d7e",
+  "alt": "Map of Delaware by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 1 of 2 counties are wetter than normal.",
   "t": "normal"
  },
  "rain-fl": {
-  "v": "7e074b1a",
-  "alt": "Map of Florida by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 21 of 47 counties are wetter than normal, and the typical county is at 99%.",
+  "v": "b6de4fa5",
+  "alt": "Map of Florida by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 22 of 47 counties are wetter than normal, and the typical county is at 99%.",
   "t": "normal"
  },
  "rain-ga": {
-  "v": "a728659b",
-  "alt": "Map of Georgia by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 7 of 72 counties are wetter than normal, and the typical county is at 88%.",
+  "v": "f660924e",
+  "alt": "Map of Georgia by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 8 of 73 counties are wetter than normal, and the typical county is at 88%.",
   "t": "normal"
  },
  "rain-hi": {
-  "v": "232922ea",
-  "alt": "Map of Hawaii by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 4 of 4 counties are wetter than normal.",
+  "v": "772ffc87",
+  "alt": "Map of Hawaii by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 4 of 4 counties are wetter than normal.",
   "t": "normal"
  },
  "rain-ia": {
-  "v": "a909e61a",
-  "alt": "Map of Iowa by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 63 of 82 counties are wetter than normal, and the typical county is at 118%.",
+  "v": "d3c0aa37",
+  "alt": "Map of Iowa by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 64 of 82 counties are wetter than normal, and the typical county is at 120%.",
   "t": "normal"
  },
  "rain-id": {
-  "v": "a13aa4d6",
-  "alt": "Map of Idaho by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 11 of 34 counties are wetter than normal, and the typical county is at 92%.",
+  "v": "bce17573",
+  "alt": "Map of Idaho by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 10 of 34 counties are wetter than normal, and the typical county is at 94%.",
   "t": "normal"
  },
  "rain-il": {
-  "v": "105c42cf",
-  "alt": "Map of Illinois by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 41 of 71 counties are wetter than normal, and the typical county is at 103%.",
+  "v": "11e620b6",
+  "alt": "Map of Illinois by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 48 of 73 counties are wetter than normal, and the typical county is at 106%.",
   "t": "normal"
  },
  "rain-in": {
-  "v": "4a264ac9",
-  "alt": "Map of Indiana by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 50 of 71 counties are wetter than normal, and the typical county is at 105%.",
+  "v": "19171541",
+  "alt": "Map of Indiana by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 56 of 71 counties are wetter than normal, and the typical county is at 108%.",
   "t": "normal"
  },
  "rain-ks": {
-  "v": "46457c95",
-  "alt": "Map of Kansas by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 50 of 83 counties are wetter than normal, and the typical county is at 106%.",
+  "v": "a98f8f6c",
+  "alt": "Map of Kansas by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 54 of 86 counties are wetter than normal, and the typical county is at 108%.",
   "t": "normal"
  },
  "rain-ky": {
-  "v": "41546da6",
-  "alt": "Map of Kentucky by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 12 of 54 counties are wetter than normal, and the typical county is at 90%.",
+  "v": "a061f53a",
+  "alt": "Map of Kentucky by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 14 of 54 counties are wetter than normal, and the typical county is at 94%.",
   "t": "normal"
  },
  "rain-la": {
-  "v": "245b67de",
-  "alt": "Map of Louisiana by parish, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 2 of 37 parishes are wetter than normal, and the typical parish is at 77%.",
+  "v": "9c062044",
+  "alt": "Map of Louisiana by parish, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 2 of 37 parishes are wetter than normal, and the typical parish is at 79%.",
   "t": "normal"
  },
  "rain-ma": {
-  "v": "b9c45724",
-  "alt": "Map of Massachusetts by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 2 of 9 counties are wetter than normal, and the typical county is at 82%.",
+  "v": "d3dc814e",
+  "alt": "Map of Massachusetts by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 3 of 10 counties are wetter than normal, and the typical county is at 87%.",
   "t": "normal"
  },
  "rain-md": {
-  "v": "457f53cc",
-  "alt": "Map of Maryland by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 0 of 16 counties are wetter than normal, and the typical county is at 87%.",
+  "v": "602539fc",
+  "alt": "Map of Maryland by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 0 of 17 counties are wetter than normal, and the typical county is at 88%.",
   "t": "normal"
  },
  "rain-me": {
-  "v": "645308d5",
-  "alt": "Map of Maine by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 0 of 15 counties are wetter than normal, and the typical county is at 77%.",
+  "v": "8aa303ca",
+  "alt": "Map of Maine by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 0 of 14 counties are wetter than normal, and the typical county is at 76%.",
   "t": "normal"
  },
  "rain-mi": {
-  "v": "b7754182",
-  "alt": "Map of Michigan by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 44 of 65 counties are wetter than normal, and the typical county is at 105%.",
+  "v": "92dfe73f",
+  "alt": "Map of Michigan by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 42 of 67 counties are wetter than normal, and the typical county is at 104%.",
   "t": "normal"
  },
  "rain-mn": {
-  "v": "ab96e078",
-  "alt": "Map of Minnesota by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 14 of 64 counties are wetter than normal, and the typical county is at 88%.",
+  "v": "06120368",
+  "alt": "Map of Minnesota by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 12 of 64 counties are wetter than normal, and the typical county is at 90%.",
   "t": "normal"
  },
  "rain-mo": {
-  "v": "0c7a3d3b",
-  "alt": "Map of Missouri by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 44 of 97 counties are wetter than normal, and the typical county is at 98%.",
+  "v": "2d4126e4",
+  "alt": "Map of Missouri by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 52 of 98 counties are wetter than normal, and the typical county is at 102%.",
   "t": "normal"
  },
  "rain-ms": {
-  "v": "febb7492",
-  "alt": "Map of Mississippi by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 5 of 37 counties are wetter than normal, and the typical county is at 79%.",
+  "v": "c92e50f6",
+  "alt": "Map of Mississippi by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 6 of 39 counties are wetter than normal, and the typical county is at 83%.",
   "t": "normal"
  },
  "rain-mt": {
-  "v": "172031b3",
-  "alt": "Map of Montana by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 27 of 54 counties are wetter than normal, and the typical county is at 101%.",
+  "v": "791e19a9",
+  "alt": "Map of Montana by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 25 of 54 counties are wetter than normal, and the typical county is at 97%.",
   "t": "normal"
  },
  "rain-nc": {
-  "v": "107e574d",
-  "alt": "Map of North Carolina by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 5 of 83 counties are wetter than normal, and the typical county is at 82%.",
+  "v": "961e93cd",
+  "alt": "Map of North Carolina by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 5 of 84 counties are wetter than normal, and the typical county is at 83%.",
   "t": "normal"
  },
  "rain-nd": {
-  "v": "dedf6db1",
-  "alt": "Map of North Dakota by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 5 of 27 counties are wetter than normal, and the typical county is at 76%.",
+  "v": "f56fd401",
+  "alt": "Map of North Dakota by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 5 of 30 counties are wetter than normal, and the typical county is at 76%.",
   "t": "normal"
  },
  "rain-ne": {
-  "v": "f51a479c",
-  "alt": "Map of Nebraska by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 38 of 75 counties are wetter than normal, and the typical county is at 101%.",
+  "v": "e7b6f747",
+  "alt": "Map of Nebraska by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 42 of 77 counties are wetter than normal, and the typical county is at 103%.",
   "t": "normal"
  },
  "rain-nh": {
-  "v": "b7a36b4c",
-  "alt": "Map of New Hampshire by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 0 of 9 counties are wetter than normal, and the typical county is at 86%.",
+  "v": "b7077cde",
+  "alt": "Map of New Hampshire by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 0 of 9 counties are wetter than normal, and the typical county is at 86%.",
   "t": "normal"
  },
  "rain-nj": {
-  "v": "cce9333b",
-  "alt": "Map of New Jersey by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 7 of 17 counties are wetter than normal, and the typical county is at 99%.",
+  "v": "caea40c8",
+  "alt": "Map of New Jersey by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 7 of 18 counties are wetter than normal, and the typical county is at 99%.",
   "t": "normal"
  },
  "rain-nm": {
-  "v": "be260c3f",
-  "alt": "Map of New Mexico by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 22 of 26 counties are wetter than normal, and the typical county is at 118%.",
+  "v": "a65a8111",
+  "alt": "Map of New Mexico by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 23 of 26 counties are wetter than normal, and the typical county is at 120%.",
   "t": "normal"
  },
  "rain-nv": {
-  "v": "f1c1db21",
-  "alt": "Map of Nevada by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 7 of 14 counties are wetter than normal, and the typical county is at 102%.",
+  "v": "25c70fff",
+  "alt": "Map of Nevada by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 7 of 16 counties are wetter than normal, and the typical county is at 96%.",
   "t": "normal"
  },
  "rain-ny": {
-  "v": "36e4f56c",
-  "alt": "Map of New York by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 19 of 46 counties are wetter than normal, and the typical county is at 99%.",
+  "v": "8469d57d",
+  "alt": "Map of New York by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 19 of 46 counties are wetter than normal, and the typical county is at 98%.",
   "t": "normal"
  },
  "rain-oh": {
-  "v": "4035d6ed",
-  "alt": "Map of Ohio by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 45 of 65 counties are wetter than normal, and the typical county is at 110%.",
+  "v": "e5aa4598",
+  "alt": "Map of Ohio by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 48 of 65 counties are wetter than normal, and the typical county is at 111%.",
   "t": "normal"
  },
  "rain-ok": {
-  "v": "ecc88031",
-  "alt": "Map of Oklahoma by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 5 of 53 counties are wetter than normal, and the typical county is at 86%.",
+  "v": "7f95d983",
+  "alt": "Map of Oklahoma by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 6 of 53 counties are wetter than normal, and the typical county is at 88%.",
   "t": "normal"
  },
  "rain-or": {
-  "v": "f4eaf1f0",
-  "alt": "Map of Oregon by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 1 of 29 counties are wetter than normal, and the typical county is at 69%.",
+  "v": "8ed9e8a8",
+  "alt": "Map of Oregon by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 1 of 31 counties are wetter than normal, and the typical county is at 70%.",
   "t": "normal"
  },
  "rain-pa": {
-  "v": "b95574fb",
-  "alt": "Map of Pennsylvania by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 25 of 49 counties are wetter than normal, and the typical county is at 102%.",
+  "v": "cbe221b7",
+  "alt": "Map of Pennsylvania by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 25 of 50 counties are wetter than normal, and the typical county is at 101%.",
   "t": "normal"
  },
  "rain-ri": {
-  "v": "4ce8d62e",
-  "alt": "Map of Rhode Island by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 2 of 3 counties are wetter than normal.",
+  "v": "0e11d061",
+  "alt": "Map of Rhode Island by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 2 of 3 counties are wetter than normal.",
   "t": "normal"
  },
  "rain-sc": {
-  "v": "93027d40",
-  "alt": "Map of South Carolina by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 3 of 36 counties are wetter than normal, and the typical county is at 79%.",
+  "v": "d29fb07e",
+  "alt": "Map of South Carolina by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 3 of 36 counties are wetter than normal, and the typical county is at 80%.",
   "t": "normal"
  },
  "rain-sd": {
-  "v": "0ee7b6c3",
-  "alt": "Map of South Dakota by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 14 of 57 counties are wetter than normal, and the typical county is at 91%.",
+  "v": "8488e11f",
+  "alt": "Map of South Dakota by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 14 of 56 counties are wetter than normal, and the typical county is at 92%.",
   "t": "normal"
  },
  "rain-tn": {
-  "v": "d966e740",
-  "alt": "Map of Tennessee by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 4 of 71 counties are wetter than normal, and the typical county is at 82%.",
+  "v": "c2992dd3",
+  "alt": "Map of Tennessee by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 4 of 72 counties are wetter than normal, and the typical county is at 85%.",
   "t": "normal"
  },
  "rain-tx": {
-  "v": "f8fdc590",
-  "alt": "Map of Texas by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 58 of 181 counties are wetter than normal, and the typical county is at 93%.",
+  "v": "648724ba",
+  "alt": "Map of Texas by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 61 of 184 counties are wetter than normal, and the typical county is at 94%.",
   "t": "normal"
  },
  "rain-ut": {
-  "v": "0241d0ee",
-  "alt": "Map of Utah by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 18 of 27 counties are wetter than normal, and the typical county is at 110%.",
+  "v": "e19903a7",
+  "alt": "Map of Utah by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 21 of 28 counties are wetter than normal, and the typical county is at 114%.",
   "t": "normal"
  },
  "rain-va": {
-  "v": "d6507950",
-  "alt": "Map of Virginia by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 10 of 74 counties are wetter than normal, and the typical county is at 88%.",
+  "v": "281e9eb2",
+  "alt": "Map of Virginia by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 10 of 73 counties are wetter than normal, and the typical county is at 89%.",
   "t": "normal"
  },
  "rain-vt": {
-  "v": "3d9b8ba0",
-  "alt": "Map of Vermont by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 2 of 9 counties are wetter than normal, and the typical county is at 90%.",
+  "v": "f78b4463",
+  "alt": "Map of Vermont by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 2 of 10 counties are wetter than normal, and the typical county is at 90%.",
   "t": "normal"
  },
  "rain-wa": {
-  "v": "8bd708ff",
-  "alt": "Map of Washington by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 3 of 34 counties are wetter than normal, and the typical county is at 78%.",
+  "v": "0a9a20bf",
+  "alt": "Map of Washington by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 3 of 34 counties are wetter than normal, and the typical county is at 78%.",
   "t": "normal"
  },
  "rain-wi": {
-  "v": "cde30267",
-  "alt": "Map of Wisconsin by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 32 of 65 counties are wetter than normal, and the typical county is at 100%.",
+  "v": "602dc485",
+  "alt": "Map of Wisconsin by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 35 of 66 counties are wetter than normal, and the typical county is at 102%.",
   "t": "normal"
  },
  "rain-wv": {
-  "v": "887cd290",
-  "alt": "Map of West Virginia by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 21 of 34 counties are wetter than normal, and the typical county is at 103%.",
+  "v": "2766c2ca",
+  "alt": "Map of West Virginia by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 20 of 34 counties are wetter than normal, and the typical county is at 102%.",
   "t": "normal"
  },
  "rain-wy": {
-  "v": "2db4afdb",
-  "alt": "Map of Wyoming by county, shaded by rain so far in 2026 as a percent of a normal year, through Nov 29, 2026. 4 of 22 counties are wetter than normal, and the typical county is at 78%.",
+  "v": "2a7bc173",
+  "alt": "Map of Wyoming by county, shaded by rain so far in 2026 as a percent of a normal year, through Dec 6, 2026. 5 of 22 counties are wetter than normal, and the typical county is at 80%.",
   "t": "normal"
  }
 }
