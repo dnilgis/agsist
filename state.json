@@ -6879,6 +6879,7 @@
   "2026_ADMLivestockLrp_Daily_20261202.zip": 27187,
   "2026_ADMLivestockLrp_Daily_20261203.zip": 18296,
   "2026_ADMLivestockLrp_Daily_20261204.zip": 17946,
+  "2026_ADMLivestockLrp_Daily_20261205.zip": 17803,
   "2027_ADMLivestockLrp_Daily_20260701.zip": 1432416,
   "2027_ADMLivestockLrp_Daily_20260702.zip": 1430101,
   "2027_ADMLivestockLrp_Daily_20260706.zip": 1433495,
@@ -6994,11 +6995,10 @@
   "2027_ADMLivestockLrp_Daily_20261201.zip": 1454206,
   "2027_ADMLivestockLrp_Daily_20261202.zip": 105094,
   "2027_ADMLivestockLrp_Daily_20261203.zip": 1459711,
-  "2027_ADMLivestockLrp_Daily_20261204.zip": 1449078
+  "2027_ADMLivestockLrp_Daily_20261204.zip": 1449078,
+  "2027_ADMLivestockLrp_Daily_20261205.zip": 7041
  },
  "listed": {
-  "2026_ADMLivestockLrp_Daily_20251202.zip": "2025-12-02T14:18",
-  "2026_ADMLivestockLrp_Daily_20251203.zip": "2025-12-03T14:18",
   "2026_ADMLivestockLrp_Daily_20251204.zip": "2025-12-04T14:28",
   "2026_ADMLivestockLrp_Daily_20251205.zip": "2025-12-05T14:18",
   "2026_ADMLivestockLrp_Daily_20251206.zip": "2025-12-06T08:35",
@@ -7281,6 +7281,7 @@
   "2026_ADMLivestockLrp_Daily_20261202.zip": "2026-12-02T09:04",
   "2026_ADMLivestockLrp_Daily_20261203.zip": "2026-12-03T08:39",
   "2026_ADMLivestockLrp_Daily_20261204.zip": "2026-12-04T08:35",
+  "2026_ADMLivestockLrp_Daily_20261205.zip": "2026-12-06T13:30",
   "2027_ADMLivestockLrp_Daily_20260701.zip": "2026-07-01T14:58",
   "2027_ADMLivestockLrp_Daily_20260702.zip": "2026-07-02T14:23",
   "2027_ADMLivestockLrp_Daily_20260706.zip": "2026-07-06T14:29",
@@ -7396,7 +7397,8 @@
   "2027_ADMLivestockLrp_Daily_20261201.zip": "2026-12-01T14:23",
   "2027_ADMLivestockLrp_Daily_20261202.zip": "2026-12-02T14:22",
   "2027_ADMLivestockLrp_Daily_20261203.zip": "2026-12-03T14:19",
-  "2027_ADMLivestockLrp_Daily_20261204.zip": "2026-12-04T14:18"
+  "2027_ADMLivestockLrp_Daily_20261204.zip": "2026-12-04T14:18",
+  "2027_ADMLivestockLrp_Daily_20261205.zip": "2026-12-06T13:31"
  },
  "sob": {
   "lrp_2003.zip": {
@@ -7476,20 +7478,20 @@
    "size": 428950
   },
   "lrp_2022.zip": {
-   "fetched": "2026-11-30",
-   "size": 910788
+   "fetched": "2026-12-07",
+   "size": 910786
   },
   "lrp_2023.zip": {
-   "fetched": "2026-11-30",
-   "size": 1726274
+   "fetched": "2026-12-07",
+   "size": 1728163
   },
   "lrp_2024.zip": {
-   "fetched": "2026-11-30",
-   "size": 2480660
+   "fetched": "2026-12-07",
+   "size": 2480736
   },
   "lrp_2025.zip": {
-   "fetched": "2026-11-30",
-   "size": 3058491
+   "fetched": "2026-12-07",
+   "size": 3059661
   },
   "lrp_2026.zip": {
    "fetched": "2026-11-12",
@@ -7503,11 +7505,11 @@
  "stats": {
   "aev_deleted": 0,
   "aev_restated": 923,
-  "aev_rows": 737132,
+  "aev_rows": 737273,
   "last_run": {
    "failed": 0,
    "left": 0,
-   "read": 1,
+   "read": 2,
    "seconds": 1,
    "stopped_for_time": false,
    "unreadable": 0
@@ -7531,5 +7533,5 @@
    "tries": 3
   }
  },
- "updated": "2026-12-04T20:26:51Z"
+ "updated": "2026-12-07T19:09:36Z"
 }
