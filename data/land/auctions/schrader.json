@@ -1,15 +1,15 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-07",
  "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
  "credit_url": "https://www.schraderauction.com/auctions/recent_auctions",
  "last_run": {
-  "captured": "2026-11-30",
+  "captured": "2026-12-07",
   "dropped_future_date": 0,
   "dropped_no_county": 0,
-  "dropped_not_farmland": 1,
-  "kept": 6,
+  "dropped_not_farmland": 0,
+  "kept": 5,
   "no_result": 0,
-  "pages": 7
+  "pages": 5
  },
  "records": [
   {
@@ -8496,6 +8496,91 @@
     }
    ],
    "url": "https://www.schraderauction.com/auctions/9670"
+  },
+  {
+   "auction_id": "9672",
+   "county": "Williams",
+   "county_fips": "39171",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-11-30",
+   "headline_acres": 701,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "OH",
+   "total_sold": 9384000,
+   "tracts": [
+    {
+     "per_acre": 13368,
+     "sold": 9384000,
+     "tracts": "1-23"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9672"
+  },
+  {
+   "auction_id": "9656",
+   "county": "Allen",
+   "county_fips": "18003",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-01",
+   "headline_acres": 66,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 1770000,
+   "tracts": [
+    {
+     "per_acre": 26591,
+     "sold": 1170000,
+     "tracts": "1+2"
+    },
+    {
+     "per_acre": 27273,
+     "sold": 600000,
+     "tracts": "3"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9656"
+  },
+  {
+   "auction_id": "9664",
+   "county": "Noble",
+   "county_fips": "18113",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-01",
+   "headline_acres": 77,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 1200000,
+   "tracts": [
+    {
+     "per_acre": 15584,
+     "sold": 1200000,
+     "tracts": "1-4"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9664"
+  },
+  {
+   "auction_id": "9685",
+   "county": "Allen",
+   "county_fips": "18003",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-02",
+   "headline_acres": 35,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 830000,
+   "tracts": [
+    {
+     "per_acre": 23714,
+     "sold": 830000,
+     "tracts": "1+2"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9685"
   }
  ],
  "source": "schrader"
