@@ -512,13 +512,16 @@
       (by[crop] = by[crop] || []).push({ crop: crop, price: b.cashPrice, basis: typeof b.basis === 'number' ? b.basis : null,
         facility: b.facility || '', town: b.town || b.city || '', st: b.state || '', mi: Math.round(d),
         delivery: b.delivery || b.period || '', start: b.deliveryStart || null, pricedAt: b.pricedAt || null,
-        wk: BF.windowKey(rb, now), period: BF.periodOf(rb) });
+        wk: BF.windowKey(rb, now), period: BF.periodOf(rb), odd: b.basisOdd === true });
     });
     Object.keys(by).forEach(function (crop) {
       var rows = by[crop], bs = rows.map(function (r) { return r.basis; }).filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
       var med = bs.length ? (bs.length % 2 ? bs[(bs.length - 1) / 2] : (bs[bs.length / 2 - 1] + bs[bs.length / 2]) / 2) : null;
       var o = out[crop] = { n: rows.length, left_out: 0, best: null, nearest: null, medianBasis: med, nBasis: bs.length };
-      function odd(r) { return bs.length >= 5 && r.basis != null && Math.abs(r.basis - med) > OUTLIER_BASIS; }
+      /* basisOdd (scripts/fetch_bids.py) is the check against every board on the contract in the state, not the
+         few rows near here: Riceville IA soybeans at +$1.40 (Dec 7, 2026) was best of 4 near Osage at $13.95 while
+         the rest sat at $11.75 to $11.85, too few for the test below. The row stays counted; it is never the best. */
+      function odd(r) { return r.odd || (bs.length >= 5 && r.basis != null && Math.abs(r.basis - med) > OUTLIER_BASIS); }
       var mk = rows.reduce(function (m, r) { return odd(r) ? m : (!m || r.wk === 'now' || (m !== 'now' && r.wk < m) ? r.wk : m); }, '');
       rows.forEach(function (r) {
         if (odd(r)) { o.left_out++; return; }
