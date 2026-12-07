@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-07-arc-flip",
+   "date": "2026-12-07",
+   "title": "ARC or PLC: after the Dec 18 close",
+   "line": "From Dec 19 the ARC/PLC page says what a farm with no 2026 election keeps, and points to the 2027 signup through Mar 15.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-06-answers-first",
    "date": "2026-12-06",
    "title": "Answers come first",
@@ -77,6 +84,13 @@
    "title": "Rain Print on town bid pages",
    "line": "Each cash bid town page now offers that town's 2025 rain as a framed Rain Print, just under the elevators.",
    "link": "/cash-bids"
+  },
+  {
+   "id": "2026-12-06-rp-trust-place",
+   "date": "2026-12-06",
+   "title": "Rain Print refund terms by the order box",
+   "line": "Open a Rain Print from a town or county link and who makes it, the proof and the refund terms now sit right by the order box.",
+   "link": "/rain-print"
   },
   {
    "id": "2026-12-06-xmas-cashbids-card",
