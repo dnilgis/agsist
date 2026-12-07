@@ -7,7 +7,7 @@
    "month": "2026-11",
    "rebuild": true,
    "method": "v5.1",
-   "what": "rebuilt with method v5.1: basis is compared and averaged within one futures month, so elevators that moved from Dec to Mar futures are counted apart, not as weaker."
+   "what": "rebuilt with method v5.1 so basis is compared and averaged within one futures month; elevators that moved from Dec to Mar futures are counted apart, not as weaker."
   }
  ]
 }
