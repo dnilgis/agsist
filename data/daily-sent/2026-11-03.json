@@ -415,64 +415,6 @@
     "market_closed": false,
     "market_status_reason": "open",
     "otp_week_ahead": false,
-    "critic_pass": {
-      "version": "2.0",
-      "ran_at": "2026-11-03T13:50:18.645643+00:00",
-      "threshold": 7,
-      "final_scores": {
-        "rule_1_lead_so_what": 4,
-        "rule_2_conviction_earned": 9,
-        "rule_3_lede_no_deferral": 6,
-        "rule_4_watch_conditional": 5,
-        "rule_5_so_what_synthesizes": 6,
-        "rule_6_quiet_days_quiet": 9,
-        "rule_7_yc_honesty": 10,
-        "rule_8_word_budget": 10,
-        "rule_9_voice": 7,
-        "rule_10_forward_test": 3,
-        "rule_11_action_thresholded": 10,
-        "rule_12_one_fact_one_home": 5,
-        "rule_13_level_coherence": 4,
-        "rule_14_one_number_coherence": 10,
-        "rule_15_markdown_not_html": 10,
-        "rule_16_macro_anchoring": 10
-      },
-      "rewrites_applied": [
-        {
-          "pass": 1,
-          "target": "lead",
-          "rule": "rule_1_lead_so_what",
-          "scores_before": {
-            "rule_1_lead_so_what": 4,
-            "rule_2_conviction_earned": 9,
-            "rule_3_lede_no_deferral": 6,
-            "rule_4_watch_conditional": 5,
-            "rule_5_so_what_synthesizes": 6,
-            "rule_6_quiet_days_quiet": 9,
-            "rule_7_yc_honesty": 10,
-            "rule_8_word_budget": 10,
-            "rule_9_voice": 7,
-            "rule_10_forward_test": 3,
-            "rule_11_action_thresholded": 10,
-            "rule_12_one_fact_one_home": 5,
-            "rule_13_level_coherence": 4,
-            "rule_14_one_number_coherence": 10,
-            "rule_15_markdown_not_html": 10,
-            "rule_16_macro_anchoring": 10
-          }
-        },
-        {
-          "pass": "consistency",
-          "target": "dropped watch item 0: Dec corn below $4.44 would say harvest supply is still weighing on the board.",
-          "rule": "13",
-          "scores_before": {}
-        }
-      ],
-      "consistency": [
-        "dropped watch item 0: Dec corn below $4.44 would say harvest supply is still weighing on the board."
-      ],
-      "dry_run": false
-    },
     "headline_fix": {
       "result": "rewritten",
       "original": "Corn slips 3¾¢ to $4.44½ as harvest nears the finish",

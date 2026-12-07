@@ -497,55 +497,5 @@
   },
   "writer_headline": "Corn harvest 88% done, behind the 92% average; Dec corn $4.51¾",
   "writer_lead": "USDA put corn 88% harvested in the week ending Nov. 15, up from 81% a week earlier and behind the 92% five-year average. December corn is at $4.51¾ overnight, up 3 cents from Monday's $4.48¾ settle. Winter wheat is 92% planted, against 94% on average.",
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-11-17T11:49:00.639367+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 4,
-      "rule_2_conviction_earned": 5,
-      "rule_3_lede_no_deferral": 6,
-      "rule_4_watch_conditional": 9,
-      "rule_5_so_what_synthesizes": 8,
-      "rule_6_quiet_days_quiet": 8,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 9,
-      "rule_9_voice": 6,
-      "rule_10_forward_test": 3,
-      "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 4,
-      "rule_13_level_coherence": 7,
-      "rule_14_one_number_coherence": 9,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 5
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "lead",
-        "rule": "rule_12_one_fact_one_home",
-        "scores_before": {
-          "rule_1_lead_so_what": 4,
-          "rule_2_conviction_earned": 5,
-          "rule_3_lede_no_deferral": 6,
-          "rule_4_watch_conditional": 9,
-          "rule_5_so_what_synthesizes": 8,
-          "rule_6_quiet_days_quiet": 8,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 9,
-          "rule_9_voice": 6,
-          "rule_10_forward_test": 3,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 4,
-          "rule_13_level_coherence": 7,
-          "rule_14_one_number_coherence": 9,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 5
-        }
-      }
-    ],
-    "consistency": [],
-    "dry_run": false
-  },
   "first_published_at": "2026-11-17T11:48:54.775156+00:00"
 }

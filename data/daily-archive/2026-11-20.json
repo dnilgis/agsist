@@ -576,58 +576,5 @@
   },
   "writer_headline": "Cash hogs fall to $36.70, lowest in 71 USDA reports",
   "writer_lead": "USDA's negotiated cash hog price was $36.70 a hundredweight in Thursday's report, down $2.05 from the report before. It covers 2,863 head bought on the spot market.",
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-11-20T13:04:52.276116+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 5,
-      "rule_2_conviction_earned": 6,
-      "rule_3_lede_no_deferral": 9,
-      "rule_4_watch_conditional": 9,
-      "rule_5_so_what_synthesizes": 9,
-      "rule_6_quiet_days_quiet": 8,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 6,
-      "rule_9_voice": 6,
-      "rule_10_forward_test": 4,
-      "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 5,
-      "rule_13_level_coherence": 6,
-      "rule_14_one_number_coherence": 9,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 10
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "trim: lead, sections[0].body",
-        "rule": "rule_13_level_coherence",
-        "scores_before": {
-          "rule_1_lead_so_what": 5,
-          "rule_2_conviction_earned": 6,
-          "rule_3_lede_no_deferral": 9,
-          "rule_4_watch_conditional": 9,
-          "rule_5_so_what_synthesizes": 9,
-          "rule_6_quiet_days_quiet": 8,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 6,
-          "rule_9_voice": 6,
-          "rule_10_forward_test": 4,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 5,
-          "rule_13_level_coherence": 6,
-          "rule_14_one_number_coherence": 9,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 10
-        }
-      }
-    ],
-    "consistency": [
-      "teaser flagged and the headline is flagged too: left for a person",
-      "not fixed, headline: hogs fell but hogs is +2.1%"
-    ],
-    "dry_run": false
-  },
   "first_published_at": "2026-11-20T13:04:39.136245+00:00"
 }

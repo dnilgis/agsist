@@ -600,64 +600,6 @@
       "card_h": 586,
       "image": "daily/img/chart-2026-11-19.png"
     },
-    "critic_pass": {
-      "version": "2.0",
-      "ran_at": "2026-11-19T14:35:51.708231+00:00",
-      "threshold": 7,
-      "final_scores": {
-        "rule_1_lead_so_what": 4,
-        "rule_2_conviction_earned": 9,
-        "rule_3_lede_no_deferral": 6,
-        "rule_4_watch_conditional": 9,
-        "rule_5_so_what_synthesizes": 9,
-        "rule_6_quiet_days_quiet": 8,
-        "rule_7_yc_honesty": 10,
-        "rule_8_word_budget": 8,
-        "rule_9_voice": 6,
-        "rule_10_forward_test": 3,
-        "rule_11_action_thresholded": 10,
-        "rule_12_one_fact_one_home": 5,
-        "rule_13_level_coherence": 5,
-        "rule_14_one_number_coherence": 7,
-        "rule_15_markdown_not_html": 10,
-        "rule_16_macro_anchoring": 10
-      },
-      "rewrites_applied": [
-        {
-          "pass": 1,
-          "target": "lead",
-          "rule": "rule_1_lead_so_what",
-          "scores_before": {
-            "rule_1_lead_so_what": 4,
-            "rule_2_conviction_earned": 9,
-            "rule_3_lede_no_deferral": 6,
-            "rule_4_watch_conditional": 9,
-            "rule_5_so_what_synthesizes": 9,
-            "rule_6_quiet_days_quiet": 8,
-            "rule_7_yc_honesty": 10,
-            "rule_8_word_budget": 8,
-            "rule_9_voice": 6,
-            "rule_10_forward_test": 3,
-            "rule_11_action_thresholded": 10,
-            "rule_12_one_fact_one_home": 5,
-            "rule_13_level_coherence": 5,
-            "rule_14_one_number_coherence": 7,
-            "rule_15_markdown_not_html": 10,
-            "rule_16_macro_anchoring": 10
-          }
-        },
-        {
-          "pass": "consistency",
-          "target": "teaser replaced by the headline (was: Corn is up a penny overnight after Wednesday's 11¼-cent drop; USDA export sales print at 7:30 a.m. CT.)",
-          "rule": "13",
-          "scores_before": {}
-        }
-      ],
-      "consistency": [
-        "teaser replaced by the headline (was: Corn is up a penny overnight after Wednesday's 11¼-cent drop; USDA export sales print at 7:30 a.m. CT.)"
-      ],
-      "dry_run": false
-    },
     "first_published_at": "2026-11-19T14:35:39.462159+00:00"
   },
   "printed": [

@@ -630,58 +630,6 @@
     },
     "writer_headline": "USDA lowers 2026 net farm income forecast by $15 billion",
     "writer_lead": "Cash corn basis in Minnesota firmed 5 cents over the week, the median of 59 bids at 42 companies; 38 of them moved. Nebraska corn basis also firmed 5 cents, and Indiana soybeans did the same.",
-    "critic_pass": {
-      "version": "2.0",
-      "ran_at": "2026-12-04T12:04:21.331560+00:00",
-      "threshold": 7,
-      "final_scores": {
-        "rule_1_lead_so_what": 4,
-        "rule_2_conviction_earned": 9,
-        "rule_3_lede_no_deferral": 9,
-        "rule_4_watch_conditional": 9,
-        "rule_5_so_what_synthesizes": 8,
-        "rule_6_quiet_days_quiet": 9,
-        "rule_7_yc_honesty": 10,
-        "rule_8_word_budget": 9,
-        "rule_9_voice": 5,
-        "rule_10_forward_test": 3,
-        "rule_11_action_thresholded": 10,
-        "rule_12_one_fact_one_home": 8,
-        "rule_13_level_coherence": 5,
-        "rule_14_one_number_coherence": 9,
-        "rule_15_markdown_not_html": 10,
-        "rule_16_macro_anchoring": 10
-      },
-      "rewrites_applied": [
-        {
-          "pass": 1,
-          "target": "lead",
-          "rule": "rule_10_forward_test",
-          "scores_before": {
-            "rule_1_lead_so_what": 4,
-            "rule_2_conviction_earned": 9,
-            "rule_3_lede_no_deferral": 9,
-            "rule_4_watch_conditional": 9,
-            "rule_5_so_what_synthesizes": 8,
-            "rule_6_quiet_days_quiet": 9,
-            "rule_7_yc_honesty": 10,
-            "rule_8_word_budget": 9,
-            "rule_9_voice": 5,
-            "rule_10_forward_test": 3,
-            "rule_11_action_thresholded": 10,
-            "rule_12_one_fact_one_home": 8,
-            "rule_13_level_coherence": 5,
-            "rule_14_one_number_coherence": 9,
-            "rule_15_markdown_not_html": 10,
-            "rule_16_macro_anchoring": 10
-          }
-        }
-      ],
-      "consistency": [
-        "not fixed, headline: corn firmed but corn is -0.3%"
-      ],
-      "dry_run": false
-    },
     "first_published_at": "2026-12-04T12:04:16.649142+00:00"
   },
   "printed": [
