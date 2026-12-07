@@ -2450,7 +2450,7 @@ function renderNetStats(){
   /* Every elevator on screen is read direct, and "25 elevators \u00b7 25 read
      direct" read as a second count. */
   el.textContent='each read from its own board';
-  /* Dec 6: no national places tally in the title; the site prints one elevator count (data/elevator-counts.json). */
+  /* Dec 6: no national places tally in the title; the site prints one elevator count, from the one counts file. */
   el.title='AGSIST reads these elevators\u2019 own posted bid boards, rather than licensing them from a feed.';
   el.style.display='';
 }
