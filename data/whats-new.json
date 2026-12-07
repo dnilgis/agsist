@@ -30,6 +30,13 @@
    "link": "/cattle-auction-prices"
   },
   {
+   "id": "2026-12-06-fert-near",
+   "date": "2026-12-06",
+   "title": "One fertilizer price per product",
+   "line": "The Your area box on /fertilizer now uses the same anhydrous price and source as the boxes above it. The top line says how few co-op prices still count.",
+   "link": "/fertilizer"
+  },
+  {
    "id": "2026-12-06-fert-usda-lead",
    "date": "2026-12-06",
    "title": "Fertilizer prices count from your day",
