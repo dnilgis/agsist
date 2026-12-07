@@ -172,7 +172,21 @@
     return { rows: us, html: usdaLead(us, (coopRows || []).length > 0), pick: pk };
   }
 
-  var api = { rows: rows, lead: lead, usdaPick: usdaPick, usdaRows: usdaRows, usdaLead: usdaLead, ORDER: ORDER, fromCoops: fromCoops, coverNote: coverNote, shortDate: shortDate, days: days, STALE_DAYS: STALE_DAYS };
+  /* Dec 6, 2026 (benchmark seat C): the one chooser for every price box on /fertilizer. The page's own rows, the Your area
+     box (components/near-coop.js) and the hero line all call this with the same files, so the page shows one anhydrous
+     price and one N:corn ratio. FC is components/fert-coops.js; co the co-op file; prices the shared price list (used only
+     when the co-op file does not load); idx and rep the USDA report index and the report usdaPick chose for st; today the
+     reader's day (Central). {coop, usda, rows, html, pick}: rows is coop then usda, each row labelled with its source. */
+  function current(FC, co, prices, idx, rep, st, today) {
+    var v = co && FC ? FC.valid(co, today) : null;
+    var cur = v ? fromCoops(v) : (co && FC && FC.empty(co, today)) ? { prices: [], generated: today } : (prices && prices.prices) ? prices : null;
+    if (!cur) return null;
+    var coop = rows(cur, today), pk = idx ? lead(coop, idx, null, st, today).pick : null;
+    var L = pk && rep && String(rep.id || pk.id) === pk.id ? lead(coop, idx, rep, st, today) : { rows: [], html: '' };
+    return { doc: cur, coop: coop, usda: L.rows, rows: coop.concat(L.rows), html: L.html, pick: pk };
+  }
+
+  var api = { rows: rows, lead: lead, current: current, usdaPick: usdaPick, usdaRows: usdaRows, usdaLead: usdaLead, ORDER: ORDER, fromCoops: fromCoops, coverNote: coverNote, shortDate: shortDate, days: days, STALE_DAYS: STALE_DAYS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.FertSources = api;
 })(typeof window !== 'undefined' ? window : this);
