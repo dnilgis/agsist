@@ -509,6 +509,17 @@ jobs:
         id: schema
         run: python scripts/daily_schema.py data/daily.json
 
+      - name: Editor scores to the private repo, out of the public files
+        continue-on-error: true
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_BRANCH: private-data
+          RAW_SOFT: '1'
+        run: |
+          python scripts/daily_private.py stash --out "$RUNNER_TEMP/critic.json"
+          [ -d private/daily-critic ] || { echo "no editor scores to save"; exit 0; }
+          bash scripts/push_raw.sh "daily editor scores" private/daily-critic
+
       - name: GATE 2v, the email's number check before publishing
         id: g2v
         env:
@@ -701,7 +712,7 @@ jobs:
           SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
           FROM_ADDR:    ${{ secrets.FROM_ADDR }}
         run: |
-          python scripts/daily_scorecard.py write
+          python scripts/daily_scorecard.py write --critic "$RUNNER_TEMP/critic.json"
           if [ "$(TZ=America/Chicago date +%u)" = "1" ]; then
             python scripts/daily_scorecard.py rollup --once --mail
           fi
