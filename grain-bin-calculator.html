@@ -92,6 +92,10 @@
     /* v2: market price moved to input panel; this box stays for value results */
     .mkt-link { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size:0.755rem; color: var(--green); text-decoration: none; opacity: .8; margin-left: 8px; white-space: nowrap; }
     .mkt-link:hover { opacity: 1; }
+    /* phone taps (Dec 7, 2026): an empty overlay makes the cash bids link 44 px tall and wide without moving it; it grows upward, so it never covers the price box below */
+    .mkt-link { position: relative; }
+    .mkt-link::before { content: ""; position: absolute; left: -8px; right: -8px; bottom: 0; height: 44px; }
+    [tabindex="0"][role="region"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     /* v2: moist-grid minmax */
     .moist-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 12px; }
     .moist-card { background: var(--bg); padding: 10px; border-radius:var(--r-md); border: 2px solid var(--border); }
@@ -397,7 +401,7 @@
 
           <div style="margin-top:16px">
             <div class="section-label">Common round bin capacities (level fill)</div>
-            <div style="overflow-x:auto">
+            <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Common round bin capacities (scrolls sideways)">
               <table class="ref-table">
                 <thead><tr><th>&#8960;</th><th>18 ft</th><th>21 ft</th><th>24 ft</th><th>27 ft</th></tr></thead>
                 <tbody>
@@ -510,7 +514,7 @@
 <!--BINCHART:START-->
       <h2 id="size-chart">Grain bin size chart: bushels by diameter and eave height</h2>
       <p>Level full, flat floor, no pack, grain all the way to the eave, rounded to 10 bu. A peak adds more, and a dealer chart reads higher still (see below). If your bin has a raised aeration floor, use the eave height minus the floor (12 in on the GSI bins below).</p>
-      <div style="overflow-x:auto">
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Grain bin size chart (scrolls sideways)">
         <table class="ref-table">
           <caption class="gb-small" style="caption-side:bottom;text-align:left">Bushels, level full. Type your own bin into the calculator above for peaked, hopper and partial fills.</caption>
           <thead><tr><th>Diameter</th><th>16 ft eave</th><th>20 ft eave</th><th>24 ft eave</th><th>28 ft eave</th><th>32 ft eave</th></tr></thead>
@@ -538,7 +542,7 @@
       <p>Dealer charts like GSI&rsquo;s count a taller peak and packed grain, and GSI counts grain from the top of a raised aeration floor. This page&rsquo;s plain setting counts a level fill with a modest peak and no pack, so a chart reads about 5 to 6.5% higher for the same bin. Pick &ldquo;Match my dealer&rsquo;s chart&rdquo; and put in the floor height to count it their way. Here are three real bins.</p>
       <details class="gb-check" id="dealer-check">
         <summary>Check three real bins against the dealer charts</summary>
-        <div style="overflow-x:auto">
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Three real bins against the dealer charts (scrolls sideways)">
           <table class="ref-table">
             <thead><tr><th>Bin</th><th>Eave</th><th>Dealer chart</th><th>Dealer setting</th><th>Plain setting</th></tr></thead>
             <tbody>
@@ -1155,7 +1159,7 @@
     var rows=opts.map(function(o){
       return '<tr><td>'+o.d+' ft</td><td>'+o.rings+'</td><td>'+G.ftIn(o.eave)+'</td><td class="hl">'+fN(o.bu)+'</td><td>'+fD(o.bu/tgt*100,0)+'%</td></tr>';
     }).join('');
-    out.innerHTML='<div style="overflow-x:auto"><table class="ref-table"><thead><tr><th>&#8960;</th><th>Rings</th><th>Eave</th><th>'+(dealer?'Dealer-basis bu':'Level-fill bu')+'</th><th>Of target</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    out.innerHTML='<div style="overflow-x:auto" tabindex="0" role="region" aria-label="Bin sizes for your target (scrolls sideways)"><table class="ref-table"><thead><tr><th>&#8960;</th><th>Rings</th><th>Eave</th><th>'+(dealer?'Dealer-basis bu':'Level-fill bu')+'</th><th>Of target</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
     hint.innerHTML=(dealer?'Peaked at 28&deg; with 6% pack, the way dealer charts count. ':'Level full, no pack, at standard moisture. ')+
       'Eave = rings &times; '+ring+' in; real bins run an inch or two taller and lose a little to the floor. Confirm against the dealer&rsquo;s spec sheet before you pour concrete.';
     hint.style.display='';
@@ -1213,7 +1217,7 @@
     document.addEventListener('change', track, true);
   })();
   </script>
-  <script src="/components/next-links.js?v=4" defer></script>
+  <script src="/components/next-links.js?v=5" defer></script>
   <script src="/components/support.js?v=2" defer></script>
 <script src="/components/rate-hint.js?v=2" defer></script>
 </body>
