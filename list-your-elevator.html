@@ -657,7 +657,7 @@
   <script src="/components/form-post.js?v=10"></script>
   <script src="/components/elev-names.js?v=2"></script>
   <script src="/components/list-elevator.js?v=4"></script>
-  <script src="/components/elevator-claim.js?v=2"></script>
+  <script src="/components/elevator-claim.js?v=3"></script>
   <script>
   /* The coverage map loads Leaflet and its data only when a reader nears it, or opens the page on it. */
   (function(){
@@ -665,7 +665,7 @@
     function css(h){ var l=document.createElement('link'); l.rel='stylesheet'; l.href=h; document.head.appendChild(l); }
     function js(s,cb){ var e=document.createElement('script'); e.src=s; e.onload=cb; e.onerror=function(){ var f=document.getElementById('cov-fallback'); if(f) f.hidden=false; }; document.body.appendChild(e); }
     function load(){ if(go) return; go=true; css('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css');
-      js('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',function(){ js('/components/coverage-map.js?v=2'); }); }
+      js('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',function(){ js('/components/coverage-map.js?v=3'); }); }
     if(/^#(coverage|coverage-map|cov-)/.test(location.hash)) return load();
     if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); load(); } },{rootMargin:'600px 0px'}); io.observe(sec); }
     else load();
