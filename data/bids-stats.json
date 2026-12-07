@@ -1,1 +1,1 @@
-{"schema":"agsist-bids-stats/1","fetched":"2026-12-07T04:07:39Z","note":"Counts from the cash bids file, taken on the same run.","stats":{"total_bids":23963,"facilities":345,"locations":1982,"states":28}}
+{"schema":"agsist-bids-stats/1","fetched":"2026-12-07T05:07:52Z","note":"Counts from the cash bids file, taken on the same run.","stats":{"total_bids":24058,"facilities":347,"locations":2006,"states":30}}
