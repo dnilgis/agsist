@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-07",
+      "date_display": "Monday, December 7, 2026",
+      "headline": "Fresh tanker attacks lift crude; grains quiet before Thursday WASDE",
+      "teaser": "Crude edges up on new tanker attacks while grains hold near Friday's settles.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-12-07",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-06",
       "date_display": "Sunday, December 6, 2026",
       "headline": "WASDE comes Thursday after a lower Friday for grains",
@@ -3053,5 +3064,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-06T12:11:38.011996+00:00"
+  "updated": "2026-12-07T12:04:46.027572+00:00"
 }

@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 12:12:28 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 12:05:29 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Fresh tanker attacks lift crude; grains quiet before Thursday WASDE</title>
+      <link>https://agsist.com/daily/2026-12-07</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 12:04:40 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Tanker attacks near Hormuz, the Gulf shipping lane under pressure for months, now reach Fujairah. Crude barely moved, so diesel costs hold where they were. Grains sit flat ahead of Thursday's WASDE, and nothing changed for your bushels.
+• Grains hold near Friday
+• Livestock and dairy
+Read more: https://agsist.com/daily/2026-12-07</description>
+    </item>
     <item>
       <title>WASDE comes Thursday after a lower Friday for grains</title>
       <link>https://agsist.com/daily/2026-12-06</link>
@@ -333,17 +344,6 @@ Read more: https://agsist.com/daily/2026-11-09</description>
 • Grains bounce, wheat slips
 • Hogs fall, cattle ease
 Read more: https://agsist.com/daily/2026-11-08</description>
-    </item>
-    <item>
-      <title>Corn, beans and wheat all fell this week; hogs sank</title>
-      <link>https://agsist.com/daily/2026-11-07</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-07</guid>
-      <pubDate>Sat, 07 Nov 2026 11:55:40 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Corn and soybeans bounced a little Friday after a rough week of fund selling. Hogs did not bounce. December hogs closed at $53.525, down 2.9% and near the bottom of their 52-week range.
-• Corn and beans bounce, wheat slips
-• Hogs lead livestock lower
-Read more: https://agsist.com/daily/2026-11-07</description>
     </item>
   </channel>
 </rss>
