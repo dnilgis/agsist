@@ -204,7 +204,14 @@
   .rp-sample-use{font:inherit;font-weight:600;min-height:var(--btn-h);padding:0 .15rem;background:none;border:0;color:var(--link);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
   /* right after the print is drawn: the order, under the print, before the layers and the steps */
   .rp-now{margin:.75rem 0 0;padding:12px 14px 6px;border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:var(--r-md);background:var(--surface)}
-  .rp-now:not(.rp-now-on),.rp-now-alts[hidden],.rp-now-gift[hidden]{display:none}
+  .rp-now:not(.rp-now-on):not(.rp-now-trust),.rp-now-alts[hidden],.rp-now-gift[hidden]{display:none}
+  /* a town link moved the trust line in here (rp-now-trust): until a print draws (or if it never does: town not found,
+     NOAA down, the script blocked) the box shows only that line, as plain text where the box sits, with no empty frame.
+     A phone keeps the box's room while the print may still come (until rp-now-set: rain-print.js sets it once it knows,
+     and the script tag's onerror if the script never loads), so the line never jumps with the loading note. */
+  html.rp-now-set .rp-now-trust:not(.rp-now-on){margin:.5rem 0 0;padding:0;border:0;background:none}
+  html.rp-now-set .rp-now-trust:not(.rp-now-on)>:not(.rp-trust){display:none}
+  @media(min-width:900px){.rp-now-trust:not(.rp-now-on){margin:.5rem 0 0;padding:0;border:0;background:none}.rp-now-trust:not(.rp-now-on)>:not(.rp-trust){display:none}}
   .rp-now-t{margin:0;font-size:var(--fs-md);font-weight:600;line-height:1.4;color:var(--text)}
   .rp-now-t b,.rp-now-alt b{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
   .rp-now-when{display:block;margin:.2rem 0 0;font-size:var(--fs-sm);font-weight:400;line-height:1.45;color:var(--text-dim)}
@@ -496,7 +503,7 @@
   .rp-start{margin:.9rem 0 0}
   /* the trust line under the order box (Dec 6, 2026): plain text in the page, so its room is there from the first paint */
   .rp-trust{margin:.5rem 0 0;font-size:var(--fs-sm);line-height:1.45;color:var(--text-dim)}
-  .rp-now .rp-trust{margin:-.3rem 0 .3rem}   /* a wide screen: close under the gift link's tall tap row, so the box still ends on the first screen */
+  .rp-now .rp-trust{margin:0 0 .3rem}   /* a wide screen: right under the gift link's tall tap row (not over it), so the box still ends on the first screen */
   @media(max-width:899px){.rp-now .rp-trust{margin:.45rem 0 .5rem}}
   .rp-start-note{display:none;margin:.45rem 0 0;font-size:var(--fs-sm);color:var(--text-dim)}
   @media (max-width:899px){.rp-start{margin:.7rem 0 0}.rp-start .btn{width:100%}.rp-start-note{display:block}}
@@ -1017,7 +1024,7 @@
         <p class="rp-now-away" id="rp-now-away" hidden></p>
         <p class="rp-now-gift" id="rp-now-gift-wrap"><button type="button" class="rp-linkbtn" id="rp-now-gift" aria-pressed="false">Making it for someone? Make it a gift</button></p>
       </div>
-      <script>/* a town or county link (?place=) opens on the print and this order box, far above the head: the trust line moves in here, the one copy, before the first paint, so its room is kept with the box's */(function(){try{var h=document.documentElement,t=document.getElementById('rp-trust'),n=document.getElementById('rp-now');if(t&&n&&/(^|\s)rp-tool-first(\s|$)/.test(h.className)&&(new URLSearchParams(location.search).get('place')||'').trim())n.appendChild(t);}catch(e){}})();</script>
+      <script>/* a town or county link (?place=) opens on the print and this order box, far above the head: the trust line moves in here, the one copy, before the first paint, so its room is kept with the box's; a wide screen also puts the box where rain-print.js placeNow does (under the print), so the line is in its place from the first paint even if the print never draws */(function(){try{var h=document.documentElement,t=document.getElementById('rp-trust'),n=document.getElementById('rp-now');if(t&&n&&/(^|\s)rp-tool-first(\s|$)/.test(h.className)&&(new URLSearchParams(location.search).get('place')||'').trim()){n.appendChild(t);n.classList.add('rp-now-trust');var w=document.getElementById('rp-wall');if(w&&(window.innerWidth||1000)>=900&&w.nextElementSibling!==n)w.parentNode.insertBefore(n,w.nextSibling);}}catch(e){}})();</script>
 
       <div class="rp-stepcol" id="rp-stepcol">
         <section class="rp-occ" id="rp-occ" aria-labelledby="rp-occ-h">
@@ -1483,7 +1490,7 @@
   <script src="/components/rp-short.js?v=7" defer></script>
   <script src="/components/rp-canada.js?v=5" defer></script>
   <script src="/components/rain-print-art.js?v=25" defer></script>
-  <script src="/components/rain-print.js?v=106" defer></script>
+  <script src="/components/rain-print.js?v=106" defer onerror="document.documentElement.classList.add('rp-now-set')"></script>
   <script src="/components/rain-print-draw.js?v=5" defer></script>
   <script src="/components/loader.js?v=34" defer></script>
   <script src="/components/rp-gift.js?v=11" defer></script>
