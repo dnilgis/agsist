@@ -2,6 +2,6 @@
  "id": "2026-12-07-arc-spread",
  "date": "2026-12-07",
  "title": "ARC or PLC: the break-even price",
- "line": "County ARC/PLC pages now show the price below which PLC pays more, and what each program paid in 11 past price years.",
+ "line": "County ARC/PLC pages now show the price where PLC beats ARC-CO, and what each would pay if the last 11 years' prices came back.",
  "link": "/arc-plc"
 }
