@@ -21,13 +21,13 @@
  "status": {
   "hogs": {
    "ok": false,
-   "note": "base 31.40 is over 30% from nearby lean hog futures 54.08",
-   "checked": "2026-12-04T22:01:30Z"
+   "note": "base 31.40 is over 30% from nearby lean hog futures 54.02",
+   "checked": "2026-12-07T15:25:17Z"
   },
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-04T22:01:30Z"
+   "checked": "2026-12-07T15:25:17Z"
   }
  },
  "cutout": {
@@ -46,7 +46,7 @@
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
  "daily_line": "National negotiated cash hogs $39.02/cwt carcass base on 4,760 head (killed Nov 19); pork cutout $68.54/cwt on Dec 4. USDA AMS.",
- "updated": "2026-12-04T22:01:30Z",
+ "updated": "2026-12-07T15:25:17Z",
  "history": {
   "hogs": [
    {
@@ -689,22 +689,6 @@
   ],
   "hogs_ly": [
    {
-    "d": "2025-08-27",
-    "base": 108.71
-   },
-   {
-    "d": "2025-08-28",
-    "base": 108.7
-   },
-   {
-    "d": "2025-08-29",
-    "base": 109.22
-   },
-   {
-    "d": "2025-09-02",
-    "base": 109.06
-   },
-   {
     "d": "2025-09-03",
     "base": 108.42
    },
@@ -951,6 +935,26 @@
    {
     "d": "2025-11-28",
     "base": 75.92
+   },
+   {
+    "d": "2025-12-01",
+    "base": 75.48
+   },
+   {
+    "d": "2025-12-02",
+    "base": 72.9
+   },
+   {
+    "d": "2025-12-03",
+    "base": 72.51
+   },
+   {
+    "d": "2025-12-04",
+    "base": 73.1
+   },
+   {
+    "d": "2025-12-05",
+    "base": 73.88
    }
   ]
  }
