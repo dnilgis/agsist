@@ -30,6 +30,13 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-06-bench-small",
+   "date": "2026-12-06",
+   "title": "Grain bin floor cost, holiday COT dates, one elevator count",
+   "line": "The grain bin calculator shows what your aeration floor costs in bushels. The COT countdown follows holiday weeks, and idle barns leave the nearest list.",
+   "link": "/grain-bin-calculator"
+  },
+  {
    "id": "2026-12-06-cattle-fix",
    "date": "2026-12-06",
    "title": "Sale barn prices use your saved ZIP",
