@@ -165,10 +165,11 @@
     }
     /* Nov 4, 2026 (site panel): the network's index not in (slow or failed) means the short committed list
        stands in, labelled as such and counted (components/bids-fallback.js, loaded only then); an index that
-       answered with nothing near is a real "none within 50 mi". */
+       answered with nothing near is a real "none within 50 mi". The short list drawn then is labelled as one
+       ('short', Dec 7, 2026): it was drawn as the full list, "Best of 4 within 50 mi" with no word of it. */
     function short() {
       var st = net && net.status ? net.status() : 'failed';
-      if (st === 'ok') return getJSON('/data/bids.json').then(function (s) { return draw(s, false); });
+      if (st === 'ok') return getJSON('/data/bids.json').then(function (s) { return draw(s, 'short'); });
       loadScript('/components/bids-fallback.js?v=1', function () { return !!window.AgBidsFallback; }).then(function (ok) {
         if (ok) window.AgBidsFallback.count('atlas-county', st === 'pending' ? 'slow' : 'failed');
       }, function () {});
@@ -192,7 +193,7 @@
   var cardWait = false;
   function nearestBid(b, when, partial) {
     var src = ['Bids', '/cash-bids'];
-    if (partial) {
+    if (partial && partial !== 'short') {
       var nb = window.CountyNearBid && window.CountyNearBid.last;
       if (nb) return fromCard(nb);
       if (!cardWait) {
@@ -206,7 +207,7 @@
     if (!o) return { label: 'Nearest bid', value: null, why: 'no posted corn or soybean bid within 50 mi of ' + FROM, src: src };
     var r = o[1], at = r.town ? r.town + (r.st ? ', ' + r.st : '') : 'an elevator';
     return { label: 'Nearest bid', value: '$' + r.price.toFixed(2) + ' ' + o[0], date: String(when || '').slice(0, 10),
-      ctx: 'at ' + at + ', ' + mi(r.mi) + ' ' + FROM + '.', src: src };
+      ctx: 'at ' + at + ', ' + mi(r.mi) + ' ' + FROM + '.' + (partial ? ' From a short list; not every elevator near here is in it.' : ''), src: src };
   }
   function basis(local) {
     Promise.all([getJSON('/data/basis-states.json'), getJSON('/data/transport/basis.json'), local]).then(function (a) {
