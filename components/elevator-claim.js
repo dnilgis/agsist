@@ -26,28 +26,9 @@
   }
   function v(n) { var e = f.elements[n]; return e ? String(e.value || '').trim() : ''; }
 
-  /* ---- network counts, from the file the coverage map already reads ---- */
-  function fmtCT(iso) {
-    var t = Date.parse(iso || '');
-    if (isNaN(t)) return '';
-    try {
-      var d = new Date(t);
-      var day = d.toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric' });
-      var tm = d.toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
-      return day + ', ' + tm + ' CT';
-    } catch (e) { return ''; }
-  }
-  function paintNet(d) {
-    var el = document.getElementById('cl-net');
-    var n = d && d.counts;
-    if (!el || !n || typeof n.known !== 'number') return;
-    var when = fmtCT(d.directoryGenerated || d.generated);
-    /* Dec 6 (one elevator count): no boards-read tally; the count of elevators with a current bid is #cl-bids. */
-    el.innerHTML = (typeof n.quiet === 'number' && n.quiet > 0 ? 'In the pass ' + (when ? 'of ' + esc(when) : 'this page was built from') +
-      ', <span class="num">' + n.quiet.toLocaleString('en-US') + '</span> elevators with a reader did not answer. ' : '') +
-      'AGSIST knows <span class="num">' + n.known.toLocaleString('en-US') + '</span> more elevators that have no reader yet. ' +
-      '<a href="#coverage-map">See the map</a>.';
-  }
+  /* Dec 7: the claim line is fixed words baked in the page (scripts/seed_static.py NET_LINE), no count: the one
+     count on the page is #cl-bids (elevators with a current bid). Nothing to paint from the coverage file. */
+  function paintNet() {}
   /* /elevators#claim: the map and its counts load after the browser has
      jumped to the anchor and push the section down. Put it back in view once
      they settle, unless the reader has already started scrolling. */

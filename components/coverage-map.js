@@ -25,13 +25,9 @@
      they were unaffected. */
   var covData = fetch('/data/elevator-coverage.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); });
-  function set(id, v) {
-    var e = document.getElementById(id);
-    if (e) e.textContent = (v == null ? '-' : v.toLocaleString());
-  }
   function paintCounts(d) {
       var n = d.counts || {};
-      set('cov-n-read', n.read); set('cov-n-quiet', n.quiet); set('cov-n-known', n.known);
+      /* Dec 7: the key prints no counts (one count on the page: elevators with a current bid, #cl-bids) */
       /* r7-claim: the claim section prints the same counts. */
       try { window.__agCov = d; if (window.__agClaimNet) window.__agClaimNet(d); } catch (e) {}
 
@@ -39,21 +35,9 @@
          GAP IS SMALLER THAN IT IS. So the unplaced are printed under it. */
       var foot = document.getElementById('cov-foot');
       if (foot) {
-        /* One line: the total, and why a pin can hold more than one. The
-           unplaced handful and the build timestamp are ours to watch, not the
-           reader's to read. */
-        foot.textContent = (n.elevators != null ? n.elevators.toLocaleString() + ' elevators tracked. ' : '') +
-          (n.unplaced ? n.unplaced.toLocaleString() + ' could not be placed on the map and are not drawn. ' : '') +
-          'Several share a town centre, so one pin can cover more than one. Click to see what is there.';
-        /* THE SAMPLE, BESIDE THE CLAIM. Green counts what answered one pass of
-           our readers; the fleet is bigger and steadier than any one pass. A
-           page that printed only the first read 599 on a day it had 935. */
-        if (n.readers != null) {
-          var when = (d.directoryGenerated || '').slice(0, 16).replace('T', ' ');
-          /* Dec 6: no boards-read tally beside the one count (elevators with a current bid, #cl-bids) */
-          foot.textContent += ' We have readers for ' + n.readers.toLocaleString() +
-            ' of them' + (when ? ' (map built ' + when + ' UTC)' : '') + '.';
-        }
+        /* No tallies under the map either (Dec 7): why a pin can hold more than one, and that a few are not drawn. */
+        foot.textContent = 'Several elevators share a town centre, so one pin can cover more than one. Click to see what is there.' +
+          (n.unplaced ? ' A few could not be placed on the map and are not drawn.' : '');
       }
 
   }

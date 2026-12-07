@@ -45,11 +45,21 @@
   /* Barns with a sale, fresh ones first (latest sale within STALE_DAYS of todayIso), then older ones, each group by
    * miles (Dec 6 audit: Mankato 56001 showed Sheldon IA, last sale Sep 17, above Sioux Falls Nov 30 and Denison
    * Dec 3). Without todayIso the order is by miles only. */
+  /* A quiet barn is gone from "nearest" only when the quiet is past GONE_DAYS and not its normal: longer than its
+   * longest gap between two sales on file, or a month it never sells in once its history covers a year (b.rest, from
+   * scripts/barn_history.py rest(); the town pages use barn_history.gone(), the same rule). Greenville IL (gaps to 98
+   * days, sells in December) stays at 85 days quiet; Sheldon IA (April to October) drops in December. */
+  function isGone(b, todayIso) {
+    if (!todayIso) return false;
+    var idle = daysBetween(b.sales[0].date, todayIso), r = b.rest || {};
+    if (idle <= GONE_DAYS) return false;
+    return idle > (r.gap || 0) || (!!(r.months && r.months.length) && r.months.indexOf(+todayIso.slice(5, 7)) < 0);
+  }
   /* Dec 6 benchmark: a barn whose newest sale is more than GONE_DAYS old (Sheldon IA, Sep 17, 80 days) drops out of
    * the list; only when no barn has a sale that recent does the list fall back to the old ones, each card with its age. */
   function nearest(barns, here, max, within, todayIso) {
     function old(b) { return todayIso && daysBetween(b.sales[0].date, todayIso) > STALE_DAYS ? 1 : 0; }
-    function gone(b) { return !!todayIso && daysBetween(b.sales[0].date, todayIso) > GONE_DAYS; }
+    function gone(b) { return isGone(b, todayIso); }
     var all = (barns || []).filter(function (b) { return hasSales(b) && isFinite(b.lat) && isFinite(b.lon); })
       .map(function (b) { return { barn: b, mi: miles(here, b), old: old(b), gone: gone(b) }; })
       .sort(function (x, y) { return x.old - y.old || x.mi - y.mi; });
@@ -188,7 +198,7 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, isGone: isGone, today: today, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
@@ -205,7 +215,16 @@
     var req = fetch(url, c ? { signal: c.signal } : {}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
     return Promise.race([req, timer]).then(function (j) { clearTimeout(to); return j; }, function (e) { clearTimeout(to); throw e; });
   }
-  function today() { return new Date().toISOString().slice(0, 10); }
+  /* the Central day (Dec 7: an evening in Iowa read as tomorrow in UTC, so a barn aged a day early) */
+  function today(now) {
+    var d = now ? new Date(now) : new Date(), p = {};
+    try {
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      if (p.year && p.month && p.day) return p.year + '-' + p.month + '-' + p.day;
+    } catch (e) {}
+    return d.toISOString().slice(0, 10);
+  }
 
   function title(b) { return b.name || (b.state + ' auctions, ' + (b.label || 'weekly summary').replace(/ summary$/, '')); }
   function sexWord() { return S.sex === 'steers' ? 'steers' : 'heifers'; }
