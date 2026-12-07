@@ -284,6 +284,10 @@ html[data-theme="light"] .live-badge{--green:#276c43;color:#276c43}
 .ff-toc{font-size:.82rem;color:var(--text-muted);line-height:1.9;margin:1.5rem 0 0;padding-top:.8rem;border-top:1px solid var(--border);}
 .ff-toc a{color:var(--gold);text-decoration:none;font-weight:600;}
 .ff-toc b{color:var(--text-dim);}
+/* phone taps (Dec 7, 2026): lines 44 px apart and an empty 44 px overlay on each subject link */
+.ff-toc{line-height:44px}
+.ff-toc a{position:relative;white-space:nowrap}
+.ff-toc a::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
 .ff-src-list{font-size:.8rem;color:var(--text-dim);line-height:1.55;padding-left:1.1rem;margin:.4rem 0 0;}
 .ff-src-list li{margin:.25rem 0;}
 .ff-src-list a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;}
