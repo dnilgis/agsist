@@ -190,7 +190,15 @@ try {
       if(daysOld!=null&&daysOld>=14){dateEl.style.color='var(--orange)';}
       (function(){
         /* 2026-09-25 audit: this counted to Friday 21:30 UTC, two hours after the 3:30pm ET release in summer (19:30 UTC) and one hour after it in winter (20:30 UTC). CFTC publishes at 3:30pm New York time; ask the browser what New York's clock says instead of fixing a UTC hour. */
-        function nx(now){for(var i=0;i<9;i++){var d=new Date(now+i*86400000);if(d.getUTCDay()!==5)continue;var t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),20,30,0);var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(t));if(h===16)t-=3600000;if(t>now)return t;}return now+604800000;}
+        /* Dec 6: CFTC moves the report in holiday weeks (Dec 25 and Jan 1 weeks: Monday Dec 28, Monday Jan 4), so
+           the countdown reads cot.json next_release and next_release_time_et (cot_calendar.release_date) and counts
+           to that New York wall time. Only when the file has no next release does it fall back to Friday 3:30 pm.
+           test/home-cot-countdown.test.mjs runs cotNext on fixed clocks. */
+        /*COT-NEXT*/function cotNext(nr,tm,now){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(nr||'')),k=/^(\d{1,2}):(\d{2})$/.exec(String(tm||'15:30'))||[0,'15','30'];
+          function ny(y,mo,da,hh,mi){var t=Date.UTC(y,mo,da,hh+5,mi,0),h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(new Date(t));return t-((h-hh+24)%24)*3600000;}
+          if(m){return ny(+m[1],+m[2]-1,+m[3],+k[1],+k[2]);}
+          for(var i=0;i<9;i++){var d=new Date(now+i*86400000);if(d.getUTCDay()!==5)continue;var t=ny(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),15,30);if(t>now)return t;}return now+604800000;}/*/COT-NEXT*/
+        function nx(now){return cotNext(data.next_release,data.next_release_time_et,now);}
         function fmt(ms){if(ms<=0)return null;var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60);return d>0?d+'d '+h+'h':h>0?h+'h '+m+'m':(m>0?m+'m':'<1m');}
         function tick(){var el=document.getElementById('cot-countdown');if(!el)return;var now=Date.now(),f=fmt(nx(now)-now);el.textContent=f?('\u00b7 next in '+f):'\u00b7 update due';}
         tick();setInterval(tick,60000);

@@ -8,11 +8,9 @@
  "collected": "Early season: about 1,420 reports, July and August 2024. Late season: about 1,370 reports, October and November 2024.",
  "sources": [
   {
-   "url": "https://ndsu.edu/agriculture/sites/default/files/2024-08/custearly24draft.pdf",
    "ref": "cr-nd-early-2024"
   },
   {
-   "url": "https://ndsu.edu/agriculture/sites/default/files/2024-12/custlate24.pdf",
    "ref": "cr-nd-late-2024"
   }
  ],

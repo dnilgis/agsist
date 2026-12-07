@@ -6,11 +6,7 @@
  "publisher": "Ohio State University Extension",
  "survey_year": 2026,
  "collected": "Surveys mailed, emailed and handed out at Extension programs through the winter of 2026; 343 farmers, custom operators, farm managers and landowners",
- "sources": [
-  {
-   "url": "https://farmoffice.osu.edu"
-  }
- ],
+ "sources": [],
  "spread": "minmax",
  "spread_label": "lowest to highest answer",
  "includes": "These rates, except where noted, include the implement and tractor if required, all variable machinery costs such as fuel, oil, lube, twine, etc., and labor for the operation. Midwest on-road diesel ran $3.36 to $5.81 a gallon during the survey (January to April 2026). OSU assumes most answers used a price in the lower part of that range.",
