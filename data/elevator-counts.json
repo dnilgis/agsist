@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-07T10:57:38Z",
+ "generated": "2026-12-07T13:01:30Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 2100,
-  "towns": 1663
+  "elevators": 2098,
+  "towns": 1662
  },
  "states": {
   "AL": {
@@ -60,8 +60,8 @@
    "towns": 25
   },
   "MN": {
-   "elevators": 160,
-   "towns": 133
+   "elevators": 161,
+   "towns": 134
   },
   "MO": {
    "elevators": 41,
@@ -72,8 +72,8 @@
    "towns": 9
   },
   "ND": {
-   "elevators": 68,
-   "towns": 63
+   "elevators": 67,
+   "towns": 62
   },
   "NE": {
    "elevators": 259,
@@ -116,8 +116,8 @@
    "towns": 8
   },
   "WI": {
-   "elevators": 107,
-   "towns": 95
+   "elevators": 105,
+   "towns": 94
   },
   "WY": {
    "elevators": 3,
@@ -125,9 +125,9 @@
   }
  },
  "coverage": {
-  "generated": "2026-12-07T02:35:40.515Z",
-  "read": 2095,
-  "quiet": 237,
+  "generated": "2026-12-07T13:00:25.020Z",
+  "read": 2074,
+  "quiet": 258,
   "known": 5874,
   "elevators": 8206
  }
