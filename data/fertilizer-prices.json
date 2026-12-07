@@ -3,218 +3,32 @@
  "updated": "2026-10-12",
  "prices": [
   {
-   "key": "urea",
-   "name": "Urea",
-   "symbol": "46-0-0",
-   "price": 724.0,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 2,
-   "low": 608.0,
-   "high": 840.0,
-   "region": "Kansas",
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "src_label": "Kansas co-ops, average of 2, posted Oct 6, 2026",
-   "short_label": "Kansas co-ops, Oct 6",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "anhydrous",
-   "name": "Anhydrous ammonia",
-   "symbol": "82-0-0",
-   "price": 891.0,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 2,
-   "low": 817.0,
-   "high": 965.0,
-   "region": "Kansas",
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "src_label": "Kansas co-ops, average of 2, posted Oct 6, 2026",
-   "short_label": "Kansas co-ops, Oct 6",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "uan28",
-   "name": "UAN 28%",
-   "symbol": "28-0-0",
-   "price": 458.75,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 2,
-   "low": 427.5,
-   "high": 490.0,
-   "region": "Kansas",
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "src_label": "Kansas co-ops, average of 2, posted Oct 6, 2026",
-   "short_label": "Kansas co-ops, Oct 6",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "dap",
-   "name": "DAP",
-   "symbol": "18-46-0",
-   "price": 945.75,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 2,
-   "low": 921.5,
-   "high": 970.0,
-   "region": "Kansas",
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "src_label": "Kansas co-ops, average of 2, posted Oct 6, 2026",
-   "short_label": "Kansas co-ops, Oct 6",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
    "key": "map",
    "name": "MAP",
    "symbol": "11-52-0",
    "price": 980.0,
    "unit": "$/ton",
    "as_of": "2026-10-12",
-   "oldest": "2026-10-06",
+   "oldest": "2026-10-12",
    "src": "coop",
-   "n": 2,
+   "n": 1,
    "low": 980.0,
    "high": 980.0,
    "region": "Kansas",
    "coops": [
-    "tworivers-ks",
-    "mulvane-ks"
+    "tworivers-ks"
    ],
-   "src_label": "Kansas co-ops, average of 2, posted Oct 6 to Oct 12, 2026",
-   "short_label": "Kansas co-ops, Oct 6 to Oct 12",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "potash",
-   "name": "Potash",
-   "symbol": "0-0-60",
-   "price": 462.75,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 2,
-   "low": 460.0,
-   "high": 465.5,
-   "region": "Kansas",
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "src_label": "Kansas co-ops, average of 2, posted Oct 6, 2026",
-   "short_label": "Kansas co-ops, Oct 6",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "10-34-0",
-   "name": "10-34-0",
-   "symbol": "10-34-0",
-   "price": 640.0,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 1,
-   "low": 640.0,
-   "high": 640.0,
-   "region": "Kansas",
-   "coops": [
-    "mulvane-ks"
-   ],
-   "src_label": "Mulvane Cooperative Union, Kansas, posted Oct 6, 2026",
-   "short_label": "Mulvane Cooperative Union, Oct 6",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "thiosul",
-   "name": "Thio-Sul",
-   "symbol": "12-0-0-26S",
-   "price": 390.0,
-   "unit": "$/ton",
-   "as_of": "2026-10-06",
-   "oldest": "2026-10-06",
-   "src": "coop",
-   "n": 1,
-   "low": 390.0,
-   "high": 390.0,
-   "region": "Kansas",
-   "coops": [
-    "mulvane-ks"
-   ],
-   "src_label": "Mulvane Cooperative Union, Kansas, posted Oct 6, 2026",
-   "short_label": "Mulvane Cooperative Union, Oct 6",
+   "src_label": "Two Rivers Coop, Kansas, posted Oct 12, 2026",
+   "short_label": "Two Rivers Coop, Oct 12",
    "url": "https://agsist.com/fertilizer#fert-coops-more-h"
   }
  ],
- "per_lb": {
-  "n": {
-   "usd": 0.787,
-   "from": "urea",
-   "as_of": "2026-10-06",
-   "how": "urea $724.00 a ton / (2,000 lb x 46% N) = $0.79 a lb of N (Kansas co-ops, average of 2, posted Oct 6, 2026)"
-  },
-  "p": {
-   "usd": 0.7758,
-   "from": "map",
-   "as_of": "2026-10-12",
-   "how": "MAP $980.00 a ton, less 220 lb of N at the urea price ($173), / 1040 lb of P2O5 = $0.78 a lb of P2O5 (Kansas co-ops, average of 2, posted Oct 6 to Oct 12, 2026)"
-  },
-  "k": {
-   "usd": 0.3856,
-   "from": "potash",
-   "as_of": "2026-10-06",
-   "how": "potash $462.75 a ton / (2,000 lb x 60% K2O) = $0.39 a lb of K2O (Kansas co-ops, average of 2, posted Oct 6, 2026)"
-  }
- },
+ "per_lb": {},
  "programs": {
-  "corn": {
-   "yield": 180,
-   "n_lb": 162,
-   "p_lb": 68,
-   "k_lb": 52,
-   "per_acre": 200,
-   "as_of": "2026-10-12"
-  },
-  "soybeans": {
-   "yield": 55,
-   "n_lb": 0,
-   "p_lb": 44,
-   "k_lb": 77,
-   "per_acre": 64,
-   "as_of": "2026-10-12"
-  },
-  "wheat": {
-   "yield": 70,
-   "n_lb": 84,
-   "p_lb": 35,
-   "k_lb": 24,
-   "per_acre": 103,
-   "as_of": "2026-10-12"
-  }
+  "corn": null,
+  "soybeans": null,
+  "wheat": null
  },
  "notes": [],
- "generated": "2026-12-04T13:55:53Z"
+ "generated": "2026-12-07T13:55:39Z"
 }

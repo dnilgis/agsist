@@ -1,146 +1,28 @@
 {
  "source": "Posted retail fertilizer prices on co-op websites",
- "generated": "2026-12-04T13:54:47Z",
+ "generated": "2026-12-07T13:54:32Z",
  "stale_days": 60,
  "min_median": 2,
  "conventions": "Dollars per ton. Cash is each co-op's own cash price (cash, cash discount or cash pickup, as labeled). Rows dated over 60 days ago, rows whose per-unit or cwt figure does not match, and products the reader cannot name are shown but not summarized. One price per co-op per product: the first listed. Middle price from 2 co-ops up (from 2 it is their average); one co-op is named.",
  "coops_total": 6,
- "coops_current": 4,
+ "coops_current": 2,
  "states": {
-  "KS": 4
+  "KS": 2
  },
  "summary": [
-  {
-   "key": "anhydrous",
-   "name": "Anhydrous ammonia",
-   "symbol": "82-0-0",
-   "n": 2,
-   "median": 891.0,
-   "low": 817.0,
-   "high": 965.0,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "far": []
-  },
-  {
-   "key": "urea",
-   "name": "Urea",
-   "symbol": "46-0-0",
-   "n": 2,
-   "median": 724.0,
-   "low": 608.0,
-   "high": 840.0,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "far": []
-  },
-  {
-   "key": "uan28",
-   "name": "UAN 28%",
-   "symbol": "28-0-0",
-   "n": 2,
-   "median": 458.75,
-   "low": 427.5,
-   "high": 490.0,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "far": []
-  },
-  {
-   "key": "dap",
-   "name": "DAP",
-   "symbol": "18-46-0",
-   "n": 2,
-   "median": 945.75,
-   "low": 921.5,
-   "high": 970.0,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "far": []
-  },
   {
    "key": "map",
    "name": "MAP",
    "symbol": "11-52-0",
-   "n": 2,
-   "median": 980.0,
+   "n": 1,
+   "median": null,
    "low": 980.0,
    "high": 980.0,
-   "oldest": "2026-10-06",
+   "oldest": "2026-10-12",
    "newest": "2026-10-12",
    "undated": 0,
    "coops": [
-    "tworivers-ks",
-    "mulvane-ks"
-   ],
-   "far": []
-  },
-  {
-   "key": "potash",
-   "name": "Potash",
-   "symbol": "0-0-60",
-   "n": 2,
-   "median": 462.75,
-   "low": 460.0,
-   "high": 465.5,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mccune-ks",
-    "mulvane-ks"
-   ],
-   "far": []
-  },
-  {
-   "key": "10-34-0",
-   "name": "10-34-0",
-   "symbol": "10-34-0",
-   "n": 1,
-   "median": null,
-   "low": 640.0,
-   "high": 640.0,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mulvane-ks"
-   ],
-   "far": []
-  },
-  {
-   "key": "thiosul",
-   "name": "Thio-Sul",
-   "symbol": "12-0-0-26S",
-   "n": 1,
-   "median": null,
-   "low": 390.0,
-   "high": 390.0,
-   "oldest": "2026-10-06",
-   "newest": "2026-10-06",
-   "undated": 0,
-   "coops": [
-    "mulvane-ks"
+    "tworivers-ks"
    ],
    "far": []
   }
@@ -173,7 +55,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 67,
      "stale": true
     },
     {
@@ -192,7 +74,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 67,
      "stale": true
     },
     {
@@ -211,7 +93,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 85,
+     "age_days": 88,
      "stale": true
     },
     {
@@ -230,7 +112,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 67,
      "stale": true
     },
     {
@@ -250,7 +132,7 @@
      "notes": [],
      "flags": [],
      "first_seen": "2026-10-15",
-     "age_days": 50,
+     "age_days": 53,
      "stale": false
     },
     {
@@ -269,7 +151,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 53,
+     "age_days": 56,
      "stale": false
     },
     {
@@ -288,8 +170,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 60,
-     "stale": false
+     "age_days": 63,
+     "stale": true
     },
     {
      "product": "other",
@@ -307,7 +189,7 @@
       "cash: priced per gallon or pound, not per ton (5.75/gal)"
      ],
      "flags": [],
-     "age_days": 1647,
+     "age_days": 1650,
      "stale": true
     },
     {
@@ -326,7 +208,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 67,
      "stale": true
     },
     {
@@ -345,7 +227,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 1169,
+     "age_days": 1172,
      "stale": true
     },
     {
@@ -364,7 +246,7 @@
       "cash: priced per gallon or pound, not per ton (.60lb)"
      ],
      "flags": [],
-     "age_days": 1655,
+     "age_days": 1658,
      "stale": true
     },
     {
@@ -383,7 +265,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 122,
+     "age_days": 125,
      "stale": true
     },
     {
@@ -402,13 +284,13 @@
       "cash: priced per gallon or pound, not per ton (4.00/gal)"
      ],
      "flags": [],
-     "age_days": 499,
+     "age_days": 502,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-04T13:54:47Z",
+   "fetched": "2026-12-07T13:54:32Z",
    "ok": true,
    "note": null
   },
@@ -439,8 +321,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "urea",
@@ -458,8 +340,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "potash",
@@ -477,8 +359,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "anhydrous",
@@ -496,8 +378,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "uan28",
@@ -515,13 +397,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-04T13:54:47Z",
+   "fetched": "2026-12-07T13:54:32Z",
    "ok": true,
    "note": null
   },
@@ -552,8 +434,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "anhydrous",
@@ -571,8 +453,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "dap",
@@ -590,8 +472,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "map",
@@ -609,8 +491,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "urea",
@@ -628,8 +510,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "potash",
@@ -647,8 +529,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "uan28",
@@ -666,8 +548,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "10-34-0",
@@ -685,8 +567,8 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     },
     {
      "product": "thiosul",
@@ -704,13 +586,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 59,
-     "stale": false
+     "age_days": 62,
+     "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-04T13:54:47Z",
+   "fetched": "2026-12-07T13:54:32Z",
    "ok": true,
    "note": null
   },
@@ -741,7 +623,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -760,7 +642,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -779,7 +661,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -798,7 +680,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -817,7 +699,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -836,7 +718,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -855,7 +737,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -874,7 +756,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -893,7 +775,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -912,7 +794,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -931,7 +813,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -952,13 +834,13 @@
      "flags": [
       "per-unit figure 0.870 does not match any ton price"
      ],
-     "age_days": 71,
+     "age_days": 74,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-04T13:54:47Z",
+   "fetched": "2026-12-07T13:54:32Z",
    "ok": true,
    "note": null
   },
@@ -988,7 +870,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1006,7 +888,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1024,7 +906,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1042,7 +924,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1060,7 +942,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1078,7 +960,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1096,7 +978,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1114,7 +996,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -1132,13 +1014,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 56,
+     "age_days": 59,
      "stale": false
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-04T13:54:47Z",
+   "fetched": "2026-12-07T13:54:32Z",
    "ok": true,
    "note": null
   },
@@ -1169,7 +1051,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 67,
      "stale": true
     },
     {
@@ -1188,13 +1070,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 67,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-04T13:54:47Z",
+   "fetched": "2026-12-07T13:54:32Z",
    "ok": true,
    "note": null
   }
