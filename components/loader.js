@@ -446,7 +446,7 @@
     if (t) t.textContent = p ? 'Bids near ' + where : 'Set your ZIP';
     if (chip) chip.setAttribute('aria-label', p ? 'Bids near ' + (p.town ? p.town + ', ZIP ' + p.zip : 'ZIP ' + p.zip) + '. Change your ZIP' : 'Set your ZIP');
     var bids = byId('dp-bids'), rent = byId('dp-rent'), dz = byId('dp-zip'), here = byId('dp-here');
-    if (here) here.setAttribute('href', p ? '/fast-facts?zip=' + p.zip : '/fast-facts');
+    if (here) here.setAttribute('href', p ? '/fast-facts?zip=' + p.zip : '/fast-facts#place');
     if (bids) bids.setAttribute('href', p ? '/cash-bids?zip=' + p.zip : '/cash-bids');
     if (rent) rent.setAttribute('href', p && RENT_ST[p.state] ? '/rent/' + RENT_ST[p.state] + '#your-ground' : '/rent/');
     if (dz) dz.textContent = p ? where + (p.town ? ' ' + p.zip : '') : 'no ZIP set';
