@@ -83,6 +83,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/dev/pr_body_lint.py
+      - name: no test loses or negates an assert
+        if: github.event_name == 'pull_request'
+        env:
+          ENGINE_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref }}
+        run: python3 scripts/dev/rule_guards.py tests "$BRANCH"
+      - name: schedules, protected pages and new pages keep their rules
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/dev/rule_guards.py pr --base HEAD^1
       - name: the test pick
         id: pick
         env:
