@@ -1,42 +1,50 @@
 {
-  "headline": "Fresh tanker attacks lift crude; grains quiet before Thursday WASDE",
-  "lead": "Tanker attacks near Hormuz, the Gulf shipping lane under pressure for months, now reach Fujairah. Crude barely moved, so diesel costs hold where they were. Grains sit flat ahead of Thursday's WASDE, and nothing changed for your bushels.",
-  "teaser": "Crude edges up on new tanker attacks while grains hold near Friday's settles.",
+  "headline": "Kansas corn basis firms 5¢ in a week; WASDE Thursday",
+  "lead": "Cash corn basis in Kansas firmed 5 cents over the week, the median of 181 bids at 23 companies; 103 of them moved. Minnesota corn basis firmed 5¢ in a week (83 of 119 bids moved). March corn settled at $4.58¼ on Monday, down 2¢.",
+  "teaser": "Corn basis firms 5¢ in Kansas, Minnesota and Ohio; futures were lower Monday.",
   "one_number": {
-    "value": "11 days",
-    "unit": "until the ARC/PLC signup deadline",
-    "context": "FSA's 2026 ARC/PLC signup ends Friday, Dec 18. Producers who have not enrolled have until then."
+    "value": "+5¢",
+    "unit": "Kansas cash corn basis, one week",
+    "context": "The median of 181 bids at 23 companies; 103 of those bids moved."
   },
   "sections": [
     {
-      "title": "Grains hold near Friday",
-      "body": "- March corn, January soybeans and March wheat all sit within a few cents of Friday's settles.",
+      "title": "Grains edge lower into WASDE",
+      "body": "- March corn is at $4.57¾ overnight, down ½¢ from Monday's $4.58¼ settle. January soybeans are at $12.57¾ overnight, up 3¢ from Monday's $12.54¾ settle.\n- March wheat is at $5.78¼ overnight, down 1½¢ from Monday's $5.79¾ settle.",
       "conviction_level": "low",
       "overnight_surprise": false
     },
     {
-      "title": "Livestock and dairy",
-      "body": "- AgWeb reported cattle sold off Friday on technical selling.",
-      "conviction_level": "low",
+      "title": "Cattle rise, hogs firm",
+      "body": "- December live cattle settled at $219.175 on Monday, up 0.3% from Friday's $218.55 settle. January feeder cattle settled at $326.65 on Monday, up 0.8% from Friday's $323.90 settle.",
+      "conviction_level": "medium",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "Tanker attacks spread beyond Hormuz, threatening Gulf exports",
-      "body": "Attacks near Fujairah could slow the Gulf oil recovery and keep diesel costs firm for farmers.",
+      "title": "Harvest fuel relief rates set for Title I crops",
+      "body": "USDA released per-acre payment rates for the first phase of the $8 billion program; Title I crops get an estimated.",
       "tag": "INPUTS",
-      "link": "https://oilprice.com/Latest-Energy-News/World-News/Tanker-Attacks-Beyond-Hormuz-Threaten-Gulf-Oil-Export-Recovery.html",
-      "source": "oilprice.com",
-      "news_id": "N15"
+      "link": "https://www.thefencepost.com/news/harvest-fuel-relief-an-estimated-2-5b-for-title-i-crops/",
+      "source": "thefencepost.com",
+      "news_id": "N4"
     },
     {
-      "title": "What farmers should know before Thursday's December WASDE",
-      "body": "Successful Farming previews the report that updates USDA's crop and demand numbers.",
-      "tag": "GRAINS",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdU1HendILVdxVmY1SHVBSk8xaWhad0NrNFBWWm42N3NxTW9NUzEyelJGTU5TY0plN1UtcDF4QU4tRlBvS3pPRlA0TlhyUWloWkUyTFZRdmR6anRLRjZOTDhVdVgxTkJCUXcyY3I1b1ZPYXhBOEN3ZWw2el9PQXZpMElpeTlUVFF6eHlfcE5NVzEyN1BGQVF3SGdtbw?oc=5",
-      "source": "Successful Farming",
-      "news_id": "N19"
+      "title": "Screwworm cases in the U.S. reach 212",
+      "body": "The count has grown and the response is widening, which keeps cattle movement and import questions open.",
+      "tag": "DISEASE",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPT1R5UTR2MGhqWHVaMVNBcXM2MVVDTDRhbHNKLUlJWjJZc3hic081RW5CM2RBX3dIal95c1dNVE5oSF9XSC1jX091bTBzTmJWRVVXSmhrNFNEMl96Sk5ldGlwSS1PSWFsVE40VHVrd2tUTkdSdmFaZFhBUi1CX2Z5QTJ3?oc=5",
+      "source": "Drovers Magazine",
+      "news_id": "N1"
+    },
+    {
+      "title": "Qatari LNG tanker on fire after Hormuz strike",
+      "body": "The projectile hit late Monday. Crude is up overnight and LNG supply stays tight, which touches nitrogen costs.",
+      "tag": "MACRO",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Qatari-LNG-Tanker-Ablaze-After-Strike-in-Strait-of-Hormuz.html",
+      "source": "oilprice.com",
+      "news_id": "N17"
     }
   ],
   "watch_list": [
@@ -45,26 +53,22 @@
       "desc": "FSA 2026 ARC/PLC signup deadline."
     }
   ],
-  "source_summary": "CME futures, USDA calendar, AGSIST news digest",
-  "date": "Monday, December 7, 2026",
+  "source_summary": "AGSIST price files, USDA AMS, AGSIST basis data, farm news digest",
+  "date": "Tuesday, December 8, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
-    "overnight_surprises_count": 0,
-    "word_count": 145,
+    "overnight_surprises_count": 1,
+    "word_count": 224,
     "news_coverage": {
-      "ok": 16,
+      "ok": 20,
       "total": 26,
-      "items": 75,
+      "items": 96,
       "dark": [
         "nass.usda.gov",
         "brownfieldagnews.com",
-        "beefmagazine.com",
         "dairyherd.com",
         "porkbusiness.com",
-        "feedstuffs.com",
-        "reuters.com",
-        "extension.iastate.edu",
         "extension.umn.edu",
         "cpc.ncep.noaa.gov"
       ]
@@ -73,152 +77,153 @@
   "figures": {
     "made": {
       "lead": [
-        "$83.17",
-        "$83.15",
-        "$4.60¾",
-        "½¢",
-        "$4.60¼"
+        "5¢",
+        "$4.58¼",
+        "2¢"
+      ],
+      "one_number.value": [
+        "+5¢"
       ],
       "sections": [
-        "$4.60¾",
+        "$4.57¾",
         "½¢",
-        "$4.60¼",
+        "$4.58¼",
+        "$12.57¾",
+        "3¢",
         "$12.54¾",
-        "3¼¢",
-        "$12.58",
-        "$5.83¼",
-        "1¼¢",
-        "$5.84½",
+        "$5.78¼",
+        "1½¢",
+        "$5.79¾",
+        "$219.175",
+        "0.3%",
         "$218.55",
-        "1.0%",
-        "$220.80",
+        "$326.65",
+        "0.8%",
         "$323.90",
-        "1.1%",
-        "$327.575",
-        "$54.15",
-        "2.2%",
-        "$53.00"
+        "$54.30",
+        "0.3%",
+        "$54.15"
       ]
     },
     "board": {
       "corn": [
-        4.6
+        4.57
       ],
       "beans": [
-        12.54
+        12.57
       ],
       "wheat": [
-        5.83
+        5.78
       ],
       "cattle": [
-        218.55
+        219.175
       ],
       "feeders": [
-        323.9
+        326.65
       ],
       "hogs": [
-        54.15
+        54.3
       ],
       "milk": [
-        17.18
+        17.19
       ],
       "meal": [
-        354.4
+        358.5
       ],
       "crude": [
-        83.17
+        82.48
       ],
       "natgas": [
-        3.49
+        3.58
       ],
       "gold": [
-        3790.0
+        3807.8
       ],
       "silver": [
-        45.63
+        45.8
       ],
       "dollar": [
-        104.59
+        104.92
       ],
       "sp500": [
-        7297.07
+        7222.54
       ]
     }
   },
   "freshness": {
     "window": 7,
-    "tries": 2,
+    "tries": 1,
     "hits": []
   },
   "locked_prices": {
-    "corn": 4.6075,
-    "corn-dec": 4.46,
-    "beans": 12.5475,
-    "beans-nov": 11.96,
-    "wheat": 5.8325,
+    "corn": 4.5775,
+    "corn-dec": 4.44,
+    "beans": 12.5775,
+    "beans-nov": 11.97,
+    "wheat": 5.7825,
     "oats": 3.6375,
-    "cattle": 218.55,
-    "feeders": 323.89999,
-    "hogs": 54.15,
-    "milk": 17.18,
-    "meal": 354.39999,
-    "soyoil": 59.29,
-    "crude": 83.17,
-    "natgas": 3.489,
-    "gold": 3790.0,
-    "silver": 45.635,
-    "dollar": 104.592,
-    "sp500": 7297.06982,
-    "bitcoin": 47601.58984
+    "cattle": 219.175,
+    "feeders": 326.64999,
+    "hogs": 54.3,
+    "milk": 17.19,
+    "meal": 358.5,
+    "soyoil": 57.84,
+    "crude": 82.48,
+    "natgas": 3.579,
+    "gold": 3807.80005,
+    "silver": 45.8,
+    "dollar": 104.92,
+    "sp500": 7222.54004,
+    "bitcoin": 47735.80859
   },
   "locked_changes": {
     "corn": {
-      "prev": 4.6025,
-      "pct": 0.1086,
+      "prev": 4.5825,
+      "pct": -0.1091,
       "kind": "last",
-      "at": "2026-12-07T12:01:23Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04",
+      "at": "2026-12-08T12:01:31Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
       "contract": "Mar '27",
-      "prev_net": -0.0475
+      "prev_net": -0.02
     },
     "corn-dec": {
       "prev": 4.445,
-      "pct": 0.3375,
+      "pct": -0.1125,
       "kind": "last",
-      "at": "2026-12-07T12:01:21Z",
+      "at": "2026-12-07T19:20:00Z",
       "date": "2026-12-07",
       "prev_date": "2026-12-04",
       "prev_net": -0.055
     },
     "beans": {
-      "prev": 12.58,
-      "pct": -0.2583,
+      "prev": 12.5475,
+      "pct": 0.2391,
       "kind": "last",
-      "at": "2026-12-07T12:01:24Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04",
+      "at": "2026-12-08T12:01:32Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
       "contract": "Jan '27",
-      "prev_net": -0.04
+      "prev_net": -0.0325
     },
     "beans-nov": {
-      "prev": 11.9825,
-      "pct": -0.1878,
+      "prev": 11.9575,
+      "pct": 0.1045,
       "kind": "last",
-      "at": "2026-12-07T12:01:21Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04",
-      "prev_net": -0.085
+      "at": "2026-12-08T12:01:29Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
+      "prev_net": -0.025
     },
     "wheat": {
-      "prev": 5.845,
-      "pct": -0.2139,
+      "prev": 5.7975,
+      "pct": -0.2587,
       "kind": "last",
-      "at": "2026-12-07T12:01:26Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04",
+      "at": "2026-12-08T12:01:33Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
       "contract": "Mar '27",
-      "prev_net": -0.05
+      "prev_net": -0.0475
     },
     "oats": {
       "prev": 3.635,
@@ -229,159 +234,167 @@
       "stale": true
     },
     "cattle": {
-      "prev": 220.8,
-      "pct": -1.019,
+      "prev": 218.55,
+      "pct": 0.286,
       "kind": "settle",
-      "date": "2026-12-04",
-      "prev_date": "2026-12-03",
+      "date": "2026-12-07",
+      "prev_date": "2026-12-04",
       "contract": "Dec '26"
     },
     "feeders": {
-      "prev": 327.575,
-      "pct": -1.1219,
+      "prev": 323.9,
+      "pct": 0.849,
       "kind": "settle",
-      "date": "2026-12-04",
-      "prev_date": "2026-12-03",
+      "date": "2026-12-07",
+      "prev_date": "2026-12-04",
       "contract": "Jan '27"
     },
     "hogs": {
-      "prev": 53.0,
-      "pct": 2.1698,
+      "prev": 54.15,
+      "pct": 0.277,
       "kind": "settle",
-      "date": "2026-12-04",
-      "prev_date": "2026-12-03",
+      "date": "2026-12-07",
+      "prev_date": "2026-12-04",
       "contract": "Dec '26"
     },
     "milk": {
       "prev": 17.16,
-      "pct": 0.1166,
+      "pct": 0.1748,
       "kind": "last",
-      "at": "2026-12-07T12:01:31Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04",
+      "at": "2026-12-08T12:01:39Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
       "contract": "Dec '26",
-      "prev_net": 0.11
+      "prev_net": 0.0
     },
     "meal": {
-      "prev": 355.8,
-      "pct": -0.3935,
+      "prev": 359.8,
+      "pct": -0.3613,
       "kind": "last",
-      "at": "2026-12-07T12:01:30Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04",
-      "prev_net": -2.20001
+      "at": "2026-12-08T12:01:37Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07",
+      "prev_net": 4.0
     },
     "soyoil": {
-      "prev": 59.77,
-      "pct": -0.8031,
-      "kind": "settle",
-      "date": "2026-12-04",
-      "prev_date": "2026-12-03",
+      "prev": 59.29,
+      "pct": -2.4456,
+      "kind": "last",
+      "at": "2026-12-07T19:20:00Z",
+      "date": "2026-12-07",
+      "prev_date": "2026-12-04",
       "stale": true
     },
     "crude": {
-      "prev": 83.15,
-      "pct": 0.0241,
+      "prev": 81.59,
+      "pct": 1.0908,
       "kind": "last",
-      "at": "2026-12-07T12:01:32Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04"
+      "at": "2026-12-08T12:01:40Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07"
     },
     "natgas": {
-      "prev": 3.584,
-      "pct": -2.6507,
+      "prev": 3.477,
+      "pct": 2.9336,
       "kind": "last",
-      "at": "2026-12-07T12:01:32Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04"
+      "at": "2026-12-08T12:01:41Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07"
     },
     "gold": {
-      "prev": 3783.3,
-      "pct": 0.1771,
+      "prev": 3784.8,
+      "pct": 0.6077,
       "kind": "last",
-      "at": "2026-12-07T12:01:32Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04"
+      "at": "2026-12-08T12:01:41Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07"
     },
     "silver": {
-      "prev": 45.683,
-      "pct": -0.1051,
+      "prev": 44.634,
+      "pct": 2.6124,
       "kind": "last",
-      "at": "2026-12-07T12:01:32Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-04"
+      "at": "2026-12-08T12:01:41Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07"
     },
     "dollar": {
-      "prev": 104.9,
-      "pct": -0.2936,
+      "prev": 104.64,
+      "pct": 0.2676,
       "kind": "last",
-      "at": "2026-12-07T12:01:33Z",
+      "at": "2026-12-08T12:01:42Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07"
+    },
+    "sp500": {
+      "prev": 7297.0698,
+      "pct": -1.0214,
+      "kind": "settle",
       "date": "2026-12-07",
       "prev_date": "2026-12-04"
     },
-    "sp500": {
-      "prev": 7405.98,
-      "pct": -1.4706,
-      "kind": "settle",
-      "date": "2026-12-04",
-      "prev_date": "2026-12-03"
-    },
     "bitcoin": {
-      "prev": 46408.9492,
-      "pct": 2.5699,
+      "prev": 47403.4336,
+      "pct": 0.7012,
       "kind": "last",
-      "at": "2026-12-07T12:01:33Z",
-      "date": "2026-12-07",
-      "prev_date": "2026-12-06"
+      "at": "2026-12-08T12:01:42Z",
+      "date": "2026-12-08",
+      "prev_date": "2026-12-07"
     }
   },
   "board": {
-    "fetched": "2026-12-07T12:01:33Z",
-    "quote_session": "2026-12-07",
-    "prev_close_session": "2026-12-04"
+    "fetched": "2026-12-08T12:01:42Z",
+    "quote_session": "2026-12-08",
+    "prev_close_session": "2026-12-07"
   },
   "basis_wow": {
-    "print": false,
+    "print": true,
     "rows": [
       {
-        "st": "IA",
-        "name": "Iowa",
+        "st": "KS",
+        "name": "Kansas",
         "crop": "corn",
         "wow": 5.0,
-        "n": 126,
-        "moved": 102,
-        "companies": 53
-      },
-      {
-        "st": "IN",
-        "name": "Indiana",
-        "crop": "soybeans",
-        "wow": 5.0,
-        "n": 31,
-        "moved": 23,
-        "companies": 17
+        "n": 181,
+        "moved": 103,
+        "companies": 23
       },
       {
         "st": "MN",
         "name": "Minnesota",
         "crop": "corn",
         "wow": 5.0,
-        "n": 95,
-        "moved": 85,
-        "companies": 41
+        "n": 119,
+        "moved": 83,
+        "companies": 42
       },
       {
-        "st": "NE",
-        "name": "Nebraska",
+        "st": "OH",
+        "name": "Ohio",
         "crop": "corn",
         "wow": 5.0,
-        "n": 114,
-        "moved": 94,
-        "companies": 28
+        "n": 49,
+        "moved": 35,
+        "companies": 20
       }
     ],
-    "why": "the same states within 5 cents of the last print",
-    "snapshot": "2026-12-07T10:57:38Z"
+    "why": "entered KS:corn, OH:corn; left IA:corn, IN:soybeans, NE:corn",
+    "snapshot": "2026-12-08T10:07:17Z"
+  },
+  "edge": {
+    "label": "Only on AGSIST",
+    "generated": "2026-12-08T12:04:56Z",
+    "facts": [
+      {
+        "id": "basis_wow",
+        "kind": "basis_wow",
+        "sentence": "Basis firmed this week: Kansas corn +5¢ (103 of 181 bids moved), Minnesota corn +5¢ (83 of 119) and Ohio corn +5¢ (35 of 49).",
+        "key": "Basis firmed this week",
+        "detail": "Each state's middle change in a week, across bids matched with the same elevator's same delivery and futures month; states with 30 or more such bids from 8 or more companies.",
+        "url": "/basis",
+        "link_text": "Basis by state",
+        "as_of": "2026-12-08"
+      }
+    ]
   },
   "chart_series": {
     "corn": [
@@ -390,10 +403,10 @@
       4.605,
       4.6475,
       4.65,
-      4.6025
+      4.6025,
+      4.5825
     ],
     "soybeans": [
-      12.2075,
       12.2875,
       12.34,
       12.44,
@@ -402,11 +415,11 @@
       12.71,
       12.7325,
       12.62,
-      12.58
+      12.58,
+      12.5475
     ]
   },
   "chart_dates": [
-    "2026-11-20",
     "2026-11-23",
     "2026-11-24",
     "2026-11-25",
@@ -415,7 +428,8 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-07"
   ],
   "chart_series_dates": {
     "corn": [
@@ -424,10 +438,10 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
     ],
     "soybeans": [
-      "2026-11-20",
       "2026-11-23",
       "2026-11-24",
       "2026-11-25",
@@ -436,63 +450,82 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
     ]
   },
-  "chart_window": "Nov 20 - Dec 4",
+  "chart_window": "Nov 23 - Dec 7",
   "quote_strip": {
-    "asof": "2026-12-07T12:01:33Z",
-    "session": "2026-12-07",
-    "vs_session": "2026-12-04",
+    "asof": "2026-12-08T12:01:42Z",
+    "session": "2026-12-08",
+    "vs_session": "2026-12-07",
     "quotes": [
       {
         "key": "corn",
         "name": "Corn",
         "contract": "Mar '27",
-        "last": 4.6075,
-        "prev": 4.6025,
-        "pct": 0.1086,
+        "last": 4.5775,
+        "prev": 4.5825,
+        "pct": -0.1091,
         "kind": "last",
-        "at": "2026-12-07T12:01:23Z"
+        "at": "2026-12-08T12:01:31Z"
       },
       {
         "key": "beans",
         "name": "Soybeans",
         "contract": "Jan '27",
-        "last": 12.5475,
-        "prev": 12.58,
-        "pct": -0.2583,
+        "last": 12.5775,
+        "prev": 12.5475,
+        "pct": 0.2391,
         "kind": "last",
-        "at": "2026-12-07T12:01:24Z"
+        "at": "2026-12-08T12:01:32Z"
       },
       {
         "key": "wheat",
         "name": "Wheat",
         "contract": "Mar '27",
-        "last": 5.8325,
-        "prev": 5.845,
-        "pct": -0.2139,
+        "last": 5.7825,
+        "prev": 5.7975,
+        "pct": -0.2587,
         "kind": "last",
-        "at": "2026-12-07T12:01:26Z"
+        "at": "2026-12-08T12:01:33Z"
       }
     ]
   },
   "price_windows": [
+    {
+      "label": "Week so far, through Mon's settle",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−2¢ (−0.43%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "−3 1/4¢ (−0.26%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−4 3/4¢ (−0.81%)"
+        }
+      ]
+    },
     {
       "label": "Month to date",
       "window": "month",
       "items": [
         {
           "name": "Corn",
-          "text": "+3 1/2¢ (+0.77%)"
+          "text": "+1 1/2¢ (+0.33%)"
         },
         {
           "name": "Soybeans",
-          "text": "−3¢ (−0.24%)"
+          "text": "−6 1/4¢ (−0.50%)"
         },
         {
           "name": "Wheat",
-          "text": "−4 1/2¢ (−0.76%)"
+          "text": "−9 1/4¢ (−1.57%)"
         }
       ]
     }
@@ -508,75 +541,106 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-07T12:04:40.818816+00:00",
+  "generated_at": "2026-12-08T12:04:56.622051+00:00",
   "generator_version": "5.5.0",
-  "surprise_count": 0,
-  "surprises": [],
+  "surprise_count": 1,
+  "surprises": [
+    {
+      "commodity": "Silver",
+      "key": "silver",
+      "price": "$45.80",
+      "pct_change": 2.6124,
+      "direction": "up",
+      "surprise_magnitude": 1.0
+    }
+  ],
   "price_validation_clean": true,
   "market_closed": false,
   "market_status_reason": "open",
   "otp_week_ahead": false,
   "theme": {
-    "kind": "quiet",
-    "tier": 7,
-    "key": "none",
-    "value": "",
-    "headline": "",
-    "lead": [],
-    "figure": null,
-    "date": "2026-12-07",
+    "kind": "agsist_only",
+    "tier": 6,
+    "key": "basis:KS:corn",
+    "value": "5.0",
+    "headline": "Kansas corn basis firmed 5 cents in a week",
+    "lead": [
+      "Cash corn basis in Kansas firmed 5 cents over the week, the median of 181 bids at 23 companies; 103 of them moved.",
+      "Basis firmed this week: Kansas corn +5¢ (103 of 181 bids moved), Minnesota corn +5¢ (83 of 119) and Ohio corn +5¢ (35 of 49)."
+    ],
+    "figure": "5 cents",
+    "date": "2026-12-08",
     "move_date": null,
-    "ledger": [],
+    "ledger": [
+      {
+        "id": "basis:KS:corn",
+        "value": 5.0,
+        "unit": "cents",
+        "file": "basis-states.json",
+        "key": "KS.corn.wow",
+        "as_of": "2026-12-08",
+        "sample": "103 of 181 bids moved, 23 companies",
+        "comparable": "basis_wow",
+        "kind": "weekly",
+        "n": 181,
+        "moved": 103
+      },
+      {
+        "id": "basis:MN:corn",
+        "value": 5.0,
+        "unit": "cents",
+        "file": "basis-states.json",
+        "key": "MN.corn.wow",
+        "as_of": "2026-12-08",
+        "sample": "83 of 119 bids moved, 42 companies",
+        "comparable": "basis_wow",
+        "kind": "weekly",
+        "n": 119,
+        "moved": 83
+      },
+      {
+        "id": "basis:OH:corn",
+        "value": 5.0,
+        "unit": "cents",
+        "file": "basis-states.json",
+        "key": "OH.corn.wow",
+        "as_of": "2026-12-08",
+        "sample": "35 of 49 bids moved, 20 companies",
+        "comparable": "basis_wow",
+        "kind": "weekly",
+        "n": 49,
+        "moved": 35
+      }
+    ],
     "withheld": []
   },
   "critic_pass": {
     "version": "2.0",
-    "ran_at": "2026-12-07T12:04:45.998853+00:00",
+    "ran_at": "2026-12-08T12:05:03.234836+00:00",
     "threshold": 7,
     "final_scores": {
       "rule_1_lead_so_what": 4,
-      "rule_2_conviction_earned": 9,
-      "rule_3_lede_no_deferral": 4,
+      "rule_2_conviction_earned": 6,
+      "rule_3_lede_no_deferral": 7,
       "rule_4_watch_conditional": 8,
       "rule_5_so_what_synthesizes": 9,
       "rule_6_quiet_days_quiet": 9,
       "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 9,
-      "rule_9_voice": 6,
+      "rule_8_word_budget": 7,
+      "rule_9_voice": 5,
       "rule_10_forward_test": 3,
       "rule_11_action_thresholded": 10,
       "rule_12_one_fact_one_home": 3,
-      "rule_13_level_coherence": 9,
-      "rule_14_one_number_coherence": 8,
+      "rule_13_level_coherence": 6,
+      "rule_14_one_number_coherence": 9,
       "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 4
+      "rule_16_macro_anchoring": 5
     },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "trim: lead, sections[0].body",
-        "rule": "rule_12_one_fact_one_home",
-        "scores_before": {
-          "rule_1_lead_so_what": 4,
-          "rule_2_conviction_earned": 9,
-          "rule_3_lede_no_deferral": 4,
-          "rule_4_watch_conditional": 8,
-          "rule_5_so_what_synthesizes": 9,
-          "rule_6_quiet_days_quiet": 9,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 9,
-          "rule_9_voice": 6,
-          "rule_10_forward_test": 3,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 3,
-          "rule_13_level_coherence": 9,
-          "rule_14_one_number_coherence": 8,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 4
-        }
-      }
+    "rewrites_applied": [],
+    "consistency": [
+      "teaser flagged and the headline is flagged too: left for a person",
+      "not fixed, headline: corn firms but corn is -0.1%"
     ],
-    "consistency": [],
     "dry_run": false
   }
 }

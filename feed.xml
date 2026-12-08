@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 12:05:29 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:05:50 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Kansas corn basis firms 5¢ in a week; WASDE Thursday</title>
+      <link>https://agsist.com/daily/2026-12-08</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 12:04:56 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Cash corn basis in Kansas firmed 5 cents over the week, the median of 181 bids at 23 companies; 103 of them moved. Minnesota corn basis firmed 5¢ in a week (83 of 119 bids moved). March corn settled at $4.58¼ on Monday, down 2¢.
+• Grains edge lower into WASDE
+• Cattle rise, hogs firm
+Read more: https://agsist.com/daily/2026-12-08</description>
+    </item>
     <item>
       <title>Fresh tanker attacks lift crude; grains quiet before Thursday WASDE</title>
       <link>https://agsist.com/daily/2026-12-07</link>
@@ -333,17 +344,6 @@ Read more: https://agsist.com/daily/2026-11-10</description>
 • Crude slips on Iran signal
 • Grains flat before reports
 Read more: https://agsist.com/daily/2026-11-09</description>
-    </item>
-    <item>
-      <title>Mexico's record corn sale and Monday's crop report lead the week</title>
-      <link>https://agsist.com/daily/2026-11-08</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-08</guid>
-      <pubDate>Sun, 08 Nov 2026 11:55:27 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>A reported record corn sale to Mexico lifted Dec corn to **$4.41½** Friday, a small bounce after a losing week. That is a few cents back on a bushel, not a turn in the trend.
-• Grains bounce, wheat slips
-• Hogs fall, cattle ease
-Read more: https://agsist.com/daily/2026-11-08</description>
     </item>
   </channel>
 </rss>

@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-08",
+      "date_display": "Tuesday, December 8, 2026",
+      "headline": "Kansas corn basis firms 5¢ in a week; WASDE Thursday",
+      "teaser": "Corn basis firms 5¢ in Kansas, Minnesota and Ohio; futures were lower Monday.",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 2,
+      "url": "/daily/2026-12-08",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-07",
       "date_display": "Monday, December 7, 2026",
       "headline": "Fresh tanker attacks lift crude; grains quiet before Thursday WASDE",
@@ -3064,5 +3075,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-07T12:04:46.027572+00:00"
+  "updated": "2026-12-08T12:04:56.634737+00:00"
 }
