@@ -1,1 +1,0 @@
-Deadlines come down the day after they pass, in Central time, also in the static page: one date gate for dated lines on Harvest Fuel Relief, the home ARC or PLC card and the USDA calendar (loader.js?v=37 and CV 125, usda-calendar.css?v=3)
