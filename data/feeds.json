@@ -974,8 +974,7 @@
   {
    "path": "data/directory.json",
    "pages": [
-    "desk.html",
-    "desk/elevators.html"
+    "desk.html"
    ],
    "written_by": [],
    "touched_by": [
@@ -1080,6 +1079,25 @@
     "38 12 * * *"
    ],
    "max_gap_hours": 24.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/ers-costs.json",
+   "pages": [
+    "breakeven.html"
+   ],
+   "written_by": [],
+   "touched_by": [
+    "Rebuild Feed Manifest"
+   ],
+   "cadence": "maintained by hand, not on a schedule",
+   "curated": true,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [],
+   "max_gap_hours": null,
    "quiet": null,
    "why_quiet": null
   },
@@ -1513,29 +1531,6 @@
    "max_gap_hours": null,
    "quiet": null,
    "why_quiet": null
-  },
-  {
-   "path": "data/index.json",
-   "pages": [
-    "desk/today.html"
-   ],
-   "written_by": [],
-   "touched_by": [
-    "Bid change ledger (dispatch only)",
-    "Cron health",
-    "Fetch Grain Bids",
-    "Morning report",
-    "Rebuild Feed Manifest"
-   ],
-   "cadence": "published by dnilgis/bids, every reader pass",
-   "curated": false,
-   "planned": false,
-   "external": true,
-   "url": "https://dnilgis.github.io/bids/data/index.json",
-   "crons": [],
-   "max_gap_hours": null,
-   "quiet": null,
-   "why_quiet": "Every board the bid network reads, with its last read and why it failed. The Today list (desk/today.html, a tab of /desk) and the morning email build the day's hand-paste list from it. Unreachable means the Today list says so and shows the other items; nothing on the public site reads it."
   },
   {
    "path": "data/land-sales/lead.json",
