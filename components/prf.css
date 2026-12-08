@@ -349,7 +349,11 @@ table.prf-sub-t { border-collapse: collapse; margin: 0 0 .9rem; font-size: var(-
 .prf-states { list-style: none; padding: 0 !important; columns: 3 14rem; column-gap: 1.5rem; font-size: var(--fs-sm); }
 .prf-states li { margin: 0 0 .25rem !important; break-inside: avoid; }
 .prf-states span { color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-xs); }
-.prf-states a { color: var(--brand); display: inline-block; padding: 10px 0; margin: -10px 0; }
+.prf-states a { color: var(--brand); position: relative; white-space: nowrap; }
+/* phone taps (Dec 7, 2026): rows 44 px apart (the old 10 px padding overlapped the next row, leaving 10 px to tap)
+   and an empty 44 px overlay on each state link */
+.prf-states li { line-height: 44px; margin: 0 !important; }
+.prf-states a::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
 .prf-ex-t td, .prf-iv-t td { white-space: nowrap; }
 caption { caption-side: top; text-align: left; color: var(--text-muted); font-size: var(--fs-xs); padding: 0 0 .4rem; }
 .prf-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 0; font-size: .85rem; }

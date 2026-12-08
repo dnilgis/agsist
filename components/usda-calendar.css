@@ -190,6 +190,10 @@ details.fold>summary>h2.cal-section-head{font-family:var(--font-display);font-si
 /* What's priced in and the prediction bot scorecard: their own pages until Oct 22, 2026 */
 .cal-jump{font-size:.82rem;color:var(--text-muted);margin:.7rem 0 0;line-height:1.9}
 .cal-jump a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--border-2);display:inline-block;min-height:24px}
+/* phone taps (Dec 7, 2026): the jump links' lines are 44 px apart, each link an empty 44 px overlay */
+.cal-jump{line-height:44px}
+.cal-jump a{position:relative;white-space:nowrap}
+.cal-jump a::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
 .cal-sec{scroll-margin-top:84px;border-top:2px solid var(--border);margin:2.6rem 0 0;padding-top:1.4rem}
 .cal-main .cal-sec>h2.cal-big-h{border:0;padding:0;text-transform:none;font-family:var(--font-display);font-size:clamp(1.35rem,4vw,1.75rem);font-weight:800;line-height:1.15;color:var(--text);margin:0 0 .45rem;letter-spacing:-.01em}
 .cal-main .wp-wrap{max-width:900px;margin-left:0;margin-right:0;padding:1.4rem 0 0}
