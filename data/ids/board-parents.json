@@ -1,19 +1,19 @@
 {
  "schema": "agsist-board-parents/1",
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 2088,
-  "with_parent": 132,
-  "with_dest": 111,
+  "live_boards": 2016,
+  "with_parent": 125,
+  "with_dest": 112,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4,
-   "chs-brand": 127
+   "chs-brand": 120
   },
   "dest_by_brand": {
    "ADM": 26,
-   "AGP": 22,
+   "AGP": 23,
    "Big River": 4,
    "Bunge": 4,
    "CGB": 9,
@@ -90,41 +90,6 @@
   },
   "chs-texoma-okarche": {
    "elevId": "exqf57q6nm",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-absoluteenergy": {
-   "elevId": "e3704ztyzk",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-fairmont": {
-   "elevId": "ej5703cv24",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-mankato": {
-   "elevId": "erk5qqma2w",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-ostrander": {
-   "elevId": "ez1tmay9bf",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-savage": {
-   "elevId": "e9afwyjazr",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-winona": {
-   "elevId": "er3a6bgdh9",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsag-wykoff": {
-   "elevId": "e806y84kf7",
    "parent": "CHS Inc.",
    "pv": "chs-brand"
   },
@@ -708,6 +673,16 @@
    "parent": "CHS Inc.",
    "pv": "chs-brand"
   },
+  "countrypartnerscooperative-agpdavidcity": {
+   "elevId": "ex2c36pry4",
+   "dest": "AGP",
+   "dv": "location"
+  },
+  "countrypartnerscooperative-agphastings": {
+   "elevId": "eex5kgz70p",
+   "dest": "AGP",
+   "dv": "location"
+  },
   "cvacoop365-admcolumbus": {
    "elevId": "ejtjhb7qmd",
    "dest": "ADM",
@@ -946,11 +921,6 @@
   "fsgrain-viserionsavanna": {
    "elevId": "eq4pgrxk46",
    "dest": "Viserion",
-   "dv": "location"
-  },
-  "fullcircleag-agpaberdeen": {
-   "elevId": "ebn7vhdmrb",
-   "dest": "AGP",
    "dv": "location"
   },
   "hovenequity-agpdirectship": {
