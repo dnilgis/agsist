@@ -467,55 +467,5 @@
     "ledger": [],
     "withheld": []
   },
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-11-23T13:49:15.751824+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 4,
-      "rule_2_conviction_earned": 5,
-      "rule_3_lede_no_deferral": 7,
-      "rule_4_watch_conditional": 9,
-      "rule_5_so_what_synthesizes": 9,
-      "rule_6_quiet_days_quiet": 8,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 9,
-      "rule_9_voice": 6,
-      "rule_10_forward_test": 3,
-      "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 4,
-      "rule_13_level_coherence": 6,
-      "rule_14_one_number_coherence": 6,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 10
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "lead",
-        "rule": "rule_1_lead_so_what",
-        "scores_before": {
-          "rule_1_lead_so_what": 4,
-          "rule_2_conviction_earned": 5,
-          "rule_3_lede_no_deferral": 7,
-          "rule_4_watch_conditional": 9,
-          "rule_5_so_what_synthesizes": 9,
-          "rule_6_quiet_days_quiet": 8,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 9,
-          "rule_9_voice": 6,
-          "rule_10_forward_test": 3,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 4,
-          "rule_13_level_coherence": 6,
-          "rule_14_one_number_coherence": 6,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 10
-        }
-      }
-    ],
-    "consistency": [],
-    "dry_run": false
-  },
   "first_published_at": "2026-11-23T13:49:10.581394+00:00"
 }

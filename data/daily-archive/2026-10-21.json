@@ -431,64 +431,6 @@
   "market_closed": false,
   "market_status_reason": "open",
   "otp_week_ahead": false,
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-10-21T10:48:26.422935+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 7,
-      "rule_2_conviction_earned": 8,
-      "rule_3_lede_no_deferral": 9,
-      "rule_4_watch_conditional": 5,
-      "rule_5_so_what_synthesizes": 6,
-      "rule_6_quiet_days_quiet": 9,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 10,
-      "rule_9_voice": 7,
-      "rule_10_forward_test": 6,
-      "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 4,
-      "rule_13_level_coherence": 3,
-      "rule_14_one_number_coherence": 8,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 4
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "trim: lead, sections[0].body, sections[1].body, sections[1].so_what",
-        "rule": "rule_13_level_coherence",
-        "scores_before": {
-          "rule_1_lead_so_what": 7,
-          "rule_2_conviction_earned": 8,
-          "rule_3_lede_no_deferral": 9,
-          "rule_4_watch_conditional": 5,
-          "rule_5_so_what_synthesizes": 6,
-          "rule_6_quiet_days_quiet": 9,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 10,
-          "rule_9_voice": 7,
-          "rule_10_forward_test": 6,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 4,
-          "rule_13_level_coherence": 3,
-          "rule_14_one_number_coherence": 8,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 4
-        }
-      },
-      {
-        "pass": "consistency",
-        "target": "dropped watch item 1: WTI back under $100 would ease pressure on harvest diesel costs.",
-        "rule": "13",
-        "scores_before": {}
-      }
-    ],
-    "consistency": [
-      "dropped watch item 1: WTI back under $100 would ease pressure on harvest diesel costs."
-    ],
-    "dry_run": false
-  },
   "first_published_at": "2026-10-21T10:48:17.871916+00:00",
   "corrections": [
     {

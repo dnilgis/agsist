@@ -603,55 +603,5 @@
     "as_of": "2026-11-12",
     "sample": 637
   },
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-11-14T12:11:10.511769+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 6,
-      "rule_2_conviction_earned": 5,
-      "rule_3_lede_no_deferral": 8,
-      "rule_4_watch_conditional": 9,
-      "rule_5_so_what_synthesizes": 9,
-      "rule_6_quiet_days_quiet": 8,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 9,
-      "rule_9_voice": 7,
-      "rule_10_forward_test": 4,
-      "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 4,
-      "rule_13_level_coherence": 6,
-      "rule_14_one_number_coherence": 9,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 10
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "trim: lead, sections[0].body, sections[1].body",
-        "rule": "rule_12_one_fact_one_home",
-        "scores_before": {
-          "rule_1_lead_so_what": 6,
-          "rule_2_conviction_earned": 5,
-          "rule_3_lede_no_deferral": 8,
-          "rule_4_watch_conditional": 9,
-          "rule_5_so_what_synthesizes": 9,
-          "rule_6_quiet_days_quiet": 8,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 9,
-          "rule_9_voice": 7,
-          "rule_10_forward_test": 4,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 4,
-          "rule_13_level_coherence": 6,
-          "rule_14_one_number_coherence": 9,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 10
-        }
-      }
-    ],
-    "consistency": [],
-    "dry_run": false
-  },
   "first_published_at": "2026-11-14T12:11:03.320410+00:00"
 }

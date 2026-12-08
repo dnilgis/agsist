@@ -237,54 +237,5 @@
   "surprises": [],
   "price_validation_clean": true,
   "market_closed": true,
-  "market_status_reason": "weekend",
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-09-19T13:58:33.925126+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 6,
-      "rule_2_conviction_earned": 7,
-      "rule_3_lede_no_deferral": 8,
-      "rule_4_watch_conditional": 8,
-      "rule_5_so_what_synthesizes": 4,
-      "rule_6_quiet_days_quiet": 8,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 8,
-      "rule_9_voice": 5,
-      "rule_10_forward_test": 6,
-      "rule_11_action_thresholded": 4,
-      "rule_12_one_fact_one_home": 4,
-      "rule_13_level_coherence": 9,
-      "rule_14_one_number_coherence": 9,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 5
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "section[1]",
-        "rule": "rule_5_so_what_synthesizes",
-        "scores_before": {
-          "rule_1_lead_so_what": 6,
-          "rule_2_conviction_earned": 7,
-          "rule_3_lede_no_deferral": 8,
-          "rule_4_watch_conditional": 8,
-          "rule_5_so_what_synthesizes": 4,
-          "rule_6_quiet_days_quiet": 8,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 8,
-          "rule_9_voice": 5,
-          "rule_10_forward_test": 6,
-          "rule_11_action_thresholded": 4,
-          "rule_12_one_fact_one_home": 4,
-          "rule_13_level_coherence": 9,
-          "rule_14_one_number_coherence": 9,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 5
-        }
-      }
-    ],
-    "dry_run": false
-  }
+  "market_status_reason": "weekend"
 }

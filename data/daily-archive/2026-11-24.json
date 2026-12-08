@@ -517,55 +517,5 @@
   },
   "writer_headline": "India weighs rice export duties as domestic prices rise",
   "writer_lead": "USDA put corn 94% harvested in the week ending Nov. 22, up from 88% the week before, against a 96% five-year average. Dec corn is at $4.32 overnight, 2¼ cents below Monday's $4.34¼ settle.",
-  "critic_pass": {
-    "version": "2.0",
-    "ran_at": "2026-11-24T14:04:35.375276+00:00",
-    "threshold": 7,
-    "final_scores": {
-      "rule_1_lead_so_what": 4,
-      "rule_2_conviction_earned": 7,
-      "rule_3_lede_no_deferral": 8,
-      "rule_4_watch_conditional": 9,
-      "rule_5_so_what_synthesizes": 9,
-      "rule_6_quiet_days_quiet": 9,
-      "rule_7_yc_honesty": 10,
-      "rule_8_word_budget": 9,
-      "rule_9_voice": 6,
-      "rule_10_forward_test": 4,
-      "rule_11_action_thresholded": 10,
-      "rule_12_one_fact_one_home": 9,
-      "rule_13_level_coherence": 5,
-      "rule_14_one_number_coherence": 9,
-      "rule_15_markdown_not_html": 10,
-      "rule_16_macro_anchoring": 8
-    },
-    "rewrites_applied": [
-      {
-        "pass": 1,
-        "target": "section[0]",
-        "rule": "rule_13_level_coherence",
-        "scores_before": {
-          "rule_1_lead_so_what": 4,
-          "rule_2_conviction_earned": 7,
-          "rule_3_lede_no_deferral": 8,
-          "rule_4_watch_conditional": 9,
-          "rule_5_so_what_synthesizes": 9,
-          "rule_6_quiet_days_quiet": 9,
-          "rule_7_yc_honesty": 10,
-          "rule_8_word_budget": 9,
-          "rule_9_voice": 6,
-          "rule_10_forward_test": 4,
-          "rule_11_action_thresholded": 10,
-          "rule_12_one_fact_one_home": 9,
-          "rule_13_level_coherence": 5,
-          "rule_14_one_number_coherence": 9,
-          "rule_15_markdown_not_html": 10,
-          "rule_16_macro_anchoring": 8
-        }
-      }
-    ],
-    "consistency": [],
-    "dry_run": false
-  },
   "first_published_at": "2026-11-24T14:04:30.412413+00:00"
 }
