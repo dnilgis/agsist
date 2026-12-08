@@ -288,7 +288,7 @@
   var SRC_COOP = 'Each price is the middle cash price posted by co-ops on their own websites, each with the dates its co-ops posted it. A product the co-ops do not post has no price here.';
   function srcNote(pr) {
     var u = ['n', 'p', 'k'].some(function (x) { return pr.src[x] && pr.src[x].src === 'usda'; });
-    return u ? 'Each price is the middle cash price posted by co-ops on their own websites where one is under 60 days old, else the USDA dealer survey price, each named with its date. A product with neither has no price here.' : SRC_COOP;
+    return u ? 'Each price is the middle cash price co-ops post on their own websites, while it is 60 days old or less. Past that, it is the USDA dealer survey price. Each is named with its date, and a product with neither has no price here.' : SRC_COOP;
   }
 
   /* 2026-10-16 audit: N here is priced at urea. One line says what it is at
