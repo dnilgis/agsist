@@ -1,8 +1,12 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-07T22:40:13Z",
- "as_of": "2026-12-07",
+ "updated": "2026-12-08T22:46:48Z",
+ "as_of": "2026-12-08",
  "crop_year": 2026,
+ "crop_years": [
+  2026,
+  2027
+ ],
  "open": [],
  "next": []
 }
