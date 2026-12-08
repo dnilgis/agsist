@@ -1,0 +1,1 @@
+ARC or PLC county pages: a crop with too few years of its own prices says what its years ran on, and each crop's 2025 figures sit under the 2025 line (arc-plc-simple.js?v=30, arc-plc.js?v=30)
