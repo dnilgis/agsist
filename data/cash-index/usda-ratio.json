@@ -1,10 +1,10 @@
 {
  "schema": "agsist-usda-ratio/1",
  "source": "USDA NASS Quick Stats: indexes of prices received and prices paid by farmers, United States, monthly, 2011 = 100",
- "read": "2026-12-01",
+ "read": "2026-12-08",
  "status": {
   "ok": true,
-  "tried": "2026-12-01T22:13:50Z"
+  "tried": "2026-12-08T05:05:02Z"
  },
  "series": {
   "all": {
