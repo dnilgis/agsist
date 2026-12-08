@@ -1,6 +1,6 @@
 {
  "schema": "agsist-audience/2",
- "built": "2026-12-08T06:09:10+00:00",
+ "built": "2026-12-08T12:11:26+00:00",
  "ranges": [
   {
    "id": "7d",
@@ -6060,10 +6060,10 @@
     "d": "2026-12-06",
     "users": 440,
     "engaged": 303,
-    "gClicks": null,
-    "gImpr": null,
-    "bClicks": null,
-    "bImpr": null
+    "gClicks": 438,
+    "gImpr": 21865,
+    "bClicks": 82,
+    "bImpr": 1970
    }
   ]
  },
@@ -6074,27 +6074,27 @@
    "rows": [
     {
      "q": "agsist",
-     "clicks": 52,
-     "impr": 85,
+     "clicks": 53,
+     "impr": 86,
      "pos": 1.0
     },
     {
      "q": "grain prices at local elevators",
      "clicks": 31,
-     "impr": 649,
+     "impr": 650,
      "pos": 2.8
     },
     {
      "q": "custom farming rates 2026",
-     "clicks": 22,
-     "impr": 373,
+     "clicks": 23,
+     "impr": 396,
      "pos": 4.8
     },
     {
      "q": "custom farming rates 2026 per acre",
-     "clicks": 20,
-     "impr": 359,
-     "pos": 5.2
+     "clicks": 22,
+     "impr": 380,
+     "pos": 5.1
     },
     {
      "q": "frontier coop ceresco ne",
@@ -6117,25 +6117,31 @@
     {
      "q": "adm grand ledge",
      "clicks": 12,
-     "impr": 235,
+     "impr": 237,
      "pos": 10.1
     },
     {
      "q": "bunge cash bids",
      "clicks": 12,
-     "impr": 654,
+     "impr": 667,
      "pos": 4.9
     },
     {
      "q": "prf insurance calculator",
      "clicks": 12,
-     "impr": 127,
-     "pos": 11.9
+     "impr": 129,
+     "pos": 11.8
+    },
+    {
+     "q": "iowa custom rates 2026",
+     "clicks": 11,
+     "impr": 881,
+     "pos": 4.6
     },
     {
      "q": "poet grain cash bids today",
      "clicks": 11,
-     "impr": 243,
+     "impr": 246,
      "pos": 4.5
     },
     {
@@ -6145,21 +6151,15 @@
      "pos": 2.2
     },
     {
-     "q": "iowa custom rates 2026",
-     "clicks": 10,
-     "impr": 844,
-     "pos": 4.5
-    },
-    {
      "q": "landus grain bids",
      "clicks": 10,
-     "impr": 1891,
+     "impr": 1911,
      "pos": 6.1
     },
     {
      "q": "poet preston",
      "clicks": 10,
-     "impr": 276,
+     "impr": 279,
      "pos": 8.5
     },
     {
@@ -6177,19 +6177,19 @@
     {
      "q": "grain prices at local elevators today",
      "clicks": 9,
-     "impr": 197,
+     "impr": 200,
      "pos": 2.3
     },
     {
      "q": "iowa custom farm rates 2026",
      "clicks": 9,
-     "impr": 275,
+     "impr": 280,
      "pos": 3.9
     },
     {
      "q": "usda cash rent by county",
      "clicks": 9,
-     "impr": 70,
+     "impr": 72,
      "pos": 2.0
     }
    ],
@@ -7217,41 +7217,41 @@
   "ga4": {
    "ok": true,
    "through": "2026-12-06",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "gsc": {
    "ok": true,
    "site": "sc-domain:agsist.com",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "email": {
    "ok": true,
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "returns": {
    "ok": true,
    "through": "2026-12-06",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "cotKit": {
    "ok": true,
    "through": "2026-12-06",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "aiVisits": {
    "ok": true,
    "through": "2026-12-06",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   },
   "fieldKit": {
    "ok": true,
    "through": "2026-12-06",
-   "fetched": "2026-12-08T06:09:10+00:00"
+   "fetched": "2026-12-08T12:11:26+00:00"
   }
  }
 }
