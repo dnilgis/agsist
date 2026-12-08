@@ -23,6 +23,20 @@
    "link": "/cash-bids"
   },
   {
+   "id": "2026-12-07-company-range-month",
+   "date": "2026-12-07",
+   "title": "Company bid ranges: one delivery month",
+   "line": "The price range at the top of each company page now counts only locations bidding the nearest delivery month. It names that month when others bid a later one.",
+   "link": "/cash-bids/company/"
+  },
+  {
+   "id": "2026-12-07-prf-land",
+   "date": "2026-12-07",
+   "title": "PRF state records and land sale prices first",
+   "line": "PRF state pages open with the state's own record, and county land sale pages lead with one price, its window and the acres traded.",
+   "link": "/prf"
+  },
+  {
    "id": "2026-12-06-answers-first",
    "date": "2026-12-06",
    "title": "Answers come first",
