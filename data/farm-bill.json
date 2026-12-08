@@ -1,7 +1,7 @@
 {
  "_comment": "AGSIST farm-bill page data. pills, tldr, next90, compare and tracker are baked into static HTML so crawlers see them. byOperation, detailNote, titles and ledger are NOT baked: components/farm-bill.js fetches this file and renders them only when a reader clicks, so they add nothing to the page weight. HTML entities allowed in text fields. Keep <b> for emphasis. A past date drops out by itself: each next90 item, and any <span data-until=\"YYYY-MM-DD\"> in a baked field, shows through that day and is gone the next (build_farmbill.py and components/farm-bill.js).",
- "updated": "2026-11-12",
- "updated_display": "Nov 12, 2026",
+ "updated": "2026-12-08",
+ "updated_display": "Dec 8, 2026",
  "pills": [
   {
    "cls": "live",
@@ -9,7 +9,7 @@
   },
   {
    "cls": "live",
-   "html": "S.&nbsp;5526 <b>on the Senate calendar</b> &middot; <b>no vote scheduled</b> &middot; Nov 12, 2026"
+   "html": "S.&nbsp;5526 <b>on the Senate calendar</b> &middot; <b>no vote scheduled</b> &middot; Dec 8, 2026"
   },
   {
    "cls": "warn",
@@ -19,7 +19,7 @@
  "tldr": [
   {
    "k": "Status",
-   "v": "The House passed <b>H.R.&nbsp;7567</b>, 224&ndash;200 on Apr 30, and the Senate received it May 19. <b>S.&nbsp;5526</b> was reported to the Senate Sep 24 and placed on the calendar (No.&nbsp;683). <b>Neither bill is law.</b>"
+   "v": "The House passed <b>H.R.&nbsp;7567</b>, 224&ndash;200 on Apr 30, and the Senate received it May 19. <b>S.&nbsp;5526</b> was reported to the Senate Sep 24 and placed on the calendar (No.&nbsp;683). House and Senate Ag leaders released a compromise text Dec 6 (Agri-Pulse). <b>Neither bill is law.</b>"
   },
   {
    "k": "The money",
@@ -31,22 +31,22 @@
   },
   {
    "k": "Lapsed",
-   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. The stopgap funding law through <span class=\"num\">Dec 11</span> does not extend it; new CRP enrollment is paused until Congress acts."
+   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. <span data-until=\"2026-12-11\">The stopgap funding law through Dec 11 does not extend it. </span>New CRP enrollment is paused."
   },
   {
    "k": "Next step",
-   "v": "<b>None scheduled.</b> No step found on either committee&rsquo;s schedule or in Senate floor information as of Nov 12. Being on the calendar does not schedule a vote. Boozman has said he wants a deal with the House and a Senate floor vote (60 votes) before the permanent-law cliff on <span class=\"num\">Jan 1, 2027</span>."
+   "v": "<b>None scheduled.</b> Being on the calendar does not schedule a vote. Boozman&rsquo;s goal remains getting a bill across the finish line, a spokesperson told Agri-Pulse (Dec 1)."
   },
   {
    "k": "Not in either bill",
-   "v": "The <span class=\"num\">$15&ndash;17B</span> in extra economic aid lawmakers proposed this year (January figures; $17.3B by June, per DTN) sits outside both farm bills. We have not seen it pass as of Oct 15."
+   "v": "Extra farm aid sits outside both bills. On Dec 2 Boozman said lawmakers aim to pass about <span class=\"num\">$11B</span> by year&rsquo;s end (Agri-Pulse, Dec 3). Not passed as of Dec 8."
   }
  ],
  "compare": [
   {
    "k": "Status &amp; length",
    "h": "Passed the House 224&ndash;200 on Apr 30; received in the Senate May 19; ~800 pages; CBO-scored.",
-   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Nov 12."
+   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Dec 8."
   },
   {
    "k": "Overall cost",
@@ -81,7 +81,7 @@
   {
    "k": "Economic aid",
    "h": "Not included.",
-   "s": "Not included. The $15&ndash;17B aid proposals are separate."
+   "s": "Not included. Aid talks (about $11B, per Boozman on Dec 2) are separate."
   }
  ],
  "tracker": [
@@ -123,19 +123,19 @@
   },
   {
    "stage": "Senate floor",
-   "desc": "Needs 60 votes. On the Senate calendar since Sep 24; <b>no vote is scheduled</b> as of Nov 12. Boozman has said he expects a floor vote after the election",
+   "desc": "Needs 60 votes. On the Senate calendar since Sep 24; <b>no vote is scheduled</b> as of Dec 8",
    "mk": "now",
    "label": "not set"
   },
   {
    "stage": "Conference",
-   "desc": "Reconcile the House and Senate versions into one bill. Republican staff from both committees started informal talks in late September; Boozman wants bipartisan talks during the recess",
+   "desc": "Ag leaders <b>released a compromise text</b> Dec 6 (Agri-Pulse). No chamber has voted on it",
    "mk": "now",
-   "label": "talks"
+   "label": "deal text"
   },
   {
    "stage": "Enactment",
-   "desc": "CBO's April score assumed an early-August signing; that window passed. The committee chairs now aim for year's end, in the lame-duck session after the election",
+   "desc": "The chairs aim to finish before this Congress ends Jan 3, 2027. Aides call the Dec 11 funding bill the best vehicle (Agri-Pulse)",
    "mk": "next",
    "label": "ahead"
   },
@@ -148,22 +148,22 @@
  ],
  "next90": [
   {
-   "date": "Nov 3",
-   "iso": "2026-11-03",
-   "what": "Election day",
-   "means": "Nothing changes on your farm. It decides who closes the deal. Any bill not passed by early January dies with this Congress and starts over."
-  },
-  {
    "date": "Dec 11",
    "iso": "2026-12-11",
    "what": "Stopgap funding ends",
-   "means": "Congress has to pass funding again. An extension could ride on that bill. The one that runs to Dec 11 carried none."
+   "means": "Funding runs out. Backers want the farm bill on the next funding bill. The current stopgap carried no extension."
   },
   {
    "date": "Jan 1, 2027",
    "iso": "2027-01-01",
    "what": "Permanent law, dairy first",
    "means": "If nothing passes, the 1949 Act starts with milk: USDA would have to support it at parity, which CRS put at 252% of the market price in July 2025."
+  },
+  {
+   "date": "Jan 3, 2027",
+   "iso": "2027-01-03",
+   "what": "This Congress ends",
+   "means": "Bills not passed by then die, H.R. 7567 and S. 5526 included."
   }
  ],
  "next90_outcomes": [
@@ -528,10 +528,10 @@
  ],
  "ledgerNote": "Separately, H.R. 7567 authorizes <b>$22.5B</b> in discretionary spending over ten years (with ~$21.4B in estimated outlays), money that only flows if future appropriations bills provide it. Commodities and Crop Insurance carry no specific discretionary authorizations. We have not found a CBO score for the Senate bill (S.&nbsp;5526) as of Oct 15; the table reflects the House bill only.",
  "status_facts": {
-  "_note": "Primary-source checks, read Nov 12, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next scheduled step: none found; never invent a date.",
-  "checked": "2026-11-12",
-  "checked_display": "Nov 12, 2026",
-  "next_step": "none found on either Agriculture committee's schedule or Senate floor information as of Nov 12, 2026",
+  "_note": "Primary-source checks, read Dec 8, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next scheduled step: none found; never invent a date.",
+  "checked": "2026-12-08",
+  "checked_display": "Dec 8, 2026",
+  "next_step": "none found in GPO bill status records (updated Dec 2, 2026) for either bill as of Dec 8, 2026; the House-Senate compromise text of Dec 6 is reported by Agri-Pulse and has no bill number we could read",
   "bills": [
    {
     "id": "S.5526",
@@ -541,8 +541,7 @@
     "committee_business_meeting": "2026-09-16",
     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
     "also_checked": [
-     "GPO records",
-     "agriculture.senate.gov"
+     "GPO bill status XML, updated 2026-12-02"
     ]
    },
    {
@@ -551,7 +550,37 @@
     "action": "Passed the House 224-200",
     "date": "2026-04-30",
     "received_in_senate": "2026-05-19",
-    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567"
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
+    "also_checked": [
+     "GPO bill status XML, updated 2026-12-02"
+    ]
+   }
+  ],
+  "stopgap": {
+   "law": "P.L. 119-103, Continuing Appropriations and Extensions Act, 2027",
+   "expires": "2026-12-11",
+   "extends_farm_bill": false,
+   "read": "2026-12-08"
+  },
+  "congress_ends": {
+   "date": "2027-01-03",
+   "why": "20th Amendment: terms end at noon Jan 3; bills not enacted by then die with the 119th Congress"
+  },
+  "reported": [
+   {
+    "outlet": "Agri-Pulse",
+    "date": "2026-12-01",
+    "what": "Boozman's spokesperson: his goal remains getting a farm bill across the finish line"
+   },
+   {
+    "outlet": "Agri-Pulse",
+    "date": "2026-12-06",
+    "what": "House and Senate Agriculture leaders released compromise farm bill text"
+   },
+   {
+    "outlet": "Agri-Pulse",
+    "date": "2026-12-07",
+    "what": "Boozman optimistic it can pass in the next couple of weeks; aides see the Dec 11 funding bill as the best vehicle"
    }
   ]
  }
