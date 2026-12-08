@@ -1,1 +1,1 @@
-Menu and footer name the Daily: Today's AGSIST Daily and Past issues of the Daily; Fast Facts opens on a ZIP box for a first visit and Everything near me opens My place; old /elevators links open cash bids (header.html, footer.html, CV 123)
+Menu and footer name the Daily: Today's AGSIST Daily and Past issues of the Daily; Fast Facts opens on a ZIP box for a first visit and Everything near me opens My place; old /elevators links open cash bids (header.html, footer.html, CV 124, loader.js?v=36)

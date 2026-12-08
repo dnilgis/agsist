@@ -23,7 +23,7 @@
   if (!P) return;
   var LS_ZIP = 'agsist_user_zip';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var SALES_JS = '/components/atlas-sales.js?v=67621';
+  var SALES_JS = '/components/atlas-sales.js?v=67622';
   var CL_JS = '/components/change-lines.js?v=6';
   var CM_JS = '/components/changemap.js?v=4';
   var S = { top: null, cmWant: null, seq: 0, where: null, prof: null, county: null, pct: null, sales: {}, depth: null, print: { parts: P.PRINT_PARTS.slice(), more: false, rain: false }, started: false, facts: {}, user: false };
@@ -576,10 +576,11 @@
     }
     /* Nov 4, 2026 (site panel): the network's index not in (slow or failed) means the short committed list
        stands in, labelled as such and counted (components/bids-fallback.js); an index that answered with
-       nothing near is a real "none within 50 mi". */
+       nothing near is a real "none within 50 mi". The short list drawn then is labelled as one ('short', Dec 7,
+       2026): it was drawn as the full list, "Best of 4 within 50 mi" with no word of it. */
     function short() {
       var st = net && net.status ? net.status() : 'failed';
-      if (st === 'ok') return getJSON('/data/bids.json').then(function (s) { return draw(s, false); });
+      if (st === 'ok') return getJSON('/data/bids.json').then(function (s) { return draw(s, 'short'); });
       try { if (window.AgBidsFallback) window.AgBidsFallback.count('fast-facts', st === 'pending' ? 'slow' : 'failed'); } catch (e) {}
       return getJSON('/data/bids.json').then(function (s) { return draw(s, true); });
     }

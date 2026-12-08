@@ -9,7 +9,7 @@
     "operator": "Pro Farmer / Farm Journal",
     "official_url": "https://www.profarmer.com/pro-farmer-crop-tour",
     "routes_note": "Two legs run at once. The eastern leg overnights in Noblesville IN, Bloomington IL, Riverside IA, then Rochester MN. The western leg runs Grand Island NE, Nebraska City NE, Spencer IA, then Rochester MN. Scouts pull corn ear counts and measure soybean pods in a 3-foot-by-3-foot square, and the samples get averaged into state numbers announced at the nightly meetings.",
-    "measure_note": "Tour corn numbers are a scout-sampled yield estimate in bushels per acre. Tour soybean numbers are pod counts in a 3x3 foot square, not a yield — more pods generally means more beans, but pod counts do not convert cleanly to bushels, and the tour does not publish a state soybean yield. Pro Farmer publishes its national numbers as point estimates with a band around them — plus or minus 1 percent on corn, 2 percent on soybean production. The figures on this page are the point estimates, so a source quoting the band will show a range around the same number."
+    "measure_note": "Tour corn numbers are a scout-sampled yield estimate in bushels per acre. Tour soybean numbers are pod counts in a 3x3 foot square, not a yield. More pods generally means more beans, but pod counts do not convert cleanly to bushels, and the tour does not publish a state soybean yield. Pro Farmer publishes its national numbers as point estimates with a band around them: plus or minus 1 percent on corn, 2 percent on soybean production. The figures on this page are the point estimates, so a source quoting the band will show a range around the same number."
   },
   "nights": [
     {
@@ -166,7 +166,7 @@
     "_withdrawn_combine": {
       "withdrawn": "2026-08-20",
       "was": 183.6,
-      "why": "Pulled before it stood a full evening. It was scored only against Pro Farmer's number, the weakest of the three signals, and never against USDA's August forecast alone. Against USDA alone it is 0.43 bu better with a 95% CI of [-1.21, +2.32], it is the worse of the two in 6 of 10 years, and dropping the 2020 derecho flips it to WORSE than USDA (2.94 vs 2.66). The apparent edge is one tail event. And 2026 is the minority regime where persistence sits above USDA (3 of 10 prior years), in which the method was worse than USDA alone and read high by +1.10 — while the tour found all seven states below last year. Do not reinstate without a benchmark against USDA August alone on the same window."
+      "why": "Pulled before it stood a full evening. It was scored only against Pro Farmer's number, the weakest of the three signals, and never against USDA's August forecast alone. Against USDA alone it is 0.43 bu better with a 95% CI of [-1.21, +2.32], it is the worse of the two in 6 of 10 years, and dropping the 2020 derecho flips it to WORSE than USDA (2.94 vs 2.66). The apparent edge is one tail event. And 2026 is the minority regime where persistence sits above USDA (3 of 10 prior years), in which the method was worse than USDA alone and read high by +1.10, while the tour found all seven states below last year. Do not reinstate without a benchmark against USDA August alone on the same window."
     }
   },
   "history": [
@@ -273,7 +273,7 @@
       "note": "A government shutdown killed the October reports, so this crop year rests on one fewer USDA forecast round than the others."
     }
   ],
-  "history_note": "Final yield means the number USDA published the following January in its annual summary. USDA quietly revises some of those later — 2019 through 2022 corn each moved by between a tenth and six-tenths of a bushel in later editions (2020 is the biggest, 172.0 down to 171.4). This page uses the January figure for every year so the comparison stays consistent, and the revisions are too small to change the picture.",
+  "history_note": "Final yield means the number USDA published the following January in its annual summary. USDA quietly revises some of those later: 2019 through 2022 corn each moved by between a tenth and six-tenths of a bushel in later editions (2020 is the biggest, 172.0 down to 171.4). This page uses the January figure for every year so the comparison stays consistent, and the revisions are too small to change the picture.",
   "sources": [
     {
       "name": "Pro Farmer national estimates (2021-2025)",
