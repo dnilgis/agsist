@@ -417,12 +417,36 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-22-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270122T200000Z
+DTEND:20270122T210000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-10-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270210T170000Z
 DTEND:20270210T180000Z
 SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-19-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270219T200000Z
+DTEND:20270219T210000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
@@ -439,12 +463,48 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-19-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270319T190000Z
+DTEND:20270319T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-25-quarterly-hogs-and-pigs@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270325T190000Z
+DTEND:20270325T200000Z
+SUMMARY:Quarterly Hogs and Pigs
+DESCRIPTION:March 1 hog inventory\, breeding herd and pig crop\, NASS. One 
+ of four a year.\nLivestock futures: https://agsist.com/cattle-futures-pric
+ es\nWhat the market priced in: https://agsist.com/usda-calendar. Free morn
+ ing Daily: https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-09-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270409T160000Z
 DTEND:20270409T170000Z
 SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-23-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270423T190000Z
+DTEND:20270423T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
@@ -461,6 +521,18 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-05-21-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270521T190000Z
+DTEND:20270521T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-06-11-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270611T160000Z
@@ -472,12 +544,48 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-06-17-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270617T190000Z
+DTEND:20270617T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-24-quarterly-hogs-and-pigs@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270624T190000Z
+DTEND:20270624T200000Z
+SUMMARY:Quarterly Hogs and Pigs
+DESCRIPTION:June 1 hog inventory\, breeding herd and pig crop\, NASS. One o
+ f four a year.\nLivestock futures: https://agsist.com/cattle-futures-price
+ s\nWhat the market priced in: https://agsist.com/usda-calendar. Free morni
+ ng Daily: https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-07-09-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270709T160000Z
 DTEND:20270709T170000Z
 SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-23-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270723T190000Z
+DTEND:20270723T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
@@ -494,6 +602,18 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-08-20-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270820T190000Z
+DTEND:20270820T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-09-10-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270910T160000Z
@@ -505,12 +625,48 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-09-17-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270917T190000Z
+DTEND:20270917T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-23-quarterly-hogs-and-pigs@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270923T190000Z
+DTEND:20270923T200000Z
+SUMMARY:Quarterly Hogs and Pigs
+DESCRIPTION:September 1 hog inventory\, breeding herd and pig crop\, NASS. 
+ One of four a year.\nLivestock futures: https://agsist.com/cattle-futures-
+ prices\nWhat the market priced in: https://agsist.com/usda-calendar. Free 
+ morning Daily: https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-10-08-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20271008T160000Z
 DTEND:20271008T170000Z
 SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-22-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271022T190000Z
+DTEND:20271022T200000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
@@ -527,6 +683,18 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-11-19-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271119T200000Z
+DTEND:20271119T210000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-12-10-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20271210T170000Z
@@ -535,6 +703,30 @@ SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-17-cattle-on-feed@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271217T200000Z
+DTEND:20271217T210000Z
+SUMMARY:Cattle on Feed
+DESCRIPTION:Cattle in feedlots\, placements and marketings\, NASS\nCattle f
+ utures: https://agsist.com/cattle-futures-prices\nWhat the market priced i
+ n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
+ m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-23-quarterly-hogs-and-pigs@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271223T200000Z
+DTEND:20271223T210000Z
+SUMMARY:Quarterly Hogs and Pigs
+DESCRIPTION:December 1 hog inventory\, breeding herd and pig crop\, NASS. O
+ ne of four a year.\nLivestock futures: https://agsist.com/cattle-futures-p
+ rices\nWhat the market priced in: https://agsist.com/usda-calendar. Free m
+ orning Daily: https://agsist.com/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 END:VCALENDAR
