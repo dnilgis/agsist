@@ -882,6 +882,8 @@
   var OLD_ST = { ala: 'al', ariz: 'az', ark: 'ar', calif: 'ca', cal: 'ca', colo: 'co', conn: 'ct', del: 'de', fla: 'fl', ill: 'il', ind: 'in',
     kan: 'ks', kans: 'ks', mass: 'ma', mich: 'mi', minn: 'mn', miss: 'ms', mont: 'mt', neb: 'ne', nebr: 'ne', nev: 'nv', okla: 'ok', ore: 'or',
     oreg: 'or', penn: 'pa', tenn: 'tn', tex: 'tx', wash: 'wa', wis: 'wi', wisc: 'wi', wyo: 'wy', sdak: 'sd', ndak: 'nd', wva: 'wv' };
+  // the old abbreviations read as a state with no period: never a word a town ends in ("Port Penn", "Mount Ida", "Lake Mont" stay towns)
+  var OLD_BARE = { wis: 1, wisc: 1, minn: 1, mich: 1, nebr: 1, kans: 1, okla: 1, tenn: 1, calif: 1, colo: 1, conn: 1, ariz: 1, oreg: 1, wyo: 1, sdak: 1, ndak: 1 };
   function stKey(x) {
     var raw = String(x || '').trim().toLowerCase(), k = raw.replace(/[.\s]/g, '');
     if (!k) return '';
@@ -906,6 +908,8 @@
       for (var k in STATE) if (STATE[k] === tail) return { town: head, st: k };
       // "Lennox S.D.", "Lennox S. Dak." (2026-11-09): only with a period, so a town's own last word is never read as a state
       if (n <= 2 && /\./.test(w.slice(w.length - n).join(' ')) && stKey(tail + '.')) return { town: head, st: stKey(tail + '.') };
+      // "Rice Lake Wis", "Grand Marais Minn" (Dec 8, 2026): the old abbreviations no town ends in, also without the period
+      if (n === 1 && OLD_BARE[tail]) return { town: head, st: OLD_ST[tail] };
     }
     return null;
   }
@@ -914,9 +918,9 @@
      station line's "near", the box, the link and the order (scripts/rp_place.py is its twin for the emails, held to
      the same cases by test/rain-print-place-tidy.test.mjs). placeTidy(q, stationSt) -> {town, st, label}:
      spaces collapsed; a state at the end (postal code, full name or the old abbreviation, with or without a comma or
-     a period, any case) split off when it is a real state; the station's state (stationSt, when the page knows it)
-     wins over a typed state that disagrees, and then the typed words stay with the town; the town in title case
-     with care (the buyer's own capitals kept, small words inside lower case, O'Neill, Sauk-Prairie). label is
+     a period, any case; "Wis" and "Minn" too) split off when it is a real state; a typed state wins, and the
+     station's state (stationSt, when the page knows it) stands in only when none was typed; the town in title case
+     with care (the buyer's own capitals kept, small words inside lower case, O'Neill, Sauk-Prairie, McFarland). label is
      "Town, ST" (or the town alone with no state). A ZIP, a Canadian place or an empty box comes back as typed.
      Never used on a farm name or a dedication: those are the buyer's own words. */
   var SMALL_WORDS = { of: 1, the: 1, and: 1, du: 1, des: 1, aux: 1, au: 1, on: 1, upon: 1, in: 1, at: 1, by: 1 };
@@ -929,7 +933,8 @@
       if (i > 0 && SMALL_WORDS[lw]) return lw;
       return lw.split('-').map(function (x) {
         return x.replace(/^([a-z])(['\u2019])([a-z])/, function (m, a, q, b) { return a.toUpperCase() + q + b.toUpperCase(); })
-          .replace(/^[a-z]/, function (c) { return c.toUpperCase(); });
+          .replace(/^[a-z]/, function (c) { return c.toUpperCase(); })
+          .replace(/^Mc([a-z])/, function (m, c) { return 'Mc' + c.toUpperCase(); });   // McFarland, McCook; Mac is left alone (Macon, Mackinaw)
       }).join('-');
     }).join(' ');
   }
@@ -939,18 +944,16 @@
     if (isCanada(s)) return { town: parts0(s), st: '', label: s };
     var want = String(stationSt || '').trim().toLowerCase();
     if (!STATE[want]) want = '';
-    var parts = s.split(','), town = parts[0].trim(), rest = parts.slice(1).map(function (x) { return x.trim(); }).filter(Boolean), st = '', said = '';
-    if (rest.length === 1 && stKey(rest[0])) { st = stKey(rest[0]); said = rest[0]; rest = []; }
+    var parts = s.split(','), town = parts[0].trim(), rest = parts.slice(1).map(function (x) { return x.trim(); }).filter(Boolean), st = '';
+    if (rest.length === 1 && stKey(rest[0])) { st = stKey(rest[0]); rest = []; }
     else if (!rest.length) {
       var t = trailingState(town);
-      if (t && t.town.trim()) { said = town.slice(t.town.length).trim(); town = t.town.trim(); st = t.st; }
+      if (t && t.town.trim()) { town = t.town.trim(); st = t.st; }
     }
     if (rest.length) { var tc = townCase(town); return { town: tc, st: want, label: [tc].concat(rest).join(', ') }; }
-    if (st && want && st !== want) {
-      // the station's state stands; the typed words stay with the town ("Hudson WI" near a Minnesota gauge)
-      town = townCase(town) + ' ' + (/^[a-z]{2}\.?$/i.test(said) ? said.replace(/\.$/, '').toUpperCase() : townCase(said));
-      st = want;
-    } else { town = townCase(town); st = st || want; }
+    // a real state typed wins for the town and the heading ("hudson wi" near a Minnesota gauge is Hudson, WI);
+    // the station's state is used only when none was typed (Dec 8 checker)
+    town = townCase(town); st = st || want;
     return { town: town, st: st, label: town + (st ? ', ' + st.toUpperCase() : '') };
   }
   function geoPick(q, results) {
