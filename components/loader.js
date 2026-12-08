@@ -125,7 +125,7 @@
     var m = document.querySelector('meta[name="agsist-base"]');
     return m ? m.getAttribute('content').replace(/\/$/, '') : '';
   })();
-  var CV = '124';
+  var CV = '125';
   function cv(path) { return path + (path.indexOf('?') < 0 ? '?v=' : '&v=') + CV; }
   function loadComponent(id, path, onDone) {
     var el = document.getElementById(id);
@@ -414,6 +414,7 @@
     initMenuClicks();
     initPlace();
     initMoved();
+    initUntil();
     initEmailButton();
     try { if (window.AgsistSignup && window.AgsistSignup.scan) window.AgsistSignup.scan(); } catch (e) {}
     document.addEventListener('keydown', function (e) {
@@ -542,6 +543,21 @@
       });
     });
   }
+  /* date gates, Central time: the same rule as scripts/build_date_gates.py */
+  function initUntil(now) {
+    var t, D = /^\d{4}-\d{2}-\d{2}$/;
+    try { t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now || new Date()); } catch (e) { return; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-until],[data-after]'), function (el) {
+      if (el.matches('[data-nav-moved],[data-rpg],[data-rain-print-promo],[data-share-bid]')) return;
+      var u = el.getAttribute('data-until') || '', a = el.getAttribute('data-after');
+      if (D.test(u)) {
+        if (!(t > u)) return;
+        if (a !== null && !D.test(a)) { el.innerHTML = a; el.removeAttribute('data-until'); el.removeAttribute('data-after'); }
+        else el.hidden = true;
+      } else if (!u && D.test(a || '') && t > a) el.hidden = false;
+    });
+  }
+  window.AgsistUntil = initUntil;
   function signedUp() {
     try { return lsGet('agsist_subscribed') === '1' || /(^|;\s*)agsist_subscribed=/.test(document.cookie); } catch (e) { return false; }
   }
@@ -837,6 +853,7 @@
       .catch(function () {});
   }
   document.addEventListener('DOMContentLoaded', function () {
+    initUntil();
     initOwnerDevice();
     initRainPrintFooter();
     injectAnalytics();

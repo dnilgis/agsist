@@ -1300,13 +1300,12 @@ try {
 <div class="fade-up" id="f5">
     <div class="sec-head"><h2 class="sec-title">USDA reports and programs</h2><a href="/usda-calendar" class="sec-all">Full calendar</a></div>
     <!-- Nov 10: the report dates are in "Today and this week" at the top; one calendar, not two -->
-    <div class="usda-cal-card gs-card" id="arcplc-card">
+    <div class="usda-cal-card gs-card" id="arcplc-card" data-until="2027-03-15">
       <div class="gs-head"><span class="gs-t">ARC or PLC signup</span></div>
-      <div class="gs-line" id="arcplc-26">2026 crop: signup closes Dec 18, 2026 (USDA Farm Service Agency extended it Dec 2).</div>
+      <div class="gs-line" id="arcplc-26" data-until="2026-12-18">2026 crop: signup closes Dec 18, 2026 (USDA Farm Service Agency extended it Dec 2).</div>
       <div class="gs-line">2027 crop: signup runs Nov 2, 2026 to Mar 15, 2027.</div>
       <a href="/arc-plc" style="display:flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:2px">Compare the two for your county</a>
     </div>
-    <script>(function(){var c=document.getElementById('arcplc-card'),n=Date.now();if(!c)return;if(n>=new Date(2027,2,16).getTime()){c.remove();return}if(n>=new Date(2026,11,19).getTime()){var r=document.getElementById('arcplc-26');if(r)r.remove()}})();</script>
     <!-- PRERENDER:home-usda --><div class="usda-cal-card gs-card" data-next="2026-12-10" data-shown="2026-11-10"><div class="gs-head"><span class="gs-t">November WASDE &middot; Nov 10</span><a href="/usda-calendar#priced-in" class="gs-src">USDA, graded</a></div><div class="gs-line">5 of 7 graded figures in line with the trade. Biggest miss: 2026/27 soybean ending stocks, -9.4%, bullish.</div><details class="gs-more"><summary>Every figure against the trade</summary><p>2026/27 corn yield: 179.6 bu/acre, trade 180.3. In line, inside the range.</p><p>2026/27 soybean yield: 53.3 bu/acre, trade 53.5. In line, inside the range, near the bottom.</p><p>2026/27 corn ending stocks: 1.758 bil bu, trade 1.84. Bullish, inside the range, near the bottom.</p><p>2026/27 soybean ending stocks: 300 mil bu, trade 331. Bullish, inside the range, near the bottom.</p><p>2026/27 wheat ending stocks: 743 mil bu, trade 746. In line, inside the range, near the bottom.</p><p>2026/27 corn production: 15.893 bil bu, trade 15.961. In line, inside the range.</p><p>2026/27 soybean production: 4574 mil bu, trade 4597. In line, inside the range, near the bottom.</p><p><a href="/usda-calendar#priced-in">What&rsquo;s Priced In</a></p></details></div><!-- /PRERENDER:home-usda -->
   </div>
 <details class="m-fold m-fold--cot" open><summary class="m-fold-sum"><span>Positioning and yield <small>COT positioning &middot; yield nowcast</small></span></summary>
@@ -1713,7 +1712,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true);
 })();
 </script>
 </div>
-<!-- WHATSNEW:link (scripts/build_whats_new.py from data/whats-new.json; do not edit by hand) --><p class="wn-link" style="font-size:.84rem;color:var(--text-dim);margin:1.2rem 0 0"><a href="/changelog">What&rsquo;s new</a> &middot; latest: <a href="/breakeven">USDA cost benchmark on the break-even calculator</a>, Dec 8</p><!-- /WHATSNEW:link -->
+<!-- WHATSNEW:link (scripts/build_whats_new.py from data/whats-new.json; do not edit by hand) --><p class="wn-link" style="font-size:.84rem;color:var(--text-dim);margin:1.2rem 0 0"><a href="/changelog">What&rsquo;s new</a> &middot; latest: <a href="/harvest-fuel-relief">Deadlines drop off the day after</a>, Dec 8</p><!-- /WHATSNEW:link -->
 </main>
 <div class="main" style="padding:0 1rem 1rem;max-width:1400px;margin:0 auto">
   <div style="font-size:.824rem;color:var(--text-muted);line-height:1.65;border-top:1px solid var(--border);padding-top:.75rem;margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center">
@@ -1762,7 +1761,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close(true);
        the real rule. Do not add a second counter here. */
   })();
   </script>
-<script src="/components/loader.js?v=36" defer></script>
+<script src="/components/loader.js?v=37" defer></script>
 <script src="/components/nws.js?v=1" defer></script>
 <script src="/components/geo.js?v=42" defer></script>
 <script src="/components/elev-names.js?v=2" defer></script>
