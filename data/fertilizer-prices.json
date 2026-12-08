@@ -29,6 +29,62 @@
   "soybeans": null,
   "wheat": null
  },
+ "missing": [
+  {
+   "key": "urea",
+   "name": "Urea",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for urea in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "anhydrous",
+   "name": "Anhydrous ammonia",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for anhydrous ammonia in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "uan28",
+   "name": "UAN 28%",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for UAN 28% in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "uan32",
+   "name": "UAN 32%",
+   "last_posted": "2026-09-24",
+   "why": "No co-op has posted a price for UAN 32% in the last 60 days. The last was posted Sep 24, 2026."
+  },
+  {
+   "key": "dap",
+   "name": "DAP",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for DAP in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "potash",
+   "name": "Potash",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for potash in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "ams",
+   "name": "AMS",
+   "last_posted": "2026-09-24",
+   "why": "No co-op has posted a price for AMS in the last 60 days. The last was posted Sep 24, 2026."
+  },
+  {
+   "key": "10-34-0",
+   "name": "10-34-0",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for 10-34-0 in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "thiosul",
+   "name": "Thio-Sul",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for Thio-Sul in the last 60 days. The last was posted Oct 6, 2026."
+  }
+ ],
  "notes": [],
- "generated": "2026-12-07T13:55:39Z"
+ "generated": "2026-12-07T23:34:56Z"
 }
