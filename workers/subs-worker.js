@@ -9,8 +9,10 @@
  *   subscription on the same Stripe account came in by the webhook and was kept as a Rain Print order with no design,
  *   so the owner got "Rain Print order ... unknown product ... waiting for approval"). One place decides, rpoKindOf, from
  *   what Stripe says about the session: a Rain Print design ref is always an order; else a subscription-mode session,
- *   or one whose confirmation page is the Support thank-you (agsist.com/about?support=thanks, data/support.json), is
- *   kind "support". The webhook and the poll both ask it. A support session is kept as an rpo: record with kind
+ *   or one whose confirmation page is the Support thank-you (agsist.com/about?support=thanks, data/support.json), or
+ *   one made from a Support Payment Link (its payment_link plink_ id; the ids are read once from Stripe's payment
+ *   links by matching their urls to RPO_SUP_LINK_URLS and kept in KV, rpo-sup-links), is kind "support".
+ *   The webhook and the poll both ask it. A support session is kept as an rpo: record with kind
  *   "support" (the amount, currency, interval read from the session's line items with STRIPE_READ_KEY: "year",
  *   "month", "once" or "" when it cannot be read; never anything about the buyer), takes no serial, starts the email
  *   job (the owner's "New supporter" alert, scripts/rp_buyer_email.py, marked alerted first) and is never in
@@ -3667,14 +3669,55 @@ function rpoFrame(r) {
    alert when no design came); "support" = a Support AGSIST payment (data/support.json links): never an order. */
 const RPO_SUP_THANKS_RE = /^https:\/\/agsist\.com\/about\?(?:[^#]*&)?support=thanks(?:[&#]|$)/;
 const RPO_SUP_SINCE_MS = Date.UTC(2026, 11, 8);   // the poll makes support records for sessions from here on only
-function rpoKindOf(x) {
+function rpoKindOf(x, supLinks) {
   if (!x || typeof x !== "object") return "";
   const ref = typeof x.client_reference_id === "string" ? x.client_reference_id : "";
   if (ref && rpoRefOk(ref)) return "";   // a Rain Print design ref is always an order
   if (x.mode === "subscription") return "support";   // no Rain Print is sold as a subscription
   if (typeof x.success_url === "string" && RPO_SUP_THANKS_RE.test(x.success_url)) return "support";
+  // a session made from a Payment Link carries its plink_ id (success_url can be null there): one of the Support links
+  if (supLinks && typeof x.payment_link === "string" && supLinks.has(x.payment_link)) return "support";
   return "";
 }
+/* v5.81: the Support Payment Links (data/support.json links; test/rp-support-alert.test.mjs holds this list equal to
+   that file). Stripe names a session's link by its plink_ id, not its url, so the ids are read from Stripe with
+   STRIPE_READ_KEY (GET /v1/payment_links, each link's url matched to these) and kept in KV (rpo-sup-links, 6 hours;
+   asked again after 10 minutes when a session names a link the kept list does not have). A read that fails keeps
+   what was kept; with nothing kept the link check finds nothing (subscription mode and the thank-you page still do). */
+const RPO_SUP_LINK_URLS = [
+  "https://buy.stripe.com/7sY6oH2hx4DzeQH54W1wY0a", "https://buy.stripe.com/aFa8wP1dt2vr6kbdBs1wY0b",
+  "https://buy.stripe.com/aFa4gz3lBgmh6kb1SK1wY0c", "https://buy.stripe.com/8x2aEXg8n0nj5g7fJA1wY0d",
+];
+const RPO_SUP_LINKS_KEY = "rpo-sup-links", RPO_SUP_LINKS_FRESH_MS = 6 * 3600e3, RPO_SUP_LINKS_RETRY_MS = 600e3;
+async function rpoSupLinks(env, want) {
+  let kept = null;
+  try { kept = JSON.parse(await env.SUBS.get(RPO_SUP_LINKS_KEY)); } catch (e) { kept = null; }
+  const ids = new Set(kept && Array.isArray(kept.ids) ? kept.ids.filter(v => typeof v === "string") : []);
+  const age = kept && Number.isFinite(kept.at) ? Date.now() - kept.at : Infinity;
+  const unknown = (want || []).some(v => typeof v === "string" && v && !ids.has(v));
+  if (age < RPO_SUP_LINKS_FRESH_MS && !(unknown && age >= RPO_SUP_LINKS_RETRY_MS)) return ids;
+  if (typeof env.STRIPE_READ_KEY !== "string" || !env.STRIPE_READ_KEY) return ids;
+  try {
+    const found = new Set();
+    let after = "";
+    for (let i = 0; i < 10; i++) {
+      const q = new URLSearchParams({ limit: "100" });
+      if (after) q.set("starting_after", after);
+      const r = await fetch("https://api.stripe.com/v1/payment_links?" + q, { headers: { Authorization: "Bearer " + env.STRIPE_READ_KEY } });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const d = await r.json();
+      const got = Array.isArray(d && d.data) ? d.data.filter(x => x && typeof x === "object") : [];
+      for (const l of got) if (typeof l.id === "string" && /^plink_[A-Za-z0-9]{1,100}$/.test(l.id) && RPO_SUP_LINK_URLS.includes(l.url)) found.add(l.id);
+      if (!d.has_more || !got.length) break;
+      after = String(got[got.length - 1].id || "");
+    }
+    await env.SUBS.put(RPO_SUP_LINKS_KEY, JSON.stringify({ ids: [...found], at: Date.now() }), { expirationTtl: 7 * 86400 });
+    return found;
+  } catch (e) { return ids; }
+}
+// the plink_ ids worth asking about: sessions with a link and no other answer yet (no design ref, not support already)
+const rpoSupAsk = (xs) => xs.filter(x => x && !rpoKindOf(x) && typeof x.payment_link === "string" && x.payment_link
+  && !(typeof x.client_reference_id === "string" && rpoRefOk(x.client_reference_id))).map(x => x.payment_link);
 const rpoMode = (x) => x && x.mode === "subscription" ? "subscription" : "payment";
 const rpoCur = (x) => x && typeof x.currency === "string" && /^[a-z]{3}$/.test(x.currency) ? x.currency : "usd";
 // v5.81: a support session's billing interval from its line items ("year", "month", "week", "day"), "once" for a
@@ -3714,7 +3757,8 @@ async function rpoSessions(env, sinceSec) {
     const got = Array.isArray(d && d.data) ? d.data.filter(x => x && typeof x === "object") : [];
     for (const x of got) out.push({ id: String(x.id || ""), ref: typeof x.client_reference_id === "string" ? x.client_reference_id : "",
       paid: x.payment_status === "paid", total: Number(x.amount_total) || 0, sub: Number(x.amount_subtotal) || Number(x.amount_total) || 0,
-      created: Number(x.created) || 0, kind: rpoKindOf(x), mode: rpoMode(x), currency: rpoCur(x) });
+      created: Number(x.created) || 0, kind: rpoKindOf(x), mode: rpoMode(x), currency: rpoCur(x),
+      k: { client_reference_id: x.client_reference_id, mode: x.mode, success_url: x.success_url, payment_link: x.payment_link } });
     if (!d.has_more || !got.length) break;
     after = String(got[got.length - 1].id || "");
   }
@@ -3786,6 +3830,12 @@ async function rpoList(env, days) {
       const oldest = Math.min(recs.length ? recs[0].ts : now, since);
       sessions = await rpoSessions(env, Math.floor(oldest / 1000) - 60);
       stripe = "ok";
+      // v5.81: a session from a Support Payment Link (success_url null there) is support too
+      const ask = rpoSupAsk(sessions.filter(s => s.paid).map(s => s.k));
+      if (ask.length) {
+        const links = await rpoSupLinks(env, ask);
+        for (const s of sessions) if (!s.kind) s.kind = rpoKindOf(s.k, links);
+      }
     } catch (e) { stripe = "could not be read (" + (e && e.message || "error") + ")"; sessions = null; }
   }
   const changed = new Set();
@@ -4017,6 +4067,7 @@ async function rpoWebhookSession(env, x) {
   const s = { id: String(x.id || ""), ref: typeof x.client_reference_id === "string" ? x.client_reference_id : "",
     total: Number(x.amount_total) || 0, sub: Number(x.amount_subtotal) || Number(x.amount_total) || 0, created: Number(x.created) || Math.floor(Date.now() / 1000),
     kind: rpoKindOf(x), mode: rpoMode(x), currency: rpoCur(x) };
+  if (!s.kind && rpoSupAsk([x]).length) s.kind = rpoKindOf(x, await rpoSupLinks(env, rpoSupAsk([x])));
   if (!/^cs_[A-Za-z0-9_]{1,250}$/.test(s.id)) return { error: "no session" };
   const evKey = "rpo-ev:" + s.id;
   if (await env.SUBS.get(evKey) !== null) return { already: true };
