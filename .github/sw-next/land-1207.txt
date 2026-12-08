@@ -1,0 +1,1 @@
+Rent pages for Wisconsin and New Jersey: no farm sales line without a count for the month, only the link to sales by county (land-sales.js?v=12, loader.js?v=35 and CV 123)
