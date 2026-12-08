@@ -157,7 +157,7 @@
 .ct-vs b{color:var(--gold);font-weight:700}
 .ct-bar{position:relative;height:18px;margin:.3rem .45rem 0}
 .ct-bar::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:var(--border)}
-.ct-line{position:absolute;top:7px;height:4px;border-radius:2px;background:var(--text-muted)}
+.ct-line{position:absolute;top:7px;left:0;right:0;height:4px;border-radius:2px;background:var(--text-muted)}
 .ct-tick{position:absolute;top:2px;width:2px;height:14px;margin-left:-1px;background:var(--text);border-radius:1px}
 .ct-dot{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--gold);border:2px solid var(--surface2)}
 .ct-ends{display:flex;justify-content:space-between;font-size:.68rem;color:var(--text-muted);font-family:var(--font-mono)}
