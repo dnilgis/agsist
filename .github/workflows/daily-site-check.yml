@@ -43,6 +43,7 @@ jobs:
           python3 scripts/check_number_consistency.py --selftest
           python3 scripts/cron_health.py --selftest
           python3 scripts/daily_site_check.py --selftest
+          python3 scripts/freshness.py --selftest
 
       - name: Get the last job health file (private repo)
         env:
@@ -58,6 +59,13 @@ jobs:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           ENGINE_MODE: ${{ vars.ENGINE_MODE }}
           DRY: ${{ github.event.inputs.dry }}
+          # the late report to Sig (scripts/log_safe.py owner_mail, the same secrets daily_late.py uses)
+          OWNER_TO:  ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
         run: |
           if [ "$DRY" = "true" ]; then
             python3 scripts/daily_site_check.py --dry
