@@ -390,6 +390,16 @@
     if (ham) ham.addEventListener('click', openDr);
     if (dc)  dc.addEventListener('click', function () { closeDr(); });
     if (ov)  ov.addEventListener('click', function () { closeDr(); });
+    // a menu link to the page already open only changes the hash (Everything near me on /fast-facts is #place):
+    // no page load takes the menu away, so close it here and let the page follow the hash
+    if (dr) dr.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      var norm = function (p) { return p.replace(/\.html$/, '').replace(/\/$/, '') || '/'; };
+      if (u.origin === location.origin && norm(u.pathname) === norm(location.pathname) && u.search === location.search) closeDr(true);
+    });
     var path = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     var navLinks = document.querySelectorAll('[data-nav-link], .nav-panel a, .drawer-link, .draw-item');
     var best = '';
