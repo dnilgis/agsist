@@ -118,10 +118,7 @@
   }
 
   /* !important: page CSS styles bare buttons (borders, min-height, padding); a mark must read as text */
-  /* Dec 7, 2026: a 44 px tall tap area, an empty overlay (::before). Padding would not do: a button lays out like an
-     inline block, so vertical padding makes its line taller and moves the page */
   var CSS = '.gl-w{white-space:nowrap}button.gl-term{font:inherit!important;color:inherit!important;background:none!important;border:0!important;border-radius:2px!important;padding:0!important;margin:0!important;min-height:0!important;min-width:0!important;height:auto!important;width:auto!important;box-shadow:none!important;cursor:help;display:inline!important;vertical-align:baseline!important;line-height:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;text-align:inherit;white-space:inherit;text-decoration:underline dotted!important;text-decoration-thickness:1px!important;text-underline-offset:.2em;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}' +
-    'button.gl-term{position:relative!important}button.gl-term::before{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}' +
     'button.gl-term:hover,button.gl-term[aria-expanded="true"]{text-decoration-style:solid!important;background:rgba(var(--gold-rgb,212,162,63),.14)!important}' +
     '.gl-term:focus-visible{outline:2px solid var(--gold,#d4a23f);outline-offset:2px}' +
     '.gl-pop{position:absolute;z-index:9000;box-sizing:border-box;width:min(330px,calc(100vw - 32px));background:var(--surface,#101415);color:var(--text,#e8ece9);border:1px solid var(--border-2,rgba(132,160,168,.3));border-radius:var(--r-md);padding:.7rem .85rem .6rem;font:400 .875rem/1.45 var(--font-body,system-ui,sans-serif);text-align:left;text-transform:none;letter-spacing:0}' +
