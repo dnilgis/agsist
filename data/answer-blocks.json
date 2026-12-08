@@ -14,21 +14,26 @@
    "review_by": "2026-12-11",
    "text": [
     "It has not passed.",
-    "The House passed H.R. 7567, the Farm, Food, and National Security Act of 2026, 224 to 200 on April 30, 2026, and the Senate received it May 19.",
-    "The Senate Agriculture Committee held its business meeting on its own bill, S. 5526, the Agricultural Act of 2026, on September 16; the bill was reported to the Senate, read twice and placed on the legislative calendar, Calendar No. 683, on September 24, 2026.",
-    "Being on the calendar does not schedule a vote. We found no next step on either committee's schedule or in Senate floor information as of November 12.",
-    "Whether the two become one law, and when, is not decided."
+    "The House passed H.R. 7567 224 to 200 on April 30, 2026; the Senate received it May 19.",
+    "The Senate bill, S. 5526, sits on the calendar as Calendar No. 683, which does not schedule a vote.",
+    "On December 6, House and Senate Agriculture leaders released a compromise text, Agri-Pulse reported; no chamber has voted on it.",
+    "Any bill not passed by January 3, 2027, when this Congress ends, dies."
    ],
    "sources": [
     {
-     "name": "S. 5526 all actions (Congress.gov, checked against GPO records and the Senate Agriculture Committee)",
+     "name": "S. 5526 all actions (GPO record, updated Dec 2, 2026)",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
-     "read": "2026-11-12"
+     "read": "2026-12-08"
     },
     {
-     "name": "H.R. 7567 all actions (Congress.gov)",
+     "name": "H.R. 7567 all actions (GPO record, updated Dec 2, 2026)",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
-     "read": "2026-11-12"
+     "read": "2026-12-08"
+    },
+    {
+     "name": "Agri-Pulse, Dec 6, 2026",
+     "url": "https://www.agri-pulse.com/articles/25611-farm-bill-draft-unveiled-with-snap-deal-new-e15-text-and-no-save-our-bacon",
+     "read": "2026-12-08"
     }
    ]
   },
