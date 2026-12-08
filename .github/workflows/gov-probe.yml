@@ -33,9 +33,29 @@ jobs:
             rm -f body.out err.out
             sleep 2
           }
-          for id in tb7q-kn5i cvu8-kpyk deqi-uken sruw-w49i; do
-            probe "https://agtransport.usda.gov/resource/$id.json?\$limit=3"
+          UA="AGSIST/1.0 (+https://agsist.com/about)"
+          P="https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information"
+          D="https://www.fsa.usda.gov/documents/metadata-cy2026-sec-ytd"
+          X="https://www.fsa.usda.gov/sites/default/files/2026-10/METADATA_CY2026_SEC_YTD_20261019.xlsx"
+          echo "=================== HTTP/1.1, one request at a time, 10 s apart"
+          for u in "$P" "$D" "$X"; do
+            echo "--- $u"
+            curl -sS -L --http1.1 -A "$UA" --max-time 60 -o b.out -w "HTTP %{http_code} type=%{content_type} size=%{size_download}\n" "$u" 2>&1 | head -3
+            head -c 120 b.out | tr -c '[:print:]\n' '?'; echo; rm -f b.out; sleep 10
           done
-          probe "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/cause_of_loss/"
-          probe "https://quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&year=2025&state_alpha=IA&format=JSON"
-          probe "https://www.stb.gov/reports-data/rail-service-data/"
+          echo "=================== HTTP/2 default"
+          probe "$P"
+          sleep 10
+          probe "$X"
+          echo "=================== python urllib (what the fetcher uses)"
+          python3 - "$UA" "$P" "$X" <<'PY'
+          import sys, time, urllib.request
+          ua = sys.argv[1]
+          for u in sys.argv[2:]:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": ua}), timeout=60) as r:
+                      b = r.read(); print("urllib", r.status, len(b), b[:2], u)
+              except Exception as e:
+                  print("urllib FAIL", type(e).__name__, e, u)
+              time.sleep(10)
+          PY
