@@ -12,8 +12,15 @@
    "id": "2026-12-07-arc-spread",
    "date": "2026-12-07",
    "title": "ARC or PLC: the break-even price",
-   "line": "County ARC/PLC pages now show the price where PLC beats ARC-CO, and what each would pay if the last 11 years' prices came back.",
+   "line": "From Dec 10, county ARC/PLC pages show the price where PLC beats ARC-CO and what each would pay at the last 11 years' prices.",
    "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-07-bids-best",
+   "date": "2026-12-07",
+   "title": "Best bids near you: cleaner picks",
+   "line": "A bid far off its state's basis, or an In Store or Open Storage price, is no longer called the best bid near you. It still shows in the elevator's own table.",
+   "link": "/cash-bids"
   },
   {
    "id": "2026-12-06-answers-first",

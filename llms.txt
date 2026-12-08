@@ -24,14 +24,14 @@ the as-of date shown with it. Each daily briefing has a permanent dated URL.
 
 Each figure below is read from the same file the site's pages read and carries that file's own date. A page can be newer than this list.
 
-- Cash bids: 25,134 bid prices (crop and delivery period) on the last read of the elevator boards, Dec 7, 2026, 00:07 UTC (https://agsist.com/cash-bids).
-- Elevators with a current bid: 2,096, in 1,660 towns, counted Dec 7, 2026, 01:09 UTC (https://agsist.com/cash-bids).
+- Cash bids: 25,139 bid prices (crop and delivery period) on the last read of the elevator boards, Dec 8, 2026, 01:11 UTC (https://agsist.com/cash-bids).
+- Elevators with a current bid: 2,091, in 1,658 towns, counted Dec 8, 2026, 03:21 UTC (https://agsist.com/cash-bids).
 - AGSIST Daily: latest issue Dec 7, 2026, at https://agsist.com/daily/2026-12-07 (the newest is always at https://agsist.com/daily).
 - County rain: 2026 totals for each county page, from NOAA daily station records, through Dec 6, 2026 (https://agsist.com/rain).
 - AGSIST USDA feeder steer index, not the CME index: $342.05 per cwt for the week Nov 30 to Dec 6, 2026, from USDA AMS auction reports; first count, late reports can still change it (https://agsist.com/cattle-auction-prices).
 - Milk: Class III $17.75 and Class IV $20.93 per cwt for November 2026, as announced by USDA AMS; all-milk price $20.00 for October 2026, USDA NASS (https://agsist.com/milk-prices).
-- Cash Bid Index, November 2026, corn: 1,932 elevators, average cash bid $4.10, average basis -34 cents, 1,928 of them with a basis (https://agsist.com/cash-bid-index).
-- Cash Bid Index, November 2026, soybeans: 1,698 elevators, average cash bid $11.60, average basis -62 cents, 1,693 of them with a basis (https://agsist.com/cash-bid-index).
+- Cash Bid Index, November 2026, corn: 1,932 elevators, average cash bid $4.11, average basis -33 cents, 1,904 of them with a basis (https://agsist.com/cash-bid-index).
+- Cash Bid Index, November 2026, soybeans: 1,699 elevators, average cash bid $11.60, average basis -62 cents, 1,681 of them with a basis (https://agsist.com/cash-bid-index).
 
 ## What's my grain worth today?
 
@@ -40,7 +40,7 @@ Each figure below is read from the same file the site's pages read and carries t
 - [Cash Bids by Elevator Company](https://agsist.com/cash-bids/company/): every elevator company with 3 or more network locations, today's bids at all its locations on one page
 - [Bids and Basis by State](https://agsist.com/cash-bids/iowa/): each state's best bids, median corn and soybean basis with the number of elevators behind it, and every elevator's bid, at /cash-bids/<state>/
 - [Cash Bids by Town](https://agsist.com/cash-bids/iowa/des-moines): each town's nearest-delivery corn and soybean bid and basis, the elevator and the date it posted, at /cash-bids/<state>/<town>
-- [Bids and Basis by State](https://agsist.com/basis): your state's median corn and soybean basis, every state with a current bid and how many elevators and towns have one, USDA regions against their own 5-year same-week normal, barge rates, and this fall's grain vs bin space
+- [Basis Today and vs Normal](https://agsist.com/basis): your state's median corn and soybean basis, every state with a current bid and how many elevators and towns have one, USDA regions against their own 5-year same-week normal, barge rates, and this fall's grain vs bin space
 - [Grain on the Move](https://agsist.com/grain-transport): weekly barge rates, BNSF and UP shuttle railcar bids, grain tons through Lock 27, grain car orders past due and Gulf vs PNW ocean freight, each against its 5-year normal, and how basis has moved with freight in river and rail regions
 - [Corn Futures](https://agsist.com/corn-futures-prices): CBOT corn with 52-week and 5-year context
 - [Soybean Futures](https://agsist.com/soybean-futures-prices): CBOT soybeans with 52-week and 5-year context

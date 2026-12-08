@@ -2616,7 +2616,7 @@ function doSearch(zip){
     }
     if(warn)renderDegraded(warn);
     else if(!isFirst&&lookShown&&!err){var dg=document.getElementById('cb-degraded');
-      if(dg){dg.textContent='Live bids loaded '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(' AM',' am').replace(' PM',' pm')+'. Each card says when its elevator posted.';dg.style.display='block';}}
+      if(dg){dg.textContent='Live bids loaded '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}).replace(/\s(AM|PM)$/,function(m,x){return ' '+x.toLowerCase();})+' CT. Each card says when its elevator posted.';dg.style.display='block';}}
     hasSearched=true;
     lastFetchTime=new Date();
     /* A late answer can land inside these 400 ms; its own line then replaces

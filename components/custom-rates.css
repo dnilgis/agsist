@@ -264,3 +264,11 @@
 /* the narrowest phones (under 360 px): the range and median lines may wrap between words, so the four columns fit */
 @media (max-width:359px){.cr-t td.av .rgm,.cr-t td.av .mdn{white-space:normal;min-width:0}}
 @media print{.crq,.crt,#cr-sheet-state,.crh-pick,.crh-chips,.crn,.crn-tools,.crs-bar,.cr-faq,.cr-actions,.crd-act,.crc-sb{display:none!important}html,body,main{background:#fff!important;color:#000!important}.crc.shut .cro-l{display:block!important}.cr p,.cr li,.cr b,.cr-t td,.cr-t th{color:#000!important}}
+
+/* phone taps (Dec 7, 2026): the state links in the summary table and the source list get a 44 px tall tap area,
+   an empty overlay, so nothing moves; the table's rows hold 45 px so neighboring areas do not overlap */
+.cr-sum tbody th[scope="row"] > a,.srcs li > a:first-child{position:relative}
+.cr-sum tbody th[scope="row"] > a::before,.srcs li > a:first-child::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:48px;transform:translate(-50%,-50%)}
+.cr-sum tbody th[scope="row"]{height:45px}
+.srcs li{min-height:44px}
+.srcs li > a:first-child{white-space:nowrap}

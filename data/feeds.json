@@ -2006,6 +2006,7 @@
    ],
    "written_by": [],
    "touched_by": [
+    "Cash Bid Index",
     "Generate Daily Briefing",
     "Fetch Grain Bids",
     "Rebuild Feed Manifest"

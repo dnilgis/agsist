@@ -576,10 +576,11 @@
     }
     /* Nov 4, 2026 (site panel): the network's index not in (slow or failed) means the short committed list
        stands in, labelled as such and counted (components/bids-fallback.js); an index that answered with
-       nothing near is a real "none within 50 mi". */
+       nothing near is a real "none within 50 mi". The short list drawn then is labelled as one ('short', Dec 7,
+       2026): it was drawn as the full list, "Best of 4 within 50 mi" with no word of it. */
     function short() {
       var st = net && net.status ? net.status() : 'failed';
-      if (st === 'ok') return getJSON('/data/bids.json').then(function (s) { return draw(s, false); });
+      if (st === 'ok') return getJSON('/data/bids.json').then(function (s) { return draw(s, 'short'); });
       try { if (window.AgBidsFallback) window.AgBidsFallback.count('fast-facts', st === 'pending' ? 'slow' : 'failed'); } catch (e) {}
       return getJSON('/data/bids.json').then(function (s) { return draw(s, true); });
     }
