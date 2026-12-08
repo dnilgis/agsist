@@ -420,6 +420,29 @@ DESCRIPTION:Last day to sign 2026 ARC or PLC at your FSA office (USDA exten
 URL:https://agsist.com/arc-plc
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-01-12-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270112T170000Z
+DTEND:20270112T180000Z
+SUMMARY:Crop Production
+DESCRIPTION:January crop production report\, NASS (in past years the Annual
+  Summary came out the same day)\nWhat the market priced in: https://agsist
+ .com/usda-calendar. Free morning Daily: https://agsist.com/daily?utm_sourc
+ e=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-12-grain-stocks-dec-1@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270112T170000Z
+DTEND:20270112T180000Z
+SUMMARY:Grain Stocks (Dec 1)
+DESCRIPTION:Quarterly grain stocks: corn\, soybeans\, wheat\, NASS\nWhat th
+ e market priced in: https://agsist.com/usda-calendar. Free morning Daily: 
+ https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-12-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270112T170000Z
@@ -431,6 +454,17 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-02-10-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270210T170000Z
+DTEND:20270210T180000Z
+SUMMARY:Crop Production
+DESCRIPTION:February crop production report\, NASS\nWhat the market priced 
+ in: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.c
+ om/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-02-10-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270210T170000Z
@@ -439,6 +473,17 @@ SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-10-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270310T170000Z
+DTEND:20270310T180000Z
+SUMMARY:Crop Production
+DESCRIPTION:March crop production report\, NASS\nWhat the market priced in:
+  https://agsist.com/usda-calendar. Free morning Daily: https://agsist.com/
+ daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
@@ -466,6 +511,39 @@ DESCRIPTION:Last day to sign 2027 ARC or PLC at your FSA office.\nCompare A
 URL:https://agsist.com/arc-plc
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-03-31-grain-stocks-mar-1@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270331T160000Z
+DTEND:20270331T170000Z
+SUMMARY:Grain Stocks (Mar 1)
+DESCRIPTION:Quarterly grain stocks report\, NASS\nWhat the market priced in
+ : https://agsist.com/usda-calendar. Free morning Daily: https://agsist.com
+ /daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-31-prospective-plantings@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270331T160000Z
+DTEND:20270331T170000Z
+SUMMARY:Prospective Plantings
+DESCRIPTION:Farmer survey of intended 2027 corn\, soybean\, and wheat acres
+ \, NASS\nWhat the market priced in: https://agsist.com/usda-calendar. Free
+  morning Daily: https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-09-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270409T160000Z
+DTEND:20270409T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:April crop production update\, NASS\nWhat the market priced in:
+  https://agsist.com/usda-calendar. Free morning Daily: https://agsist.com/
+ daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-04-09-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270409T160000Z
@@ -474,6 +552,17 @@ SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-12-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270512T160000Z
+DTEND:20270512T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:May crop production: first 2027 winter wheat forecast\, NASS\nW
+ hat the market priced in: https://agsist.com/usda-calendar. Free morning D
+ aily: https://agsist.com/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
@@ -488,6 +577,17 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-06-11-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270611T160000Z
+DTEND:20270611T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:June crop production report\, NASS\nWhat the market priced in: 
+ https://agsist.com/usda-calendar. Free morning Daily: https://agsist.com/d
+ aily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-06-11-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270611T160000Z
@@ -496,6 +596,39 @@ SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-30-acreage@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270630T160000Z
+DTEND:20270630T170000Z
+SUMMARY:Acreage
+DESCRIPTION:Actual planted acreage for 2027 crops\, NASS\nWhat the market p
+ riced in: https://agsist.com/usda-calendar. Free morning Daily: https://ag
+ sist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-30-grain-stocks-jun-1@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270630T160000Z
+DTEND:20270630T170000Z
+SUMMARY:Grain Stocks (Jun 1)
+DESCRIPTION:Quarterly grain stocks\, NASS\nWhat the market priced in: https
+ ://agsist.com/usda-calendar. Free morning Daily: https://agsist.com/daily?
+ utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-09-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270709T160000Z
+DTEND:20270709T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:July crop production report\, NASS\nWhat the market priced in: 
+ https://agsist.com/usda-calendar. Free morning Daily: https://agsist.com/d
+ aily?utm_source=ics
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
@@ -510,6 +643,17 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-08-12-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270812T160000Z
+DTEND:20270812T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:First survey-based yield estimates for 2027 corn and soybeans\,
+  NASS\nWhat the market priced in: https://agsist.com/usda-calendar. Free m
+ orning Daily: https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-08-12-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20270812T160000Z
@@ -518,6 +662,17 @@ SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-10-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270910T160000Z
+DTEND:20270910T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:September 2027 corn and soybean production estimates\, NASS\nWh
+ at the market priced in: https://agsist.com/usda-calendar. Free morning Da
+ ily: https://agsist.com/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
@@ -532,6 +687,28 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-09-30-grain-stocks-sep-1@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20270930T160000Z
+DTEND:20270930T170000Z
+SUMMARY:Grain Stocks (Sep 1)
+DESCRIPTION:Quarterly grain stocks: sets the 2026/27 carryout\, NASS\nWhat 
+ the market priced in: https://agsist.com/usda-calendar. Free morning Daily
+ : https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-08-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271008T160000Z
+DTEND:20271008T170000Z
+SUMMARY:Crop Production
+DESCRIPTION:October 2027 corn and soybean production estimates\, NASS\nWhat
+  the market priced in: https://agsist.com/usda-calendar. Free morning Dail
+ y: https://agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-10-08-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20271008T160000Z
@@ -543,6 +720,17 @@ DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT
+UID:2027-11-10-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271110T170000Z
+DTEND:20271110T180000Z
+SUMMARY:Crop Production
+DESCRIPTION:November 2027 crop production estimates\, NASS\nWhat the market
+  priced in: https://agsist.com/usda-calendar. Free morning Daily: https://
+ agsist.com/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-11-10-wasde-report@agsist.com
 DTSTAMP:20261027T120000Z
 DTSTART:20271110T170000Z
@@ -551,6 +739,17 @@ SUMMARY:WASDE
 DESCRIPTION:Monthly world supply/demand estimates\nWhat the market priced i
  n: https://agsist.com/usda-calendar. Free morning Daily: https://agsist.co
  m/daily?utm_source=ics
+URL:https://agsist.com/usda-calendar
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-10-crop-production@agsist.com
+DTSTAMP:20261027T120000Z
+DTSTART:20271210T170000Z
+DTEND:20271210T180000Z
+SUMMARY:Crop Production
+DESCRIPTION:December crop production update (cotton and other late crops)\,
+  NASS\nWhat the market priced in: https://agsist.com/usda-calendar. Free m
+ orning Daily: https://agsist.com/daily?utm_source=ics
 URL:https://agsist.com/usda-calendar
 END:VEVENT
 BEGIN:VEVENT

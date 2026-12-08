@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-08-ers-costs",
+   "date": "2026-12-08",
+   "title": "USDA cost benchmark on the break-even calculator",
+   "line": "The break-even calculator shows USDA's 2027 cost forecast for your crop under your result, with your region's 2025 costs a bushel.",
+   "link": "/breakeven"
+  },
+  {
+   "id": "2026-12-08-usda-2027-dates",
+   "date": "2026-12-08",
+   "title": "2027 USDA report dates on the calendar",
+   "line": "The USDA calendar now lists the 2027 Crop Production, Grain Stocks, Plantings, Acreage, Cattle on Feed and Hogs and Pigs dates NASS has posted.",
+   "link": "/usda-calendar"
+  },
+  {
    "id": "2026-12-07-arc-flip",
    "date": "2026-12-07",
    "title": "ARC or PLC: after the Dec 18 close",

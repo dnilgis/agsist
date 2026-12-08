@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 112,
- "with_known_cadence": 112,
+ "count": 113,
+ "with_known_cadence": 113,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -1083,6 +1083,25 @@
     "38 12 * * *"
    ],
    "max_gap_hours": 24.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/ers-costs.json",
+   "pages": [
+    "breakeven.html"
+   ],
+   "written_by": [],
+   "touched_by": [
+    "Rebuild Feed Manifest"
+   ],
+   "cadence": "maintained by hand, not on a schedule",
+   "curated": true,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [],
+   "max_gap_hours": null,
    "quiet": null,
    "why_quiet": null
   },
