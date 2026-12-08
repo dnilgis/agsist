@@ -1,4 +1,12 @@
 {
- "note": "Dated corrections to printed editions of the AGSIST Cash Bid Index. The first print of a full month is final; an error found later is listed here, newest first.",
- "corrections": []
+ "note": "Dated corrections to printed editions of the AGSIST Cash Bid Index. The first print of a full month is final unless it is rebuilt; an error found later is listed here, newest first. A rebuild is dated the day it publishes.",
+ "corrections": [
+  {
+   "id": "2026-11-v5.1",
+   "edition": "November 2026",
+   "month": "2026-11",
+   "rebuild": true,
+   "method": "v5.1"
+  }
+ ]
 }
