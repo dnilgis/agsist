@@ -1860,9 +1860,11 @@
       var days = picked.days, preview = mode === 'gift' || (lastYearOpen(s.year) && days.length < (isLeap(s.year) ? 366 : 365));
       if (picked.d.missing > MISS_BLOCK) throw new Error('The station has ' + picked.d.missing + ' unrecorded days so far.');
       if (preview && days.length < GIFT_MIN_DAYS) throw new Error(days.length ? 'Only ' + days.length + ' days of ' + s.year + ' are in so far.' : 'No days of ' + s.year + ' are in yet.');
-      var town = g || { name: placeTidy(s.place, chosen.state || picked.meta.state || '').town, admin1: '', approx: true };
+      // a town not placed: the typed words tidied, and a typed state over the station's (placeTidy; "hudson wi" by a Minnesota gauge is Hudson, Wisconsin)
+      var tidyP = g ? null : placeTidy(s.place, chosen.state || picked.meta.state || '');
+      var town = g || { name: tidyP.town, admin1: '', approx: true };
       var caD = !!(CA() && CA().isSid(chosen.sid));
-      var stateAbbr = caD ? String((g && g.prov) || picked.meta.state || chosen.state || '').toUpperCase() : abbrFor(String(town.admin1 || '').toLowerCase()) || picked.meta.state || chosen.state || '';
+      var stateAbbr = caD ? String((g && g.prov) || picked.meta.state || chosen.state || '').toUpperCase() : (tidyP && tidyP.st ? tidyP.st.toUpperCase() : '') || abbrFor(String(town.admin1 || '').toLowerCase()) || picked.meta.state || chosen.state || '';
       var km = g ? haversine(g.latitude, g.longitude, chosen.ll[1], chosen.ll[0]) : 0;
       var meta = { approx: !g, name: picked.meta.name || chosen.name, state: picked.meta.state || chosen.state || '', stateAbbr: stateAbbr,
         year: s.year, km: km, city: town.name, sid: chosen.sid };
