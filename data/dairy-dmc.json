@@ -1,5 +1,6 @@
 {
  "_note": "From FSA's DMC prices and updates page and fact sheet. Months that do not match the source are withheld.",
+ "archive_url": "https://web.archive.org/web/20261122071316/https://www.fsa.usda.gov/resources/programs/dairy-margin-coverage-program-dmc/prices-updates",
  "discount": {
   "archive_url": "https://web.archive.org/web/20260414193724/https://www.fsa.usda.gov/sites/default/files/2026-01/FSA_DMC_012026.pdf",
   "read": "2026-11-28",
@@ -499,11 +500,6 @@
    "all_milk": 19.5,
    "feed": 11.15,
    "margin": 8.35
-  },
-  "2026-10": {
-   "all_milk": 20.0,
-   "feed": 10.91,
-   "margin": 9.09
   }
  },
  "mpp": {
@@ -1008,14 +1004,19 @@
   "via": "archive"
  },
  "read": "2026-12-08",
+ "snapshot": "2026-11-22",
  "source": "USDA Farm Service Agency, Dairy Margin Coverage prices and updates",
  "source_url": "https://www.fsa.usda.gov/resources/programs/dairy-margin-coverage-program-dmc/prices-updates",
  "status": {
-  "at": "2026-12-08T16:52:46Z",
+  "at": "2026-12-08T21:40:17Z",
   "ok": true
  },
- "via": "live",
+ "via": "archive",
  "withheld": {
-  "count": 0
+  "count": 1,
+  "months": [
+   "2026-10"
+  ],
+  "why": "not in the copy of FSA's page I read"
  }
 }
