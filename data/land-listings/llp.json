@@ -1,23 +1,23 @@
 {
  "broker": "llp",
- "read_utc": "2026-12-02T23:01:35Z",
+ "read_utc": "2026-12-08T21:27:50Z",
  "robots": {
-  "checked": "2026-12-02",
+  "checked": "2026-12-08",
   "listings_allowed": true
  },
  "counts": {
-  "listings": 14,
-  "active": 11,
+  "listings": 16,
+  "active": 13,
   "under_contract": 3,
   "sold": 0,
   "removed": 0,
-  "current_priced": 12,
+  "current_priced": 14,
   "current_call_for_price": 2,
   "current_unplaced": 0,
   "current_states": [
    "TX"
   ],
-  "current_counties": 11
+  "current_counties": 13
  },
  "listings": [
   {
@@ -43,7 +43,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:5424-highway-208",
@@ -68,7 +68,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:ammons-farm",
@@ -93,7 +93,32 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "llp:buzzard-roost-ranch",
+   "broker": "llp",
+   "url": "https://www.llpranchland.com/listings/buzzard-roost-ranch",
+   "name": "Buzzard Roost Ranch",
+   "state": "TX",
+   "counties": [
+    "Concho"
+   ],
+   "fips": [
+    "48095"
+   ],
+   "acres": 741.3,
+   "acres_approx": true,
+   "price": 2408250,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 3249,
+   "per_acre_from": "computed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:gaines-county-farm",
@@ -118,7 +143,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:horn-antler-ranch",
@@ -143,7 +168,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:hunters-ridge-ranch",
@@ -170,7 +195,32 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
+  },
+  {
+   "id": "llp:jacoby-200-farm",
+   "broker": "llp",
+   "url": "https://www.llpranchland.com/listings/jacoby-200-farm",
+   "name": "Jacoby 200 Farm",
+   "state": "TX",
+   "counties": [
+    "McCulloch"
+   ],
+   "fips": [
+    "48307"
+   ],
+   "acres": 200,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 4950,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:landers-ranch",
@@ -195,7 +245,7 @@
    "price_note": "subject to survey",
    "status": "under contract",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:lord-ranch",
@@ -220,7 +270,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:mcshan-ranch",
@@ -245,7 +295,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:miles-farm",
@@ -270,7 +320,7 @@
    "price_note": null,
    "status": "under contract",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:morgan-springs-ranch",
@@ -295,7 +345,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:starlight-ridge-ranch",
@@ -320,7 +370,7 @@
    "price_note": "subject to survey",
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:swanson-farm",
@@ -345,7 +395,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   },
   {
    "id": "llp:wheat-hill-ranch",
@@ -370,7 +420,7 @@
    "price_note": null,
    "status": "under contract",
    "first_seen": "2026-12-02",
-   "last_seen": "2026-12-02"
+   "last_seen": "2026-12-08"
   }
  ]
 }
