@@ -1,13 +1,12 @@
 {
- "note": "Dated corrections to printed editions of the AGSIST Cash Bid Index. The first print of a full month is final; an error found later is listed here, newest first.",
+ "note": "Dated corrections to printed editions of the AGSIST Cash Bid Index. The first print of a full month is final unless it is rebuilt; an error found later is listed here, newest first. A rebuild is dated the day it publishes.",
  "corrections": [
   {
-   "date": "2026-12-07",
+   "id": "2026-11-v5.1",
    "edition": "November 2026",
    "month": "2026-11",
    "rebuild": true,
-   "method": "v5.1",
-   "what": "rebuilt with method v5.1. Basis is now compared within one futures month, and elevators that moved from Dec to Mar futures are counted apart."
+   "method": "v5.1"
   }
  ]
 }
