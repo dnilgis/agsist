@@ -67,7 +67,7 @@
   var WORD = { plc: 'PLC', arc: 'ARC-CO' };
   var TIER = { pick: 'Clear pick', lean: 'Leans', close: 'Close', ask: 'No answer yet' };
   var RS = '&rsquo;';
-  var BOR_WHY = ['Expected payments are not printed for this crop: it does not have enough of its own price history.', 'Expected payments are not printed for this crop: its own price records are too short, so the years we ran use price swings from another crop.'];
+  var BOR_WHY = ['Expected payments are not printed for this crop: it does not have enough of its own price history.', 'Expected payments are not printed for this crop. Its own price records are too short, so the years we ran use price swings from another crop.'];
   var CAP_LINE = 'Too little price history for a clear pick: shown as Leans.';
   var IRR_NOTE = 'Figured with the county' + RS + 's all-practice PLC yield; an irrigated farm' + RS + 's own is often higher.';
   function unpackLv(p) {
