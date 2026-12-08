@@ -100,7 +100,7 @@
     /* the estimate is the futures settle plus each state's median basis; with no settle date it is the median bid itself */
     var line = '<p class="cbs-f">Estimates, not posted bids: ' + (on ? 'futures at ' + esc(on) + ' plus each state&rsquo;s median basis' : 'each state&rsquo;s median bid') + ' at the elevators AGSIST reads' +
       (asOf ? ', ' + esc(asOf) : '') + '.</p>';
-    return '<h3 class="cbs-h">Corn bid by state, estimated</h3>' + line + pic +
+    return '<h2 class="cbs-h">Corn bid by state, estimated</h2>' + line + pic +
       '<table class="cbs-t">' + (mine ? '<caption class="cbs-cap">Your state first, then the states with the most elevators</caption>' : '') + '<thead><tr><th scope="col">State</th><th scope="col">Corn</th><th scope="col">Soybeans</th></tr></thead><tbody>' + rows + '</tbody></table>';
   }
 

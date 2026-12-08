@@ -292,7 +292,7 @@
               <div class="input-wrap"><label style="font-size:0.787rem" for="chemicals">Chemicals <button type="button" class="hint-icon" aria-expanded="false" aria-label="Show tips">?</button></label><input type="number" id="chemicals" min="0" value="101" inputmode="numeric"><span class="ln-src" id="src-chemicals" hidden></span></div>
               <div class="input-wrap"><label style="font-size:0.787rem" for="insurance">Crop Insurance <button type="button" class="hint-icon" aria-expanded="false" aria-label="Show tips">?</button></label><input type="number" id="insurance" min="0" value="37" inputmode="numeric"><span class="ln-src" id="src-insurance" hidden></span></div>
             </div>
-            <p class="be-fert-src" style="font-size:.76rem;color:var(--text-muted);line-height:1.5;margin:.5rem 0 0"><!--FERT:SRC-->No live fertilizer price right now, so there is no fertilizer default. Type your own cost per acre.<!--/FERT:SRC--></p>
+            <p class="be-fert-src" style="font-size:.76rem;color:var(--text-muted);line-height:1.5;margin:.5rem 0 0"><!--FERT:SRC-->No co-op has posted a price for urea or potash in the last 60 days (the last was posted Oct 6, 2026), so there is no fertilizer default. Type your own cost per acre.<!--/FERT:SRC--></p>
           </div>
           <div style="margin-bottom:20px">
             <h2 class="sec-label" style="margin:0 0 8px">OPERATING COSTS ($/ac)</h2>
@@ -328,11 +328,11 @@
         <div class="panel-body">
           <p style="font-size:0.78rem;color:var(--text-dim);margin:0 0 10px;line-height:1.5">Estimates computed from the inputs at left. The opening lines are farmdoc&rsquo;s 2027 northern Illinois budget with fertilizer at posted co-op prices: a published starting point, not your farm. Break-even here is a <b>cash</b> price; the futures line adjusts it by your basis.</p>
           <div id="calc-status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
-          <div class="result-row"><span class="result-label">Total Cost/Acre</span><span class="result-value" id="totalCost"><!--BAKE:be-total-->-<!--/BAKE--></span></div>
-          <div class="result-row"><span class="result-label">Cost/Bushel</span><span class="result-value" id="costPerBu"><!--BAKE:be-cpb-->-<!--/BAKE--></span></div>
-          <div class="result-row be-row"><span class="result-label">Break-Even Price</span><span class="result-value be-highlight highlight" id="breakeven"><!--BAKE:be-cpb-->-<!--/BAKE--></span></div>
+          <div class="result-row"><span class="result-label">Total Cost/Acre</span><span class="result-value" id="totalCost"><!--BAKE:be-total-->- · Fertilizer is blank, type 0 if none<!--/BAKE--></span></div>
+          <div class="result-row"><span class="result-label">Cost/Bushel</span><span class="result-value" id="costPerBu"><!--BAKE:be-cpb-->- · Fertilizer is blank, type 0 if none<!--/BAKE--></span></div>
+          <div class="result-row be-row"><span class="result-label">Break-Even Price</span><span class="result-value be-highlight highlight" id="breakeven"><!--BAKE:be-cpb-->- · Fertilizer is blank, type 0 if none<!--/BAKE--></span></div>
           <p id="be-sub" hidden class="be-sub"></p>
-          <div class="result-row"><span class="result-label" id="futLabel">Futures needed at your basis</span><span class="result-value" id="futNeeded"><!--BAKE:be-cpb-->-<!--/BAKE--></span></div>
+          <div class="result-row"><span class="result-label" id="futLabel">Futures needed at your basis</span><span class="result-value" id="futNeeded"><!--BAKE:be-cpb-->- · Fertilizer is blank, type 0 if none<!--/BAKE--></span></div>
           <p id="fut-sub" hidden class="be-sub"></p>
           <div class="be-ask" id="be-ask">
             <div id="be-price-ask" data-price-ask data-stack hidden></div>
@@ -419,7 +419,7 @@
     </div>
   </div>
 
-  <div id="mini-bar" aria-hidden="true"><span>Break-even <b id="mb-be"><!--BAKE:be-cpb-->-<!--/BAKE--></b></span><span id="mb-profit">- &middot; enter a price</span></div>
+  <div id="mini-bar" aria-hidden="true"><span>Break-even <b id="mb-be"><!--BAKE:be-cpb-->- · Fertilizer is blank, type 0 if none<!--/BAKE--></b></span><span id="mb-profit">- &middot; enter a price</span></div>
   <div class="print-footer">Printed from agsist.com &middot; Free farm tools &middot; For informational purposes only. Not financial advice. Verify all inputs with your local data.</div>
   <div id="site-footer">
 <!-- static-nav:footer -->
@@ -437,7 +437,7 @@
   </nav>
 <!-- /static-nav:footer -->
 </div>
-  <script src="/components/loader.js?v=34" defer></script>
+  <script src="/components/loader.js?v=35" defer></script>
   <script>
   /* What the bakers rewrite and the tests read; the calculator is components/breakeven.js.
      CROP_DEFAULTS corn and soybeans are farmdoc's 2027 northern Illinois lines (BUDGETS.r.n), fertilizer is baked

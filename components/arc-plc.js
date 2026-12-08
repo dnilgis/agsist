@@ -545,7 +545,7 @@
     var why = '';
     /* the build's BOR_WHY: why the expected dollars are not printed (1: too few years of the crop's own prices); a crop with its
        own exact reason (sc.bw, wheat_why in the build) prints that instead */
-    var BOR_WHY = ['Expected payments are not printed for this crop: it does not have enough of its own price history.', 'Expected payments are not printed for this crop: it does not have enough of its own price history.'];
+    var BOR_WHY = ['Expected payments are not printed for this crop: it does not have enough of its own price history.', 'Expected payments are not printed for this crop. Its own price records are too short, so the years we ran use price swings from another crop.'];
     /* one plain sentence, numbers beside the call; mirrors verdict_line in the build script */
     function vline(Y, v) {
       if (v.verdict === 'withheld') return '<b>' + Y + ': not enough history to say.</b> ' + v.n + ' past years with both a price and a county yield; we need ' + MIN_SCEN + '.' + (why ? ' ' + why : '');

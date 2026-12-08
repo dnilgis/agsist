@@ -123,8 +123,10 @@ html.drawer-open .sa-bar,html.drawer-open .agsb,html.drawer-open .pwa-hint{displ
   .t-track{border:1px solid ButtonText}
   .t-thumb{forced-color-adjust:none;background:ButtonText}
 }
+/* the banner landmark around the menu bar; display:contents keeps the bar sticky to the page as before */
+.site-banner{display:contents}
 </style>
-<nav class="nav" id="topnav" aria-label="AGSIST main menu">
+<header class="site-banner"><nav class="nav" id="topnav" aria-label="AGSIST main menu">
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="AGSIST Home">
       <img class="lg-d" src="/img/logo-agsist-ondark.svg" alt="AGSIST" width="317" height="148">
@@ -271,7 +273,7 @@ html.drawer-open .sa-bar,html.drawer-open .agsb,html.drawer-open .pwa-hint{displ
       </button>
     </div>
   </div>
-</nav>
+</nav></header>
 <div class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
   <div class="draw-head">
     <img class="lg-d" src="/img/logo-agsist-ondark.svg" alt="AGSIST" width="317" height="148" style="height:30px;width:auto;object-fit:contain">

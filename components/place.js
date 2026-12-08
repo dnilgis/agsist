@@ -512,13 +512,16 @@
       (by[crop] = by[crop] || []).push({ crop: crop, price: b.cashPrice, basis: typeof b.basis === 'number' ? b.basis : null,
         facility: b.facility || '', town: b.town || b.city || '', st: b.state || '', mi: Math.round(d),
         delivery: b.delivery || b.period || '', start: b.deliveryStart || null, pricedAt: b.pricedAt || null,
-        wk: BF.windowKey(rb, now), period: BF.periodOf(rb) });
+        wk: BF.windowKey(rb, now), period: BF.periodOf(rb), odd: b.basisOdd === true });
     });
     Object.keys(by).forEach(function (crop) {
       var rows = by[crop], bs = rows.map(function (r) { return r.basis; }).filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
       var med = bs.length ? (bs.length % 2 ? bs[(bs.length - 1) / 2] : (bs[bs.length / 2 - 1] + bs[bs.length / 2]) / 2) : null;
       var o = out[crop] = { n: rows.length, left_out: 0, best: null, nearest: null, medianBasis: med, nBasis: bs.length };
-      function odd(r) { return bs.length >= 5 && r.basis != null && Math.abs(r.basis - med) > OUTLIER_BASIS; }
+      /* basisOdd (scripts/fetch_bids.py) is the check against every board on the contract in the state, not the
+         few rows near here: Riceville IA soybeans at +$1.40 (Dec 7, 2026) was best of 4 near Osage at $13.95 while
+         the rest sat at $11.75 to $11.85, too few for the test below. The row stays counted; it is never the best. */
+      function odd(r) { return r.odd || (bs.length >= 5 && r.basis != null && Math.abs(r.basis - med) > OUTLIER_BASIS); }
       var mk = rows.reduce(function (m, r) { return odd(r) ? m : (!m || r.wk === 'now' || (m !== 'now' && r.wk < m) ? r.wk : m); }, '');
       rows.forEach(function (r) {
         if (odd(r)) { o.left_out++; return; }
@@ -981,14 +984,17 @@
      network did not answer in time. The row never says "Best of N within 50 mi" or "no bid within 50 mi"
      then: it names the short list, or withholds. */
   var PARTIAL = 'From the short list of bids the price pages use; the full elevator network was too slow to read this time. Not every elevator near here is in it.';
+  /* partial 'short' (Dec 7, 2026): the network answered with nothing near, and the short committed list stands in.
+     It was drawn as a full list ("Best of 4 within 50 mi") with no word that it is a short list. */
+  var SHORT = 'From the short list of bids the price pages use; the full elevator network had no bid near here this time. Not every elevator near here is in it.';
   function factBid(o, crop, from, when, href, partial) {
     var label = CROP_ADJ[crop] + ' bid';
-    if (partial && (!o || !o.best)) return na(label, 'the elevator network did not answer in time, so the bids near ' + from + ' are not known right now', ['See the bids near here', href]);
+    if (partial && partial !== 'short' && (!o || !o.best)) return na(label, 'the elevator network did not answer in time, so the bids near ' + from + ' are not known right now', ['See the bids near here', href]);
     if (!o || !o.best) return na(label, 'no posted ' + crop + ' bid within ' + BID_MILES + ' mi of ' + from, ['See the bids near here', href]);
     var b = o.best, dw = deliveryWords(b), nb = o.nearest;
     if (partial) {
       return { label: label, value: '$' + fixed(b.price, 2), date: isoDay(when), join: ', ',
-        ctx: b.mi + ' mi from ' + from + (dw ? ', ' + dw : '') + '. ' + PARTIAL, partial: true,
+        ctx: b.mi + ' mi from ' + from + (dw ? ', ' + dw : '') + '. ' + (partial === 'short' ? SHORT : PARTIAL), partial: true,
         src: ['See the bids near here', href], paper: 'Posted elevator bids, short list' };
     }
     var near = nb && nb !== b && (nb.mi !== b.mi || nb.price !== b.price) ? ' Nearest: $' + fixed(nb.price, 2) + ' at ' + nb.mi + ' mi.' : '';

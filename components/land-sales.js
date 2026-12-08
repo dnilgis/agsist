@@ -153,10 +153,13 @@
   }
 
   /* ── state rent pages ────────────────────────────────────────── */
+  /* '' when the month has no count for the state (Wisconsin and New Jersey in October 2026: per_state held FL, IL, IN
+     and VT only, and the line read "sales of 10 acres or more recorded in Wisconsin" with no number, Dec 7) */
   function latestLine(L, st) {
     var n = st ? (L.per_state || {})[st] : L.n;
+    if (typeof n !== 'number' || !isFinite(n)) return '';
     var big = st && L.top_state ? L.top_state[st] : (L.top || [])[0];
-    return '<b>Farm sales, ' + esc(L.label) + ':</b> ' + esc(n) + ' sales of 10 acres or more recorded in ' + esc(st ? NAMES[st] : 'the states on file') + '.'
+    return '<b>Farm sales, ' + esc(L.label) + ':</b> ' + esc(n.toLocaleString('en-US')) + ' sale' + (n === 1 ? '' : 's') + ' of 10 acres or more recorded in ' + esc(st ? NAMES[st] : 'the states on file') + '.'
       + (big ? ' The largest by acres: ' + esc(acres(big.acres)) + ' in ' + esc(big.county) + ' County for ' + esc(money(big.price)) + '.' : '');
   }
   function rent() {
@@ -166,7 +169,10 @@
     get('/data/land-sales/latest.json').then(function (L) {
       if (!L || document.querySelector('.ls-rent')) return;
       var p = document.createElement('p'); p.className = 'ls-rent no-print';
-      p.innerHTML = latestLine(L, st) + ' <a href="' + esc(L.url) + '">Biggest buyers, sales and unusual prices</a> &middot; <a href="/land-sales/#' + STATES[st] + '">Sales by county</a>';
+      var line = latestLine(L, st);
+      /* no count for this state this month: no month line and no link to a month report it is not in, only its sales by county */
+      p.innerHTML = (line ? line + ' <a href="' + esc(L.url) + '">Biggest buyers, sales and unusual prices</a> &middot; ' : '<b>Farm sales in ' + esc(NAMES[st]) + ':</b> ')
+        + '<a href="/land-sales/#' + STATES[st] + '">Sales by county</a>';
       var at = document.getElementById('your-ground') || document.querySelector('main h1');
       if (!at) return;
       if (at.tagName === 'H1') at.parentNode.insertBefore(p, at.nextSibling); else at.parentNode.insertBefore(p, at);
