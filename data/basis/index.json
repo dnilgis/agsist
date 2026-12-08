@@ -41,19 +41,19 @@
    "kb":0.3
   },
   "IL":{
-   "rows":12112,
+   "rows":12113,
    "facilities":249,
    "kb":548.6
   },
   "IN":{
-   "rows":1382,
+   "rows":1384,
    "facilities":83,
    "kb":62.4
   },
   "KS":{
-   "rows":8132,
+   "rows":8145,
    "facilities":263,
-   "kb":359.5
+   "kb":360.1
   },
   "KY":{
    "rows":170,
@@ -71,9 +71,9 @@
    "kb":21.7
   },
   "MN":{
-   "rows":6128,
+   "rows":6130,
    "facilities":164,
-   "kb":273.2
+   "kb":273.3
   },
   "MO":{
    "rows":487,
