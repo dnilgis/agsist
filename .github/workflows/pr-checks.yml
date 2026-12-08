@@ -78,6 +78,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/dev/ai_footer_check.py
+      - name: the pull request says what changed
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/dev/pr_body_lint.py
       - name: the test pick
         id: pick
         env:

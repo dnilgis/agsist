@@ -125,7 +125,7 @@
     var m = document.querySelector('meta[name="agsist-base"]');
     return m ? m.getAttribute('content').replace(/\/$/, '') : '';
   })();
-  var CV = '123';
+  var CV = '124';
   function cv(path) { return path + (path.indexOf('?') < 0 ? '?v=' : '&v=') + CV; }
   function loadComponent(id, path, onDone) {
     var el = document.getElementById(id);
@@ -390,6 +390,16 @@
     if (ham) ham.addEventListener('click', openDr);
     if (dc)  dc.addEventListener('click', function () { closeDr(); });
     if (ov)  ov.addEventListener('click', function () { closeDr(); });
+    // a menu link to the page already open only changes the hash (Everything near me on /fast-facts is #place):
+    // no page load takes the menu away, so close it here and let the page follow the hash
+    if (dr) dr.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      var norm = function (p) { return p.replace(/\.html$/, '').replace(/\/$/, '') || '/'; };
+      if (u.origin === location.origin && norm(u.pathname) === norm(location.pathname) && u.search === location.search) closeDr(true);
+    });
     var path = window.location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
     var navLinks = document.querySelectorAll('[data-nav-link], .nav-panel a, .drawer-link, .draw-item');
     var best = '';
@@ -446,7 +456,7 @@
     if (t) t.textContent = p ? 'Bids near ' + where : 'Set your ZIP';
     if (chip) chip.setAttribute('aria-label', p ? 'Bids near ' + (p.town ? p.town + ', ZIP ' + p.zip : 'ZIP ' + p.zip) + '. Change your ZIP' : 'Set your ZIP');
     var bids = byId('dp-bids'), rent = byId('dp-rent'), dz = byId('dp-zip'), here = byId('dp-here');
-    if (here) here.setAttribute('href', p ? '/fast-facts?zip=' + p.zip : '/fast-facts');
+    if (here) here.setAttribute('href', p ? '/fast-facts?zip=' + p.zip : '/fast-facts#place');
     if (bids) bids.setAttribute('href', p ? '/cash-bids?zip=' + p.zip : '/cash-bids');
     if (rent) rent.setAttribute('href', p && RENT_ST[p.state] ? '/rent/' + RENT_ST[p.state] + '#your-ground' : '/rent/');
     if (dz) dz.textContent = p ? where + (p.town ? ' ' + p.zip : '') : 'no ZIP set';
