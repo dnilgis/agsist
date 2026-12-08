@@ -140,3 +140,16 @@
 .ap-crop-l{font-size:var(--fs-sm);font-weight:600;color:var(--text-dim)}
 .ap-crop-s{font-size:16px;font-family:var(--font-body);background:var(--bg);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-sm);padding:.5rem .6rem;min-height:44px;max-width:100%}
 .ap-crop-s:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* phone taps (Dec 7, 2026): every crop and state link gets a 44 px tall tap area. The state list's lines are 44 px
+   apart (two-thirds taller than before) so the areas never overlap; the crop table's rows hold 44 px; the area itself
+   is an empty overlay, so nothing else moves. Breadcrumb links are underlined: their color alone was too close to
+   the text around them. A scrolling table takes keyboard focus (tabindex in the builder) and shows it. */
+.ap-bc a{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.ap-states{line-height:44px}
+.ap-states a,.ap-t tbody th[scope=row] a{position:relative}
+.ap-states a{white-space:nowrap}
+.ap-states a::before,.ap-t tbody th[scope=row] a::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+.ap-t tbody th[scope=row] a::before{height:48px}
+.ap-t tbody th[scope=row]:has(> a){height:45px}
+.ap-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

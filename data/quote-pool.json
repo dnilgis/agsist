@@ -1,5 +1,5 @@
 {
- "_comment": "Curated ag and economic quotes for AGSIST Daily briefing. Generator picks from this pool — never synthesizes. Fail-loud on missing attribution. Remove any quote that becomes overused; add new ones freely. Structure: {text, attribution, tags}. Tags drive mood-aware selection in v4.2.",
+ "_comment": "Curated ag and economic quotes for AGSIST Daily briefing. Generator picks from this pool and never synthesizes. Fail-loud on missing attribution. Remove any quote that becomes overused; add new ones freely. Structure: {text, attribution, tags}. Tags drive mood-aware selection in v4.2.",
  "_version": "2.1",
  "_updated": "2026-06-12",
  "quotes": [
@@ -723,7 +723,7 @@
    ]
   },
   {
-   "text": "Buy land — they're not making it anymore.",
+   "text": "Buy land, they're not making it anymore.",
    "attribution": "Mark Twain",
    "tags": [
     "land",
@@ -898,7 +898,7 @@
    ]
   },
   {
-   "text": "You have power over your mind — not outside events. Realize this, and you will find strength.",
+   "text": "You have power over your mind, not outside events. Realize this, and you will find strength.",
    "attribution": "Marcus Aurelius",
    "tags": [
     "mindset",
@@ -1934,7 +1934,7 @@
    ]
   },
   {
-   "text": "The investor's chief problem — and even his worst enemy — is likely to be himself.",
+   "text": "The investor's chief problem, and even his worst enemy, is likely to be himself.",
    "attribution": "Benjamin Graham",
    "tags": [
     "markets",
@@ -2188,7 +2188,7 @@
    ]
   },
   {
-   "text": "Whether you think you can, or you think you can't — you're right.",
+   "text": "Whether you think you can, or you think you can't, you're right.",
    "attribution": "Henry Ford",
    "tags": [
     "mindset",
@@ -2500,7 +2500,7 @@
    ]
   },
   {
-   "text": "It's not the will to win that matters — everyone has that. It's the will to prepare to win that matters.",
+   "text": "It's not the will to win that matters; everyone has that. It's the will to prepare to win that matters.",
    "attribution": "Paul \"Bear\" Bryant",
    "tags": [
     "planning",
