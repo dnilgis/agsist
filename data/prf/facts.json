@@ -604,6 +604,11 @@
    318
   ]
  },
+ "open_year": {
+  "year": 2026,
+  "through": 6,
+  "through_label": "Jul-Aug"
+ },
  "example": {
   "grid": 30454,
   "county": "Barron County, Wisconsin",
@@ -611,6 +616,7 @@
   "coverage": 90,
   "months": "April to May and June to July, half in each",
   "grazing": {
+   "open": 26,
    "use": "Grazing",
    "cbv": 32.8,
    "premium": 305,
@@ -624,6 +630,7 @@
    "avg": 261
   },
   "hay": {
+   "open": 184,
    "use": "Haying, non-irrigated",
    "cbv": 230,
    "premium": 2136,

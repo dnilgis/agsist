@@ -829,7 +829,7 @@
     "id": "co-19013",
     "verified": true,
     "name": "Black Hawk County parcels",
-    "by": "ben.wagner@waterloo-ia.org  City of Waterloo, Iowa",
+    "by": "City of Waterloo, Iowa",
     "url": "https://maps.cityofwaterlooiowa.com/arcgisserver/rest/services/LandRecords/TaxParcels/MapServer/0",
     "about": "https://www.arcgis.com/home/item.html?id=b076defc0cfa4342a54875129cb0d5a8",
     "fields": {
@@ -1079,7 +1079,7 @@
     "id": "co-27131",
     "verified": true,
     "name": "Rice County parcels",
-    "by": "rcgis@ricecountymn.gov",
+    "by": "Rice County",
     "url": "https://asr-arcgis01.ricecountymn.gov/arcgis/rest/services/Maps/TaxParcels/MapServer/1",
     "about": "https://www.arcgis.com/home/item.html?id=d79e1a5432e44980877703f5371a1a70",
     "fields": {
@@ -1489,7 +1489,7 @@
     "id": "co-18141",
     "verified": true,
     "name": "St. Joseph County parcels",
-    "by": "bmoody@southbendin.gov_SouthBend",
+    "by": "St. Joseph County",
     "url": "https://gis.southbendin.gov/arcgis/rest/services/LandRecords/Parcels/MapServer/1",
     "about": "https://www.arcgis.com/home/item.html?id=0f13f62d401b4d0aa6f657da35041853",
     "fields": {
@@ -1607,7 +1607,7 @@
     "id": "co-39089",
     "verified": true,
     "name": "Licking County parcels",
-    "by": "rkaip@hullinc.com",
+    "by": "Licking County",
     "url": "https://gis.lickingcounty.gov/server/rest/services/Auditor/Parcels/FeatureServer/0",
     "about": "https://www.arcgis.com/home/item.html?id=e4da1b2767ce4838bdc449c746a2ec8d",
     "fields": {
