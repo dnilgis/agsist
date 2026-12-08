@@ -1,15 +1,15 @@
 {
- "taken": "2026-12-08T07:03:11Z",
+ "taken": "2026-12-08T07:40:15Z",
  "harvest": {},
  "futures": {
   "corn": {
    "key": "corn-dec27",
-   "price": 4.875,
+   "price": 4.8825,
    "date": "2026-12-08"
   },
   "soybeans": {
    "key": "beans-nov27",
-   "price": 11.9675,
+   "price": 11.97,
    "date": "2026-12-08"
   }
  }
