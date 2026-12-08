@@ -511,6 +511,7 @@ jobs:
 
       - name: Editor scores to the private repo, out of the public files
         continue-on-error: true
+        timeout-minutes: 3
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           RAW_BRANCH: private-data
