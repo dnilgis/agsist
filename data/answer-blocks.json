@@ -86,8 +86,8 @@
    "review_by": "2026-12-18",
    "text": [
     "In 2025 the big one was the Emergency Commodity Assistance Program for the 2024 crop: FSA had paid over $8 billion of its $10 billion by September 26, 2025, when a second payment brought it to 99% of the full rate.",
-    "Next is Farmer Bridge Assistance, about $11 billion in one-time payments on 2025 planted acres, at $44.36 an acre for corn, $30.88 for soybeans and $39.35 for wheat (FSA rates of December 31, 2025), paid in 2026.",
-    "Both pay per acre; Bridge Assistance has a $155,000 limit per person, and its signup closed April 17, 2026.",
+    "Next is Farmer Bridge Assistance, about $11 billion in one-time payments on 2025 planted acres, at $44.36 an acre for corn, $30.88 for soybeans and $39.35 for wheat (FSA rates of December 31, 2025), paid in 2026, with a $155,000 limit per person; its signup closed April 17, 2026.",
+    "Harvest Fuel Relief pays $11.70 an acre for corn, $7.47 for soybeans and $5.31 for wheat on 2026 planted acres (Federal Register, Dec 1, 2026).",
     "Separately, USDA extended the 2026 ARC and PLC signup to December 18, 2026 (USDA Farm Service Agency, Dec 2, 2026).",
     "A farm with no 2026 election by then gets no 2026 payment."
    ],
@@ -95,22 +95,32 @@
     {
      "name": "FSA, second ECAP payment, Sep 26, 2025",
      "url": "https://www.fsa.usda.gov/news-events/news/09-26-2025/usda-issues-second-economic-assistance-payment-agricultural-producers",
-     "read": "2026-10-28"
+     "read": "2026-12-07"
     },
     {
      "name": "FSA, FBA payment rates, Dec 31, 2025",
      "url": "https://www.fsa.usda.gov/print/pdf/node/13533",
-     "read": "2026-10-17"
+     "read": "2026-12-07"
     },
     {
      "name": "FSA, Farmer Bridge Assistance program",
      "url": "https://www.fsa.usda.gov/fba",
-     "read": "2026-10-17"
+     "read": "2026-12-07"
     },
     {
      "name": "FSA, 2026 and 2027 ARC/PLC enrollment, Sep 15, 2026",
      "url": "https://www.fsa.usda.gov/news-events/news/09-15-2026/usda-announces-2026-2027-enrollment-key-price-revenue-safety-net",
-     "read": "2026-10-15"
+     "read": "2026-12-07"
+    },
+    {
+     "name": "Federal Register, Harvest Fuel Relief rates, Dec 1, 2026 (91 FR 77459)",
+     "plain": true,
+     "read": "2026-12-07"
+    },
+    {
+     "name": "FSA, 2026 ARC/PLC signup extended to Dec 18, Dec 2, 2026",
+     "url": "https://www.fsa.usda.gov/news-events/news/12-02-2026/agricultural-producers-now-december-18-enroll-usda-safety-net-programs",
+     "read": "2026-12-07"
     }
    ]
   },
