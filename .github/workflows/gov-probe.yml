@@ -33,11 +33,17 @@ jobs:
             rm -f body.out err.out
             sleep 2
           }
-          probe "https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information"
-          probe "https://www.fsa.usda.gov/documents/metadata-cy2026-sec-ytd"
-          probe "https://www.fsa.usda.gov/documents/metadata-cy2025-sec-ytd"
-          probe "https://www.fsa.usda.gov/sites/default/files/2026-10/METADATA_CY2026_SEC_YTD_20261019.xlsx"
-          probe "https://www.fsa.usda.gov/sites/default/files/2026-02/METADATA_CY2025_SEC_YTD_20260128.xlsx"
-          UA="AGSIST/1.0 (+https://agsist.com)"
-          probe "https://www.fsa.usda.gov/sites/default/files/2026-10/METADATA_CY2026_SEC_YTD_20261019.xlsx"
+          P="https://www.fsa.usda.gov/resources/disaster-assistance-program/disaster-designation-information"
+          X="https://www.fsa.usda.gov/sites/default/files/2026-10/METADATA_CY2026_SEC_YTD_20261019.xlsx"
+          probe "$P"
+          probe "$X"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          probe "$P"
+          probe "$X"
+          echo "=================== http1.1 with the browser UA"
+          for u in "$P" "$X"; do
+            curl -sS -L --http1.1 -A "$UA" --max-time 30 -o b.out -D h.out -w "HTTP %{http_code} type=%{content_type} size=%{size_download}\n" "$u" 2>&1 | head -3
+            head -12 h.out; head -c 200 b.out | tr -c '[:print:]\n' '?'; echo; rm -f b.out h.out; sleep 2
+          done
+          echo "=================== ip"; curl -sS --max-time 10 https://api.ipify.org; echo
           probe "https://www.farmers.gov/protection-recovery/disaster-tool"
