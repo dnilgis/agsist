@@ -5,6 +5,20 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.81 (2026-12-08): A SUPPORT PAYMENT IS NEVER A RAIN PRINT ORDER (the real case, Dec 8: a $100 a year Support AGSIST
+ *   subscription on the same Stripe account came in by the webhook and was kept as a Rain Print order with no design,
+ *   so the owner got "Rain Print order ... unknown product ... waiting for approval"). One place decides, rpoKindOf, from
+ *   what Stripe says about the session: a Rain Print design ref is always an order; else a subscription-mode session,
+ *   or one whose confirmation page is the Support thank-you (agsist.com/about?support=thanks, data/support.json), is
+ *   kind "support". The webhook and the poll both ask it. A support session is kept as an rpo: record with kind
+ *   "support" (the amount, currency, interval read from the session's line items with STRIPE_READ_KEY: "year",
+ *   "month", "once" or "" when it cannot be read; never anything about the buyer), takes no serial, starts the email
+ *   job (the owner's "New supporter" alert, scripts/rp_buyer_email.py, marked alerted first) and is never in
+ *   /rp-order/list's orders: the list answers it under supporters, so the Today page, the desk counts, the hourly
+ *   guard and the buyer email never see it. A record already kept as an order for a session Stripe now shows as
+ *   support is turned into a support record by the poll, its alerted mark kept (no second alert). The poll makes
+ *   support records only for sessions from Dec 8 on (RPO_SUP_SINCE_MS), so older supporters raise no alert now.
+ *   Renewals make no checkout session and no webhook here: no alert for a renewal. No new binding or secret.
  * v5.80 (2026-12-04): BARN LISTINGS TAKE REAL BARNS ONLY (the checker on v5.79). The worker holds the site's barn list
  *   (BL_BARNS, id to page, written by scripts/barn_listings.py worker-ids; test/barn-listing-worker.test.mjs holds it equal
  *   to the barns the page builder makes pages for): a barn id not on it is refused with 400 before any limit or count,
@@ -3648,6 +3662,43 @@ function rpoFrame(r) {
   if (RP_FRAMES.includes(r.frame_color)) return r.frame_color;
   return r.from_stripe && (r.ts || 0) >= RPO_FRAME_SINCE_MS ? "" : "black";
 }
+/* v5.81: WHAT A PAID SESSION IS, from what Stripe says about it (never from a missing design). The one place this is
+   decided; the webhook and the poll both ask it. "" = a Rain Print order (the old path, with its "ask the buyer"
+   alert when no design came); "support" = a Support AGSIST payment (data/support.json links): never an order. */
+const RPO_SUP_THANKS_RE = /^https:\/\/agsist\.com\/about\?(?:[^#]*&)?support=thanks(?:[&#]|$)/;
+const RPO_SUP_SINCE_MS = Date.UTC(2026, 11, 8);   // the poll makes support records for sessions from here on only
+function rpoKindOf(x) {
+  if (!x || typeof x !== "object") return "";
+  const ref = typeof x.client_reference_id === "string" ? x.client_reference_id : "";
+  if (ref && rpoRefOk(ref)) return "";   // a Rain Print design ref is always an order
+  if (x.mode === "subscription") return "support";   // no Rain Print is sold as a subscription
+  if (typeof x.success_url === "string" && RPO_SUP_THANKS_RE.test(x.success_url)) return "support";
+  return "";
+}
+const rpoMode = (x) => x && x.mode === "subscription" ? "subscription" : "payment";
+const rpoCur = (x) => x && typeof x.currency === "string" && /^[a-z]{3}$/.test(x.currency) ? x.currency : "usd";
+// v5.81: a support session's billing interval from its line items ("year", "month", "week", "day"), "once" for a
+// one-time payment, "" when it cannot be read. Only the price's interval is read.
+async function rpoInterval(env, s) {
+  if (s.mode !== "subscription") return "once";
+  if (typeof env.STRIPE_READ_KEY !== "string" || !env.STRIPE_READ_KEY || !/^cs_[A-Za-z0-9_]{1,250}$/.test(s.id)) return "";
+  try {
+    const r = await fetch("https://api.stripe.com/v1/checkout/sessions/" + encodeURIComponent(s.id) + "/line_items?limit=5",
+      { headers: { Authorization: "Bearer " + env.STRIPE_READ_KEY } });
+    if (!r.ok) return "";
+    const d = await r.json();
+    const it = (Array.isArray(d && d.data) ? d.data : []).map(l => l && l.price && l.price.recurring && l.price.recurring.interval)
+      .find(v => ["year", "month", "week", "day"].includes(v));
+    return it || "";
+  } catch (e) { return ""; }
+}
+// v5.81: the record kept for a support session (rpo:<created ms>:<8 hex of SHA-256 of the session id>, like
+// rpoFromSession, so the webhook, a retry and the poll write the same one). Nothing about the buyer.
+async function rpoSupportRec(env, s) {
+  const base = await rpoFromSession(Object.assign({}, s, { ref: "" }));
+  return { key: base.key, ts: base.ts, kind: s.kind, ref: "", product: "", price: s.sub / 100, design_url: "",
+    currency: s.currency || "usd", interval: await rpoInterval(env, s), from_stripe: true };
+}
 // Completed Checkout Sessions since sinceSec, from Stripe with a read-only key.
 // Only the id, client_reference_id, payment status, amounts and time are kept:
 // never customer_details or anything else about the buyer.
@@ -3663,7 +3714,7 @@ async function rpoSessions(env, sinceSec) {
     const got = Array.isArray(d && d.data) ? d.data.filter(x => x && typeof x === "object") : [];
     for (const x of got) out.push({ id: String(x.id || ""), ref: typeof x.client_reference_id === "string" ? x.client_reference_id : "",
       paid: x.payment_status === "paid", total: Number(x.amount_total) || 0, sub: Number(x.amount_subtotal) || Number(x.amount_total) || 0,
-      created: Number(x.created) || 0 });
+      created: Number(x.created) || 0, kind: rpoKindOf(x), mode: rpoMode(x), currency: rpoCur(x) });
     if (!d.has_more || !got.length) break;
     after = String(got[got.length - 1].id || "");
   }
@@ -3739,8 +3790,26 @@ async function rpoList(env, days) {
   }
   const changed = new Set();
   if (sessions) {
+    /* v5.81: a record kept as an order for a session Stripe shows as support (the webhook before v5.81) becomes a
+       support record; its alerted mark stays, so no second alert. It never held a serial (no Rain Print price). */
+    const kindOf = new Map(sessions.filter(x => x.kind).map(x => [x.id, x]));
+    for (const r of all) {
+      const s = r.paid && r.paid.session && kindOf.get(r.paid.session);
+      if (!s || r.kind === s.kind) continue;
+      r.kind = s.kind; r.serial = null; r.product = ""; r.design_url = ""; r.no_press = false;
+      r.currency = s.currency || "usd"; r.interval = r.interval || await rpoInterval(env, s);
+      changed.add(r);
+    }
     const used = new Set(all.filter(r => r.paid && r.paid.session).map(r => r.paid.session));
-    for (const s of sessions.filter(x => x.paid && x.ref && !used.has(x.id)).sort((a, b) => a.created - b.created)) {
+    // v5.81: a support session not on record yet (the webhook missed it), from Dec 8 on: its own record, never an order
+    for (const s of sessions.filter(x => x.paid && x.kind && !used.has(x.id) && x.created * 1000 >= RPO_SUP_SINCE_MS)) {
+      const rec = await rpoSupportRec(env, s);
+      if (all.some(r => r.key === rec.key)) continue;
+      rec.paid = rpoPaid(s, "poll");
+      all.push(rec); if (rec.ts >= since) recs.push(rec);
+      used.add(s.id); changed.add(rec);
+    }
+    for (const s of sessions.filter(x => x.paid && x.ref && !x.kind && !used.has(x.id)).sort((a, b) => a.created - b.created)) {
       let hit = rpoMatch(recs, s);
       /* v5.47: paid in Stripe with a design ref and no press on record (the
          press post never came: the worker was out, Oct 21): the record is
@@ -3773,7 +3842,7 @@ async function rpoList(env, days) {
      every paid print without one gets the next after the highest in use (or
      the counter, whichever is higher). Two passes that see the same records
      settle them the same way. */
-  const prints = all.filter(r => r.paid && RPO_PRINTS.includes(r.product) && !dup(r))
+  const prints = all.filter(r => r.paid && !r.kind && RPO_PRINTS.includes(r.product) && !dup(r))
     .sort((a, b) => (Date.parse(a.paid.at) || 0) - (Date.parse(b.paid.at) || 0) || (a.key < b.key ? -1 : 1));
   const held = new Set();
   let top = 0;
@@ -3791,6 +3860,10 @@ async function rpoList(env, days) {
   if (last !== counter) { try { await env.SUBS.put("rpo-serial", JSON.stringify({ last })); } catch (e) { /* next pass */ } }
   for (const r of changed) { const k = r.key; delete r.key; await rpoPut(env, k, r); r.key = k; }
   recs = recs.filter(r => !dup(r)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  // v5.81: support payments are answered on their own (the owner's "New supporter" alert), never as orders
+  const supporters = recs.filter(r => r.kind && r.paid).map(r => ({ key: r.key, kind: r.kind, at: new Date(r.ts).toISOString(),
+    amount: r.paid.amount, currency: r.currency || "usd", interval: r.interval || "", paid: r.paid, alerted: r.alerted || null })).reverse();
+  recs = recs.filter(r => !r.kind);
   // Without Stripe, a print's suggested serial: the next free ones, in the order pressed.
   let next = last;
   const toks = {};
@@ -3812,7 +3885,7 @@ async function rpoList(env, days) {
       serial: r.serial || null, serial_next: serialNext, fulfill_url: rpoFulfill(r, r.serial || serialNext),
     };
   }).reverse();
-  return { stripe, serial_last: last, orders: out };
+  return { stripe, serial_last: last, orders: out, supporters };
 }
 
 // ---------- v5.36: the Stripe webhook ----------
@@ -3942,7 +4015,8 @@ async function rpoFromSession(s) {
 }
 async function rpoWebhookSession(env, x) {
   const s = { id: String(x.id || ""), ref: typeof x.client_reference_id === "string" ? x.client_reference_id : "",
-    total: Number(x.amount_total) || 0, sub: Number(x.amount_subtotal) || Number(x.amount_total) || 0, created: Number(x.created) || Math.floor(Date.now() / 1000) };
+    total: Number(x.amount_total) || 0, sub: Number(x.amount_subtotal) || Number(x.amount_total) || 0, created: Number(x.created) || Math.floor(Date.now() / 1000),
+    kind: rpoKindOf(x), mode: rpoMode(x), currency: rpoCur(x) };
   if (!/^cs_[A-Za-z0-9_]{1,250}$/.test(s.id)) return { error: "no session" };
   const evKey = "rpo-ev:" + s.id;
   if (await env.SUBS.get(evKey) !== null) return { already: true };
@@ -3955,13 +4029,14 @@ async function rpoWebhookSession(env, x) {
   }
   if (recs.some(r => r.paid && r.paid.session === s.id)) { await env.SUBS.put(evKey, "1", { expirationTtl: RPO_TTL_S }); return { already: true }; }
   // paid with no press on record (a bare payment link, or the press post was lost): kept so the owner still sees it (v5.47: rpoFromSession)
-  const hit = rpoMatch(recs, s) || await rpoFromSession(s);
+  // v5.81: a support payment is its own record, never an order: no press matched, no serial (rpoKindOf)
+  const hit = s.kind ? await rpoSupportRec(env, s) : rpoMatch(recs, s) || await rpoFromSession(s);
   hit.paid = rpoPaid(s, "webhook");
   /* A print's serial at once, for the alert. v5.47: the next after the
      counter or the highest on record, whichever is higher, and a counter
      write KV refuses (one write a second to a key, a burst) leaves it to
      the list pass, which settles every serial (rpoList) before the owner sees one. */
-  if (RPO_PRINTS.includes(hit.product) && !hit.serial) {
+  if (!hit.kind && RPO_PRINTS.includes(hit.product) && !hit.serial) {
     const top = recs.reduce((m, r) => Math.max(m, Number.isInteger(r.serial) ? r.serial : 0), 0);
     hit.serial = Math.max(await rpoSerialLast(env), top) + 1;
     try { await env.SUBS.put("rpo-serial", JSON.stringify({ last: hit.serial })); } catch (e) { hit.serial = null; }
