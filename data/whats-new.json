@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-08-ers-costs",
+   "date": "2026-12-08",
+   "title": "USDA cost benchmark on the break-even calculator",
+   "line": "The break-even calculator shows USDA's 2027 cost forecast for your crop under your result, with your region's 2025 costs a bushel.",
+   "link": "/breakeven"
+  },
+  {
    "id": "2026-12-08-usda-2027-dates",
    "date": "2026-12-08",
    "title": "2027 USDA report dates on the calendar",
