@@ -132,6 +132,7 @@
     .result-row .result-label{flex:0 0 auto;white-space:nowrap;margin-right:.6rem}
     .be-row{flex-wrap:wrap}.be-row .be-highlight{flex:1 1 100%;min-width:0;font-size:1.05rem}
     .be-sub{font-size:.78rem;color:var(--text-dim);margin:-.2rem 0 .4rem;text-align:right}
+    .be-ers{font-size:.78rem;color:var(--text-dim);line-height:1.5;margin:.3rem 0 .5rem}
     .acres-row{margin-top:14px;padding:12px;border-radius:var(--r-md);background:var(--bg);border:2px solid var(--border);}
     .acres-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
     .acres-input-group{display:flex;align-items:center;gap:8px;}
@@ -334,6 +335,7 @@
           <p id="be-sub" hidden class="be-sub"></p>
           <div class="result-row"><span class="result-label" id="futLabel">Futures needed at your basis</span><span class="result-value" id="futNeeded"><!--BAKE:be-cpb-->- · Fertilizer is blank, type 0 if none<!--/BAKE--></span></div>
           <p id="fut-sub" hidden class="be-sub"></p>
+          <p id="be-ers" class="be-ers"><span id="be-ers-us"><!--ERS:LINE-->USDA's 2027 forecast for corn: $984 an acre in total costs, $506 operating. At the 2025 US average yield of 198 bushels, that is about $4.97 a bushel.<!--/ERS:LINE--></span><span id="be-ers-reg"></span></p>
           <div class="be-ask" id="be-ask">
             <div id="be-price-ask" data-price-ask data-stack hidden></div>
             <div id="be-daily-ask" data-stack data-signup-ask="Email me my top local bid and the markets, every morning" data-source="page:breakeven"></div>
@@ -368,7 +370,7 @@
     </div>
   <aside class="ag-sponsor-ribbon" id="ag-sponsor" data-slot="breakeven"></aside>
 <details class="hp-terms" style="max-width:1100px;margin:1.2rem auto;padding:0 12px;font-size:.78rem;line-height:1.6;color:var(--text-muted)"><summary style="cursor:pointer;color:var(--text-dim);min-height:44px;display:flex;align-items:center">Sources and terms</summary>
-<p style="margin:.4rem 0 0">Estimates from your inputs, for planning only, not financial or marketing advice. Verify against your own records and your lender or agent.</p><p style="margin:.4rem 0 0">County rent and trend yield: USDA NASS. This product uses the NASS API but is not endorsed or certified by NASS. The trend yield and ARC/PLC estimate are calculations by AGSIST.</p>
+<p style="margin:.4rem 0 0">Estimates from your inputs, for planning only, not financial or marketing advice. Verify against your own records and your lender or agent.</p><p style="margin:.4rem 0 0"><!--ERS:SRC-->Cost benchmark under the result: USDA Economic Research Service, Commodity Costs and Returns (2027 forecast of Nov 10, 2026; 2025 costs and yields of Oct 1, 2026). The 2027 cost per bushel uses the 2025 US average yield, since USDA forecasts costs, not yields.<!--/ERS:SRC--></p><p style="margin:.4rem 0 0">County rent and trend yield: USDA NASS. This product uses the NASS API but is not endorsed or certified by NASS. The trend yield and ARC/PLC estimate are calculations by AGSIST.</p>
 </details>
 </main>
 
@@ -459,5 +461,46 @@
   <script src="/components/next-links.js?v=4" defer></script>
   <script src="/components/support.js?v=2" defer></script>
 <script src="/components/rate-hint.js?v=2" defer></script>
+  <script>
+  /* USDA ERS cost benchmark under the result (#be-ers). The corn US line is baked by scripts/fetch_ers_costs.py from
+     data/ers-costs.json; this rewrites it for the crop picked and adds the ERS Farm Resource Region of the county
+     (or of the state, when the whole state is one region). The words match fetch_ers_costs.py line(). Test:
+     test/ers-costs.test.mjs. */
+  (function () {
+    var D = document, J = null, P = null, N = { corn: ['corn', 'corn'], soybeans: ['soybeans', 'soybean'], wheat: ['wheat', 'wheat'] };
+    function $(id) { return D.getElementById(id); }
+    function m(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+    function load() { return P || (P = fetch('/data/ers-costs.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { J = j; return j; }).catch(function () { P = null; return null; })); }
+    function region(j) {
+      var s = ($('co-st') || {}).value, c = ($('co-co') || {}).value, e = s && j.st[s];
+      if (!e) return '';
+      if (c && e[1] && e[1][c]) return j.reg[e[1][c]];
+      return c || !e[1] ? j.reg[e[0]] : '';
+    }
+    function draw(j) {
+      var k = ($('crop') || {}).value || 'corn', c = j && j.crops[k], us = $('be-ers-us'), rg = $('be-ers-reg'), box = $('be-ers');
+      if (!us || !rg) return;
+      if (!c || !N[k]) { if (j) box.hidden = true; return; }
+      box.hidden = false;
+      var f = c.f, r = region(j), a = r && c.a.r[r];
+      us.textContent = 'USDA\'s ' + f.yr + ' forecast for ' + N[k][0] + ': ' + m(f.tot) + ' an acre in total costs, ' + m(f.op) + ' operating. At the ' + f.yy + ' US average yield of ' + Math.round(f.y) + ' bushels, that is about $' + f.cpb.toFixed(2) + ' a bushel.';
+      rg.textContent = a ? ' In the ' + r + ' region, USDA put ' + c.a.yr + ' ' + N[k][1] + ' costs at ' + m(a.tot) + ' an acre, about $' + a.cpb.toFixed(2) + ' a bushel.' : '';
+    }
+    function go() {
+      var k = ($('crop') || {}).value || 'corn';
+      if (J) return draw(J);
+      if (k === 'corn' && !($('co-st') || {}).value) return;
+      load().then(draw);
+    }
+    function boot() {
+      D.addEventListener('change', function (e) { var id = e.target && e.target.id; if (id === 'crop' || id === 'co-st' || id === 'co-co') go(); });
+      var co = $('co-co');
+      if (co && W.MutationObserver) new MutationObserver(go).observe(co, { childList: true, attributes: true });
+      go();
+    }
+    var W = window;
+    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot); else boot();
+  })();
+  </script>
 </body>
 </html>
