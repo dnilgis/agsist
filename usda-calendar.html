@@ -555,7 +555,7 @@
     /* 2027 WASDE dates, read 2026-10-27 from USDA's WASDE page
        (usda.gov/about-usda/general-information/staff-offices/office-chief-economist/commodity-markets/wasde-report),
        all at 12:00 p.m. ET; the same twelve were read there on 2026-10-24. Same table as
-       scripts/usda_dates.py WASDE_2027. The other 2027 NASS reports are not posted yet and are not guessed. */
+       scripts/usda_dates.py WASDE_2027. The 2027 NASS rows follow below the 2026 livestock rows. */
     {date:'2027-01-12',name:'WASDE',type:'wasde',time:'12:00 PM ET',desc:'Monthly world supply/demand estimates'},
     {date:'2027-02-10',name:'WASDE',type:'wasde',time:'12:00 PM ET',desc:'Monthly world supply/demand estimates'},
     {date:'2027-03-10',name:'WASDE',type:'wasde',time:'12:00 PM ET',desc:'Monthly world supply/demand estimates'},
@@ -607,6 +607,45 @@
     {date:'2026-12-22',name:'Milk Production',type:'livestock',tag:'Dairy',time:'3:00 PM ET',desc:'Monthly milk cows, milk per cow and total milk output, NASS',link:'/milk-prices',linkText:'Milk prices'},
     {date:'2026-12-23',name:'Quarterly Hogs and Pigs',type:'livestock',time:'3:00 PM ET',desc:'December 1 hog inventory, breeding herd and pig crop, NASS. One of four a year.',link:'/cattle-futures-prices',linkText:'Livestock futures'},
     {date:'2026-12-23',name:'Cold Storage',type:'livestock',time:'3:00 PM ET',desc:'Month-end stocks of beef, pork, poultry, butter and cheese in cold storage, NASS',link:'/milk-prices',linkText:'Milk prices'},
+    /* 2027 NASS releases, read 2026-12-08 from NASS's "Schedule of release dates for Principal Federal Economic
+       Indicators for 2027" (PDF linked from nass.usda.gov/publications/calendar/reports-by-date; text copy in the
+       tests' fixtures, nass-pfei-2027.txt). Crop Production, Grain Stocks, Prospective Plantings and Acreage at noon ET,
+       Cattle on Feed and Hogs and Pigs at 3:00 PM ET. Same tables as scripts/usda_dates.py. NASS has not posted its
+       other 2027 dates (Cattle, Winter Wheat Seedings, the Annual Summary, Crop Progress); none is guessed. */
+    {date:'2027-01-12',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'January crop production report, NASS (in past years the Annual Summary came out the same day)'},
+    {date:'2027-02-10',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'February crop production report, NASS'},
+    {date:'2027-03-10',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'March crop production report, NASS'},
+    {date:'2027-04-09',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'April crop production update, NASS'},
+    {date:'2027-05-12',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'May crop production: first 2027 winter wheat forecast, NASS'},
+    {date:'2027-06-11',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'June crop production report, NASS'},
+    {date:'2027-07-09',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'July crop production report, NASS'},
+    {date:'2027-08-12',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'First survey-based yield estimates for 2027 corn and soybeans, NASS'},
+    {date:'2027-09-10',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'September 2027 corn and soybean production estimates, NASS'},
+    {date:'2027-10-08',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'October 2027 corn and soybean production estimates, NASS'},
+    {date:'2027-11-10',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'November 2027 crop production estimates, NASS'},
+    {date:'2027-12-10',name:'Crop Production',type:'supply',time:'12:00 PM ET',desc:'December crop production update (cotton and other late crops), NASS'},
+    {date:'2027-01-12',name:'Grain Stocks (Dec 1)',type:'stocks',time:'12:00 PM ET',desc:'Quarterly grain stocks: corn, soybeans, wheat, NASS'},
+    {date:'2027-03-31',name:'Prospective Plantings',type:'plantings',time:'12:00 PM ET',desc:'Farmer survey of intended 2027 corn, soybean, and wheat acres, NASS'},
+    {date:'2027-03-31',name:'Grain Stocks (Mar 1)',type:'stocks',time:'12:00 PM ET',desc:'Quarterly grain stocks report, NASS'},
+    {date:'2027-06-30',name:'Acreage',type:'plantings',time:'12:00 PM ET',desc:'Actual planted acreage for 2027 crops, NASS'},
+    {date:'2027-06-30',name:'Grain Stocks (Jun 1)',type:'stocks',time:'12:00 PM ET',desc:'Quarterly grain stocks, NASS'},
+    {date:'2027-09-30',name:'Grain Stocks (Sep 1)',type:'stocks',time:'12:00 PM ET',desc:'Quarterly grain stocks: sets the 2026/27 carryout, NASS'},
+    {date:'2027-01-22',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-02-19',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-03-19',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-04-23',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-05-21',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-06-17',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-07-23',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-08-20',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-09-17',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-10-22',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-11-19',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-12-17',name:'Cattle on Feed',type:'livestock',time:'3:00 PM ET',desc:'Cattle in feedlots, placements and marketings, NASS',link:'/cattle-futures-prices',linkText:'Cattle futures'},
+    {date:'2027-03-25',name:'Quarterly Hogs and Pigs',type:'livestock',time:'3:00 PM ET',desc:'March 1 hog inventory, breeding herd and pig crop, NASS. One of four a year.',link:'/cattle-futures-prices',linkText:'Livestock futures'},
+    {date:'2027-06-24',name:'Quarterly Hogs and Pigs',type:'livestock',time:'3:00 PM ET',desc:'June 1 hog inventory, breeding herd and pig crop, NASS. One of four a year.',link:'/cattle-futures-prices',linkText:'Livestock futures'},
+    {date:'2027-09-23',name:'Quarterly Hogs and Pigs',type:'livestock',time:'3:00 PM ET',desc:'September 1 hog inventory, breeding herd and pig crop, NASS. One of four a year.',link:'/cattle-futures-prices',linkText:'Livestock futures'},
+    {date:'2027-12-23',name:'Quarterly Hogs and Pigs',type:'livestock',time:'3:00 PM ET',desc:'December 1 hog inventory, breeding herd and pig crop, NASS. One of four a year.',link:'/cattle-futures-prices',linkText:'Livestock futures'},
     /* FSA signup dates, not market reports: USDA notice of Sept 15, 2026 (FSA_SRC); USDA extended the 2026 signup to Dec 18 (USDA Farm Service Agency, Dec 2, 2026). */
     {date:'2026-11-02',name:'2027 ARC/PLC signup opens',type:'fsa',time:'All Day',desc:'Signup opens at your county FSA (Farm Service Agency) office for the 2027 crop year. This is where you choose ARC or PLC, the two programs that can pay when crop prices or revenue fall. It runs to Mar 15, 2027.',link:'/arc-plc'},
     {date:'2026-12-18',name:'2026 ARC/PLC signup deadline',type:'fsa',time:'All Day',desc:'Last day to sign 2026 ARC or PLC at your FSA office (USDA extended it to Dec 18). Changing your election is optional, but every farm needs a signed 2026 enrollment contract. Miss Dec 18 and the farm keeps its 2025 choice but gets no 2026 payment.',link:'/arc-plc'},
