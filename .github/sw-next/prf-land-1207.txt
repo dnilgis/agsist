@@ -1,0 +1,1 @@
+Farm sale wording: Illinois sales read "farmland" on the Farmland Atlas tile and county block, as on the farm sale pages (atlas-sales.js, here.js?v=76)
