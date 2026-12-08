@@ -2,6 +2,6 @@
  "id": "2026-12-07-company-range-month",
  "date": "2026-12-07",
  "title": "Company bid ranges: one delivery month",
- "line": "The price range at the top of each company page now counts only the locations bidding the nearest delivery month, and names that month when others bid a later one.",
+ "line": "The price range at the top of each company page now counts only locations bidding the nearest delivery month. It names that month when others bid a later one.",
  "link": "/cash-bids/company/"
 }
