@@ -21,32 +21,32 @@
  "status": {
   "hogs": {
    "ok": false,
-   "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-   "checked": "2026-12-07T21:55:25Z"
+   "note": "base 31.64 is over 30% from nearby lean hog futures 54.35",
+   "checked": "2026-12-08T15:25:33Z"
   },
   "cutout": {
-   "ok": false,
-   "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
-   "checked": "2026-12-07T21:55:25Z"
+   "ok": true,
+   "note": "",
+   "checked": "2026-12-08T15:25:33Z"
   }
  },
  "cutout": {
-  "date": "2026-12-04",
-  "carcass": 68.54,
-  "loads": 267.84,
-  "change": 0.7,
+  "date": "2026-12-07",
+  "carcass": 71.44,
+  "loads": 284.22,
+  "change": 2.9,
   "primals": {
-   "loin": 66.61,
-   "butt": 94.43,
-   "picnic": 52.01,
-   "rib": 130.09,
-   "ham": 63.82,
-   "belly": 70.73
+   "loin": 66.87,
+   "butt": 95.62,
+   "picnic": 61.84,
+   "rib": 135.07,
+   "ham": 67.04,
+   "belly": 73.48
   },
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
- "daily_line": "National negotiated cash hogs $39.02/cwt carcass base on 4,760 head (killed Nov 19); pork cutout $68.54/cwt on Dec 4. USDA AMS.",
- "updated": "2026-12-07T21:55:25Z",
+ "daily_line": "National negotiated cash hogs $39.02/cwt carcass base on 4,760 head (killed Nov 19); pork cutout $71.44/cwt on Dec 7. USDA AMS.",
+ "updated": "2026-12-08T15:25:33Z",
  "history": {
   "hogs": [
    {
@@ -407,14 +407,6 @@
   ],
   "cutout": [
    {
-    "d": "2026-08-27",
-    "carcass": 93.8
-   },
-   {
-    "d": "2026-08-28",
-    "carcass": 96.06
-   },
-   {
     "d": "2026-08-31",
     "carcass": 97.67
    },
@@ -685,6 +677,10 @@
    {
     "d": "2026-12-04",
     "carcass": 68.54
+   },
+   {
+    "d": "2026-12-07",
+    "carcass": 71.44
    }
   ],
   "hogs_ly": [
