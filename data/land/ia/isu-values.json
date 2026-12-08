@@ -2,617 +2,667 @@
  "about": "Iowa State University Land Value Survey: estimated county average value of farmland on Nov 1, dollars an acre, from the survey and U.S. Census of Agriculture estimates. Not a USDA number and not recorded sales.",
  "state": "IA",
  "evidence": "Iowa State survey of land values",
- "year": 2025,
- "as_of": "Nov 1, 2025",
+ "year": 2026,
+ "as_of": "Nov 1, 2026",
  "what": {
-  "value": "estimated average value of farmland, dollars an acre, Nov 1, 2025",
-  "prior": "the same, Nov 1, 2024",
-  "change_pct": "percent change from 2024, same survey"
+  "value": "estimated average value of farmland, dollars an acre, Nov 1, 2026",
+  "prior": "the same, Nov 1, 2025",
+  "change_pct": "percent change from 2025, same survey",
+  "districts": "crop reporting district averages, dollars an acre, Nov 1, 2026 and 2025, with the percent change as Iowa State prints it"
  },
- "state_average": 11549,
- "released": "December 9, 2025",
+ "state_average": 11912,
+ "released": "December 8, 2026",
  "source": {
   "org": "Iowa State University (CARD and ISU Extension and Outreach)",
-  "title": "Iowa State University Land Value Survey 2025",
-  "released": "December 2025",
-  "url": "https://farmland.card.iastate.edu/files/inline-files/2025%20and%202024%20Iowa%20Average%20Land%20Values%20by%20County.pdf",
-  "ref": "isu-land-values-county-2025-pdf",
-  "sha256": "b2b7bcb3e76759cdda1f873ff9b879fb45234529cb8f2fac2130e050a7e65862"
+  "title": "Iowa State University Land Value Survey 2026",
+  "released": "December 2026",
+  "url": "https://farmland.card.iastate.edu/files/inline-files/comparative_iowa_land_values_tables_with_maps.pdf",
+  "ref": "isu-land-values-tables-2026-pdf",
+  "sha256": "dbf16eef1bce5289291c85c7f9961c8f4fff846f3ae40e5c9a94ac188eda66dc"
  },
  "counties": {
   "19001": {
    "name": "Adair",
-   "value": 9116,
-   "prior": 8990,
-   "change_pct": 1.4
+   "value": 9424,
+   "prior": 9116,
+   "change_pct": 3.4
   },
   "19003": {
    "name": "Adams",
-   "value": 8113,
-   "prior": 8100,
-   "change_pct": 0.2
+   "value": 8408,
+   "prior": 8113,
+   "change_pct": 3.6
   },
   "19005": {
    "name": "Allamakee",
-   "value": 9742,
-   "prior": 9332,
-   "change_pct": 4.4
+   "value": 9967,
+   "prior": 9742,
+   "change_pct": 2.3
   },
   "19007": {
    "name": "Appanoose",
-   "value": 6679,
-   "prior": 6840,
-   "change_pct": -2.4
+   "value": 7016,
+   "prior": 6679,
+   "change_pct": 5.0
   },
   "19009": {
    "name": "Audubon",
-   "value": 11956,
-   "prior": 11671,
-   "change_pct": 2.4
+   "value": 12436,
+   "prior": 11956,
+   "change_pct": 4.0
   },
   "19011": {
    "name": "Benton",
-   "value": 12689,
-   "prior": 12781,
-   "change_pct": -0.7
+   "value": 12784,
+   "prior": 12689,
+   "change_pct": 0.7
   },
   "19013": {
    "name": "Black Hawk",
-   "value": 13455,
-   "prior": 13385,
-   "change_pct": 0.5
+   "value": 13797,
+   "prior": 13455,
+   "change_pct": 2.5
   },
   "19015": {
    "name": "Boone",
-   "value": 12811,
-   "prior": 13098,
-   "change_pct": -2.2
+   "value": 12740,
+   "prior": 12811,
+   "change_pct": -0.6
   },
   "19017": {
    "name": "Bremer",
-   "value": 13134,
-   "prior": 12786,
-   "change_pct": 2.7
+   "value": 13588,
+   "prior": 13134,
+   "change_pct": 3.5
   },
   "19019": {
    "name": "Buchanan",
-   "value": 12957,
-   "prior": 12671,
-   "change_pct": 2.3
+   "value": 13381,
+   "prior": 12957,
+   "change_pct": 3.3
   },
   "19021": {
    "name": "Buena Vista",
-   "value": 13696,
-   "prior": 13695,
-   "change_pct": 0.0
+   "value": 14281,
+   "prior": 13696,
+   "change_pct": 4.3
   },
   "19023": {
    "name": "Butler",
-   "value": 12027,
-   "prior": 12032,
-   "change_pct": -0.0
+   "value": 12354,
+   "prior": 12027,
+   "change_pct": 2.7
   },
   "19025": {
    "name": "Calhoun",
-   "value": 13317,
-   "prior": 13535,
-   "change_pct": -1.6
+   "value": 13449,
+   "prior": 13317,
+   "change_pct": 1.0
   },
   "19027": {
    "name": "Carroll",
-   "value": 13239,
-   "prior": 13023,
-   "change_pct": 1.7
+   "value": 13817,
+   "prior": 13239,
+   "change_pct": 4.4
   },
   "19029": {
    "name": "Cass",
-   "value": 10612,
-   "prior": 10412,
-   "change_pct": 1.9
+   "value": 10959,
+   "prior": 10612,
+   "change_pct": 3.3
   },
   "19031": {
    "name": "Cedar",
-   "value": 13199,
-   "prior": 12874,
-   "change_pct": 2.5
+   "value": 13580,
+   "prior": 13199,
+   "change_pct": 2.9
   },
   "19033": {
    "name": "Cerro Gordo",
-   "value": 11594,
-   "prior": 11638,
-   "change_pct": -0.4
+   "value": 11966,
+   "prior": 11594,
+   "change_pct": 3.2
   },
   "19035": {
    "name": "Cherokee",
-   "value": 13665,
-   "prior": 13350,
-   "change_pct": 2.4
+   "value": 14340,
+   "prior": 13665,
+   "change_pct": 4.9
   },
   "19037": {
    "name": "Chickasaw",
-   "value": 12135,
-   "prior": 11811,
-   "change_pct": 2.7
+   "value": 12553,
+   "prior": 12135,
+   "change_pct": 3.4
   },
   "19039": {
    "name": "Clarke",
-   "value": 7348,
-   "prior": 7506,
-   "change_pct": -2.1
+   "value": 7707,
+   "prior": 7348,
+   "change_pct": 4.9
   },
   "19041": {
    "name": "Clay",
-   "value": 13112,
-   "prior": 13114,
-   "change_pct": -0.0
+   "value": 13671,
+   "prior": 13112,
+   "change_pct": 4.3
   },
   "19043": {
    "name": "Clayton",
-   "value": 10825,
-   "prior": 10369,
-   "change_pct": 4.4
+   "value": 11075,
+   "prior": 10825,
+   "change_pct": 2.3
   },
   "19045": {
    "name": "Clinton",
-   "value": 12154,
-   "prior": 11805,
-   "change_pct": 3.0
+   "value": 12428,
+   "prior": 12154,
+   "change_pct": 2.3
   },
   "19047": {
    "name": "Crawford",
-   "value": 12563,
-   "prior": 12253,
-   "change_pct": 2.5
+   "value": 13119,
+   "prior": 12563,
+   "change_pct": 4.4
   },
   "19049": {
    "name": "Dallas",
-   "value": 11883,
-   "prior": 12002,
-   "change_pct": -1.0
+   "value": 11952,
+   "prior": 11883,
+   "change_pct": 0.6
   },
   "19051": {
    "name": "Davis",
-   "value": 7735,
-   "prior": 7761,
-   "change_pct": -0.3
+   "value": 8109,
+   "prior": 7735,
+   "change_pct": 4.8
   },
   "19053": {
    "name": "Decatur",
-   "value": 6781,
-   "prior": 6944,
-   "change_pct": -2.3
+   "value": 7123,
+   "prior": 6781,
+   "change_pct": 5.0
   },
   "19055": {
    "name": "Delaware",
-   "value": 13891,
-   "prior": 13397,
-   "change_pct": 3.7
+   "value": 14246,
+   "prior": 13891,
+   "change_pct": 2.6
   },
   "19057": {
    "name": "Des Moines",
-   "value": 10976,
-   "prior": 10831,
-   "change_pct": 1.3
+   "value": 11490,
+   "prior": 10976,
+   "change_pct": 4.7
   },
   "19059": {
    "name": "Dickinson",
-   "value": 12869,
-   "prior": 12594,
-   "change_pct": 2.2
+   "value": 13573,
+   "prior": 12869,
+   "change_pct": 5.5
   },
   "19061": {
    "name": "Dubuque",
-   "value": 13677,
-   "prior": 13124,
-   "change_pct": 4.2
+   "value": 13992,
+   "prior": 13677,
+   "change_pct": 2.3
   },
   "19063": {
    "name": "Emmet",
-   "value": 12483,
-   "prior": 12501,
-   "change_pct": -0.1
+   "value": 13007,
+   "prior": 12483,
+   "change_pct": 4.2
   },
   "19065": {
    "name": "Fayette",
-   "value": 13037,
-   "prior": 12587,
-   "change_pct": 3.6
+   "value": 13410,
+   "prior": 13037,
+   "change_pct": 2.9
   },
   "19067": {
    "name": "Floyd",
-   "value": 11944,
-   "prior": 11721,
-   "change_pct": 1.9
+   "value": 12426,
+   "prior": 11944,
+   "change_pct": 4.0
   },
   "19069": {
    "name": "Franklin",
-   "value": 11926,
-   "prior": 12292,
-   "change_pct": -3.0
+   "value": 12146,
+   "prior": 11926,
+   "change_pct": 1.8
   },
   "19071": {
    "name": "Fremont",
-   "value": 10073,
-   "prior": 9930,
-   "change_pct": 1.4
+   "value": 10369,
+   "prior": 10073,
+   "change_pct": 2.9
   },
   "19073": {
    "name": "Greene",
-   "value": 12557,
-   "prior": 12650,
-   "change_pct": -0.7
+   "value": 12707,
+   "prior": 12557,
+   "change_pct": 1.2
   },
   "19075": {
    "name": "Grundy",
-   "value": 13658,
-   "prior": 13793,
-   "change_pct": -1.0
+   "value": 13772,
+   "prior": 13658,
+   "change_pct": 0.8
   },
   "19077": {
    "name": "Guthrie",
-   "value": 11055,
-   "prior": 10896,
-   "change_pct": 1.5
+   "value": 11367,
+   "prior": 11055,
+   "change_pct": 2.8
   },
   "19079": {
    "name": "Hamilton",
-   "value": 13130,
-   "prior": 13530,
-   "change_pct": -3.0
+   "value": 13145,
+   "prior": 13130,
+   "change_pct": 0.1
   },
   "19081": {
    "name": "Hancock",
-   "value": 11527,
-   "prior": 11824,
-   "change_pct": -2.5
+   "value": 11804,
+   "prior": 11527,
+   "change_pct": 2.4
   },
   "19083": {
    "name": "Hardin",
-   "value": 12619,
-   "prior": 13003,
-   "change_pct": -3.0
+   "value": 12633,
+   "prior": 12619,
+   "change_pct": 0.1
   },
   "19085": {
    "name": "Harrison",
-   "value": 10994,
-   "prior": 10750,
-   "change_pct": 2.3
+   "value": 11379,
+   "prior": 10994,
+   "change_pct": 3.5
   },
   "19087": {
    "name": "Henry",
-   "value": 10204,
-   "prior": 10071,
-   "change_pct": 1.3
+   "value": 10682,
+   "prior": 10204,
+   "change_pct": 4.7
   },
   "19089": {
    "name": "Howard",
-   "value": 11214,
-   "prior": 10913,
-   "change_pct": 2.8
+   "value": 11599,
+   "prior": 11214,
+   "change_pct": 3.4
   },
   "19091": {
    "name": "Humboldt",
-   "value": 12719,
-   "prior": 13220,
-   "change_pct": -3.8
+   "value": 12829,
+   "prior": 12719,
+   "change_pct": 0.9
   },
   "19093": {
    "name": "Ida",
-   "value": 13117,
-   "prior": 12794,
-   "change_pct": 2.5
+   "value": 13696,
+   "prior": 13117,
+   "change_pct": 4.4
   },
   "19095": {
    "name": "Iowa",
-   "value": 11454,
-   "prior": 11339,
-   "change_pct": 1.0
+   "value": 11757,
+   "prior": 11454,
+   "change_pct": 2.6
   },
   "19097": {
    "name": "Jackson",
-   "value": 11575,
-   "prior": 11169,
-   "change_pct": 3.6
+   "value": 11839,
+   "prior": 11575,
+   "change_pct": 2.3
   },
   "19099": {
    "name": "Jasper",
-   "value": 11784,
-   "prior": 11643,
-   "change_pct": 1.2
+   "value": 12177,
+   "prior": 11784,
+   "change_pct": 3.3
   },
   "19101": {
    "name": "Jefferson",
-   "value": 8839,
-   "prior": 8721,
-   "change_pct": 1.4
+   "value": 9252,
+   "prior": 8839,
+   "change_pct": 4.7
   },
   "19103": {
    "name": "Johnson",
-   "value": 13476,
-   "prior": 13112,
-   "change_pct": 2.8
+   "value": 13986,
+   "prior": 13476,
+   "change_pct": 3.8
   },
   "19105": {
    "name": "Jones",
-   "value": 12380,
-   "prior": 12015,
-   "change_pct": 3.0
+   "value": 12659,
+   "prior": 12380,
+   "change_pct": 2.3
   },
   "19107": {
    "name": "Keokuk",
-   "value": 9828,
-   "prior": 9543,
-   "change_pct": 3.0
+   "value": 10273,
+   "prior": 9828,
+   "change_pct": 4.5
   },
   "19109": {
    "name": "Kossuth",
-   "value": 12414,
-   "prior": 12966,
-   "change_pct": -4.3
+   "value": 12635,
+   "prior": 12414,
+   "change_pct": 1.8
   },
   "19111": {
    "name": "Lee",
-   "value": 10222,
-   "prior": 10271,
-   "change_pct": -0.5
+   "value": 10718,
+   "prior": 10222,
+   "change_pct": 4.9
   },
   "19113": {
    "name": "Linn",
-   "value": 13513,
-   "prior": 13262,
-   "change_pct": 1.9
+   "value": 13811,
+   "prior": 13513,
+   "change_pct": 2.2
   },
   "19115": {
    "name": "Louisa",
-   "value": 11632,
-   "prior": 11319,
-   "change_pct": 2.8
+   "value": 12066,
+   "prior": 11632,
+   "change_pct": 3.7
   },
   "19117": {
    "name": "Lucas",
-   "value": 6843,
-   "prior": 7007,
-   "change_pct": -2.3
+   "value": 7187,
+   "prior": 6843,
+   "change_pct": 5.0
   },
   "19119": {
    "name": "Lyon",
-   "value": 15764,
-   "prior": 15427,
-   "change_pct": 2.2
+   "value": 16626,
+   "prior": 15764,
+   "change_pct": 5.5
   },
   "19121": {
    "name": "Madison",
-   "value": 9770,
-   "prior": 9759,
-   "change_pct": 0.1
+   "value": 10051,
+   "prior": 9770,
+   "change_pct": 2.9
   },
   "19123": {
    "name": "Mahaska",
-   "value": 10209,
-   "prior": 10072,
-   "change_pct": 1.4
+   "value": 10687,
+   "prior": 10209,
+   "change_pct": 4.7
   },
   "19125": {
    "name": "Marion",
-   "value": 10379,
-   "prior": 10428,
-   "change_pct": -0.5
+   "value": 10882,
+   "prior": 10379,
+   "change_pct": 4.8
   },
   "19127": {
    "name": "Marshall",
-   "value": 11857,
-   "prior": 11919,
-   "change_pct": -0.5
+   "value": 11991,
+   "prior": 11857,
+   "change_pct": 1.1
   },
   "19129": {
    "name": "Mills",
-   "value": 10775,
-   "prior": 10623,
-   "change_pct": 1.4
+   "value": 11092,
+   "prior": 10775,
+   "change_pct": 2.9
   },
   "19131": {
    "name": "Mitchell",
-   "value": 12418,
-   "prior": 12187,
-   "change_pct": 1.9
+   "value": 12920,
+   "prior": 12418,
+   "change_pct": 4.0
   },
   "19133": {
    "name": "Monona",
-   "value": 10563,
-   "prior": 10283,
-   "change_pct": 2.7
+   "value": 10966,
+   "prior": 10563,
+   "change_pct": 3.8
   },
   "19135": {
    "name": "Monroe",
-   "value": 8023,
-   "prior": 8044,
-   "change_pct": -0.3
+   "value": 8411,
+   "prior": 8023,
+   "change_pct": 4.8
   },
   "19137": {
    "name": "Montgomery",
-   "value": 9221,
-   "prior": 9090,
-   "change_pct": 1.4
+   "value": 9493,
+   "prior": 9221,
+   "change_pct": 2.9
   },
   "19139": {
    "name": "Muscatine",
-   "value": 12125,
-   "prior": 11823,
-   "change_pct": 2.6
+   "value": 12488,
+   "prior": 12125,
+   "change_pct": 3.0
   },
   "19141": {
    "name": "O'Brien",
-   "value": 16269,
-   "prior": 15921,
-   "change_pct": 2.2
+   "value": 17160,
+   "prior": 16269,
+   "change_pct": 5.5
   },
   "19143": {
    "name": "Osceola",
-   "value": 14483,
-   "prior": 14174,
-   "change_pct": 2.2
+   "value": 15276,
+   "prior": 14483,
+   "change_pct": 5.5
   },
   "19145": {
    "name": "Page",
-   "value": 8513,
-   "prior": 8393,
-   "change_pct": 1.4
+   "value": 8764,
+   "prior": 8513,
+   "change_pct": 2.9
   },
   "19147": {
    "name": "Palo Alto",
-   "value": 12504,
-   "prior": 12802,
-   "change_pct": -2.3
+   "value": 12871,
+   "prior": 12504,
+   "change_pct": 2.9
   },
   "19149": {
    "name": "Plymouth",
-   "value": 14582,
-   "prior": 14222,
-   "change_pct": 2.5
+   "value": 15225,
+   "prior": 14582,
+   "change_pct": 4.4
   },
   "19151": {
    "name": "Pocahontas",
-   "value": 12951,
-   "prior": 13367,
-   "change_pct": -3.1
+   "value": 13182,
+   "prior": 12951,
+   "change_pct": 1.8
   },
   "19153": {
    "name": "Polk",
-   "value": 12174,
-   "prior": 12347,
-   "change_pct": -1.4
+   "value": 12302,
+   "prior": 12174,
+   "change_pct": 1.1
   },
   "19155": {
    "name": "Pottawattamie",
-   "value": 11571,
-   "prior": 11360,
-   "change_pct": 1.9
+   "value": 11944,
+   "prior": 11571,
+   "change_pct": 3.2
   },
   "19157": {
    "name": "Poweshiek",
-   "value": 11642,
-   "prior": 11507,
-   "change_pct": 1.2
+   "value": 11968,
+   "prior": 11642,
+   "change_pct": 2.8
   },
   "19159": {
    "name": "Ringgold",
-   "value": 7373,
-   "prior": 7452,
-   "change_pct": -1.1
+   "value": 7691,
+   "prior": 7373,
+   "change_pct": 4.3
   },
   "19161": {
    "name": "Sac",
-   "value": 13743,
-   "prior": 13512,
-   "change_pct": 1.7
+   "value": 14350,
+   "prior": 13743,
+   "change_pct": 4.4
   },
   "19163": {
    "name": "Scott",
-   "value": 15192,
-   "prior": 14846,
-   "change_pct": 2.3
+   "value": 15531,
+   "prior": 15192,
+   "change_pct": 2.2
   },
   "19165": {
    "name": "Shelby",
-   "value": 11847,
-   "prior": 11579,
-   "change_pct": 2.3
+   "value": 12266,
+   "prior": 11847,
+   "change_pct": 3.5
   },
   "19167": {
    "name": "Sioux",
-   "value": 15983,
-   "prior": 15617,
-   "change_pct": 2.3
+   "value": 16780,
+   "prior": 15983,
+   "change_pct": 5.0
   },
   "19169": {
    "name": "Story",
-   "value": 13479,
-   "prior": 13770,
-   "change_pct": -2.1
+   "value": 13413,
+   "prior": 13479,
+   "change_pct": -0.5
   },
   "19171": {
    "name": "Tama",
-   "value": 11968,
-   "prior": 12042,
-   "change_pct": -0.6
+   "value": 12101,
+   "prior": 11968,
+   "change_pct": 1.1
   },
   "19173": {
    "name": "Taylor",
-   "value": 7555,
-   "prior": 7539,
-   "change_pct": 0.2
+   "value": 7827,
+   "prior": 7555,
+   "change_pct": 3.6
   },
   "19175": {
    "name": "Union",
-   "value": 8255,
-   "prior": 8343,
-   "change_pct": -1.1
+   "value": 8610,
+   "prior": 8255,
+   "change_pct": 4.3
   },
   "19177": {
    "name": "Van Buren",
-   "value": 8438,
-   "prior": 8471,
-   "change_pct": -0.4
+   "value": 8847,
+   "prior": 8438,
+   "change_pct": 4.8
   },
   "19179": {
    "name": "Wapello",
-   "value": 8410,
-   "prior": 8292,
-   "change_pct": 1.4
+   "value": 8803,
+   "prior": 8410,
+   "change_pct": 4.7
   },
   "19181": {
    "name": "Warren",
-   "value": 10578,
-   "prior": 10768,
-   "change_pct": -1.8
+   "value": 10959,
+   "prior": 10578,
+   "change_pct": 3.6
   },
   "19183": {
    "name": "Washington",
-   "value": 12594,
-   "prior": 12229,
-   "change_pct": 3.0
+   "value": 13164,
+   "prior": 12594,
+   "change_pct": 4.5
   },
   "19185": {
    "name": "Wayne",
-   "value": 7227,
-   "prior": 7401,
-   "change_pct": -2.4
+   "value": 7591,
+   "prior": 7227,
+   "change_pct": 5.0
   },
   "19187": {
    "name": "Webster",
-   "value": 12694,
-   "prior": 13086,
-   "change_pct": -3.0
+   "value": 12713,
+   "prior": 12694,
+   "change_pct": 0.1
   },
   "19189": {
    "name": "Winnebago",
-   "value": 11217,
-   "prior": 11504,
-   "change_pct": -2.5
+   "value": 11487,
+   "prior": 11217,
+   "change_pct": 2.4
   },
   "19191": {
    "name": "Winneshiek",
-   "value": 11608,
-   "prior": 11208,
-   "change_pct": 3.6
+   "value": 11941,
+   "prior": 11608,
+   "change_pct": 2.9
   },
   "19193": {
    "name": "Woodbury",
-   "value": 11277,
-   "prior": 10979,
-   "change_pct": 2.7
+   "value": 11711,
+   "prior": 11277,
+   "change_pct": 3.8
   },
   "19195": {
    "name": "Worth",
-   "value": 11265,
-   "prior": 11304,
-   "change_pct": -0.3
+   "value": 11629,
+   "prior": 11265,
+   "change_pct": 3.2
   },
   "19197": {
    "name": "Wright",
+   "value": 12819,
+   "prior": 12712,
+   "change_pct": 0.8
+  }
+ },
+ "state_prior": 11549,
+ "state_change_pct": 3.1,
+ "districts": {
+  "Northwest": {
+   "value": 15087,
+   "prior": 14522,
+   "change_pct": 3.89
+  },
+  "North Central": {
+   "value": 12304,
+   "prior": 11870,
+   "change_pct": 3.65
+  },
+  "Northeast": {
    "value": 12712,
-   "prior": 13209,
-   "change_pct": -3.8
+   "prior": 12365,
+   "change_pct": 2.8
+  },
+  "West Central": {
+   "value": 12237,
+   "prior": 11806,
+   "change_pct": 3.65
+  },
+  "Central": {
+   "value": 12573,
+   "prior": 12537,
+   "change_pct": 0.29
+  },
+  "East Central": {
+   "value": 12966,
+   "prior": 12772,
+   "change_pct": 1.52
+  },
+  "Southwest": {
+   "value": 9668,
+   "prior": 9460,
+   "change_pct": 2.2
+  },
+  "South Central": {
+   "value": 8032,
+   "prior": 7623,
+   "change_pct": 5.37
+  },
+  "Southeast": {
+   "value": 10936,
+   "prior": 10337,
+   "change_pct": 5.79
   }
  }
 }

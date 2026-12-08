@@ -882,6 +882,8 @@
   var OLD_ST = { ala: 'al', ariz: 'az', ark: 'ar', calif: 'ca', cal: 'ca', colo: 'co', conn: 'ct', del: 'de', fla: 'fl', ill: 'il', ind: 'in',
     kan: 'ks', kans: 'ks', mass: 'ma', mich: 'mi', minn: 'mn', miss: 'ms', mont: 'mt', neb: 'ne', nebr: 'ne', nev: 'nv', okla: 'ok', ore: 'or',
     oreg: 'or', penn: 'pa', tenn: 'tn', tex: 'tx', wash: 'wa', wis: 'wi', wisc: 'wi', wyo: 'wy', sdak: 'sd', ndak: 'nd', wva: 'wv' };
+  // the old abbreviations read as a state with no period: never a word a town ends in ("Port Penn", "Mount Ida", "Lake Mont" stay towns)
+  var OLD_BARE = { wis: 1, wisc: 1, minn: 1, mich: 1, nebr: 1, kans: 1, okla: 1, tenn: 1, calif: 1, colo: 1, conn: 1, ariz: 1, oreg: 1, wyo: 1, sdak: 1, ndak: 1 };
   function stKey(x) {
     var raw = String(x || '').trim().toLowerCase(), k = raw.replace(/[.\s]/g, '');
     if (!k) return '';
@@ -906,8 +908,53 @@
       for (var k in STATE) if (STATE[k] === tail) return { town: head, st: k };
       // "Lennox S.D.", "Lennox S. Dak." (2026-11-09): only with a period, so a town's own last word is never read as a state
       if (n <= 2 && /\./.test(w.slice(w.length - n).join(' ')) && stKey(tail + '.')) return { town: head, st: stKey(tail + '.') };
+      // "Rice Lake Wis", "Grand Marais Minn" (Dec 8, 2026): the old abbreviations no town ends in, also without the period
+      if (n === 1 && OLD_BARE[tail]) return { town: head, st: OLD_ST[tail] };
     }
     return null;
+  }
+  /* THE PLACE AS IT PRINTS (Dec 8, 2026, order No. 2: "sand creek wi" printed "sand creek wi, Wisconsin" and
+     "near sand creek wi"). The one copy every reader of a typed place goes through: the town line on the art, the
+     station line's "near", the box, the link and the order (scripts/rp_place.py is its twin for the emails, held to
+     the same cases by test/rain-print-place-tidy.test.mjs). placeTidy(q, stationSt) -> {town, st, label}:
+     spaces collapsed; a state at the end (postal code, full name or the old abbreviation, with or without a comma or
+     a period, any case; "Wis" and "Minn" too) split off when it is a real state; a typed state wins, and the
+     station's state (stationSt, when the page knows it) stands in only when none was typed; the town in title case
+     with care (the buyer's own capitals kept, small words inside lower case, O'Neill, Sauk-Prairie, McFarland). label is
+     "Town, ST" (or the town alone with no state). A ZIP, a Canadian place or an empty box comes back as typed.
+     Never used on a farm name or a dedication: those are the buyer's own words. */
+  var SMALL_WORDS = { of: 1, the: 1, and: 1, du: 1, des: 1, aux: 1, au: 1, on: 1, upon: 1, in: 1, at: 1, by: 1 };
+  function townCase(s) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    var same = s === s.toLowerCase() || s === s.toUpperCase();
+    return s.split(' ').map(function (w, i) {
+      if (!w || /\d/.test(w) || (!same && w !== w.toLowerCase())) return w;   // the buyer's own capitals stand
+      var lw = w.toLowerCase();
+      if (i > 0 && SMALL_WORDS[lw]) return lw;
+      return lw.split('-').map(function (x) {
+        return x.replace(/^([a-z])(['\u2019])([a-z])/, function (m, a, q, b) { return a.toUpperCase() + q + b.toUpperCase(); })
+          .replace(/^[a-z]/, function (c) { return c.toUpperCase(); })
+          .replace(/^Mc([a-z])/, function (m, c) { return 'Mc' + c.toUpperCase(); });   // McFarland, McCook; Mac is left alone (Macon, Mackinaw)
+      }).join('-');
+    }).join(' ');
+  }
+  function placeTidy(q, stationSt) {
+    var s = String(q == null ? '' : q).replace(/\s+/g, ' ').trim();
+    if (!s || /^\d{5}(-\d{4})?$/.test(s)) return { town: s, st: '', label: s };
+    if (isCanada(s)) return { town: parts0(s), st: '', label: s };
+    var want = String(stationSt || '').trim().toLowerCase();
+    if (!STATE[want]) want = '';
+    var parts = s.split(','), town = parts[0].trim(), rest = parts.slice(1).map(function (x) { return x.trim(); }).filter(Boolean), st = '';
+    if (rest.length === 1 && stKey(rest[0])) { st = stKey(rest[0]); rest = []; }
+    else if (!rest.length) {
+      var t = trailingState(town);
+      if (t && t.town.trim()) { town = t.town.trim(); st = t.st; }
+    }
+    if (rest.length) { var tc = townCase(town); return { town: tc, st: want, label: [tc].concat(rest).join(', ') }; }
+    // a real state typed wins for the town and the heading ("hudson wi" near a Minnesota gauge is Hudson, WI);
+    // the station's state is used only when none was typed (Dec 8 checker)
+    town = townCase(town); st = st || want;
+    return { town: town, st: st, label: town + (st ? ', ' + st.toUpperCase() : '') };
   }
   function geoPick(q, results) {
     var g = geocodeQuery(q), list = (results || []).filter(function (x) { return x && typeof x.latitude === 'number' && typeof x.longitude === 'number' && x.name; });
@@ -1813,9 +1860,11 @@
       var days = picked.days, preview = mode === 'gift' || (lastYearOpen(s.year) && days.length < (isLeap(s.year) ? 366 : 365));
       if (picked.d.missing > MISS_BLOCK) throw new Error('The station has ' + picked.d.missing + ' unrecorded days so far.');
       if (preview && days.length < GIFT_MIN_DAYS) throw new Error(days.length ? 'Only ' + days.length + ' days of ' + s.year + ' are in so far.' : 'No days of ' + s.year + ' are in yet.');
-      var town = g || { name: parts0(s.place), admin1: '', approx: true };
+      // a town not placed: the typed words tidied, and a typed state over the station's (placeTidy; "hudson wi" by a Minnesota gauge is Hudson, Wisconsin)
+      var tidyP = g ? null : placeTidy(s.place, chosen.state || picked.meta.state || '');
+      var town = g || { name: tidyP.town, admin1: '', approx: true };
       var caD = !!(CA() && CA().isSid(chosen.sid));
-      var stateAbbr = caD ? String((g && g.prov) || picked.meta.state || chosen.state || '').toUpperCase() : abbrFor(String(town.admin1 || '').toLowerCase()) || picked.meta.state || chosen.state || '';
+      var stateAbbr = caD ? String((g && g.prov) || picked.meta.state || chosen.state || '').toUpperCase() : (tidyP && tidyP.st ? tidyP.st.toUpperCase() : '') || abbrFor(String(town.admin1 || '').toLowerCase()) || picked.meta.state || chosen.state || '';
       var km = g ? haversine(g.latitude, g.longitude, chosen.ll[1], chosen.ll[0]) : 0;
       var meta = { approx: !g, name: picked.meta.name || chosen.name, state: picked.meta.state || chosen.state || '', stateAbbr: stateAbbr,
         year: s.year, km: km, city: town.name, sid: chosen.sid };
@@ -1980,7 +2029,7 @@
     chicagoToday: chicagoToday, yearMode: yearMode, lastRecorded: lastRecorded, cutoffNote: cutoffNote, xmasTap: xmasTap, GIFT_PREFIX: GIFT_PREFIX,
     bizCutoffNote: bizCutoffNote, bizChristmasLine: bizChristmasLine, bizTownCheck: bizTownCheck, uspsHolidays: uspsHolidays, holidaysFor: holidaysFor, christmasCutoff: christmasCutoff, arriveBy: arriveBy, arriveText: arriveText, addBizDays: addBizDays, shortDate: shortDate, bizRows: bizRows, bizRowFor: bizRowFor, bizRange: bizRange, bizQuote: bizQuote, bizQuoteMax: function (j) { return bizQuoteMax(j, bizTiers(j && j.business_tiers)); }, BIZ_MIN: BIZ_MIN, BIZ_MAX: BIZ_MAX,
     printable: printable, hasUnprintable: hasUnprintable, dateProblems: dateProblems, dayProblem: dayProblem, LABEL_PRESETS: LABEL_PRESETS, checkoutRef: checkoutRef, hashRef: hashRef, orderRecord: orderRecord, frameColor: frameColor, frameOf: frameOf, shortRefOf: shortRefOf, cutLabels: cutLabels, linkProblem: linkProblem, sidPlain: sidPlain, stationName: stationName, stationParts: stationParts, stationLabel: stationLabel, milesText: milesText, geoPick: geoPick, geocodeQuery: geocodeQuery, shorterPlaces: shorterPlaces, placeLabel: placeLabel,
-    parsePcpn: parsePcpn, snowTraceRaw: snowTraceRaw, derive: derive, previewArt: previewArt, paidText: paidText, paidFromUrl: paidFromUrl, dayWords: dayWords, markersOn: markersOn, placeLongOf: placeLongOf, cmpNoteFor: cmpNoteFor, closeOpenS: closeOpenS, notTwice: notTwice, thinWords: thinWords, againWords: againWords, priceDateFor: priceDateFor, ldPriceDates: ldPriceDates, suggestWords: suggestWords, stKey: stKey, pngWithDpi: pngWithDpi, jpegWithDpi: jpegWithDpi, showDry: showDry, DRY_MIN: DRY_MIN, stuckRun: stuckRun, STUCK_DAYS: STUCK_DAYS, STUCK_USUAL: STUCK_USUAL, stationNormal: stationNormal, stationExtremes: stationExtremes, pickStation: pickStation, placeShown: placeShown, missRank: missRank, snowStateOf: snowStateOf, snowCount: snowCount, snowCountry: snowCountry, snowLimitKm: snowLimitKm, pickWhy: pickWhy, snowWord: snowWord, SNOW_SLACK_MI: SNOW_SLACK_MI, overlayDaily: overlayDaily, stairPath: stairPath, riserSpan: riserSpan, locOf: locOf, isCanada: isCanada, orderPrices: orderPrices, daily: daily, stations: stations, geoFind: geoFind,
+    parsePcpn: parsePcpn, snowTraceRaw: snowTraceRaw, derive: derive, previewArt: previewArt, paidText: paidText, paidFromUrl: paidFromUrl, dayWords: dayWords, markersOn: markersOn, placeLongOf: placeLongOf, cmpNoteFor: cmpNoteFor, closeOpenS: closeOpenS, notTwice: notTwice, thinWords: thinWords, againWords: againWords, priceDateFor: priceDateFor, ldPriceDates: ldPriceDates, suggestWords: suggestWords, stKey: stKey, pngWithDpi: pngWithDpi, jpegWithDpi: jpegWithDpi, showDry: showDry, DRY_MIN: DRY_MIN, stuckRun: stuckRun, STUCK_DAYS: STUCK_DAYS, STUCK_USUAL: STUCK_USUAL, stationNormal: stationNormal, stationExtremes: stationExtremes, pickStation: pickStation, placeShown: placeShown, placeTidy: placeTidy, townCase: townCase, missRank: missRank, snowStateOf: snowStateOf, snowCount: snowCount, snowCountry: snowCountry, snowLimitKm: snowLimitKm, pickWhy: pickWhy, snowWord: snowWord, SNOW_SLACK_MI: SNOW_SLACK_MI, overlayDaily: overlayDaily, stairPath: stairPath, riserSpan: riserSpan, locOf: locOf, isCanada: isCanada, orderPrices: orderPrices, daily: daily, stations: stations, geoFind: geoFind,
     cropInput: cropInput, orderCrop: orderCrop, tempInput: tempInput, histInput: histInput, withoutTemp: withoutTemp, tempStationOk: tempStationOk, tempWords: tempWords, TEMP_KINDS: TEMP_KINDS, HIST_MIN: HIST_MIN, TEMP_GAP_OK: TEMP_GAP_OK, OPT_FLAGS: OPT_FLAGS };
   root.RainPrint = api;
   if (!root.document || !root.document.getElementById('rp-form')) return;
@@ -3634,7 +3683,7 @@
   })();
   function llTown(ll) {
     var q = geocodeQuery(ST.place), full = STATE[q.st];
-    return { name: parts0(ST.place), admin1: full ? toTitle(full) : '', latitude: ll.lat, longitude: ll.lon, approx: true };
+    return { name: placeTidy(ST.place).town, admin1: full ? toTitle(full) : '', latitude: ll.lat, longitude: ll.lon, approx: true };
   }
   var PICKED = null;   // {q, hit}: the town the reader chose from a "which one?" list
   function geocode(q) { return PICKED && PICKED.q === q ? Promise.resolve(PICKED.hit) : geoFind(q); }
@@ -3768,7 +3817,9 @@
       // "Ames IA" with no comma: the box and the order say "Ames, IA" once the town is found
       // "chetek, wi": the same town in other capitals is said the way the town is spelled (2026-10-21)
       if (geocodeQuery(ST.place).zip || (ST.place.indexOf(',') < 0 && !g.approx && geocodeQuery(ST.place).st) ||
-        (!g.approx && ST.place !== placeLabel(g) && ST.place.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').trim().toLowerCase() === placeLabel(g).toLowerCase())) { ST.place = cleanText(placeLabel(g), LIMITS.place); $('rp-place').value = ST.place; }
+        (!g.approx && ST.place !== placeLabel(g) && ST.place.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').trim().toLowerCase() === placeLabel(g).toLowerCase()) ||
+        // "sand creek, wisconsin", "Sand Creek Wis.": the same town and state in other words (placeTidy, Dec 8 2026)
+        (!g.approx && ST.place !== placeLabel(g) && placeTidy(ST.place).st && placeTidy(ST.place).label.toLowerCase() === placeLabel(g).toLowerCase())) { ST.place = cleanText(placeLabel(g), LIMITS.place); $('rp-place').value = ST.place; }
       var gCa = g.country_code === 'CA' || isCanada(ST.station);
       setStatus(gCa ? L('Looking for weather stations near ', 'Recherche des stations météo près de ') + g.name + '…' : 'Looking for NOAA stations near ' + g.name + (g.admin1 ? ', ' + g.admin1 : '') + '…');
       // a county link searches around its own station, so that station is in the list
@@ -3868,9 +3919,21 @@
       sel.value = chosen.sid;
       var caM = !!(chosen.ca || (CA() && CA().isSid(chosen.sid)));
       var stateAbbr = caM ? String(g.prov || picked.meta.state || '').toUpperCase() : abbrFor((g.admin1 || '').toLowerCase()) || picked.meta.state || '';
-      META = { approx: !!g.approx, name: picked.meta.name || chosen.name, state: picked.meta.state || chosen.state || '', stateAbbr: stateAbbr, year: ST.year, km: chosen.km, place: g.name + ', ' + (stateAbbr || g.admin1), city: g.name, sid: chosen.sid, why: autoPick ? why : null, lat: g.latitude, lon: g.longitude, county: caM || g.approx ? '' : String(g.admin2 || '') };
+      // a town the lookup didn't place (llTown): the typed words tidied, and the station's state over a typed one that disagrees (placeTidy)
+      var city = g.name, tidy = g.approx && !caM ? placeTidy(ST.place, picked.meta.state || chosen.state || '') : null;
+      if (tidy) { city = tidy.town; if (tidy.st) stateAbbr = tidy.st.toUpperCase(); }
+      META = { approx: !!g.approx, name: picked.meta.name || chosen.name, state: picked.meta.state || chosen.state || '', stateAbbr: stateAbbr, year: ST.year, km: chosen.km, place: city + ', ' + (stateAbbr || g.admin1), city: city, sid: chosen.sid, why: autoPick ? why : null, lat: g.latitude, lon: g.longitude, county: caM || g.approx ? '' : String(g.admin2 || '') };
       // a Canadian print: its province, its source (ECCC or CoCoRaHS) and a postal lookup for the credits; the toggles show
       if (caM) { META.ca = true; META.prov = stateAbbr.toLowerCase(); META.src = picked.meta.src || chosen.src || ''; META.postal = g.postal || ''; }
+      // and the box, the link and the order say it the same way before anything is paid ("sand creek wi" -> "Sand Creek, WI"),
+      // only where the lookup reads it the same (no state added, none that disagrees); a locked gift card's design stays as made
+      if (tidy && !(GIFT && GIFT.lock)) {
+        var t0 = placeTidy(ST.place), was = ST.place;
+        if (t0.label && t0.label !== was && (!t0.st || t0.st.toUpperCase() === stateAbbr)) {
+          ST.place = cleanText(t0.label, LIMITS.place); $('rp-place').value = ST.place;
+          if (LINK_LL && LINK_LL.place === was) LINK_LL.place = ST.place;
+        }
+      }
       syncCa();
       if (picked.d.missing > MISS_BLOCK) {
         DATA = null;
