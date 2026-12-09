@@ -60,6 +60,7 @@ dairy.yml	23 16 15-27 * *
 dairy.yml	37 15 1-9 * *
 dairy.yml	37 15 28-31 * *
 dairy.yml	37 21 1-9 * *
+disaster-designations.yml	47 10 * * 3
 drought-county-week.yml	37 14 * * 5
 drought-county-week.yml	52 13 * * 4
 elevator-watch.yml	46 * * * *
