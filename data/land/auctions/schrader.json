@@ -1,15 +1,15 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-09",
  "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
  "credit_url": "https://www.schraderauction.com/auctions/recent_auctions",
  "last_run": {
-  "captured": "2026-12-07",
+  "captured": "2026-12-09",
   "dropped_future_date": 0,
   "dropped_no_county": 0,
   "dropped_not_farmland": 0,
-  "kept": 5,
+  "kept": 4,
   "no_result": 0,
-  "pages": 5
+  "pages": 4
  },
  "records": [
   {
