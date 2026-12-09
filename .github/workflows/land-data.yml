@@ -60,7 +60,6 @@ jobs:
           python3 scripts/cron_gate.py tick --workflow land-data.yml --max-lag 360
           --cron "23 9 3 * *"
           --cron "23 9 * * 3"
-      # The 3rd is the full monthly read; the Wednesday tick reads the weekly states only (Dec 9, 2026)
       - id: m
         run: echo "mode=$([ "$(date -u +%d)" = 03 ] && echo full || echo weekly)" >> "$GITHUB_OUTPUT"
 

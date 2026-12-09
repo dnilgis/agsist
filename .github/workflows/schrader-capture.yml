@@ -267,7 +267,7 @@ jobs:
       - name: Pull the saved pages from the raw branch
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: bash scripts/pull_raw.sh land/wieman land/younger land/horning land/martins
+        run: bash scripts/pull_raw.sh land/wieman land/younger land/horning land/martins land/hertz
       # Each firm is read on its own: a firm that fails is named in the job summary and fails this step,
       # and the other firms' files are still uploaded and merged by firms-commit.
       - name: Read the results into facts-only files
