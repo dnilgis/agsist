@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"CT","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[792.1,178.2,"09005","Wind Colebrook South",2,5.7,2015,143],[798.3,189.5,"09009","Phoenix Press",1,0.1,2010,null]]}
