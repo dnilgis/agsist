@@ -3317,6 +3317,14 @@
     "basis:NE|FIRST RATE TRADE LLC|WAHOO"
    ]
   },
+  "eqm5hsdsv9": {
+   "into": "ekbtchmwwn",
+   "on": "2026-12-09",
+   "rule": "phone",
+   "keys": [
+    "basis:NE|FRONTIER COOPERATIVE|BLAIR"
+   ]
+  },
   "eqtqygw11g": {
    "into": "em1catmqyb",
    "on": "2026-10-27",
@@ -5298,6 +5306,12 @@
    "retire": "eyd8hz2wqy",
    "into": "eh44f0z79z",
    "why": "folded into eh44f0z79z by the bids repo (mergedFrom, rule phone)"
+  },
+  {
+   "on": "2026-12-09",
+   "retire": "eqm5hsdsv9",
+   "into": "ekbtchmwwn",
+   "why": "folded into ekbtchmwwn by the bids repo (mergedFrom, rule phone)"
   }
  ],
  "keys": {
@@ -8250,7 +8264,7 @@
   "basis:NE|FRONTIER COOPERATIVE|BELGRADE": "ef6x80aqtd",
   "basis:NE|FRONTIER COOPERATIVE|BELLWOOD": "e7ns30tmbb",
   "basis:NE|FRONTIER COOPERATIVE|BENNET": "extm67s02p",
-  "basis:NE|FRONTIER COOPERATIVE|BLAIR": "eqm5hsdsv9",
+  "basis:NE|FRONTIER COOPERATIVE|BLAIR": "ekbtchmwwn",
   "basis:NE|FRONTIER COOPERATIVE|BRAINARD": "etzjzzyvw0",
   "basis:NE|FRONTIER COOPERATIVE|BRUNO": "e17tt322wv",
   "basis:NE|FRONTIER COOPERATIVE|BURR": "ea3qs181pb",
