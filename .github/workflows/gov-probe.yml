@@ -33,6 +33,12 @@ jobs:
             rm -f body.out err.out
             sleep 2
           }
+          for h in quickstats.nass.usda.gov nid.sec.usace.army.mil registry.faa.gov publicdashboards.dl.usda.gov datcp.wi.gov www.nass.usda.gov data.datcp.wi.gov; do
+            echo "=================== robots $h"; curl -sS -L -A "AGSIST/1.0" --max-time 30 -w "\nHTTP %{http_code}\n" "https://$h/robots.txt" | head -c 1500; echo
+          done
+          for u in https://datcp.wi.gov/Pages/Programs_Services/DairyFarms.aspx https://datcp.wi.gov/Pages/Programs_Services/DairyFarmLicensing.aspx https://datcp.wi.gov/Pages/Programs_Services/FoodLicensing.aspx https://datcp.wi.gov/Pages/Growing_WI/DairyFarms.aspx https://datcp.wi.gov/Pages/Search.aspx?k=dairy%20herds; do
+            echo "=================== links $u"; curl -sS -L -A "AGSIST/1.0" --max-time 30 -w "\nHTTP %{http_code}\n" "$u" | grep -oiE 'href="[^"]*(herd|dairy|licens)[^"]*"|HTTP [0-9]+' | sort -u | head -40
+          done
           for id in tb7q-kn5i cvu8-kpyk deqi-uken sruw-w49i; do
             probe "https://agtransport.usda.gov/resource/$id.json?\$limit=3"
           done
