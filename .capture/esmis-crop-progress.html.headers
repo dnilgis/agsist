@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Date: Wed, 09 Dec 2026 20:26:03 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 10621
+Connection: keep-alive
+Server: Apache
+Cache-Control: max-age=3600, public
+X-Drupal-Dynamic-Cache: UNCACHEABLE (poor cacheability)
+Content-language: en
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Expires: Sun, 19 Nov 1978 05:00:00 GMT
+Vary: Cookie,Accept-Encoding
+X-Generator: Drupal 11 (https://www.drupal.org)
+X-Drupal-Cache: HIT
+X-Backend-Server: 2
+Last-Modified: Wed, 09 Dec 2026 20:05:01 GMT
+ETag: "1796846701-gzip"
+Content-Encoding: gzip
+Content-Security-Policy: default-src 'self'; child-src 'self' https://platform.twitter.com https://youtube.com; connect-src 'self' https://dap.digitalgov.gov https://*.google.com https://*.googletagmanager.com https://*.google-analytics.com https://orcid.org/userStatus.json https://search.usa.gov https://translate.googleapis.com https://usda.libanswers.com; font-src 'self' data: https://cdn.knightlab.com https://fonts.gstatic.com; frame-src 'self' https://*.twitter.com https://usda.libanswers.com https://player.vimeo.com https://*.youtube.com; img-src 'self' data: https://cdn.knightlab.com https://feed.informer.com https://fonts.gstatic.com https://*.googletagmanager.com https://*.google-analytics.com https://*.nal.usda.gov https://orcid.org https://info.orcid.org https://www.ssa.gov/accessibility/andi/ https://*.twitter.com https://*.usa.gov https://validator.swagger.io https://*.ytimg.com; script-src 'self' https://ajax.googleapis.com https://cdn.knightlab.com https://dap.digitalgov.gov https://feed.informer.com https://*.googletagmanager.com https://*.libanswers.com https://www.nal.usda.gov https://platform.twitter.com https://search.usa.gov https://www.youtube.com; script-src-elem 'self' 'unsafe-inline' https://ajax.googleapis.com https://cdn.knightlab.com https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/ https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/ https://dap.digitalgov.gov https://feed.informer.com https://*.libanswers.com https://www.nal.usda.gov https://search.usa.gov https://*.twitter.com https://unpkg.com/chart.js@4.4.0/ https://unpkg.com/chartjs-adapter-date-fns@3.0.0/ https://unpkg.com/chartjs-plugin-datalabels@2.0.0/ https://*.vimeo.com https://www.googletagmanager.com https://www.youtube.com https://www.ssa.gov/accessibility/andi/; style-src 'self' 'unsafe-inline' https://cdn.knightlab.com https://fonts.googleapis.com https://search.usa.gov; style-src-elem 'self' 'unsafe-inline' https://cdn.knightlab.com https://static-assets-us.libanswers.com https://search.usa.gov https://www.ssa.gov;
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+

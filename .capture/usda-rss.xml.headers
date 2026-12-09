@@ -1,0 +1,13 @@
+HTTP/2 403 
+server: AkamaiGHost
+mime-version: 1.0
+content-type: text/html
+content-length: 401
+expires: Wed, 09 Dec 2026 20:26:07 GMT
+date: Wed, 09 Dec 2026 20:26:07 GMT
+alt-svc: h3=":443"; ma=93600
+strict-transport-security: max-age=31536000 ; includeSubDomains ; preload
+content-security-policy: upgrade-insecure-requests;
+x-content-security-policy: upgrade-insecure-requests;
+akamai-grn: 0.bc89cc17.1796847967.9385c101
+
