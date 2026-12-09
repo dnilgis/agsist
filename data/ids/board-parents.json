@@ -3,23 +3,23 @@
  "generated": "2026-12-09",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 2082,
+  "live_boards": 2135,
   "with_parent": 131,
-  "with_dest": 108,
+  "with_dest": 122,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4,
    "chs-brand": 126
   },
   "dest_by_brand": {
-   "ADM": 26,
+   "ADM": 30,
    "AGP": 23,
-   "Big River": 4,
+   "Big River": 6,
    "Bunge": 4,
-   "CGB": 9,
-   "Cargill": 16,
+   "CGB": 11,
+   "Cargill": 21,
    "Green Plains": 3,
-   "Ingredion": 1,
+   "Ingredion": 2,
    "Marquis": 5,
    "POET": 9,
    "Valero": 3,
@@ -63,6 +63,11 @@
    "dest": "Viserion",
    "dv": "location"
   },
+  "cedarcountycoop-admcedarrapids": {
+   "elevId": "eere2v4shz",
+   "dest": "ADM",
+   "dv": "location"
+  },
   "cedarcountycoop-admclinton": {
    "elevId": "eym4ymyfs4",
    "dest": "ADM",
@@ -70,6 +75,11 @@
   },
   "cedarcountycoop-cargillcr": {
    "elevId": "eavzhpjmg7",
+   "dest": "Cargill",
+   "dv": "location"
+  },
+  "cedarcountycoop-cargillmusc": {
+   "elevId": "ecvqj0425e",
    "dest": "Cargill",
    "dv": "location"
   },
@@ -1153,6 +1163,16 @@
    "dest": "Viserion",
    "dv": "location"
   },
+  "rivervalleycoop-admburlington": {
+   "elevId": "et31eareze",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "rivervalleycoop-admcedarrapids": {
+   "elevId": "epd1ph8htd",
+   "dest": "ADM",
+   "dv": "location"
+  },
   "rivervalleycoop-admclinton": {
    "elevId": "e2z63q24mt",
    "dest": "ADM",
@@ -1168,14 +1188,64 @@
    "dest": "ADM",
    "dv": "location"
   },
+  "rivervalleycoop-admilriver": {
+   "elevId": "enc61ad6bx",
+   "dest": "ADM",
+   "dv": "location"
+  },
   "rivervalleycoop-bigriverdyersville": {
    "elevId": "ernfzav5bw",
    "dest": "Big River",
    "dv": "location"
   },
+  "rivervalleycoop-bigrivergalva": {
+   "elevId": "ep3az5b05p",
+   "dest": "Big River",
+   "dv": "location"
+  },
+  "rivervalleycoop-bigriverwburlington": {
+   "elevId": "evb0r87kxg",
+   "dest": "Big River",
+   "dv": "location"
+  },
+  "rivervalleycoop-cargillbettendorf": {
+   "elevId": "ekqdm2jx5e",
+   "dest": "Cargill",
+   "dv": "location"
+  },
+  "rivervalleycoop-cargillcedarrapids": {
+   "elevId": "ews2qyrgb4",
+   "dest": "Cargill",
+   "dv": "location"
+  },
+  "rivervalleycoop-cargilllaconspringvalley": {
+   "elevId": "e9bfmn7bkj",
+   "dest": "Cargill",
+   "dv": "location"
+  },
+  "rivervalleycoop-cargillmuscatine": {
+   "elevId": "ewh1y1sm7c",
+   "dest": "Cargill",
+   "dv": "location"
+  },
+  "rivervalleycoop-cgbalbany": {
+   "elevId": "es4cfex66h",
+   "dest": "CGB",
+   "dv": "location"
+  },
   "rivervalleycoop-cgbhennepin": {
    "elevId": "e8qwdx4r8v",
    "dest": "CGB",
+   "dv": "location"
+  },
+  "rivervalleycoop-cgbmeekerslanding": {
+   "elevId": "e42bydjb67",
+   "dest": "CGB",
+   "dv": "location"
+  },
+  "rivervalleycoop-ingredion": {
+   "elevId": "e3bw73te8m",
+   "dest": "Ingredion",
    "dv": "location"
   },
   "rivervalleycoop-marquisenergy": {
