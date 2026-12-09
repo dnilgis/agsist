@@ -923,7 +923,19 @@
       "quote": "The 2025 Iowa State University Land Value Survey reported a 0.7% increase in average farmland values, bringing the statewide average to $11,549 per acre.",
       "order": 82,
       "refresh": true,
-      "added": "2026-11-03"
+      "added": "2026-11-03",
+      "stop": "the 2026 Iowa State survey came out Dec 8, 2026; iowa-land-value-2026 carries it"
+    },
+    {
+      "id": "iowa-land-value-2026",
+      "category": "land and rent",
+      "fact": "Iowa State's 2026 survey put average Iowa farmland at $11,912 an acre, up 3.1%.",
+      "source": "Iowa State University, 2026 Iowa State University Land Value Survey news release",
+      "url": "https://farmland.card.iastate.edu/files/inline-files/iowa_land_value_survey_news_release_2026.pdf",
+      "checked": "2026-12-08",
+      "quote": "The annual Iowa State University Land Value Survey found that average farmland values increased 3.1%, or $362, to $11,912 per acre.",
+      "refresh": true,
+      "added": "2026-12-09"
     },
     {
       "id": "wisc-colostrum-80-lb-calf",
