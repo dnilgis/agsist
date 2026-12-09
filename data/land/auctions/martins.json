@@ -1,14 +1,14 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-11-08",
  "credit": "Results reported by Martin's Auction Service",
  "credit_url": "https://martinsauctionservice.com/product-category/auction-results-highlights/",
  "last_run": {
-  "acres_unclear": 4,
-  "captured": "2026-12-09",
+  "acres_unclear": 17,
+  "captured": "2026-11-08",
   "kept": 2,
   "not_farmland": 6,
-  "pages": 2,
-  "records_seen": 13,
+  "pages": 4,
+  "records_seen": 26,
   "withheld_no_county_named": 1
  },
  "records": [
