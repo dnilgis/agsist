@@ -174,3 +174,5 @@ html.an-linked .an:not(.ready):not(.failed) .an-wait,html.an-maplinked .an:not(.
 .an-vd{margin:.4rem 0 .8rem;font-size:.85rem;color:var(--text-dim)}.an-vd summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
 .an-built b{color:var(--text);font-weight:600}
 .an-vint{list-style:none;margin:.3rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-family:var(--font-mono);font-size:.74rem}
+/* Dec 9: a jump back to the map (a map card tapped under it, a link) clears the sticky top bar */
+.an-mapcol{scroll-margin-top:58px}
