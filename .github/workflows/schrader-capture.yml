@@ -269,6 +269,7 @@ jobs:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: bash scripts/pull_raw.sh land/wieman land/younger land/horning land/martins
       - name: Read the results into facts-only files
+        timeout-minutes: 6
         run: python3 scripts/read_land_firms.py --all --out-dir results/firms
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
@@ -280,7 +281,7 @@ jobs:
 
   firms-commit:
     needs: [gate, firms-read]
-    if: needs.gate.outputs.go == '1' && (!cancelled() && (needs.firms-read.result == 'success' || needs.firms-read.result == 'failure'))
+    if: needs.gate.outputs.go == '1' && (!cancelled() && (needs.firms-read.result == 'success' || needs.firms-read.result == 'failure' || needs.firms-read.result == 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
