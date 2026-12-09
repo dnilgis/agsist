@@ -658,6 +658,7 @@ jobs:
           echo "::warning::the chart of the day was not served by agsist.com in time; the email goes without it"
 
       - name: Send daily email
+        id: send
         if: ${{ github.event_name == 'schedule' || inputs.send_email == true }}
         env:
           DAILY_FORMAT: ${{ inputs.format || vars.DAILY_FORMAT || 'v2' }}
@@ -678,7 +679,43 @@ jobs:
           FROM_NAME:    ${{ secrets.FROM_NAME }}
           REPLY_TO:     ${{ secrets.REPLY_TO }}
           SEND_DAILY_CAP: ${{ vars.SEND_DAILY_CAP }}
+          # Dec 9 2026: the Daily's own pacing (scripts/send_pace.py reads these). One connection, about two emails a
+          # second: 0.1 s between emails, 1 s after every 50. The old 1.2 s gap and 4 s every 20 took 11 min for 374.
+          SEND_GAP: '0.1'
+          SEND_BATCH: '50'
+          SEND_BATCH_PAUSE: '1'
         run: python scripts/send_daily.py
+
+      - name: Send daily email, the rest of the list after a cut-off send
+        # Dec 9 2026: a send that stopped partway (a crash, a step error, a reconnect that failed) is finished from its
+        # sent log (scripts/sent_log.py): only readers the send never reached are mailed, never one who may have it.
+        if: ${{ !cancelled() && steps.send.outcome != 'skipped' && (github.event_name == 'schedule' || inputs.send_email == true) && inputs.test_to_sig != true }}
+        env:
+          DAILY_FORMAT: ${{ inputs.format || vars.DAILY_FORMAT || 'v2' }}
+          PRINT_OF_DAY: ${{ runner.temp }}/print-of-day.json
+          CHART_OF_DAY: ${{ runner.temp }}/chart-of-day.json
+          OWNER_TO:     ${{ secrets.SIG_TO }}
+          LOCAL_BIDS:   ${{ steps.localbid.outcome == 'success' && '1' || '0' }}
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          RECIPIENTS:   ${{ secrets.RECIPIENTS }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          SEND_DAILY_CAP: ${{ vars.SEND_DAILY_CAP }}
+          SEND_GAP: '0.1'
+          SEND_BATCH: '50'
+          SEND_BATCH_PAUSE: '1'
+        run: |
+          python3 scripts/sent_log.py pending "$(date +%F)" || exit 0
+          sleep 30   # a dropped or refused connection gets half a minute before the second try
+          python scripts/send_daily.py
 
       - name: Keep the sent copy
         if: ${{ !cancelled() && (github.event_name == 'schedule' || inputs.send_email == true) && inputs.test_to_sig != true }}
