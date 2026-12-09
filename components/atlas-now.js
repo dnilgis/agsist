@@ -234,6 +234,9 @@ function qcuts(a,doy){
       var g=Math.max((hi-lo)/50,Math.abs(x)*0.02)||1, c=doy?Math.round(x):nice(x,g);
       if(!cuts.length||c>cuts[cuts.length-1]) cuts.push(c); }
     if(cuts.length&&cuts[0]<=lo) cuts.shift();
+    // Dec 9 (atlas counts): most counties on one small count (bird flu: 59 of 70 at one flock) folds every cut
+    // onto it; the values still differ, so cut at the distinct values above the lowest, never "All the same"
+    if(!cuts.length&&hi>lo){ for(var j=1;j<a.length&&cuts.length<4;j++) if(a[j]>a[j-1]) cuts.push(a[j]); }
   }
   return cuts;
 }
