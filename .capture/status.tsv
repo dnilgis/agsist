@@ -1,9 +1,0 @@
-esmis-wasde.html	200	text/html; charset=utf-8	12631	2026-12-09T20:25:58Z	https://esmis.nal.usda.gov/publication/world-agricultural-supply-and-demand-estimates
-esmis-crop-production.html	200	text/html; charset=utf-8	12843	2026-12-09T20:26:01Z	https://esmis.nal.usda.gov/publication/crop-production
-esmis-crop-progress.html	200	text/html; charset=utf-8	10621	2026-12-09T20:26:03Z	https://esmis.nal.usda.gov/publication/crop-progress
-esmis-grain-stocks.html	200	text/html; charset=utf-8	10629	2026-12-09T20:26:05Z	https://esmis.nal.usda.gov/publication/grain-stocks
-usda-rss.xml	403	text/html	401	2026-12-09T20:26:07Z	https://www.usda.gov/rss/latest-releases.xml
-usda-press.html	403	text/html	412	2026-12-09T20:26:09Z	https://www.usda.gov/about-usda/news/press-releases
-fsa-news.html	000		0	2026-12-09T20:26:11Z	https://www.fsa.usda.gov/news-events/news
-congress-bills.json	200	application/json	3720	2026-12-09T20:26:13Z	https://api.congress.gov/v3/bill?format=json&limit=50&sort=updateDate+desc&api_key=DEMO_KEY
-fr-usda.json	200	application/json; charset=utf-8	3755	2026-12-09T20:26:15Z	https://www.federalregister.gov/api/v1/documents.json?per_page=40&order=newest&conditions%5Bagencies%5D%5B%5D=agriculture-department&fields%5B%5D=document_number&fields%5B%5D=title&fields%5B%5D=type&fields%5B%5D=publication_date&fields%5B%5D=html_url&fields%5B%5D=agencies
