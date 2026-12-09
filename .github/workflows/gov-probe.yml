@@ -54,7 +54,7 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           mode: ${{ vars.ENGINE_MODE }}
       - name: Capture the point sources
-        run: python3 scripts/capture_atlas_points.py --selftest && python3 scripts/capture_atlas_points.py
+        run: python3 scripts/capture_atlas_points.py --selftest && python3 scripts/capture_atlas_points.py --only fsis
       - name: Save to the raw branch
         if: ${{ !cancelled() }}
         env:
