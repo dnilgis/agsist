@@ -1,3 +1,18 @@
+window.AtlasDisaster={
+mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+day:function(s){var p=s.split('-');return this.mon[+p[1]-1]+' '+(+p[2])+', '+p[0];},
+words:function(a){return a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];},
+line:function(doc,fips,now){
+  var t=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
+  var l=(doc.counties||{})[fips]||[],best=null,bc=0;
+  for(var i=0;i<l.length;i++){var e=(doc.designations||{})[l[i][0]],c=+l[i][1];
+    if(!e||!e.type||!e.type.length||e.loan_deadline<t||(c!==1&&c!==2))continue;
+    if(!best||(c===1&&bc!==1)){best=e;bc=c;}}
+  if(!best)return '';
+  var due=' Emergency loan applications are due by '+this.day(best.loan_deadline)+'.';
+  return bc===1?'USDA designated this county a disaster area for '+this.words(best.type)+' on '+this.day(best.designated)+' (primary).'+due:
+    'A neighboring county was designated a disaster area by USDA for '+this.words(best.type)+' on '+this.day(best.designated)+', so this county is eligible too.'+due;}
+};
 (function(){
 var rb=document.getElementById('rc-open');
 if(rb)rb.addEventListener('click',function(){
@@ -21,6 +36,12 @@ var cs=document.getElementById('c-sale');
 if(cs&&rec.fips){var go=function(){var s=document.createElement('script');s.src='/components/atlas-listings.js?v=2';
   s.onload=function(){window.AtlasListings.county(cs,rec.fips);};document.head.appendChild(s);};
   if(document.readyState==='complete')setTimeout(go,0);else window.addEventListener('load',go);}
+var ph=document.getElementById('c-prog');
+if(ph&&rec.fips){var dg=function(){var x=new XMLHttpRequest();x.open('GET','/data/disaster/designations.json');
+  x.onload=function(){try{var t=window.AtlasDisaster.line(JSON.parse(x.responseText),rec.fips,new Date());if(!t)return;
+    var p=document.createElement('p');p.className='note';p.id='c-dis';p.textContent=t;ph.parentNode.insertBefore(p,ph.nextSibling);}catch(e){}};
+  x.send();};
+  if(document.readyState==='complete')setTimeout(dg,0);else window.addEventListener('load',dg);}
 try{gaEvent('atlas_county_page',{fips:rec.fips});}catch(e){}
 [].forEach.call(document.querySelectorAll('a[data-share]'),function(a){a.addEventListener('click',function(){
   if(a.getAttribute('data-share')==='text'){var m=document.querySelector('meta[property="og:image:alt"]'),c=document.querySelector('link[rel=canonical]');
