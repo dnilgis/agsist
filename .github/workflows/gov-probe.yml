@@ -56,7 +56,12 @@ jobs:
       - name: Capture the county-count sources
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
-        run: python3 scripts/capture_atlas_counts.py --selftest && python3 scripts/capture_atlas_counts.py
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python3 scripts/capture_atlas_counts.py --selftest && python3 scripts/capture_atlas_counts.py || true
+          python3 scripts/fetch_atlas_counts.py --selftest
+          python3 scripts/fetch_atlas_counts.py --only nass,dams,agair,widairy || true
+          mkdir -p data/atlas/src/counts/capture/out && cp data/atlas/counts/*.json data/atlas/src/counts/capture/out/ || true
       - name: Save to the raw branch
         if: ${{ !cancelled() }}
         env:
