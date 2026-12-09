@@ -282,7 +282,7 @@ jobs:
 
   firms-commit:
     needs: [gate, firms-read]
-    if: needs.gate.outputs.go == '1' && !cancelled() && (needs.firms-read.result == 'success' || needs.firms-read.result == 'failure')
+    if: needs.gate.outputs.go == '1' && (!cancelled() && (needs.firms-read.result == 'success' || needs.firms-read.result == 'failure'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
