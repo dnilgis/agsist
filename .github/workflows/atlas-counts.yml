@@ -1,8 +1,6 @@
 name: Atlas counts
 
-# Weekly Farmland Atlas county counts (scripts/fetch_atlas_counts.py): bird flu flocks (USDA APHIS), Wisconsin dairy
-# herds (state license list via USDA NASS), farm spray drones and ag airplanes (FAA aircraft registry); and monthly,
-# when due, census livestock (USDA NASS) and dams (USACE). Each source keeps its last good file when it does not answer.
+# Weekly Farmland Atlas county counts.
 
 on:
   workflow_dispatch:
@@ -73,7 +71,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install poppler (pdftotext)
-        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+        timeout-minutes: 5
+        uses: ./.github/actions/pdftotext
       - name: Selftest
         run: python scripts/fetch_atlas_counts.py --selftest
       - name: Fetch and write data/atlas/counts
