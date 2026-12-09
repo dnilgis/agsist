@@ -268,9 +268,12 @@ jobs:
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: bash scripts/pull_raw.sh land/wieman land/younger land/horning land/martins
+      # Each firm is read on its own: a firm that fails is named in the job summary and fails this step,
+      # and the other firms' files are still uploaded and merged by firms-commit.
       - name: Read the results into facts-only files
         run: python3 scripts/read_land_firms.py --all --out-dir results/firms
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: land-firms-results
           path: results/firms
@@ -279,7 +282,7 @@ jobs:
 
   firms-commit:
     needs: [gate, firms-read]
-    if: needs.gate.outputs.go == '1'
+    if: needs.gate.outputs.go == '1' && !cancelled() && (needs.firms-read.result == 'success' || needs.firms-read.result == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -301,6 +304,7 @@ jobs:
       - name: Check and merge the firms' auction results
         run: python3 scripts/read_land_firms.py --merge-dir results/firms
       - name: Commit the firms' auction results
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
