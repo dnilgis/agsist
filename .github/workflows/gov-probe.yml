@@ -58,7 +58,8 @@ jobs:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: |
           sudo apt-get install -y -qq poppler-utils >/dev/null
-          python3 scripts/capture_atlas_counts.py --selftest && python3 scripts/capture_atlas_counts.py || true
+          python3 scripts/fetch_atlas_counts.py --selftest && python3 scripts/fetch_atlas_counts.py --only hpai || true
+          mkdir -p data/atlas/src/counts/capture && cp data/atlas/counts/hpai.json data/atlas/src/counts/capture/ || true
       - name: Save to the raw branch
         if: ${{ !cancelled() }}
         env:

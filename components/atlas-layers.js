@@ -240,7 +240,7 @@ function cntWords(L){
 function cntSrc(k,D){
   if(k==='nass') return 'USDA NASS, 2022 Census of Agriculture. Withheld: USDA keeps a county\'s figure private where it would show one farm\'s numbers; it is never a zero.';
   if(k==='widairy'){ var w=(D.state||{}).WI||{}; return 'Wisconsin dairy license list (DATCP) as tabled by USDA NASS, '+cday(D.as_of)+': '+fmt(w.herds,0)+' herds in the state'+(w.herds_year_ago!=null?', '+fmt(w.herds_year_ago,0)+' a year before':'')+'. Milk cow herds only; no other state publishes a county herd list.'; }
-  if(k==='hpai') return 'USDA APHIS bird flu confirmations, read '+cday(D.updated)+'. This season runs from '+cday(D.season_start)+'. Flocks, not birds; backyard flocks count the same as big barns.';
+  if(k==='hpai') return 'USDA APHIS bird flu confirmations, read '+cday(D.updated)+'. This season runs from '+cday(D.season_start)+'. Flocks, not birds; backyard flocks count the same as big barns. Backyard follows the USDA split and takes in live bird markets.';
   if(k==='agair') return (D.basis==='registry'?'FAA aircraft registry, read '+cday(D.as_of):'FAA aircraft registry records as compiled in '+SMON[Number(String(D.as_of).slice(5,7))-1]+' '+String(D.as_of).slice(0,4)+' (a list of drone and ag aircraft operators)')
     +'. Spray drone and ag airplane models only, each counted where its owner\'s registration address is, which is not always where it flies.';
   if(k==='dams') return 'U.S. Army Corps of Engineers, National Inventory of Dams, read '+cday(D.updated)+'. Hazard rates what a failure would harm below the dam, not the dam\'s condition.';
