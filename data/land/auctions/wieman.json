@@ -1,19 +1,15 @@
 {
- "checked": "2026-11-08",
+ "checked": "2026-12-09",
  "credit": "Results reported by Wieman Land & Auction",
  "credit_url": "https://www.wiemanauction.com/land-auction-results.php",
  "last_run": {
-  "captured": "2026-11-08",
-  "kept": 225,
-  "lease_not_a_sale": 2,
-  "no_priced_row": 22,
-  "not_farmland": 28,
-  "pages": 14,
-  "placeholder_row": 43,
-  "records_seen": 299,
-  "withheld_multi_county": 13,
-  "withheld_no_county_named": 8,
-  "withheld_state_unclear": 1
+  "captured": "2026-12-09",
+  "kept": 231,
+  "not_farmland": 5,
+  "pages": 1,
+  "placeholder_row": 13,
+  "records_seen": 24,
+  "withheld_multi_county": 2
  },
  "records": [
   {
@@ -5117,6 +5113,131 @@
      "per_acre": 7150,
      "sold": 1144000,
      "tracts": "2"
+    }
+   ],
+   "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
+  },
+  {
+   "auction_id": "2026-11-06-1",
+   "county": "Hanson",
+   "county_fips": "46061",
+   "credit": "Results reported by Wieman Land & Auction",
+   "date": "2026-11-06",
+   "headline_acres": 226.56,
+   "kind": "auction",
+   "source": "wieman",
+   "state": "SD",
+   "total_sold": 1174650,
+   "tracts": [
+    {
+     "per_acre": 5600,
+     "sold": 390600,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 5000,
+     "sold": 784050,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
+  },
+  {
+   "auction_id": "2026-11-10-1",
+   "county": "Yankton",
+   "county_fips": "46135",
+   "credit": "Results reported by Wieman Land & Auction",
+   "date": "2026-11-10",
+   "headline_acres": 116.03,
+   "kind": "auction",
+   "source": "wieman",
+   "state": "SD",
+   "total_sold": 704882,
+   "tracts": [
+    {
+     "per_acre": 6075,
+     "sold": 704882,
+     "tracts": "3"
+    }
+   ],
+   "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
+  },
+  {
+   "auction_id": "2026-11-11-1",
+   "county": "Douglas",
+   "county_fips": "46043",
+   "credit": "Results reported by Wieman Land & Auction",
+   "date": "2026-11-11",
+   "headline_acres": 157.54,
+   "kind": "auction",
+   "source": "wieman",
+   "state": "SD",
+   "total_sold": 1087026,
+   "tracts": [
+    {
+     "per_acre": 6900,
+     "sold": 1087026,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
+  },
+  {
+   "auction_id": "2026-11-12-1",
+   "county": "Hanson",
+   "county_fips": "46061",
+   "credit": "Results reported by Wieman Land & Auction",
+   "date": "2026-11-12",
+   "headline_acres": 174.25,
+   "kind": "auction",
+   "source": "wieman",
+   "state": "SD",
+   "total_sold": 749275,
+   "tracts": [
+    {
+     "per_acre": 4300,
+     "sold": 749275,
+     "tracts": "3"
+    }
+   ],
+   "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
+  },
+  {
+   "auction_id": "2026-11-19-1",
+   "county": "Turner",
+   "county_fips": "46125",
+   "credit": "Results reported by Wieman Land & Auction",
+   "date": "2026-11-19",
+   "headline_acres": 29.48,
+   "kind": "auction",
+   "source": "wieman",
+   "state": "SD",
+   "total_sold": 343442,
+   "tracts": [
+    {
+     "per_acre": 11650,
+     "sold": 343442,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
+  },
+  {
+   "auction_id": "2026-12-04-1",
+   "county": "Douglas",
+   "county_fips": "46043",
+   "credit": "Results reported by Wieman Land & Auction",
+   "date": "2026-12-04",
+   "headline_acres": 149,
+   "kind": "auction",
+   "source": "wieman",
+   "state": "SD",
+   "total_sold": 1229250,
+   "tracts": [
+    {
+     "per_acre": 8250,
+     "sold": 1229250,
+     "tracts": "1"
     }
    ],
    "url": "https://www.wiemanauction.com/land-auction-results.php?year=2026"
