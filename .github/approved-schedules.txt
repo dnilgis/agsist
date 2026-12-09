@@ -1,5 +1,5 @@
 # Approved schedule lines, one per line: <workflow file><TAB><cron>. A schedule not listed here does not run
-# on a timer; a line added here needs the approval line in the pull request body.
+# on a timer; a line added here needs 'cron-approved: owner <date>' in the pull request body.
 agstocks.yml	17 22 * * 1-5
 analyst-scorecard.yml	25 11 * * *
 arc-plc-refresh.yml	23 22 * * 1
