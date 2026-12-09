@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 14:50:17 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:05:37 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Farm bill deal released, groups line up behind it</title>
+      <link>https://agsist.com/daily/2026-12-09</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 12:04:43 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Cash corn basis in Ohio firmed 5 cents this week, the median of 55 bids at 20 companies, and 36 of those bids moved. That puts more money in the bushel for corn you haul now.
+• Grains overnight before WASDE
+• Cattle and hogs ease
+Read more: https://agsist.com/daily/2026-12-09</description>
+    </item>
     <item>
       <title>Kansas corn basis firms 5¢ in a week; WASDE Thursday</title>
       <link>https://agsist.com/daily/2026-12-08</link>
@@ -333,17 +344,6 @@ Read more: https://agsist.com/daily/2026-11-11</description>
 • Hogs bounce, cattle gain
 • Crude slips on Iran signal
 Read more: https://agsist.com/daily/2026-11-10</description>
-    </item>
-    <item>
-      <title>Crude slips 2.9% to $88.18 as Trump signals no new Iran strikes</title>
-      <link>https://agsist.com/daily/2026-11-09</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-09</guid>
-      <pubDate>Mon, 09 Nov 2026 11:48:07 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>WTI crude is at $88.18 overnight, down 2.9% from Friday's $90.83 settle, after President Trump signaled no immediate plans for more attacks on Iran. Grains barely moved ahead of Crop Progress at 3:00 p.m. CT, with December corn at $4.43.
-• Crude slips on Iran signal
-• Grains flat before reports
-Read more: https://agsist.com/daily/2026-11-09</description>
     </item>
   </channel>
 </rss>

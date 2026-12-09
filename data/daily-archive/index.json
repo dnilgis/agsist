@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-09",
+      "date_display": "Wednesday, December 9, 2026",
+      "headline": "Farm bill deal released, groups line up behind it",
+      "teaser": "Farm and anti-hunger groups endorsed the bill, which delays a SNAP provision two years.",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 2,
+      "url": "/daily/2026-12-09",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-08",
       "date_display": "Tuesday, December 8, 2026",
       "headline": "Kansas corn basis firms 5¢ in a week; WASDE Thursday",
@@ -3075,5 +3086,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-08T12:04:56.634737+00:00"
+  "updated": "2026-12-09T12:04:47.718250+00:00"
 }
