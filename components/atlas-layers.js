@@ -169,7 +169,34 @@ var LAYERS=[
  {key:'lv_milk',grp:'Livestock',label:'Milk cows',ramp:'gold',unit:'head',k:0,log:true,needs:'livestock',side:'more',
   v:function(c,f){return mv(f,'l',2);},title:'Milk cows, 2022 census (log scale)'},
  {key:'lv_chg',grp:'Livestock',label:'Cattle, 2017 to 2022',div:true,unit:'%',k:0,needs:'livestock',side:'more',
-  v:function(c,f){return mv(f,'l',4);},title:'Change in cattle and calves between the 2017 and 2022 censuses, percent (counties under 50 head in 2017 are grey)'}
+  v:function(c,f){return mv(f,'l',4);},title:'Change in cattle and calves between the 2017 and 2022 censuses, percent (counties under 50 head in 2017 are grey)'},
+ // county counts (Dec 9, 2026): one file per source in /data/atlas/counts/ (scripts/fetch_atlas_counts.py), read when picked
+ {key:'lv_hogs',grp:'Livestock',label:'Hogs and pigs',ramp:'gold',unit:'head',k:0,log:true,side:'cnt_nass',cnt:'nass',col:0,
+  v:function(c,f){return cv(this,f);},title:'Hogs and pigs on farms, 2022 Census of Agriculture (log scale)'},
+ {key:'lv_layers',grp:'Livestock',label:'Laying hens',ramp:'gold',unit:'hens',k:0,log:true,side:'cnt_nass',cnt:'nass',col:1,
+  v:function(c,f){return cv(this,f);},title:'Laying hens on farms, 2022 Census of Agriculture (log scale)'},
+ {key:'lv_broilers',grp:'Livestock',label:'Broilers',ramp:'gold',unit:'birds',k:0,log:true,side:'cnt_nass',cnt:'nass',col:2,
+  v:function(c,f){return cv(this,f);},title:'Broilers and other meat chickens on farms on the census day, 2022 Census of Agriculture (log scale)'},
+ {key:'lv_sheep',grp:'Livestock',label:'Sheep and lambs',ramp:'gold',unit:'head',k:0,log:true,side:'cnt_nass',cnt:'nass',col:3,
+  v:function(c,f){return cv(this,f);},title:'Sheep and lambs on farms, 2022 Census of Agriculture (log scale)'},
+ {key:'lv_dairyfarms',grp:'Livestock',label:'Farms with milk cows',ramp:'gold',unit:'farms',k:0,side:'cnt_nass',cnt:'nass',col:4,
+  v:function(c,f){return cv(this,f);},title:'Farms with milk cows, 2022 Census of Agriculture'},
+ {key:'lv_widairy',grp:'Livestock',label:'Wisconsin dairy herds',ramp:'gold',unit:'herds',k:0,side:'cnt_widairy',cnt:'widairy',col:0,
+  v:function(c,f){return cv(this,f);},title:'Licensed dairy herds in each Wisconsin county, from the state dairy license list'},
+ {key:'hpai_30',grp:'Bird flu',label:'Flocks, last 30 days',ramp:'loss',unit:'flocks',k:0,side:'cnt_hpai',cnt:'hpai',col:0,
+  v:function(c,f){return cv(this,f);},title:'Commercial and backyard poultry flocks confirmed with bird flu (HPAI) in the last 30 days'},
+ {key:'hpai_season',grp:'Bird flu',label:'Flocks this season',ramp:'loss',unit:'flocks',k:0,side:'cnt_hpai',cnt:'hpai',col:3,
+  v:function(c,f){return cv(this,f);},title:'Commercial and backyard poultry flocks confirmed with bird flu (HPAI) since the season began'},
+ {key:'air_drones',grp:'Ag aircraft',label:'Spray drones',ramp:'green',unit:'drones',k:0,log:true,side:'cnt_agair',cnt:'agair',col:1,
+  v:function(c,f){return cv(this,f);},title:'Registered farm spray drones, counted in the county of the owner on the registration (log scale)'},
+ {key:'air_crewed',grp:'Ag aircraft',label:'Ag airplanes',ramp:'green',unit:'airplanes',k:0,side:'cnt_agair',cnt:'agair',col:2,
+  v:function(c,f){return cv(this,f);},title:'Registered crop dusting airplanes (Air Tractor, Thrush, Ag Cat, Pawnee and the like), counted in the county of the owner on the registration'},
+ {key:'air_ops',grp:'Ag aircraft',label:'Spray operators',ramp:'green',unit:'operators',k:0,side:'cnt_agair',cnt:'agair',col:0,
+  v:function(c,f){return cv(this,f);},title:'Owners of registered spray drones or ag airplanes, by the county on the registration'},
+ {key:'dam_n',grp:'Dams',label:'Dams',ramp:'water',unit:'dams',k:0,log:true,side:'cnt_dams',cnt:'dams',col:0,
+  v:function(c,f){return cv(this,f);},title:'Dams on the national inventory in the county, farm ponds and flood control dams included (log scale)'},
+ {key:'dam_high',grp:'Dams',label:'High hazard dams',ramp:'loss',unit:'dams',k:0,side:'cnt_dams',cnt:'dams',col:1,
+  v:function(c,f){return cv(this,f);},title:'Dams rated high hazard: a failure would likely cost a life. The rating is about what lies below the dam, not the dam\'s condition'}
 ];
 
 // ---------- the land pages' own files, read in place so the Atlas and those pages never disagree
@@ -180,6 +207,85 @@ var SIDE={
   rentrev:{url:'/data/cash-rent/national.json', why:'the cash rent file did not load'},
   sales:{url:'/data/land/atlas-layer.json', why:'the recorded sales file did not load'}
 };
+// ---------- county counts (Dec 9, 2026): bird flu, more livestock, Wisconsin dairy herds, ag aircraft, dams. One file
+// per source, /data/atlas/counts/<name>.json, counts per county only (no name of a person, farm or owner, no point).
+// A cell USDA keeps private ("D") is "withheld", never zero; a county a source does not cover is said, never zero.
+var CNTW={hpai:'bird flu',nass:'census livestock',widairy:'Wisconsin dairy herd',agair:'ag aircraft',dams:'dams'};
+(function(){ for(var k in CNTW) SIDE['cnt_'+k]={url:'/data/atlas/counts/'+k+'.json', why:'the '+CNTW[k]+' file did not load'}; })();
+var CNT_ZERO={hpai:1,agair:1,dams:1};      // a county with no row had none (a confirmation, a registration, a dam)
+function cntD(k){ var S=SIDE['cnt_'+k]; return S&&S.ok?S.d:null; }
+function cntOut(D,f){ var sc=D.states_covered, st=ATLAS&&ATLAS.counties[f]&&ATLAS.counties[f].state; return !!(sc&&sc.indexOf(st)<0); }
+// the figure, or null; 'D' (withheld) and a county outside the source are null with their own words in cntWhy
+function cval(k,f,col){
+  var D=cntD(k); if(!D||!PATHS[f]||cntOut(D,f)) return null;
+  var r=D.counties[f];
+  if(!r){ if(CNT_ZERO[k]) return 0; if(k==='nass') return D.absent_means_none&&D.absent_means_none[D.cols[col]]?0:null; return null; }
+  var v=r[col]; return v==='D'||v==null?null:v;
+}
+function cv(L,f){ return cval(L.cnt,f,L.col); }
+function cday(iso){ return iso?sday(iso):''; }
+function cntWhy(L,f){
+  var S=SIDE[L.side]; if(!S.done) return 'loading'; if(!S.ok) return S.why;
+  var D=S.d, r=D.counties[f];
+  if(cntOut(D,f)) return 'Wisconsin only: no other state publishes its dairy license list by county';
+  if(r&&r[L.col]==='D') return 'withheld: USDA keeps the figure private where it would show one farm\'s numbers';
+  if(L.cnt==='widairy') return 'no line for this county in the state report';
+  return 'not published for this county';
+}
+function cntWords(L){
+  return L.cnt==='nass'?{kn:'none on farms', kx:'withheld to keep one farm\'s figure private'}
+    :L.cnt==='hpai'?{kn:'no flock confirmed', kx:''}:L.cnt==='agair'?{kn:'none registered', kx:''}
+    :L.cnt==='dams'?{kn:'none on the inventory', kx:''}:null;
+}
+function cntSrc(k,D){
+  if(k==='nass') return 'USDA NASS, 2022 Census of Agriculture. Withheld: USDA keeps a county\'s figure private where it would show one farm\'s numbers; it is never a zero.';
+  if(k==='widairy'){ var w=(D.state||{}).WI||{}; return 'Wisconsin dairy license list (DATCP) as tabled by USDA NASS, '+cday(D.as_of)+': '+fmt(w.herds,0)+' herds in the state'+(w.herds_year_ago!=null?', '+fmt(w.herds_year_ago,0)+' a year before':'')+'. Milk cow herds only; no other state publishes a county herd list.'; }
+  if(k==='hpai') return 'USDA APHIS bird flu confirmations, read '+cday(D.updated)+'. This season runs from '+cday(D.season_start)+'. Flocks, not birds; backyard flocks count the same as big barns.';
+  if(k==='agair') return (D.basis==='registry'?'FAA aircraft registry, read '+cday(D.as_of):'FAA aircraft registry records as compiled in '+SMON[Number(String(D.as_of).slice(5,7))-1]+' '+String(D.as_of).slice(0,4)+' (a list of drone and ag aircraft operators)')
+    +'. Spray drone and ag airplane models only, each counted where its owner\'s registration address is, which is not always where it flies.';
+  if(k==='dams') return 'U.S. Army Corps of Engineers, National Inventory of Dams, read '+cday(D.updated)+'. Hazard rates what a failure would harm below the dam, not the dam\'s condition.';
+  return '';
+}
+function cntNote(L){ var D=cntD(L.cnt); return D?'<span class="fa-note">'+esc(cntSrc(L.cnt,D))+'</span>':''; }
+function plu(n,one,many){ return fmt(n,0)+' '+(n===1?one:many); }
+function cntCard(L,c,f){
+  var v=L.v(c,f), D=cntD(L.cnt), r=D&&D.counties[f], ls=[];
+  if(v==null) return esc(L.label)+': '+esc(cntWhy(L,f));
+  if(L.cnt==='hpai'&&r){ ls.push(plu(r[0],'flock','flocks')+' in the last 30 days ('+fmt(r[1],0)+' commercial, '+fmt(r[2],0)+' backyard)');
+    ls.push(plu(r[3],'flock','flocks')+' since '+cday(D.season_start)+' ('+fmt(r[4],0)+' commercial, '+fmt(r[5],0)+' backyard)'); if(r[7]) ls.push('Latest confirmed '+cday(r[7])); }
+  if(L.cnt==='agair'&&r){ ls.push(plu(r[1],'spray drone','spray drones')+', '+plu(r[2],'ag airplane','ag airplanes')+', '+plu(r[0],'owner','owners'));
+    if(r[3]&&r[3].length) ls.push('Most common makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', ')); }
+  if(L.cnt==='dams'&&r) ls.push(fmt(r[1],0)+' high, '+fmt(r[2],0)+' significant, '+fmt(r[3],0)+' low hazard'+(r[0]-r[1]-r[2]-r[3]>0?', '+fmt(r[0]-r[1]-r[2]-r[3],0)+' not rated':''));
+  if(L.cnt==='widairy'&&r){ ls.push(fmt(r[1],0)+' grade A, '+fmt(r[2],0)+' grade B'); if(r[3]!=null) ls.push(fmt(r[3],0)+' a year before ('+cday(D.year_ago)+')'); }
+  return esc(L.label)+': <b>'+esc(fmtv(L,v))+'</b>'+(ls.length?'<br>'+ls.map(esc).join('<br>'):'');
+}
+// the county record's lines for all five sources, filled once their files are in (the panel does not wait for them)
+function cntPanel(fips){
+  var el=$('fa-cnt'); if(!el) return;
+  Promise.all(Object.keys(CNTW).map(function(k){ return loadSide('cnt_'+k); })).then(function(){
+    if(SEL!==fips||!$('fa-cnt')) return;
+    var h='', D, r, src=[], no=function(k){ var S=SIDE['cnt_'+k]; return !S.ok?S.why:''; };
+    D=cntD('hpai'); if(D){ r=D.counties[fips]||[0,0,0,0,0,0,0,null]; h+=facthead('Bird flu in poultry flocks');
+      h+=fact('Last 30 days', plu(r[0],'flock','flocks'), r[0]?fmt(r[1],0)+' commercial, '+fmt(r[2],0)+' backyard':'');
+      h+=fact('Since '+cday(D.season_start), plu(r[3],'flock','flocks'), r[3]?fmt(r[4],0)+' commercial, '+fmt(r[5],0)+' backyard'+(r[7]?'; latest '+cday(r[7]):''):''); src.push('bird flu: USDA APHIS, read '+cday(D.updated)); }
+    D=cntD('nass'); if(D){ h+=facthead('More livestock, 2022 census');
+      [['Hogs and pigs',0,' head'],['Laying hens',1,''],['Broilers',2,''],['Sheep and lambs',3,' head'],['Farms with milk cows',4,'']].forEach(function(x){
+        var raw=(D.counties[fips]||[])[x[1]], v=cval('nass',fips,x[1]);
+        if(raw==='D') h+=fact(x[0],'withheld','USDA keeps it private where it would show one farm',true); else if(v!=null) h+=fact(x[0],v===0?'none reported':fmt(v,0)+x[2]); else h+=fact(x[0],'not published','',true); });
+      src.push('livestock: USDA NASS 2022 census'); }
+    D=cntD('widairy'); if(D&&!cntOut(D,fips)){ r=D.counties[fips]; h+=facthead('Licensed dairy herds');
+      h+=r?fact(cday(D.as_of), plu(r[0],'herd','herds'), r[3]!=null?fmt(r[3],0)+' a year before':''):fact(cday(D.as_of),'no line in the state report','',true); src.push('dairy herds: Wisconsin DATCP license list via USDA NASS'); }
+    D=cntD('agair'); if(D){ r=D.counties[fips]||[0,0,0,[]]; h+=facthead('Spray drones and ag airplanes');
+      h+=fact('Registered here', plu(r[1],'spray drone','spray drones')+' · '+plu(r[2],'ag airplane','ag airplanes'), plu(r[0],'owner','owners')+(r[3].length?'; makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', '):''));
+      src.push('aircraft: '+(D.basis==='registry'?'FAA aircraft registry, read '+cday(D.as_of):'FAA registry records as compiled '+SMON[Number(String(D.as_of).slice(5,7))-1]+' '+String(D.as_of).slice(0,4))+', by owner\'s address'); }
+    D=cntD('dams'); if(D){ r=D.counties[fips]||[0,0,0,0]; h+=facthead('Dams');
+      h+=fact('On the national inventory', plu(r[0],'dam','dams'), r[0]?fmt(r[1],0)+' high hazard, '+fmt(r[2],0)+' significant':''); src.push('dams: U.S. Army Corps of Engineers'); }
+    var miss=Object.keys(CNTW).filter(no).map(function(k){ return no(k); });
+    if(src.length) h+='<div class="fa-note">Sources, '+esc(src.join('; '))+'.</div>';
+    if(miss.length) h+='<div class="fa-note">'+esc(miss.join('; '))+'. Try again later.</div>';
+    $('fa-cnt').innerHTML=h;
+  });
+}
 // ---------- recorded farmland sales: every county with a recorded market sale is shown and keeps its card and links.
 // The one median rule (Nov 11, 2026): a median only from bare farm land of min_acres or more at min_ppa or more an
 // acre, on min_n (5) or more such sales; fewer show the count and "too few sales for a middle price", never a figure.
@@ -382,7 +488,7 @@ function rrevLegend(byF,inScope){
     +(np?' '+fmt(np,0)+' '+(np===1?'county uses':'counties use')+' a preliminary '+ys.join(', ')+' price.':'')
     +(R.generated?' Cash rent file refreshed '+esc(R.generated)+'.':'')+' Every year for every county: open a county page and tap the rent share calculator.</span>';
 }
-function missingWhy(c,L,f){ if(L.key==='rent'){ var rr=get(c,'rent','nonirr'); if(rr&&rr.year&&RENT_LATEST&&rr.year<RENT_LATEST-3) return 'latest published rent is from '+rr.year; } if(L.key==='sob_over'&&ok(c.sob)&&get(c,'sob','share_over_one')==null) return 'fewer than ten crop years with a rated premium'; if((L.side&&!SIDE[L.side].done)||(L.sidecar&&!HEATD_DONE)) return 'loading'; if(L.side==='rentrev') return rrevWhy(f); if(L.side==='sales') return swhy(c,f); if(L.side) return L.side==='tenure'?'not published for this county (census suppression or no match)':L.side==='more'?(!SIDE.more.ok?(SIDE.more.why||'the file did not load'):L.key==='fr_spring'&&mv(f,'f',0)===-1?'no freeze after March 1 in most years':L.key==='fr_fall'&&mv(f,'f',1)===999?'no freeze before December in most years':'withheld or not published here; the county record says why'):'no data'; var lay=c[L.needs]; if(!lay) return 'no data'; if(lay.status!=='ok') return why(lay);
+function missingWhy(c,L,f){ if(L.cnt) return cntWhy(L,f); if(L.key==='rent'){ var rr=get(c,'rent','nonirr'); if(rr&&rr.year&&RENT_LATEST&&rr.year<RENT_LATEST-3) return 'latest published rent is from '+rr.year; } if(L.key==='sob_over'&&ok(c.sob)&&get(c,'sob','share_over_one')==null) return 'fewer than ten crop years with a rated premium'; if((L.side&&!SIDE[L.side].done)||(L.sidecar&&!HEATD_DONE)) return 'loading'; if(L.side==='rentrev') return rrevWhy(f); if(L.side==='sales') return swhy(c,f); if(L.side) return L.side==='tenure'?'not published for this county (census suppression or no match)':L.side==='more'?(!SIDE.more.ok?(SIDE.more.why||'the file did not load'):L.key==='fr_spring'&&mv(f,'f',0)===-1?'no freeze after March 1 in most years':L.key==='fr_fall'&&mv(f,'f',1)===999?'no freeze before December in most years':'withheld or not published here; the county record says why'):'no data'; var lay=c[L.needs]; if(!lay) return 'no data'; if(lay.status!=='ok') return why(lay);
   if(L.key==='crp_peak') return 'peak enrollment under 100 acres';
   if(L.key==='crp_rate') return 'under 100 acres enrolled';
   if(L.key==='val_rtv'&&get(c,'value','flag')) return 'the census value moved against next door; see the county record';
@@ -809,6 +915,8 @@ function renderPanel(fips,c){
     lvf('Beef cows',Lv.beef_cows,' head'); lvf('Milk cows',Lv.milk_cows,' head'); lvf('Cattle on feed',Lv.on_feed,' head');
     lvf('Hogs and pigs',Lv.hogs,' head'); lvf('Permanent pasture and rangeland',Lv.pasture,' acres');
   } else if(Lv&&Lv.status!==NOTYET) na.push(['Livestock', why(Lv)]);
+  // bird flu, more livestock, dairy herds, ag aircraft and dams (county counts, Dec 9, 2026): filled by cntPanel once read
+  f+='<div id="fa-cnt"></div>'; setTimeout(function(){ cntPanel(fips); },0);
   f+=facthead('Solar and wind');
   if(ok(E)){
     var op=E.operable||{}, pr=E.proposed||{}, ptot=(pr.solar||0)+(pr.wind||0)+(pr.storage||0);
@@ -1106,10 +1214,11 @@ function layer(key,opt){
     var note='', why0=L.sidecar&&HEATD_WHY?HEATD_WHY:(L.side&&!SIDE[L.side].ok?SIDE[L.side].why:'');
     if(L.side==='sales'&&SIDE.sales.ok){ var h=sLegend(L,cls); note=h.slice(h.indexOf('<span class="fa-note">')); }
     if(L.side==='rentrev'&&SIDE.rentrev.ok) note=rrevLegend(vals,all);
+    if(L.cnt) note=cntNote(L);
     return {key:L.key, grp:L.grp, label:L.label, title:L.title+(L.slider?', '+DECADES[DEC]:''), n:n, vals:vals, cls:cls,
       unit:L.unit, k:L.k, pct:!!L.pct, money:!!L.money, cost:!!L.cost, doy:!!L.doy, div:!!L.div, log:!!L.log, fixed:!!L.fixed, ramp:L.ramp, slider:!!L.slider,
       natline:L.key==='ten_rent'?tenNatLine():'', note:note, why:why0,
-      salesWords:L.side==='sales'?{ko:'no public sale records here yet', kn:'no recorded sale in the window', kx:SIDE.sales.ok?'sales, too few for a middle price':''}:null};
+      salesWords:L.side==='sales'?{ko:'no public sale records here yet', kn:'no recorded sale in the window', kx:SIDE.sales.ok?'sales, too few for a middle price':''}:L.cnt?cntWords(L):null};
   });
 }
 function fmtOf(key,v){ var L=layerOf(key); return L?fmtv(L,v):String(v); }
@@ -1118,6 +1227,7 @@ function shortOf(key,v){ var L=layerOf(key); return L?shortv(L,v):String(v); }
 function card(key,f){
   var L=layerOf(key), c=ATLAS&&ATLAS.counties[f]; if(!L||!c) return '';
   if(L.side==='sales') return sCard(L,c,f);
+  if(L.cnt) return cntCard(L,c,f);
   var v=L.v(c,f);
   if(v==null||isNaN(v)) return esc(L.label)+': '+esc(missingWhy(c,L,f));
   return esc(L.label)+': <b>'+esc(fmtv(L,v))+(L.money&&L.unit==='$/acre'?'<span class="fa-cc-u"> an acre</span>':'')+'</b>'+esc(rnote(L,f));

@@ -43,7 +43,8 @@ var HIDE={ten_rent:1};
 // the old map's layer groups, each under one question
 var QOF={'Night heat':'weather','Drought':'weather','Rain and heat':'weather','Season':'weather','Storms':'weather',
   'Land value':'land','Recorded sales':'land','Rent':'land','Who farms it':'land','Tile and tillage':'land','Solar and wind':'land','Livestock':'land',
-  'Corn yield':'grain','CRP':'program','Loss record':'risk','Loss ratio':'risk','Water':'risk','Wells and rights':'risk'};
+  'Corn yield':'grain','CRP':'program','Loss record':'risk','Loss ratio':'risk','Water':'risk','Wells and rights':'risk',
+  'Bird flu':'risk','Dams':'risk','Ag aircraft':'grain'};   // county counts, Dec 9, 2026
 // one scale per kind of number; a trend or a change uses its family's single-hue ramp (no two-colour scale but rain)
 var RAMP={heat:'heat',water:'share',gold:'money',loss:'risk',green:'green'};
 var DIVSCALE={heat_trend:'heat',prem_slope:'share',rent_change:'money',yield_slope:'money',val_cagr:'money',crp_peak:'green',lv_chg:'money',gs_recent:'rain',gs_latest:'rain'};
@@ -266,7 +267,7 @@ function oldList(){
     OLDP=new Promise(function(ok,no){
       if(window.AtlasLayers) return ok();
       var s=document.createElement('script'), to=setTimeout(function(){ s.onload=s.onerror=null; OLDP=null; no(new Error('layers')); },10000);   // 10 s, as every read
-      s.src='/components/atlas-layers.js?v=7'; s.onload=function(){ clearTimeout(to); ok(); }; s.onerror=function(){ clearTimeout(to); OLDP=null; no(new Error('layers')); };
+      s.src='/components/atlas-layers.js?v=8'; s.onload=function(){ clearTimeout(to); ok(); }; s.onerror=function(){ clearTimeout(to); OLDP=null; no(new Error('layers')); };
       document.head.appendChild(s);
     }).then(function(){
       var names={}; for(var k in NOW.states) names[k]=NOW.states[k].name;
