@@ -31,9 +31,9 @@
    "kb":1.4
   },
   "IA":{
-   "rows":9391,
+   "rows":9402,
    "facilities":534,
-   "kb":438.0
+   "kb":438.5
   },
   "ID":{
    "rows":2,
@@ -41,14 +41,14 @@
    "kb":0.4
   },
   "IL":{
-   "rows":12697,
+   "rows":12699,
    "facilities":279,
    "kb":573.4
   },
   "IN":{
    "rows":1428,
    "facilities":83,
-   "kb":64.5
+   "kb":64.4
   },
   "KS":{
    "rows":8268,
@@ -86,14 +86,14 @@
    "kb":7.7
   },
   "ND":{
-   "rows":9329,
+   "rows":9330,
    "facilities":71,
    "kb":392.1
   },
   "NE":{
-   "rows":11689,
+   "rows":11693,
    "facilities":276,
-   "kb":531.6
+   "kb":531.8
   },
   "NY":{
    "rows":13,
