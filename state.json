@@ -6999,10 +6999,10 @@
   "2027_ADMLivestockLrp_Daily_20261204.zip": 1449078,
   "2027_ADMLivestockLrp_Daily_20261205.zip": 7041,
   "2027_ADMLivestockLrp_Daily_20261207.zip": 1455465,
-  "2027_ADMLivestockLrp_Daily_20261208.zip": 1465866
+  "2027_ADMLivestockLrp_Daily_20261208.zip": 1465866,
+  "2027_ADMLivestockLrp_Daily_20261209.zip": 13156
  },
  "listed": {
-  "2026_ADMLivestockLrp_Daily_20251208.zip": "2025-12-08T14:22",
   "2026_ADMLivestockLrp_Daily_20251209.zip": "2025-12-09T14:23",
   "2026_ADMLivestockLrp_Daily_20251210.zip": "2025-12-10T14:21",
   "2026_ADMLivestockLrp_Daily_20251211.zip": "2025-12-11T14:39",
@@ -7401,7 +7401,8 @@
   "2027_ADMLivestockLrp_Daily_20261204.zip": "2026-12-04T14:18",
   "2027_ADMLivestockLrp_Daily_20261205.zip": "2026-12-06T13:31",
   "2027_ADMLivestockLrp_Daily_20261207.zip": "2026-12-07T14:17",
-  "2027_ADMLivestockLrp_Daily_20261208.zip": "2026-12-08T14:20"
+  "2027_ADMLivestockLrp_Daily_20261208.zip": "2026-12-08T14:20",
+  "2027_ADMLivestockLrp_Daily_20261209.zip": "2026-12-09T13:42"
  },
  "sob": {
   "lrp_2003.zip": {
@@ -7508,12 +7509,12 @@
  "stats": {
   "aev_deleted": 0,
   "aev_restated": 923,
-  "aev_rows": 737480,
+  "aev_rows": 737549,
   "last_run": {
    "failed": 0,
    "left": 0,
    "read": 1,
-   "seconds": 2,
+   "seconds": 0,
    "stopped_for_time": false,
    "unreadable": 0
   },
@@ -7536,5 +7537,5 @@
    "tries": 3
   }
  },
- "updated": "2026-12-08T20:26:10Z"
+ "updated": "2026-12-09T19:55:43Z"
 }
