@@ -41,17 +41,17 @@
    "kb":0.4
   },
   "IL":{
-   "rows":12649,
+   "rows":12651,
    "facilities":279,
-   "kb":571.2
+   "kb":571.3
   },
   "IN":{
-   "rows":1395,
+   "rows":1399,
    "facilities":83,
-   "kb":63.0
+   "kb":63.1
   },
   "KS":{
-   "rows":8215,
+   "rows":8216,
    "facilities":265,
    "kb":364.0
   },
@@ -76,9 +76,9 @@
    "kb":274.9
   },
   "MO":{
-   "rows":510,
+   "rows":511,
    "facilities":42,
-   "kb":24.5
+   "kb":24.6
   },
   "MT":{
    "rows":168,
@@ -86,12 +86,12 @@
    "kb":7.7
   },
   "ND":{
-   "rows":9293,
+   "rows":9295,
    "facilities":71,
    "kb":390.7
   },
   "NE":{
-   "rows":11665,
+   "rows":11666,
    "facilities":276,
    "kb":530.6
   },
@@ -101,12 +101,12 @@
    "kb":0.8
   },
   "OH":{
-   "rows":5700,
+   "rows":5701,
    "facilities":91,
    "kb":243.9
   },
   "OK":{
-   "rows":4325,
+   "rows":4326,
    "facilities":81,
    "kb":181.4
   },
@@ -131,9 +131,9 @@
    "kb":114.8
   },
   "TN":{
-   "rows":89,
+   "rows":90,
    "facilities":4,
-   "kb":4.7
+   "kb":4.8
   },
   "TX":{
    "rows":640,
