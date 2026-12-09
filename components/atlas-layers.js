@@ -220,7 +220,7 @@ function cval(k,f,col){
   var D=cntD(k); if(!D||!PATHS[f]||cntOut(D,f)) return null;
   var r=D.counties[f];
   if(!r){ if(CNT_ZERO[k]) return 0; if(k==='nass') return D.absent_means_none&&D.absent_means_none[D.cols[col]]?0:null; return null; }
-  var v=r[col]; return v==='D'||v==null?null:v;
+  var v=r[col]; return v==='D'||v==='F'||v==null?null:v;
 }
 function cv(L,f){ return cval(L.cnt,f,L.col); }
 function cday(iso){ return iso?sday(iso):''; }
@@ -229,12 +229,13 @@ function cntWhy(L,f){
   var D=S.d, r=D.counties[f];
   if(cntOut(D,f)) return 'Wisconsin only: no other state publishes its dairy license list by county';
   if(r&&r[L.col]==='D') return 'withheld: USDA keeps the figure private where it would show one farm\'s numbers';
+  if(r&&r[L.col]==='F') return 'fewer than 3 operators: no count is shown where it could point to one owner';
   if(L.cnt==='widairy') return 'no line for this county in the state report';
   return 'not published for this county';
 }
 function cntWords(L){
   return L.cnt==='nass'?{kn:'none on farms', kx:'withheld to keep one farm\'s figure private'}
-    :L.cnt==='hpai'?{kn:'no flock confirmed', kx:''}:L.cnt==='agair'?{kn:'none registered', kx:''}
+    :L.cnt==='hpai'?{kn:'no flock confirmed', kx:''}:L.cnt==='agair'?{kn:'none registered', kx:'fewer than 3 operators'}
     :L.key==='dam_high'?{kn:'no high hazard dam', kx:''}:L.cnt==='dams'?{kn:'none on the inventory', kx:''}:null;
 }
 function cntSrc(k,D){
@@ -243,7 +244,7 @@ function cntSrc(k,D){
   if(k==='hpai') return 'USDA APHIS bird flu confirmations, read '+cday(D.updated)+'. This season runs from '+cday(D.season_start)+'. Flocks, not birds; backyard flocks count the same as big barns. Backyard follows the USDA split and takes in live bird markets.';
   if(k==='agair') return (D.basis==='registry'?'FAA aircraft registry, read '+cday(D.as_of):'FAA aircraft registry records as compiled in '+SMON[Number(String(D.as_of).slice(5,7))-1]+' '+String(D.as_of).slice(0,4)+' (a list of drone and ag aircraft operators)')
     +'. Spray drone and ag airplane models only, each counted where its owner\'s registration address is, which is not always where it flies.';
-  if(k==='dams') return 'U.S. Army Corps of Engineers, National Inventory of Dams, read '+cday(D.updated)+'. Hazard rates what a failure would harm below the dam, not the dam\'s condition.';
+  if(k==='dams') return 'U.S. Army Corps of Engineers, National Inventory of Dams, read '+cday(D.updated)+'. Hazard rates what a failure would harm below the dam, not the dam\'s condition.'+(D.stats?' '+fmt(D.stats.by_point+D.stats.by_name,0)+' dams placed in a county, '+fmt(D.stats.unplaced,0)+' with no county.':'');
   return '';
 }
 function cntNote(L){ var D=cntD(L.cnt); return D?'<span class="fa-note">'+esc(cntSrc(L.cnt,D))+'</span>':''; }
@@ -253,7 +254,7 @@ function cntCard(L,c,f){
   if(v==null) return esc(L.label)+': '+esc(cntWhy(L,f));
   if(L.cnt==='hpai'&&r){ ls.push(plu(r[0],'flock','flocks')+' in the last 30 days ('+fmt(r[1],0)+' commercial, '+fmt(r[2],0)+' backyard)');
     ls.push(plu(r[3],'flock','flocks')+' since '+cday(D.season_start)+' ('+fmt(r[4],0)+' commercial, '+fmt(r[5],0)+' backyard)'); if(r[7]) ls.push('Latest confirmed '+cday(r[7])); }
-  if(L.cnt==='agair'&&r){ ls.push(plu(r[1],'spray drone','spray drones')+', '+plu(r[2],'ag airplane','ag airplanes')+', '+plu(r[0],'owner','owners'));
+  if(L.cnt==='agair'&&r&&r[0]!=='F'){ ls.push(plu(r[1],'spray drone','spray drones')+', '+plu(r[2],'ag airplane','ag airplanes')+', '+plu(r[0],'owner','owners'));
     if(r[3]&&r[3].length) ls.push('Most common makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', ')); }
   if(L.cnt==='dams'&&r) ls.push(fmt(r[1],0)+' high, '+fmt(r[2],0)+' significant, '+fmt(r[3],0)+' low hazard'+(r[0]-r[1]-r[2]-r[3]>0?', '+fmt(r[0]-r[1]-r[2]-r[3],0)+' not rated':''));
   if(L.cnt==='widairy'&&r){ ls.push(fmt(r[1],0)+' grade A, '+fmt(r[2],0)+' grade B'); if(r[3]!=null) ls.push(fmt(r[3],0)+' a year before ('+cday(D.year_ago)+')'); }
@@ -276,7 +277,8 @@ function cntPanel(fips){
     D=cntD('widairy'); if(D&&!cntOut(D,fips)){ r=D.counties[fips]; h+=facthead('Licensed dairy herds');
       h+=r?fact(cday(D.as_of), plu(r[0],'herd','herds'), r[3]!=null?fmt(r[3],0)+' a year before':''):fact(cday(D.as_of),'no line in the state report','',true); src.push('dairy herds: Wisconsin DATCP license list via USDA NASS'); }
     D=cntD('agair'); if(D){ r=D.counties[fips]||[0,0,0,[]]; h+=facthead('Spray drones and ag airplanes');
-      h+=fact('Registered here', plu(r[1],'spray drone','spray drones')+' · '+plu(r[2],'ag airplane','ag airplanes'), plu(r[0],'owner','owners')+(r[3].length?'; makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', '):''));
+      h+=r[0]==='F'?fact('Registered here','fewer than 3 operators','no aircraft or maker count where it could point to one owner',true)
+        :fact('Registered here', plu(r[1],'spray drone','spray drones')+' · '+plu(r[2],'ag airplane','ag airplanes'), plu(r[0],'owner','owners')+(r[3].length?'; makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', '):''));
       src.push('aircraft: '+(D.basis==='registry'?'FAA aircraft registry, read '+cday(D.as_of):'FAA registry records as compiled '+SMON[Number(String(D.as_of).slice(5,7))-1]+' '+String(D.as_of).slice(0,4))+', by owner\'s address'); }
     D=cntD('dams'); if(D){ r=D.counties[fips]||[0,0,0,0]; h+=facthead('Dams');
       h+=fact('On the national inventory', plu(r[0],'dam','dams'), r[0]?fmt(r[1],0)+' high hazard, '+fmt(r[2],0)+' significant':''); src.push('dams: U.S. Army Corps of Engineers'); }
@@ -916,7 +918,9 @@ function renderPanel(fips,c){
     lvf('Hogs and pigs',Lv.hogs,' head'); lvf('Permanent pasture and rangeland',Lv.pasture,' acres');
   } else if(Lv&&Lv.status!==NOTYET) na.push(['Livestock', why(Lv)]);
   // bird flu, more livestock, dairy herds, ag aircraft and dams (county counts, Dec 9, 2026): filled by cntPanel once read
-  f+='<div id="fa-cnt"></div>'; setTimeout(function(){ cntPanel(fips); },0);
+  // Dec 10 review: the five files load only when this section is opened (or a count layer is picked), not per record
+  f+='<details class="fa-arith" id="fa-cnt-d"><summary>Bird flu, more livestock, dairy herds, ag aircraft and dams</summary><div class="body" id="fa-cnt"></div></details>';
+  setTimeout(function(){ var d=$('fa-cnt-d'); if(d) d.addEventListener('toggle',function(){ if(d.open&&!d.getAttribute('data-read')){ d.setAttribute('data-read','1'); $('fa-cnt').textContent='Loading'; cntPanel(fips); } }); },0);
   f+=facthead('Solar and wind');
   if(ok(E)){
     var op=E.operable||{}, pr=E.proposed||{}, ptot=(pr.solar||0)+(pr.wind||0)+(pr.storage||0);
