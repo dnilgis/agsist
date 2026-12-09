@@ -10,12 +10,12 @@
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-08T21:55:01Z"
+   "checked": "2026-12-09T21:49:44Z"
   },
   "fed_steer": {
-   "ok": true,
-   "note": "",
-   "checked": "2026-12-08T21:55:01Z"
+   "ok": false,
+   "note": "fetch failed: www.ams.usda.gov: HTTPError: HTTP Error 403: Forbidden; ams-prod.azureedge.us: HTTPError: HTTP Error 403: Forbidden",
+   "checked": "2026-12-09T21:49:44Z"
   }
  },
  "fed_steer": {
@@ -25,5 +25,5 @@
   "source": "USDA AMS LM_CT150, 5 Area Weekly Weighted Average Direct Slaughter Cattle",
   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2477"
  },
- "updated": "2026-12-08T21:55:01Z"
+ "updated": "2026-12-09T21:49:44Z"
 }
