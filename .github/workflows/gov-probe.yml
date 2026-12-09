@@ -40,10 +40,10 @@ jobs:
           probe "https://quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&year=2025&state_alpha=IA&format=JSON"
           probe "https://www.stb.gov/reports-data/rail-service-data/"
 
-  # Dec 10, 2026 (fx/atlas-counts, temporary): the DATCP milk producer license list, saved to the raw branch
-  capture-datcp:
+  # Dec 10, 2026 (fx/atlas-counts, temporary): the counts reader on a runner, its files saved to the raw branch
+  capture-counts:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,13 +53,18 @@ jobs:
         with:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           mode: ${{ vars.ENGINE_MODE }}
-      - name: Fetch
+      - name: Install poppler (pdftotext)
+        timeout-minutes: 5
+        uses: ./.github/actions/pdftotext
+      - name: Read
+        env:
+          NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: |
-          set +e
-          mkdir -p data/atlas/src/counts/capture
-          curl -sS -A "AGSIST/1.0" --max-time 30 -w "\nHTTP %{http_code}\n" https://mydatcp.wi.gov/robots.txt | head -c 2000
-          curl -sS -L -A "AGSIST/1.0" --max-time 120 -o data/atlas/src/counts/capture/datcp-milk-producers.pdf -w "pdf HTTP %{http_code} %{content_type} %{size_download}\n" https://mydatcp.wi.gov/documents/dfrs/Milk_Producer_License_Holders.pdf
+          python3 scripts/fetch_atlas_counts.py --selftest
+          python3 scripts/fetch_atlas_counts.py --only widairy,agair,nass || true
+          mkdir -p data/atlas/src/counts/capture/out2 && cp data/atlas/counts/widairy.json data/atlas/counts/agair.json data/atlas/src/counts/capture/out2/
       - name: Save to the raw branch
+        if: ${{ !cancelled() }}
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: bash scripts/push_raw.sh "atlas counts datcp capture" data/atlas/src/counts/capture
+        run: bash scripts/push_raw.sh "atlas counts recount" data/atlas/src/counts/capture/out2

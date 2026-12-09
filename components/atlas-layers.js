@@ -212,7 +212,7 @@ var SIDE={
 // A cell USDA keeps private ("D") is "withheld", never zero; a county a source does not cover is said, never zero.
 var CNTW={hpai:'bird flu',nass:'census livestock',widairy:'Wisconsin dairy herd',agair:'ag aircraft',dams:'dams'};
 (function(){ for(var k in CNTW) SIDE['cnt_'+k]={url:'/data/atlas/counts/'+k+'.json', why:'the '+CNTW[k]+' file did not load'}; })();
-var CNT_ZERO={hpai:1,agair:1,dams:1};      // a county with no row had none (a confirmation, a registration, a dam)
+var CNT_ZERO={hpai:1,agair:1,dams:1,widairy:1};      // a county with no row had none (a confirmation, a registration, a dam, a license)
 function cntD(k){ var S=SIDE['cnt_'+k]; return S&&S.ok?S.d:null; }
 function cntOut(D,f){ var sc=D.states_covered, st=ATLAS&&ATLAS.counties[f]&&ATLAS.counties[f].state; return !!(sc&&sc.indexOf(st)<0); }
 // the figure, or null; 'D' (withheld) and a county outside the source are null with their own words in cntWhy
@@ -227,10 +227,9 @@ function cday(iso){ return iso?sday(iso):''; }
 function cntWhy(L,f){
   var S=SIDE[L.side]; if(!S.done) return 'loading'; if(!S.ok) return S.why;
   var D=S.d, r=D.counties[f];
-  if(cntOut(D,f)) return 'Wisconsin only: no other state publishes its dairy license list by county';
+  if(cntOut(D,f)) return 'Wisconsin only: the map counts the Wisconsin dairy license list';
   if(r&&r[L.col]==='D') return 'withheld: USDA keeps the figure private where it would show one farm\'s numbers';
   if(r&&r[L.col]==='F') return 'fewer than 3 operators: no count is shown where it could point to one owner';
-  if(L.cnt==='widairy') return 'no line for this county in the state report';
   return 'not published for this county';
 }
 function cntWords(L){
@@ -240,7 +239,7 @@ function cntWords(L){
 }
 function cntSrc(k,D){
   if(k==='nass') return 'USDA NASS, 2022 Census of Agriculture. Withheld: USDA keeps a county\'s figure private where it would show one farm\'s numbers; it is never a zero.';
-  if(k==='widairy'){ var w=(D.state||{}).WI||{}; return 'Wisconsin dairy license list (DATCP) as tabled by USDA NASS, '+cday(D.as_of)+': '+fmt(w.herds,0)+' herds in the state'+(w.herds_year_ago!=null?', '+fmt(w.herds_year_ago,0)+' a year before':'')+'. Milk cow herds only; no other state publishes a county herd list.'; }
+  if(k==='widairy'){ var w=(D.state||{}).WI||{}; return 'Wisconsin dairy license list (DATCP), printed '+cday(D.as_of)+': '+fmt(w.herds,0)+' licensed milk cow herds in the state, plus '+fmt(w.goat_dairies,0)+' goat and '+fmt(w.sheep_dairies,0)+' sheep dairies. Licenses, not cows.'; }
   if(k==='hpai') return 'USDA APHIS bird flu confirmations, read '+cday(D.updated)+'. This season runs from '+cday(D.season_start)+'. Flocks, not birds; backyard flocks count the same as big barns. Backyard follows the USDA split and takes in live bird markets.';
   if(k==='agair') return (D.basis==='registry'?'FAA aircraft registry, read '+cday(D.as_of):'FAA aircraft registry records as compiled in '+SMON[Number(String(D.as_of).slice(5,7))-1]+' '+String(D.as_of).slice(0,4)+' (a list of drone and ag aircraft operators)')
     +'. Spray drone and ag airplane models only, each counted where its owner\'s registration address is, which is not always where it flies.';
@@ -257,7 +256,7 @@ function cntCard(L,c,f){
   if(L.cnt==='agair'&&r&&r[0]!=='F'){ ls.push(plu(r[1],'spray drone','spray drones')+', '+plu(r[2],'ag airplane','ag airplanes')+', '+plu(r[0],'owner','owners'));
     if(r[3]&&r[3].length) ls.push('Most common makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', ')); }
   if(L.cnt==='dams'&&r) ls.push(fmt(r[1],0)+' high, '+fmt(r[2],0)+' significant, '+fmt(r[3],0)+' low hazard'+(r[0]-r[1]-r[2]-r[3]>0?', '+fmt(r[0]-r[1]-r[2]-r[3],0)+' not rated':''));
-  if(L.cnt==='widairy'&&r){ ls.push(fmt(r[1],0)+' grade A, '+fmt(r[2],0)+' grade B'); if(r[3]!=null) ls.push(fmt(r[3],0)+' a year before ('+cday(D.year_ago)+')'); }
+  if(L.cnt==='widairy'&&r&&(r[1]||r[2])) ls.push('Plus '+plu(r[1],'goat dairy','goat dairies')+(r[2]?' and '+plu(r[2],'sheep dairy','sheep dairies'):''));
   return esc(L.label)+': <b>'+esc(fmtv(L,v))+'</b>'+(ls.length?'<br>'+ls.map(esc).join('<br>'):'');
 }
 // the county record's lines for all five sources, filled once their files are in (the panel does not wait for them)
@@ -274,8 +273,8 @@ function cntPanel(fips){
         var raw=(D.counties[fips]||[])[x[1]], v=cval('nass',fips,x[1]);
         if(raw==='D') h+=fact(x[0],'withheld','USDA keeps it private where it would show one farm',true); else if(v!=null) h+=fact(x[0],v===0?'none reported':fmt(v,0)+x[2]); else h+=fact(x[0],'not published','',true); });
       src.push('livestock: USDA NASS 2022 census'); }
-    D=cntD('widairy'); if(D&&!cntOut(D,fips)){ r=D.counties[fips]; h+=facthead('Licensed dairy herds');
-      h+=r?fact(cday(D.as_of), plu(r[0],'herd','herds'), r[3]!=null?fmt(r[3],0)+' a year before':''):fact(cday(D.as_of),'no line in the state report','',true); src.push('dairy herds: Wisconsin DATCP license list via USDA NASS'); }
+    D=cntD('widairy'); if(D&&!cntOut(D,fips)){ r=D.counties[fips]||[0,0,0]; h+=facthead('Licensed dairy herds');
+      h+=fact(cday(D.as_of), plu(r[0],'milk cow herd','milk cow herds'), r[1]||r[2]?'plus '+plu(r[1],'goat dairy','goat dairies')+(r[2]?' and '+plu(r[2],'sheep dairy','sheep dairies'):''):''); src.push('dairy herds: Wisconsin dairy license list (DATCP)'); }
     D=cntD('agair'); if(D){ r=D.counties[fips]||[0,0,0,[]]; h+=facthead('Spray drones and ag airplanes');
       h+=r[0]==='F'?fact('Registered here','fewer than 3 operators','no aircraft or maker count where it could point to one owner',true)
         :fact('Registered here', plu(r[1],'spray drone','spray drones')+' · '+plu(r[2],'ag airplane','ag airplanes'), plu(r[0],'owner','owners')+(r[3].length?'; makers: '+r[3].map(function(m){ return m[0]+' '+fmt(m[1],0); }).join(', '):''));
