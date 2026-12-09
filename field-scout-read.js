@@ -2374,14 +2374,14 @@ window.__fsRead = function (FSX) {
     else if(!M['fs-rent']) li('Rent', W);
     var lv=F.landVal;
     if(lv && lv.kind==='sale') li('Land', '<b>$'+Math.round(lv.med).toLocaleString('en-US')+'/ac</b>, the middle of '+lv.n+' recorded farm sales'+(lv.from?', '+lv.from+' to '+lv.to:''));
-    else if(lv && lv.kind==='isu') li('Land', 'Iowa State estimates <b>$'+Math.round(lv.v).toLocaleString('en-US')+'/ac</b> ('+esc(lv.asOf)+' survey)'+
-      (lv.census?' <br><span class="fs-ans2">'+lv.census.year+' census: $'+Math.round(lv.census.v).toLocaleString('en-US')+'/ac</span>':''));
+    else if(lv && lv.kind==='isu') li('Land', 'Iowa State estimates <b>$'+Math.round(lv.v).toLocaleString('en-US')+'/ac</b> ('+esc(lv.asOf)+')'+
+      (lv.census?' <br><span class="fs-ans2">'+lv.census.year+' census $'+Math.round(lv.census.v).toLocaleString('en-US')+'/ac</span>':''));
     else if(lv && lv.kind==='census') li('Land', '<b>$'+Math.round(lv.v).toLocaleString('en-US')+'/ac</b>, '+lv.year+' census');
     else if(lv===undefined && !M['fs-landval']) li('Land', W);
     var g=F.gauge;
     if(!(se && se.pNow!=null) && g && g.total!=null) se={ pNow:g.total, thru:g.thru, pct:g.pct, station:g.station, mi:g.mi, cpct:g.cpct };
     if(se && se.pNow!=null) li('Rain', '<b>'+se.pNow.toFixed(1)+' in</b> since Jan 1'+(se.thru?' through '+esc(isoLabel(se.thru)):'')+(se.pct!=null?', '+Math.round(se.pct)+'% of normal':'')+(se.station?' at '+esc(se.station)+(se.mi!=null?', '+Math.round(se.mi)+' mi':''):'')+
-      (se.cpct!=null?'; county average '+se.cpct+'% of normal':''));
+      (se.cpct!=null?'; county average '+se.cpct+'%':''));
     else if(se===undefined && !M['fs-season']) li('Rain', W);
     return out.length ? '<ul class="fs-answer-act">'+out.join('')+'</ul>' : '';
   }
