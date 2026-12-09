@@ -630,6 +630,8 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
       <p class="an-read" id="an-read" role="status" aria-live="polite">Tap a county for its figure and its page.</p>
       <div class="an-acts"><button type="button" id="an-fs" aria-pressed="false" aria-controls="an-fs-note">Farms for sale</button><a class="pri" id="an-pic" href="/farmland-atlas/states/">Save the U.S. drought picture</a><button type="button" id="an-copy">Copy link to this map</button><span class="fa-note" id="an-copied" role="status"></span></div>
       <p class="fs-note" id="an-fs-note" role="status" hidden></p>
+      <div class="an-acts an-pts" role="group" aria-label="Plants, markets, wind and solar on the map"><button type="button" data-pts="bio" aria-pressed="false" aria-controls="an-pts-note">Ethanol and biodiesel</button><button type="button" data-pts="auc" aria-pressed="false" aria-controls="an-pts-note">Livestock auctions</button><button type="button" data-pts="wind" aria-pressed="false" aria-controls="an-pts-note">Wind and solar</button></div>
+      <p class="ap-note" id="an-pts-note" role="status" hidden></p>
       <a class="fa-mycty" id="fa-mycty" href="/farmland-atlas/states/" hidden></a>
       <section class="an-rail" id="an-rail" aria-label="Counties on this map"></section>
       <details class="an-vd" id="an-vd"><summary>Sources and vintages <span class="an-built">· built <b id="an-built">-</b> · <b id="an-n">-</b><span id="an-nw"> counties</span></span></summary><ul class="an-vint" id="an-vint"></ul></details>
@@ -988,13 +990,21 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var h=(location.hash||'').replace(/^#/,'').split('&').filter(function(p){return p&&p.slice(0,2)!=='l=';});h.push('l=afida');location.hash=h.join('&');
 });})();
 </script>
-  <script src="/components/atlas-now.js?v=17" defer></script>
+  <script src="/components/atlas-now.js?v=18" defer></script>
 <script>/* if the map script itself does not come (an error, a dead connection), after 10 s the map box says so with Try
    again (a reload), as the script does for its data, and a linked map's column shows again (atlas-now.css .failed) */
 setTimeout(function(){if(window.AtlasNowRan)return;var r=document.getElementById('an'),w=document.getElementById('an-wait');if(!r||!w)return;
 r.classList.add('failed');var l=document.getElementById('an-lede'),d=l?l.getAttribute('data-day'):'';
 w.textContent='The map did not load.'+(d?' The figures above are from different days; the newest is from '+d+'.':'')+' ';
 var b=document.createElement('button');b.type='button';b.id='an-retry';b.textContent='Try again';b.addEventListener('click',function(){location.reload();});w.appendChild(b);},10000);
+</script>
+<script>/* Plants, markets, wind and solar (Dec 9, 2026): read only when a button is pressed or a county record opens
+   (components/atlas-points.js; AtlasPointsLoad is what components/atlas-layers.js calls for the county lines) */
+(function(){var P=null;window.AtlasPointsLoad=function(){if(window.AtlasPoints)return Promise.resolve(window.AtlasPoints);if(P)return P;
+  P=new Promise(function(ok,no){var s=document.createElement('script');s.src='/components/atlas-points.js?v=1';s.onload=function(){ok(window.AtlasPoints);};s.onerror=function(){P=null;no(new Error('points'));};document.head.appendChild(s);});return P;};
+  [].forEach.call(document.querySelectorAll('.an-pts button[data-pts]'),function(b){b.addEventListener('click',function(){
+    window.AtlasPointsLoad().then(function(A){A.toggle(b);},function(){var n=document.getElementById('an-pts-note');n.textContent=b.textContent+' did not load. Try the button again in a minute.';n.hidden=false;});});});
+})();
 </script>
 <script>/* Farms for sale (Dec 2, 2026): brokers' listings, loaded only when the button is pressed (components/atlas-listings.js) */
 (function(){var b=document.getElementById('an-fs');if(!b)return;var L=null;b.addEventListener('click',function(){

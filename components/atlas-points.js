@@ -173,10 +173,10 @@ function county(el,fips){
         h+=line(p[1],num(rs.length),'<ul class="ap-cl">'+rs.slice(0,12).map(function(r){return item(p[0],r);}).join('')+'</ul>'+(rs.length>12?'and '+num(rs.length-12)+' more. ':'')+esc(credit(ix.layers[p[0]])));
       });
       el.innerHTML=h?'<div class="fa-fh">Plants, markets, wind and solar</div>'+h:'';
-      el.hidden=!h;
+      el.style.display=h?'contents':'none';     // its lines sit in the record's own grid
       return n;
     });
-  },function(){el.hidden=true;return 0;});
+  },function(){el.style.display='none';return 0;});
 }
 window.AtlasPoints={toggle:toggle,county:county,_rows:rows,_index:index};
 })();
