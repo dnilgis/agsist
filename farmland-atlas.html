@@ -288,6 +288,9 @@ button,a,[role="button"]{touch-action:manipulation}
 .fa-quick button,.fa-mycty{padding:.5rem .9rem;border-radius:var(--r-md);border:1px solid var(--gold);background:var(--surface);color:var(--text);font-weight:700;min-height:44px;cursor:pointer}
 .fa-mycty{display:inline-flex;align-items:center;text-decoration:none;margin:0 0 .8rem}
 .fa-mycty[hidden],.fa-quick[hidden]{display:none}
+/* a shared map link opens on the map: the Field Scout line is for a first visit (the map keeps its first phone screen) */
+html.an-maplinked .fa-scout{display:none}
+.fa-scout{margin:-.35rem 0 .75rem}.fa-scout a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
 .fa-notice{border:1px solid var(--border);border-left:2px solid var(--gold);padding:.7rem .9rem;border-radius:var(--r-md);font-size:.85rem;color:var(--text-dim);margin:0 0 1rem;line-height:1.55}
 .fa-seedbox{border:1px solid var(--border);border-radius:var(--r-lg);padding:.2rem 1rem;margin:0 0 1.2rem;background:var(--surface)}
 .fa-seedbox p{font-size:.86rem;line-height:1.6;color:var(--text-dim);margin:.6rem 0}
@@ -532,7 +535,7 @@ details.fa-arith .body a{color:var(--gold)}
 .ls-map .usm-read{position:absolute;left:0;right:0;top:100%;margin:.35rem 0 0;font-size:.82rem;color:var(--text-muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-leg{font-size:.8rem;color:var(--text-muted);margin:.2rem 0 .8rem;line-height:1.7}
 .ls-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 .3rem 0 .5rem;vertical-align:-1px}
-.ls-k-county,.ls-county{background:#2e7d4f}.ls-k-region,.ls-region{background:#7fb08f}.ls-k-usda,.ls-usda{background:#c9d6cd}
+.ls-k-county,.ls-county{background:#2e7d4f}.ls-lv.ls-county{color:#fff}.ls-k-region,.ls-region{background:#7fb08f}.ls-k-usda,.ls-usda{background:#c9d6cd}
 .ls-t{width:100%;border-collapse:collapse;font-size:.8rem}
 .ls-t thead th{text-align:left;padding:0;border-bottom:1px solid var(--border-2);white-space:nowrap}
 .ls-t thead button{all:unset;cursor:pointer;display:block;padding:.45rem .6rem;min-height:28px;font-size:.78rem;color:var(--text-muted)}
@@ -561,7 +564,7 @@ details.fa-arith .body a{color:var(--gold)}
 }
 </style>
 <link rel="stylesheet" href="/components/src-fold.css?v=2">
-<link rel="stylesheet" href="/components/atlas-now.css?v=13">
+<link rel="stylesheet" href="/components/atlas-now.css?v=14">
 <noscript><style>.an-wait{display:none}</style></noscript>
 <script>/* a link to a state: its answer line can run to three lines on a phone, so the line holds that room from the first paint;
    a link to another map: the baked U.S. drought key, caption and note are not that map's, so the map column waits unseen */
@@ -607,6 +610,7 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
       <button type="submit">Open its page</button>
       <span class="fa-note" id="fa-qq-status" role="status"></span>
     </form>
+    <p class="fa-note fa-scout">One field, not the whole county: <a href="/field-scout">read it in Field Scout</a>, soils, crops, rain and the nearest bid.</p>
 <!--SEED:an-tiles0-->
 <div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">37.8%</b><span class="an-ts">Lower 48 states, map of Dec 1</span></div><div class="an-tile"><span class="an-tl">Cash rent, median county</span><b class="an-tb">$68.50</b><span class="an-ts">An acre, non-irrigated, 2026, 2,359 counties</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">35¢ under</b><span class="an-ts">616 counties, 23 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
 <!--/SEED:an-tiles0-->
@@ -632,7 +636,7 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
       <p class="fs-note" id="an-fs-note" role="status" hidden></p>
       <a class="fa-mycty" id="fa-mycty" href="/farmland-atlas/states/" hidden></a>
       <section class="an-rail" id="an-rail" aria-label="Counties on this map"></section>
-      <details class="an-vd" id="an-vd"><summary>Sources and vintages <span class="an-built">· built <b id="an-built">-</b> · <b id="an-n">-</b><span id="an-nw"> counties</span></span></summary><ul class="an-vint" id="an-vint"></ul></details>
+      <details class="an-vd" id="an-vd"><summary>Sources and vintages <span class="an-built">Built <b id="an-built">-</b> · <b id="an-n">-</b><span id="an-nw"> counties</span></span></summary><ul class="an-vint" id="an-vint"></ul></details>
       <div id="an-panel"></div>
     </div><div class="an-side" id="an-side" aria-live="polite"></div></div>
   </section>
@@ -988,7 +992,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var h=(location.hash||'').replace(/^#/,'').split('&').filter(function(p){return p&&p.slice(0,2)!=='l=';});h.push('l=afida');location.hash=h.join('&');
 });})();
 </script>
-  <script src="/components/atlas-now.js?v=17" defer></script>
+  <script src="/components/atlas-now.js?v=18" defer></script>
 <script>/* if the map script itself does not come (an error, a dead connection), after 10 s the map box says so with Try
    again (a reload), as the script does for its data, and a linked map's column shows again (atlas-now.css .failed) */
 setTimeout(function(){if(window.AtlasNowRan)return;var r=document.getElementById('an'),w=document.getElementById('an-wait');if(!r||!w)return;
