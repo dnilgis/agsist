@@ -61,7 +61,9 @@ jobs:
           --cron "23 9 3 * *"
           --cron "23 9 * * 3"
       - id: m
-        run: echo "mode=$([ "$(date -u +%d)" = 03 ] && echo full || echo weekly)" >> "$GITHUB_OUTPUT"
+        env:
+          TICK_DAY: ${{ steps.g.outputs.tick_day }}
+        run: echo "mode=$([ "$TICK_DAY" = 03 ] && echo full || echo weekly)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: gate
