@@ -1,0 +1,129 @@
+name: Release watch
+
+# USDA releases read at the minute they land, and a review list of new farm policy items.
+
+on:
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 03"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "watch (the open release windows), radar (the policy review list) or both"
+        type: choice
+        options: [both, watch, radar]
+        default: both
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ ((github.event.workflow_run.name == 'Fetch Grain Bids' && vars.CLOCK_LIVE == '1') || (github.event.workflow_run.name == 'Tick 03' && !(contains(github.event.workflow_run.display_title, ' release-watch.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))) && format('release-watch-{0}', github.run_id) || 'release-watch' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 03' || (contains(github.event.workflow_run.display_title, ' release-watch.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      watch: ${{ steps.g.outputs.watch }}
+      radar: ${{ steps.g.outputs.radar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/release_watch.py
+            scripts/usda_dates.py
+            scripts/freshness.py
+            scripts/freshness.json
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PART: ${{ inputs.part }}
+        run: python3 scripts/release_watch.py gate
+
+  watch:
+    needs: gate
+    if: needs.gate.outputs.watch == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/wasde.json
+            data/crop-progress.json
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - name: Test the watcher this run is about to use
+        run: python3 scripts/release_watch.py --selftest
+      - name: Watch the open releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TOKEN: ${{ secrets.CLOCK_TOKEN }}
+          OWNER_TO:  ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+        run: python3 scripts/release_watch.py watch
+
+  radar:
+    needs: gate
+    if: needs.gate.outputs.radar == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/disaster/designations.json
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - name: Test the radar this run is about to use
+        run: python3 scripts/policy_radar.py --selftest
+      - name: List new farm policy items for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+          OWNER_TO:  ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+        run: python3 scripts/policy_radar.py run
