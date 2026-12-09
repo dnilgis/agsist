@@ -1,11 +1,12 @@
 name: gov-probe
 
 # A one-off reachability check of the USDA and STB data hosts, started by hand.
+# (temporary capture version for fx/release-watch; reverted before the pull request)
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: gov-probe
@@ -16,26 +17,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Fetch each source once and log the status, type and first bytes
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /README.md
+          sparse-checkout-cone-mode: false
+      - name: Fetch each USDA and FSA news source once with the approved browser label (Dec 9) and keep the answer
         env:
-          UA: "AGSIST-research/1.0 (+https://agsist.com)"
+          UA: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
         run: |
           set +e
+          mkdir -p .capture
+          : > .capture/status.tsv
           probe() {
-            echo "=================== $1"
-            code=$(curl -sS -L -A "$UA" --max-time 30 --max-filesize 5000000 -o body.out \
-              -w "%{http_code} type=%{content_type} size=%{size_download}" "$1" 2>err.out)
-            echo "HTTP $code"
-            [ -s err.out ] && head -c 300 err.out && echo
-            echo "--- first 300 bytes"
-            head -c 300 body.out | tr -c '[:print:]\n' '?'
-            echo
-            rm -f body.out err.out
+            code=$(curl -sS -L --compressed -A "$UA" --max-time 40 --max-filesize 5000000 -o ".capture/$1" \
+              -D ".capture/$1.headers" -w "%{http_code}\t%{content_type}\t%{size_download}" "$2" 2>".capture/$1.err")
+            printf '%s\t%s\t%s\t%s\n' "$1" "$code" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$2" >> .capture/status.tsv
+            echo "$1 HTTP $code"
             sleep 2
           }
-          for id in tb7q-kn5i cvu8-kpyk deqi-uken sruw-w49i; do
-            probe "https://agtransport.usda.gov/resource/$id.json?\$limit=3"
-          done
-          probe "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/cause_of_loss/"
-          probe "https://quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&year=2025&state_alpha=IA&format=JSON"
-          probe "https://www.stb.gov/reports-data/rail-service-data/"
+          probe usda-rss.xml "https://www.usda.gov/rss/latest-releases.xml"
+          probe fsa-news.html "https://www.fsa.usda.gov/news-events/news"
+          cat .capture/status.tsv
+      - name: Keep the answers on this branch
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          git add --sparse -f .capture
+          git commit -m "capture: gov answers $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
