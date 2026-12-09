@@ -20,6 +20,7 @@ on:
         default: "services"
   schedule:
     - cron: '23 9 3 * *'
+    - cron: '23 9 * * 3'
   workflow_run:
     workflows: ["Fetch Grain Bids", "Tick 07"]
     types: [completed]
@@ -37,6 +38,7 @@ jobs:
       contents: read
     outputs:
       go: ${{ steps.g.outputs.go }}
+      mode: ${{ steps.m.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +59,10 @@ jobs:
         run: >-
           python3 scripts/cron_gate.py tick --workflow land-data.yml --max-lag 360
           --cron "23 9 3 * *"
+          --cron "23 9 * * 3"
+      # The 3rd is the full monthly read; the Wednesday tick reads the weekly states only (Dec 9, 2026)
+      - id: m
+        run: echo "mode=$([ "$(date -u +%d)" = 03 ] && echo full || echo weekly)" >> "$GITHUB_OUTPUT"
 
   build:
     needs: gate
@@ -122,7 +128,7 @@ jobs:
           git -c user.name="AGSIST Bot" -c user.email=bot@agsist.com commit -qm "WI RETR explore $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$B"
       - name: Check parcel services
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.task == 'services' || inputs.task == 'discover' || startsWith(inputs.task, 'discover:') || inputs.task == 'all') }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || inputs.task == 'services' || inputs.task == 'discover' || startsWith(inputs.task, 'discover:') || inputs.task == 'all') }}
         run: |
           T="${{ inputs.task }}"
           case "$T" in
@@ -191,7 +197,7 @@ jobs:
           fi
           rm -f data/land-raw/soil/*-soil.json.gz
       - name: Florida sales (agsist-data)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all' || inputs.task == 'fl') }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all' || inputs.task == 'fl') }}
         continue-on-error: true
         timeout-minutes: 30
         env:
@@ -210,8 +216,14 @@ jobs:
         run: |
           if [ -f "$RUNNER_TEMP/agsist-data/land/fl/index.json" ]; then ln -sfn "$RUNNER_TEMP/agsist-data/land" data/land-hosted; echo "Florida county files linked for the builders"; else echo "no Florida county files in this run"; fi
       - name: Build transfers
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all') }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all') }}
         run: python3 scripts/dev/quiet.py transfers -- python scripts/fetch_land_sales.py MN IL IN VT NJ MD || echo "::warning::no state's transfers were written"
+      - name: Weekly transfers (Illinois, Indiana, Vermont, Maryland)
+        if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode == 'weekly' }}
+        run: python3 scripts/dev/quiet.py transfers-weekly -- python scripts/fetch_land_sales.py IL IN VT MD || echo "::warning::no weekly state's transfers were written"
+      - name: Is Wisconsin's newest monthly report missing?
+        id: wi
+        run: python3 scripts/fetch_land_sales.py --wi-behind >> "$GITHUB_OUTPUT"
       - name: Vermont transfers only
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'vt' }}
         run: python3 scripts/dev/quiet.py transfers-vt -- python scripts/fetch_land_sales.py VT || echo "::warning::Vermont transfers were not written"
@@ -225,7 +237,7 @@ jobs:
         run: python3 scripts/dev/quiet.py transfers-nj -- python scripts/fetch_land_sales.py NJ || echo "::warning::New Jersey deeds were not written"
       - name: Wisconsin transfer returns (browser)
         continue-on-error: true
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all' || inputs.task == 'wi-newest' || inputs.task == 'wi-transfers' || startsWith(inputs.task, 'wi-transfers:')) }}
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && steps.wi.outputs.behind == '1') || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all' || inputs.task == 'wi-newest' || inputs.task == 'wi-transfers' || startsWith(inputs.task, 'wi-transfers:')) }}
         run: |
           python3 -m venv "$RUNNER_TEMP/pw"
           "$RUNNER_TEMP/pw/bin/pip" install -q playwright==1.56.0
