@@ -5,7 +5,7 @@
  "counts": {
   "live_boards": 2155,
   "with_parent": 132,
-  "with_dest": 137,
+  "with_dest": 134,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4,
@@ -13,7 +13,7 @@
   },
   "dest_by_brand": {
    "ADM": 33,
-   "AGP": 28,
+   "AGP": 27,
    "Big River": 6,
    "Bunge": 5,
    "CGB": 11,
@@ -21,7 +21,7 @@
    "Green Plains": 4,
    "Ingredion": 2,
    "Marquis": 6,
-   "POET": 11,
+   "POET": 9,
    "Valero": 4,
    "Viserion": 5
   },
@@ -918,31 +918,6 @@
    "dest": "Green Plains",
    "dv": "location"
   },
-  "farmerswin-agpmasoncity": {
-   "elevId": "e8jam8a9cw",
-   "dest": "AGP",
-   "dv": "location"
-  },
-  "farmerswin-poetfairbank": {
-   "elevId": "ez7yaq8md0",
-   "dest": "POET",
-   "dv": "location"
-  },
-  "farmerswin-poetshellrock": {
-   "elevId": "ek6gke6bgx",
-   "dest": "POET",
-   "dv": "location"
-  },
-  "farmerswin-valero": {
-   "elevId": "ebsf77fnha",
-   "dest": "Valero",
-   "dv": "location"
-  },
-  "farmerswin-viserion": {
-   "elevId": "ey734h2jkj",
-   "dest": "Viserion",
-   "dv": "location"
-  },
   "fivestar-agpmasoncity": {
    "elevId": "ec5vrhm1je",
    "dest": "AGP",
@@ -1242,6 +1217,16 @@
    "elevId": "ef7wxjzrp7",
    "parent": "Stephenson Service Company",
    "pv": "change:oc01"
+  },
+  "premiercooperative-valerocc": {
+   "elevId": "ehysxd2cqp",
+   "dest": "Valero",
+   "dv": "location"
+  },
+  "premiercooperative-viserionmcgregor": {
+   "elevId": "e67nm42geg",
+   "dest": "Viserion",
+   "dv": "location"
   },
   "rivervalleycoop-admburlington": {
    "elevId": "et31eareze",
