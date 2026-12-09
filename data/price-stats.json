@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-08T21:55:03Z",
+  "updated": "2026-12-09T21:50:50Z",
   "corn": {
-    "pct": 29,
-    "cur": 4.385,
+    "pct": 30,
+    "cur": 4.3975,
     "lo": 3.6775,
     "hi": 8.1825,
     "median": 4.6363,
     "n": 262,
     "years": 5,
-    "read": "At the 29th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 30th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       5.885,
       5.9325,
@@ -276,14 +276,14 @@
     "hist_to": "2026-12-07"
   },
   "soybean": {
-    "pct": 56,
-    "cur": 12.645,
+    "pct": 57,
+    "cur": 12.71,
     "lo": 9.3875,
     "hi": 17.455,
     "median": 12.075,
     "n": 262,
     "years": 5,
-    "read": "At the 56th percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 57th percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       12.6775,
       12.8525,
@@ -551,14 +551,14 @@
     "hist_to": "2026-12-07"
   },
   "wheat": {
-    "pct": 28,
-    "cur": 5.5275,
+    "pct": 20,
+    "cur": 5.385,
     "lo": 4.985,
     "hi": 13.48,
     "median": 6.0013,
     "n": 262,
     "years": 5,
-    "read": "At the 28th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 20th percentile of the last 5 years \u2014 historically low \u2014 below most of the last 5 years (n = 262 weekly closes, continuous front-month).",
     "hist": [
       7.82,
       7.75,
@@ -827,7 +827,7 @@
   },
   "cattle": {
     "pct": 72,
-    "cur": 217.25,
+    "cur": 217.15,
     "lo": 131.575,
     "hi": 257.45,
     "median": 184.45,
@@ -1101,14 +1101,14 @@
     "hist_to": "2026-12-07"
   },
   "feeders": {
-    "pct": 74,
-    "cur": 324.975,
+    "pct": 73,
+    "cur": 322.375,
     "lo": 153.125,
     "hi": 375.5,
     "median": 249.6375,
     "n": 262,
     "years": 5,
-    "read": "At the 74th percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 73rd percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       164.875,
       160.25,
