@@ -39,3 +39,24 @@ jobs:
           probe "https://pubfs-rma.fpac.usda.gov/pub/Web_Data_Files/Summary_of_Business/cause_of_loss/"
           probe "https://quickstats.nass.usda.gov/api/api_GET/?commodity_desc=CORN&year=2025&state_alpha=IA&format=JSON"
           probe "https://www.stb.gov/reports-data/rail-service-data/"
+
+  # Dec 9, 2026 (fx/atlas-points): one real copy of each new Farmland Atlas point source, saved to the raw branch
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - name: Capture the point sources
+        run: python3 scripts/capture_atlas_points.py --selftest && python3 scripts/capture_atlas_points.py
+      - name: Save to the raw branch
+        if: ${{ !cancelled() }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: bash scripts/push_raw.sh "atlas points capture" data/atlas/src/points/capture
