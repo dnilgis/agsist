@@ -1,0 +1,97 @@
+name: Disaster designations
+
+# Weekly USDA disaster designations by county.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '47 10 * * 3'
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 05"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 05' || (contains(github.event.workflow_run.display_title, ' disaster-designations.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cron_gate.py
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cron_gate.py tick --workflow disaster-designations.yml --max-lag 360
+          --cron "47 10 * * 3"
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: disaster-designations
+      cancel-in-progress: false
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install openpyxl
+        run: pip install --quiet openpyxl==3.1.5
+      - name: Selftest
+        run: python scripts/fetch_disaster_designations.py --selftest
+      - name: Fetch and write data/disaster/designations.json
+        timeout-minutes: 15
+        run: python scripts/fetch_disaster_designations.py
+      - name: Commit if changed (race-tolerant)
+        run: |
+          set -e
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          FILES="data/disaster/designations.json"
+          rm -rf /tmp/dd && mkdir -p /tmp/dd
+          for f in $FILES; do
+            [ -e "$f" ] && cp -r --parents "$f" /tmp/dd/ || true
+          done
+          [ -n "$(ls -A /tmp/dd)" ] || { echo "No output; nothing to commit."; exit 0; }
+          BR="${GITHUB_REF_NAME:-main}"
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BR"
+            git reset --hard "origin/$BR"
+            mkdir -p data && cp -r /tmp/dd/data/. data/
+            for f in $FILES; do [ -e "$f" ] && git add "$f" || true; done
+            if git diff --staged --quiet; then echo "No change."; exit 0; fi
+            git commit -m "Update disaster designations $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
+            echo "Push race on attempt $i; re-syncing to origin/$BR..."
+            sleep $((RANDOM % 4 + 2))
+          done
+          echo "Failed to push after 5 attempts."; exit 1
