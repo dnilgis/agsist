@@ -6,6 +6,7 @@ arc-plc-refresh.yml	23 22 * * 1
 arc-plc-refresh.yml	23 6 16 3 *
 arc-plc-refresh.yml	23 6 19 12 *
 arcplc-reminder.yml	10 14,17,20 * 11,12,2,3 *
+atlas-counts.yml	41 10 * * 2
 audit.yml	40 11 * * *
 bid-archive-check.yml	19 10 6 * *
 bids-mirror.yml	47 7 * * 0
