@@ -1,0 +1,26 @@
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+x-content-type-options: nosniff
+x-drupal-dynamic-cache: MISS
+link: </themes/custom/fsa/USDA-icon.png>; rel="icon"; type="image/png"
+content-language: en
+x-frame-options: SAMEORIGIN
+last-modified: Wed, 09 Dec 2026 21:32:28 GMT
+etag: "1796851948-gzip"
+x-generator: Drupal 11 (https://www.drupal.org)
+cache-tags: config:block_list user:0 block_content:1 config:views.view.news node_list group_relationship_list group_relationship:13217 node:15191 group_relationship:13222 node:15196 group_relationship:13219 node:15193 group_relationship:13225 node:15199 group_relationship:13226 node:15200 config:field.storage.node.body config:field.storage.node.field_national config:field.storage.node.field_news_type config:field.storage.node.field_release_date group_list group_relationship_list:plugin:group_node:blog group_relationship_list:plugin:group_node:deadline group_relationship_list:plugin:group_node:event group_relationship_list:plugin:group_node:homepage group_relationship_list:plugin:group_node:landing_page group_relationship_list:plugin:group_node:news group_relationship_list:plugin:group_node:newsletter group_relationship_list:plugin:group_node:page group_relationship_list:plugin:group_node:person group_relationship_list:plugin:group_node:program group:27 taxonomy_term:16 config:filter.format.full_html group:38 group:24 group:36 CACHE_MISS_IF_UNCACHEABLE_HTTP_METHOD:form config:sitewide_alert.settings config:system.site rendered http_response config:user.role.anonymous config:group_role_list config:group.role.state_group-anonymous flexible_permissions group_relationship_list:plugin:group_membership:entity:0 config:system.menu.footer-column-about-fsa node:104 config:system.menu.footer-column-for-farmers-and-ra config:system.menu.footer-secondary node:591 node:10 node:15 config:system.menu.footer-social config:system.menu.main node:11030 node:10969 node:10975 node:10978 node:10979 node:12174 node:10984 node:12148 node:10985 node:10987 node:10990 node:10991 node:10994 node:10996 node:11004 node:13215 node:10970 node:10966 node:10981 node:12789 node:13841 node:12208 node:12813 node:10972 node:10973 node:10974 node:10976 node:12905 node:12160 node:10988 node:10989 node:13464 node:10993 node:13463 node:13084 node:11003 node:10962 node:14235 node:10971 node:10963 node:12501 node:13511 node:12241 node:12192 node:10998 node:14510 node:10968 node:10977 node:12595 node:125 node:91 node:98 node:100 node:111 node:67 node:49 node:48 node:61 node:63 node:65 node:14344 node:3 node:83 node:85 node:84 node:11029 node:11935 node:11936 node:11937 node:171 node:11 node:11957 node:11938 node:11031 node:13174 node:90 node:89 node:87 node:88 node:11380 node:11381 node:11382 block_content_view config:printable.settings config:system.menu.utility-menu node:606 node:14305 local_task config:easy_breadcrumb.settings
+x-drupal-cache: HIT
+content-encoding: gzip
+x-varnish: 1442304
+grace: 
+x-varnish-cache: MISS
+accept-ranges: bytes
+content-length: 13430
+cache-control: public, max-age=60
+expires: Wed, 09 Dec 2026 22:01:01 GMT
+date: Wed, 09 Dec 2026 22:00:01 GMT
+vary: Accept-Encoding
+alt-svc: h3=":443"; ma=93600
+strict-transport-security: max-age=31536000 ; includeSubDomains ; preload
+akamai-grn: 0.f0680117.1796853601.6bc6c1e7
+
