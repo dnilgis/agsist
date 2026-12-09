@@ -331,6 +331,8 @@
     });
     var so=document.getElementById('fs-startover'); if(so) so.addEventListener('click', function(){ clearField(); flashHint('Tap the map to drop a fresh field'); });
     document.getElementById('fs-gps').addEventListener('click', locateMe);
+    // Dec 9 (Sig): on a phone My location sits in the first screen, in the invite; it is the same button's work
+    var gi=document.getElementById('fs-gps-inv'); if(gi) gi.addEventListener('click', locateMe);
     document.getElementById('fs-addr-go').addEventListener('click', searchAddr);
     var demoBtn=document.getElementById('fs-demo'); if(demoBtn) demoBtn.addEventListener('click', loadDemoField);
     document.getElementById('fs-addr').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); searchAddr(); }});
@@ -1115,7 +1117,7 @@
   // touch or key press, or when a field is picked. The print report, boundary
   // export and note photos are field-scout-extras.js, fetched on their buttons.
   // Both reach this file's variables through FSX (getters, so always the live value).
-  var FS_READ_SRC='/field-scout-read.js?v=36', FS_EXTRAS_SRC='/field-scout-extras.js?v=9';
+  var FS_READ_SRC='/field-scout-read.js?v=37', FS_EXTRAS_SRC='/field-scout-extras.js?v=9';
   var RM=null, XM=null, _rmP=null, _xmP=null;
   var FSX=Object.defineProperties({}, {
     map:{get:function(){ return map; }, set:function(v){ map=v; }},

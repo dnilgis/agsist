@@ -102,12 +102,14 @@
 .an-read a{color:var(--link,var(--an-accent))}#an-read button{margin-left:.3rem;min-height:32px;padding:.2rem .6rem}
 .an-qh{font-size:1.05rem;font-weight:700;color:var(--text);margin:0 0 .6rem}
 .an-qgrid{display:grid;gap:.55rem}
-.an-qcard{display:grid;grid-template-columns:120px 1fr;gap:.8rem;align-items:center;text-align:left;width:100%;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:4px;padding:.7rem;cursor:pointer;font:inherit}
+/* Dec 9 (Sig): one line a card, the label and its question */
+.an-qcard{display:block;text-align:left;width:100%;min-height:44px;box-sizing:border-box;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:4px;padding:.55rem .7rem;cursor:pointer;font:inherit;font-size:.9rem;line-height:1.4}
 .an-qcard:hover,.an-dbtn:hover{border-color:var(--an-accent)}
-.an-qcard canvas{width:120px;height:auto;display:block}
+.an-qcard .an-ql{display:inline;color:var(--an-accent);font-size:inherit;margin-right:.3rem}.an-qcard .an-qq{display:inline;font-weight:600;font-size:inherit;margin:0}
+@media(max-width:374px){.an-qcard{font-size:.75rem;padding:.55rem .5rem}.an-qcard .an-ql{margin-right:.2rem}}
 .an-ql{display:block;color:var(--an-accent);font-size:.85rem}.an-qq{display:block;font-weight:700;font-size:1rem;margin:.1rem 0 .25rem}
 .an-qa{display:block;font-size:.88rem;line-height:1.45;color:var(--text-dim)}
-@media(max-width:480px){.an-qcard{grid-template-columns:84px 1fr}.an-qcard canvas{width:84px}}
+
 .an-ask{color:var(--an-accent);font-weight:700;margin:0 0 .3rem}
 .an-ans{font-size:1.12rem;line-height:1.45;font-weight:700;color:var(--text);margin:0 0 .4rem}
 .an-ans2{font-size:.95rem;line-height:1.5;color:var(--text-dim);margin:0 0 .9rem}

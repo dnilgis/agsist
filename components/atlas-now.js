@@ -333,7 +333,9 @@ function paint(){
   var ph=!!(window.matchMedia&&matchMedia('(max-width:699px)').matches);
   $('an-key').innerHTML='<li class="an-kh">'+esc(viewName())+' counties</li>'+keyItems(l).map(function(x){ var bg=/^k\d$/.test(x[0])?' style="background:'+cs.getPropertyValue('--an-'+l.scale+'-'+x[0]).trim()+'"':'';
     var t=x[1]+' '+Number(x[2]).toLocaleString('en-US')+(x[3]?' '+x[3]:'');
-    return '<li><button type="button" data-k="'+x[0]+'" aria-pressed="false" aria-label="Show '+esc(t)+' on the map"><i class="'+x[0]+'"'+bg+'></i>'+esc(ph?(l.key==='drought'&&/^k\d$/.test(x[0])?DRS[+x[0].slice(1)]:shortLab(x[1])):x[1])+' <b>'+Number(x[2]).toLocaleString('en-US')+'</b></button></li>'; }).join('');
+    // a drought class names itself in words as well as D0 to D4: the full name, with the short one on a phone (the baked key's two spans)
+    var dk=l.key==='drought'&&/^k\d$/.test(x[0]), lab=dk?'<span class="an-kf">'+esc(x[1])+'</span><span class="an-kp">'+DRS[+x[0].slice(1)]+'</span>':esc(ph?shortLab(x[1]):x[1]);
+    return '<li><button type="button" data-k="'+x[0]+'" aria-pressed="false" aria-label="Show '+esc(t)+' on the map"'+(dk?' title="'+esc(x[1])+'"':'')+'><i class="'+x[0]+'"'+bg+'></i>'+lab+' <b>'+Number(x[2]).toLocaleString('en-US')+'</b></button></li>'; }).join('');
   $('an-key').hidden=false; var k0=$('an-key0'); if(k0) k0.parentNode.removeChild(k0);
   $('an-key').scrollLeft=0;
   answer(l);
@@ -476,11 +478,15 @@ function thumbs(){
 function headOf(q){ return NOW.questions.filter(function(x){return x.key===q;})[0].head; }
 // a question's answer for the view: the open state's own sentence (now.json ans, its headline map), else the U.S. one
 function qsay(q,gap){ var A=S.s&&NOW.ans&&NOW.ans[S.s], k=A&&headOf(q.key); if(gap) return A?A[k+'_gap']:NOW.say[q.key+'_sub']; return A&&A[k]?A[k]:NOW.say[q.key]; }
+// a map card under the map (a phone) repaints a map that is off screen: bring the map's top back into view (Dec 9 panel:
+// after the tap the map top sat at -1666 px)
+function toMap(){ var m=$('an-map'); if(m&&m.getBoundingClientRect().top<0) m.scrollIntoView({block:'start'}); }
 function side(){
   var box=$('an-side'), h='';
   if(!S.q){
     h='<h2 class="an-qh">Pick a question</h2><div class="an-qgrid">'+NOW.questions.map(function(q){
-      return '<button type="button" class="an-qcard" data-q="'+q.key+'"><canvas width="166" height="113" data-layer="'+q.head+'" aria-hidden="true"></canvas><span><b class="an-ql">'+esc(q.label)+'</b><span class="an-qq">'+esc(q.ask)+'</span><span class="an-qa">'+strong(qsay(q))+'</span></span></button>';
+      // Dec 9 (Sig): the five chips stay, and each card is one line, its label and question; the answer for the view is its title
+      return '<button type="button" class="an-qcard" data-q="'+q.key+'" title="'+esc((qsay(q)||{}).t||'')+'"><b class="an-ql">'+esc(q.label)+'</b> <span class="an-qq">'+esc(q.ask)+'</span></button>';
     }).join('')+'</div>';
   }else{
     var q=NOW.questions.filter(function(x){return x.key===S.q;})[0];
@@ -495,7 +501,7 @@ function side(){
   }
   box.innerHTML=h;
   [].forEach.call(box.querySelectorAll('[data-q]'),function(b){ b.addEventListener('click',function(){ ui(); go(b.getAttribute('data-q')); ga('atlas_now_question',{q:b.getAttribute('data-q')}); }); });
-  [].forEach.call(box.querySelectorAll('[data-m]'),function(b){ b.addEventListener('click',function(){ ui(); S.m=b.getAttribute('data-m'); paint(); side(); setLink(); save(); ga('atlas_now_layer',{layer:S.m}); }); });
+  [].forEach.call(box.querySelectorAll('[data-m]'),function(b){ b.addEventListener('click',function(){ ui(); S.m=b.getAttribute('data-m'); paint(); side(); setLink(); save(); toMap(); ga('atlas_now_layer',{layer:S.m}); }); });
   var mo=$('an-mopen'); if(mo) mo.addEventListener('click',function(){ mo.disabled=true; mo.textContent='Loading the maps'; oldList().then(side).catch(function(){ mo.disabled=false; mo.textContent='The maps did not load. Tap to try again.'; }); });
   thumbs();
 }
@@ -610,7 +616,7 @@ function mine(f){
 function vint(){
   var b=$('an-built'); if(b&&NOW.built){ b.textContent=dayW(NOW.built);
     // the county record's build day is not the maps' day (Nov 18 outside review): name each
-    var lb=b.previousSibling; if(lb&&lb.nodeType===3) lb.nodeValue=lb.nodeValue.replace(/built\s*$/,'county records built ');
+    var lb=b.previousSibling; if(lb&&lb.nodeType===3) lb.nodeValue=lb.nodeValue.replace(/built\s*$/i,'County records built ');
     if(NOW.maps&&!$('an-mapsday')){ b.insertAdjacentHTML('afterend','<span id="an-mapsday">, maps updated to <b>'+esc(dayW(NOW.maps))+'</b></span>'); } }
   vcount();
   var v=$('an-vint'); if(v&&NOW.vint) v.innerHTML=NOW.vint.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('');
