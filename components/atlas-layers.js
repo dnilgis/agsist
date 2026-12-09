@@ -196,7 +196,7 @@ var LAYERS=[
  {key:'dam_n',grp:'Dams',label:'Dams',ramp:'water',unit:'dams',k:0,log:true,side:'cnt_dams',cnt:'dams',col:0,
   v:function(c,f){return cv(this,f);},title:'Dams on the national inventory in the county, farm ponds and flood control dams included (log scale)'},
  {key:'dam_high',grp:'Dams',label:'High hazard dams',ramp:'loss',unit:'dams',k:0,side:'cnt_dams',cnt:'dams',col:1,
-  v:function(c,f){return cv(this,f);},title:'Dams rated high hazard: a failure would likely cost a life. The rating is about what lies below the dam, not the dam\'s condition'}
+  v:function(c,f){return cv(this,f);},title:'Dams rated high hazard: a failure would likely cost a life'}
 ];
 
 // ---------- the land pages' own files, read in place so the Atlas and those pages never disagree
@@ -235,7 +235,7 @@ function cntWhy(L,f){
 function cntWords(L){
   return L.cnt==='nass'?{kn:'none on farms', kx:'withheld to keep one farm\'s figure private'}
     :L.cnt==='hpai'?{kn:'no flock confirmed', kx:''}:L.cnt==='agair'?{kn:'none registered', kx:''}
-    :L.cnt==='dams'?{kn:'none on the inventory', kx:''}:null;
+    :L.key==='dam_high'?{kn:'no high hazard dam', kx:''}:L.cnt==='dams'?{kn:'none on the inventory', kx:''}:null;
 }
 function cntSrc(k,D){
   if(k==='nass') return 'USDA NASS, 2022 Census of Agriculture. Withheld: USDA keeps a county\'s figure private where it would show one farm\'s numbers; it is never a zero.';
@@ -282,7 +282,7 @@ function cntPanel(fips){
       h+=fact('On the national inventory', plu(r[0],'dam','dams'), r[0]?fmt(r[1],0)+' high hazard, '+fmt(r[2],0)+' significant':''); src.push('dams: U.S. Army Corps of Engineers'); }
     var miss=Object.keys(CNTW).filter(no).map(function(k){ return no(k); });
     if(src.length) h+='<div class="fa-note">Sources, '+esc(src.join('; '))+'.</div>';
-    if(miss.length) h+='<div class="fa-note">'+esc(miss.join('; '))+'. Try again later.</div>';
+    if(miss.length){ var mt=miss.join('; '); h+='<div class="fa-note">'+esc(mt.charAt(0).toUpperCase()+mt.slice(1))+'. Try again later.</div>'; }
     $('fa-cnt').innerHTML=h;
   });
 }
