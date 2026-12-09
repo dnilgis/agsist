@@ -65,7 +65,7 @@ function item(k,r){
 var NAME={bio:'Ethanol and biodiesel plants',meat:'Packing plants',auc:'Livestock auctions',wind:'Wind turbines',solar:'Large solar sites'};
 function credit(L){return L.agency+(L.dataset?', '+L.dataset:'')+(L.asof?', as of '+day(L.asof):'')+'.';}
 var CSS='.ap-g circle,.ap-g rect,.ap-g path{stroke:var(--bg,#111);cursor:pointer}'
-  +'.ap-bio{fill:#3f9d4a}.ap-meat{fill:#c0504d}.ap-auc{fill:#4a7fc1}.ap-wind{fill:#e8e8e8}.ap-solar{fill:#e2b33c}'
+  +'.ap-bio{fill:#3f9d4a}.ap-meat{fill:#c0504d}.ap-auc{fill:#4a7fc1}.ap-wind{fill:#e8e8e8}.ap-g .ap-wind{stroke:#4a4a4a}.ap-solar{fill:#e2b33c}'
   +'.ap-pop{position:absolute;z-index:6;left:.5rem;right:.5rem;bottom:.5rem;max-height:calc(100% - 1rem);overflow:auto;background:var(--surface);'
   +'border:1px solid var(--border-2,var(--border));border-radius:4px;padding:.5rem .75rem .35rem;font-size:.86rem;line-height:1.4;color:var(--text-dim)}'
   +'@media(min-width:700px){.ap-pop{left:auto;right:.5rem;bottom:auto;top:.5rem;width:330px}}'
