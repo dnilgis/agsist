@@ -81,8 +81,8 @@ function lk(f,l){ if(led(f,l)) return 's'; var r=ROWS[f], u=l.lead.uni&&r?r[COL[
 function saleLine(f,l,v){ var r=ROWS[f], w=(NOW.dates.sales||{})[STATE_OF[f]], ww=w?', '+monW(w[0])+' to '+monW(w[1]):'';
   return auc(f)?'Farm auction median, '+r[COL.sn]+' auction sales'+ww+': '+show(v,l):'Recorded sale median, '+r[COL.sn]+' sales'+ww+': '+show(v,l); }
 // a sale median whose middle half is as wide as the median or wider keeps its figure under the "read with care" hatch
-// (Dec 9, 2026; now.json sets sg "spread"), on the sale map and on the Land map where that median leads
-function care(f,l){ var r=ROWS[f]; return !!r&&COL.sg!=null&&r[COL.sg]==='spread'&&(l.key==='sale'||(!!l.lead&&led(f,l))); }
+// (Dec 9, 2026; now.json column spw is 1), on the sale map and on the Land map where that median leads
+function care(f,l){ var r=ROWS[f]; return !!r&&COL.spw!=null&&r[COL.spw]===1&&(l.key==='sale'||(!!l.lead&&led(f,l))); }
 function ledLine(f,l,v){ var k=lk(f,l); return k==='s'?saleLine(f,l,v):k==='u'?'Iowa State estimate, '+NOW.dates.isu_year+': '+show(v,l):'2022 census: '+show(v,l); }
 function monW(iso){ var d=new Date(String(iso).slice(0,10)+'T12:00:00Z'); return isNaN(d)?String(iso):d.toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}); }
 function gap(f,l){ var r=ROWS[f], g=r&&l.gcol?r[COL[l.gcol]]:null; return typeof g==='string'?g:null; }
@@ -192,10 +192,10 @@ function keyItems(l){
     else if(cs.length){ var kd=keyDp(cs,l); out.push(['k0','Under '+cut(cs[0],l,kd),n.k0]); for(var k=1;k<cs.length;k++) out.push(['k'+k,cut(cs[k-1],l,kd)+' to '+cut(cs[k],l,kd),n['k'+k]]); out.push(['k'+cs.length,cut(cs[cs.length-1],l,kd)+' or more',n['k'+cs.length]]); }
     if(l.kn) out.push(['kn',l.gaps[l.kn],n.kn]);
     if(l.lead){ var ks=0, kc=0, ku=0; for(f in HAS){ if(inView(f)&&/^k\d$/.test(cls(f,l))){ var lw=lk(f,l); if(lw==='s') ks++; else if(lw==='u') ku++; else kc++; } }
-      out.push(['ks','Outlined: recorded sale median, 5+ sales',ks]); out.push(['kcn','Not outlined: Iowa State estimate, '+NOW.dates.isu_year,ku]); out.push(['kcn','Not outlined: 2022 census',kc]); }
+      out.push(['ks','Outlined: recorded sale median, 5+ sales',ks]); if(ku) out.push(['ku','Not outlined: Iowa State estimate, '+NOW.dates.isu_year,ku]); out.push(['kcn','Not outlined: 2022 census',kc]); }
   }
-  var gx={}, gc={}; for(f in HAS){ if(inView(f)&&!outOf(f)){ var c=cls(f,l), g; if(c==='kx'){ g=gap(f,l)||'nodata'; gx[g]=(gx[g]||0)+1; } else if(c==='kc'){ g=gap(f,l); gc[g]=(gc[g]||0)+1; } } }
-  Object.keys(gc).forEach(function(g){ out.push(['kc',(l.gaps&&l.gaps[g])||'Read with care',gc[g]]); });
+  var gx={}, gc={}; for(f in HAS){ if(inView(f)&&!outOf(f)){ var c=cls(f,l), g; if(c==='kx'){ g=gap(f,l)||'nodata'; gx[g]=(gx[g]||0)+1; } else if(c==='kc'){ g=care(f,l)?'spread':gap(f,l); gc[g]=(gc[g]||0)+1; } } }
+  Object.keys(gc).forEach(function(g){ out.push(['kc',(l.gaps&&l.gaps[g])||(g==='spread'?'Read with care: prices spread wide':'Read with care'),gc[g]]); });
   Object.keys(gx).forEach(function(g){ out.push(['kx',(l.gaps&&l.gaps[g])||'No figure',gx[g]]); });
   if(n.ko) out.push(['ko','States we do not read',outStates(l),'states']);
   return out.filter(function(x){ return x[2]; });
@@ -329,7 +329,7 @@ function paint(){
   setLocal(l);
   $('an-svg').setAttribute('data-scale',l.scale); $('an-svg').removeAttribute('data-hk');
   var hit=l.slider?heatLine():null;
-  for(var f in PATHS){ var c0=cls(f,l); PATHS[f].setAttribute('class',c0+(hit&&hit[f]?' line':'')+(l.lead&&/^k\d$/.test(c0)?(led(f,l)?' ks':' kcn'):'')); }
+  for(var f in PATHS){ var c0=cls(f,l); PATHS[f].setAttribute('class',c0+(hit&&hit[f]?' line':'')+(l.lead&&/^k\d$/.test(c0)?(led(f,l)?' ks':lk(f,l)==='u'?' ku':' kcn'):'')); }
   $('an-maptitle').textContent=l.label;
   var leg=l.old?(OL[l.key].natline||'')+'<span>'+esc(OL[l.key].title)+'.</span> '+(OL[l.key].why?'<span>'+esc(OL[l.key].why)+'.</span> ':'')+(OL[l.key].note||''):strong(l.legend);
   // a partial map zoomed to a state it does not cover says so first, with the states it does (Nov 18 outside review)
