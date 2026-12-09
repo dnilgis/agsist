@@ -1,0 +1,1 @@
+Farmland Atlas: ethanol and biodiesel plants, livestock auctions, wind turbines and solar sites on the map, with county counts in the county record (atlas-now.js?v=19, atlas-layers.js?v=8, atlas-points.js?v=1)
