@@ -331,7 +331,7 @@
     });
     var so=document.getElementById('fs-startover'); if(so) so.addEventListener('click', function(){ clearField(); flashHint('Tap the map to drop a fresh field'); });
     document.getElementById('fs-gps').addEventListener('click', locateMe);
-    // Dec 9 (Sig): on a phone My location sits in the first screen, in the invite; it is the same button's work
+    // Dec 9: on a phone My location sits in the first screen, in the invite; it is the same button's work
     var gi=document.getElementById('fs-gps-inv'); if(gi) gi.addEventListener('click', locateMe);
     document.getElementById('fs-addr-go').addEventListener('click', searchAddr);
     var demoBtn=document.getElementById('fs-demo'); if(demoBtn) demoBtn.addEventListener('click', loadDemoField);

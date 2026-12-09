@@ -102,7 +102,7 @@
 .an-read a{color:var(--link,var(--an-accent))}#an-read button{margin-left:.3rem;min-height:32px;padding:.2rem .6rem}
 .an-qh{font-size:1.05rem;font-weight:700;color:var(--text);margin:0 0 .6rem}
 .an-qgrid{display:grid;gap:.55rem}
-/* Dec 9 (Sig): one line a card, the label and its question */
+/* Dec 9: one line a card, the label and its question */
 .an-qcard{display:block;text-align:left;width:100%;min-height:44px;box-sizing:border-box;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:4px;padding:.55rem .7rem;cursor:pointer;font:inherit;font-size:.9rem;line-height:1.4}
 .an-qcard:hover,.an-dbtn:hover{border-color:var(--an-accent)}
 .an-qcard .an-ql{display:inline;color:var(--an-accent);font-size:inherit;margin-right:.3rem}.an-qcard .an-qq{display:inline;font-weight:600;font-size:inherit;margin:0}

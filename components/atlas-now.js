@@ -478,14 +478,14 @@ function thumbs(){
 function headOf(q){ return NOW.questions.filter(function(x){return x.key===q;})[0].head; }
 // a question's answer for the view: the open state's own sentence (now.json ans, its headline map), else the U.S. one
 function qsay(q,gap){ var A=S.s&&NOW.ans&&NOW.ans[S.s], k=A&&headOf(q.key); if(gap) return A?A[k+'_gap']:NOW.say[q.key+'_sub']; return A&&A[k]?A[k]:NOW.say[q.key]; }
-// a map card under the map (a phone) repaints a map that is off screen: bring the map's top back into view (Dec 9 panel:
+// a map card under the map (a phone) repaints a map that is off screen: bring the map's top back into view (Dec 9:
 // after the tap the map top sat at -1666 px)
 function toMap(){ var m=$('an-map'); if(m&&m.getBoundingClientRect().top<0) m.scrollIntoView({block:'start'}); }
 function side(){
   var box=$('an-side'), h='';
   if(!S.q){
     h='<h2 class="an-qh">Pick a question</h2><div class="an-qgrid">'+NOW.questions.map(function(q){
-      // Dec 9 (Sig): the five chips stay, and each card is one line, its label and question; the answer for the view is its title
+      // Dec 9: the five chips stay, and each card is one line, its label and question; the answer for the view is its title
       return '<button type="button" class="an-qcard" data-q="'+q.key+'" title="'+esc((qsay(q)||{}).t||'')+'"><b class="an-ql">'+esc(q.label)+'</b> <span class="an-qq">'+esc(q.ask)+'</span></button>';
     }).join('')+'</div>';
   }else{

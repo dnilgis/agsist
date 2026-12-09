@@ -2185,7 +2185,7 @@ window.__fsRead = function (FSX) {
         FSX.FIELD.landVal={ kind:'sale', med:+r.med, n:r.n, from:w?mdyMon(w[0]):'', to:w?mdyMon(w[1]):'' };
         recomputeInsight(); return;
       }
-      // Dec 9 (Sig): in Iowa, Iowa State's county estimate for this year or last (every county, data/land/ia/isu-values.json, the
+      // Dec 9: in Iowa, Iowa State's county estimate for this year or last (every county, data/land/ia/isu-values.json, the
       // file the Atlas reads) leads, with the 2022 census as the second line, as on the county pages
       var isuP=String(cy.abbr).toUpperCase()==='IA' ? getJSON('/data/land/ia/isu-values.json', 20000).catch(function(){ return null; }) : Promise.resolve(null);
       return Promise.all([atlasCounty(fips), isuP]).then(function(x){
