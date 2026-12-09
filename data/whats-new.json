@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-09-no-bid-towns",
+   "date": "2026-12-09",
+   "title": "Elevators with no bid today stay on their town page",
+   "line": "An elevator with no bid today stays on its town page. It shows No prices posted today, or a labelled estimate from its last posted basis.",
+   "link": "/cash-bids"
+  },
+  {
    "id": "2026-12-08-date-gates",
    "date": "2026-12-08",
    "title": "Deadlines drop off the day after",
