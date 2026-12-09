@@ -13,10 +13,6 @@
    "to": "/cash-bids/company/agri-trails-coop",
    "since": "2026-11-19"
   },
-  "cash-bids/company/agrowstar.html": {
-   "to": "/cash-bids/company/",
-   "since": "2026-11-30"
-  },
   "cash-bids/company/agwrx.html": {
    "to": "/cash-bids/company/agwrx-coop",
    "since": "2026-11-19"
@@ -165,12 +161,8 @@
    "to": "/cash-bids/company/hi-plains-coop",
    "since": "2026-11-19"
   },
-  "cash-bids/company/hoven-equity-exchange.html": {
-   "to": "/cash-bids/company/",
-   "since": "2026-11-30"
-  },
   "cash-bids/company/hoven-equity.html": {
-   "to": "/cash-bids/company/",
+   "to": "/cash-bids/company/hoven-equity-exchange",
    "since": "2026-11-19"
   },
   "cash-bids/company/james-valley.html": {
@@ -197,6 +189,10 @@
    "to": "/cash-bids/company/kokomo-grain-co",
    "since": "2026-11-19"
   },
+  "cash-bids/company/ladd.html": {
+   "to": "/cash-bids/company/ladd-elevator-company",
+   "since": "2026-12-09"
+  },
   "cash-bids/company/landus.html": {
    "to": "/cash-bids/company/landus-cooperative",
    "since": "2026-11-19"
@@ -212,6 +208,10 @@
   "cash-bids/company/linn-coop-oil.html": {
    "to": "/cash-bids/company/linn-coop-oil-company",
    "since": "2026-11-19"
+  },
+  "cash-bids/company/litchfield-farmers.html": {
+   "to": "/cash-bids/company/litchfield-farmers-grain",
+   "since": "2026-12-09"
   },
   "cash-bids/company/maple-river.html": {
    "to": "/cash-bids/company/maple-river-grain",
@@ -277,6 +277,10 @@
    "to": "/cash-bids/company/rcm-co-op",
    "since": "2026-11-19"
   },
+  "cash-bids/company/ridgeville.html": {
+   "to": "/cash-bids/company/ridgeville-elevator",
+   "since": "2026-12-09"
+  },
   "cash-bids/company/river-country.html": {
    "to": "/cash-bids/company/river-country-co-op",
    "since": "2026-11-19"
@@ -284,6 +288,10 @@
   "cash-bids/company/river-valley.html": {
    "to": "/cash-bids/company/river-valley-cooperative",
    "since": "2026-11-19"
+  },
+  "cash-bids/company/russell.html": {
+   "to": "/cash-bids/company/russell-grain",
+   "since": "2026-12-09"
   },
   "cash-bids/company/scott-equity.html": {
    "to": "/cash-bids/company/scott-equity-exchange",
@@ -345,34 +353,6 @@
    "to": "/cash-bids/company/yoder-grain",
    "since": "2026-11-19"
   },
-  "cash-bids/georgia/bonaire.html": {
-   "to": "/cash-bids/georgia/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/georgia/calhoun.html": {
-   "to": "/cash-bids/georgia/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/georgia/davisboro.html": {
-   "to": "/cash-bids/georgia/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/georgia/louisville.html": {
-   "to": "/cash-bids/georgia/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/georgia/sylvania.html": {
-   "to": "/cash-bids/georgia/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/georgia/wrens.html": {
-   "to": "/cash-bids/georgia/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/indiana/ladoga.html": {
-   "to": "/cash-bids/indiana/",
-   "since": "2026-10-16"
-  },
   "cash-bids/iowa/granger.html": {
    "to": "/cash-bids/iowa/cresco",
    "since": "2026-10-20"
@@ -405,21 +385,13 @@
    "to": "/cash-bids/iowa/",
    "since": "2026-11-18"
   },
-  "cash-bids/new-york/buffalo.html": {
-   "to": "/cash-bids/new-york/",
-   "since": "2026-12-06"
+  "cash-bids/minnesota/cobden.html": {
+   "to": "/cash-bids/minnesota/",
+   "since": "2026-12-09"
   },
-  "cash-bids/south-carolina/conway.html": {
-   "to": "/cash-bids/south-carolina/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/south-carolina/kingstree.html": {
-   "to": "/cash-bids/south-carolina/",
-   "since": "2026-11-30"
-  },
-  "cash-bids/south-carolina/lynchburg.html": {
-   "to": "/cash-bids/south-carolina/",
-   "since": "2026-11-30"
+  "cash-bids/minnesota/klossner.html": {
+   "to": "/cash-bids/minnesota/",
+   "since": "2026-12-09"
   },
   "cash-bids/texas/morton.html": {
    "to": "/cash-bids/texas/dumas",
