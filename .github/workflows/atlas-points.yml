@@ -1,7 +1,6 @@
 name: Atlas points
 
-# Farmland Atlas map points, monthly: EIA biofuel plants, USDA livestock auctions, USGS wind turbines and solar sites
-# (scripts/fetch_atlas_points.py). Each source keeps its last good file when it does not answer.
+# Farmland Atlas map points, monthly (scripts/fetch_atlas_points.py).
 
 on:
   workflow_dispatch:
