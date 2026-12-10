@@ -1,0 +1,238 @@
+{
+ "date": "2026-12-11",
+ "slug": "2026-12-11",
+ "kind": "ref-price",
+ "topic": "grain",
+ "related_page": "/arc-plc",
+ "title": "Soybean ARC/PLC reference price rises $2.31 to $10.71",
+ "lede": [
+  "The 2026 ARC/PLC effective reference price for six crops, against each crop's old statutory reference price.",
+  "It is a price set by formula from past prices, not a payment forecast.",
+  "The old statutory reference price is not last year's effective reference price."
+ ],
+ "big": {
+  "value": 2.31,
+  "exact": 2.31,
+  "unit": "$",
+  "label": "more a bushel for soybeans: the 2026 effective reference price is $10.71, against the old statutory reference price of $8.40 (27.5% higher)"
+ },
+ "chart": {
+  "type": "dumbbell",
+  "title": "Old statutory reference price and 2026 effective reference price, $ a bushel",
+  "unit": "$/bu",
+  "axis": {
+   "x": "Dollars a bushel",
+   "y": "Crop"
+  },
+  "series": [
+   "Old statutory reference price",
+   "2026 effective reference price"
+  ],
+  "rows": [
+   {
+    "key": "soybeans",
+    "label": "Soybeans",
+    "old": 8.4,
+    "new": 10.71,
+    "diff": 2.31,
+    "pct": 27.5,
+    "how": "formula",
+    "how_label": "formula",
+    "statutory": 10.0,
+    "formula": 10.71,
+    "cap": 11.5,
+    "olympic": 12.1667,
+    "mya": {
+     "2020": 10.8,
+     "2021": 13.3,
+     "2022": 14.2,
+     "2023": 12.4,
+     "2024": 10.0
+    },
+    "dropped": [
+     10.0,
+     14.2
+    ]
+   },
+   {
+    "key": "oats",
+    "label": "Oats",
+    "old": 2.4,
+    "new": 3.05,
+    "diff": 0.65,
+    "pct": 27.1,
+    "how": "cap",
+    "how_label": "cap",
+    "statutory": 2.65,
+    "formula": 3.47,
+    "cap": 3.05,
+    "olympic": 3.94,
+    "mya": {
+     "2020": 2.77,
+     "2021": 4.55,
+     "2022": 4.57,
+     "2023": 3.92,
+     "2024": 3.35
+    },
+    "dropped": [
+     2.77,
+     4.57
+    ]
+   },
+   {
+    "key": "corn",
+    "label": "Corn",
+    "old": 3.7,
+    "new": 4.42,
+    "diff": 0.72,
+    "pct": 19.5,
+    "how": "formula",
+    "how_label": "formula",
+    "statutory": 4.1,
+    "formula": 4.42,
+    "cap": 4.72,
+    "olympic": 5.0267,
+    "mya": {
+     "2020": 4.53,
+     "2021": 6.0,
+     "2022": 6.54,
+     "2023": 4.55,
+     "2024": 4.24
+    },
+    "dropped": [
+     4.24,
+     6.54
+    ]
+   },
+   {
+    "key": "sorghum",
+    "label": "Sorghum",
+    "old": 3.95,
+    "new": 4.67,
+    "diff": 0.72,
+    "pct": 18.2,
+    "how": "formula",
+    "how_label": "formula",
+    "statutory": 4.4,
+    "formula": 4.67,
+    "cap": 5.06,
+    "olympic": 5.3033,
+    "mya": {
+     "2020": 5.04,
+     "2021": 5.94,
+     "2022": 5.94,
+     "2023": 4.93,
+     "2024": 4.07
+    },
+    "dropped": [
+     4.07,
+     5.94
+    ]
+   },
+   {
+    "key": "wheat",
+    "label": "Wheat",
+    "old": 5.5,
+    "new": 6.35,
+    "diff": 0.85,
+    "pct": 15.5,
+    "how": "statutory",
+    "how_label": "statutory floor",
+    "statutory": 6.35,
+    "formula": 5.9,
+    "cap": 7.3,
+    "olympic": 6.7033,
+    "mya": {
+     "2020": 5.05,
+     "2021": 7.63,
+     "2022": 8.83,
+     "2023": 6.96,
+     "2024": 5.52
+    },
+    "dropped": [
+     5.05,
+     8.83
+    ]
+   },
+   {
+    "key": "barley",
+    "label": "Barley",
+    "old": 4.95,
+    "new": 5.58,
+    "diff": 0.63,
+    "pct": 12.7,
+    "how": "formula",
+    "how_label": "formula",
+    "statutory": 5.45,
+    "formula": 5.58,
+    "cap": 6.27,
+    "olympic": 6.3367,
+    "mya": {
+     "2020": 4.75,
+     "2021": 5.31,
+     "2022": 7.4,
+     "2023": 7.39,
+     "2024": 6.31
+    },
+    "dropped": [
+     4.75,
+     7.4
+    ]
+   }
+  ],
+  "highlight": [
+   "soybeans"
+  ],
+  "year": 2026,
+  "window": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "rule": "Each 2026 price is 88% of the average of the 2020 to 2024 season-average prices, high and low years dropped; never under the current statutory price, never over 115% of it.",
+  "pct88": 0.88,
+  "pct115": 1.15
+ },
+ "facts": [
+  {
+   "text": "Soybeans: the 2026 effective reference price is $10.71 a bushel, $2.31 or 27.5% above the old statutory reference price of $8.40.",
+   "source": "USDA FSA, 2026 effective reference prices; old statutory reference prices: USDA ERS, Title I crop commodity program provisions",
+   "date": "2026-12-08"
+  },
+  {
+   "text": "Soybean national season-average prices, 2020 to 2024: $10.80, $13.30, $14.20, $12.40, $10.00. Dropping $10.00 and $14.20 leaves an average of $12.17; 88% of it is $10.71.",
+   "source": "USDA FSA, 2026 effective reference prices; old statutory reference prices: USDA ERS, Title I crop commodity program provisions",
+   "date": "2026-12-08"
+  },
+  {
+   "text": "All six crops with an old statutory reference price are higher for 2026: from 12.7% for barley to 27.5% for soybeans.",
+   "source": "USDA FSA, 2026 effective reference prices; old statutory reference prices: USDA ERS, Title I crop commodity program provisions",
+   "date": "2026-12-08"
+  },
+  {
+   "text": "Wheat sits at the floor, its current statutory price of $6.35; the formula gave $5.90.",
+   "source": "USDA FSA, 2026 effective reference prices; old statutory reference prices: USDA ERS, Title I crop commodity program provisions",
+   "date": "2026-12-08"
+  },
+  {
+   "text": "Oats sit at the cap of $3.05, 115% of the current $2.65 statutory price; the formula gave $3.47.",
+   "source": "USDA FSA, 2026 effective reference prices; old statutory reference prices: USDA ERS, Title I crop commodity program provisions",
+   "date": "2026-12-08"
+  }
+ ],
+ "sources": [
+  {
+   "name": "USDA FSA, 2026 effective reference prices",
+   "url": "https://www.fsa.usda.gov/resources/programs/arc-plc/program-data",
+   "period": "2026 crop year, from national season-average prices for the 2020 to 2024 crop years"
+  },
+  {
+   "name": "USDA ERS, Title I crop commodity program provisions",
+   "url": "https://www.ers.usda.gov/topics/farm-economy/farm-commodity-policy/title-i-crop-commodity-program-provisions",
+   "period": "the old statutory reference prices"
+  }
+ ],
+ "data_date": "2026-12-08"
+}
