@@ -1,12 +1,13 @@
 name: Atlas points
 
-# Farmland Atlas map points, monthly (scripts/fetch_atlas_points.py).
+# Farmland Atlas map points, monthly (scripts/fetch_atlas_points.py), and the US Drone Map spray drone operator counts
+# for the custom rates and Atlas county lines (scripts/drone_operators.py), after usdronemap's own monthly refresh.
 
 on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Fetch one source only (bio, auc, wind, solar); blank = all"
+        description: "Fetch one source only (bio, auc, wind, solar, drone); blank = all"
         required: false
         default: ""
   schedule:
@@ -80,9 +81,18 @@ jobs:
           RAW_SOFT: '1'
         run: bash scripts/pull_raw.sh data/atlas/src/points
       - name: Fetch and write data/atlas/points
+        if: env.IN_ONLY != 'drone'
         timeout-minutes: 20
         run: |
           if [ -n "$IN_ONLY" ]; then python scripts/fetch_atlas_points.py --only "$IN_ONLY"; else python scripts/fetch_atlas_points.py; fi
+      - name: US Drone Map counts (data/usdronemap.json)
+        id: drone
+        if: env.IN_ONLY == '' || env.IN_ONLY == 'drone'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          python scripts/drone_operators.py --selftest
+          python scripts/drone_operators.py
       - name: Save the raw copies to the raw branch
         if: ${{ !cancelled() }}
         env:
@@ -94,14 +104,16 @@ jobs:
           set -e
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          [ -s data/atlas/points/index.json ] || { echo "No output; nothing to commit."; exit 0; }
-          rm -rf /tmp/ap && mkdir -p /tmp/ap && cp -r data/atlas/points /tmp/ap/
+          rm -rf /tmp/ap && mkdir -p /tmp/ap
+          [ -s data/atlas/points/index.json ] && cp -r data/atlas/points /tmp/ap/
+          [ -s data/usdronemap.json ] && cp data/usdronemap.json /tmp/ap/
+          [ -e /tmp/ap/points ] || [ -e /tmp/ap/usdronemap.json ] || { echo "No output; nothing to commit."; exit 0; }
           BR="${GITHUB_REF_NAME:-main}"
           for i in 1 2 3 4 5; do
             git fetch origin "$BR"
             git reset --hard "origin/$BR"
-            rm -rf data/atlas/points && mkdir -p data/atlas && cp -r /tmp/ap/points data/atlas/
-            git add -A data/atlas/points
+            if [ -e /tmp/ap/points ]; then rm -rf data/atlas/points && mkdir -p data/atlas && cp -r /tmp/ap/points data/atlas/ && git add -A data/atlas/points; fi
+            if [ -e /tmp/ap/usdronemap.json ]; then cp /tmp/ap/usdronemap.json data/usdronemap.json && git add data/usdronemap.json; fi
             if git diff --staged --quiet; then echo "No change."; exit 0; fi
             git commit -m "Update atlas points $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
             if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
@@ -109,3 +121,8 @@ jobs:
             sleep $((RANDOM % 4 + 2))
           done
           echo "Failed to push after 5 attempts."; exit 1
+      - name: Red when the US Drone Map read failed
+        if: steps.drone.outcome == 'failure'
+        run: |
+          echo "::error title=US Drone Map counts::scripts/drone_operators.py did not write data/usdronemap.json; the pages keep the last counts. Read the step log above."
+          exit 1
