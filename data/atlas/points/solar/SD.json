@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"solar","st":"SD","asof":"2026-04-14","fetched":"2026-12-09","cols":["x","y","fips","name","mw_ac","year"],"rows":[[380.6,189.7,"46047","Fall River Solar, LLC",80.0,2023],[422.7,169.1,"46065","Pierre Solar",1.0,2016],[388.7,173.0,"46103","Wild Springs",128.0,2024]]}
