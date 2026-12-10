@@ -64,9 +64,9 @@
       var rel = released(w.released_at);
       sub.textContent = 'Week ending ' + day(w.week_ending) + (rel ? ', out ' + rel : '');
       src.textContent = 'Source: USDA FAS Weekly Export Sales, week ending ' + day(w.week_ending) + '. ' +
-        'Sold so far counts sales shipped and not yet shipped; the pace uses USDA’s latest WASDE export ' +
-        'estimate. Grain in bushels (39.368 a metric ton for corn and sorghum, 36.744 for soybeans and wheat); ' +
-        'meal and oil in metric tons. Buyers are named when one week’s sale reaches 100,000 tons ' +
+        'Sold so far is sales shipped and not yet shipped, against USDA\u2019s latest WASDE estimate. ' +
+        'Grain in bushels (39.368 a metric ton for corn and sorghum, 36.744 for soybeans and wheat); ' +
+        'meal and oil in metric tons. A buyer is named when one week\u2019s sale reaches 100,000 tons ' +
         '(20,000 for soybean oil).';
       box.hidden = false;
     })
