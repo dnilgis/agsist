@@ -302,7 +302,8 @@
   }
 
   /* Last year's dated clause in the line under the print (2026-11-26): the page was built with it through the framed cutoff
-     (data-until, from data/rain-print.json); once the Chicago date is past that day, the plain text shows in its place and the clause
+     (data-framed-until, from data/rain-print.json; never data-until, the site's date gate in loader.js, which would hide the
+     whole line the day after); once the Chicago date is past that day, the plain text shows in its place and the clause
      and its button go unseen, in place (rain-county.css .rc-buy-late), so nothing moves. window.AGSIST_TODAY ("YYYY-MM-DD") is
      set only by tests. */
   /* '' (through the framed cutoff), 'last' (the print cutoff's own day, when it falls after the framed one, on a page that
@@ -314,13 +315,13 @@
     return hasLast && iso.test(printUntil || '') && printUntil > until && t === printUntil ? 'last' : 'late';
   }
   function dateClause() {
-    var b = doc.querySelector('.rc-buy[data-until]');
+    var b = doc.querySelector('.rc-buy[data-framed-until]');
     if (!b) return;
     var t = typeof root.AGSIST_TODAY === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(root.AGSIST_TODAY) ? root.AGSIST_TODAY : '';
     if (!t) {
       try { t = new root.Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { t = ''; }
     }
-    var st = clauseState(t, b.getAttribute('data-until'), b.getAttribute('data-print-until'), !!b.querySelector('.rc-b-c'));
+    var st = clauseState(t, b.getAttribute('data-framed-until'), b.getAttribute('data-print-until'), !!b.querySelector('.rc-b-c'));
     if (!st) return;
     /* Dec 6, 2026: the day after the framed cutoff is still the print's last day (print_christmas_cutoff, data-print-until):
        that day alone the line says so and last year's button stays first and gold; the day after, the late line below. */
