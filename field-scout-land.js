@@ -467,7 +467,7 @@
   // the reader picked a class (forest, with farm buildings) and asked for those sales' middle.
   // Unusual prices left out (Dec 9, 2026; the Python port's farm_middle): a sale outside the usual range of all of them
   // (1.5 middle halves beyond each quartile) stays listed, but the middle is taken from the sales inside it. n stays
-  // the number of sales counted, out how many the middle left out. Fewer than FSLand.MIN_N inside: no middle.
+  // the number of sales counted, out how many the middle left out. Fewer than FSLand.MIN_N inside: the middle keeps every price.
   function q(v, p) { var h = (v.length - 1) * p, lo = Math.floor(h), hi = Math.min(lo + 1, v.length - 1); return v[lo] + (h - lo) * (v[hi] - v[lo]); }
   function jr(x) { return Math.floor(x + 0.5); }
   FSLand.medianPpa = function (rows, opts) {
@@ -476,7 +476,7 @@
     if (v.length < FSLand.MIN_N) return null;
     var q1 = jr(q(v, 0.25)), q3 = jr(q(v, 0.75)), lo = jr(q1 - 1.5 * (q3 - q1)), hi = jr(q3 + 1.5 * (q3 - q1));
     var k = v.filter(function (x) { return x >= lo && x <= hi; });
-    if (k.length < FSLand.MIN_N) return null;
+    if (k.length < FSLand.MIN_N) k = v;
     var m = k.length >> 1;
     var o = { ppa: k.length % 2 ? k[m] : Math.round((k[m - 1] + k[m]) / 2), n: v.length };
     if (k.length < v.length) o.out = v.length - k.length;
