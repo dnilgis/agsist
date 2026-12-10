@@ -103,6 +103,7 @@ indexnow.yml	33 14 * * 1
 kv-backup.yml	7 9 * * *
 land-alert.yml	47 15 3 * *
 land-data.yml	23 9 3 * *
+land-data.yml	23 9 * * 3
 land-listings.yml	17 9 * * 2
 list-hygiene.yml	23 13 * * *
 lrp.yml	11 15 * * 2-6

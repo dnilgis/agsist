@@ -465,12 +465,22 @@
   // A sale under the $/acre floor, or one with no $/acre (uncertain acres, a split filing), never
   // feeds it, nor does a sale with buildings or a forest sale (the one land rule), unless opts.all:
   // the reader picked a class (forest, with farm buildings) and asked for those sales' middle.
+  // Unusual prices left out (Dec 9, 2026; the Python port's farm_middle): a sale outside the usual range of all of them
+  // (1.5 middle halves beyond each quartile) stays listed, but the middle is taken from the sales inside it. n stays
+  // the number of sales counted, out how many the middle left out. Fewer than FSLand.MIN_N inside: the middle keeps every price.
+  function q(v, p) { var h = (v.length - 1) * p, lo = Math.floor(h), hi = Math.min(lo + 1, v.length - 1); return v[lo] + (h - lo) * (v[hi] - v[lo]); }
+  function jr(x) { return Math.floor(x + 0.5); }
   FSLand.medianPpa = function (rows, opts) {
     var all = !!(opts && opts.all);
     var v = (rows || []).filter(function (r) { return FSLand.statOK(r) && (all || FSLand.bare(r)); }).map(function (r) { return r.ppa; }).sort(function (a, b) { return a - b; });
     if (v.length < FSLand.MIN_N) return null;
-    var m = v.length >> 1;
-    return { ppa: v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2), n: v.length };
+    var q1 = jr(q(v, 0.25)), q3 = jr(q(v, 0.75)), lo = jr(q1 - 1.5 * (q3 - q1)), hi = jr(q3 + 1.5 * (q3 - q1));
+    var k = v.filter(function (x) { return x >= lo && x <= hi; });
+    if (k.length < FSLand.MIN_N) k = v;
+    var m = k.length >> 1;
+    var o = { ppa: k.length % 2 ? k[m] : Math.round((k[m - 1] + k[m]) / 2), n: v.length };
+    if (k.length < v.length) o.out = v.length - k.length;
+    return o;
   };
 
   // A class filter (forest, with farm buildings) asks for those sales' own middle.
@@ -1471,7 +1481,8 @@
       var unsure = list.filter(function (r) { return r.acUnsure; }).length;
       var left = (unsure ? ' ' + unsure + (unsure === 1 ? ' sale' : ' sales') + ' with uncertain acres ' + (unsure === 1 ? 'is' : 'are') + ' listed without $/acre and left out of the middle.' : '') +
         (grp ? ' ' + grp + (grp === 1 ? ' sale was' : ' sales were') + ' filed as several deeds that do not add up to one whole; listed once, no $/acre.' : '') +
-        (low ? ' ' + low + (low === 1 ? ' sale' : ' sales') + ' under ' + fm(FSLand.PPA_FLOOR) + '/ac ' + (low === 1 ? 'is' : 'are') + ' marked and left out of the middle.' : '') + FSLand.leftOutText(list, all);
+        (low ? ' ' + low + (low === 1 ? ' sale' : ' sales') + ' under ' + fm(FSLand.PPA_FLOOR) + '/ac ' + (low === 1 ? 'is' : 'are') + ' marked and left out of the middle.' : '') + FSLand.leftOutText(list, all) +
+        (med && med.out ? ' ' + med.out + (med.out === 1 ? ' unusual price is' : ' unusual prices are') + ' listed and left out of the middle.' : '');
       S.list = list;
       set('fl-clist', (med ? '<p><span class="fl-big">' + fm(med.ppa) + '/ac</span> <span class="fl-note">middle of ' + med.n + ' sales below with known acres' + (all ? '' : ', bare land') + '.' + left + '</span></p>' : '<p class="fl-note">' + FSLand.FEW_TEXT + left + '</p>') +
         (list.length ? '<p class="fl-note">Tap a sale for everything on its record.' + (nSec ? ' ' + FSLand.secNote(nSec, f.sort === 'date' && f.dir !== 'asc') : '') + '</p>' : '') + FSLand.compsTable(list, 40, { detail: true }) +

@@ -145,7 +145,7 @@
    "touched_by": [
     "ARC/PLC refresh"
    ],
-   "cadence": "3 launches on a fixed schedule at about 1am, 5pm Central",
+   "cadence": "1 launch Mondays at about 5pm Central, and yearly, Mar 16 and Dec 19",
    "curated": false,
    "planned": false,
    "external": false,
@@ -1435,7 +1435,7 @@
     "NCEI hail backfill",
     "Monthly county rain email"
    ],
-   "cadence": "2 launches monthly, on days 1 and 15 at about 1am, 3am Central",
+   "cadence": "2 launches monthly, on day 1, and yearly, Jan 15 at about 1am, 3am Central",
    "curated": false,
    "planned": false,
    "external": false,
@@ -1582,15 +1582,16 @@
     "Land data (parcel services and transfers)",
     "Rebuild Feed Manifest"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1605,15 +1606,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1628,15 +1630,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1651,15 +1654,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1674,15 +1678,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1697,15 +1702,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1720,15 +1726,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1743,15 +1750,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1766,15 +1774,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1789,15 +1798,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1812,15 +1822,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1835,15 +1846,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1858,15 +1870,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1881,15 +1894,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1904,15 +1918,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1927,15 +1942,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1950,15 +1966,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1973,15 +1990,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -1996,15 +2014,16 @@
    "touched_by": [
     "Land data (parcel services and transfers)"
    ],
-   "cadence": "1 launch monthly, on day 3 at about 4am Central",
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "23 9 3 * *"
+    "23 9 3 * *",
+    "23 9 * * 3"
    ],
-   "max_gap_hours": null,
+   "max_gap_hours": 168.0,
    "quiet": null,
    "why_quiet": null
   },
@@ -2638,7 +2657,7 @@
    "touched_by": [
     "prf"
    ],
-   "cadence": "2 launches on a fixed schedule at about 5am, 11am Central",
+   "cadence": "1 launch Wednesdays at about 5am Central, and yearly, Dec 2",
    "curated": false,
    "planned": false,
    "external": false,
@@ -2666,7 +2685,7 @@
     "prf",
     "seasonal models"
    ],
-   "cadence": "2 launches on a fixed schedule at about 5am, 11am Central",
+   "cadence": "1 launch Wednesdays at about 5am Central, and yearly, Dec 2",
    "curated": false,
    "planned": false,
    "external": false,
@@ -2694,7 +2713,7 @@
     "prf",
     "seasonal models"
    ],
-   "cadence": "4 launches on a fixed schedule at about 5am, 9am, 10am, 11am Central",
+   "cadence": "1 launch Wednesdays at about 5am Central, and monthly, on day 9, and yearly, Nov 15, Dec 2 and Dec 15",
    "curated": false,
    "planned": false,
    "external": false,
@@ -3114,7 +3133,7 @@
     "Monthly county rain email",
     "tenure"
    ],
-   "cadence": "1 launch monthly, on day 15 at about 1am Central",
+   "cadence": "1 launch yearly, Feb 15 at about 1am Central",
    "curated": false,
    "planned": false,
    "external": false,
