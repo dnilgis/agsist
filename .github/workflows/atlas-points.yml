@@ -1,7 +1,6 @@
 name: Atlas points
 
-# Farmland Atlas map points, monthly (scripts/fetch_atlas_points.py), and the US Drone Map spray drone operator counts
-# for the custom rates and Atlas county lines (scripts/drone_operators.py), after usdronemap's own monthly refresh.
+# Farmland Atlas map points and US Drone Map counts, monthly (scripts/fetch_atlas_points.py, scripts/drone_operators.py).
 
 on:
   workflow_dispatch:
