@@ -1144,18 +1144,19 @@
     "Fetch Export Sales",
     "Rebuild Feed Manifest"
    ],
-   "cadence": "4 launches on a fixed schedule at about 7am, 8am, 9am Central",
+   "cadence": "5 launches on a fixed schedule at about 6am, 7am, 8am, 9am Central",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
+    "47 11 * * 4",
     "47 12 * * 4",
     "47 13 * * 4",
     "33 14 * * 4",
     "20 13 * * 5"
    ],
-   "max_gap_hours": 143.4,
+   "max_gap_hours": 142.4,
    "quiet": "weekly",
    "why_quiet": "USDA FAS publishes export sales on Thursday mornings. Its workflow only fires Thursday and Friday."
   },
