@@ -1,0 +1,1 @@
+Farmland Atlas county pages: Iowa land leads with Iowa State's estimate, one nearest bid block, repeated figures folded, unusual sale prices out of the middle; the map gives wheat ARC-CO its own classes and hatches spread-out sale prices (atlas-now.js?v=20, atlas-now.css?v=15, field-scout-land.js?v=22, field-scout-read.js?v=38, field-scout.js?v=51, county-near-bid.js?v=8)
