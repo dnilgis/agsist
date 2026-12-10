@@ -17,14 +17,14 @@
   var NAME = { wasde: 'WASDE', cot: 'Funds (COT)', 'crop-progress': 'Crop Progress' };
   var KEY = 'agsist_flash';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var CSS = '.fa-box{border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md,8px);padding:.8rem .95rem;margin:1rem 0;max-width:720px}' +
+  var CSS = '.fa-box{border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md,4px);padding:.8rem .95rem;margin:1rem 0;max-width:720px}' +
     '.fa-h{font-weight:700;font-size:1rem;margin:0 0 .35rem}' +
     '.fa-k{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0 0 .4rem;padding:0;border:0}' +
     '.fa-k label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-size:.92rem;cursor:pointer}' +
     '.fa-k input{width:18px;height:18px;margin:0}' +
     '.fa-row{display:flex;gap:.5rem;align-items:center;flex-wrap:nowrap}' +
-    '.fa-row input[type=email]{flex:1;min-width:0;min-height:44px;padding:0 .7rem;font:inherit;border:1px solid var(--border);border-radius:6px;background:transparent;color:inherit}' +
-    '.fa-btn{min-height:44px;padding:0 .95rem;font:inherit;font-weight:600;border:1px solid var(--gold);border-radius:6px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}' +
+    '.fa-row input[type=email]{flex:1;min-width:0;min-height:44px;padding:0 .7rem;font:inherit;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}' +
+    '.fa-btn{min-height:44px;padding:0 .95rem;font:inherit;font-weight:600;border:1px solid var(--gold);border-radius:4px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}' +
     '.fa-push{display:flex;align-items:center;gap:.6rem;min-height:44px;margin-top:.45rem;font-size:.88rem}' +
     '.fa-note{font-size:.8rem;color:var(--text-muted);margin:.35rem 0 0;line-height:1.45}' +
     '.fa-msg{font-size:.85rem;min-height:1.2rem;margin:.25rem 0 0}';
