@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"KY","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[644.4,285.0,"21167",null,1,null,null,null]]}

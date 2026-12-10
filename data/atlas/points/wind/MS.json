@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"MS","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[565.6,354.1,"28143","Delta Wind Project",41,184.5,2024,211]]}
