@@ -5,20 +5,17 @@
      <section class="nbc nbc-w" id="near-bid" data-nb-lat="42.04" data-nb-lon="-93.46" data-nb-family="arc-plc"
               data-nb-place="Story County"></section>
 
-   The page sets the room the card will fill (a min-height on .nbc-w), and only where an elevator is in reach, so the
-   card drawing in moves nothing.
+   The page sets the card's room (a min-height on .nbc-w) only where an elevator is in reach: drawing moves nothing.
 
-   When the page has loaded and the browser is idle, this reads the squares of /cash-bids/near-bid/ its reach touches
-   (the whole /cash-bids/near-bid.json, 719 KB, only when no square answers) (each elevator's plain
-   current corn and soybean bid, the time it was read, the moment it stops counting, and the town's ZIP), takes the
-   nearest elevator within MAX_MI that has a bid still counting on THIS reader's clock, and draws one card: elevator,
-   town, miles from the county middle, price, basis and its futures month, delivery, "read Tue 2:05 pm CT", a link
-   to the town page and the same bid email box the town pages use (components/cb-signup.js, source
-   "near-bid:<family>"). Several elevators at one spot: the best corn bid there. With no bid that counts, the same room
-   holds one plain line, the nearest town pages and that nearest town's email box: never an empty card, never an old
-   price. A board's "e" (8 lowercase hex, the Daily's id for that elevator) goes on the box as data-elev, so a reader new
-   to the Daily gets that elevator first (POST /subscribe {elevator}); any other value sends none. A file that will not load
-   leaves one plain line in that room (taking the room back would move the page).
+   Once the page is idle this reads the squares of /cash-bids/near-bid/ its reach touches (the whole near-bid.json,
+   719 KB, only when no square answers), takes the nearest elevator within MAX_MI with a bid still counting on THIS
+   reader's clock, and draws one card: elevator, town, miles, price, basis and futures month, delivery, "read Tue
+   2:05 pm CT", the town page link and the town pages' bid email box (cb-signup.js, source "near-bid:<family>").
+   Several elevators at one spot: the best corn bid there. No bid that counts: one plain line, the nearest town pages
+   and that town's email box, never an old price. A board's "e" (8 hex, the Daily's elevator id) goes on the box as
+   data-elev. A file that will not load leaves one plain line; below the fold the room folds away. A quiet marker
+   (data-nb-quiet, Dec 9, 2026: the Atlas land block has its own Nearest bid row) draws nothing and only hands the
+   board to that row.
 
    A bid shows only before its own "until" time, never from the future. A basis against a contract already in
    delivery is not in the file. A bid read before 8:30 am CT is labelled "before today's open" after 9:30 am CT, on
@@ -205,6 +202,15 @@
     } catch (e) {}
   }
 
+  /* for the land block's Nearest bid row when its own read fails (county-home.js) */
+  function hand(hit, now, hol) {
+    var top = hit.rows[0];
+    var last = { crop: top[0], c: top[2].c, v: top[2].v, n: hit.b.n, town: hit.b.t, st: hit.b.s, mi: hit.mi, t: top[2].t,
+      read: readLabel(top[2].t, now, hol), h: hit.b.h };
+    window.CountyNearBid.last = last;
+    try { document.dispatchEvent(new CustomEvent('county:nearbid', { detail: last })); } catch (e) {}
+  }
+
   function draw(el, doc) {
     var hol = [];
     var lat = parseFloat(el.getAttribute('data-nb-lat')), lon = parseFloat(el.getAttribute('data-nb-lon'));
@@ -213,6 +219,7 @@
     var now = Date.now();
     var hit = pick(doc, lat, lon, now);
     hol = doc.hol || [];
+    if (el.getAttribute('data-nb-quiet') === '1') { if (hit) hand(hit, now, hol); return; }
     style();
     if (!hit) {                                            /* nothing counts: useful things in the room the page holds */
       el.innerHTML = noneHtml(towns(doc, lat, lon), family);
@@ -221,20 +228,17 @@
     }
     el.innerHTML = cardHtml(hit, place, family, now, hol);
     el.className = 'nbc nbc-w nbc-on';
-    /* for the land block's Nearest bid row when its own read fails (county-home.js) */
-    var top = hit.rows[0];
-    var last = { crop: top[0], c: top[2].c, v: top[2].v, n: hit.b.n, town: hit.b.t, st: hit.b.s, mi: hit.mi, t: top[2].t,
-      read: readLabel(top[2].t, now, hol), h: hit.b.h };
-    window.CountyNearBid.last = last;
-    try { document.dispatchEvent(new CustomEvent('county:nearbid', { detail: last })); } catch (e) {}
+    hand(hit, now, hol);
     ga('near_bid_shown', { source: 'near-bid:' + family });
     if (el.querySelector('[data-bid-alerts]')) loadSignup();
   }
 
-  /* the file did not load: the room stays (taking it back would move the page) and says so in one plain line */
+  /* the file did not load: one plain line in the room; below the fold the room folds away (Dec 9, 2026) */
   function failed(el) {
+    if (el.getAttribute('data-nb-quiet') === '1') return;
     style();
     el.innerHTML = '<p class="nbc-none">The nearest bid did not load just now. <a href="/cash-bids">See cash bids</a></p>';
+    if (el.getBoundingClientRect && el.getBoundingClientRect().top >= window.innerHeight) { el.className = 'nbc'; el.style.margin = '0'; }
   }
 
   /* the squares (build_cash_bid_pages.near_bid_cells) a reach of MAX_MI from (lat, lon) touches */

@@ -76,6 +76,17 @@
   .section-inner .pc .pc-range-labels{font-size:.7rem}
   .section-inner .pc .pc-range-labels>span:nth-child(2){display:none}
 }
+.es-watch{margin-top:1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 16px 12px}
+.es-watch[hidden]{display:none}
+.es-h{margin:0;font-size:0.95rem;font-weight:700;color:var(--gold)}
+.es-sub{margin:2px 0 6px;font-size:0.8rem;color:var(--text-muted)}
+.es-row{display:block;padding:7px 0;border-bottom:1px solid var(--border);line-height:1.4}
+.es-row:last-child{border-bottom:none}
+.es-crop{display:block;color:var(--text);font-size:0.95rem;font-weight:600}
+.es-wk,.es-pace{display:block;color:var(--text-dim);font-size:0.85rem}
+.es-pace{color:var(--text-muted)}
+.es-notes{margin:8px 0 0;padding-left:1.1rem;font-size:0.85rem;color:var(--text-dim);line-height:1.45}
+.es-src{margin:8px 0 0;font-size:0.75rem;color:var(--text-muted);line-height:1.45}
 .mkt-idx{margin-top:1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
 .mkt-idx-hd{padding:10px 16px;border-bottom:1px solid var(--border);font-size:0.795rem;font-weight:700;color:var(--gold)}
 .mkt-idx-grp{padding:12px 16px 4px;font-size:0.72rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted)}
@@ -130,19 +141,19 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
       <div class="sec-head">
         <h1 class="sec-title">CBOT grain futures today: corn, soybeans, wheat</h1>
         <p class="madeby" style="font-size:.8rem;color:var(--text-muted);margin:.3rem 0 .6rem"><!--
---><!--SEED:mk:lede--><span id="mk-lede">Agricultural commodity prices today: corn, soybeans, wheat, cattle and crude oil futures, quotes delayed 10 to 25 minutes, last read <time id="mk-lede-read" datetime="2026-12-09T19:46:27Z">Dec 9, 1:46 pm CT</time>.</span><!--/SEED--><!--
+--><!--SEED:mk:lede--><span id="mk-lede">Agricultural commodity prices today: corn, soybeans, wheat, cattle and crude oil futures, quotes delayed 10 to 25 minutes, last read <time id="mk-lede-read" datetime="2026-12-10T03:14:52Z">Dec 9, 9:14 pm CT</time>.</span><!--/SEED--><!--
 --> These are futures prices: what traders on the exchange agree to pay for crops and livestock delivered later. Your elevator pays this price plus or minus its basis. Data: CME Group futures via Yahoo Finance, delayed 10 to 25 min.</p>
 
         <!--
 --><!--SEED:mk:dup--><!--/SEED--><!--
 -->
         <span id="price-data-status" style="font-size:0.78rem;color:var(--text-muted)"><!--
---><!--SEED:mk:status--><time class="px-stamp" datetime="2026-12-09T19:46:27Z">Latest delayed trades. Read Dec 9, 1:46 pm CT</time> &middot; each change line carries its own close date<!--/SEED--><!--
+--><!--SEED:mk:status--><time class="px-stamp" datetime="2026-12-10T03:14:52Z">Dec 8 settle where posted, latest delayed trade otherwise. Read Dec 9, 9:14 pm CT</time> &middot; each change line carries its own close date<!--/SEED--><!--
 --></span>
       </div>
       <p class="pl-line" data-state-bid="corn soybeans" hidden></p><script>/* a saved state holds the line's box from the first paint, as the homepage does (CLS sweep Nov 10 2026: 0.07 to 0.12 at 390 with a saved ZIP) */try{AgPxStamp.reserve(document.currentScript.previousElementSibling);}catch(e){}</script>
 
-      <!-- price-answer:price-markets --><section class="qa-answer price-answer" id="answer-price-markets" aria-labelledby="answer-price-markets-h" data-price-file="2026-12-09T19:46:27Z" style="margin:1rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--r-md)"><h2 id="answer-price-markets-h" style="font-size:1.1rem;margin:0 0 .4rem">What are corn, soybean and wheat prices today?</h2><p style="margin:0 0 .5rem">March 2027 corn futures last traded at $4.55½ a bushel as of Dec 9, 1:20 p.m. CT. January 2027 soybean futures last traded at $12.71 a bushel as of Dec 9, 1:20 p.m. CT. March 2027 wheat futures last traded at $5.66½ a bushel as of Dec 9, 1:20 p.m. CT.</p><p style="margin:0;font-size:.8rem;color:var(--text-muted)">These are Chicago futures prices from Yahoo Finance, delayed 10 to 25 minutes. They are not the cash price an elevator pays; cash bids near you are on the <a href="/cash-bids" style="text-decoration:underline">cash bids page</a>.</p></section><!-- /price-answer:price-markets -->
+      <!-- price-answer:price-markets --><section class="qa-answer price-answer" id="answer-price-markets" aria-labelledby="answer-price-markets-h" data-price-file="2026-12-10T03:14:52Z" style="margin:1rem 0;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--r-md)"><h2 id="answer-price-markets-h" style="font-size:1.1rem;margin:0 0 .4rem">What are corn, soybean and wheat prices today?</h2><p style="margin:0 0 .5rem">March 2027 corn futures last traded at $4.55½ a bushel as of Dec 9, 1:20 p.m. CT. January 2027 soybean futures last traded at $12.71 a bushel as of Dec 9, 1:20 p.m. CT. March 2027 wheat futures last traded at $5.66½ a bushel as of Dec 9, 1:20 p.m. CT.</p><p style="margin:0;font-size:.8rem;color:var(--text-muted)">These are Chicago futures prices from Yahoo Finance, delayed 10 to 25 minutes. They are not the cash price an elevator pays; cash bids near you are on the <a href="/cash-bids" style="text-decoration:underline">cash bids page</a>.</p></section><!-- /price-answer:price-markets -->
 
       <div style="font-size:0.77rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted);margin-bottom:.6rem;margin-top:.25rem">Grain Futures</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.65rem;margin-bottom:1.5rem">
@@ -213,30 +224,30 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
         <div class="pc"><div class="pc-head"><div class="pc-name">Live Cattle</div><span class="pc-contract" id="pct-cattle"><!--
 --><!--SEED:mk:pct-cattle-->Dec '26<!--/SEED--><!--
 --></span><span class="pc-unit">$/cwt</span></div><div id="pcp-cattle" class="pc-price"><!--
---><!--SEED:mk:pcp-cattle-->$217.15<!--/SEED--><!--
+--><!--SEED:mk:pcp-cattle-->$217.175<!--/SEED--><!--
 --></div><div id="pcc-cattle" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-cattle-->▼ −0.175 (−0.08%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-cattle-->▼ −0.15 (−0.07%) &middot; Dec 9<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Feeder Cattle</div><span class="pc-contract" id="pct-feeder"><!--
 --><!--SEED:mk:pct-feeder-->Jan '27<!--/SEED--><!--
 --></span><span class="pc-unit">$/cwt</span></div><div id="pcp-feeder" class="pc-price"><!--
---><!--SEED:mk:pcp-feeder-->$322.375<!--/SEED--><!--
+--><!--SEED:mk:pcp-feeder-->$322.80<!--/SEED--><!--
 --></div><div id="pcc-feeder" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-feeder-->▼ −2.45 (−0.75%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-feeder-->▼ −2.025 (−0.62%) &middot; Dec 9<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Lean Hogs</div><span class="pc-contract" id="pct-hogs"><!--
 --><!--SEED:mk:pct-hogs-->Dec '26<!--/SEED--><!--
 --></span><span class="pc-unit">$/cwt</span></div><div id="pcp-hogs" class="pc-price"><!--
---><!--SEED:mk:pcp-hogs-->$54.50<!--/SEED--><!--
+--><!--SEED:mk:pcp-hogs-->$54.45<!--/SEED--><!--
 --></div><div id="pcc-hogs" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-hogs-->▲ +0.575 (+1.07%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-hogs-->▲ +0.525 (+0.97%) &middot; Dec 9<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Class III Milk</div><span class="pc-contract" id="pct-milk"><!--
 --><!--SEED:mk:pct-milk-->Dec '26<!--/SEED--><!--
 --></span><span class="pc-unit">$/cwt</span></div><div id="pcp-milk" class="pc-price"><!--
---><!--SEED:mk:pcp-milk-->$17.12<!--/SEED--><!--
+--><!--SEED:mk:pcp-milk-->$17.09<!--/SEED--><!--
 --></div><div id="pcc-milk" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-milk-->▲ +0.03 (+0.18%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-milk-->▼ −0.07 (−0.41%) &middot; Dec 8<!--/SEED--><!--
 --></div></div>
       </div>
       <p style="margin:-.9rem 0 1.5rem;font-size:.8rem;color:var(--text-muted)">Price insurance for cattle and hogs: <a href="/lrp" style="color:var(--gold)">today&rsquo;s LRP rates and what RMA&rsquo;s record says &rarr;</a></p>
@@ -244,14 +255,14 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
       <div style="font-size:0.77rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted);margin-bottom:.6rem">Energy &amp; Inputs</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.65rem;margin-bottom:1.5rem">
         <div class="pc"><div class="pc-head"><div class="pc-name">Crude WTI</div><span class="pc-unit">$/barrel</span></div><div id="pcp-crude" class="pc-price"><!--
---><!--SEED:mk:pcp-crude-->$82.10<!--/SEED--><!--
+--><!--SEED:mk:pcp-crude-->$82.29<!--/SEED--><!--
 --></div><div id="pcc-crude" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-crude-->▼ −0.19 (−0.23%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-crude-->▲ +0.70 (+0.86%) &middot; Dec 8<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Natural Gas</div><span class="pc-unit">$/MMBtu</span></div><div id="pcp-natgas" class="pc-price"><!--
---><!--SEED:mk:pcp-natgas-->$3.65<!--/SEED--><!--
+--><!--SEED:mk:pcp-natgas-->$3.61<!--/SEED--><!--
 --></div><div id="pcc-natgas" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-natgas-->▲ +0.04 (+1.22%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-natgas-->▲ +0.13 (+3.74%) &middot; Dec 8<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Soybean Meal</div><span class="pc-contract" id="pct-meal"><!--
 --><!--SEED:mk:pct-meal-->Jan '27<!--/SEED--><!--
@@ -272,30 +283,39 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
       <div style="font-size:0.77rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted);margin-bottom:.6rem">Metals &amp; Macro</div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.65rem;margin-bottom:.5rem">
         <div class="pc"><div class="pc-head"><div class="pc-name">Gold</div><span class="pc-unit">$/troy oz</span></div><div id="pc-gold" class="pc-price"><!--
---><!--SEED:mk:pc-gold-->$3,753.70<!--/SEED--><!--
+--><!--SEED:mk:pc-gold-->$3,797.10<!--/SEED--><!--
 --></div><div id="pcc-gold" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-gold-->▼ −43.40 (−1.14%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-gold-->▲ +12.30 (+0.33%) &middot; Dec 8<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Silver</div><span class="pc-unit">$/troy oz</span></div><div id="pc-silver" class="pc-price"><!--
---><!--SEED:mk:pc-silver-->$44.91<!--/SEED--><!--
+--><!--SEED:mk:pc-silver-->$44.92<!--/SEED--><!--
 --></div><div id="pcc-silver" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-silver-->▼ −0.01 (−0.03%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-silver-->▲ +0.29 (+0.65%) &middot; Dec 8<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">Dollar Index</div><span class="pc-unit">index</span></div><div id="pcp-dxy" class="pc-price"><!--
---><!--SEED:mk:pcp-dxy-->105.13<!--/SEED--><!--
+--><!--SEED:mk:pcp-dxy-->104.67<!--/SEED--><!--
 --></div><div id="pcc-dxy" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-dxy-->▲ +0.39 (+0.38%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-dxy-->▼ −0.07 (−0.06%) &middot; Dec 9<!--/SEED--><!--
 --></div></div>
         <div class="pc"><div class="pc-head"><div class="pc-name">S&amp;P 500</div><span class="pc-unit">index</span></div><div id="pcp-sp500" class="pc-price"><!--
---><!--SEED:mk:pcp-sp500-->7,211.40<!--/SEED--><!--
+--><!--SEED:mk:pcp-sp500-->7,258.07<!--/SEED--><!--
 --></div><div id="pcc-sp500" class="pc-chg-val nc"><!--
---><!--SEED:mk:pcc-sp500-->▼ −45.68 (−0.63%) &middot; Dec 9<!--/SEED--><!--
+--><!--SEED:mk:pcc-sp500-->▲ +0.99 (+0.01%) &middot; Dec 9<!--/SEED--><!--
 --></div></div>
       </div>
 
       <div style="margin-top:.75rem;font-size:0.78rem;color:var(--text-muted)"><span id="mk-src"><!--
---><!--SEED:mk:src-->Every card shows the latest delayed trade, not the exchange settle. Quotes from Yahoo Finance, read about every 15 minutes; grain and livestock delayed 10 to 25 min.<!--/SEED--><!--
+--><!--SEED:mk:src-->Latest delayed trades, except the exchange settle for Class III milk. Quotes from Yahoo Finance, read about every 15 minutes; grain and livestock delayed 10 to 25 min.<!--/SEED--><!--
 --></span> <a href="/editorial-standards#sources" style="color:var(--gold)">Data sources &rarr;</a></div>
+
+      <section class="es-watch" id="es-watch" aria-labelledby="es-watch-h" hidden>
+        <h2 class="es-h" id="es-watch-h">Export sales, last week</h2>
+        <p class="es-sub" id="es-sub"></p>
+        <div id="es-rows"></div>
+        <ul class="es-notes" id="es-notes" hidden></ul>
+        <p class="es-src" id="es-src"></p>
+      </section>
+      <script src="/components/export-watch.js?v=1" defer></script>
 
       <div class="mkt-idx">
         <div class="mkt-idx-hd">Every market page on AGSIST</div>

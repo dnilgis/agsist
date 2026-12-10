@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"solar","st":"AK","asof":"2026-04-14","fetched":"2026-12-09","cols":["x","y","fips","name","mw_ac","year"],"rows":[[205.1,530.8,"02170","Houston Solar",6.0,2023],[162.3,487.6,"02188","Kotzebue Hybrid",1.7,2020]]}

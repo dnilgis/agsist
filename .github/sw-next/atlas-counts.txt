@@ -1,1 +1,1 @@
-Farmland Atlas: county counts for bird flu flocks, census livestock, Wisconsin dairy herds, dams, spray drones and ag airplanes (atlas-now.js?v=18, atlas-layers.js?v=8)
+Farmland Atlas: county counts for bird flu flocks, census livestock, Wisconsin dairy herds, dams, spray drones and ag airplanes (atlas-now.js?v=21, atlas-layers.js?v=9)

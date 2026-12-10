@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"NV","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[199.7,301.3,"32003",null,1,null,2014,null],[178.6,229.7,"32015",null,1,null,2012,null],[216.3,244.2,"32033","Spring Valley",66,151.8,2012,130]]}

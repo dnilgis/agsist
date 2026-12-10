@@ -69,16 +69,22 @@ function isOld(k){ return !!k&&!LAY[k]; }
 
 // ---------- values, bins and words (headline maps)
 // a county's figure (a number) and its gap code (a word); the newer maps keep both in one column, never both at once
-function val(f,l){ var r=ROWS[f]; if(l.lead){ if(!r) return null; var c=r[COL[led(f,l)?l.lead.sale:l.lead.census]]; return typeof c==='number'?c:null; }
+function val(f,l){ var r=ROWS[f]; if(l.lead){ if(!r) return null; var k=lk(f,l), c=r[COL[k==='s'?l.lead.sale:k==='u'?l.lead.uni:l.lead.census]]; return typeof c==='number'?c:null; }
   var v=r?r[COL[l.col]]:null; return typeof v==='number'?v:null; }
 // the Land map: a county leads with its recorded sale median (5+ sales in 24 months), never an
 // auction one, else its 2022 census value; outlined (ks) or not (kcn), and the key and its line say which
 function auc(f){ var st=STATE_OF[f]; return !st||(NOW.dates.sale_auc||[]).indexOf(st)>=0; }
 function led(f,l){ var r=ROWS[f], s=r&&r[COL[l.lead.sale]]; return typeof s==='number'&&!auc(f); }
+// Dec 9, 2026: where now.json names a university survey (lead.uni, Iowa State's county estimates of the newest year),
+// a county with no sale median leads with it, ahead of the census: 's' sale, 'u' survey, 'c' census
+function lk(f,l){ if(led(f,l)) return 's'; var r=ROWS[f], u=l.lead.uni&&r?r[COL[l.lead.uni]]:null; return typeof u==='number'?'u':'c'; }
 // a sale median names its kind, count and window: recorded sales, or farm auctions in a state we read only that way
 function saleLine(f,l,v){ var r=ROWS[f], w=(NOW.dates.sales||{})[STATE_OF[f]], ww=w?', '+monW(w[0])+' to '+monW(w[1]):'';
   return auc(f)?'Farm auction median, '+r[COL.sn]+' auction sales'+ww+': '+show(v,l):'Recorded sale median, '+r[COL.sn]+' sales'+ww+': '+show(v,l); }
-function ledLine(f,l,v){ return led(f,l)?saleLine(f,l,v):'2022 census: '+show(v,l); }
+// a sale median whose middle half is as wide as the median or wider keeps its figure under the "read with care" hatch
+// (Dec 9, 2026; now.json column spw is 1), on the sale map and on the Land map where that median leads
+function care(f,l){ var r=ROWS[f]; return !!r&&COL.spw!=null&&r[COL.spw]===1&&(l.key==='sale'||(!!l.lead&&led(f,l))); }
+function ledLine(f,l,v){ var k=lk(f,l); return k==='s'?saleLine(f,l,v):k==='u'?'Iowa State estimate, '+NOW.dates.isu_year+': '+show(v,l):'2022 census: '+show(v,l); }
 function monW(iso){ var d=new Date(String(iso).slice(0,10)+'T12:00:00Z'); return isNaN(d)?String(iso):d.toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}); }
 function gap(f,l){ var r=ROWS[f], g=r&&l.gcol?r[COL[l.gcol]]:null; return typeof g==='string'?g:null; }
 function money(v,dp){ return '$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp}); }
@@ -162,6 +168,7 @@ function cls(f,l){
   if(g==='nost'&&(COVER[l.key]||l.cover)) return 'ko';
   if((l.scale==='count'||l.zero)&&v===0) return 'kn';
   if(v==null){ if(l.kc&&l.kc.indexOf(g)>=0) return 'kc'; if(l.kn&&g===l.kn) return 'kn'; return 'kx'; }
+  if(care(f,l)) return 'kc';
   var cs=cutsOf(l), i=0; while(i<cs.length&&v>=cs[i]) i++;
   if(l.scale==='count') i=Math.max(0,i-1);
   return 'k'+i;
@@ -185,11 +192,11 @@ function keyItems(l){
     else if(l.unit==='gd'&&cs.length===4){ out=out.concat(gapKey(cs,n,l)); }
     else if(cs.length){ var kd=keyDp(cs,l); out.push(['k0','Under '+cut(cs[0],l,kd),n.k0]); for(var k=1;k<cs.length;k++) out.push(['k'+k,cut(cs[k-1],l,kd)+' to '+cut(cs[k],l,kd),n['k'+k]]); out.push(['k'+cs.length,cut(cs[cs.length-1],l,kd)+' or more',n['k'+cs.length]]); }
     if(l.kn) out.push(['kn',l.gaps[l.kn],n.kn]);
-    if(l.lead){ var ks=0, kc=0; for(f in HAS){ if(inView(f)&&/^k\d$/.test(cls(f,l))){ if(led(f,l)) ks++; else kc++; } }
-      out.push(['ks','Outlined: recorded sale median, 5+ sales',ks]); out.push(['kcn','Not outlined: 2022 census',kc]); }
+    if(l.lead){ var ks=0, kc=0, ku=0; for(f in HAS){ if(inView(f)&&/^k\d$/.test(cls(f,l))){ var lw=lk(f,l); if(lw==='s') ks++; else if(lw==='u') ku++; else kc++; } }
+      out.push(['ks','Outlined: recorded sale median, 5+ sales',ks]); if(ku) out.push(['ku','Not outlined: Iowa State estimate, '+NOW.dates.isu_year,ku]); out.push(['kcn','Not outlined: 2022 census',kc]); }
   }
-  var gx={}, gc={}; for(f in HAS){ if(inView(f)&&!outOf(f)){ var c=cls(f,l), g; if(c==='kx'){ g=gap(f,l)||'nodata'; gx[g]=(gx[g]||0)+1; } else if(c==='kc'){ g=gap(f,l); gc[g]=(gc[g]||0)+1; } } }
-  Object.keys(gc).forEach(function(g){ out.push(['kc',(l.gaps&&l.gaps[g])||'Read with care',gc[g]]); });
+  var gx={}, gc={}; for(f in HAS){ if(inView(f)&&!outOf(f)){ var c=cls(f,l), g; if(c==='kx'){ g=gap(f,l)||'nodata'; gx[g]=(gx[g]||0)+1; } else if(c==='kc'){ g=care(f,l)?'spread':gap(f,l); gc[g]=(gc[g]||0)+1; } } }
+  Object.keys(gc).forEach(function(g){ out.push(['kc',(l.gaps&&l.gaps[g])||(g==='spread'?'Read with care: prices spread wide':'Read with care'),gc[g]]); });
   Object.keys(gx).forEach(function(g){ out.push(['kx',(l.gaps&&l.gaps[g])||'No figure',gx[g]]); });
   if(n.ko) out.push(['ko','States we do not read',outStates(l),'states']);
   return out.filter(function(x){ return x[2]; });
@@ -199,8 +206,9 @@ function line(f,l){
   if(l.key==='drought') return v==null?((l.gaps&&l.gaps[g])||'No county figure'):(v<0?'No drought level covers half the county':DRN[v]+' covers at least half the county');
   if(v==null) return (l.gaps&&l.gaps[g])||'No figure';
   if(l.zero&&v===0) return l.label+': '+l.zero.toLowerCase();
-  if(l.lead) return ledLine(f,l,v);
-  if(l.key==='sale') return saleLine(f,l,v);
+  var cw=care(f,l)?((l.gaps&&l.gaps.spread)||'Read with care: prices spread wide')+'. ':'';
+  if(l.lead) return cw+ledLine(f,l,v);
+  if(l.key==='sale') return cw+saleLine(f,l,v);
   return l.label+when(f,l)+': '+show(v,l)+(l.key==='basis'?' '+NOW.dates.basis_vs+' futures':l.key==='sbasis'?' '+NOW.dates.sbasis_vs+' futures':'');
 }
 // the years or day a county figure is for, beside its label (Nov 18 outside review: a ratio and an ARC-CO gap with no
@@ -209,6 +217,8 @@ function when(f,l){
   var D=NOW.dates||{}, r=ROWS[f];
   if(l.key==='cost'||l.key==='lr'){ var cy=r&&COL.cy!=null?r[COL.cy]:null; return cy?', '+cy:D.cost_from?', '+D.cost_from+' to '+D.cost_to:''; }
   if(/^arc/.test(l.key)&&D.arc_year) return ', '+D.arc_year+(D.arc?' (estimates of '+dayW(D.arc)+')':'');
+  // the rent's own survey year (Dec 9, 2026: a county may show a 2023 to 2025 rent under the three-year rule)
+  if(l.key==='rent'){ var ry=r&&COL.ry!=null?r[COL.ry]:null; return ry?', '+ry:''; }
   return '';
 }
 function dayW(iso){ var d=new Date(String(iso).slice(0,10)+'T12:00:00Z'); return isNaN(d)?String(iso):d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}); }
@@ -270,7 +280,7 @@ function oldList(){
     OLDP=new Promise(function(ok,no){
       if(window.AtlasLayers) return ok();
       var s=document.createElement('script'), to=setTimeout(function(){ s.onload=s.onerror=null; OLDP=null; no(new Error('layers')); },10000);   // 10 s, as every read
-      s.src='/components/atlas-layers.js?v=8'; s.onload=function(){ clearTimeout(to); ok(); }; s.onerror=function(){ clearTimeout(to); OLDP=null; no(new Error('layers')); };
+      s.src='/components/atlas-layers.js?v=9'; s.onload=function(){ clearTimeout(to); ok(); }; s.onerror=function(){ clearTimeout(to); OLDP=null; no(new Error('layers')); };
       document.head.appendChild(s);
     }).then(function(){
       var names={}; for(var k in NOW.states) names[k]=NOW.states[k].name;
@@ -323,7 +333,7 @@ function paint(){
   setLocal(l);
   $('an-svg').setAttribute('data-scale',l.scale); $('an-svg').removeAttribute('data-hk');
   var hit=l.slider?heatLine():null;
-  for(var f in PATHS){ var c0=cls(f,l); PATHS[f].setAttribute('class',c0+(hit&&hit[f]?' line':'')+(l.lead&&/^k\d$/.test(c0)?(led(f,l)?' ks':' kcn'):'')); }
+  for(var f in PATHS){ var c0=cls(f,l); PATHS[f].setAttribute('class',c0+(hit&&hit[f]?' line':'')+(l.lead&&/^k\d$/.test(c0)?(led(f,l)?' ks':lk(f,l)==='u'?' ku':' kcn'):'')); }
   $('an-maptitle').textContent=l.label;
   var leg=l.old?(OL[l.key].natline||'')+'<span>'+esc(OL[l.key].title)+'.</span> '+(OL[l.key].why?'<span>'+esc(OL[l.key].why)+'.</span> ':'')+(OL[l.key].note||''):strong(l.legend);
   // a partial map zoomed to a state it does not cover says so first, with the states it does (Nov 18 outside review)
@@ -337,7 +347,9 @@ function paint(){
   var ph=!!(window.matchMedia&&matchMedia('(max-width:699px)').matches);
   $('an-key').innerHTML='<li class="an-kh">'+esc(viewName())+' counties</li>'+keyItems(l).map(function(x){ var bg=/^k\d$/.test(x[0])?' style="background:'+cs.getPropertyValue('--an-'+l.scale+'-'+x[0]).trim()+'"':'';
     var t=x[1]+' '+Number(x[2]).toLocaleString('en-US')+(x[3]?' '+x[3]:'');
-    return '<li><button type="button" data-k="'+x[0]+'" aria-pressed="false" aria-label="Show '+esc(t)+' on the map"><i class="'+x[0]+'"'+bg+'></i>'+esc(ph?(l.key==='drought'&&/^k\d$/.test(x[0])?DRS[+x[0].slice(1)]:shortLab(x[1])):x[1])+' <b>'+Number(x[2]).toLocaleString('en-US')+'</b></button></li>'; }).join('');
+    // a drought class names itself in words as well as D0 to D4: the full name, with the short one on a phone (the baked key's two spans)
+    var dk=l.key==='drought'&&/^k\d$/.test(x[0]), lab=dk?'<span class="an-kf">'+esc(x[1])+'</span><span class="an-kp">'+DRS[+x[0].slice(1)]+'</span>':esc(ph?shortLab(x[1]):x[1]);
+    return '<li><button type="button" data-k="'+x[0]+'" aria-pressed="false" aria-label="Show '+esc(t)+' on the map"'+(dk?' title="'+esc(x[1])+'"':'')+'><i class="'+x[0]+'"'+bg+'></i>'+lab+' <b>'+Number(x[2]).toLocaleString('en-US')+'</b></button></li>'; }).join('');
   $('an-key').hidden=false; var k0=$('an-key0'); if(k0) k0.parentNode.removeChild(k0);
   $('an-key').scrollLeft=0;
   answer(l);
@@ -406,7 +418,7 @@ function rail(){
   var R=railList(l), list=R.list, n=list.length, k=Math.min(RAIL_MORE?15:8,Math.floor(n/2)), cs=getComputedStyle(root);
   function row(r){ var c=PATHS[r.f]?String(PATHS[r.f].getAttribute('class')||'').split(' ')[0]:'kx', bg=/^k\d$/.test(c)?cs.getPropertyValue('--an-'+l.scale+'-'+c).trim():'';
     var nm=IDX[r.f]?IDX[r.f][0]:r.f; if(S.s) nm=nm.replace(/, [A-Z]{2}$/,'');
-    return '<li><button type="button" data-f="'+r.f+'"'+(r.f===S.c?' class="me" aria-current="true"':'')+'><i class="'+c+'"'+(bg?' style="background:'+bg+'"':'')+'></i><span class="nm">'+esc(nm)+'</span><span class="v">'+esc(rword(l,r.v))+(l.lead?' <small>'+(led(r.f,l)?'sales':'2022 census')+'</small>':'')+'</span></button></li>'; }
+    return '<li><button type="button" data-f="'+r.f+'"'+(r.f===S.c?' class="me" aria-current="true"':'')+'><i class="'+c+'"'+(bg?' style="background:'+bg+'"':'')+'></i><span class="nm">'+esc(nm)+'</span><span class="v">'+esc(rword(l,r.v))+(l.lead?' <small>'+({s:'sales',u:'Iowa State '+NOW.dates.isu_year}[lk(r.f,l)]||'2022 census')+'</small>':'')+'</span></button></li>'; }
   function side(head,rows,tiedAt,tied){ return '<div class="an-rk"><h3 class="an-rk-h">'+head+' in '+esc(scope)+'</h3>'+(tied>k?'<p class="an-rk-n">'+tied.toLocaleString('en-US')+' of the '+n.toLocaleString('en-US')+' counties with 10,000 acres or more in farms tie at '+esc(rword(l,tiedAt))+'.</p>':'<ol class="an-rk-l">'+rows.map(row).join('')+'</ol>')+'</div>'; }
   if(n<4) h='<p class="an-rk-n">'+(n?'Only '+n:'No')+' '+(n===1?'county':'counties')+' with 10,000 acres or more in farms in '+esc(scope)+' '+(n===1?'has':'have')+' a figure on this map'+(n?', too few to list':'')+'.</p>';
   else if(list[0].v===list[n-1].v) h='<p class="an-rk-n an-rk-tie">All '+n.toLocaleString('en-US')+' counties with 10,000 acres or more in farms in '+esc(scope)+' read the same: '+esc(rword(l,list[0].v))+'.</p>';
@@ -480,11 +492,15 @@ function thumbs(){
 function headOf(q){ return NOW.questions.filter(function(x){return x.key===q;})[0].head; }
 // a question's answer for the view: the open state's own sentence (now.json ans, its headline map), else the U.S. one
 function qsay(q,gap){ var A=S.s&&NOW.ans&&NOW.ans[S.s], k=A&&headOf(q.key); if(gap) return A?A[k+'_gap']:NOW.say[q.key+'_sub']; return A&&A[k]?A[k]:NOW.say[q.key]; }
+// a map card under the map (a phone) repaints a map that is off screen: bring the map's top back into view (Dec 9:
+// after the tap the map top sat at -1666 px)
+function toMap(){ var m=$('an-map'); if(m&&m.getBoundingClientRect().top<0) m.scrollIntoView({block:'start'}); }
 function side(){
   var box=$('an-side'), h='';
   if(!S.q){
     h='<h2 class="an-qh">Pick a question</h2><div class="an-qgrid">'+NOW.questions.map(function(q){
-      return '<button type="button" class="an-qcard" data-q="'+q.key+'"><canvas width="166" height="113" data-layer="'+q.head+'" aria-hidden="true"></canvas><span><b class="an-ql">'+esc(q.label)+'</b><span class="an-qq">'+esc(q.ask)+'</span><span class="an-qa">'+strong(qsay(q))+'</span></span></button>';
+      // Dec 9: the five chips stay, and each card is one line, its label and question; the answer for the view is its title
+      return '<button type="button" class="an-qcard" data-q="'+q.key+'" title="'+esc((qsay(q)||{}).t||'')+'"><b class="an-ql">'+esc(q.label)+'</b> <span class="an-qq">'+esc(q.ask)+'</span></button>';
     }).join('')+'</div>';
   }else{
     var q=NOW.questions.filter(function(x){return x.key===S.q;})[0];
@@ -499,7 +515,7 @@ function side(){
   }
   box.innerHTML=h;
   [].forEach.call(box.querySelectorAll('[data-q]'),function(b){ b.addEventListener('click',function(){ ui(); go(b.getAttribute('data-q')); ga('atlas_now_question',{q:b.getAttribute('data-q')}); }); });
-  [].forEach.call(box.querySelectorAll('[data-m]'),function(b){ b.addEventListener('click',function(){ ui(); S.m=b.getAttribute('data-m'); paint(); side(); setLink(); save(); ga('atlas_now_layer',{layer:S.m}); }); });
+  [].forEach.call(box.querySelectorAll('[data-m]'),function(b){ b.addEventListener('click',function(){ ui(); S.m=b.getAttribute('data-m'); paint(); side(); setLink(); save(); toMap(); ga('atlas_now_layer',{layer:S.m}); }); });
   var mo=$('an-mopen'); if(mo) mo.addEventListener('click',function(){ mo.disabled=true; mo.textContent='Loading the maps'; oldList().then(side).catch(function(){ mo.disabled=false; mo.textContent='The maps did not load. Tap to try again.'; }); });
   thumbs();
 }
@@ -614,7 +630,7 @@ function mine(f){
 function vint(){
   var b=$('an-built'); if(b&&NOW.built){ b.textContent=dayW(NOW.built);
     // the county record's build day is not the maps' day (Nov 18 outside review): name each
-    var lb=b.previousSibling; if(lb&&lb.nodeType===3) lb.nodeValue=lb.nodeValue.replace(/built\s*$/,'county records built ');
+    var lb=b.previousSibling; if(lb&&lb.nodeType===3) lb.nodeValue=lb.nodeValue.replace(/built\s*$/i,'County records built ');
     if(NOW.maps&&!$('an-mapsday')){ b.insertAdjacentHTML('afterend','<span id="an-mapsday">, maps updated to <b>'+esc(dayW(NOW.maps))+'</b></span>'); } }
   vcount();
   var v=$('an-vint'); if(v&&NOW.vint) v.innerHTML=NOW.vint.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('');
