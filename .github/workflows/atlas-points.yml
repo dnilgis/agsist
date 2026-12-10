@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: '29 10 15 * *'
   workflow_run:
-    workflows: ["Fetch Grain Bids", "Tick 10"]
+    workflows: ["Fetch Grain Bids", "Tick 02"]
     types: [completed]
 
 permissions:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   gate:
-    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 10' || (contains(github.event.workflow_run.display_title, ' atlas-points.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 02' || (contains(github.event.workflow_run.display_title, ' atlas-points.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
