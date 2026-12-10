@@ -682,6 +682,7 @@ jobs:
           SEND_GAP: '0.1'
           SEND_BATCH: '50'
           SEND_BATCH_PAUSE: '1'
+          DAILY_RESUME_STEP: '1'
         run: python scripts/send_daily.py
 
       - name: Send daily email, the rest of the list after a cut-off send
