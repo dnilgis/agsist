@@ -66,6 +66,7 @@ drought-county-week.yml	52 13 * * 4
 elevator-watch.yml	46 * * * *
 export_sales.yml	20 13 * * 5
 export_sales.yml	33 14 * * 4
+export_sales.yml	47 11 * * 4
 export_sales.yml	47 12 * * 4
 export_sales.yml	47 13 * * 4
 fall-nitrogen.yml	23 13 * 3-6,9-12 *
