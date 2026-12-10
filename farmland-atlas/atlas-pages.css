@@ -1,7 +1,7 @@
 
 .ap{max-width:1040px;margin:0 auto;padding:0 1rem 3rem}
 .ap .bc{padding:.65rem 0 0;font-size:.795rem;color:var(--text-dim)}
-.ap .bc a{color:var(--text-dim);text-decoration:none}.ap .bc a:hover{color:var(--gold)}.ap .bc i{margin:0 .35rem;opacity:.45;font-style:normal}
+.ap .bc a{color:var(--text-dim);text-decoration:none;display:inline-block;padding:.85rem .2rem;margin:-.85rem 0}.ap .bc a:hover{color:var(--gold)}.ap .bc i{margin:0 .35rem;opacity:.45;font-style:normal}
 .ap h1{font-family:var(--font-display);font-size:1.7rem;font-weight:800;text-transform:uppercase;margin:.7rem 0 .3rem;letter-spacing:.01em}
 :root[data-theme="light"] .ap .leg{color:#6f5209}
 .ap .sub{color:var(--text-dim);font-size:.9rem;line-height:1.55;max-width:760px;margin:0 0 .8rem}
@@ -49,6 +49,7 @@
 .ap .cite code{font-family:var(--font-mono);font-size:.8rem;color:var(--text);word-break:break-word}
 .ap details{border:1px solid var(--border);border-radius:var(--r-md);padding:.6rem .9rem;margin:.6rem 0;font-size:.85rem;color:var(--text-dim);line-height:1.6}
 .ap details summary{cursor:pointer;font-weight:700;color:var(--text)}
+.ap details.fold{border:0;border-radius:0;padding:0;margin:.5rem 0 0;font-size:inherit;color:inherit;line-height:inherit}.ap details.fold>summary{display:flex;align-items:center;min-height:44px;color:var(--gold);font-weight:600}
 @media(max-width:640px){.ap details summary{padding:.5rem 0}}
 .ap .nav2{display:flex;justify-content:space-between;gap:1rem;margin:1.4rem 0 0;font-size:.85rem}
 .ap .nav2 a{color:var(--text-dim);text-decoration:none}.ap .nav2 a:hover{color:var(--gold)}
@@ -75,7 +76,7 @@
 .ap .ch-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 1rem}
 .ap .ch-btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface,#12161a);color:var(--text);font-weight:700;font-size:.9rem;text-decoration:none}
 .ap .ch-btns a:hover{border-color:var(--gold);color:var(--gold)}
-.ap .ch-btns a.pri{background:var(--gold);border-color:var(--gold);color:#111}.ap .ch-btns a.pri:hover{color:#111;filter:brightness(1.06)}
+.ap .ch-btns a.pri{background:var(--btn-primary-bg);border-color:var(--btn-primary-bg);color:#111}.ap .ch-btns a.pri:hover{color:#111;filter:brightness(1.06)}
 .ap .cpr{display:flex;flex-wrap:wrap;gap:.5rem;flex:1 1 100%}
 .ap .cpr button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1rem;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface,#12161a);color:var(--text);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .ap .cpr button:hover{border-color:var(--gold);color:var(--gold)}
@@ -123,10 +124,10 @@
 .ap .lf-h small{text-transform:none;letter-spacing:0;font-weight:400}
 .ap .lf-ul{list-style:none;margin:0;padding:0}.ap .lf-ul li{font-size:.84rem;line-height:1.45;padding:.18rem 0;border-top:1px dotted var(--border)}.ap .lf-ul li:first-child{border-top:0}
 .ap .lf-d{color:var(--text-muted)}.ap .lf-n{color:var(--text-dim);font-style:italic}
-.ap .lf-ul .ls-nm{font:inherit;font-size:.76rem;color:var(--gold);background:none;border:1px solid var(--border);border-radius:var(--r-lg);padding:.05rem .5rem;cursor:pointer;white-space:nowrap}
+.ap .lf-ul .ls-nm{font:inherit;font-size:.76rem;color:var(--gold);background:none;border:0;text-decoration:underline;text-underline-offset:2px;padding:.8rem .5rem;margin:-.8rem 0;cursor:pointer;white-space:nowrap}
 .ap .lf-r{display:grid;grid-template-columns:5em minmax(0,1fr);gap:0 .5rem;padding:.3rem 0;border-top:1px dotted var(--border);font-size:.84rem;line-height:1.4}
 .ap .lf-r .l{color:var(--text-dim)}.ap .lf-r .r b{font-family:var(--font-mono)}.ap .lf-r .lc{color:var(--text-dim)}
-.ap .lf .lv{min-height:5.6em}.ap .lf .lv .ls{display:inline;margin:0 0 0 .35em}
+.ap .lf .lv{min-height:5.6em}.ap .lf .lv[data-k="lf-rain"]{min-height:7em}@media(min-width:600px){.ap .lf .lv[data-k="lf-rain"]{min-height:5.6em}}.ap .lf .lv .ls{display:inline;margin:0 0 0 .35em}
 .ap .lf-btns{margin:.45rem 0 .3rem}
 .ap .lf-dis{margin:0;font-size:.82rem;font-weight:600;color:var(--text)}.ap .lf-fine{margin:.1rem 0 0;font-size:.74rem;color:var(--text-muted)}
 @media (max-width:640px){.ap{padding:0 12px 3rem}.ap .card{padding:10px 12px}.ap .ch-btns a,.ap .cpr button{flex:1 1 auto;justify-content:center}}

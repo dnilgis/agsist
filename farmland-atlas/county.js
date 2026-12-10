@@ -36,6 +36,11 @@ var cs=document.getElementById('c-sale');
 if(cs&&rec.fips){var go=function(){var s=document.createElement('script');s.src='/components/atlas-listings.js?v=2';
   s.onload=function(){window.AtlasListings.county(cs,rec.fips);};document.head.appendChild(s);};
   if(document.readyState==='complete')setTimeout(go,0);else window.addEventListener('load',go);}
+var fo=[].slice.call(document.querySelectorAll('details.fold'));
+var fh=function(){var t=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));var d=t&&t.closest&&t.closest('details.fold');if(d)d.open=true;};
+fh();window.addEventListener('hashchange',fh);
+window.addEventListener('beforeprint',function(){fo.forEach(function(d){d.setAttribute('data-was',d.open?'1':'');d.open=true;});});
+window.addEventListener('afterprint',function(){fo.forEach(function(d){d.open=d.getAttribute('data-was')==='1';});});
 var ph=document.getElementById('c-prog');
 if(ph&&rec.fips){var dg=function(){var x=new XMLHttpRequest();x.open('GET','/data/disaster/designations.json');
   x.onload=function(){try{var t=window.AtlasDisaster.line(JSON.parse(x.responseText),rec.fips,new Date());if(!t)return;
