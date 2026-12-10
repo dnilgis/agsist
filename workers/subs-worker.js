@@ -26,13 +26,17 @@
  *   POST /push-subscribe   {endpoint, topics}: endpoint is an https push service URL (Google, Mozilla, Apple, Microsoft
  *                          hosts only, 600 characters at most); topics is one or more of the four kinds. Kept as
  *                          push:<first 32 hex of SHA-256 of the endpoint> with the endpoint and topics in its metadata
- *                          (no address, no IP, no browser keys). Rate limited like /notice. Answers {ok, id}.
- *   POST /push-unsubscribe {endpoint}: deletes that browser's record.
+ *                          (no address, no IP, no browser keys). A public POST behind publicGate (an AGSIST Origin,
+ *                          JSON only) and rate limited like /notice. Answers {ok, id}.
+ *   POST /push-unsubscribe {endpoint}: deletes that browser's record. Same gate, its own rate limit.
  *   GET  /flash/latest[?s=<id>]  the newest kept line for that browser's topics from the last 6 hours ({ok, flash}),
  *                          or every kind's newest line from the last day without s ({ok, flashes}). Never cached.
  *   /notice takes four more topics, flash:wasde, flash:cot, flash:crop-progress and flash:export-sales: the email
  *   twin of the same line (scripts/send_flash.py reads GET /notice-list?topic=flash:<kind>, dedupes with /flag
  *   flash:<kind>:<day>). Same record as every notice; /notice-unsubscribe with &topic=flash:<kind> stops only it.
+ *   A line's day must be today in Eastern time (the release day the sender reads), never yesterday.
+ *   POST /flag?k=..&claim=1 also answers claimed: whether this call set the flag, so a sender can claim a send
+ *   before its first mail (scripts/send_flash.py); without claim=1 /flag answers as before.
  *   GET /count adds push {n, by_kind}. Two new secrets, both optional: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY.
  *   Every other route answers as before.
  * v5.81 (2026-12-08): A SUPPORT PAYMENT IS NEVER A RAIN PRINT ORDER (the real case, Dec 8: a $100 a year Support AGSIST
@@ -1508,6 +1512,7 @@ PUBLIC_POSTS.add("/rp-order");   // v5.36: Rain Print order records
 PUBLIC_POSTS.add("/rp-order/approve");   // v5.37: the buyer approves the proof
 PUBLIC_POSTS.add("/rp-remind");   // v5.43: Email me this design
 PUBLIC_POSTS.add("/daily-elev/me").add("/daily-elev/set");   // v5.42: elevators in the Daily
+PUBLIC_POSTS.add("/push-subscribe").add("/push-unsubscribe");   // v5.82: instant alerts on this phone
 function publicGate(req, path) {
   const origin = req.headers.get("Origin") || "";
   if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: "forbidden" }, 403, cors(req));
@@ -1524,7 +1529,7 @@ function publicGate(req, path) {
 // subscribe is a confirmation mail, every daily sign-up is a mail a day.
 const RATE = {
   "/subscribe": [10, 30, 150], "/notice": [10, 30, 150], "/alert-subscribe": [10, 30, 100],
-  "/push-subscribe": [10, 30, 300],   // v5.82: no mail; bounds KV writes
+  "/push-subscribe": [10, 30, 300], "/push-unsubscribe": [10, 30, 300],   // v5.82: no mail; bounds KV writes
   "/watch-subscribe": [10, 30, 50], "/elevator-watch-subscribe": [10, 30, 50],
   "/price-watch-subscribe": [10, 30, 50], "/sponsor-apply": [5, 10, 25], "/form": [8, 24, 500],
   // v5.14: new Rain Print short links only (a repeat of a known code is free).
@@ -4090,11 +4095,13 @@ const FLASH_TOP = ["v", "kind", "day", "title", "text", "url"];
 const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/,
   /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.push\.apple\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
 const PUSH_ENDPOINT_MAX = 600;
+// today's date in Eastern time, the calendar USDA and CFTC release by (and the day scripts/send_flash.py writes)
+function flashTodayEt(nowMs) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(nowMs));
+}
 function flashDayOk(day, nowMs) {
   if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day + "T00:00:00Z"))) return false;
-  const today = Date.parse(new Date(nowMs).toISOString().slice(0, 10) + "T00:00:00Z");
-  const d = Math.round((Date.parse(day + "T00:00:00Z") - today) / 864e5);
-  return d === 0 || d === -1;   // the release day; by UTC an evening release in Eastern time is already tomorrow
+  return day === flashTodayEt(nowMs);   // the release day in Eastern time only: never yesterday, whatever the UTC date
 }
 // -> "" when the line is one this route keeps, else why not
 function flashProblem(p, nowMs) {
@@ -4265,11 +4272,13 @@ async function pushSubscribe(env, req, path) {
   await env.SUBS.put("push:" + id, JSON.stringify(rec), { metadata: { e, t } });
   return json({ ok: true, id, topics: t }, 200, c);
 }
-async function pushUnsubscribe(env, req) {
+async function pushUnsubscribe(env, req, path) {
   const c = cors(req);
   const b = await pushBody(req);
   const e = typeof b.endpoint === "string" ? b.endpoint : "";
   if (!pushEndpointOk(e)) return json({ ok: false, error: "invalid endpoint" }, 400, c);
+  const slow = await rateLimit(req, env, path);
+  if (slow) return slow;
   await env.SUBS.delete("push:" + await pushId(e));
   return json({ ok: true }, 200, c);
 }
@@ -4770,8 +4779,7 @@ async function handle(req, env) {
     if (path === "/flash/more" && req.method === "POST") return flashMore(env, req);
     if (path === "/flash/latest" && req.method === "GET") return flashLatest(env, url, req);
     if (path === "/push-key" && req.method === "GET") return pushKey(env, req);
-    if (path === "/push-subscribe" && req.method === "POST") return pushSubscribe(env, req, path);
-    if (path === "/push-unsubscribe" && req.method === "POST") return pushUnsubscribe(env, req);
+    // /push-subscribe and /push-unsubscribe are public POSTs: they follow publicGate below
 
     // v5.33: may this visit load Google Analytics? Network type only; nothing kept.
     // v5.70: and not a burst from one network and city (gaBurstOk: counts in memory, no address).
@@ -4806,6 +4814,10 @@ async function handle(req, env) {
       const refused = publicGate(req, path);
       if (refused) return refused;
     }
+
+    // v5.82: a browser asking for (or stopping) instant alerts; publicGate (Origin, JSON) has just run
+    if (path === "/push-subscribe" && req.method === "POST") return pushSubscribe(env, req, path);
+    if (path === "/push-unsubscribe" && req.method === "POST") return pushUnsubscribe(env, req, path);
 
     // v5.30: the hay board. Every /hay/ route lives in hayRoute; nothing else starts with /hay/.
     if (path.startsWith("/hay/")) return hayRoute(req, env, url, path);
