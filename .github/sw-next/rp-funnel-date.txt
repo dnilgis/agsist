@@ -1,1 +1,0 @@
-County rain pages: the line under the Rain Print stays up after the framed order-by day, with the last-day text and this year's button (rain-county-print.js?v=69, here.js?v=78)
