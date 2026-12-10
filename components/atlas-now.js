@@ -43,7 +43,8 @@ var HIDE={ten_rent:1};
 // the old map's layer groups, each under one question
 var QOF={'Night heat':'weather','Drought':'weather','Rain and heat':'weather','Season':'weather','Storms':'weather',
   'Land value':'land','Recorded sales':'land','Rent':'land','Who farms it':'land','Tile and tillage':'land','Solar and wind':'land','Livestock':'land',
-  'Corn yield':'grain','CRP':'program','Loss record':'risk','Loss ratio':'risk','Water':'risk','Wells and rights':'risk'};
+  'Corn yield':'grain','CRP':'program','Loss record':'risk','Loss ratio':'risk','Water':'risk','Wells and rights':'risk',
+  'Bird flu':'risk','Dams':'risk','Ag aircraft':'grain'};   // county counts, Dec 9, 2026
 // one scale per kind of number; a trend or a change uses its family's single-hue ramp (no two-colour scale but rain)
 var RAMP={heat:'heat',water:'share',gold:'money',loss:'risk',green:'green'};
 var DIVSCALE={heat_trend:'heat',prem_slope:'share',rent_change:'money',yield_slope:'money',val_cagr:'money',crp_peak:'green',lv_chg:'money',gs_recent:'rain',gs_latest:'rain'};
@@ -243,6 +244,9 @@ function qcuts(a,doy){
       var g=Math.max((hi-lo)/50,Math.abs(x)*0.02)||1, c=doy?Math.round(x):nice(x,g);
       if(!cuts.length||c>cuts[cuts.length-1]) cuts.push(c); }
     if(cuts.length&&cuts[0]<=lo) cuts.shift();
+    // Dec 9 (atlas counts): most counties on one small count (bird flu: 59 of 70 at one flock) folds every cut
+    // onto it; the values still differ, so cut at the distinct values above the lowest, never "All the same"
+    if(!cuts.length&&hi>lo){ for(var j=1;j<a.length&&cuts.length<4;j++) if(a[j]>a[j-1]) cuts.push(a[j]); }
   }
   return cuts;
 }
@@ -276,7 +280,7 @@ function oldList(){
     OLDP=new Promise(function(ok,no){
       if(window.AtlasLayers) return ok();
       var s=document.createElement('script'), to=setTimeout(function(){ s.onload=s.onerror=null; OLDP=null; no(new Error('layers')); },10000);   // 10 s, as every read
-      s.src='/components/atlas-layers.js?v=8'; s.onload=function(){ clearTimeout(to); ok(); }; s.onerror=function(){ clearTimeout(to); OLDP=null; no(new Error('layers')); };
+      s.src='/components/atlas-layers.js?v=9'; s.onload=function(){ clearTimeout(to); ok(); }; s.onerror=function(){ clearTimeout(to); OLDP=null; no(new Error('layers')); };
       document.head.appendChild(s);
     }).then(function(){
       var names={}; for(var k in NOW.states) names[k]=NOW.states[k].name;

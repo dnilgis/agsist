@@ -1,0 +1,104 @@
+name: Atlas counts
+
+# Weekly Farmland Atlas county counts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Read these sources only, comma separated (hpai, nass, dams, widairy, agair); blank = every one due"
+        required: false
+        default: ""
+  schedule:
+    - cron: '41 10 * * 2'
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 01"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 01' || (contains(github.event.workflow_run.display_title, ' atlas-counts.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cron_gate.py
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cron_gate.py tick --workflow atlas-counts.yml --max-lag 360
+          --cron "41 10 * * 2"
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency:
+      group: atlas-counts
+      cancel-in-progress: false
+    env:
+      PYTHONUNBUFFERED: "1"
+      IN_ONLY: ${{ inputs.only || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install poppler (pdftotext)
+        timeout-minutes: 5
+        uses: ./.github/actions/pdftotext
+      - name: Selftest
+        run: python scripts/fetch_atlas_counts.py --selftest
+      - name: Fetch and write data/atlas/counts
+        timeout-minutes: 35
+        env:
+          NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
+        run: |
+          if [ -n "$IN_ONLY" ]; then python scripts/fetch_atlas_counts.py --only "$IN_ONLY" || echo "::warning::a source did not update; its last good file stays"
+          else python scripts/fetch_atlas_counts.py || echo "::warning::a source did not update; its last good file stays"; fi
+      - name: Commit if changed (race-tolerant)
+        run: |
+          set -e
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          [ -n "$(ls -A data/atlas/counts 2>/dev/null)" ] || { echo "No output; nothing to commit."; exit 0; }
+          rm -rf /tmp/ac && mkdir -p /tmp/ac && cp -r data/atlas/counts /tmp/ac/
+          BR="${GITHUB_REF_NAME:-main}"
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BR"
+            git reset --hard "origin/$BR"
+            mkdir -p data/atlas/counts && cp /tmp/ac/counts/*.json data/atlas/counts/
+            git add data/atlas/counts
+            if git diff --staged --quiet; then echo "No change."; exit 0; fi
+            git commit -m "Update atlas counts $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
+            echo "Push race on attempt $i; re-syncing to origin/$BR..."
+            sleep $((RANDOM % 4 + 2))
+          done
+          echo "Failed to push after 5 attempts."; exit 1

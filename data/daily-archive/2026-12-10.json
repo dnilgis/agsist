@@ -1,0 +1,586 @@
+{
+  "headline": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+  "lead": "USDA's WASDE and Crop Production comes out at 11 a.m. CT today.",
+  "teaser": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+  "one_number": {
+    "value": "$3.78 to $4.94",
+    "unit": "ethanol plant corn bids, 11 states",
+    "context": "USDA AMS reported plant bids of $3.78 to $4.94 on Dec 9, basis -75 to +40 cents against March futures."
+  },
+  "sections": [
+    {
+      "title": "Grains before WASDE",
+      "body": "- March corn is at $4.55 overnight, down ½¢ from Wednesday's $4.55½ settle.\n- January soybeans settled at $12.69½ on Wednesday, up 5¢.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Cattle and hogs",
+      "body": "- December live cattle settled at $217.175 on Wednesday, down 0.1% from Tuesday's $217.325 settle. January feeder cattle settled at $322.80 on Wednesday, down 0.6% from Tuesday's $324.825 settle.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "USDA opens antitrust probe of JBS and National Beef",
+      "body": "The review covers whether the two packers' practices violate the Packers and Stockyards Act.",
+      "tag": "POLICY",
+      "link": "https://www.beefmagazine.com/market-news/jbs-national-beef-targeted-by-usda-in-new-meatpacker-probe",
+      "source": "beefmagazine.com",
+      "news_id": "N9"
+    },
+    {
+      "title": "H5N1 spreads in dairy herds: 55 infections in seven states",
+      "body": "Cases date to Oct. 15, and CDC links five recent human cases to exposure to dairy cows.",
+      "tag": "DISEASE",
+      "link": "https://www.feedstuffs.com/dairy/renewed-surge-of-h5n1-spreads-among-cattle-in-more-states",
+      "source": "feedstuffs.com",
+      "news_id": "N2"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "11:00 AM CT",
+      "desc": "USDA WASDE and Crop Production. Graded against the trade survey on agsist.com/usda-calendar.",
+      "fixed": "report-day"
+    },
+    {
+      "time": "Thursday, Dec 10, 7:30 a.m. CT",
+      "desc": "USDA Weekly Export Sales."
+    }
+  ],
+  "source_summary": "CME futures, USDA AMS, USDA calendar, AGSIST news digest",
+  "date": "Thursday, December 10, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 1,
+    "word_count": 195,
+    "news_coverage": {
+      "ok": 18,
+      "total": 26,
+      "items": 95,
+      "dark": [
+        "nass.usda.gov",
+        "brownfieldagnews.com",
+        "dairyherd.com",
+        "porkbusiness.com",
+        "extension.iastate.edu",
+        "extension.umn.edu",
+        "extension.purdue.edu",
+        "cpc.ncep.noaa.gov"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "headline": [
+        "8½¢"
+      ],
+      "lead": [
+        "$12.78",
+        "8½¢",
+        "$12.69½",
+        "$5.74¼",
+        "8¾¢",
+        "$5.65½"
+      ],
+      "sections": [
+        "$4.55",
+        "½¢",
+        "$4.55½",
+        "$12.69½",
+        "5¢",
+        "$217.175",
+        "0.1%",
+        "$217.325",
+        "$322.80",
+        "0.6%",
+        "$324.825",
+        "$54.45",
+        "1.0%",
+        "$53.925"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.55
+      ],
+      "beans": [
+        12.78
+      ],
+      "wheat": [
+        5.74
+      ],
+      "oats": [
+        3.74
+      ],
+      "cattle": [
+        217.175
+      ],
+      "feeders": [
+        322.8
+      ],
+      "hogs": [
+        54.45
+      ],
+      "milk": [
+        17.19
+      ],
+      "meal": [
+        349.7
+      ],
+      "soyoil": [
+        58.47
+      ],
+      "crude": [
+        82.18
+      ],
+      "natgas": [
+        3.71
+      ],
+      "gold": [
+        3799.9
+      ],
+      "silver": [
+        45.61
+      ],
+      "dollar": [
+        104.82
+      ],
+      "sp500": [
+        7258.07
+      ]
+    }
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 1,
+    "hits": []
+  },
+  "report_day": {
+    "reports": [
+      "WASDE",
+      "Crop Production"
+    ],
+    "watch": "USDA WASDE and Crop Production. Graded against the trade survey on agsist.com/usda-calendar."
+  },
+  "locked_prices": {
+    "corn": 4.55,
+    "corn-dec": 4.3875,
+    "beans": 12.78,
+    "beans-nov": 12.065,
+    "wheat": 5.7425,
+    "oats": 3.7475,
+    "cattle": 217.175,
+    "feeders": 322.79999,
+    "hogs": 54.45,
+    "milk": 17.19,
+    "meal": 349.70001,
+    "soyoil": 58.47,
+    "crude": 82.18,
+    "natgas": 3.707,
+    "gold": 3799.8999,
+    "silver": 45.61,
+    "dollar": 104.82,
+    "sp500": 7258.06982,
+    "bitcoin": 48174.08984
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.555,
+      "pct": -0.1098,
+      "kind": "last",
+      "at": "2026-12-10T12:01:18Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "contract": "Mar '27",
+      "prev_net": 0.02
+    },
+    "corn-dec": {
+      "prev": 4.3925,
+      "pct": -0.1138,
+      "kind": "last",
+      "at": "2026-12-10T12:01:16Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "prev_net": 0.0225
+    },
+    "beans": {
+      "prev": 12.695,
+      "pct": 0.6696,
+      "kind": "last",
+      "at": "2026-12-10T12:01:19Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "contract": "Jan '27",
+      "prev_net": 0.05
+    },
+    "beans-nov": {
+      "prev": 11.985,
+      "pct": 0.6675,
+      "kind": "last",
+      "at": "2026-12-10T12:01:16Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "prev_net": 0.015
+    },
+    "wheat": {
+      "prev": 5.655,
+      "pct": 1.5473,
+      "kind": "last",
+      "at": "2026-12-10T12:01:20Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "contract": "Mar '27",
+      "prev_net": -0.1425
+    },
+    "oats": {
+      "prev": 3.7575,
+      "pct": -0.2661,
+      "kind": "last",
+      "at": "2026-12-10T12:01:23Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "prev_net": -0.095
+    },
+    "cattle": {
+      "prev": 217.325,
+      "pct": -0.069,
+      "kind": "settle",
+      "date": "2026-12-09",
+      "prev_date": "2026-12-08",
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 324.825,
+      "pct": -0.6234,
+      "kind": "settle",
+      "date": "2026-12-09",
+      "prev_date": "2026-12-08",
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 53.925,
+      "pct": 0.9736,
+      "kind": "settle",
+      "date": "2026-12-09",
+      "prev_date": "2026-12-08",
+      "contract": "Dec '26"
+    },
+    "milk": {
+      "prev": 17.1,
+      "pct": 0.5263,
+      "kind": "last",
+      "at": "2026-12-10T12:01:24Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "contract": "Dec '26",
+      "prev_net": 0.01
+    },
+    "meal": {
+      "prev": 347.8,
+      "pct": 0.5463,
+      "kind": "last",
+      "at": "2026-12-10T12:01:24Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "prev_net": -4.30002
+    },
+    "soyoil": {
+      "prev": 57.78,
+      "pct": 1.1942,
+      "kind": "last",
+      "at": "2026-12-10T12:01:24Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09",
+      "prev_net": -0.22
+    },
+    "crude": {
+      "prev": 82.01,
+      "pct": 0.2073,
+      "kind": "last",
+      "at": "2026-12-10T12:01:26Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09"
+    },
+    "natgas": {
+      "prev": 3.648,
+      "pct": 1.6173,
+      "kind": "last",
+      "at": "2026-12-10T12:01:26Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09"
+    },
+    "gold": {
+      "prev": 3801.8,
+      "pct": -0.05,
+      "kind": "last",
+      "at": "2026-12-10T12:01:26Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09"
+    },
+    "silver": {
+      "prev": 45.467,
+      "pct": 0.3145,
+      "kind": "last",
+      "at": "2026-12-10T12:01:26Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09"
+    },
+    "dollar": {
+      "prev": 104.65,
+      "pct": 0.1624,
+      "kind": "last",
+      "at": "2026-12-10T12:01:27Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09"
+    },
+    "sp500": {
+      "prev": 7257.0801,
+      "pct": 0.0136,
+      "kind": "settle",
+      "date": "2026-12-09",
+      "prev_date": "2026-12-08"
+    },
+    "bitcoin": {
+      "prev": 50420.1289,
+      "pct": -4.4546,
+      "kind": "last",
+      "at": "2026-12-10T12:01:27Z",
+      "date": "2026-12-10",
+      "prev_date": "2026-12-09"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-10T12:01:27Z",
+    "quote_session": "2026-12-10",
+    "prev_close_session": "2026-12-09"
+  },
+  "basis_wow": {
+    "print": true,
+    "rows": [
+      {
+        "st": "IN",
+        "name": "Indiana",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 59,
+        "moved": 38,
+        "companies": 21
+      }
+    ],
+    "why": "entered IN:corn; left OH:corn",
+    "snapshot": "2026-12-10T11:07:43Z"
+  },
+  "edge": {
+    "label": "Only on AGSIST",
+    "generated": "2026-12-10T12:05:05Z",
+    "facts": [
+      {
+        "id": "basis_wow",
+        "kind": "basis_wow",
+        "sentence": "Basis firmed this week: Indiana corn +5¢ (38 of 59 bids moved).",
+        "key": "Basis firmed this week",
+        "detail": "Each state's middle change in a week, across bids matched with the same elevator's same delivery and futures month; states with 30 or more such bids from 8 or more companies.",
+        "url": "/basis",
+        "link_text": "Basis by state",
+        "as_of": "2026-12-10"
+      }
+    ]
+  },
+  "chart_series": {
+    "corn": [
+      4.63,
+      4.5675,
+      4.605,
+      4.6475,
+      4.65,
+      4.6025,
+      4.5825,
+      4.535,
+      4.555
+    ],
+    "soybeans": [
+      12.44,
+      12.6625,
+      12.61,
+      12.71,
+      12.7325,
+      12.62,
+      12.58,
+      12.5475,
+      12.645,
+      12.695
+    ]
+  },
+  "chart_dates": [
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
+    ],
+    "soybeans": [
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09"
+    ]
+  },
+  "chart_window": "Nov 25 - Dec 9",
+  "quote_strip": {
+    "asof": "2026-12-10T12:01:27Z",
+    "session": "2026-12-10",
+    "vs_session": "2026-12-09",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.55,
+        "prev": 4.555,
+        "pct": -0.1098,
+        "kind": "last",
+        "at": "2026-12-10T12:01:18Z"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.78,
+        "prev": 12.695,
+        "pct": 0.6696,
+        "kind": "last",
+        "at": "2026-12-10T12:01:19Z"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.7425,
+        "prev": 5.655,
+        "pct": 1.5473,
+        "kind": "last",
+        "at": "2026-12-10T12:01:20Z"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far, through Wed's settle",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−4 3/4¢ (−1.03%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+11 1/2¢ (+0.91%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−19¢ (−3.25%)"
+        }
+      ]
+    },
+    {
+      "label": "Month to date",
+      "window": "month",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−1 1/4¢ (−0.27%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+8 1/2¢ (+0.67%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−23 1/2¢ (−3.99%)"
+        }
+      ]
+    }
+  ],
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-10T12:05:05.820999+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 1,
+  "surprises": [
+    {
+      "commodity": "Bitcoin",
+      "key": "bitcoin",
+      "price": "$48,174",
+      "pct_change": -4.4546,
+      "direction": "down",
+      "surprise_magnitude": 1.1
+    }
+  ],
+  "price_validation_clean": true,
+  "market_closed": false,
+  "market_status_reason": "open",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "report_today",
+    "tier": 2,
+    "key": "WASDE and Crop Production",
+    "value": "2026-12-10",
+    "headline": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+    "lead": [
+      "USDA's WASDE and Crop Production comes out at 11 a.m. CT today."
+    ],
+    "figure": null,
+    "date": "2026-12-10",
+    "move_date": null,
+    "ledger": [],
+    "withheld": []
+  },
+  "writer_headline": "WASDE prints at 11 a.m. CT; beans up 8½¢ overnight",
+  "writer_lead": "January soybeans are at $12.78 overnight, up 8½¢ from Wednesday's $12.69½ settle. March wheat is at $5.74¼ overnight, up 8¾¢ from Wednesday's $5.65½ settle. USDA's WASDE and Crop Production come out at 11 a.m. CT today, so the overnight moves are positioning, not a reaction.",
+  "headline_fix": {
+    "result": "follow",
+    "original": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+    "headline": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+    "tries": [],
+    "follow": [
+      "teaser"
+    ]
+  },
+  "first_published_at": "2026-12-10T12:05:05.820999+00:00"
+}

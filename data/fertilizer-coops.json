@@ -1,6 +1,6 @@
 {
  "source": "Posted retail fertilizer prices on co-op websites",
- "generated": "2026-12-09T13:55:09Z",
+ "generated": "2026-12-10T13:54:59Z",
  "stale_days": 60,
  "min_median": 2,
  "conventions": "Dollars per ton. Cash is each co-op's own cash price (cash, cash discount or cash pickup, as labeled). Rows dated over 60 days ago, rows whose per-unit or cwt figure does not match, and products the reader cannot name are shown but not summarized. One price per co-op per product: the first listed. Middle price from 2 co-ops up (from 2 it is their average); one co-op is named.",
@@ -55,7 +55,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 69,
+     "age_days": 70,
      "stale": true
     },
     {
@@ -74,7 +74,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 69,
+     "age_days": 70,
      "stale": true
     },
     {
@@ -93,7 +93,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 90,
+     "age_days": 91,
      "stale": true
     },
     {
@@ -112,7 +112,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 69,
+     "age_days": 70,
      "stale": true
     },
     {
@@ -132,7 +132,7 @@
      "notes": [],
      "flags": [],
      "first_seen": "2026-10-15",
-     "age_days": 55,
+     "age_days": 56,
      "stale": false
     },
     {
@@ -151,7 +151,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 58,
+     "age_days": 59,
      "stale": false
     },
     {
@@ -170,7 +170,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 65,
+     "age_days": 66,
      "stale": true
     },
     {
@@ -189,7 +189,7 @@
       "cash: priced per gallon or pound, not per ton (5.75/gal)"
      ],
      "flags": [],
-     "age_days": 1652,
+     "age_days": 1653,
      "stale": true
     },
     {
@@ -208,7 +208,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 69,
+     "age_days": 70,
      "stale": true
     },
     {
@@ -227,7 +227,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 1174,
+     "age_days": 1175,
      "stale": true
     },
     {
@@ -246,7 +246,7 @@
       "cash: priced per gallon or pound, not per ton (.60lb)"
      ],
      "flags": [],
-     "age_days": 1660,
+     "age_days": 1661,
      "stale": true
     },
     {
@@ -265,7 +265,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 127,
+     "age_days": 128,
      "stale": true
     },
     {
@@ -284,13 +284,13 @@
       "cash: priced per gallon or pound, not per ton (4.00/gal)"
      ],
      "flags": [],
-     "age_days": 504,
+     "age_days": 505,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-09T13:55:09Z",
+   "fetched": "2026-12-10T13:54:59Z",
    "ok": true,
    "note": null
   },
@@ -321,7 +321,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -340,7 +340,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -359,7 +359,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -378,7 +378,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -397,13 +397,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-09T13:55:09Z",
+   "fetched": "2026-12-10T13:54:59Z",
    "ok": true,
    "note": null
   },
@@ -434,7 +434,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -453,7 +453,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -472,7 +472,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -491,7 +491,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -510,7 +510,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -529,7 +529,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -548,7 +548,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -567,7 +567,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     },
     {
@@ -586,13 +586,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 64,
+     "age_days": 65,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-09T13:55:09Z",
+   "fetched": "2026-12-10T13:54:59Z",
    "ok": true,
    "note": null
   },
@@ -623,7 +623,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -642,7 +642,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -661,7 +661,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -680,7 +680,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -699,7 +699,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -718,7 +718,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -737,7 +737,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -756,7 +756,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -775,7 +775,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -794,7 +794,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -813,7 +813,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -834,13 +834,13 @@
      "flags": [
       "per-unit figure 0.870 does not match any ton price"
      ],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-09T13:55:09Z",
+   "fetched": "2026-12-10T13:54:59Z",
    "ok": true,
    "note": null
   },
@@ -870,7 +870,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -888,7 +888,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -906,7 +906,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -924,7 +924,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -942,7 +942,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -960,7 +960,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -978,7 +978,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -996,7 +996,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     },
     {
@@ -1014,13 +1014,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 61,
+     "age_days": 62,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-09T13:55:09Z",
+   "fetched": "2026-12-10T13:54:59Z",
    "ok": true,
    "note": null
   },
@@ -1051,7 +1051,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 69,
+     "age_days": 70,
      "stale": true
     },
     {
@@ -1070,13 +1070,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 69,
+     "age_days": 70,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-09T13:55:09Z",
+   "fetched": "2026-12-10T13:54:59Z",
    "ok": true,
    "note": null
   }

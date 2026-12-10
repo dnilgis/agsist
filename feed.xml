@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 12:05:37 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:06:02 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>USDA's WASDE and Crop Production comes out today at 11 a.m. CT</title>
+      <link>https://agsist.com/daily/2026-12-10</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 12:05:05 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>USDA's WASDE and Crop Production comes out at 11 a.m. CT today.
+• Grains before WASDE
+• Cattle and hogs
+Read more: https://agsist.com/daily/2026-12-10</description>
+    </item>
     <item>
       <title>Farm bill deal released, groups line up behind it</title>
       <link>https://agsist.com/daily/2026-12-09</link>
@@ -332,18 +343,6 @@ Read more: https://agsist.com/daily/2026-11-12</description>
 • Cattle up, cash hogs soft
 • Crude firms on Iran doubts
 Read more: https://agsist.com/daily/2026-11-11</description>
-    </item>
-    <item>
-      <title>WASDE prints at 11 CT; Dec corn is at $4.41½ overnight</title>
-      <link>https://agsist.com/daily/2026-11-10</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-10</guid>
-      <pubDate>Tue, 10 Nov 2026 11:48:30 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>USDA's WASDE and Crop Production come out at 11:00 a.m. CT today. Dec corn closed Monday at $4.39¼, and the 11:00 a.m. CT USDA report is the first number that can move it. Overnight trade added only 2¼ cents, which is a small move for a report day. That's what a market standing still looks like.
-• Grains wait on USDA
-• Hogs bounce, cattle gain
-• Crude slips on Iran signal
-Read more: https://agsist.com/daily/2026-11-10</description>
     </item>
   </channel>
 </rss>

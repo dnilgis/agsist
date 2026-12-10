@@ -13,6 +13,10 @@
    "to": "/rain/arkansas",
    "since": "2026-10-14"
   },
+  "rain/arkansas/clay-county.html": {
+   "to": "/rain/arkansas",
+   "since": "2026-12-10"
+  },
   "rain/arkansas/crawford-county.html": {
    "to": "/rain/arkansas",
    "since": "2026-11-19"
@@ -85,10 +89,6 @@
    "to": "/rain/missouri",
    "since": "2026-10-14"
   },
-  "rain/missouri/mississippi-county.html": {
-   "to": "/rain/missouri",
-   "since": "2026-12-05"
-  },
   "rain/missouri/ozark-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
@@ -117,10 +117,6 @@
    "to": "/rain/south-dakota",
    "since": "2026-11-24"
   },
-  "rain/south-dakota/edmunds-county.html": {
-   "to": "/rain/south-dakota",
-   "since": "2026-12-06"
-  },
   "rain/texas/concho-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
@@ -148,10 +144,6 @@
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
-  },
-  "rain/virginia/richmond-county.html": {
-   "to": "/rain/virginia",
-   "since": "2026-10-19"
   },
   "rain/west-virginia/clay-county.html": {
    "to": "/rain/west-virginia",
