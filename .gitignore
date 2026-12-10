@@ -70,6 +70,7 @@ build/shots/
 /land/younger/
 /land/horning/
 /land/martins/
+/land/hertz/
 /data/land/auctions/*.tmp
 # FSA's ARC/PLC program files (xlsx/pdf, 34 MB, Oct 20): read only by
 # scripts/build_arc_plc.py, linked by no page. They live on raw at the same

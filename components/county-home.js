@@ -286,7 +286,8 @@
     return { label: 'Drought this week', value: pct + '% in D' + k + ' or worse', date: d.valid, ctx: bits.join(' '), src: src };
   }
   function weather() {
-    getJSON('/data/rain/' + st.toLowerCase() + '.json').then(function (f) {
+    Promise.all([getJSON('/data/rain/' + st.toLowerCase() + '.json'), getJSON('/data/rain/context/' + st.toLowerCase() + '.json')]).then(function (a) {
+      var f = a[0];
       var r = P.rainSoFar(f, fips), c = f && f.counties && f.counties[fips];
       if (OWN && r && r.station && c && c.station) {
         var m = milesTo(c.station.ll);
@@ -295,16 +296,40 @@
       var row = P.factRain(r, D.rain || '/rain');
       if (OWN && row.ctx) row.ctx = row.ctx.replace(' the county middle.', ' ' + FROM + '.');
       fill('rain', row);
-      fill('lf-rain', rainVsUsual(r, D.rain || '/rain'));
+      fill('lf-rain', rainVsUsual(r, D.rain || '/rain', gridRain(f, a[1])));
     });
     getJSON('/data/drought/county-week.json').then(function (f) { fill('drought', droughtRow(P.droughtNow(f, fips))); });
     getJSON('/data/hail/recent.json').then(function (f) {
       fill('hail', P.factHail(P.hailNear(f, lat, lng), FROM, cLat != null ? '/hail-map?lat=' + cLat.toFixed(4) + '&lon=' + cLng.toFixed(4) : '/hail-map'));
     });
   }
-  /* land first: rain since Jan 1 against usual, with the gauge and its miles */
-  function rainVsUsual(r, href) {
+  /* The county average from the PRISM grid (data/rain/context/<st>.json), the figure the county rain page and the
+     Weather block below lead with (Dec 9, 2026 panel: the card said the gauge's 131% while the Weather block said
+     119% for McLean). Read by the rain builder's own rule (scripts/rain_lead.py context_ok): only a context file of
+     the same state and year whose fetch matches the state file's, or whose data day is at most 2 days behind it;
+     else null and the card keeps the gauge. {pct, through} or null. */
+  function gridRain(f, x) {
+    if (!f || !x || x.state !== f.state || +x.year !== +f.year || !x.fetched || !x.edate || !f.edate) return null;
+    var g = x.counties && x.counties[fips] && x.counties[fips].grid;
+    if (!g || typeof g.total !== 'number' || !(g.usual >= 1)) return null;
+    var thr;
+    if (x.fetched === f.fetched) {
+      thr = g.through && String(g.through).slice(0, 4) === String(f.edate).slice(0, 4) && String(g.through) <= String(f.edate) ? g.through : f.edate;
+    } else {
+      var gap = (Date.parse(f.edate) - Date.parse(x.edate)) / 864e5;
+      if (!(String(x.edate).slice(0, 4) === String(f.edate).slice(0, 4) && Date.parse(x.fetched) < Date.parse(f.fetched) && gap >= 0 && gap <= 2)) return null;
+      thr = g.through && String(g.through) < String(x.edate) ? g.through : x.edate;
+    }
+    return { pct: Math.round(100 * g.total / g.usual), through: thr };
+  }
+  /* land first: rain since Jan 1 against usual. The county average leads; the gauge and its miles are the second line */
+  function rainVsUsual(r, href, grid) {
     var src = ['NOAA', href];
+    if (grid && grid.pct != null) {
+      var gl = r && r.status === 'ok' && r.station && r.station.name
+        ? ' ' + (r.pct != null ? r.pct + '% at the ' : 'The ') + r.station.name + ' gauge, ' + mi(r.station.mi) + ' ' + FROM + '.' : '';
+      return { label: 'Rain', value: grid.pct + '% of usual', date: grid.through, ctx: 'since Jan 1, averaged over the county.' + gl, src: src };
+    }
     if (!r || r.status !== 'ok') return { label: 'Rain', value: null, why: (r && r.why) || 'no county rain record', src: src };
     var v = r.pct != null ? r.pct + '% of usual' : r.inches.toFixed(2) + ' in';
     var g = r.station && r.station.name ? r.station.name + ' gauge, ' + mi(r.station.mi) + ' ' + FROM : 'since Jan 1';
