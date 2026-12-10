@@ -81,7 +81,7 @@ jobs:
 
       - name: Wait for this week's report (release days only)
         continue-on-error: true
-        timeout-minutes: 35
+        timeout-minutes: 65
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: python scripts/release_poll.py crop-progress

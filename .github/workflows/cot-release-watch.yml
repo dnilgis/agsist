@@ -75,7 +75,7 @@ jobs:
 
       - name: Has the report moved?
         id: probe
-        timeout-minutes: 35
+        timeout-minutes: 65
         run: python scripts/release_poll.py cot --cot-file data/cot.json >> "$GITHUB_OUTPUT"
 
       - name: Nothing new
