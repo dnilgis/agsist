@@ -20,12 +20,11 @@
     return m ? MON[+m[2] - 1] + ' ' + (+m[3]) : '';
   }
   function released(iso) {
-    /* released_at is UTC; the release is 8:30 am Eastern, so the Eastern date is the day */
-    var t = Date.parse(iso || '');
-    if (isNaN(t)) return '';
-    try {
-      return new Date(t).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' });
-    } catch (e) { return ''; }
+    /* "released" is the day it came out (scripts/export_sales_watch.py), a plain date */
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return '';
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+    return wd + ', ' + MON[+m[2] - 1] + ' ' + (+m[3]);
   }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -61,7 +60,7 @@
       if (!shown) return;
       (w.notes || []).forEach(function (n) { notes.appendChild(el('li', null, n)); });
       notes.hidden = !(w.notes && w.notes.length);
-      var rel = released(w.released_at);
+      var rel = released(w.released);
       sub.textContent = 'Week ending ' + day(w.week_ending) + (rel ? ', out ' + rel : '');
       src.textContent = 'Source: USDA FAS Weekly Export Sales, week ending ' + day(w.week_ending) + '. ' +
         'Sold so far is sales shipped and not yet shipped, against USDA\u2019s latest WASDE estimate. ' +
