@@ -1,6 +1,6 @@
 name: Atlas points
 
-# Farmland Atlas map points and US Drone Map counts, monthly (scripts/fetch_atlas_points.py, scripts/drone_operators.py).
+# Farmland Atlas map points and US Drone Map counts, monthly.
 
 on:
   workflow_dispatch:
