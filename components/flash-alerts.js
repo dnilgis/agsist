@@ -1,7 +1,7 @@
 /* Instant report alerts: one line with the number that matters, the minute a report is out. 2026-12-10.
 
    A page asks with one tag (the reports ticked to start with, space separated):
-     <div data-flash-alerts="wasde" data-source="flash:usda-calendar" style="min-height:15rem"></div>
+     <div data-flash-alerts="wasde" data-source="flash:usda-calendar" style="min-height:clamp(280px,calc(467px - 26.8vw),363px)"></div>
    The reader picks any of WASDE, Funds (the CFTC COT report), Crop Progress and Export Sales, then either
      - Email me: POST /notice {email, topic: flash:<kind>, source} once per report ticked (subs worker v5.82),
        its own list per report, never the Daily;
@@ -19,7 +19,7 @@
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var CSS = '.fa-box{border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md,4px);padding:.8rem .95rem;margin:1rem 0;max-width:720px}' +
     '.fa-h{font-weight:700;font-size:1rem;margin:0 0 .35rem}' +
-    '.fa-k{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0 0 .4rem;padding:0;border:0}' +
+    '.fa-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:0 .9rem;margin:0 0 .4rem;padding:0;border:0}' +
     '.fa-k label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-size:.92rem;cursor:pointer}' +
     '.fa-k input{width:18px;height:18px;margin:0}' +
     '.fa-row{display:flex;gap:.5rem;align-items:center;flex-wrap:nowrap}' +
@@ -90,7 +90,7 @@
     wrap.appendChild(pushRow);
     var msg = el('p', 'fa-msg'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
     wrap.appendChild(msg);
-    wrap.appendChild(el('p', 'fa-note', 'One line with USDA’s or CFTC’s number, against the trade guess where we have one, about a minute after the report is out. Free. Each report is its own list; stop any time.'));
+    wrap.appendChild(el('p', 'fa-note', 'One line with the number that matters, against the trade guess where we have one, about a minute after the report is out. Free; stop any time.'));
     box.appendChild(wrap);
 
     form.addEventListener('submit', function (ev) {
