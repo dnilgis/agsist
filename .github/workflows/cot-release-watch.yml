@@ -103,8 +103,6 @@ jobs:
       - name: Fetch the new report
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
         run: python scripts/fetch_cot.py
-      # The push goes out in the background (3 minutes at most), so the steps after it never wait on it;
-      # 'Instant Funds alert, email' prints its log (scripts/send_flash.py)
       - name: Instant Funds alert, push
         if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
         continue-on-error: true
@@ -114,7 +112,7 @@ jobs:
           DRY_RUN:      ${{ (github.event_name == 'workflow_dispatch' && inputs.send_email != true) && '1' || '' }}
         run: |
           python scripts/send_flash.py --selftest > "$RUNNER_TEMP/flash-selftest.log" || { cat "$RUNNER_TEMP/flash-selftest.log"; exit 1; }
-          nohup bash -c 'timeout 170 python scripts/send_flash.py cot --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc"' > /dev/null 2>&1 &
+          ( timeout 170 python scripts/send_flash.py cot --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc" ) < /dev/null > /dev/null 2>&1 &
           touch "$RUNNER_TEMP/flash-push.started"
           echo "the cot push is going out in the background"
 
@@ -239,8 +237,6 @@ jobs:
             sleep $((RANDOM % 4 + 3))
           done
           echo "ERROR: could not push after 5 attempts"; exit 1
-      # Like every send after the soft pull of data/cot-deep.json, it runs only when that pull worked (test/raw-readers);
-      # the flash line never reads that file, and its push has gone already
       - name: Instant Funds alert, email
         if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') && steps.rawpull.outcome == 'success' }}
         continue-on-error: true
@@ -262,7 +258,7 @@ jobs:
           DRY_RUN:      ${{ (github.event_name == 'workflow_dispatch' && inputs.send_email != true) && '1' || '' }}
         run: |
           if [ -f "$RUNNER_TEMP/flash-push.started" ]; then
-            for i in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
+            for _ in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
             cat "$RUNNER_TEMP/flash-push.log" 2>/dev/null || true
             [ "$(cat "$RUNNER_TEMP/flash-push.rc" 2>/dev/null)" = 0 ] || echo "::warning title=Flash alert::the push did not finish cleanly (see above)"
           fi

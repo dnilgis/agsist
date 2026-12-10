@@ -90,8 +90,6 @@ jobs:
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: python scripts/fetch_crop_progress.py
-      # The push goes out in the background (3 minutes at most), so the steps after it never wait on it;
-      # 'Instant Crop Progress alert, email' prints its log (scripts/send_flash.py)
       - name: Instant Crop Progress alert, push
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -100,7 +98,7 @@ jobs:
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
         run: |
           python scripts/send_flash.py --selftest > "$RUNNER_TEMP/flash-selftest.log" || { cat "$RUNNER_TEMP/flash-selftest.log"; exit 1; }
-          nohup bash -c 'timeout 170 python scripts/send_flash.py crop-progress --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc"' > /dev/null 2>&1 &
+          ( timeout 170 python scripts/send_flash.py crop-progress --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc" ) < /dev/null > /dev/null 2>&1 &
           touch "$RUNNER_TEMP/flash-push.started"
           echo "the crop-progress push is going out in the background"
 
@@ -150,7 +148,7 @@ jobs:
           SEND_PACE_MAX: "300"
         run: |
           if [ -f "$RUNNER_TEMP/flash-push.started" ]; then
-            for i in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
+            for _ in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
             cat "$RUNNER_TEMP/flash-push.log" 2>/dev/null || true
             [ "$(cat "$RUNNER_TEMP/flash-push.rc" 2>/dev/null)" = 0 ] || echo "::warning title=Flash alert::the push did not finish cleanly (see above)"
           fi

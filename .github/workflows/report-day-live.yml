@@ -164,8 +164,6 @@ jobs:
           if python scripts/report_live.py wait-live --release "${{ needs.gate.outputs.release }}"; then
             echo "live=1" >> "$GITHUB_OUTPUT"
           fi
-      # The push goes out in the background (3 minutes at most), so the steps after it never wait on it;
-      # 'Instant WASDE alert, email' prints its log (scripts/send_flash.py)
       - name: Instant WASDE alert, push
         if: steps.w.outputs.live == '1'
         continue-on-error: true
@@ -174,7 +172,7 @@ jobs:
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
         run: |
           python scripts/send_flash.py --selftest > "$RUNNER_TEMP/flash-selftest.log" || { cat "$RUNNER_TEMP/flash-selftest.log"; exit 1; }
-          nohup bash -c 'timeout 170 python scripts/send_flash.py wasde --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc"' > /dev/null 2>&1 &
+          ( timeout 170 python scripts/send_flash.py wasde --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc" ) < /dev/null > /dev/null 2>&1 &
           touch "$RUNNER_TEMP/flash-push.started"
           echo "the wasde push is going out in the background"
 
@@ -215,7 +213,7 @@ jobs:
           SEND_PACE_MAX: "300"
         run: |
           if [ -f "$RUNNER_TEMP/flash-push.started" ]; then
-            for i in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
+            for _ in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
             cat "$RUNNER_TEMP/flash-push.log" 2>/dev/null || true
             [ "$(cat "$RUNNER_TEMP/flash-push.rc" 2>/dev/null)" = 0 ] || echo "::warning title=Flash alert::the push did not finish cleanly (see above)"
           fi

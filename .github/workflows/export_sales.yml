@@ -121,8 +121,6 @@ jobs:
             exit 1
           fi
 
-      # One line to phones, then the flash:export-sales list, once today's release is read and saved; nothing
-      # unless the newest week came out today, and once per release (scripts/send_flash.py)
       - name: Instant Export Sales alert, push
         if: ${{ !cancelled() }}
         continue-on-error: true
