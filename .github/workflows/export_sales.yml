@@ -7,6 +7,7 @@ on:
     - cron: '47 13 * * 4'
     - cron: '33 14 * * 4'
     - cron: '20 13 * * 5'
+    - cron: '47 11 * * 5'
   workflow_run:
     workflows: ["Fetch Grain Bids", "Tick 09"]
     types: [completed]
@@ -50,6 +51,7 @@ jobs:
           --cron "47 13 * * 4"
           --cron "33 14 * * 4"
           --cron "20 13 * * 5"
+          --cron "47 11 * * 5"
 
   fetch-export-sales:
     needs: gate

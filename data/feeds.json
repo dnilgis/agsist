@@ -1150,7 +1150,7 @@
     "Fetch Export Sales",
     "Rebuild Feed Manifest"
    ],
-   "cadence": "5 launches on a fixed schedule at about 6am, 7am, 8am, 9am Central",
+   "cadence": "6 launches on a fixed schedule at about 6am, 7am, 8am, 9am Central",
    "curated": false,
    "planned": false,
    "external": false,
@@ -1160,7 +1160,8 @@
     "47 12 * * 4",
     "47 13 * * 4",
     "33 14 * * 4",
-    "20 13 * * 5"
+    "20 13 * * 5",
+    "47 11 * * 5"
    ],
    "max_gap_hours": 142.4,
    "quiet": "weekly",
