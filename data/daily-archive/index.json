@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-10",
+      "date_display": "Thursday, December 10, 2026",
+      "headline": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+      "teaser": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 2,
+      "url": "/daily/2026-12-10",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-09",
       "date_display": "Wednesday, December 9, 2026",
       "headline": "Farm bill deal released, groups line up behind it",
@@ -3086,5 +3097,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-09T12:04:47.718250+00:00"
+  "updated": "2026-12-10T12:05:57.911421+00:00"
 }
