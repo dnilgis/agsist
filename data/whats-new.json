@@ -2,11 +2,32 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-10-export-sales",
+   "date": "2026-12-10",
+   "title": "Weekly export sales on the markets page",
+   "line": "Markets now shows last week's USDA export sales for six crops. Each has net sales, shipments, the share of USDA's estimate sold and the big buyers.",
+   "link": "/markets"
+  },
+  {
+   "id": "2026-12-09-atlas-points",
+   "date": "2026-12-09",
+   "title": "Ethanol plants, sale barns, wind and solar on the Farmland Atlas",
+   "line": "The Farmland Atlas map shows ethanol and biodiesel plants, USDA-registered livestock auctions, and wind turbines and solar sites by state, with county counts.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-09-atlas-scout-tidy",
    "date": "2026-12-09",
    "title": "Farmland Atlas and Field Scout read cleaner on a phone",
    "line": "Field Scout puts My location on the first phone screen and shows the county average rain beside the gauge. Iowa fields lead with Iowa State's land value.",
    "link": "/field-scout"
+  },
+  {
+   "id": "2026-12-09-daily-sooner",
+   "date": "2026-12-09",
+   "title": "The Daily email arrives sooner",
+   "line": "The morning Daily reaches every reader in a few minutes, not a quarter hour. Wheat and soybean oil no longer show as stale in the weeks after first notice.",
+   "link": "/daily"
   },
   {
    "id": "2026-12-09-fast-reports",

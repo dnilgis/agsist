@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"DE","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[778.0,243.0,"10005","University of Delaware",1,2.0,2010,123]]}
