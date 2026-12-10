@@ -121,11 +121,22 @@ jobs:
             exit 1
           fi
 
-      # One line to phones and the flash:export-sales list once today's release is read; sends nothing
+      # One line to phones, then the flash:export-sales list, once today's release is read and saved; nothing
       # unless the newest week came out today, and once per release (scripts/send_flash.py)
-      - name: Instant Export Sales alert
+      - name: Instant Export Sales alert, push
         if: ${{ !cancelled() }}
         continue-on-error: true
+        timeout-minutes: 3
+        env:
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+        run: |
+          python scripts/send_flash.py --selftest
+          python scripts/send_flash.py export-sales --push-only
+
+      - name: Instant Export Sales alert, email
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 12
         env:
           SMTP_HOST:    ${{ secrets.SMTP_HOST }}
           SMTP_PORT:    ${{ secrets.SMTP_PORT }}
@@ -139,6 +150,6 @@ jobs:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
           SEND:         ${{ vars.FLASH_EMAIL_LIVE == '1' && '1' || '' }}
+          SEND_PACE_MAX: "300"
         run: |
-          python scripts/send_flash.py --selftest
-          python scripts/send_flash.py export-sales
+          python scripts/send_flash.py export-sales --email-only

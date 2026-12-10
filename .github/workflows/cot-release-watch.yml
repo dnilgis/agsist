@@ -103,27 +103,20 @@ jobs:
       - name: Fetch the new report
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
         run: python scripts/fetch_cot.py
-
-      - name: Instant Funds alert
+      # The push goes out in the background (3 minutes at most), so the steps after it never wait on it;
+      # 'Instant Funds alert, email' prints its log (scripts/send_flash.py)
+      - name: Instant Funds alert, push
         if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
         continue-on-error: true
+        timeout-minutes: 3
         env:
-          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
-          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
-          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
-          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
-          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
-          FROM_NAME:    ${{ secrets.FROM_NAME }}
-          REPLY_TO:     ${{ secrets.REPLY_TO }}
-          LIST_URL:     ${{ secrets.LIST_URL }}
-          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
-          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
-          SEND:         ${{ (github.event_name != 'workflow_dispatch' && vars.FLASH_EMAIL_LIVE == '1') && '1' || '' }}
           DRY_RUN:      ${{ (github.event_name == 'workflow_dispatch' && inputs.send_email != true) && '1' || '' }}
         run: |
-          python scripts/send_flash.py --selftest
-          python scripts/send_flash.py cot
+          python scripts/send_flash.py --selftest > "$RUNNER_TEMP/flash-selftest.log" || { cat "$RUNNER_TEMP/flash-selftest.log"; exit 1; }
+          nohup bash -c 'timeout 170 python scripts/send_flash.py cot --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc"' > /dev/null 2>&1 &
+          touch "$RUNNER_TEMP/flash-push.started"
+          echo "the cot push is going out in the background"
 
       - name: Attach prices
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
@@ -246,6 +239,32 @@ jobs:
             sleep $((RANDOM % 4 + 3))
           done
           echo "ERROR: could not push after 5 attempts"; exit 1
+      - name: Instant Funds alert, email
+        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') }}
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ (github.event_name != 'workflow_dispatch' && vars.FLASH_EMAIL_LIVE == '1') && '1' || '' }}
+          SEND_PACE_MAX: "300"
+          DRY_RUN:      ${{ (github.event_name == 'workflow_dispatch' && inputs.send_email != true) && '1' || '' }}
+        run: |
+          if [ -f "$RUNNER_TEMP/flash-push.started" ]; then
+            for i in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
+            cat "$RUNNER_TEMP/flash-push.log" 2>/dev/null || true
+            [ "$(cat "$RUNNER_TEMP/flash-push.rc" 2>/dev/null)" = 0 ] || echo "::warning title=Flash alert::the push did not finish cleanly (see above)"
+          fi
+          python scripts/send_flash.py cot --email-only
 
       - name: Bake result
         if: steps.bake.outcome == 'failure'

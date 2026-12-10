@@ -5784,8 +5784,11 @@ async function handle(req, env) {
         return json({ ok: true, set: v !== null });
       }
       if (req.method === "POST") {
+        // v5.82: ?claim=1 says whether this call set it (claimed) or it was already set: a sender that claims
+        // before its first mail (scripts/send_flash.py) stops when another run got there first
+        const was = url.searchParams.get("claim") === "1" ? await env.SUBS.get("flag:" + k) : null;
         await env.SUBS.put("flag:" + k, "1", { expirationTtl: 60 * 60 * 24 * 14 });
-        return json({ ok: true, set: true });
+        return json({ ok: true, set: true, ...(url.searchParams.get("claim") === "1" ? { claimed: was === null } : {}) });
       }
     }
 

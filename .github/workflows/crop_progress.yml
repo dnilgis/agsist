@@ -90,26 +90,19 @@ jobs:
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
         run: python scripts/fetch_crop_progress.py
-
-      - name: Instant Crop Progress alert
+      # The push goes out in the background (3 minutes at most), so the steps after it never wait on it;
+      # 'Instant Crop Progress alert, email' prints its log (scripts/send_flash.py)
+      - name: Instant Crop Progress alert, push
         if: ${{ !cancelled() }}
         continue-on-error: true
+        timeout-minutes: 3
         env:
-          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
-          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
-          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
-          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
-          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
-          FROM_NAME:    ${{ secrets.FROM_NAME }}
-          REPLY_TO:     ${{ secrets.REPLY_TO }}
-          LIST_URL:     ${{ secrets.LIST_URL }}
-          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
-          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
-          SEND:         ${{ vars.FLASH_EMAIL_LIVE == '1' && '1' || '' }}
         run: |
-          python scripts/send_flash.py --selftest
-          python scripts/send_flash.py crop-progress
+          python scripts/send_flash.py --selftest > "$RUNNER_TEMP/flash-selftest.log" || { cat "$RUNNER_TEMP/flash-selftest.log"; exit 1; }
+          nohup bash -c 'timeout 170 python scripts/send_flash.py crop-progress --push-only > "$RUNNER_TEMP/flash-push.log" 2>&1; echo $? > "$RUNNER_TEMP/flash-push.rc"' > /dev/null 2>&1 &
+          touch "$RUNNER_TEMP/flash-push.started"
+          echo "the crop-progress push is going out in the background"
 
       - name: Re-bake conditions.html from the data
         run: |
@@ -137,6 +130,31 @@ jobs:
             sleep $((RANDOM % 4 + 2))
           done
           [ "$pushed" = 1 ] || { echo "Failed to push after 5 attempts."; exit 1; }
+      - name: Instant Crop Progress alert, email
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ vars.FLASH_EMAIL_LIVE == '1' && '1' || '' }}
+          SEND_PACE_MAX: "300"
+        run: |
+          if [ -f "$RUNNER_TEMP/flash-push.started" ]; then
+            for i in $(seq 1 180); do [ -f "$RUNNER_TEMP/flash-push.rc" ] && break; sleep 1; done
+            cat "$RUNNER_TEMP/flash-push.log" 2>/dev/null || true
+            [ "$(cat "$RUNNER_TEMP/flash-push.rc" 2>/dev/null)" = 0 ] || echo "::warning title=Flash alert::the push did not finish cleanly (see above)"
+          fi
+          python scripts/send_flash.py crop-progress --email-only
 
       - name: Crop progress history to the raw branch
         continue-on-error: true
