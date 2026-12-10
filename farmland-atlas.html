@@ -612,7 +612,7 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
     </form>
     <p class="fa-note fa-scout">One field, not the whole county: <a href="/field-scout">read it in Field Scout</a>, soils, crops, rain and the nearest bid.</p>
 <!--SEED:an-tiles0-->
-<div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">37.8%</b><span class="an-ts">Lower 48 states, map of Dec 1</span></div><div class="an-tile"><span class="an-tl">Cash rent, median county</span><b class="an-tb">$68.50</b><span class="an-ts">An acre, non-irrigated, 2026, 2,359 counties</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">35¢ under</b><span class="an-ts">616 counties, 23 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
+<div class="an-tiles an-tiles0" id="an-tiles0" role="group" aria-label="The five numbers"><div class="an-tile"><span class="an-tl">In drought</span><b class="an-tb">37.8%</b><span class="an-ts">Lower 48 states, map of Dec 1</span></div><div class="an-tile"><span class="an-tl">Cash rent, median county</span><b class="an-tb">$68.50</b><span class="an-ts">An acre, non-irrigated, 2026, 2,359 counties</span></div><div class="an-tile"><span class="an-tl">Corn basis</span><b class="an-tb">35¢ under</b><span class="an-ts">614 counties, 23 states, vs Mar '27</span></div><div class="an-tile"><span class="an-tl">ARC-CO corn, a base acre</span><b class="an-tb">$10.89</b><span class="an-ts">2026, median of 2,238 counties</span></div><div class="an-tile"><span class="an-tl">Claims per $100 covered</span><b class="an-tb">$8.59</b><span class="an-ts">A year, mostly 2016 to 2025, median of 2,318 counties</span></div></div>
 <!--/SEED:an-tiles0-->
     <div class="an-tiles" id="an-tiles" role="group" aria-label="The five numbers" hidden></div>
     <div class="an-tabs" role="group" aria-label="Questions"><button type="button" class="an-tab" data-q="" aria-pressed="true">All five</button><button type="button" class="an-tab" data-q="weather" aria-pressed="false">Weather</button><button type="button" class="an-tab" data-q="land" aria-pressed="false">Land</button><button type="button" class="an-tab" data-q="grain" aria-pressed="false">Grain</button><button type="button" class="an-tab" data-q="program" aria-pressed="false">Program</button><button type="button" class="an-tab" data-q="risk" aria-pressed="false">Risk</button></div>
@@ -634,6 +634,8 @@ try{var L=location;if(/(^|[?&])s=/.test(L.search)||/(^|[#&])s=/.test(L.hash))doc
       <p class="an-read" id="an-read" role="status" aria-live="polite">Tap a county for its figure and its page.</p>
       <div class="an-acts"><button type="button" id="an-fs" aria-pressed="false" aria-controls="an-fs-note">Farms for sale</button><a class="pri" id="an-pic" href="/farmland-atlas/states/">Save the U.S. drought picture</a><button type="button" id="an-copy">Copy link to this map</button><span class="fa-note" id="an-copied" role="status"></span></div>
       <p class="fs-note" id="an-fs-note" role="status" hidden></p>
+      <div class="an-acts an-pts" role="group" aria-label="Plants, markets, wind and solar on the map"><button type="button" data-pts="bio" aria-pressed="false" aria-controls="an-pts-note">Ethanol and biodiesel</button><button type="button" data-pts="auc" aria-pressed="false" aria-controls="an-pts-note">Livestock auctions</button><button type="button" data-pts="wind" aria-pressed="false" aria-controls="an-pts-note">Wind and solar</button></div>
+      <p class="ap-note" id="an-pts-note" role="status" hidden></p>
       <a class="fa-mycty" id="fa-mycty" href="/farmland-atlas/states/" hidden></a>
       <section class="an-rail" id="an-rail" aria-label="Counties on this map"></section>
       <details class="an-vd" id="an-vd"><summary>Sources and vintages <span class="an-built">Built <b id="an-built">-</b> · <b id="an-n">-</b><span id="an-nw"> counties</span></span></summary><ul class="an-vint" id="an-vint"></ul></details>
@@ -999,6 +1001,14 @@ setTimeout(function(){if(window.AtlasNowRan)return;var r=document.getElementById
 r.classList.add('failed');var l=document.getElementById('an-lede'),d=l?l.getAttribute('data-day'):'';
 w.textContent='The map did not load.'+(d?' The figures above are from different days; the newest is from '+d+'.':'')+' ';
 var b=document.createElement('button');b.type='button';b.id='an-retry';b.textContent='Try again';b.addEventListener('click',function(){location.reload();});w.appendChild(b);},10000);
+</script>
+<script>/* Plants, markets, wind and solar (Dec 9, 2026): read only when a button is pressed or a county record opens
+   (components/atlas-points.js; AtlasPointsLoad is what components/atlas-layers.js calls for the county lines) */
+(function(){var P=null;window.AtlasPointsLoad=function(){if(window.AtlasPoints)return Promise.resolve(window.AtlasPoints);if(P)return P;
+  P=new Promise(function(ok,no){var s=document.createElement('script');s.src='/components/atlas-points.js?v=1';s.onload=function(){ok(window.AtlasPoints);};s.onerror=function(){P=null;no(new Error('points'));};document.head.appendChild(s);});return P;};
+  [].forEach.call(document.querySelectorAll('.an-pts button[data-pts]'),function(b){b.addEventListener('click',function(){
+    window.AtlasPointsLoad().then(function(A){A.toggle(b);},function(){var n=document.getElementById('an-pts-note');n.textContent=b.textContent+' did not load. Try the button again in a minute.';n.hidden=false;});});});
+})();
 </script>
 <script>/* Farms for sale (Dec 2, 2026): brokers' listings, loaded only when the button is pressed (components/atlas-listings.js) */
 (function(){var b=document.getElementById('an-fs');if(!b)return;var L=null;b.addEventListener('click',function(){

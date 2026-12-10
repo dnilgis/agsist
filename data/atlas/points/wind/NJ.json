@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"NJ","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[785.5,229.7,"34001",null,5,7.5,2005,119],[784.7,205.3,"34017","Bayonne Wind Energy Project",1,1.5,2012,104]]}
