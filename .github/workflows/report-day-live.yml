@@ -156,6 +156,7 @@ jobs:
       - name: Test the sender and its loop
         run: |
           python scripts/send_report_day.py --selftest
+          python scripts/send_flash.py --selftest
           python scripts/gmail_limit.py --selftest
           python3 scripts/test_send_loops.py
       - name: Wait for the complete result (until the window closes)
@@ -164,6 +165,23 @@ jobs:
           if python scripts/report_live.py wait-live --release "${{ needs.gate.outputs.release }}"; then
             echo "live=1" >> "$GITHUB_OUTPUT"
           fi
+      - name: Instant WASDE alert
+        if: steps.w.outputs.live == '1'
+        continue-on-error: true
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ vars.FLASH_EMAIL_LIVE == '1' && '1' || '' }}
+        run: python scripts/send_flash.py wasde
       - name: Send the report-day email from the live result
         if: steps.w.outputs.live == '1'
         env:
