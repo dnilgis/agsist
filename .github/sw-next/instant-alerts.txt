@@ -1,1 +1,0 @@
-Instant report alerts: a phone or browser alert the minute WASDE, the COT report or Crop Progress is out (push and notification click handlers, flash-alerts.js?v=1)
