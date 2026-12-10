@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"solar","st":"WV","asof":"2026-04-14","fetched":"2026-12-09","cols":["x","y","fips","name","mw_ac","year"],"rows":[[727.2,243.7,"54027","Capon Bridge Solar LLC",20.0,2024],[738.7,242.1,"54037","Blake Solar Plant",96.0,2024],[705.8,242.6,"54049","Rivesville Solar",5.5,2024],[707.4,239.1,"54061","Fort Martin Solar",18.9,2024]]}

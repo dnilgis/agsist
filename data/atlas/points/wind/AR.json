@@ -1,0 +1,1 @@
+{"schema":"atlas-points/1","layer":"wind","st":"AR","asof":"2026-09-28","fetched":"2026-12-09","cols":["x","y","fips","project","turbines","mw","year","tip_m"],"rows":[[518.8,322.8,"05015",null,30,null,2025,null],[558.1,340.3,"05037","Crossover Wind",32,144.0,2025,null],[504.9,328.5,"05143","Bitworks",1,0.1,2003,null]]}

@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-10T01:08:39Z",
+ "generated": "2026-12-10T03:14:56Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 2126,
-  "towns": 1633
+  "elevators": 2122,
+  "towns": 1629
  },
  "states": {
   "AL": {
@@ -36,8 +36,8 @@
    "towns": 1
   },
   "IL": {
-   "elevators": 277,
-   "towns": 194
+   "elevators": 268,
+   "towns": 185
   },
   "IN": {
    "elevators": 78,
@@ -60,20 +60,20 @@
    "towns": 25
   },
   "MN": {
-   "elevators": 163,
-   "towns": 136
+   "elevators": 165,
+   "towns": 138
   },
   "MO": {
-   "elevators": 41,
-   "towns": 36
+   "elevators": 40,
+   "towns": 35
   },
   "MT": {
    "elevators": 9,
    "towns": 9
   },
   "ND": {
-   "elevators": 63,
-   "towns": 57
+   "elevators": 68,
+   "towns": 62
   },
   "NE": {
    "elevators": 279,
@@ -84,8 +84,8 @@
    "towns": 1
   },
   "OH": {
-   "elevators": 75,
-   "towns": 68
+   "elevators": 74,
+   "towns": 67
   },
   "OK": {
    "elevators": 81,
