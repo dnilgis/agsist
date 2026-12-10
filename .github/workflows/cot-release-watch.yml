@@ -239,8 +239,10 @@ jobs:
             sleep $((RANDOM % 4 + 3))
           done
           echo "ERROR: could not push after 5 attempts"; exit 1
+      # Like every send after the soft pull of data/cot-deep.json, it runs only when that pull worked (test/raw-readers);
+      # the flash line never reads that file, and its push has gone already
       - name: Instant Funds alert, email
-        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') }}
+        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') && steps.rawpull.outcome == 'success' }}
         continue-on-error: true
         timeout-minutes: 12
         env:
