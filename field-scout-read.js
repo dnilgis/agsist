@@ -824,10 +824,19 @@ window.__fsRead = function (FSX) {
     return { inches:Math.round(sum*100)/100, through:last, missing:miss };
   }
   // FS-WEEKRAIN-END
+  // the field's own county's average rain against usual, percent, from the PRISM grid (the same year only), else null
+  function countyPct(C, f, year){
+    var g=C&&C.counties&&C.counties[f]&&C.counties[f].grid;
+    if(!g||!(g.usual>0)||g.total==null||(year&&+C.year!==year)) return null;
+    return Math.round(g.total/g.usual*100);
+  }
   function gaugeRain(cy){
     var st=String(cy.abbr).toLowerCase();
-    return Promise.all([getJSON('/data/rain/'+st+'.json'), getJSON('/data/rain/daily/'+st+'.json').catch(function(){ return null; })]).then(function(x){
-      var R=x[0], D=x[1], f=String(cy.fips), rec=R&&R.counties&&R.counties[f], via=null;
+    // Dec 9: the county average from the PRISM grid (data/rain/context/<st>.json, the figure the Atlas and the county rain
+    // page lead with) rides along as a second figure; the gauge stays the answer's lead (Dec 4)
+    return Promise.all([getJSON('/data/rain/'+st+'.json'), getJSON('/data/rain/daily/'+st+'.json').catch(function(){ return null; }),
+      getJSON('/data/rain/context/'+st+'.json').catch(function(){ return null; })]).then(function(x){
+      var R=x[0], D=x[1], C=x[2], f=String(cy.fips), rec=R&&R.counties&&R.counties[f], via=null;
       // a county with its own gauge has a county rain page; else the state's rain page lists its neighbors
       if(R&&R.counties&&FSX.FIELD&&FSX.FIELD.county===cy){ FSX.FIELD.rainHas = R.counties[f] ? 'county' : 'state'; recomputeInsight(); }
       if(!rec && R && R.none && R.none[f] && R.none[f].near && R.counties[R.none[f].near]){ via=R.none[f].near; rec=R.counties[via]; }
@@ -836,7 +845,7 @@ window.__fsRead = function (FSX) {
       var ll=rec.station.ll, mi=(ll&&isFinite(ll[0]))?_hvsMi(FSX.FIELD.lat, FSX.FIELD.lng, ll[1], ll[0]):null;
       var dd=D&&D.counties&&D.counties[via||f], wk=dd?weekRain(dd.p, +(D.year||R.year)):null;
       return { total:+rec.total, usual:rec.usual==null?null:+rec.usual, pct:rec.usual==null?null:rec.pct, thru:rec.as_of||R.edate, year:+R.year, days:rec.days, miss:rec.missing||0, cum:rec.cum||null,
-        station:rec.station.name, mi:mi, borrowed:via?(rec.name||'a neighboring county'):null, normals:R.normals||'1991-2020', wk:wk };
+        station:rec.station.name, mi:mi, borrowed:via?(rec.name||'a neighboring county'):null, normals:R.normals||'1991-2020', wk:wk, cpct:countyPct(C, f, +R.year) };
     });
   }
   // The PRISM rows only (this year and the five before); the sums are gduFromRows, so the
@@ -951,7 +960,7 @@ window.__fsRead = function (FSX) {
       var r=x[0], g=x[1] ? gduFromRows(x[1], new Date().getFullYear(), c.lat, r?r.thru:null) : null;
       if(!r && !g){ FSX.FIELD.season=null; recomputeInsight(); renderRisk(); setErr('fs-season','could not read: the county rain gauge record and the PRISM heat-unit grid did not answer.'); return; }
       var se={ year:new Date().getFullYear(), n:g?g.n:null, gauge:!!r, pLbl: r&&r.usual!=null ? r.normals+' normal' : null, noNorm: !!(r&&r.usual==null) };
-      if(r){ se.pNow=r.total; se.pNorm=r.usual; se.pDep=r.usual!=null?r.total-r.usual:null; se.pct=r.usual!=null?r.pct:null; se.thru=r.thru; se.station=r.station; se.mi=r.mi; se.borrowed=r.borrowed; se.cum=r.cum; se.pYear=r.year; se.pDays=r.days; se.pMiss=r.miss; }
+      if(r){ se.pNow=r.total; se.pNorm=r.usual; se.pDep=r.usual!=null?r.total-r.usual:null; se.pct=r.usual!=null?r.pct:null; se.thru=r.thru; se.station=r.station; se.mi=r.mi; se.borrowed=r.borrowed; se.cum=r.cum; se.pYear=r.year; se.pDays=r.days; se.pMiss=r.miss; se.cpct=r.cpct; }
       else { se.pNow=null; se.pNorm=null; se.pDep=null; }
       if(g){ se.gNow=g.gNow; se.gNorm=g.gNorm; se.gDep=g.gDep; se.gPlant=g.gPlant; se.plantMD=g.plantMD; se.gCumMap=g.gCumMap; se.gThru=g.gThru; se.frost=g.frost; if(!se.thru) se.thru=g.gThru; }
       else { se.gNow=null; se.gNorm=null; se.gDep=null; se.gPlant=null; se.gCumMap=null; se.frost=null; }
@@ -2176,10 +2185,15 @@ window.__fsRead = function (FSX) {
         FSX.FIELD.landVal={ kind:'sale', med:+r.med, n:r.n, from:w?mdyMon(w[0]):'', to:w?mdyMon(w[1]):'' };
         recomputeInsight(); return;
       }
-      return atlasCounty(fips).then(function(d){
+      // Dec 9: in Iowa, Iowa State's county estimate for this year or last (every county, data/land/ia/isu-values.json, the
+      // file the Atlas reads) leads, with the 2022 census as the second line, as on the county pages
+      var isuP=String(cy.abbr).toUpperCase()==='IA' ? getJSON('/data/land/ia/isu-values.json', 20000).catch(function(){ return null; }) : Promise.resolve(null);
+      return Promise.all([atlasCounty(fips), isuP]).then(function(x){
         if(gen!==FSX.fieldGen) return;
-        var V=d&&d.value;
-        if(V && V.status==='ok' && V.latest!=null && !V.flag){ FSX.FIELD.landVal={ kind:'census', v:+V.latest, year:V.latest_year||2022 }; recomputeInsight(); return; }
+        var d=x[0], I=x[1], V=d&&d.value, ic=I&&I.counties&&I.counties[fips];
+        var cen=V && V.status==='ok' && V.latest!=null && !V.flag ? { v:+V.latest, year:V.latest_year||2022 } : null;
+        if(ic && ic.value>0 && +I.year>=new Date().getFullYear()-1){ FSX.FIELD.landVal={ kind:'isu', v:+ic.value, asOf:I.as_of||String(I.year), census:cen }; recomputeInsight(); return; }
+        if(cen){ FSX.FIELD.landVal={ kind:'census', v:cen.v, year:cen.year }; recomputeInsight(); return; }
         FSX.FIELD.landVal=null;
         setErr('fs-landval', !d ? 'could not read: the Farmland Atlas county record did not load.'
           : V && V.flag ? 'the 2022 census value moved far off the counties next door, so the Atlas holds it back.'
@@ -2360,11 +2374,14 @@ window.__fsRead = function (FSX) {
     else if(!M['fs-rent']) li('Rent', W);
     var lv=F.landVal;
     if(lv && lv.kind==='sale') li('Land', '<b>$'+Math.round(lv.med).toLocaleString('en-US')+'/ac</b>, the middle of '+lv.n+' recorded farm sales'+(lv.from?', '+lv.from+' to '+lv.to:''));
+    else if(lv && lv.kind==='isu') li('Land', 'Iowa State estimates <b>$'+Math.round(lv.v).toLocaleString('en-US')+'/ac</b> ('+esc(lv.asOf)+')'+
+      (lv.census?' <br><span class="fs-ans2">'+lv.census.year+' census $'+Math.round(lv.census.v).toLocaleString('en-US')+'/ac</span>':''));
     else if(lv && lv.kind==='census') li('Land', '<b>$'+Math.round(lv.v).toLocaleString('en-US')+'/ac</b>, '+lv.year+' census');
     else if(lv===undefined && !M['fs-landval']) li('Land', W);
     var g=F.gauge;
-    if(!(se && se.pNow!=null) && g && g.total!=null) se={ pNow:g.total, thru:g.thru, pct:g.pct, station:g.station, mi:g.mi };
-    if(se && se.pNow!=null) li('Rain', '<b>'+se.pNow.toFixed(1)+' in</b> since Jan 1'+(se.thru?' through '+esc(isoLabel(se.thru)):'')+(se.pct!=null?', '+Math.round(se.pct)+'% of normal':'')+(se.station?' at '+esc(se.station)+(se.mi!=null?', '+Math.round(se.mi)+' mi':''):''));
+    if(!(se && se.pNow!=null) && g && g.total!=null) se={ pNow:g.total, thru:g.thru, pct:g.pct, station:g.station, mi:g.mi, cpct:g.cpct };
+    if(se && se.pNow!=null) li('Rain', '<b>'+se.pNow.toFixed(1)+' in</b> since Jan 1'+(se.thru?' through '+esc(isoLabel(se.thru)):'')+(se.pct!=null?', '+Math.round(se.pct)+'% of normal':'')+(se.station?' at '+esc(se.station)+(se.mi!=null?', '+Math.round(se.mi)+' mi':''):'')+
+      (se.cpct!=null?'; county average '+se.cpct+'%':''));
     else if(se===undefined && !M['fs-season']) li('Rain', W);
     return out.length ? '<ul class="fs-answer-act">'+out.join('')+'</ul>' : '';
   }
