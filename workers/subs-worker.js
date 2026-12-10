@@ -13,6 +13,40 @@
  *   /notice-unsubscribe with &topic=exports asks "Stop the export sales email for this address?" and stops only it,
  *   writing unsx:exports:<reader|cleanup>:<ms>:<rand> (no address); GET /count lists adds exports {n, by_source,
  *   unsubs}. No new binding or secret. Every other route and topic answers as before.
+ * v5.82 (2026-12-10): INSTANT RELEASE ALERTS (Sig, Dec 10: "be the first source, never late"). The release jobs
+ *   (scripts/send_flash.py from report-day-live, cot-release-watch and crop_progress; no new schedule line) hand this
+ *   Worker one line per report and day, and it pushes that line to every browser that asked for that report.
+ *   POST /flash   {v:1, kind, day, title, text, url}, signed like /report-live with its own key (HMAC of UNSUB_SECRET
+ *                 and "flash|v1", headers X-Flash-Ts and X-Flash-Sig, 5 minutes of skew): kind is wasde, cot,
+ *                 crop-progress or export-sales; day is that release's date, today or yesterday by UTC (the job
+ *                 sends only on the release day, Eastern); title and text are plain text (60 and 220 characters);
+ *                 url is that kind's own page, nothing else. NEVER TWICE: the first take writes flash:sent:<kind>:<day>
+ *                 (3 days); a second POST for that report and day answers {ok, dup:true} and pushes nothing. The line is
+ *                 kept as flash:last:<kind> (3 days) and pushed to the first batch of browsers; {more, cursor} says
+ *                 whether the job calls POST /flash/more {v:1, kind, day, cursor} (signed the same way) for the next
+ *                 batch (40 a call, so one call stays inside the Worker's subrequest limit). A push is an empty
+ *                 message with a VAPID signature (no payload to encrypt): the service worker (sw.js) asks
+ *                 GET /flash/latest?s=<id> for the line and shows it. 404 and 410 from the push service delete that
+ *                 browser. Without VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY (Worker secrets, base64url, the pair
+ *                 `npx web-push generate-vapid-keys` prints) the line is still kept and the answer says push:"off".
+ *   GET  /push-key         {ok, key}: the public key the page subscribes with; 503 when the keys are not set, so the
+ *                          page offers email only.
+ *   POST /push-subscribe   {endpoint, topics}: endpoint is an https push service URL (Google, Mozilla, Apple, Microsoft
+ *                          hosts only, 600 characters at most); topics is one or more of the four kinds. Kept as
+ *                          push:<first 32 hex of SHA-256 of the endpoint> with the endpoint and topics in its metadata
+ *                          (no address, no IP, no browser keys). A public POST behind publicGate (an AGSIST Origin,
+ *                          JSON only) and rate limited like /notice. Answers {ok, id}.
+ *   POST /push-unsubscribe {endpoint}: deletes that browser's record. Same gate, its own rate limit.
+ *   GET  /flash/latest[?s=<id>]  the newest kept line for that browser's topics from the last 6 hours ({ok, flash}),
+ *                          or every kind's newest line from the last day without s ({ok, flashes}). Never cached.
+ *   /notice takes four more topics, flash:wasde, flash:cot, flash:crop-progress and flash:export-sales: the email
+ *   twin of the same line (scripts/send_flash.py reads GET /notice-list?topic=flash:<kind>, dedupes with /flag
+ *   flash:<kind>:<day>). Same record as every notice; /notice-unsubscribe with &topic=flash:<kind> stops only it.
+ *   A line's day must be today in Eastern time (the release day the sender reads), never yesterday.
+ *   POST /flag?k=..&claim=1 also answers claimed: whether this call set the flag, so a sender can claim a send
+ *   before its first mail (scripts/send_flash.py); without claim=1 /flag answers as before.
+ *   GET /count adds push {n, by_kind}. Two new secrets, both optional: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY.
+ *   Every other route answers as before.
  * v5.81 (2026-12-08): A SUPPORT PAYMENT IS NEVER A RAIN PRINT ORDER (the real case, Dec 8: a $100 a year Support AGSIST
  *   subscription on the same Stripe account came in by the webhook and was kept as a Rain Print order with no design,
  *   so the owner got "Rain Print order ... unknown product ... waiting for approval"). One place decides, rpoKindOf, from
@@ -1486,6 +1520,7 @@ PUBLIC_POSTS.add("/rp-order");   // v5.36: Rain Print order records
 PUBLIC_POSTS.add("/rp-order/approve");   // v5.37: the buyer approves the proof
 PUBLIC_POSTS.add("/rp-remind");   // v5.43: Email me this design
 PUBLIC_POSTS.add("/daily-elev/me").add("/daily-elev/set");   // v5.42: elevators in the Daily
+PUBLIC_POSTS.add("/push-subscribe").add("/push-unsubscribe");   // v5.82: instant alerts on this phone
 function publicGate(req, path) {
   const origin = req.headers.get("Origin") || "";
   if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: "forbidden" }, 403, cors(req));
@@ -1502,6 +1537,7 @@ function publicGate(req, path) {
 // subscribe is a confirmation mail, every daily sign-up is a mail a day.
 const RATE = {
   "/subscribe": [10, 30, 150], "/notice": [10, 30, 150], "/alert-subscribe": [10, 30, 100],
+  "/push-subscribe": [10, 30, 300], "/push-unsubscribe": [10, 30, 300],   // v5.82: no mail; bounds KV writes
   "/watch-subscribe": [10, 30, 50], "/elevator-watch-subscribe": [10, 30, 50],
   "/price-watch-subscribe": [10, 30, 50], "/sponsor-apply": [5, 10, 25], "/form": [8, 24, 500],
   // v5.14: new Rain Print short links only (a repeat of a known code is free).
@@ -1816,6 +1852,11 @@ const MILK_MONTH_DONE = "Stopped. No more milk price day emails.";
 const HFR = "hfr";
 const HFR_ASK = "Stop the Harvest Fuel Relief email for this address?";
 const HFR_DONE = "Stopped. No more Harvest Fuel Relief emails.";
+// v5.82: flash:<kind>, the instant release alert by email (scripts/send_flash.py), one list per report
+const FLASH_KINDS = ["wasde", "cot", "crop-progress", "export-sales"];
+const FLASH_TOPICS = FLASH_KINDS.map((k) => "flash:" + k);
+const FLASH_ASK = "Stop this instant report alert for this address?";
+const FLASH_DONE = "Stopped. No more instant alerts for this report.";
 const CR_STATES = new Set("al ak az ar ca co ct de fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split(" "));
 // v5.71: lease:<st>:<YYYY-MM-DD>, the farm lease notice deadline reminder. The date is the state's
 // own deadline in that year (scripts/send_lease_notice.py DEADLINE): Iowa and Ohio September 1,
@@ -1837,6 +1878,7 @@ function noticeTopic(v, anyDate) {
   if (t === "rain-gauge") return t;
   if (t === MILK_MONTH) return t;   // v5.58
   if (t === HFR) return t;   // v5.69
+  if (FLASH_TOPICS.includes(t)) return t;   // v5.82
   // v5.55: landsales:<ZIP>:<10|25|50>
   const ls = /^landsales:(\d{5}):(\d{2})$/.exec(t);
   if (ls) return ls[1] !== "00000" && LAND_MILES.includes(+ls[2]) ? t : null;
@@ -4053,6 +4095,219 @@ async function rliveGet(env, url, req) {
   const live = await env.SUBS.get(test ? "rlive:test" : "rlive:live", { type: "json", cacheTtl: 30 }).catch(() => null);
   return json({ ok: true, live: live || null }, 200, Object.assign({ "Cache-Control": "public, max-age=10" }, cors(req)));
 }
+// ---------- v5.82: INSTANT RELEASE ALERTS (web push) ----------
+// The job's line, kept per kind and pushed to the browsers that asked. scripts/send_flash.py holds the same
+// rules for what it sends (test/flash-alert.test.mjs runs both).
+const FLASH_PAGES = { wasde: "/usda-calendar", cot: "/cot", "crop-progress": "/conditions", "export-sales": "/markets" };
+const FLASH_TEXT_MAX = 220, FLASH_TITLE_MAX = 60, FLASH_SKEW_S = 300, FLASH_BATCH = 40, FLASH_KEEP_S = 3 * 86400;
+const FLASH_SAFE = /^[A-Za-z0-9 .,\/()%+:;&'$-]*$/;
+const FLASH_TOP = ["v", "kind", "day", "title", "text", "url"];
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /^android\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/,
+  /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.push\.apple\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/];
+const PUSH_ENDPOINT_MAX = 600;
+// today's date in Eastern time, the calendar USDA and CFTC release by (and the day scripts/send_flash.py writes)
+function flashTodayEt(nowMs) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(nowMs));
+}
+function flashDayOk(day, nowMs) {
+  if (typeof day !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day + "T00:00:00Z"))) return false;
+  return day === flashTodayEt(nowMs);   // the release day in Eastern time only: never yesterday, whatever the UTC date
+}
+// -> "" when the line is one this route keeps, else why not
+function flashProblem(p, nowMs) {
+  if (!p || typeof p !== "object" || Array.isArray(p) || Object.keys(p).length !== FLASH_TOP.length
+    || !FLASH_TOP.every((k) => Object.prototype.hasOwnProperty.call(p, k))) return "shape";
+  if (p.v !== 1) return "version";
+  if (!FLASH_KINDS.includes(p.kind)) return "kind";
+  if (!flashDayOk(p.day, nowMs)) return "day";
+  if (typeof p.title !== "string" || p.title.length < 3 || p.title.length > FLASH_TITLE_MAX || !FLASH_SAFE.test(p.title)) return "title";
+  if (typeof p.text !== "string" || p.text.length < 10 || p.text.length > FLASH_TEXT_MAX || !FLASH_SAFE.test(p.text)) return "text";
+  if (p.url !== FLASH_PAGES[p.kind]) return "url";
+  return "";
+}
+async function flashAuth(env, req) {
+  if (typeof env.UNSUB_SECRET !== "string" || !env.UNSUB_SECRET) return { status: 503 };
+  const raw = await req.text();
+  if (raw.length > 2000) return { status: 413 };
+  const ts = Number(req.headers.get("X-Flash-Ts"));
+  const sig = String(req.headers.get("X-Flash-Sig") || "");
+  if (!Number.isInteger(ts) || Math.abs(Date.now() / 1000 - ts) > FLASH_SKEW_S || !/^[0-9a-f]{64}$/.test(sig)) return { status: 403 };
+  const key = await hmacHex(env.UNSUB_SECRET, "flash|v1");
+  if (!safeEq(sig, await hmacHex(key, ts + "." + raw))) return { status: 403 };
+  try { return { body: JSON.parse(raw) }; } catch (e) { return { status: 400 }; }
+}
+function b64uBytes(s) {
+  const t = String(s || "").trim().replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(t + "===".slice((t.length + 3) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+function bytesB64u(b) {
+  let s = "";
+  for (const x of new Uint8Array(b)) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function vapidReady(env) {
+  return typeof env.VAPID_PUBLIC_KEY === "string" && env.VAPID_PUBLIC_KEY.trim().length >= 80
+    && typeof env.VAPID_PRIVATE_KEY === "string" && env.VAPID_PRIVATE_KEY.trim().length >= 40;
+}
+let VAPID_MEMO = null;   // {pub, key, jwts: {aud: {t, exp}}} per isolate
+async function vapidKey(env) {
+  const pubS = env.VAPID_PUBLIC_KEY.trim();
+  if (VAPID_MEMO && VAPID_MEMO.pub === pubS) return VAPID_MEMO;
+  const pub = b64uBytes(pubS);
+  if (pub.length !== 65 || pub[0] !== 4) throw new Error("VAPID_PUBLIC_KEY is not an uncompressed P-256 point");
+  const jwk = { kty: "EC", crv: "P-256", d: env.VAPID_PRIVATE_KEY.trim(), x: bytesB64u(pub.slice(1, 33)), y: bytesB64u(pub.slice(33)), ext: true };
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  VAPID_MEMO = { pub: pubS, key, jwts: {} };
+  return VAPID_MEMO;
+}
+// RFC 8292: a JWT (ES256) for the push service's origin, 12 hours, subject our own site (no address)
+async function vapidJwt(env, aud, nowS) {
+  const m = await vapidKey(env);
+  const hit = m.jwts[aud];
+  if (hit && hit.exp - nowS > 3600) return hit.t;
+  const exp = nowS + 12 * 3600;
+  const enc = (o) => bytesB64u(new TextEncoder().encode(JSON.stringify(o)));
+  const head = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud, exp, sub: "https://agsist.com" });
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, m.key, new TextEncoder().encode(head));
+  const t = head + "." + bytesB64u(sig);
+  m.jwts[aud] = { t, exp };
+  return t;
+}
+function pushEndpointOk(e) {
+  if (typeof e !== "string" || e.length > PUSH_ENDPOINT_MAX) return false;
+  let u;
+  try { u = new URL(e); } catch (x) { return false; }
+  return u.protocol === "https:" && !u.port && !u.username && !u.password && PUSH_HOSTS.some((re) => re.test(u.hostname));
+}
+async function pushId(endpoint) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint)));
+  return [...h.slice(0, 16)].map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+async function pushRec(env, k, meta) {
+  if (meta && typeof meta.e === "string" && Array.isArray(meta.t)) return meta;
+  try { const r = JSON.parse(await env.SUBS.get(k)); return r && typeof r.e === "string" && Array.isArray(r.t) ? r : null; } catch (e) { return null; }
+}
+// one batch of the browsers that asked for `kind`: an empty push each; 404/410 deletes that browser
+async function flashFanout(env, kind, cursor) {
+  const page = await env.SUBS.list(Object.assign({ prefix: "push:", limit: FLASH_BATCH }, cursor ? { cursor } : {}));
+  const out = { sent: 0, gone: 0, failed: 0 };
+  const nowS = Math.floor(Date.now() / 1000);
+  for (const k of page.keys) {
+    const r = await pushRec(env, k.name, k.metadata);
+    if (!r || !r.t.includes(kind) || !pushEndpointOk(r.e)) continue;
+    let st = 0;
+    try {
+      const u = new URL(r.e);
+      const res = await fetch(r.e, { method: "POST", headers: {
+        Authorization: "vapid t=" + await vapidJwt(env, u.origin, nowS) + ", k=" + env.VAPID_PUBLIC_KEY.trim(),
+        TTL: "3600", Urgency: "high", Topic: ("flash-" + kind).slice(0, 32), "Content-Length": "0" } });
+      st = res.status;
+    } catch (e) { st = 0; }
+    if (st >= 200 && st < 300) out.sent++;
+    else if (st === 404 || st === 410) { out.gone++; await env.SUBS.delete(k.name); }
+    else out.failed++;
+  }
+  out.more = !page.list_complete && !!page.cursor;
+  out.cursor = out.more ? page.cursor : "";
+  return out;
+}
+async function flashPost(env, req) {
+  const h = { "Cache-Control": "no-store" };
+  const a = await flashAuth(env, req);
+  if (a.status) return json({ ok: false }, a.status, h);
+  const p = a.body, nowMs = Date.now();
+  const why = flashProblem(p, nowMs);
+  if (why) return json({ ok: false, error: why }, 400, h);
+  const sentKey = "flash:sent:" + p.kind + ":" + p.day;
+  if (await env.SUBS.get(sentKey)) return json({ ok: true, dup: true, sent: 0, more: false }, 200, h);   // never twice
+  const rec = Object.assign({}, p, { at: new Date(nowMs).toISOString().slice(0, 19) + "Z" });
+  await env.SUBS.put(sentKey, rec.at, { expirationTtl: FLASH_KEEP_S });
+  await env.SUBS.put("flash:last:" + p.kind, JSON.stringify(rec), { expirationTtl: FLASH_KEEP_S });
+  if (!vapidReady(env)) return json({ ok: true, dup: false, push: "off", sent: 0, more: false }, 200, h);
+  let f;
+  try { f = await flashFanout(env, p.kind, ""); } catch (e) { return json({ ok: true, dup: false, push: "error", sent: 0, more: false }, 200, h); }
+  return json(Object.assign({ ok: true, dup: false, push: "on" }, f), 200, h);
+}
+async function flashMore(env, req) {
+  const h = { "Cache-Control": "no-store" };
+  const a = await flashAuth(env, req);
+  if (a.status) return json({ ok: false }, a.status, h);
+  const p = a.body;
+  if (!p || p.v !== 1 || !FLASH_KINDS.includes(p.kind) || !flashDayOk(p.day, Date.now())
+    || typeof p.cursor !== "string" || !p.cursor || p.cursor.length > 2000) return json({ ok: false, error: "shape" }, 400, h);
+  if (!(await env.SUBS.get("flash:sent:" + p.kind + ":" + p.day))) return json({ ok: false, error: "no such alert" }, 404, h);
+  if (!vapidReady(env)) return json({ ok: true, push: "off", sent: 0, more: false }, 200, h);
+  let f;
+  try { f = await flashFanout(env, p.kind, p.cursor); } catch (e) { return json({ ok: false, error: "push error" }, 502, h); }
+  return json(Object.assign({ ok: true, push: "on" }, f), 200, h);
+}
+async function flashLatest(env, url, req) {
+  const h = Object.assign({ "Cache-Control": "no-store" }, cors(req));
+  const nowMs = Date.now();
+  const s = String(url.searchParams.get("s") || "");
+  const all = [];
+  for (const k of FLASH_KINDS) {
+    const r = await env.SUBS.get("flash:last:" + k, "json").catch(() => null);
+    if (r && typeof r.at === "string" && nowMs - Date.parse(r.at) <= 864e5) all.push(r);
+  }
+  all.sort((x, y) => (x.at < y.at ? 1 : -1));
+  const pub = (r) => ({ kind: r.kind, day: r.day, title: r.title, text: r.text, url: r.url, at: r.at });
+  if (!s) return json({ ok: true, flashes: all.map(pub) }, 200, h);
+  if (!/^[0-9a-f]{32}$/.test(s)) return json({ ok: false }, 400, h);
+  const me = await pushRec(env, "push:" + s, null);
+  const pick = all.find((r) => (!me || me.t.includes(r.kind)) && nowMs - Date.parse(r.at) <= 6 * 3600e3);
+  return json({ ok: true, flash: pick ? pub(pick) : null }, 200, h);
+}
+function pushKey(env, req) {
+  const h = Object.assign({ "Cache-Control": "public, max-age=300" }, cors(req));
+  if (!vapidReady(env)) return json({ ok: false, error: "alerts by phone are not set up yet" }, 503, h);
+  return json({ ok: true, key: env.VAPID_PUBLIC_KEY.trim() }, 200, h);
+}
+async function pushBody(req) {
+  try { const b = await req.json(); return b && typeof b === "object" && !Array.isArray(b) ? b : {}; } catch (e) { return {}; }
+}
+async function pushSubscribe(env, req, path) {
+  const c = cors(req);
+  if (!vapidReady(env)) return json({ ok: false, error: "alerts by phone are not set up yet" }, 503, c);
+  const b = await pushBody(req);
+  const e = typeof b.endpoint === "string" ? b.endpoint : b.sub && typeof b.sub.endpoint === "string" ? b.sub.endpoint : "";
+  if (!pushEndpointOk(e)) return json({ ok: false, error: "invalid endpoint" }, 400, c);
+  const t = Array.isArray(b.topics) ? [...new Set(b.topics.map((x) => String(x)))] : [];
+  if (!t.length || t.length > FLASH_KINDS.length || !t.every((x) => FLASH_KINDS.includes(x))) return json({ ok: false, error: "invalid topics" }, 400, c);
+  const slow = await rateLimit(req, env, path);
+  if (slow) return slow;
+  const id = await pushId(e);
+  const rec = { e, t, ts: Date.now() };
+  await env.SUBS.put("push:" + id, JSON.stringify(rec), { metadata: { e, t } });
+  return json({ ok: true, id, topics: t }, 200, c);
+}
+async function pushUnsubscribe(env, req, path) {
+  const c = cors(req);
+  const b = await pushBody(req);
+  const e = typeof b.endpoint === "string" ? b.endpoint : "";
+  if (!pushEndpointOk(e)) return json({ ok: false, error: "invalid endpoint" }, 400, c);
+  const slow = await rateLimit(req, env, path);
+  if (slow) return slow;
+  await env.SUBS.delete("push:" + await pushId(e));
+  return json({ ok: true }, 200, c);
+}
+async function pushCounts(env) {
+  const out = { n: 0, by_kind: {} };
+  for (const k of FLASH_KINDS) out.by_kind[k] = 0;
+  let cursor;
+  do {
+    const page = await env.SUBS.list(Object.assign({ prefix: "push:", limit: 1000 }, cursor ? { cursor } : {}));
+    for (const k of page.keys) {
+      const r = await pushRec(env, k.name, k.metadata);
+      if (!r) continue;
+      out.n++;
+      for (const t of r.t) if (t in out.by_kind) out.by_kind[t]++;
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return out;
+}
 /* v5.47: the record for a paid session with no press on record, from Stripe's
    own: the key comes from the session (rpo:<created ms>:<8 hex of SHA-256 of
    the session id>), so the webhook, a retry of it and the poll all write the
@@ -4529,6 +4784,13 @@ async function handle(req, env) {
       return json({ ok: false }, 405, cors(req));
     }
 
+    // v5.82: instant release alerts (scripts/send_flash.py) and the browsers that asked for them
+    if (path === "/flash" && req.method === "POST") return flashPost(env, req);
+    if (path === "/flash/more" && req.method === "POST") return flashMore(env, req);
+    if (path === "/flash/latest" && req.method === "GET") return flashLatest(env, url, req);
+    if (path === "/push-key" && req.method === "GET") return pushKey(env, req);
+    // /push-subscribe and /push-unsubscribe are public POSTs: they follow publicGate below
+
     // v5.33: may this visit load Google Analytics? Network type only; nothing kept.
     // v5.70: and not a burst from one network and city (gaBurstOk: counts in memory, no address).
     if (path === "/ga-ok" && req.method === "GET") {
@@ -4562,6 +4824,10 @@ async function handle(req, env) {
       const refused = publicGate(req, path);
       if (refused) return refused;
     }
+
+    // v5.82: a browser asking for (or stopping) instant alerts; publicGate (Origin, JSON) has just run
+    if (path === "/push-subscribe" && req.method === "POST") return pushSubscribe(env, req, path);
+    if (path === "/push-unsubscribe" && req.method === "POST") return pushUnsubscribe(env, req, path);
 
     // v5.30: the hay board. Every /hay/ route lives in hayRoute; nothing else starts with /hay/.
     if (path.startsWith("/hay/")) return hayRoute(req, env, url, path);
@@ -4665,7 +4931,7 @@ async function handle(req, env) {
       if (!valid || one === null) return stopInvalid();
       if (req.method === "GET") {
         const action = act(e, t, "", one ? "&topic=" + encodeURIComponent(one) : "");
-        return htmlPage(one ? (LIST_ASK[one] || (one === LAND_ALL ? LAND_ASK : one.startsWith("rain-month:") ? RAIN_MONTH_ASK : one === MILK_MONTH ? MILK_MONTH_ASK : one === HFR ? HFR_ASK : "Stop this notice for this address?")) : "Stop every AGSIST notice for this address?",
+        return htmlPage(one ? (LIST_ASK[one] || (one === LAND_ALL ? LAND_ASK : one.startsWith("rain-month:") ? RAIN_MONTH_ASK : one === MILK_MONTH ? MILK_MONTH_ASK : one === HFR ? HFR_ASK : FLASH_TOPICS.includes(one) ? FLASH_ASK : "Stop this notice for this address?")) : "Stop every AGSIST notice for this address?",
           "<p>" + escHtml(e) + "</p>" +
           "<form method=\"POST\" action=\"" + action + "\">" +
           "<button type=\"submit\" style=\"font:inherit;padding:10px 22px;cursor:pointer\">Yes, stop it</button></form>" +
@@ -4692,6 +4958,7 @@ async function handle(req, env) {
         if (one && one.startsWith("rain-month:")) return htmlPage(RAIN_MONTH_DONE);
         if (one === MILK_MONTH) return htmlPage(MILK_MONTH_DONE);   // v5.58
         if (one === HFR) return htmlPage(HFR_DONE);   // v5.69
+        if (FLASH_TOPICS.includes(one)) return htmlPage(FLASH_DONE);   // v5.82
         return htmlPage(one ? "Stopped. No email about this one." : "Stopped. No more AGSIST notices.");
       }
     }
@@ -5082,6 +5349,8 @@ async function handle(req, env) {
         unsubs: await unsubCounts(env),
         // v5.11: one-time notices: addresses, and sign-ups per topic.
         ...(await noticeCounts(env)),
+        // v5.82: browsers that asked for instant release alerts, by report. Counts only.
+        push: await pushCounts(env).catch(() => ({ error: "unreadable" })),
       }, 200, { "Access-Control-Allow-Origin": "*" });
     }
 
@@ -5537,8 +5806,11 @@ async function handle(req, env) {
         return json({ ok: true, set: v !== null });
       }
       if (req.method === "POST") {
+        // v5.82: ?claim=1 says whether this call set it (claimed) or it was already set: a sender that claims
+        // before its first mail (scripts/send_flash.py) stops when another run got there first
+        const was = url.searchParams.get("claim") === "1" ? await env.SUBS.get("flag:" + k) : null;
         await env.SUBS.put("flag:" + k, "1", { expirationTtl: 60 * 60 * 24 * 14 });
-        return json({ ok: true, set: true });
+        return json({ ok: true, set: true, ...(url.searchParams.get("claim") === "1" ? { claimed: was === null } : {}) });
       }
     }
 
