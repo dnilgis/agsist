@@ -37,11 +37,25 @@
    "link": "/markets"
   },
   {
+   "id": "2026-12-10-land-value",
+   "date": "2026-12-10",
+   "title": "What is my land worth: a county estimate from recorded sales",
+   "line": "County land sale and Farmland Atlas pages now show an estimate per acre from recorded farm sales, with the count and range. Enter your acres for a total.",
+   "link": "/land-sales/"
+  },
+  {
    "id": "2026-12-10-rain-print-line",
    "date": "2026-12-10",
    "title": "Rain Print line back on county rain pages",
    "line": "The line under each county's Rain Print went missing after Dec 9 on county rain pages. It is back, with its order buttons.",
    "link": "/rain"
+  },
+  {
+   "id": "2026-12-10-xmas-gift-off",
+   "date": "2026-12-10",
+   "title": "Christmas gift card off the busiest pages",
+   "line": "The framed Rain Print order date has passed, so the gift card is off the PRF, cash bids and ARC/PLC pages. They open in their usual order again.",
+   "link": "/prf"
   },
   {
    "id": "2026-12-09-atlas-counts",
