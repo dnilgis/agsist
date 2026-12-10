@@ -1,19 +1,57 @@
 {
-  "fetched": "2026-12-09T10:10:01Z",
+  "fetched": "2026-12-10T10:09:45Z",
   "version": 5,
-  "count": 0,
-  "total_found": 0,
+  "count": 1,
+  "total_found": 1,
   "tier_breakdown": {
     "direct_ag": 0,
     "trade_energy": 0,
-    "macro_weather": 0
+    "macro_weather": 1
   },
   "published_tier_breakdown": {
     "direct_ag": 0,
     "trade_energy": 0,
-    "macro_weather": 0
+    "macro_weather": 1
   },
-  "published_event_count": 0,
-  "categories": {},
-  "markets": []
+  "published_event_count": 1,
+  "categories": {
+    "Economy & Markets": [
+      {
+        "platform": "Polymarket",
+        "ticker": "7128735",
+        "title": "Will Canada's annual inflation increase by 3.2% in November?",
+        "yes": 3,
+        "no": 97,
+        "volume_24h": 10.0,
+        "close_time": "2026-12-15T04:59:00Z",
+        "time_left": "Closes in 4d",
+        "url": "https://polymarket.com/event/november-inflation-canada-annual-20261214",
+        "slug": "november-inflation-canada-annual-20261214",
+        "event_title": "",
+        "relevance": 40,
+        "tier": 3,
+        "category": "Economy & Markets",
+        "why_it_matters": "Inflation erodes farm margins when input costs rise faster than commodity prices."
+      }
+    ]
+  },
+  "markets": [
+    {
+      "platform": "Polymarket",
+      "ticker": "7128735",
+      "title": "Will Canada's annual inflation increase by 3.2% in November?",
+      "yes": 3,
+      "no": 97,
+      "volume_24h": 10.0,
+      "close_time": "2026-12-15T04:59:00Z",
+      "time_left": "Closes in 4d",
+      "url": "https://polymarket.com/event/november-inflation-canada-annual-20261214",
+      "slug": "november-inflation-canada-annual-20261214",
+      "event_title": "",
+      "relevance": 40,
+      "tier": 3,
+      "category": "Economy & Markets",
+      "why_it_matters": "Inflation erodes farm margins when input costs rise faster than commodity prices."
+    }
+  ]
 }
