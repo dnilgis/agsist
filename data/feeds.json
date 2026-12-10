@@ -733,7 +733,8 @@
    "written_by": [
     "Clock",
     "conditions",
-    "Fetch Crop Progress"
+    "Fetch Crop Progress",
+    "Release watch"
    ],
    "touched_by": [
     "Ag stocks",
@@ -800,6 +801,7 @@
     "Monthly county rain email",
     "Rebuild Feed Manifest",
     "refs",
+    "Release watch",
     "RMA price discovery",
     "Rain Print Canada stations",
     "Rain Print design email",
@@ -3268,6 +3270,7 @@
    ],
    "written_by": [
     "bake crop tour",
+    "Release watch",
     "Report day live: graded result within a minute",
     "WASDE watch \u2014 grade the report as it lands",
     "yield-panel"
@@ -3280,6 +3283,7 @@
     "Dairy prices",
     "Freshness \u2014 seed static prices, dateModified, sitemap lastmod",
     "Fetch Prices",
+    "Release watch",
     "Report day live: graded result within a minute",
     "storage",
     "WASDE watch \u2014 grade the report as it lands",
