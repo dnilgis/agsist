@@ -134,6 +134,7 @@ jobs:
       - name: Email export sales
         id: es_mail
         if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.es_mail_test.outcome == 'success' }}
+        timeout-minutes: 20
         env:
           SMTP_HOST:    ${{ secrets.SMTP_HOST }}
           SMTP_PORT:    ${{ secrets.SMTP_PORT }}

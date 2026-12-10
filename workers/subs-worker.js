@@ -5,7 +5,7 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
- * v5.82 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
+ * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
  *   more standing topic, exports: one email after each USDA Weekly Export Sales release (scripts/send_export_sales.py
  *   from export_sales.yml, right after the week is read), from the box on the /markets Export Sales block. Its own
  *   list, the same as cot in every way: note:<email>.t.exports = {ts, src}, single opt-in, no Daily unless the reader
@@ -1786,7 +1786,7 @@ function prfInterval(v) {
   if (!m || +m[1] < 1948 || +m[1] > new Date().getUTCFullYear() + 1) return null;
   return s;
 }
-// v5.44: the two standing lists (report-day email alone, Funds this week); v5.82: exports, the weekly export sales email
+// v5.44: the two standing lists (report-day email alone, Funds this week); v5.83: exports, the weekly export sales email
 const LIST_TOPICS = ["reports", "cot", "exports"];
 const LIST_ASK = { reports: "Stop the WASDE and report-day emails for this address?", cot: "Stop Funds this week for this address?",
   exports: "Stop the export sales email for this address?" };
