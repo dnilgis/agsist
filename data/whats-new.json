@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-09-atlas-scout-tidy",
+   "date": "2026-12-09",
+   "title": "Farmland Atlas and Field Scout read cleaner on a phone",
+   "line": "Field Scout puts My location on the first phone screen and shows the county average rain beside the gauge. Iowa fields lead with Iowa State's land value.",
+   "link": "/field-scout"
+  },
+  {
+   "id": "2026-12-09-land-firms-read",
+   "date": "2026-12-09",
+   "title": "Auction results from four firms are current again",
+   "line": "Sold results from Wieman, Younger, Horning and Martin's had stopped at early November. They update weekly again on Farmland Atlas county pages.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-09-no-bid-towns",
    "date": "2026-12-09",
    "title": "Elevators with no bid today stay on their town page",
