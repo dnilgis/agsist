@@ -2,10 +2,12 @@ name: Fetch Export Sales
 
 on:
   schedule:
+    - cron: '47 11 * * 4'
     - cron: '47 12 * * 4'
     - cron: '47 13 * * 4'
     - cron: '33 14 * * 4'
     - cron: '20 13 * * 5'
+    - cron: '47 11 * * 5'
   workflow_run:
     workflows: ["Fetch Grain Bids", "Tick 09"]
     types: [completed]
@@ -44,10 +46,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python3 scripts/cron_gate.py tick --workflow export_sales.yml --max-lag 120
+          --cron "47 11 * * 4"
           --cron "47 12 * * 4"
           --cron "47 13 * * 4"
           --cron "33 14 * * 4"
           --cron "20 13 * * 5"
+          --cron "47 11 * * 5"
 
   fetch-export-sales:
     needs: gate
@@ -94,6 +98,7 @@ jobs:
         run: python scripts/fetch_export_sales.py
 
       - name: Commit data/export-sales.json
+        id: commit
         run: |
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
@@ -151,3 +156,55 @@ jobs:
           SEND_PACE_MAX: "300"
         run: |
           python scripts/send_flash.py export-sales --email-only
+
+      - name: Test the export sales email and its loop
+        id: es_mail_test
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        run: |
+          python scripts/send_export_sales.py --selftest
+          python3 scripts/test_send_loops.py
+
+      - name: Email export sales
+        id: es_mail
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.es_mail_test.outcome == 'success' }}
+        timeout-minutes: 20
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ vars.EXPORT_SALES_EMAIL_LIVE == '1' && '1' || '' }}
+        run: python scripts/send_export_sales.py
+
+      - name: Commit the export sales sent log
+        if: ${{ !cancelled() && steps.es_mail.outcome != 'skipped' }}
+        run: |
+          shopt -s nullglob
+          files=(data/export-sales-sent/*.json)
+          if [ ${#files[@]} -eq 0 ]; then echo "No sent log."; exit 0; fi
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          mkdir -p "$RUNNER_TEMP/es-sent"
+          cp data/export-sales-sent/*.json "$RUNNER_TEMP/es-sent/"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data/export-sales-sent
+            for f in "$RUNNER_TEMP"/es-sent/*.json; do
+              [ -f "data/export-sales-sent/$(basename "$f")" ] || cp "$f" data/export-sales-sent/
+            done
+            git add data/export-sales-sent
+            if git diff --staged --quiet; then echo "sent log already on main"; exit 0; fi
+            git commit -m "chore: export sales email sent log $(date -u +%F)"
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep $(( (RANDOM % 4) + 1 ))
+          done
+          echo "::error::could not push the export sales sent log after 5 attempts (the worker flag still stops a second send)"
+          exit 1

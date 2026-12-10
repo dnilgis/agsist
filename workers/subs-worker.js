@@ -5,6 +5,14 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
+ *   more standing topic, exports: one email after each USDA Weekly Export Sales release (scripts/send_export_sales.py
+ *   from export_sales.yml, right after the week is read), from the box on the /markets Export Sales block. Its own
+ *   list, the same as cot in every way: note:<email>.t.exports = {ts, src}, single opt-in, no Daily unless the reader
+ *   ticks the box; the sender reads GET /notice-list?topic=exports and dedupes with /flag (exports:<week ending>);
+ *   /notice-unsubscribe with &topic=exports asks "Stop the export sales email for this address?" and stops only it,
+ *   writing unsx:exports:<reader|cleanup>:<ms>:<rand> (no address); GET /count lists adds exports {n, by_source,
+ *   unsubs}. No new binding or secret. Every other route and topic answers as before.
  * v5.82 (2026-12-10): INSTANT RELEASE ALERTS (Sig, Dec 10: "be the first source, never late"). The release jobs
  *   (scripts/send_flash.py from report-day-live, cot-release-watch and crop_progress; no new schedule line) hand this
  *   Worker one line per report and day, and it pushes that line to every browser that asked for that report.
@@ -1814,10 +1822,12 @@ function prfInterval(v) {
   if (!m || +m[1] < 1948 || +m[1] > new Date().getUTCFullYear() + 1) return null;
   return s;
 }
-// v5.44: the two standing lists (report-day email alone, Funds this week)
-const LIST_TOPICS = ["reports", "cot"];
-const LIST_ASK = { reports: "Stop the WASDE and report-day emails for this address?", cot: "Stop Funds this week for this address?" };
-const LIST_DONE = { reports: "Stopped. No more WASDE or report-day emails.", cot: "Stopped. No more Funds this week emails." };
+// v5.44: the two standing lists (report-day email alone, Funds this week); v5.83: exports, the weekly export sales email
+const LIST_TOPICS = ["reports", "cot", "exports"];
+const LIST_ASK = { reports: "Stop the WASDE and report-day emails for this address?", cot: "Stop Funds this week for this address?",
+  exports: "Stop the export sales email for this address?" };
+const LIST_DONE = { reports: "Stopped. No more WASDE or report-day emails.", cot: "Stopped. No more Funds this week emails.",
+  exports: "Stopped. No more export sales emails." };
 // v5.55: the monthly land sale email. A topic names the reader's ZIP and radius;
 // the stop link names only the list ("landsales"), never the ZIP (build rule 10).
 const LAND_MILES = [10, 25, 50];
@@ -3110,7 +3120,7 @@ async function noticeCounts(env) {
   }
   const now = Date.now();
   for (const k of await listKeys(env, "unsx:")) {
-    const m = /^unsx:(reports|cot):(reader|cleanup):(\d+):/.exec(k);
+    const m = /^unsx:(reports|cot|exports):(reader|cleanup):(\d+):/.exec(k);
     if (!m) continue;
     const age = now - Number(m[3]), o = lists[m[1]].unsubs, pre = m[2] === "cleanup" ? "cleanup_" : "";
     if (age <= 864e5) o[pre + "h24"]++;
