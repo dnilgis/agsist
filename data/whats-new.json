@@ -9,6 +9,13 @@
    "link": "/markets"
   },
   {
+   "id": "2026-12-09-atlas-county-pages",
+   "date": "2026-12-09",
+   "title": "Farmland Atlas county pages read more clearly",
+   "line": "Farmland Atlas county pages lead rain with the county average and Iowa land with Iowa State's estimate. Unusual sale prices stay listed but out of the middle.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-09-atlas-points",
    "date": "2026-12-09",
    "title": "Ethanol plants, sale barns, wind and solar on the Farmland Atlas",
@@ -35,6 +42,13 @@
    "title": "Reports arrive sooner after each release",
    "line": "The report-day result and email, the Friday Funds this week email and the Monday crop progress page now follow each release within minutes.",
    "link": "/usda-calendar"
+  },
+  {
+   "id": "2026-12-09-hertz-results",
+   "date": "2026-12-09",
+   "title": "Hertz auction results on county pages",
+   "line": "Farmland Atlas county pages now list sold results from Hertz Farm Management auctions in Iowa, Illinois and Minnesota, with a link to each auction.",
+   "link": "/farmland-atlas"
   },
   {
    "id": "2026-12-09-land-firms-read",
