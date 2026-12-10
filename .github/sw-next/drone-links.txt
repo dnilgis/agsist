@@ -1,0 +1,1 @@
+Custom rates: a US Drone Map line under the drone spraying rate, a spray drone count on Farmland Atlas county pages, and a sister site line in the footer (custom-rates.css?v=9, footer.html, CV 126, loader.js?v=38)
