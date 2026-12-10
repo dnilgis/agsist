@@ -2,6 +2,34 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-09-atlas-scout-tidy",
+   "date": "2026-12-09",
+   "title": "Farmland Atlas and Field Scout read cleaner on a phone",
+   "line": "Field Scout puts My location on the first phone screen and shows the county average rain beside the gauge. Iowa fields lead with Iowa State's land value.",
+   "link": "/field-scout"
+  },
+  {
+   "id": "2026-12-09-daily-sooner",
+   "date": "2026-12-09",
+   "title": "The Daily email arrives sooner",
+   "line": "The morning Daily reaches every reader in a few minutes, not a quarter hour. Wheat and soybean oil no longer show as stale in the weeks after first notice.",
+   "link": "/daily"
+  },
+  {
+   "id": "2026-12-09-fast-reports",
+   "date": "2026-12-09",
+   "title": "Reports arrive sooner after each release",
+   "line": "The report-day result and email, the Friday Funds this week email and the Monday crop progress page now follow each release within minutes.",
+   "link": "/usda-calendar"
+  },
+  {
+   "id": "2026-12-09-land-firms-read",
+   "date": "2026-12-09",
+   "title": "Auction results from four firms are current again",
+   "line": "Sold results from Wieman, Younger, Horning and Martin's had stopped at early November. They update weekly again on Farmland Atlas county pages.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-09-no-bid-towns",
    "date": "2026-12-09",
    "title": "Elevators with no bid today stay on their town page",
