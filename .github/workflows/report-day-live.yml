@@ -7,7 +7,7 @@ on:
     - cron: "48 15,16 8-12,30,31 * *"
     - cron: "17 19 7-11,29,30 * *"
   workflow_run:
-    workflows: ["Tick 03"]
+    workflows: ["Tick 10"]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -29,7 +29,7 @@ permissions:
 
 jobs:
   gate:
-    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 03' || (contains(github.event.workflow_run.display_title, ' report-day-live.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 10' || (contains(github.event.workflow_run.display_title, ' report-day-live.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
