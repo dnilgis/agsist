@@ -120,3 +120,34 @@ jobs:
             echo "::error::could not push export sales after 5 attempts"
             exit 1
           fi
+
+      - name: Instant Export Sales alert, push
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+        run: |
+          python scripts/send_flash.py --selftest
+          python scripts/send_flash.py export-sales --push-only
+
+      - name: Instant Export Sales alert, email
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ vars.FLASH_EMAIL_LIVE == '1' && '1' || '' }}
+          SEND_PACE_MAX: "300"
+        run: |
+          python scripts/send_flash.py export-sales --email-only

@@ -462,3 +462,44 @@ function offlineFallback(request) {
     return page || caches.match(OFFLINE_PAGE);
   }).then(function(page) { return page || quiet; }).catch(function() { return quiet; });
 }
+
+// ── Instant release alerts (2026-12-10, subs worker v5.82) ────────
+// The worker sends an empty push the moment a report is read; this asks the
+// worker for the one line kept for this browser's reports and shows it. If the
+// worker cannot be reached, a plain line still shows (a push must always show
+// something), never an old figure.
+var FLASH_API = 'https://agsist-api.dnilgis.workers.dev';
+var FLASH_PAGES = { wasde: '/usda-calendar', cot: '/cot', 'crop-progress': '/conditions', 'export-sales': '/markets' };
+function flashId(endpoint) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)).then(function(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf).slice(0, 16), function(x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  });
+}
+function flashShow(f) {
+  var page = f && FLASH_PAGES[f.kind] ? FLASH_PAGES[f.kind] : '/usda-calendar';
+  return self.registration.showNotification(f && f.title ? f.title : 'AGSIST', {
+    body: f && f.text ? f.text : 'A report you asked about is out. Tap to see it.',
+    tag: f ? 'flash-' + f.kind + '-' + f.day : 'flash',
+    icon: '/img/icon-192.png',
+    badge: '/img/icon-192.png',
+    data: { url: page }
+  });
+}
+self.addEventListener('push', function(e) {
+  e.waitUntil(
+    self.registration.pushManager.getSubscription().then(function(sub) {
+      return sub ? flashId(sub.endpoint) : '';
+    }).then(function(id) {
+      return fetch(FLASH_API + '/flash/latest' + (id ? '?s=' + id : ''), { cache: 'no-store' });
+    }).then(function(r) { return r.json(); }).then(function(d) {
+      var f = d && (d.flash || (d.flashes && d.flashes[0]));
+      return flashShow(f && FLASH_PAGES[f.kind] ? f : null);
+    }).catch(function() { return flashShow(null); })
+  );
+});
+self.addEventListener('notificationclick', function(e) {
+  e.notification.close();
+  var page = (e.notification.data && e.notification.data.url) || '/usda-calendar';
+  if (!/^\/[a-z-]*$/.test(page)) page = '/usda-calendar';
+  e.waitUntil(self.clients.openWindow(self.location.origin + page + '?utm_source=push&utm_medium=push&utm_campaign=flash'));
+});
