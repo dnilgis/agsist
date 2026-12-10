@@ -166,6 +166,8 @@
 .cr-t td{font-family:var(--font-mono,'JetBrains Mono',monospace);color:var(--text);white-space:nowrap}
 .cr-t td small,.cr-t th small{font-family:var(--font-body,inherit);font-size:.74rem;color:var(--text-muted);font-weight:400}
 .cr-t tr.sec th{background:var(--surface2,var(--surface));font-size:.78rem;text-transform:none;letter-spacing:0;color:var(--text-muted);padding-top:.6rem}
+/* the US Drone Map line under a state's drone spraying rate (Dec 10, 2026): words that wrap, not a figure */
+.cr-t tr.cr-drone td{text-align:left;white-space:normal;font-family:var(--font-body,inherit);font-size:.84rem}
 /* state pages: the column names stay in view down a long table; the hub summary keeps the state in view sideways */
 .cr-tw-v{overflow:visible;--cr-stick:74px}
 @media(max-width:520px){.cr-tw-v{--cr-stick:62px}}
