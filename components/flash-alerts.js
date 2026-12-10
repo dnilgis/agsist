@@ -64,7 +64,8 @@
     var start = (box.getAttribute('data-flash-alerts') || '').split(/\s+/);
     var source = (box.getAttribute('data-source') || 'flash:' + location.pathname.replace(/[^a-z0-9-]/gi, '')).slice(0, 60);
     var wrap = el('div', 'fa-box');
-    wrap.appendChild(el('p', 'fa-h', 'Instant alert when the report is out'));
+    // inside a fold the fold's own heading names it (usda-calendar.html keeps the page short with it closed)
+    if (!box.closest('details')) wrap.appendChild(el('p', 'fa-h', 'Instant alert when the report is out'));
     var fs = el('fieldset', 'fa-k');
     var lg = el('legend', '', 'Reports'); lg.style.cssText = 'position:absolute;left:-9999px';
     fs.appendChild(lg);
