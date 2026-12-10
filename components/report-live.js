@@ -67,7 +67,21 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function homeCard(rec) {
-    var rows = rec.rows, graded = rows.filter(function (r) { return r.surprise === 'bullish' || r.surprise === 'bearish' || r.surprise === 'in line'; });
+    var rows = rec.rows, p = rec.release.split('-');
+    /* NO TRADE SURVEY ON FILE (Dec 10 2026, WASDE-678): USDA's figures alone, last month beside each,
+       and nothing on the card says graded or against the trade. */
+    if (!rows.some(function (r) { return r.expected != null; })) {
+      var mo = rec.balance && rec.balance[0] && rec.balance[0].prev_month;
+      var its = rows.map(function (r) {
+        var u = r.unit ? ' ' + r.unit : '', was = r.usda_current != null ? ', ' + (mo ? esc(mo) + ' ' : 'last month ') + r.usda_current : '';
+        return '<p>' + esc(r.label) + ': ' + r.actual + esc(u) + was + '.</p>';
+      }).join('');
+      return '<div class="gs-head"><span class="gs-t">' + esc(rec.report) + ' &middot; ' + MO[+p[1] - 1] + ' ' + (+p[2]) + '</span>'
+        + '<a href="/usda-calendar#priced-in" class="gs-src">USDA, as printed</a></div>'
+        + '<div class="gs-line">No trade survey was on file for this report, so these are USDA&rsquo;s figures with no grade.</div>'
+        + '<details class="gs-more"><summary>Every figure</summary>' + its + '</details>';
+    }
+    var graded = rows.filter(function (r) { return r.surprise === 'bullish' || r.surprise === 'bearish' || r.surprise === 'in line'; });
     var off = graded.filter(function (r) { return r.surprise !== 'in line'; }), ung = rows.length - graded.length, line;
     if (!graded.length) line = 'No figure in this report had a trade estimate to grade it against.';
     else if (!off.length) line = 'All ' + graded.length + ' graded figures landed in line with the trade average.';
@@ -82,7 +96,6 @@
       else { words = r.surprise || 'not graded'; if (r.context) words += ', ' + r.context; words = 'trade ' + r.expected + '. ' + words.charAt(0).toUpperCase() + words.slice(1); }
       return '<p>' + esc(r.label) + ': ' + r.actual + esc(u) + ', ' + esc(words) + '.</p>';
     }).join('');
-    var p = rec.release.split('-');
     return '<div class="gs-head"><span class="gs-t">' + esc(rec.report) + ' &middot; ' + MO[+p[1] - 1] + ' ' + (+p[2]) + '</span>'
       + '<a href="/usda-calendar#priced-in" class="gs-src">USDA, graded</a></div>'
       + '<div class="gs-line">' + line + '</div>'
