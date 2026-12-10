@@ -165,17 +165,20 @@
     "farmland-atlas.html"
    ],
    "written_by": [
+    "Atlas points",
     "farmland-atlas"
    ],
    "touched_by": [
+    "Atlas points",
     "farmland-atlas"
    ],
-   "cadence": "1 launch monthly, on day 12 at about 4am Central",
+   "cadence": "2 launches monthly, on days 12 and 15 at about 4am, 5am Central",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
+    "29 10 15 * *",
     "17 9 12 * *"
    ],
    "max_gap_hours": null,
@@ -395,6 +398,7 @@
     "Ag stocks",
     "Build Analyst Scorecard",
     "ARC/PLC signup reminder",
+    "Atlas points",
     "Bid archive check (monthly)",
     "Bids backup (weekly)",
     "Cash Bid Index",
@@ -615,6 +619,7 @@
     "Build Analyst Scorecard",
     "ARC/PLC refresh",
     "ARC/PLC signup reminder",
+    "Atlas points",
     "Bid archive check (monthly)",
     "Bids backup (weekly)",
     "Cash Bid Index",
@@ -736,6 +741,7 @@
     "Build Analyst Scorecard",
     "ARC/PLC refresh",
     "ARC/PLC signup reminder",
+    "Atlas points",
     "Bid archive check (monthly)",
     "Bids backup (weekly)",
     "Cash Bid Index",
@@ -2525,6 +2531,7 @@
     "Ag stocks",
     "Build Analyst Scorecard",
     "ARC/PLC signup reminder",
+    "Atlas points",
     "Bid archive check (monthly)",
     "Bids backup (weekly)",
     "Cash Bid Index",
@@ -3426,6 +3433,7 @@
     "Ag stocks",
     "Build Analyst Scorecard",
     "ARC/PLC signup reminder",
+    "Atlas points",
     "Bid archive check (monthly)",
     "Bids backup (weekly)",
     "Cash Bid Index",

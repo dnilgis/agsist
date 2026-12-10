@@ -77,6 +77,17 @@ jobs:
       - name: Test the staleness rule this run depends on
         run: python scripts/fetch_export_sales.py --selftest
 
+      - name: Test the export sales watch
+        continue-on-error: true
+        run: python scripts/export_sales_watch.py --selftest || { echo "::warning::export sales watch selftest failed; the fetch still runs"; exit 1; }
+
+      - name: Wait for this week's report (release days only)
+        continue-on-error: true
+        timeout-minutes: 95
+        env:
+          FAS_API_KEY: ${{ secrets.FAS_API_KEY }}
+        run: python scripts/export_sales_watch.py wait
+
       - name: Fetch USDA FAS Export Sales
         env:
           FAS_API_KEY: ${{ secrets.FAS_API_KEY }}
@@ -87,6 +98,7 @@ jobs:
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
           git add data/export-sales.json
+          if [ -f data/export-sales-history.json ]; then git add data/export-sales-history.json; fi
           if git diff --staged --quiet; then
             echo "No change."
           else
@@ -95,10 +107,12 @@ jobs:
               if git push; then echo "pushed on attempt $i"; exit 0; fi
               echo "push rejected (attempt $i) — resyncing onto latest main"
               cp data/export-sales.json "$RUNNER_TEMP/export-sales.json"
+              if [ -f data/export-sales-history.json ]; then cp data/export-sales-history.json "$RUNNER_TEMP/export-sales-history.json"; fi
               git fetch origin main
               git reset --hard origin/main
               cp "$RUNNER_TEMP/export-sales.json" data/export-sales.json
               git add data/export-sales.json
+              if [ -f "$RUNNER_TEMP/export-sales-history.json" ]; then cp "$RUNNER_TEMP/export-sales-history.json" data/export-sales-history.json; git add data/export-sales-history.json; fi
               if git diff --staged --quiet; then echo "remote already current"; exit 0; fi
               git commit -m "chore: update export sales $(date -u +%F)"
               sleep $(( (RANDOM % 4) + 1 ))
