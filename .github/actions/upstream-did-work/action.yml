@@ -9,7 +9,9 @@ description: >-
   "gate" or "upstream" (an unfiltered upstream: unchanged), or when another of its jobs ended
   success. go=0 when every other job was skipped or failed, and when the jobs cannot be
   read (fail closed). Any other event (schedule, a run by hand, a push): go=1.
-  The job that uses this needs `permissions: actions: read`.
+  An upstream listed in COMMIT_SUBJECTS (did_work.py; land-data) must also have pushed its data commit while its
+  working jobs ran: its commit step ends success on "No change.", so a green job is not proof (Dec 9, 2026).
+  The job that uses this needs `permissions: actions: read` (and `contents: read` to list the commits).
 outputs:
   go:
     description: "'1' when the upstream run did its work (or this run was not started by workflow_run)"
@@ -23,6 +25,8 @@ runs:
         EVENT: ${{ github.event_name }}
         RUN_ID: ${{ github.event.workflow_run.id }}
         UPSTREAM: ${{ github.event.workflow_run.name }}
+        UPSTREAM_PATH: ${{ github.event.workflow_run.path }}
+        UPSTREAM_BRANCH: ${{ github.event.workflow_run.head_branch }}
         REPO: ${{ github.repository }}
         API: ${{ github.api_url }}
         GH_TOKEN: ${{ github.token }}
