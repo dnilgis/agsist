@@ -1,0 +1,111 @@
+name: Atlas points
+
+# Farmland Atlas map points, monthly (scripts/fetch_atlas_points.py).
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Fetch one source only (bio, auc, wind, solar); blank = all"
+        required: false
+        default: ""
+  schedule:
+    - cron: '29 10 15 * *'
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 10"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 10' || (contains(github.event.workflow_run.display_title, ' atlas-points.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cron_gate.py
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cron_gate.py tick --workflow atlas-points.yml --max-lag 360
+          --cron "29 10 15 * *"
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: atlas-points
+      cancel-in-progress: false
+    env:
+      PYTHONUNBUFFERED: "1"
+      IN_ONLY: ${{ inputs.only || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install openpyxl
+        run: pip install --quiet openpyxl==3.1.5
+      - name: Selftest
+        run: python scripts/fetch_atlas_points.py --selftest
+      - name: The last raw copies (raw branch)
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_SOFT: '1'
+        run: bash scripts/pull_raw.sh data/atlas/src/points
+      - name: Fetch and write data/atlas/points
+        timeout-minutes: 20
+        run: |
+          if [ -n "$IN_ONLY" ]; then python scripts/fetch_atlas_points.py --only "$IN_ONLY"; else python scripts/fetch_atlas_points.py; fi
+      - name: Save the raw copies to the raw branch
+        if: ${{ !cancelled() }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_SOFT: '1'
+        run: bash scripts/push_raw.sh "atlas points raw" data/atlas/src/points
+      - name: Commit if changed (race-tolerant)
+        run: |
+          set -e
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          [ -s data/atlas/points/index.json ] || { echo "No output; nothing to commit."; exit 0; }
+          rm -rf /tmp/ap && mkdir -p /tmp/ap && cp -r data/atlas/points /tmp/ap/
+          BR="${GITHUB_REF_NAME:-main}"
+          for i in 1 2 3 4 5; do
+            git fetch origin "$BR"
+            git reset --hard "origin/$BR"
+            rm -rf data/atlas/points && mkdir -p data/atlas && cp -r /tmp/ap/points data/atlas/
+            git add -A data/atlas/points
+            if git diff --staged --quiet; then echo "No change."; exit 0; fi
+            git commit -m "Update atlas points $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
+            echo "Push race on attempt $i; re-syncing to origin/$BR..."
+            sleep $((RANDOM % 4 + 2))
+          done
+          echo "Failed to push after 5 attempts."; exit 1

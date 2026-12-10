@@ -815,6 +815,8 @@ function renderPanel(fips,c){
     f+=fact('Operating, plants of 1 MW or more', fmt(op.solar,0)+' MW solar · '+fmt(op.wind,0)+' MW wind', 'EIA Form 860 '+(E.year||''));
     f+=fact('Proposed to EIA', ptot?fmt(pr.solar,0)+' MW solar · '+fmt(pr.wind,0)+' MW wind · '+fmt(pr.storage,0)+' MW batteries':'none');
   } else na.push(['Solar and wind', why(E)]);
+  // plants, markets, wind turbines and solar sites in the county (components/atlas-points.js fills it, Dec 9, 2026)
+  f+='<div id="fa-pts" style="display:none"></div>';
   if(ok(C)){
     f+=facthead('Conservation Reserve (CRP)');
     if(C.latest&&C.latest.acres!=null) f+=fact('Enrolled, '+C.latest.year, fmt(C.latest.acres,0)+' acres', C.share_of_cropland&&C.share_of_cropland.pct!=null?fmt(C.share_of_cropland.pct,1)+'% of harvested cropland plus CRP':'');
@@ -829,6 +831,7 @@ function renderPanel(fips,c){
 
   $('fa-p-cards').innerHTML=money_band+risk_band+wx_band+water_band+nextDoor(fips,c);
   $('fa-p-cards').querySelectorAll('#fa-b-nb button.fa-link').forEach(function(b){ b.addEventListener('click',function(){ select(b.getAttribute('data-fips')); }); });
+  if(window.AtlasPointsLoad) window.AtlasPointsLoad().then(function(P){ if(SEL===fips) P.county($('fa-pts'),fips); },function(){});
 }
 var NBCOLS=[
   ['Dry rent','$/acre',function(c){return METRICS.rent(c);},function(v){return money(v);},'nonirr'],

@@ -75,18 +75,51 @@ jobs:
 
       - name: Has the report moved?
         id: probe
-        timeout-minutes: 65
-        run: python scripts/release_poll.py cot --cot-file data/cot.json >> "$GITHUB_OUTPUT"
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, sys, urllib.request
+          from datetime import datetime
+
+          URL = ("https://publicreporting.cftc.gov/resource/72hh-3qpy.json"
+                 "?$limit=1&$order=report_date_as_yyyy_mm_dd%20DESC"
+                 "&$where=market_and_exchange_names%20like%20%27CORN%20-%20CHICAGO%25%27")
+
+          def committed():
+              try:
+                  with open("data/cot.json") as f:
+                      raw = json.load(f).get("report_date", "")
+                  return datetime.strptime(raw, "%B %d, %Y").date()
+              except Exception as e:
+                  print(f"# could not read committed report date ({e})", file=sys.stderr)
+                  return None
+
+          try:
+              req = urllib.request.Request(URL, headers={"User-Agent": "AGSIST/1.0 (+https://agsist.com/cot)"})
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  rows = json.loads(r.read().decode())
+              latest = datetime.fromisoformat(rows[0]["report_date_as_yyyy_mm_dd"].split("T")[0]).date()
+          except Exception as e:
+              print(f"# probe failed: {e}", file=sys.stderr)
+              print("moved=false")
+              print("reason=probe-failed")
+              sys.exit(0)
+
+          have = committed()
+          moved = have is None or latest > have
+          print(f"# CFTC latest {latest} vs committed {have}", file=sys.stderr)
+          print(f"moved={'true' if moved else 'false'}")
+          print(f"latest={latest}")
+          print(f"reason={'new-report' if moved else 'unchanged'}")
+          PY
 
       - name: Nothing new
         if: steps.probe.outputs.moved != 'true' && inputs.force != true
         run: |
           echo "CFTC has not published a newer report (${{ steps.probe.outputs.reason }})."
-          if [ "${{ steps.probe.outputs.send_only }}" = "1" ]; then echo "This week's report is already in: only the email step runs (its flag stops a repeat)."; fi
           echo "This is the expected outcome for all but one run a week."
 
       - uses: actions/setup-python@v5
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
+        if: steps.probe.outputs.moved == 'true' || inputs.force == true
         with:
           python-version: '3.12'
 
@@ -111,7 +144,7 @@ jobs:
       - name: Deep history from raw
         id: rawpull
         continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
+        if: steps.probe.outputs.moved == 'true' || inputs.force == true
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: bash scripts/pull_raw.sh data/cot-deep.json
@@ -255,13 +288,13 @@ jobs:
 
       - name: Test the Funds this week sender and its loop
         id: cot_mail_test
-        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') }}
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
         run: |
           python scripts/send_cot_weekly.py --selftest
           python3 scripts/test_send_loops.py
 
       - name: Email Funds this week
-        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') && steps.cot_mail_test.outcome == 'success' && steps.rawpull.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' && steps.cot_mail_test.outcome == 'success' && steps.rawpull.outcome == 'success' }}
         env:
           SMTP_HOST:    ${{ secrets.SMTP_HOST }}
           SMTP_PORT:    ${{ secrets.SMTP_PORT }}

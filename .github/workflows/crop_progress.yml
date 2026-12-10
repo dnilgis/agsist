@@ -79,13 +79,6 @@ jobs:
       - name: Selftest (5-year average, state rows)
         run: python scripts/fetch_crop_progress.py --selftest
 
-      - name: Wait for this week's report (release days only)
-        continue-on-error: true
-        timeout-minutes: 65
-        env:
-          NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
-        run: python scripts/release_poll.py crop-progress
-
       - name: Fetch USDA NASS Crop Progress
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
