@@ -76,6 +76,17 @@
   .section-inner .pc .pc-range-labels{font-size:.7rem}
   .section-inner .pc .pc-range-labels>span:nth-child(2){display:none}
 }
+.es-watch{margin-top:1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 16px 12px}
+.es-watch[hidden]{display:none}
+.es-h{margin:0;font-size:0.95rem;font-weight:700;color:var(--gold)}
+.es-sub{margin:2px 0 6px;font-size:0.8rem;color:var(--text-muted)}
+.es-row{display:block;padding:7px 0;border-bottom:1px solid var(--border);line-height:1.4}
+.es-row:last-child{border-bottom:none}
+.es-crop{display:block;color:var(--text);font-size:0.95rem;font-weight:600}
+.es-wk,.es-pace{display:block;color:var(--text-dim);font-size:0.85rem}
+.es-pace{color:var(--text-muted)}
+.es-notes{margin:8px 0 0;padding-left:1.1rem;font-size:0.85rem;color:var(--text-dim);line-height:1.45}
+.es-src{margin:8px 0 0;font-size:0.75rem;color:var(--text-muted);line-height:1.45}
 .mkt-idx{margin-top:1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
 .mkt-idx-hd{padding:10px 16px;border-bottom:1px solid var(--border);font-size:0.795rem;font-weight:700;color:var(--gold)}
 .mkt-idx-grp{padding:12px 16px 4px;font-size:0.72rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted)}
@@ -296,6 +307,15 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
       <div style="margin-top:.75rem;font-size:0.78rem;color:var(--text-muted)"><span id="mk-src"><!--
 --><!--SEED:mk:src-->Every card shows the latest delayed trade, not the exchange settle. Quotes from Yahoo Finance, read about every 15 minutes; grain and livestock delayed 10 to 25 min.<!--/SEED--><!--
 --></span> <a href="/editorial-standards#sources" style="color:var(--gold)">Data sources &rarr;</a></div>
+
+      <section class="es-watch" id="es-watch" aria-labelledby="es-watch-h" hidden>
+        <h2 class="es-h" id="es-watch-h">Export sales, last week</h2>
+        <p class="es-sub" id="es-sub"></p>
+        <div id="es-rows"></div>
+        <ul class="es-notes" id="es-notes" hidden></ul>
+        <p class="es-src" id="es-src"></p>
+      </section>
+      <script src="/components/export-watch.js?v=1" defer></script>
 
       <div class="mkt-idx">
         <div class="mkt-idx-hd">Every market page on AGSIST</div>
