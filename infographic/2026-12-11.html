@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c0d">
+  <script>/* agsist-theme-early: saved theme, else the device's, set before first paint so pages do not flash the wrong color. loader.js applies the same rule. */try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script><script>/* agsist-ga-guard 2026-10-20b: rules in /components/ga-gate.js */(function(w,d,n){var off=false,i,s,u;w.dataLayer=w.dataLayer||[];if(typeof w.gtag!=='function'){w.gtag=function(){w.dataLayer.push(arguments);};}try{off=w.localStorage.getItem('agsist-ga-off')==='1';}catch(e){}if(n.globalPrivacyControl===true){off=true;}u=n.userAgent||'';if(n.webdriver===true||(/HeadlessChrome|PhantomJS|Lighthouse|bot|crawler|spider/i.test(u)&&!/cubot/i.test(u))){off=true;}w.agsistGaOff=off;w.gtag('set','allow_google_signals',false);w.gtag('set','allow_ad_personalization_signals',false);if(off){return;}i=function(){if(s||d.prerendering){return;}s=d.createElement('script');s.src='/components/ga-gate.js?v=1';(d.head||d.documentElement).appendChild(s);};['scroll','pointerdown','keydown','touchstart'].forEach(function(t){w.addEventListener(t,i,{capture:true,passive:true});});})(window,document,navigator);</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KXCTD5Z9H');function gaEvent(n,p){try{gtag('event',n,p||{});}catch(e){}}</script>
+  <!-- static-nav:fonts -->
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- /static-nav:fonts -->
+  <link rel="preload" href="/components/styles.css?v=31" as="style">
+  <link rel="stylesheet" href="/components/styles.css?v=31">
+  <link rel="stylesheet" href="/infographic/infographic.css?v=4">
+  <style>.dr-lede{color:var(--text);font-size:1rem;line-height:1.6;margin:8px 0}
+.ig-wrap .ig-big{border-radius:3px}
+.ig-wrap .ig-big b{font-family:Inter,system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.dr-pic{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:1080/1350;border:1px solid var(--border);border-radius:3px;margin:14px 0;background:#0a0c0d}
+.dr-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dr-tools a,.dr-tools button{font:inherit;font-size:.88rem;padding:8px 14px;border-radius:3px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.dr-tools a:hover,.dr-tools button:hover{border-color:var(--gold)}
+.dr-tools .ig-main{border-color:var(--gold);color:var(--gold);font-weight:700}
+.dr-fig{margin:12px 0;max-width:720px}
+.dr-svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+.dr-svg text{fill:var(--text);font-size:14px}
+.dr-svg .dr-s{font-size:16px;font-weight:700;fill:var(--text-muted)}
+.dr-svg .dr-on{fill:var(--text);font-weight:800}
+.dr-svg .dr-k{font-size:12px;fill:var(--text-muted)}
+.dr-svg .dr-v{font-weight:700;font-variant-numeric:tabular-nums}
+.dr-svg .dr-m{fill:var(--text-muted);font-weight:400}
+.dr-trk{fill:var(--surface2)}
+.dr-d3{fill:#964638}
+.dr-d4{fill:#f06850}
+[data-theme="light"] .dr-d3{fill:#f0b4a6}
+[data-theme="light"] .dr-d4{fill:#a8321f}
+.dr-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--text);margin:0 0 8px}
+.dr-sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.dr-cap{caption-side:top;text-align:left;color:var(--text-muted);font-size:.8rem;padding:2px 0 6px}
+.dr-t th{text-transform:none;letter-spacing:0;font-size:.8rem}
+.dr-po{display:none}
+@media print{
+  @page{size:letter portrait;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  body>:not(#main),#site-header,#site-footer,.dr-pic,.dr-tools,.ig-st,.ig-links,.dr-recent,.dr-crumb,details,.ig-facts small{display:none!important}
+  .dr-po{display:block}
+  .ig-wrap{max-width:none;padding:0}
+  .ig-wrap,.ig-wrap *{color:#000!important;border-color:#000!important;background:transparent!important}
+  .ig-wrap h1{font-size:21pt;margin:4pt 0}
+  .ig-wrap h2{font-size:11pt;margin:8pt 0 3pt}
+  .dr-po-top{display:flex;justify-content:space-between;font:700 9.5pt/1.2 Inter,Arial,sans-serif;border-bottom:2pt solid #000;padding-bottom:3pt}
+  .ig-big{border:0;border-left:4pt solid #000!important;padding:2pt 8pt;margin:6pt 0;border-radius:0}
+  .ig-big b{font-size:24pt}
+  .dr-lede{font-size:9.5pt;margin:2pt 0}
+  .ig-facts{font-size:9pt;line-height:1.35;margin:4pt 0}
+  .ig-facts small{font-size:7.5pt}
+  .dr-cols{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:"a c";column-gap:.25in;align-items:start}
+  .dr-b{display:none!important}
+  .dr-a{grid-area:a}.dr-b{grid-area:b}.dr-c{grid-area:c}
+  .dr-src{display:none}
+  .ig-big b{font-family:Inter,Arial,sans-serif;font-weight:800}
+  .dr-t th{font-size:8pt}
+  .dr-fig{margin:4pt 0 2pt;max-width:5.4in}
+  .dr-key{font-size:9pt;margin:0 0 3pt}
+  .dr-svg text{fill:#000!important}
+  .dr-svg .dr-m,.dr-svg .dr-k,.dr-svg .dr-s{fill:#333!important}
+  .dr-trk{fill:#fff!important;stroke:#000;stroke-width:.6}
+  .ig-wrap .dr-d3{fill:#bdbdbd!important;stroke:#000;stroke-width:.6}
+  .ig-wrap .dr-d4{fill:#000!important}
+  .dr-sw,.dr-svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.ig-t{font-size:8pt;line-height:1.15;margin:1pt 0}
+  .ig-t td,.ig-t th{padding:1pt 4pt}
+  .dr-cap{font-size:7.5pt;padding:0 0 2pt;line-height:1.2}
+  .ig-t tr.hi td{font-weight:700}
+  .ig-scroll{overflow:visible}
+  .dr-po-foot{margin-top:6pt;border-top:1pt solid #000;padding-top:4pt;font-size:8pt;line-height:1.35}
+  .dr-po-foot b{font-size:10pt}
+}
+.db-new{fill:#d4a23f}
+.db-old{fill:var(--bg,#0a0c0d);stroke:#969e9b;stroke-width:2}
+.db-bar{stroke:#8a7444;stroke-width:3}
+.db-grid{stroke:var(--border);stroke-width:1}
+[data-theme="light"] .db-new{fill:#8a6414}
+[data-theme="light"] .db-old{fill:#fff;stroke:#5c6360}
+[data-theme="light"] .db-bar{stroke:#c9a75e}
+.dr-svg .db-how{font-size:11px}
+.db-t td,.db-t th{white-space:nowrap}
+@media print{
+  .ig-wrap .db-new{fill:#000!important}
+  .ig-wrap .db-old{fill:#fff!important;stroke:#000!important;stroke-width:1.5}
+  .ig-wrap .db-bar{stroke:#000!important;stroke-width:2}
+  .ig-wrap .db-grid{stroke:#bbb!important}
+  .dr-cols{grid-template-columns:1fr;grid-template-areas:"a"}
+}</style>
+  <link rel="icon" href="/img/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Soybean ARC/PLC reference price rises $2.31 to $10.71 | Friday Chart</title>
+  <meta name="description" content="Soybean ARC/PLC reference price rises $2.31 to $10.71, Dec 11, 2026. Soybeans: the 2026 effective reference price is $10.71 a bushel, $2.31 or 27.5% above the old statutory reference price of $8.40. It is a price set by formula from past prices, not a payment forecast.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://agsist.com/infographic/2026-12-11">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AGSIST">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Soybean ARC/PLC reference price rises $2.31 to $10.71 | Friday Chart">
+  <meta property="og:description" content="Soybean ARC/PLC reference price rises $2.31 to $10.71, Dec 11, 2026. Soybeans: the 2026 effective reference price is $10.71 a bushel, $2.31 or 27.5% above the old statutory reference price of $8.40. It is a price set by formula from past prices, not a payment forecast.">
+  <meta property="og:url" content="https://agsist.com/infographic/2026-12-11">
+  <meta property="og:image" content="https://agsist.com/infographic/og/2026-12-11.jpg?v=59833294">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Soybean ARC/PLC reference price rises $2.31 to $10.71">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agsist">
+  <meta name="twitter:title" content="Soybean ARC/PLC reference price rises $2.31 to $10.71 | Friday Chart">
+  <meta name="twitter:description" content="Soybean ARC/PLC reference price rises $2.31 to $10.71, Dec 11, 2026. Soybeans: the 2026 effective reference price is $10.71 a bushel, $2.31 or 27.5% above the old statutory reference price of $8.40. It is a price set by formula from past prices, not a payment forecast.">
+  <meta name="twitter:image" content="https://agsist.com/infographic/og/2026-12-11.jpg?v=59833294">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageObject", "contentUrl": "https://agsist.com/infographic/pic/2026-12-11.png", "url": "https://agsist.com/infographic/2026-12-11", "width": 1080, "height": 1350, "caption": "Soybean ARC/PLC reference price rises $2.31 to $10.71", "datePublished": "2026-12-11", "creditText": "AGSIST, from USDA FSA, 2026 effective reference prices; USDA ERS, Title I crop commodity program provisions", "creator": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Soybean ARC/PLC reference price rises $2.31 to $10.71", "description": "Soybeans: the 2026 effective reference price is $10.71 a bushel, $2.31 or 27.5% above the old statutory reference price of $8.40. Soybean national season-average prices, 2020 to 2024: $10.80, $13.30, $14.20, $12.40, $10.00. Dropping $10.00 and $14.20 leaves an average of $12.17; 88% of it is $10.71. All six crops with an old statutory reference price are higher for 2026: from 12.7% for barley to 27.5% for soybeans. Wheat sits at the floor, its current statutory price of $6.35; the formula gave $5.90. Oats sit at the cap of $3.05, 115% of the current $2.65 statutory price; the formula gave $3.47.", "url": "https://agsist.com/infographic/2026-12-11", "datePublished": "2026-12-11", "temporalCoverage": "2026-12-08", "creator": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}, "isBasedOn": [{"@type": "CreativeWork", "name": "USDA FSA, 2026 effective reference prices (2026 crop year, from national season-average prices for the 2020 to 2024 crop years)"}, {"@type": "CreativeWork", "name": "USDA ERS, Title I crop commodity program provisions (the old statutory reference prices)"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "Friday Chart", "item": "https://agsist.com/infographic/"}, {"@type": "ListItem", "position": 3, "name": "Soybean ARC/PLC reference price rises $2.31 to $10.71", "item": "https://agsist.com/infographic/2026-12-11"}]}</script>
+</head>
+<body>
+<div id="site-header">
+<!-- static-nav:header -->
+  <!-- Static header for crawlers and no-JS (loader.js swaps in the live nav). Edit here, then run scripts/inject_static_nav.py. -->
+  <header class="snav" style="border-bottom:1px solid var(--border);background:var(--surface)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <div style="max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem">
+      <a href="/" aria-label="AGSIST Home" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;color:var(--text)">AGSIST</a>
+      <nav aria-label="AGSIST main navigation" style="font-family:'JetBrains Mono',monospace;font-size:0.775rem;line-height:2;color:var(--text-muted)">
+        <b>Prices:</b> Near you: <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · Futures: <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/ag-stocks">Ag stocks</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · Reports: <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a><br>
+        <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/feeder-cattle-weight-slide">Feeder weight slide</a> · <a href="/cattle-profit-calculator">Cattle profit calculator</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a><br>
+        <b>Field:</b> Weather: <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-print">Rain Print</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · Crop: <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · Harvest and bins: <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a><br>
+        <b>Money &amp; Land:</b> Land: <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · Programs: <a href="/arc-plc">ARC or PLC</a> · <a href="/prf">PRF</a> · <a href="/farm-bill">Farm bill</a> · Selling: <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+        <b>Daily:</b> <a href="/daily">Today&rsquo;s AGSIST Daily</a> · <a href="/daily#past">Past issues of the Daily</a><br>
+        <b>My place:</b> <a href="/fast-facts#place">Everything near me</a><br>
+        <b>More:</b> <a href="/about">About</a> · <a href="/sponsor">Advertise with AGSIST</a> · <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<!-- /static-nav:header -->
+</div>
+<main class="ig-wrap" id="main">
+  <p class="ig-sub dr-crumb" style="margin-top:14px"><a href="/infographic/" style="color:var(--text-muted)">Friday Chart</a> <span>&middot; Infographic of the Week</span> &rsaquo; <b style="color:var(--text)">Dec 11, 2026</b></p>
+  <div class="dr-po dr-po-top"><span>AGSIST Friday Chart</span><span>Dec 11, 2026</span></div>
+  <h1>Soybean ARC/PLC reference price rises $2.31 to $10.71</h1>
+  <div class="ig-big"><b>$2.31</b><span>more a bushel for soybeans: the 2026 effective reference price is $10.71, against the old statutory reference price of $8.40 (27.5% higher)</span></div>
+  <p class="dr-lede">The 2026 ARC/PLC effective reference price for six crops, against each crop&#x27;s old statutory reference price. It is a price set by formula from past prices, not a payment forecast. The old statutory reference price is not last year&#x27;s effective reference price.</p>
+  <img class="dr-pic" src="/infographic/pic/2026-12-11.png?v=293dc6b2" width="1080" height="1350" alt="Soybean ARC/PLC reference price rises $2.31 to $10.71. $2.31 more a bushel for soybeans: the 2026 effective reference price is $10.71, against the old statutory reference price of $8.40 (27.5% higher). By crop, old statutory reference price to 2026 effective reference price: Soybeans $8.40 to $10.71 (+27.5%); Oats $2.40 to $3.05 (+27.1%); Corn $3.70 to $4.42 (+19.5%); Sorghum $3.95 to $4.67 (+18.2%); Wheat $5.50 to $6.35 (+15.5%); Barley $4.95 to $5.58 (+12.7%). Source: USDA FSA, 2026 effective reference prices; USDA ERS, Title I crop commodity program provisions. 2026 crop year; season-average prices 2020 to 2024.">
+  <div class="dr-tools" id="dr-tools">
+    <a class="ig-main" href="/infographic/pic/2026-12-11.png?v=293dc6b2" download="agsist-friday-chart-2026-12-11.png">Save the phone picture</a>
+    <button type="button" id="dr-print">Print the one-page sheet</button>
+  </div>
+  <div class="dr-cols">
+    <div class="dr-a">
+      <h2>The facts</h2>
+      <ul class="ig-facts"><li>Soybeans: the 2026 effective reference price is $10.71 a bushel, $2.31 or 27.5% above the old statutory reference price of $8.40.</li><li>Soybean national season-average prices, 2020 to 2024: $10.80, $13.30, $14.20, $12.40, $10.00. Dropping $10.00 and $14.20 leaves an average of $12.17; 88% of it is $10.71.</li><li>All six crops with an old statutory reference price are higher for 2026: from 12.7% for barley to 27.5% for soybeans.</li><li>Wheat sits at the floor, its current statutory price of $6.35; the formula gave $5.90.</li><li>Oats sit at the cap of $3.05, 115% of the current $2.65 statutory price; the formula gave $3.47.</li></ul>
+      <p class="ig-sub dr-src">Source: USDA FSA, 2026 effective reference prices; USDA ERS, Title I crop commodity program provisions. 2026 crop year; season-average prices 2020 to 2024.</p>
+    </div>
+  </div>
+  <div class="dr-po"><figure class="dr-fig"><p class="dr-key"><span><svg class="dr-sw" viewBox="0 0 14 14" aria-hidden="true"><circle class="db-old" cx="7" cy="7" r="5"/></svg>Old statutory reference price</span> <span><svg class="dr-sw" viewBox="0 0 14 14" aria-hidden="true"><circle class="db-new" cx="7" cy="7" r="6"/></svg>2026 effective reference price</span></p><svg class="dr-svg" viewBox="0 0 720 226" role="img" aria-label="Old statutory reference price and 2026 effective reference price, $ a bushel. Soybeans: $8.40 to $10.71, +27.5%; Oats: $2.40 to $3.05, +27.1%; Corn: $3.70 to $4.42, +19.5%; Sorghum: $3.95 to $4.67, +18.2%; Wheat: $5.50 to $6.35, +15.5%; Barley: $4.95 to $5.58, +12.7%"><text class="dr-k" x="648" y="12" text-anchor="end">Old to 2026</text><text class="dr-k" x="720" y="12" text-anchor="end">Change</text><line class="db-grid" x1="90.0" x2="90.0" y1="18" y2="202"/><line class="db-grid" x1="173.2" x2="173.2" y1="18" y2="202"/><line class="db-grid" x1="256.4" x2="256.4" y1="18" y2="202"/><line class="db-grid" x1="339.6" x2="339.6" y1="18" y2="202"/><line class="db-grid" x1="422.8" x2="422.8" y1="18" y2="202"/><line class="db-grid" x1="506.0" x2="506.0" y1="18" y2="202"/><text class="dr-s dr-on" x="0" y="46.0">Soybeans</text><line class="db-bar" x1="356.2" x2="452.3" y1="41.0" y2="41.0"/><circle class="db-old" cx="356.2" cy="41.0" r="6"/><circle class="db-new" cx="452.3" cy="41.0" r="7"/><text class="dr-v" x="648" y="46.0" text-anchor="end">$8.40 to $10.71</text><text class="dr-v" x="720" y="46.0" text-anchor="end">+27.5%</text><text class="dr-s" x="0" y="76.0">Oats</text><line class="db-bar" x1="106.6" x2="133.7" y1="71.0" y2="71.0"/><circle class="db-old" cx="106.6" cy="71.0" r="6"/><circle class="db-new" cx="133.7" cy="71.0" r="7"/><text class="dr-v" x="648" y="76.0" text-anchor="end">$2.40 to $3.05</text><text class="dr-v dr-m" x="720" y="76.0" text-anchor="end">+27.1%</text><text class="dr-l dr-m db-how" x="144.7" y="75.0" text-anchor="start">cap</text><text class="dr-s" x="0" y="106.0">Corn</text><line class="db-bar" x1="160.7" x2="190.7" y1="101.0" y2="101.0"/><circle class="db-old" cx="160.7" cy="101.0" r="6"/><circle class="db-new" cx="190.7" cy="101.0" r="7"/><text class="dr-v" x="648" y="106.0" text-anchor="end">$3.70 to $4.42</text><text class="dr-v dr-m" x="720" y="106.0" text-anchor="end">+19.5%</text><text class="dr-s" x="0" y="136.0">Sorghum</text><line class="db-bar" x1="171.1" x2="201.1" y1="131.0" y2="131.0"/><circle class="db-old" cx="171.1" cy="131.0" r="6"/><circle class="db-new" cx="201.1" cy="131.0" r="7"/><text class="dr-v" x="648" y="136.0" text-anchor="end">$3.95 to $4.67</text><text class="dr-v dr-m" x="720" y="136.0" text-anchor="end">+18.2%</text><text class="dr-s" x="0" y="166.0">Wheat</text><line class="db-bar" x1="235.6" x2="271.0" y1="161.0" y2="161.0"/><circle class="db-old" cx="235.6" cy="161.0" r="6"/><circle class="db-new" cx="271.0" cy="161.0" r="7"/><text class="dr-v" x="648" y="166.0" text-anchor="end">$5.50 to $6.35</text><text class="dr-v dr-m" x="720" y="166.0" text-anchor="end">+15.5%</text><text class="dr-l dr-m db-how" x="282.0" y="165.0" text-anchor="start">floor</text><text class="dr-s" x="0" y="196.0">Barley</text><line class="db-bar" x1="212.7" x2="238.9" y1="191.0" y2="191.0"/><circle class="db-old" cx="212.7" cy="191.0" r="6"/><circle class="db-new" cx="238.9" cy="191.0" r="7"/><text class="dr-v" x="648" y="196.0" text-anchor="end">$4.95 to $5.58</text><text class="dr-v dr-m" x="720" y="196.0" text-anchor="end">+12.7%</text><text class="dr-l dr-m" x="90.0" y="218.0" text-anchor="start">$2</text><text class="dr-l dr-m" x="173.2" y="218.0" text-anchor="middle">$4</text><text class="dr-l dr-m" x="256.4" y="218.0" text-anchor="middle">$6</text><text class="dr-l dr-m" x="339.6" y="218.0" text-anchor="middle">$8</text><text class="dr-l dr-m" x="422.8" y="218.0" text-anchor="middle">$10</text><text class="dr-l dr-m" x="506.0" y="218.0" text-anchor="end">$12</text></svg></figure><p class="dr-cap">Each 2026 price is 88% of the average of the 2020 to 2024 season-average prices, high and low years dropped; never under the current statutory price, never over 115% of it.</p></div>
+  <div class="dr-b">
+    <h2>Old statutory reference price and 2026 effective reference price, $ a bushel</h2><p class="dr-cap">Dollars a bushel, 2026 crop year, 6 crops. Each 2026 price is 88% of the average of the 2020 to 2024 season-average prices, high and low years dropped; never under the current statutory price, never over 115% of it.</p><div class="ig-scroll"><table class="ig-t dr-t db-t"><thead><tr><th>Crop</th><th class="n">Old statutory</th><th class="n">2026 effective</th><th class="n">%</th><th class="n">Change</th><th>How it is set</th></tr></thead><tbody><tr class="hi"><td>Soybeans</td><td class="n">$8.40</td><td class="n">$10.71</td><td class="n">+27.5%</td><td class="n">+$2.31</td><td>Formula</td></tr><tr><td>Oats</td><td class="n">$2.40</td><td class="n">$3.05</td><td class="n">+27.1%</td><td class="n">+$0.65</td><td>Cap: 115% of $2.65</td></tr><tr><td>Corn</td><td class="n">$3.70</td><td class="n">$4.42</td><td class="n">+19.5%</td><td class="n">+$0.72</td><td>Formula</td></tr><tr><td>Sorghum</td><td class="n">$3.95</td><td class="n">$4.67</td><td class="n">+18.2%</td><td class="n">+$0.72</td><td>Formula</td></tr><tr><td>Wheat</td><td class="n">$5.50</td><td class="n">$6.35</td><td class="n">+15.5%</td><td class="n">+$0.85</td><td>Floor: current statutory price</td></tr><tr><td>Barley</td><td class="n">$4.95</td><td class="n">$5.58</td><td class="n">+12.7%</td><td class="n">+$0.63</td><td>Formula</td></tr></tbody></table></div>
+  </div>
+  <div class="dr-po dr-po-foot">Source: USDA FSA, 2026 effective reference prices; USDA ERS, Title I crop commodity program provisions. 2026 crop year; season-average prices 2020 to 2024.<br><b>agsist.com/infographic/2026-12-11</b></div>
+  <details><summary>Sources and terms</summary><ul><li>USDA FSA, 2026 effective reference prices: 2026 crop year, from national season-average prices for the 2020 to 2024 crop years</li><li>USDA ERS, Title I crop commodity program provisions: the old statutory reference prices</li></ul><p>The effective reference price is the price PLC compares with the national season-average price. It is set by formula from past prices; it is not a payment forecast. The old statutory reference price is the fixed price the program used before the current statutory price; it is not last year's effective reference price. Season-average prices are USDA's national prices for each marketing year. Facts from the source and plain arithmetic on it, not advice.</p></details>
+  <p class="ig-links ig-sub">Related: <a href="/arc-plc">ARC or PLC calculator</a> &middot; <a href="/infographic/">Every Friday Chart</a></p>
+  <div class="dr-recent"><h2>Recent Friday Charts</h2><ul class="ig-list"><li><a href="/infographic/2026-12-04">A 500 to 599 lb steer brought $335 more than a heifer</a><time datetime="2026-12-04">Dec 4, 2026</time></li><li><a href="/infographic/2026-11-27">63.4% of Arkansas is in exceptional drought</a><time datetime="2026-11-27">Nov 27, 2026</time></li><li><a href="/infographic/2026-11-20">Corn funds&#x27; net position fell 9 weeks in a row</a><time datetime="2026-11-20">Nov 20, 2026</time></li></ul></div>
+</main>
+<div id="site-footer">
+<!-- static-nav:footer -->
+  <!-- Static footer for crawlers and no-JS (loader.js swaps in the live footer). Edit here, then run scripts/inject_static_nav.py. -->
+  <nav class="snav" aria-label="AGSIST site links" style="max-width:1100px;margin:0 auto;padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:2.1;color:var(--text-muted);text-align:center;border-top:1px solid var(--border)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <b>Daily:</b> <a href="/daily">Today&rsquo;s AGSIST Daily</a> · <a href="/daily#past">Past issues of the Daily</a> · <a href="/rain-print">Rain Print: your farm’s year of rain, framed</a><br>
+    <b>Prices:</b> <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a> · <a href="/usda-quick-stats">USDA crop data by state</a><br>
+    <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/feeder-cattle-weight-slide">Feeder weight slide</a> · <a href="/cattle-profit-calculator">Cattle profit calculator</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a><br>
+    <b>Field:</b> <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a> · <a href="/fast-facts">Fast Facts</a><br>
+    <b>Money &amp; Land:</b> <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · <a href="/arc-plc">ARC or PLC</a> · <a href="/prf">PRF</a> · <a href="/farm-bill">Farm bill</a> · <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+    <b>Work with us:</b> <a href="/sponsor">Advertise</a> · <a href="/rain-print-business">Rain Print for business</a> · <a href="/prf-sponsor">PRF sponsor</a> · <a href="/list-your-elevator">List your elevator, free</a><br>
+    <b>About:</b> <a href="/about">About</a> · <a href="/editorial-standards">Editorial standards</a> · <a href="/contact">Contact</a> · <a href="/changelog">What&rsquo;s new</a><br>
+    <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a> · <a href="/terms">Terms</a>
+  </nav>
+<!-- /static-nav:footer -->
+</div>
+<script>(function(){var b=document.getElementById('dr-print');if(b)b.addEventListener('click',function(){window.print();});})();</script>
+<script src="/components/loader.js?v=37" defer></script>
+</body>
+</html>
