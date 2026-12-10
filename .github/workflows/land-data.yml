@@ -76,6 +76,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Engine checkout
+        id: engine
         uses: ./.github/actions/engine
         with:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
@@ -269,6 +270,37 @@ jobs:
         continue-on-error: true
         if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
         run: python3 scripts/dev/quiet.py land-pages -- python scripts/build_land_sales.py
+      # The engine can move while this job runs (Dec 10, 2026: a run that checked the engine out one second before #1024
+      # pushed Adams County IL's Atlas middle by the old median rule, $8,490, over the new $8,290, and main went red).
+      # When a change touches a land builder or anything it imports, the builders run again with the new engine here,
+      # from the same fetched data, and the push step checks once more before each push (scripts/engine_moved.py).
+      - name: Did the engine move under this build?
+        id: race
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          BUILT: ${{ steps.engine.outputs.sha }}
+        run: |
+          V=$(python3 scripts/engine_moved.py --built "$BUILT" scripts/build_land_summary.py scripts/build_land_sales.py scripts/build_land_index.py)
+          echo "verdict=$V" >> "$GITHUB_OUTPUT"
+          if [ "$V" = touched ]; then echo "::notice title=land data built again::a land builder changed on the engine after this run checked it out; the summaries, the sale index and the sale pages are built again with the new engine before the push"; fi
+      - name: Engine checkout again (a land builder changed during this run)
+        id: engine2
+        if: ${{ steps.race.outputs.verdict == 'touched' }}
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - name: Build Atlas sale summaries and the sale index again with the new engine
+        if: ${{ steps.race.outputs.verdict == 'touched' }}
+        run: |
+          python3 scripts/dev/quiet.py land-summaries -- python scripts/build_land_summary.py
+          OMP_NUM_THREADS=1 python3 scripts/dev/quiet.py land-index -- python scripts/build_land_index.py
+      - name: Build the farm sale pages again with the new engine
+        id: pages2
+        continue-on-error: true
+        if: ${{ steps.race.outputs.verdict == 'touched' }}
+        run: python3 scripts/dev/quiet.py land-pages -- python scripts/build_land_sales.py
       - name: Save raw answers to the raw branch
         if: ${{ !cancelled() }}
         env:
@@ -284,7 +316,9 @@ jobs:
       - name: Commit if changed (race-tolerant)
         if: ${{ !(github.event_name == 'workflow_dispatch' && startsWith(inputs.task, 'soil')) }}
         env:
-          PAGES: ${{ steps.pages.outcome }}
+          PAGES: ${{ steps.race.outputs.verdict == 'touched' && steps.pages2.outcome || steps.pages.outcome }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          BUILT: ${{ steps.engine2.outputs.sha || steps.engine.outputs.sha }}
         run: |
           set -e
           git config user.name "AGSIST Bot"
@@ -305,13 +339,16 @@ jobs:
             python3 scripts/generated_sets.py dependents land-sales --stage || true
             if git diff --staged --quiet; then echo "No change."; exit 0; fi
             git commit -m "Update land data $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
+            # never push land data built by a builder the engine has since changed (the step "Did the engine move under this build?")
+            V=$(python3 scripts/engine_moved.py --built "$BUILT" scripts/build_land_summary.py scripts/build_land_sales.py scripts/build_land_index.py)
+            if [ "$V" = touched ]; then echo "::error title=land data not pushed::a land builder changed on the engine after this data was built; nothing was pushed, so main keeps the figures the current rule made. Run land-data again to publish this run's sales."; exit 1; fi
             if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
             echo "Push race on attempt $i; re-syncing to origin/$BR..."
             sleep $((RANDOM % 4 + 2))
           done
           echo "Failed to push after 5 attempts."; exit 1
       - name: The farm sale pages were refused
-        if: ${{ steps.pages.outcome == 'failure' }}
+        if: ${{ steps.race.outputs.verdict == 'touched' && steps.pages2.outcome == 'failure' || steps.race.outputs.verdict != 'touched' && steps.pages.outcome == 'failure' }}
         run: |
           echo "::error::The farm sale pages were not built (see that step); data/land was committed, the pages kept their last good copy"
           exit 1
