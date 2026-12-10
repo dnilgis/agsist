@@ -1,1 +1,0 @@
-Farmland Atlas: a map card brings the map back into view, drought chips named, one-line question cards; Field Scout: My location on the first phone screen, county average rain, Iowa State land value (atlas-now.js?v=18, atlas-now.css?v=14, field-scout.js?v=50, field-scout-read.js?v=37, field-scout.css?v=11)
