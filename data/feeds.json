@@ -105,7 +105,7 @@
     "Hail state pages \u2014 generate from monthly data",
     "Harvest price tracker",
     "Infographic pages",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "lrp",
     "main-checks",
     "MESH radar hail swaths \u2014 daily",
@@ -266,7 +266,7 @@
     "Fetch Grain Bids",
     "Hail state pages \u2014 generate from monthly data",
     "Infographic pages",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "main-checks",
     "MESH radar hail swaths \u2014 daily",
     "Morning report",
@@ -428,7 +428,7 @@
     "Hay market reports (AMS)",
     "Hay prices",
     "Monthly land sale email",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "List cleanup",
     "lrp",
     "main-checks",
@@ -653,7 +653,7 @@
     "Hay market reports (AMS)",
     "Hay prices",
     "Monthly land sale email",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "List cleanup",
     "lrp",
     "main-checks",
@@ -774,7 +774,7 @@
     "Hay market reports (AMS)",
     "Hay prices",
     "Monthly land sale email",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "List cleanup",
     "lrp",
     "main-checks",
@@ -1567,11 +1567,11 @@
     "index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
     "Feed manifest \u2014 every published number is accounted for",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "Rebuild Feed Manifest"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
@@ -1592,10 +1592,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1615,10 +1615,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1638,10 +1638,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1661,10 +1661,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1684,10 +1684,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1707,10 +1707,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1730,10 +1730,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1753,10 +1753,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1776,10 +1776,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1799,10 +1799,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1822,10 +1822,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1845,10 +1845,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1868,10 +1868,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1891,10 +1891,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1914,10 +1914,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1937,10 +1937,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1960,10 +1960,10 @@
     "farmland-atlas.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -1983,10 +1983,10 @@
     "land-sales/index.html"
    ],
    "written_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "touched_by": [
-    "Land data (parcel services + transfers)"
+    "Land data (parcel services and transfers)"
    ],
    "cadence": "1 launch monthly, on day 3 at about 4am Central",
    "curated": false,
@@ -2541,7 +2541,7 @@
     "Hay market reports (AMS)",
     "Hay prices",
     "Monthly land sale email",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "List cleanup",
     "lrp",
     "main-checks",
@@ -3440,7 +3440,7 @@
     "Hay market reports (AMS)",
     "Hay prices",
     "Monthly land sale email",
-    "Land data (parcel services + transfers)",
+    "Land data (parcel services and transfers)",
     "List cleanup",
     "lrp",
     "main-checks",
