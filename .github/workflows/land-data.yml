@@ -271,10 +271,6 @@ jobs:
         if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
         run: python3 scripts/dev/quiet.py land-pages -- python scripts/build_land_sales.py
       - name: Did the engine move under this build?
-        # The engine can move while this job runs (Dec 10, 2026: a run that checked the engine out one second before #1024
-        # pushed Adams County IL's Atlas middle by the old median rule, $8,490, over the new $8,290, and main went red).
-        # When a change touches a land builder or anything it imports, the builders run again with the new engine here,
-        # from the same fetched data, and the push step checks once more before each push (scripts/engine_moved.py).
         id: race
         if: ${{ github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
         env:
@@ -285,7 +281,6 @@ jobs:
           echo "verdict=$V" >> "$GITHUB_OUTPUT"
           if [ "$V" = touched ]; then echo "::notice title=land data built again::a land builder changed on the engine after this run checked it out; the summaries, the sale index and the sale pages are built again with the new engine before the push"; fi
       - name: Build the land files again with the new engine
-        # one Engine checkout step per job (test/engine.test.mjs): the fresh copy goes through the same engine.sh overlay
         id: engine2
         if: ${{ steps.race.outputs.verdict == 'touched' }}
         env:
@@ -300,7 +295,6 @@ jobs:
           bash .github/actions/engine/engine.sh overlay "$E"
           python3 scripts/dev/quiet.py land-summaries -- python scripts/build_land_summary.py
           OMP_NUM_THREADS=1 python3 scripts/dev/quiet.py land-index -- python scripts/build_land_index.py
-          # a page build refused the first time keeps the data commit going (the step "The farm sale pages were refused")
           python3 scripts/dev/quiet.py land-pages -- python scripts/build_land_sales.py || [ "$PAGES1" = failure ]
       - name: Save raw answers to the raw branch
         if: ${{ !cancelled() }}
@@ -319,7 +313,6 @@ jobs:
         env:
           PAGES: ${{ steps.pages.outcome }}
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-          # main only: a branch run may use its own engine branch, which is not engine-agsist
           BUILT: ${{ github.ref_name == 'main' && (steps.engine2.outputs.sha || steps.engine.outputs.sha) || '' }}
         run: |
           set -e
@@ -341,7 +334,6 @@ jobs:
             python3 scripts/generated_sets.py dependents land-sales --stage || true
             if git diff --staged --quiet; then echo "No change."; exit 0; fi
             git commit -m "Update land data $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
-            # never push land data built by a builder the engine has since changed (the step "Did the engine move under this build?")
             V=$(python3 scripts/engine_moved.py --built "$BUILT" scripts/build_land_summary.py scripts/build_land_sales.py scripts/build_land_index.py)
             if [ "$V" = touched ]; then echo "::error title=land data not pushed::a land builder changed on the engine after this data was built; nothing was pushed, so main keeps the figures the current rule made. Run land-data again to publish this run's sales."; exit 1; fi
             if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
