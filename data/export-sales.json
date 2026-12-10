@@ -1,30 +1,82 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-10",
   "marketing_year": "2026/27",
   "note": "USDA FAS Export Sales Reporting.",
   "corn": {
     "weekly_net_mt": 1325053,
     "cumulative_mt": 32513652,
-    "usda_target_mt": null,
-    "pct_of_target": null,
+    "usda_target_mt": 83188275,
+    "pct_of_target": 39.1,
     "report_date": "2026-11-26",
     "marketing_year": "2026/27",
     "prev_year_cumulative_mt": 44355821,
     "prev_year_week": "2025-11-27",
     "vs_prev_year_pct": -26.7,
+    "target_my": "2026/27",
+    "usda_target_src": "3,275 Mbu, November WASDE (2026-11-10)",
+    "weekly_exports_mt": 973072,
+    "unknown_net_mt": -96714,
+    "buyers": [
+      {
+        "name": "MEXICO",
+        "net_mt": 729845
+      },
+      {
+        "name": "JAPAN",
+        "net_mt": 368773
+      },
+      {
+        "name": "COLOMB",
+        "net_mt": 167119
+      },
+      {
+        "name": "NETHLDS",
+        "net_mt": 89547
+      },
+      {
+        "name": "KOR REP",
+        "net_mt": 68041
+      }
+    ],
     "unknown_outstanding_mt": 3320137,
     "released_at": "2026-12-03T13:30:00Z"
   },
   "soybeans": {
     "weekly_net_mt": 1427074,
     "cumulative_mt": 35072442,
-    "usda_target_mt": null,
-    "pct_of_target": null,
+    "usda_target_mt": 46811520,
+    "pct_of_target": 74.9,
     "report_date": "2026-11-26",
     "marketing_year": "2026/27",
     "prev_year_cumulative_mt": 21652319,
     "prev_year_week": "2025-11-27",
     "vs_prev_year_pct": 62.0,
+    "target_my": "2026/27",
+    "usda_target_src": "1,720 Mbu, November WASDE (2026-11-10)",
+    "weekly_exports_mt": 1311253,
+    "unknown_net_mt": -270650,
+    "buyers": [
+      {
+        "name": "CHINA",
+        "net_mt": 1015847
+      },
+      {
+        "name": "NETHLDS",
+        "net_mt": 132000
+      },
+      {
+        "name": "EGYPT",
+        "net_mt": 121070
+      },
+      {
+        "name": "VIETNAM",
+        "net_mt": 81600
+      },
+      {
+        "name": "JAPAN",
+        "net_mt": 79706
+      }
+    ],
     "china": {
       "commitments_mt": 18312837,
       "shipped_mt": 10800837,
@@ -39,13 +91,39 @@
   "wheat": {
     "weekly_net_mt": 836161,
     "cumulative_mt": 13985078,
-    "usda_target_mt": null,
-    "pct_of_target": null,
+    "usda_target_mt": 20412000,
+    "pct_of_target": 68.5,
     "report_date": "2026-11-26",
     "marketing_year": "2026/27",
     "prev_year_cumulative_mt": 18939792,
     "prev_year_week": "2025-11-27",
     "vs_prev_year_pct": -26.2,
+    "target_my": "2026/27",
+    "usda_target_src": "750 Mbu, November WASDE (2026-11-10)",
+    "weekly_exports_mt": 145522,
+    "unknown_net_mt": 470000,
+    "buyers": [
+      {
+        "name": "MEXICO",
+        "net_mt": 141409
+      },
+      {
+        "name": "KOR REP",
+        "net_mt": 105247
+      },
+      {
+        "name": "HONDURA",
+        "net_mt": 37500
+      },
+      {
+        "name": "EGYPT",
+        "net_mt": 35000
+      },
+      {
+        "name": "ITALY",
+        "net_mt": 34193
+      }
+    ],
     "unknown_outstanding_mt": 944759,
     "classes": {
       "hrw": {
@@ -81,9 +159,188 @@
     },
     "released_at": "2026-12-03T13:30:00Z"
   },
+  "sorghum": {
+    "weekly_net_mt": 3981,
+    "cumulative_mt": 130364,
+    "report_date": "2026-11-26",
+    "marketing_year": "2026/27",
+    "weekly_exports_mt": 4620,
+    "unknown_net_mt": 0,
+    "buyers": [
+      {
+        "name": "MEXICO",
+        "net_mt": 3981
+      },
+      {
+        "name": "U KING",
+        "net_mt": 0
+      },
+      {
+        "name": "VIETNAM",
+        "net_mt": 0
+      },
+      {
+        "name": "CHINA",
+        "net_mt": 0
+      },
+      {
+        "name": "KOR REP",
+        "net_mt": 0
+      }
+    ]
+  },
+  "soymeal": {
+    "weekly_net_mt": 317709,
+    "cumulative_mt": 7871395,
+    "report_date": "2026-11-26",
+    "marketing_year": "2026/27",
+    "weekly_exports_mt": 380909,
+    "unknown_net_mt": 5000,
+    "buyers": [
+      {
+        "name": "MEXICO",
+        "net_mt": 99502
+      },
+      {
+        "name": "PHIL",
+        "net_mt": 54299
+      },
+      {
+        "name": "DOM REP",
+        "net_mt": 35950
+      },
+      {
+        "name": "COLOMB",
+        "net_mt": 26676
+      },
+      {
+        "name": "VENEZ",
+        "net_mt": 23227
+      }
+    ]
+  },
+  "soyoil": {
+    "weekly_net_mt": 1442,
+    "cumulative_mt": 42237,
+    "report_date": "2026-11-26",
+    "marketing_year": "2026/27",
+    "weekly_exports_mt": 1751,
+    "buyers": [
+      {
+        "name": "CANADA",
+        "net_mt": 987
+      },
+      {
+        "name": "MEXICO",
+        "net_mt": 455
+      },
+      {
+        "name": "GUATMAL",
+        "net_mt": 0
+      },
+      {
+        "name": "HONDURA",
+        "net_mt": 0
+      },
+      {
+        "name": "DOM REP",
+        "net_mt": 0
+      }
+    ]
+  },
   "report_date": "2026-11-26",
-  "fetched": "2026-12-04T13:25:26Z",
+  "fetched": "2026-12-10T12:10:39Z",
   "released_at": "2026-12-03T13:30:00Z",
   "released_basis": "schedule",
-  "released_rule": "week ending Thursday, released the next Thursday 8:30 am ET (Friday after a Thursday holiday)"
+  "released_rule": "week ending Thursday, released the next Thursday 8:30 am ET (Friday after a Thursday holiday)",
+  "watch": {
+    "week_ending": "2026-11-26",
+    "released": "2026-12-03",
+    "released_at": "2026-12-03T13:30:00Z",
+    "first_seen": "2026-12-10T12:10:39Z",
+    "wasde_month": "November",
+    "rows": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "unit": "bu",
+        "net_mt": 1325053,
+        "shipped_mt": 973072,
+        "net": "52.2 million bu",
+        "shipped": "38.3 million bu",
+        "sold_pct": 39,
+        "wasde": "November",
+        "avg5_pct": 48
+      },
+      {
+        "key": "soybeans",
+        "name": "Soybeans",
+        "unit": "bu",
+        "net_mt": 1427074,
+        "shipped_mt": 1311253,
+        "net": "52.4 million bu",
+        "shipped": "48.2 million bu",
+        "sold_pct": 75,
+        "wasde": "November",
+        "avg5_pct": 64
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "unit": "bu",
+        "net_mt": 836161,
+        "shipped_mt": 145522,
+        "net": "30.7 million bu",
+        "shipped": "5.3 million bu",
+        "sold_pct": 69,
+        "wasde": "November",
+        "avg5_pct": 68
+      },
+      {
+        "key": "sorghum",
+        "name": "Sorghum",
+        "unit": "bu",
+        "net_mt": 3981,
+        "shipped_mt": 4620,
+        "net": "157 thousand bu",
+        "shipped": "182 thousand bu"
+      },
+      {
+        "key": "soymeal",
+        "name": "Soybean meal",
+        "unit": "t",
+        "net_mt": 317709,
+        "shipped_mt": 380909,
+        "net": "317,700 metric tons",
+        "shipped": "380,900 metric tons"
+      },
+      {
+        "key": "soyoil",
+        "name": "Soybean oil",
+        "unit": "t",
+        "net_mt": 1442,
+        "shipped_mt": 1751,
+        "net": "1,400 metric tons",
+        "shipped": "1,800 metric tons"
+      }
+    ],
+    "notes": [
+      "Corn buyers: Mexico 28.7 million bu, Japan 14.5 million bu, Colomb 6.6 million bu.",
+      "Soybean buyers: China 37.3 million bu, Nethlds 4.9 million bu, Egypt 4.4 million bu.",
+      "Wheat buyers: Mexico 5.2 million bu, Kor Rep 3.9 million bu.",
+      "Wheat to unknown destinations: 17.3 million bu."
+    ],
+    "lines": [
+      "Corn: net sales 52.2 million bu, shipments 38.3 million bu; sold so far is 39% of USDA's November export estimate (5-year average by this week: 48%).",
+      "Soybeans: net sales 52.4 million bu, shipments 48.2 million bu; sold so far is 75% of USDA's November export estimate (5-year average by this week: 64%).",
+      "Wheat: net sales 30.7 million bu, shipments 5.3 million bu; sold so far is 69% of USDA's November export estimate (5-year average by this week: 68%).",
+      "Sorghum: net sales 157 thousand bu, shipments 182 thousand bu.",
+      "Soybean meal: net sales 317,700 metric tons, shipments 380,900 metric tons.",
+      "Soybean oil: net sales 1,400 metric tons, shipments 1,800 metric tons.",
+      "Corn buyers: Mexico 28.7 million bu, Japan 14.5 million bu, Colomb 6.6 million bu.",
+      "Soybean buyers: China 37.3 million bu, Nethlds 4.9 million bu, Egypt 4.4 million bu.",
+      "Wheat buyers: Mexico 5.2 million bu, Kor Rep 3.9 million bu.",
+      "Wheat to unknown destinations: 17.3 million bu."
+    ]
+  }
 }
