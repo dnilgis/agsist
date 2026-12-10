@@ -120,3 +120,25 @@ jobs:
             echo "::error::could not push export sales after 5 attempts"
             exit 1
           fi
+
+      # One line to phones and the flash:export-sales list once today's release is read; sends nothing
+      # unless the newest week came out today, and once per release (scripts/send_flash.py)
+      - name: Instant Export Sales alert
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ vars.FLASH_EMAIL_LIVE == '1' && '1' || '' }}
+        run: |
+          python scripts/send_flash.py --selftest
+          python scripts/send_flash.py export-sales

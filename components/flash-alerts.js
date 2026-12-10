@@ -2,7 +2,7 @@
 
    A page asks with one tag (the reports ticked to start with, space separated):
      <div data-flash-alerts="wasde" data-source="flash:usda-calendar" style="min-height:15rem"></div>
-   The reader picks any of WASDE, Funds (the CFTC COT report) and Crop Progress, then either
+   The reader picks any of WASDE, Funds (the CFTC COT report), Crop Progress and Export Sales, then either
      - Email me: POST /notice {email, topic: flash:<kind>, source} once per report ticked (subs worker v5.82),
        its own list per report, never the Daily;
      - Alert this phone: the browser's own push (the service worker, sw.js, shows the line), POST /push-subscribe
@@ -13,8 +13,8 @@
   'use strict';
   if (window.AgsistFlash) { window.AgsistFlash.scan(); return; }
   var API = 'https://agsist-api.dnilgis.workers.dev';
-  var KINDS = [['wasde', 'WASDE'], ['cot', 'Funds (COT)'], ['crop-progress', 'Crop Progress']];
-  var NAME = { wasde: 'WASDE', cot: 'Funds (COT)', 'crop-progress': 'Crop Progress' };
+  var KINDS = [['wasde', 'WASDE'], ['cot', 'Funds (COT)'], ['crop-progress', 'Crop Progress'], ['export-sales', 'Export Sales']];
+  var NAME = { wasde: 'WASDE', cot: 'Funds (COT)', 'crop-progress': 'Crop Progress', 'export-sales': 'Export Sales' };
   var KEY = 'agsist_flash';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var CSS = '.fa-box{border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md,4px);padding:.8rem .95rem;margin:1rem 0;max-width:720px}' +
