@@ -540,8 +540,11 @@
    "touched_by": [
     "COT Release Watch",
     "Fetch COT Data",
+    "Fetch Crop Progress",
+    "Fetch Export Sales",
     "Friday Chart spec",
-    "Rebuild Feed Manifest"
+    "Rebuild Feed Manifest",
+    "Report day live: graded result within a minute"
    ],
    "cadence": "10 launches on a fixed schedule at about 2pm, 3pm, 4pm Central",
    "curated": false,
@@ -796,6 +799,7 @@
     "Rebuild Feed Manifest",
     "refs",
     "Release watch",
+    "Report day live: graded result within a minute",
     "RMA price discovery",
     "Rain Print Canada stations",
     "Rain Print design email",
@@ -1141,8 +1145,11 @@
     "Fetch Export Sales"
    ],
    "touched_by": [
+    "COT Release Watch",
+    "Fetch Crop Progress",
     "Fetch Export Sales",
-    "Rebuild Feed Manifest"
+    "Rebuild Feed Manifest",
+    "Report day live: graded result within a minute"
    ],
    "cadence": "4 launches on a fixed schedule at about 7am, 8am, 9am Central",
    "curated": false,
