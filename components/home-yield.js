@@ -4,8 +4,26 @@
   /* USDA's weather-adjusted 2026 corn trend, 183.0 bu/ac: Feb 19, 2026 Outlook
      Forum, kept in the May 2026 WASDE. The same figure and source as
      USDA_TREND in scripts/bake_crop_size.py (/conditions-yield); change both.
-     No soybean figure until one is checked at the source. */
-  var USDA_TREND={corn:183.0};
+     No soybean figure until one is checked at the source.
+     Dec 11, 2026: keyed by crop year, so a later season's ratings never sit beside 2026's trend; a new
+     year's figure goes in only once it is checked at the source. */
+  var USDA_TREND={2026:{corn:183.0}};
+  /* The crop year a nowcast is about: its ratings week's year. */
+  function ncYear(c){var m=/^(\d{4})-/.exec(String(c&&c.week_ending||''));return m?+m[1]:null;}
+  /* USDA's yield row in data/wasde.json for this crop year (Dec 11, 2026). Since Dec 10 the file carries a row for
+     every printed figure, survey or not, so a May to July file has the new crop's weather-adjusted trend yield as a
+     row; it is USDA's projection, not a measured crop, and is named so. A row keyed to another crop year is skipped.
+     -> {value, word: 'estimate'|'projection'} or null. */
+  function usdaYieldRow(w,pre,year){
+    var m=null,sfx=year?'_'+String(year%100).padStart(2,'0')+String((year+1)%100).padStart(2,'0'):'';
+    (w&&w.metrics||[]).forEach(function(x){var k=String(x&&x.key||'');
+      if(m||k.indexOf(pre)!==0||typeof x.value!=='number')return;
+      if(/_\d{4}$/.test(k)&&sfx&&k.slice(-5)!==sfx)return;
+      m=x;});
+    if(!m)return null;
+    var mo=/^\d{4}-(\d{2})/.exec(String(w.release||''));mo=mo?+mo[1]:0;
+    return {value:m.value,word:(mo>=5&&mo<=7)?'projection':'estimate'};
+  }
   /* Nov 10: withheld once the ratings week ended 16 or more days ago (15 is still shown). */
   function ncWithheld(we,now){var w=/^\d{4}-\d{2}-\d{2}$/.test(String(we))?Date.UTC(+we.slice(0,4),+we.slice(5,7)-1,+we.slice(8,10)):NaN;return isNaN(w)||(now-w)/864e5>=16;}
   /* Nov 10: the time a futures stamp names. A last trade carries its own close_time; anything else, the file's read time F. */
@@ -62,7 +80,7 @@
              /conditions-yield. USDA's own trend sits beside it where we have
              one checked at the source (USDA_TREND below). */
           var tw=c.trend_window?' ('+String(c.trend_window).replace('-','\u2013')+' finals)':'';
-          var ut=USDA_TREND[crop];
+          var ut=(USDA_TREND[ncYear(c)]||{})[crop];
           tl.textContent='Our straight-line trend: '+c.trend.toFixed(1)+tw+(typeof ut==='number'?' \u00b7 USDA\u2019s trend: '+ut.toFixed(1):'')+(typeof c.mae==='number'?' \u00b7 backtest miss averages '+c.mae.toFixed(1)+' bu':'');}
       });
       var v=document.getElementById('nc-verdict');
@@ -70,11 +88,11 @@
       fetch('/data/wasde.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(w){if(!w||!w.metrics)return;
         var rel=w.release?new Date(w.release+'T12:00:00'):null,rs=rel&&!isNaN(rel)?rel.toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
         var ab=0,bl=0,n=0;
-        [['corn_yield','corn','nc-corn'],['soy_yield','soybeans','nc-beans']].forEach(function(p){var m=null;w.metrics.forEach(function(x){if(!m&&String(x.key).indexOf(p[0])===0&&typeof x.value==='number')m=x;});
-          var vs=document.getElementById(p[2]+'-vs'),c=d.crops[p[1]];if(!m||!vs||!c)return;
+        [['corn_yield','corn','nc-corn'],['soy_yield','soybeans','nc-beans']].forEach(function(p){var c=d.crops[p[1]],m=c&&usdaYieldRow(w,p[0],ncYear(c));
+          var vs=document.getElementById(p[2]+'-vs');if(!m||!vs||!c)return;
           var df=Math.round((c.nowcast-m.value)*10)/10,bd=(typeof c.band80==='number'&&c.band80>0)?c.band80:0.4;n++;if(df>bd)ab++;else if(df<-bd)bl++;
           vs.style.color='var(--text-dim)';
-          vs.textContent=(Math.abs(df)<0.05?'Even with':(Math.abs(df).toFixed(1)+' bu '+(df>0?'above':'below')))+' USDA\u2019s '+(rs?rs+' ':'')+'estimate ('+m.value.toFixed(1)+')';});
+          vs.textContent=(Math.abs(df)<0.05?'Even with':(Math.abs(df).toFixed(1)+' bu '+(df>0?'above':'below')))+' USDA\u2019s '+(rs?rs+' ':'')+m.word+' ('+m.value.toFixed(1)+')';});
         if(v&&n){v.textContent=ab&&!bl?'Above USDA':bl&&!ab?'Below USDA':'Near USDA';}
       }).catch(function(){});
       var wk=document.getElementById('nc-week');

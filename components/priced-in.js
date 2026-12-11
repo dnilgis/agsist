@@ -21,6 +21,9 @@
   function numbersEl(rows){
     if(!rows||!rows.length)return '';
     var DASH='n/a';
+    /* NO TRADE SURVEY (Dec 10, 2026, WASDE-678): no row has a trade figure, so nothing is graded and no row
+       says "no call". Port: numbers_el() in scripts/prerender_wpi_scorecard.py. */
+    var nosurvey=rows.every(function(r){return r.expected==null;});
     var body=rows.map(function(r){
       var u=r.unit?(' '+r.unit):'';
       var exp=(r.expected==null)?(DASH+(r.expected_why?('<div style="font-size:.72rem;color:var(--wp-mut)">'+esc(r.expected_why)+'</div>'):'')):(d3(r.expected,r.unit)+u+(r.source_date_unknown?'<div style="font-size:.72rem;color:var(--wp-mut)">source date unknown</div>':''));
@@ -32,7 +35,7 @@
         if(r.surprise==='bullish')tag='<span class="v bull">bullish</span>';
         else if(r.surprise==='bearish')tag='<span class="v bear">bearish</span>';
         else if(r.surprise==='in line')tag='<span class="v flat">in line</span>';
-        else tag='<span class="v flat" title="'+esc(r.why||'')+'">no call</span>';
+        else if(!nosurvey)tag='<span class="v flat" title="'+esc(r.why||'')+'">no call</span>';
         /* Where it sat against the survey's own low and high, worded by the pipeline (report_bands.range_context). */
         var ctx=r.context?('<div style="font-size:.72rem;color:var(--wp-mut)">'+esc(r.context)+'</div>'):'';
         printed='<td class="n"><b>'+d3(r.actual,r.unit)+u+'</b>'+tag+ctx+'</td>';
@@ -47,7 +50,7 @@
     var waiting=rows.every(function(r){return r.actual==null;});
     /* Once USDA prints, its standing figure is the one from BEFORE the report. */
     return '<div class="wp-nums"><div class="nh"><b>Every number on this report</b><span>'
-      +(waiting?'USDA prints at 11:00 a.m. CT. This fills in on its own.':'Graded against the pre-report survey.')
+      +(waiting?'USDA prints at 11:00 a.m. CT. This fills in on its own.':(nosurvey?'No trade survey this month, so nothing is graded.':'Graded against the pre-report survey.'))
       +'</span></div><table><thead><tr><th>Number</th><th>Trade expects</th><th>'+(waiting?'USDA now':'USDA before')+'</th><th>USDA printed</th></tr></thead><tbody>'
       +body+'</tbody></table>'+note+'</div>';
   }
@@ -175,7 +178,9 @@
        five. */
     return '<div class="wp-result '+sc+'"><div class="wp-res-hd"><span class="wp-res-k">How the '+lr.report+' landed</span><span class="wp-res-d">'+lr.date+'</span></div>'
       +'<div class="wp-res-sum">'+sum+'</div>'+big+numbersEl(lr.numbers)
-      +'<div class="wp-res-foot">Every figure, scored, in the <a href="#track-record">track record</a> below.</div></div>';
+      /* Nothing scored (no trade survey, Dec 10 2026): the foot says so instead of "Every figure, scored". */
+      +'<div class="wp-res-foot">'+(lr.metric_count?'Every figure, scored, in the <a href="#track-record">track record</a> below.'
+        :'Nothing in this report was scored: there was no trade figure to score it against. Earlier reports are scored in the <a href="#track-record">track record</a> below.')+'</div></div>';
   }
   function fmtNum(n,u){return (n==null)?'n/a':(d3(n,u)+(u?('\u00a0'+u):''));}
   /* AN EMPTY SURPRISE IS NOT "IN LINE". Both builders used to return "in line"
