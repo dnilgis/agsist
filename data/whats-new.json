@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-11-farm-bill-1211",
+   "date": "2026-12-11",
+   "title": "Farm bill status for Dec 11",
+   "line": "The farm bill page adds H.R. 11270 and the House stopgap text, which would extend the 2018 farm bill through at least Sep 30, 2027.",
+   "link": "/farm-bill"
+  },
+  {
    "id": "2026-12-11-friday-chart-reference-prices",
    "date": "2026-12-11",
    "title": "Friday Chart: crop reference prices",
