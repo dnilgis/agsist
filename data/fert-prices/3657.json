@@ -8,9 +8,9 @@
  ],
  "cadence": "biweekly",
  "source": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly)",
- "credit": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly), Nov 30, 2026",
- "published": "2026-11-30",
- "week_begin": "2026-11-23",
+ "credit": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly), Dec 11, 2026",
+ "published": "2026-12-11",
+ "week_begin": "2026-12-07",
  "terms": "Dealer asking prices, low, high and average, as USDA printed them.",
  "products": [
   {
@@ -24,13 +24,13 @@
    "avg": 1094.25,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 1094.25,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 864.51,
     "change": 229.74
    },
@@ -47,13 +47,13 @@
    "avg": 822.05,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 822.05,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 726.5,
     "change": 95.55
    },
@@ -70,13 +70,13 @@
    "avg": 1284.34,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 1284.34,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 1225.13,
     "change": 59.21
    },
@@ -93,13 +93,13 @@
    "avg": 690.0,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 690.0,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 670.0,
     "change": 20.0
    },
@@ -116,13 +116,13 @@
    "avg": 812.75,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 812.75,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 608.6,
     "change": 204.15
    },
@@ -139,13 +139,13 @@
    "avg": 1211.43,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 1211.43,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 910.31,
     "change": 301.12
    },
@@ -162,13 +162,13 @@
    "avg": 1232.1,
    "thin": false,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 1232.1,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 980.95,
     "change": 251.15
    },
@@ -185,13 +185,13 @@
    "avg": 851.33,
    "thin": true,
    "prev": {
-    "published": "2026-11-13",
+    "published": "2026-11-30",
     "avg": 851.33,
     "change": 0.0
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-01",
+    "published": "2025-12-12",
     "avg": 852.48,
     "change": -1.15
    },
@@ -361,6 +361,12 @@
     630.0,
     1110.0,
     812.75
+   ],
+   [
+    "2026-12-11",
+    630.0,
+    1110.0,
+    812.75
    ]
   ],
   "blend-16-16-16": [
@@ -522,6 +528,12 @@
    ],
    [
     "2026-11-30",
+    1210.0,
+    1212.85,
+    1211.43
+   ],
+   [
+    "2026-12-11",
     1210.0,
     1212.85,
     1211.43
@@ -689,6 +701,12 @@
     1164.2,
     1300.0,
     1232.1
+   ],
+   [
+    "2026-12-11",
+    1164.2,
+    1300.0,
+    1232.1
    ]
   ],
   "map": [
@@ -850,6 +868,12 @@
    ],
    [
     "2026-11-30",
+    1020.0,
+    1544.0,
+    1284.34
+   ],
+   [
+    "2026-12-11",
     1020.0,
     1544.0,
     1284.34
@@ -1017,6 +1041,12 @@
     565.0,
     830.0,
     690.0
+   ],
+   [
+    "2026-12-11",
+    565.0,
+    830.0,
+    690.0
    ]
   ],
   "potash-white-0-0-62": [
@@ -1178,6 +1208,12 @@
    ],
    [
     "2026-11-30",
+    851.33,
+    851.33,
+    851.33
+   ],
+   [
+    "2026-12-11",
     851.33,
     851.33,
     851.33
@@ -1345,6 +1381,12 @@
     687.0,
     957.09,
     822.05
+   ],
+   [
+    "2026-12-11",
+    687.0,
+    957.09,
+    822.05
    ]
   ],
   "urea": [
@@ -1506,6 +1548,12 @@
    ],
    [
     "2026-11-30",
+    857.0,
+    1350.0,
+    1094.25
+   ],
+   [
+    "2026-12-11",
     857.0,
     1350.0,
     1094.25
@@ -3753,11 +3801,89 @@
      "change": 0.0
     }
    }
+  },
+  {
+   "published": "2026-12-11",
+   "week_begin": "2026-12-07",
+   "items": {
+    "ams": {
+     "name": "Ammonium Sulfate",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 630.0,
+     "high": 1110.0,
+     "avg": 812.75,
+     "change": 0.0
+    },
+    "blend-16-16-16": {
+     "name": "Blend (16-16-16)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 1210.0,
+     "high": 1212.85,
+     "avg": 1211.43,
+     "change": 0.0
+    },
+    "blend-18-18-18": {
+     "name": "Blend (18-18-18)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 1164.2,
+     "high": 1300.0,
+     "avg": 1232.1,
+     "change": 0.0
+    },
+    "map": {
+     "name": "MAP (Monoammonium Phosphate 11-52-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 1020.0,
+     "high": 1544.0,
+     "avg": 1284.34,
+     "change": 0.0
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 565.0,
+     "high": 830.0,
+     "avg": 690.0,
+     "change": 0.0
+    },
+    "potash-white-0-0-62": {
+     "name": "Potash (White 0-0-62)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 851.33,
+     "high": 851.33,
+     "avg": 851.33,
+     "change": 0.0
+    },
+    "uan32": {
+     "name": "Liquid Nitrogen (32-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 687.0,
+     "high": 957.09,
+     "avg": 822.05,
+     "change": 0.0
+    },
+    "urea": {
+     "name": "Urea (46-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 857.0,
+     "high": 1350.0,
+     "avg": 1094.25,
+     "change": 0.0
+    }
+   }
   }
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-07T15:25:22Z",
+  "checked": "2026-12-11T20:25:56Z",
   "notes": [
    "week of 2025-11-10: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
    "week of 2025-11-10: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
