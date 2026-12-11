@@ -73,8 +73,6 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           mode: ${{ vars.ENGINE_MODE }}
 
-      # The run that starts from 2:00 PM CT on a release day is the poller: it sets everything up
-      # first and then waits for CFTC. Any other run looks once and sets up only for a new report.
       - name: Is this run the release poller?
         id: plan
         run: python3 scripts/release_poll.py plan | tee -a "$GITHUB_OUTPUT"
@@ -156,7 +154,6 @@ jobs:
           if [ "${{ steps.probe.outputs.send_only }}" = "1" ]; then echo "This week's report is already in: only the email step runs (its flag stops a repeat)."; fi
           echo "This is the expected outcome for all but one run a week."
 
-      # The release path: everything the page and the email need, then the commit and the email.
       - name: Fetch the new report
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
         timeout-minutes: 20
@@ -302,7 +299,6 @@ jobs:
           python scripts/send_cot_weekly.py
           echo "email_done_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_OUTPUT"
 
-      # After the email: what neither the page's first paint nor the email reads.
       - name: Options positions
         id: options
         continue-on-error: true
