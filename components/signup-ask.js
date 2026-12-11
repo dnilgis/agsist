@@ -355,6 +355,10 @@
      from its own signup dates. */
   function arcplc(el) {
     var ds = String(el.getAttribute('data-deadlines') || '').split(/\s+/), now = Date.now();
+    /* a date in another year carries its year (Dec 11 2026: after the Dec 18 reminder day the ask
+       said "Mar 15" under "Sign up for 2026 by Dec 18", which read as this coming March of 2026) */
+    var yr = new Date(now).getFullYear();
+    function when(x) { return md(x) + (x.getFullYear() !== yr ? ', ' + x.getFullYear() : ''); }
     /* data-place (a county page, Dec 1 2026): the reminder email carries that county's one-page
        counter sheet (linked from the page the ask was on), so the
        ask says so. No place: the plain line, as before. */
@@ -363,10 +367,10 @@
       var d = day(ds[i]); if (!d) continue;
       var r = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 7);
       if (r.getTime() > now) return { topic: 'arcplc:' + ds[i],
-        copy: place ? 'Email me a reminder with ' + place + '’s ARC/PLC sheet a week before the ' + md(d) + ' signup deadline.'
-                    : 'Remind me a week before the ' + md(d) + ' signup deadline.',
-        ok: place ? 'Done. One email on ' + md(r) + ', a week before the ' + md(d) + ' deadline, with a link to ' + place + '’s one-page sheet to print and take to the FSA office.'
-                  : 'Done. I’ll email you on ' + md(r) + ', a week before the ' + md(d) + ' deadline.',
+        copy: place ? 'Email me a reminder with ' + place + '’s ARC/PLC sheet a week before the ' + when(d) + ' signup deadline.'
+                    : 'Remind me a week before the ' + when(d) + ' signup deadline.',
+        ok: place ? 'Done. One email on ' + when(r) + ', a week before the ' + when(d) + ' deadline, with a link to ' + place + '’s one-page sheet to print and take to the FSA office.'
+                  : 'Done. I’ll email you on ' + when(r) + ', a week before the ' + when(d) + ' deadline.',
         btn: place ? 'Email me' : 'Remind me' };
     }
     return null;

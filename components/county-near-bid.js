@@ -125,11 +125,12 @@
     return out.filter(function (x) { if (seen[x.b.h]) return false; seen[x.b.h] = 1; return true; });
   }
 
-  /* No bid counts: the plain line, the nearest town pages, and the nearest town's own email box. */
-  /* The Daily's elevator id of a board (8 lowercase hex) as a data-elev attribute, else nothing: a bad id sends none. */
+  /* the Daily's elevator id (8 lowercase hex) as data-elev, else nothing; the box names "Nevada, IA", not a bare town */
   function elevAttr(b) {
     return b && typeof b.e === 'string' && /^[0-9a-f]{8}$/.test(b.e) ? ' data-elev="' + b.e + '"' : '';
   }
+
+  function townSt(b) { return b.s ? b.t + ', ' + b.s : b.t; }
 
   function noneHtml(near, family) {
     var h = '<p class="nbc-none">No elevator within ' + MAX_MI + ' miles has posted a corn or soybean bid in the last two trading sessions. '
@@ -140,7 +141,7 @@
     }).join(', ') + '.</p>';
     var z = near[0].b.z;
     if (/^\d{5}$/.test(z || '')) {
-      h += '<div data-bid-alerts data-place="' + esc(near[0].b.t) + '" data-zip="' + esc(z) + '" data-source="near-bid:' + esc(family)
+      h += '<div data-bid-alerts data-place="' + esc(townSt(near[0].b)) + '" data-zip="' + esc(z) + '" data-source="near-bid:' + esc(family)
         + '"' + elevAttr(near[0].b) + ' data-crops="corn soybeans"></div>';
     }
     return h;
@@ -179,7 +180,7 @@
       + '<ul>' + hit.rows.map(function (x) { return rowHtml(x, nowMs, hol); }).join('') + '</ul>'
       + '<p class="nbc-fine">Straight-line miles. Call to confirm before you haul. <a href="' + esc(b.h) + '">Every bid in ' + esc(b.t) + '</a></p>';
     if (/^\d{5}$/.test(b.z || '')) {
-      h += '<div data-bid-alerts data-place="' + esc(b.t) + '" data-zip="' + esc(b.z) + '" data-source="near-bid:'
+      h += '<div data-bid-alerts data-place="' + esc(townSt(b)) + '" data-zip="' + esc(b.z) + '" data-source="near-bid:'
         + esc(family) + '"' + elevAttr(b) + ' data-crops="' + hit.rows.map(function (x) { return x[0]; }).join(' ') + '"></div>';
     }
     return h;
