@@ -2,6 +2,6 @@
  "id": "2026-12-11-grain-bin-steady",
  "date": "2026-12-11",
  "title": "Grain bin calculator holds still",
- "line": "The grain bin results no longer jump as they fill in, the top line gives the peaked bushels too, and the bin drawings and size chart are easier to read.",
+ "line": "The grain bin results no longer jump as they fill in. The top line gives the peaked bushels too, and the drawings and size chart read easier.",
  "link": "/grain-bin-calculator"
 }
