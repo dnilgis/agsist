@@ -1,7 +1,7 @@
 {
  "_comment": "AGSIST farm-bill page data. pills, tldr, next90, compare and tracker are baked into static HTML so crawlers see them. byOperation, detailNote, titles and ledger are NOT baked: components/farm-bill.js fetches this file and renders them only when a reader clicks, so they add nothing to the page weight. HTML entities allowed in text fields. Keep <b> for emphasis. A past date drops out by itself: each next90 item, and any <span data-until=\"YYYY-MM-DD\"> in a baked field, shows through that day and is gone the next (build_farmbill.py and components/farm-bill.js).",
- "updated": "2026-12-08",
- "updated_display": "Dec 8, 2026",
+ "updated": "2026-12-11",
+ "updated_display": "Dec 11, 2026",
  "pills": [
   {
    "cls": "live",
@@ -9,7 +9,7 @@
   },
   {
    "cls": "live",
-   "html": "S.&nbsp;5526 <b>on the Senate calendar</b> &middot; <b>no vote scheduled</b> &middot; Dec 8, 2026"
+   "html": "S.&nbsp;5526 <b>on the Senate calendar</b> &middot; <b>no vote scheduled</b> &middot; Dec 11, 2026"
   },
   {
    "cls": "warn",
@@ -19,7 +19,7 @@
  "tldr": [
   {
    "k": "Status",
-   "v": "The House passed <b>H.R.&nbsp;7567</b>, 224&ndash;200 on Apr 30, and the Senate received it May 19. <b>S.&nbsp;5526</b> was reported to the Senate Sep 24 and placed on the calendar (No.&nbsp;683). House and Senate Ag leaders released a compromise text Dec 6 (Agri-Pulse). <b>Neither bill is law.</b>"
+   "v": "The House passed <b>H.R.&nbsp;7567</b>, 224&ndash;200 on Apr 30, and the Senate received it May 19. <b>S.&nbsp;5526</b> was reported to the Senate Sep 24 and placed on the calendar (No.&nbsp;683). <b>Neither bill is law.</b>"
   },
   {
    "k": "The money",
@@ -35,18 +35,18 @@
   },
   {
    "k": "Next step",
-   "v": "<b>None scheduled.</b> Being on the calendar does not schedule a vote. Boozman&rsquo;s goal remains getting a bill across the finish line, a spokesperson told Agri-Pulse (Dec 1)."
+   "v": "<b>None scheduled</b> for S.&nbsp;5526. Being on the calendar does not schedule a vote. Rules reported a rule for H.R.&nbsp;11270 Dec 9."
   },
   {
    "k": "Not in either bill",
-   "v": "Extra farm aid sits outside both bills. On Dec 2 Boozman said lawmakers aim to pass about <span class=\"num\">$11B</span> by year&rsquo;s end (Agri-Pulse, Dec 3). Not passed as of Dec 8."
+   "v": "Extra farm aid sits outside both bills. On Dec 2 Boozman said lawmakers aim to pass about <span class=\"num\">$11B</span> by year&rsquo;s end (Agri-Pulse, Dec 3). Not passed as of Dec 11."
   }
  ],
  "compare": [
   {
    "k": "Status &amp; length",
    "h": "Passed the House 224&ndash;200 on Apr 30; received in the Senate May 19; ~800 pages; CBO-scored.",
-   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Dec 8."
+   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Dec 11."
   },
   {
    "k": "Overall cost",
@@ -123,19 +123,19 @@
   },
   {
    "stage": "Senate floor",
-   "desc": "Needs 60 votes. On the Senate calendar since Sep 24; <b>no vote is scheduled</b> as of Dec 8",
+   "desc": "Needs 60 votes. On the Senate calendar since Sep 24; <b>no vote is scheduled</b> as of Dec 11",
    "mk": "now",
    "label": "not set"
   },
   {
    "stage": "Conference",
-   "desc": "Ag leaders <b>released a compromise text</b> Dec 6 (Agri-Pulse). No chamber has voted on it",
+   "desc": "Rules reported a rule for <b>H.R.&nbsp;11270</b> Dec 9; not passed",
    "mk": "now",
-   "label": "deal text"
+   "label": "pending"
   },
   {
    "stage": "Enactment",
-   "desc": "The chairs aim to finish before this Congress ends Jan 3, 2027. Aides call the Dec 11 funding bill the best vehicle (Agri-Pulse)",
+   "desc": "Must pass both chambers before this Congress ends Jan 3, 2027",
    "mk": "next",
    "label": "ahead"
   },
@@ -151,7 +151,7 @@
    "date": "Dec 11",
    "iso": "2026-12-11",
    "what": "Stopgap funding ends",
-   "means": "Funding runs out. Backers want the farm bill on the next funding bill. The current stopgap carried no extension."
+   "means": "Funding runs out. The House stopgap text extends the farm bill through at least Sep 30, 2027 if enacted."
   },
   {
    "date": "Jan 1, 2027",
@@ -528,10 +528,10 @@
  ],
  "ledgerNote": "Separately, H.R. 7567 authorizes <b>$22.5B</b> in discretionary spending over ten years (with ~$21.4B in estimated outlays), money that only flows if future appropriations bills provide it. Commodities and Crop Insurance carry no specific discretionary authorizations. We have not found a CBO score for the Senate bill (S.&nbsp;5526) as of Oct 15; the table reflects the House bill only.",
  "status_facts": {
-  "_note": "Primary-source checks, read Dec 8, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next scheduled step: none found; never invent a date.",
-  "checked": "2026-12-08",
-  "checked_display": "Dec 8, 2026",
-  "next_step": "none found in GPO bill status records (updated Dec 2, 2026) for either bill as of Dec 8, 2026; the House-Senate compromise text of Dec 6 is reported by Agri-Pulse and has no bill number we could read",
+  "_note": "Primary-source checks, read Dec 11, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next scheduled step: none found; never invent a date.",
+  "checked": "2026-12-11",
+  "checked_display": "Dec 11, 2026",
+  "next_step": "none found for S. 5526 or H.R. 7567 in GPO bill status records (updated Dec 2, 2026) as of Dec 11, 2026; H.R. 11270 (introduced Dec 9) has a rule, H. Res. 1693, reported by the Rules Committee Dec 9 (House Calendar No. 103); the GPO record updated Dec 11 shows no adoption and no floor vote",
   "bills": [
    {
     "id": "S.5526",
@@ -541,7 +541,7 @@
     "committee_business_meeting": "2026-09-16",
     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-02"
+     "GPO bill status XML, updated 2026-12-02, read 2026-12-11"
     ]
    },
    {
@@ -552,7 +552,7 @@
     "received_in_senate": "2026-05-19",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-02"
+     "GPO bill status XML, updated 2026-12-02, read 2026-12-11"
     ]
    }
   ],
@@ -560,7 +560,16 @@
    "law": "P.L. 119-103, Continuing Appropriations and Extensions Act, 2027",
    "expires": "2026-12-11",
    "extends_farm_bill": false,
-   "read": "2026-12-08"
+   "read": "2026-12-08",
+   "pending": {
+    "bill": "H.R. 1520, Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
+    "house": "2026-12-09: House agreed 344-74 (Roll no. 343, two-thirds under suspension) to H. Res. 1689, concurring in the Senate amendment to H.R. 1520 with a House amendment; not a vote on H.R. 1520 itself",
+    "funds_to": "2027-03-19",
+    "farm_bill": "House amendment Division E sec. 102 extends 2018 farm bill authorities until the latest of Sep 30, 2027 or the date already in law; permanent law suspended for 2027 crops and for milk through Dec 31, 2027 (House text; a Senate amendment may differ)",
+    "senate": "cloture motion filed Dec 9 on concurring with amendment SA 7051; not passed in the GPO record updated 2026-12-10T17:51Z",
+    "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+    "read": "2026-12-11"
+   }
   },
   "congress_ends": {
    "date": "2027-01-03",
@@ -581,7 +590,22 @@
     "outlet": "Agri-Pulse",
     "date": "2026-12-07",
     "what": "Boozman optimistic it can pass in the next couple of weeks; aides see the Dec 11 funding bill as the best vehicle"
+   },
+   {
+    "outlet": "Agri-Pulse",
+    "date": "2026-12-09",
+    "what": "Senate procedural vote on the year-end vehicle failed 45-50; House agreed 344-74 on H. Res. 1689 (the CR)"
    }
-  ]
+  ],
+  "new_bill": {
+   "id": "H.R.11270",
+   "name": "Farm, Food, and National Security Act of 2026",
+   "introduced": "2026-12-09",
+   "action": "Rules Committee reported H. Res. 1693 Dec 9 (House Calendar No. 103; no adoption in the GPO record) (H. Rept. 119-928): one hour of debate, closed to amendments, motion to recommit allowed",
+   "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+   "also_checked": [
+    "GPO bill status XML, updated 2026-12-11T00:11Z"
+   ]
+  }
  }
 }

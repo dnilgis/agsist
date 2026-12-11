@@ -11,29 +11,34 @@
    ],
    "question": "Where does the 2026 farm bill stand?",
    "status": "live",
-   "review_by": "2026-12-11",
+   "review_by": "2026-12-14",
    "text": [
-    "It has not passed.",
-    "The House passed H.R. 7567 224 to 200 on April 30, 2026; the Senate received it May 19.",
+    "It is not law; the House passed H.R. 7567 224 to 200 on April 30, 2026.",
     "The Senate bill, S. 5526, sits on the calendar as Calendar No. 683, which does not schedule a vote.",
-    "On December 6, House and Senate Agriculture leaders released a compromise text, Agri-Pulse reported; no chamber has voted on it.",
+    "On December 9 the Rules Committee reported a rule for H.R. 11270, a new farm bill, and the House approved stopgap text for H.R. 1520.",
+    "That text would extend the 2018 farm bill through at least September 30, 2027; the Senate had not passed it as of December 10.",
     "Any bill not passed by January 3, 2027, when this Congress ends, dies."
    ],
    "sources": [
     {
-     "name": "S. 5526 all actions (GPO record, updated Dec 2, 2026)",
+     "name": "S. 5526 (GPO record, Dec 2)",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
-     "read": "2026-12-08"
+     "read": "2026-12-11"
     },
     {
-     "name": "H.R. 7567 all actions (GPO record, updated Dec 2, 2026)",
+     "name": "H.R. 7567 (GPO record, Dec 2)",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
-     "read": "2026-12-08"
+     "read": "2026-12-11"
     },
     {
-     "name": "Agri-Pulse, Dec 6, 2026",
-     "url": "https://www.agri-pulse.com/articles/25611-farm-bill-draft-unveiled-with-snap-deal-new-e15-text-and-no-save-our-bacon",
-     "read": "2026-12-08"
+     "name": "H.R. 11270 (GPO record, Dec 11)",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
+     "read": "2026-12-11"
+    },
+    {
+     "name": "H.R. 1520 (GPO record, Dec 10)",
+     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+     "read": "2026-12-11"
     }
    ]
   },
