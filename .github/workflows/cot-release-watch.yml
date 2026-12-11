@@ -252,6 +252,26 @@ jobs:
             sleep $((RANDOM % 4 + 3))
           done
           echo "ERROR: could not push after 5 attempts"; exit 1
+      - name: Email Funds this week
+        id: email
+        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') && steps.cot_mail_test.outcome == 'success' && steps.rawpull.outcome == 'success' }}
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ ((github.event_name != 'workflow_dispatch' && vars.FUNDS_WEEKLY_LIVE == '1') || (github.event_name == 'workflow_dispatch' && inputs.send_email == true)) && '1' || '' }}
+        run: |
+          python scripts/send_cot_weekly.py
+          echo "email_done_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_OUTPUT"
+
       - name: Instant Funds alert, email
         if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') && steps.rawpull.outcome == 'success' }}
         continue-on-error: true
@@ -278,26 +298,6 @@ jobs:
             [ "$(cat "$RUNNER_TEMP/flash-push.rc" 2>/dev/null)" = 0 ] || echo "::warning title=Flash alert::the push did not finish cleanly (see above)"
           fi
           python scripts/send_flash.py cot --email-only
-
-      - name: Email Funds this week
-        id: email
-        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') && steps.cot_mail_test.outcome == 'success' && steps.rawpull.outcome == 'success' }}
-        env:
-          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
-          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
-          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
-          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
-          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
-          FROM_NAME:    ${{ secrets.FROM_NAME }}
-          REPLY_TO:     ${{ secrets.REPLY_TO }}
-          LIST_URL:     ${{ secrets.LIST_URL }}
-          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
-          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
-          SEND:         ${{ ((github.event_name != 'workflow_dispatch' && vars.FUNDS_WEEKLY_LIVE == '1') || (github.event_name == 'workflow_dispatch' && inputs.send_email == true)) && '1' || '' }}
-        run: |
-          python scripts/send_cot_weekly.py
-          echo "email_done_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_OUTPUT"
 
       - name: Options positions
         id: options
