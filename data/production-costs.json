@@ -10,10 +10,10 @@
     "IA"
    ],
    "cadence": "biweekly",
-   "week_begin": "2026-11-23",
-   "week_end": "2026-11-27",
-   "published": "2026-11-27",
-   "credit": "USDA AMS, Iowa Production Cost Report (Bi-Weekly), Nov 27, 2026",
+   "week_begin": "2026-12-07",
+   "week_end": "2026-12-11",
+   "published": "2026-12-11",
+   "credit": "USDA AMS, Iowa Production Cost Report (Bi-Weekly), Dec 11, 2026",
    "items": [
     {
      "key": "anhydrous",
@@ -23,8 +23,8 @@
      "freight": "F.O.B.",
      "low": 892.0,
      "high": 1060.0,
-     "avg": 941.75,
-     "change": 0.0,
+     "avg": 963.4,
+     "change": 21.65,
      "thin": false
     },
     {
@@ -33,10 +33,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 4.55,
-     "high": 4.79,
-     "avg": 4.65,
-     "change": -0.63,
+     "low": 3.9,
+     "high": 4.1,
+     "avg": 3.97,
+     "change": -0.67,
      "thin": false
     },
     {
@@ -47,8 +47,8 @@
      "freight": "F.O.B.",
      "low": 951.0,
      "high": 1015.0,
-     "avg": 984.0,
-     "change": 0.0,
+     "avg": 989.17,
+     "change": 5.17,
      "thin": false
     },
     {
@@ -59,8 +59,8 @@
      "freight": "F.O.B.",
      "low": 489.0,
      "high": 540.0,
-     "avg": 507.8,
-     "change": 0.0,
+     "avg": 511.67,
+     "change": 3.87,
      "thin": false
     },
     {
@@ -72,7 +72,7 @@
      "low": 1.6,
      "high": 1.89,
      "avg": 1.76,
-     "change": -0.07,
+     "change": 0.0,
      "thin": false
     },
     {
@@ -232,10 +232,10 @@
     "IL"
    ],
    "cadence": "biweekly",
-   "week_begin": "2026-11-23",
-   "week_end": "2026-11-27",
-   "published": "2026-11-27",
-   "credit": "USDA AMS, Illinois Production Cost Report (Bi-weekly), Nov 27, 2026",
+   "week_begin": "2026-12-07",
+   "week_end": "2026-12-11",
+   "published": "2026-12-11",
+   "credit": "USDA AMS, Illinois Production Cost Report (Bi-weekly), Dec 11, 2026",
    "items": [
     {
      "key": "anhydrous",
@@ -246,7 +246,7 @@
      "low": 885.0,
      "high": 1060.0,
      "avg": 992.22,
-     "change": 11.11,
+     "change": 0.0,
      "thin": false
     },
     {
@@ -255,10 +255,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 4.07,
-     "high": 4.76,
-     "avg": 4.47,
-     "change": -0.35,
+     "low": 3.6,
+     "high": 4.17,
+     "avg": 3.93,
+     "change": -0.55,
      "thin": false
     },
     {
@@ -279,10 +279,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 4.41,
-     "high": 4.98,
-     "avg": 4.68,
-     "change": -0.39,
+     "low": 3.86,
+     "high": 4.46,
+     "avg": 4.12,
+     "change": -0.56,
      "thin": false
     },
     {
@@ -355,10 +355,10 @@
     "OK"
    ],
    "cadence": "biweekly",
-   "week_begin": "2026-11-23",
-   "week_end": "2026-11-27",
-   "published": "2026-11-27",
-   "credit": "USDA AMS, Oklahoma Production Cost Report (Bi-Weekly), Nov 27, 2026",
+   "week_begin": "2026-12-07",
+   "week_end": "2026-12-11",
+   "published": "2026-12-11",
+   "credit": "USDA AMS, Oklahoma Production Cost Report (Bi-Weekly), Dec 11, 2026",
    "items": [
     {
      "key": "10-34-0",
@@ -452,8 +452,8 @@
      "freight": "F.O.B.",
      "low": 820.0,
      "high": 1179.0,
-     "avg": 984.05,
-     "change": 0.0,
+     "avg": 981.55,
+     "change": -2.5,
      "thin": false
     },
     {
@@ -462,10 +462,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 4.59,
-     "high": 5.59,
-     "avg": 5.02,
-     "change": -0.41,
+     "low": 3.85,
+     "high": 5.35,
+     "avg": 4.65,
+     "change": -0.37,
      "thin": false
     },
     {
@@ -487,9 +487,9 @@
      "unit": "$/ton",
      "freight": "F.O.B.",
      "low": 850.0,
-     "high": 1020.0,
-     "avg": 950.13,
-     "change": 0.0,
+     "high": 1050.0,
+     "avg": 953.88,
+     "change": 3.75,
      "thin": false
     },
     {
@@ -500,8 +500,8 @@
      "freight": "F.O.B.",
      "low": 463.0,
      "high": 565.0,
-     "avg": 500.86,
-     "change": 0.0,
+     "avg": 499.96,
+     "change": -0.91,
      "thin": false
     },
     {
@@ -513,7 +513,7 @@
      "low": 2.39,
      "high": 2.69,
      "avg": 2.5,
-     "change": 0.04,
+     "change": 0.0,
      "thin": false
     },
     {
@@ -523,9 +523,9 @@
      "unit": "$/ton",
      "freight": "F.O.B.",
      "low": 355.0,
-     "high": 540.0,
-     "avg": 434.8,
-     "change": 0.0,
+     "high": 500.0,
+     "avg": 423.11,
+     "change": -11.69,
      "thin": false
     },
     {
@@ -548,8 +548,8 @@
      "freight": "F.O.B.",
      "low": 585.0,
      "high": 810.0,
-     "avg": 642.04,
-     "change": -1.0,
+     "avg": 639.24,
+     "change": -2.8,
      "thin": false
     }
    ]
@@ -563,10 +563,10 @@
     "WA"
    ],
    "cadence": "biweekly",
-   "week_begin": "2026-11-23",
-   "week_end": "2026-11-27",
-   "published": "2026-11-30",
-   "credit": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly), Nov 30, 2026",
+   "week_begin": "2026-12-07",
+   "week_end": "2026-12-11",
+   "published": "2026-12-11",
+   "credit": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly), Dec 11, 2026",
    "items": [
     {
      "key": "ams",
@@ -610,10 +610,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "Delivered",
-     "low": 5.77,
-     "high": 5.97,
-     "avg": 5.87,
-     "change": 0.0,
+     "low": 4.15,
+     "high": 5.95,
+     "avg": 5.22,
+     "change": -0.65,
      "thin": false
     },
     {
@@ -658,10 +658,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "Delivered",
-     "low": 1.97,
-     "high": 2.38,
-     "avg": 2.18,
-     "change": 0.0,
+     "low": 2.4,
+     "high": 3.26,
+     "avg": 2.83,
+     "change": 0.66,
      "thin": false
     },
     {
@@ -795,16 +795,16 @@
  },
  "daily_line": {
   "key": "diesel",
-  "date": "2026-11-30",
-  "text": "Farm diesel in USDA's dealer survey: Iowa $4.65 a gallon, Illinois $4.68, Oklahoma $5.02, North Carolina $4.61, Pacific Northwest $5.87 delivered (USDA AMS production cost reports, Nov 24 to Nov 30)."
+  "date": "2026-12-11",
+  "text": "Farm diesel in USDA's dealer survey: Iowa $3.97 a gallon, Illinois $4.12, Oklahoma $4.65, Pacific Northwest $5.22 delivered (USDA AMS production cost reports, Dec 11)."
  },
  "status": {
   "ok": true,
-  "checked": "2026-12-07T15:25:16Z",
+  "checked": "2026-12-11T20:25:51Z",
   "notes": {
    "3657": "Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out; Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out"
   },
-  "reconcile": "Illinois 2026-11-27: PDF and MARS agree on 6 products"
+  "reconcile": "Illinois 2026-12-11: PDF and MARS agree on 6 products"
  },
- "generated": "2026-12-04T20:26:32Z"
+ "generated": "2026-12-11T20:25:51Z"
 }

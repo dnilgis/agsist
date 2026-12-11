@@ -1,25 +1,35 @@
 {
- "updated": "2026-12-11T11:02:55Z",
- "report_date": "2026-12-01",
+ "updated": "2026-12-11T20:38:06Z",
+ "report_date": "2026-12-08",
  "note": "Questions about fund positions only (runs, flips across zero, 52-week highs), picked and answered from the CFTC data by fixed rules. Not about prices.",
  "this_week": {
+  "asked": "2026-12-08",
+  "market": "corn",
+  "kind": "run",
+  "question": "Will corn's selling run reach 13 weeks?",
+  "fact": "Funds sold corn in each of the 12 weeks to Tue, Dec 8, 2026, 528,198 contracts in all."
+ },
+ "last_week": {
   "asked": "2026-12-01",
   "market": "corn",
   "kind": "run",
   "question": "Will corn's selling run reach 12 weeks?",
-  "fact": "Funds sold corn in each of the 11 weeks to Tue, Dec 1, 2026, 499,885 contracts in all."
- },
- "last_week": {
-  "asked": "2026-11-24",
-  "market": "corn",
-  "kind": "run",
-  "question": "Will corn's selling run reach 11 weeks?",
-  "fact": "Funds sold corn in each of the 10 weeks to Tue, Nov 24, 2026, 487,297 contracts in all.",
-  "answered": "2026-12-01",
+  "fact": "Funds sold corn in each of the 11 weeks to Tue, Dec 1, 2026, 499,885 contracts in all.",
+  "answered": "2026-12-08",
   "result": "yes",
-  "answer": "Yes. Funds sold 12,588 corn contracts in the week to Tue, Dec 1, 2026: 11 weeks in a row."
+  "answer": "Yes. Funds sold 28,313 corn contracts in the week to Tue, Dec 8, 2026: 12 weeks in a row."
  },
  "archive": [
+  {
+   "asked": "2026-12-01",
+   "market": "corn",
+   "kind": "run",
+   "question": "Will corn's selling run reach 12 weeks?",
+   "fact": "Funds sold corn in each of the 11 weeks to Tue, Dec 1, 2026, 499,885 contracts in all.",
+   "answered": "2026-12-08",
+   "result": "yes",
+   "answer": "Yes. Funds sold 28,313 corn contracts in the week to Tue, Dec 8, 2026: 12 weeks in a row."
+  },
   {
    "asked": "2026-11-24",
    "market": "corn",
@@ -89,16 +99,6 @@
    "answered": "2026-10-20",
    "result": "yes",
    "answer": "Yes. Funds sold 19,450 Chicago wheat contracts in the week to Tue, Oct 20, 2026: 7 weeks in a row."
-  },
-  {
-   "asked": "2026-10-06",
-   "market": "wheat",
-   "kind": "run",
-   "question": "Will Chicago wheat's selling run reach 6 weeks?",
-   "fact": "Funds sold Chicago wheat in each of the 5 weeks to Tue, Oct 6, 2026, 43,734 contracts in all.",
-   "answered": "2026-10-13",
-   "result": "yes",
-   "answer": "Yes. Funds sold 3,725 Chicago wheat contracts in the week to Tue, Oct 13, 2026: 6 weeks in a row."
   }
  ]
 }

@@ -5312,6 +5312,17 @@
    "retire": "eqm5hsdsv9",
    "into": "ekbtchmwwn",
    "why": "folded into ekbtchmwwn by the bids repo (mergedFrom, rule phone)"
+  },
+  {
+   "on": "2026-12-11",
+   "split": "a00155",
+   "moved": [
+    "dir:40585"
+   ],
+   "to": [
+    "e9tjk3czve"
+   ],
+   "why": "some keys now match a bids-repo row"
   }
  ],
  "keys": {
@@ -7340,6 +7351,9 @@
   "basis:MI|JOHN MARION INC.|SALINE": "escrbx90n0",
   "basis:MI|JOHN MARION, INC.|SALINE": "escrbx90n0",
   "basis:MI|JORGENSEN FARM ELEVATOR|WILLIAMSTON": "e8cy9pe9fr",
+  "basis:MI|KEYSTONE COOPERATIVE|HAMILTON": "ez97qev8dg",
+  "basis:MI|KEYSTONE COOPERATIVE|HOLLAND": "e3f29bz5m2",
+  "basis:MI|KEYSTONE COOPERATIVE|WHITE CLOUD": "eq1vens4qm",
   "basis:MI|MICHIGAN AGRICULTURAL COMMODITIES|BLISSFIELD": "ep80bbh8pm",
   "basis:MI|MICHIGAN AGRICULTURAL COMMODITIES|BRECKENRIDGE": "e2xkvewns5",
   "basis:MI|MICHIGAN AGRICULTURAL COMMODITIES|BROWN CITY": "e06k8jdvy1",
@@ -9925,7 +9939,7 @@
   "dir:38020": "erste9p717",
   "dir:38021": "e3ms44pp3k",
   "dir:3974": "a00486",
-  "dir:40585": "a00155",
+  "dir:40585": "e9tjk3czve",
   "dir:40586": "e0vee92pqm",
   "dir:40591": "efaz6et1h4",
   "dir:40595": "etfjn568k3",
