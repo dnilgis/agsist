@@ -2575,11 +2575,12 @@ rect.wxs-cy.wxs-part{stroke:var(--wxs-y)}
 .hap-i:not(.hap-top) .hap-t{font-size:.882rem}
 .hap-none{min-height:45px}
 .hap-all .hap-t{font-weight:600;color:var(--gold)}
-/* the Funds this week ask (Nov 6): right of the COT row's title line, centred on it, a 44 px target placed over
-   the row's own room (absolute), so its arrival moves nothing; the title stops short of it */
-.hap-top{position:relative}
-.hap-asks .hap-t{padding-right:8.6rem}
-#hero-band .hap-ask{position:absolute;right:0;top:-8px;display:inline-flex;align-items:center;min-height:44px;padding:0 0 0 12px;font-size:.824rem;font-weight:700;line-height:1;color:var(--gold);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+/* the Funds this week ask (Nov 6): a 44 px target placed absolute, so its arrival moves nothing. Dec 11: it sits on the
+   heading line, right, over the block's top padding and the heading, never over the COT row's link (over the title
+   line it took taps meant for the row and, at 320, covered the countdown). The heading line is 44 px every day. */
+.hap{position:relative}
+.hap-h{display:flex;align-items:center;min-height:36px;margin:0}
+#hero-band .hap-ask{position:absolute;right:0;top:0;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 0 0 12px;font-size:.824rem;font-weight:700;line-height:1;color:var(--gold);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 #hero-band .hap-ask:hover{text-decoration-thickness:2px}
 #hero-band .hap-ask:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 @container hero (min-width:560px){
@@ -2594,7 +2595,9 @@ rect.wxs-cy.wxs-part{stroke:var(--wxs-y)}
   #hero-band .hb-grid--fut{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);max-width:none}
   #hero-band .hb-grid--fut .hap{grid-column:auto;padding:10px 0 4px 18px;border-left:1px solid var(--border-2)}
   #hero-band .hap-top .hap-a{padding:2px 0 4px}
-  #hero-band .hap-ask{top:-10px}
+  /* the block's top padding is 10 px here: the heading line is 34 px, so the target still ends where the list starts */
+  .hap-h{min-height:34px}
+  #hero-band .hap-ask{padding-top:10px}
   /* the column is about 500px wide: every teaser and "Out today" line the script writes fits one line here */
   .hap-x{-webkit-line-clamp:1;min-height:1.35em}
   #hero-band .hap-i:not(.hap-top) .hap-a{min-height:30px}
