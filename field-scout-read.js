@@ -144,9 +144,10 @@ window.__fsRead = function (FSX) {
     var sb=document.getElementById('fs-save'); if(sb) sb.addEventListener('click', saveCurrentField);
     renderRainLink(c);
     // on a phone the read scrolls into view once the field opens (the map edge stays above it); Dec 4, 2026:
-    // the answer now starts on the first screen, so also scroll when its foot is below the screen
+    // the answer now starts on the first screen, so also scroll when its foot is below the screen. Dec 11, 2026: the
+    // scroll is rounded up to a whole pixel (scrollIntoView rounded a foot at 1231.25 down and left it 0.25 px under the screen)
     if(window.matchMedia && matchMedia('(max-width:820px)').matches){
-      setTimeout(function(){ var w=document.getElementById('fs-insight-wrap'); var r=w&&w.getBoundingClientRect(); if(r && (r.top>window.innerHeight-160 || r.bottom>window.innerHeight)){ try{ w.scrollIntoView({ block:'end', behavior:'smooth' }); }catch(e){ w.scrollIntoView(false); } } }, 450);
+      setTimeout(function(){ var w=document.getElementById('fs-insight-wrap'); var r=w&&w.getBoundingClientRect(); if(r && (r.top>window.innerHeight-160 || r.bottom>window.innerHeight)){ var y=Math.ceil((window.pageYOffset||0)+r.bottom-window.innerHeight); try{ window.scrollTo({ top:y, behavior:'smooth' }); }catch(e){ window.scrollTo(0, y); } } }, 450);
     }
     var shb=document.getElementById('fs-share'); if(shb) shb.addEventListener('click', sharePicture);
     var txb=document.getElementById('fs-text'); if(txb) txb.addEventListener('click', textField);

@@ -1,0 +1,1 @@
+Home: on a phone the Email me Fridays link sits on the heading line, clear of the COT row; Field Scout: the answer's foot scrolls fully onto the screen (home.css?v=56, field-scout.js?v=52, field-scout-read.js?v=39)
