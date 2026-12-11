@@ -573,7 +573,9 @@
   var noteT = 0;
   function note(s) { var n = $('by-status'); n.textContent = s; clearTimeout(noteT); noteT = setTimeout(function () { n.textContent = ''; }, 5000); }
 
-  function pxPerFt() { var w = mapEl.getBoundingClientRect().width || 600; return w / view.w; }
+  /* the drawn scale: the viewBox fits inside the box (meet), so the tighter of width and height sets it; a box a
+     fraction of a pixel short of 200:140 drew labels at 10.97 px on a 320 px phone */
+  function pxPerFt() { var b = mapEl.getBoundingClientRect(), w = b.width || 600, h = b.height || w * view.h / view.w; return Math.min(w / view.w, h / view.h); }
   /* the sitewide chart label size (components/styles.css --chart-fs), 11 px when it is not there */
   function chartFs() { var v = 0; try { v = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue('--chart-fs')); } catch (e) {} return v >= 11 ? v : 11; }
   function drawMap() {
