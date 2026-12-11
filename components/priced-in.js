@@ -124,7 +124,14 @@
     else body=lr.in_line_count+' of '+lr.metric_count+' graded figures landed in line. Biggest miss, '+esc(b.metric)+': '
       +num(b.actual,b.unit)+' vs '+num(b.expected,b.unit)+' expected ('+(b.gap_pct!=null?((b.gap_pct>0?'+':'')+b.gap_pct+'%, '):'')+(b.surprise||'no trade estimate')+').';
     var re=(b.reaction&&b.reaction_from==='settles'&&!lr.all_in_line)?(' '+esc(b.reaction)):'';
-    return '<div class="wp-last"><b>Last report, the '+esc(lr.report)+' ('+md+'):</b> '+body+re
+    /* a WASDE printed since with no trade survey (Dec 10, 2026) is the last report. Port: last_line() */
+    var ns=lr.no_survey_print||{},pre='',head='Last report, the';
+    if(ns.date&&ns.report&&String(ns.date)>lr.date){
+      var q=String(ns.date).split('-');
+      pre='<b>Last report, the '+esc(ns.report)+' ('+MON3[+q[1]-1]+' '+(+q[2])+'):</b> no trade survey, so nothing was graded. ';
+      head='Before it, the';
+    }
+    return '<div class="wp-last">'+pre+'<b>'+head+' '+esc(lr.report)+' ('+md+'):</b> '+body+re
       +' <a href="#track-record">Every figure</a></div>';
   }
   function resultBanner(lr){
