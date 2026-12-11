@@ -65,18 +65,18 @@
    ],
    "question": "How are tariffs hitting farmers' sales?",
    "status": "live",
-   "review_by": "2026-12-10",
+   "review_by": "2027-01-12",
    "text": [
-    "USDA's November 10 WASDE projects 2026/27 U.S. soybean exports at 1.720 billion bushels, up from 1.515 billion in 2025/26 but still below the 1.892 billion of 2024/25; that is 25 million more than the October forecast.",
-    "Corn exports are projected at 3.275 billion bushels, 25 million less than in October and below the 3.429 billion of 2025/26.",
-    "USDA puts the 2026/27 season-average farm price at $12.10 for soybeans and $4.60 for corn.",
+    "USDA's December 10 WASDE projects 2026/27 U.S. soybean exports at 1.740 billion bushels, up from 1.515 billion in 2025/26 but still below the 1.892 billion of 2024/25; that is 20 million more than the November forecast, on stronger first-quarter shipments.",
+    "Corn exports are projected at 3.175 billion bushels, 100 million less than in November on slow sales and shipments, below the 3.429 billion of 2025/26.",
+    "USDA puts the 2026/27 season-average farm price at $12.10 for soybeans and $4.60 for corn, both unchanged from November.",
     "The tariff rates in force and USDA's weekly count of soybeans sold to China are in the sections below; I have not seen a USDA figure for what tariffs cost a farm, so this page does not print one."
    ],
    "sources": [
     {
-     "name": "USDA WASDE-677, Nov 10, 2026",
-     "url": "https://www.usda.gov/oce/commodity/wasde/wasde1126.pdf",
-     "read": "2026-11-13"
+     "name": "USDA WASDE-678, Dec 10, 2026",
+     "url": "https://www.usda.gov/oce/commodity/wasde/wasde1226.pdf",
+     "read": "2026-12-11"
     }
    ]
   },
@@ -139,22 +139,22 @@
    ],
    "question": "Where do cattle markets stand?",
    "status": "live",
-   "review_by": "2026-12-10",
+   "review_by": "2027-01-12",
    "text": [
     "Today's futures prices are at the top of this page; behind them is a small herd.",
     "NASS counted 94.2 million cattle and calves on U.S. farms on July 1, 2026, with 28.5 million beef cows, down 1% from a year earlier, and a 2026 calf crop of 32.5 million head, down 2%.",
-    "USDA's November 10 WASDE lowered its cattle price forecast for 2026, on a readily available supply of market-ready cattle this fall, and puts the 2026 average 5-area fed steer price at $236.31 per cwt (October forecast: $237.56), against $224.37 in 2025; that is a forecast."
+    "USDA's December 10 WASDE left its 2026 cattle price forecast unchanged, with the 5-area fed steer price averaging $236.31 per cwt against $224.37 in 2025, and lowered 2027 to $235 (November forecast: $238) on reduced packer demand and lower expected cash prices; those are forecasts."
    ],
    "sources": [
     {
      "name": "NASS Cattle report release, Jul 24, 2026",
      "url": "https://www.nass.usda.gov/Newsroom/2026/07-24-2026.php",
-     "read": "2026-10-18"
+     "read": "2026-12-11"
     },
     {
-     "name": "USDA WASDE-677, Nov 10, 2026",
-     "url": "https://www.usda.gov/oce/commodity/wasde/wasde1126.pdf",
-     "read": "2026-11-13"
+     "name": "USDA WASDE-678, Dec 10, 2026",
+     "url": "https://www.usda.gov/oce/commodity/wasde/wasde1226.pdf",
+     "read": "2026-12-11"
     }
    ]
   },
@@ -166,17 +166,17 @@
    ],
    "question": "Is there a beef shortage?",
    "status": "live",
-   "review_by": "2026-12-10",
+   "review_by": "2027-01-12",
    "text": [
     "There is less U.S. beef, and imports are filling part of the gap.",
-    "USDA's November 10 WASDE forecasts 2026 U.S. beef production at 24.83 billion pounds, down 4.8% from 26.07 billion in 2025, and cut it from October on a slower pace of fed cattle marketings and lighter dressed weights.",
+    "USDA's December 10 WASDE forecasts 2026 U.S. beef production at 24.90 billion pounds, down 4.5% from 26.07 billion in 2025, and raised it from November on a faster pace of fed cattle marketings and higher cow slaughter in the fourth quarter.",
     "Beef imports are forecast at 6.44 billion pounds, up 19.5% from 5.39 billion, and beef use per person at 59.1 pounds, against 59.2 in 2025."
    ],
    "sources": [
     {
-     "name": "USDA WASDE-677, Nov 10, 2026 (U.S. meats supply and use)",
-     "url": "https://www.usda.gov/oce/commodity/wasde/wasde1126.pdf",
-     "read": "2026-11-13"
+     "name": "USDA WASDE-678, Dec 10, 2026 (U.S. meats supply and use)",
+     "url": "https://www.usda.gov/oce/commodity/wasde/wasde1226.pdf",
+     "read": "2026-12-11"
     }
    ]
   },
