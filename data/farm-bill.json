@@ -35,7 +35,7 @@
   },
   {
    "k": "Next step",
-   "v": "<b>None scheduled</b> for S.&nbsp;5526. Being on the calendar does not schedule a vote. H.R.&nbsp;11270 has a House rule (Dec 9)."
+   "v": "<b>None scheduled</b> for S.&nbsp;5526. Being on the calendar does not schedule a vote. Rules reported a rule for H.R.&nbsp;11270 Dec 9."
   },
   {
    "k": "Not in either bill",
@@ -129,9 +129,9 @@
   },
   {
    "stage": "Conference",
-   "desc": "Deal text out Dec 6 (Agri-Pulse). <b>H.R.&nbsp;11270</b> got a House rule Dec 9; not passed",
+   "desc": "Rules reported a rule for <b>H.R.&nbsp;11270</b> Dec 9; not passed",
    "mk": "now",
-   "label": "deal text"
+   "label": "pending"
   },
   {
    "stage": "Enactment",
@@ -151,7 +151,7 @@
    "date": "Dec 11",
    "iso": "2026-12-11",
    "what": "Stopgap funding ends",
-   "means": "Funding runs out. A House-passed stopgap extends the farm bill to Sep 30, 2027 if it becomes law."
+   "means": "Funding runs out. The House stopgap text extends the farm bill through at least Sep 30, 2027 if enacted."
   },
   {
    "date": "Jan 1, 2027",
@@ -531,7 +531,7 @@
   "_note": "Primary-source checks, read Dec 11, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next scheduled step: none found; never invent a date.",
   "checked": "2026-12-11",
   "checked_display": "Dec 11, 2026",
-  "next_step": "none found for S. 5526 or H.R. 7567 in GPO bill status records (updated Dec 2, 2026) as of Dec 11, 2026; H.R. 11270 (introduced Dec 9) has a rule, H. Res. 1693, reported Dec 9 with no floor vote in the GPO record updated Dec 11",
+  "next_step": "none found for S. 5526 or H.R. 7567 in GPO bill status records (updated Dec 2, 2026) as of Dec 11, 2026; H.R. 11270 (introduced Dec 9) has a rule, H. Res. 1693, reported by the Rules Committee Dec 9 (House Calendar No. 103); the GPO record updated Dec 11 shows no adoption and no floor vote",
   "bills": [
    {
     "id": "S.5526",
@@ -563,9 +563,9 @@
    "read": "2026-12-08",
    "pending": {
     "bill": "H.R. 1520, Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027",
-    "house": "2026-12-09, agreed 344-74 (Roll no. 343) under H. Res. 1689",
+    "house": "2026-12-09: House agreed 344-74 (Roll no. 343, two-thirds under suspension) to H. Res. 1689, concurring in the Senate amendment to H.R. 1520 with a House amendment; not a vote on H.R. 1520 itself",
     "funds_to": "2027-03-19",
-    "farm_bill": "Division E sec. 102 extends 2018 farm bill authorities to Sep 30, 2027; permanent law suspended for 2027 crops and for milk through Dec 31, 2027",
+    "farm_bill": "House amendment Division E sec. 102 extends 2018 farm bill authorities until the latest of Sep 30, 2027 or the date already in law; permanent law suspended for 2027 crops and for milk through Dec 31, 2027 (House text; a Senate amendment may differ)",
     "senate": "cloture motion filed Dec 9 on concurring with amendment SA 7051; not passed in the GPO record updated 2026-12-10T17:51Z",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
     "read": "2026-12-11"
@@ -594,14 +594,14 @@
    {
     "outlet": "Agri-Pulse",
     "date": "2026-12-09",
-    "what": "Senate procedural vote on the year-end vehicle failed 45-50; House passed the CR 344-74"
+    "what": "Senate procedural vote on the year-end vehicle failed 45-50; House agreed 344-74 on H. Res. 1689 (the CR)"
    }
   ],
   "new_bill": {
    "id": "H.R.11270",
    "name": "Farm, Food, and National Security Act of 2026",
    "introduced": "2026-12-09",
-   "action": "Rules Committee reported H. Res. 1693 (H. Rept. 119-928): one hour of debate, closed to amendments, motion to recommit allowed",
+   "action": "Rules Committee reported H. Res. 1693 Dec 9 (House Calendar No. 103; no adoption in the GPO record) (H. Rept. 119-928): one hour of debate, closed to amendments, motion to recommit allowed",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
    "also_checked": [
     "GPO bill status XML, updated 2026-12-11T00:11Z"
