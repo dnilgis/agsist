@@ -3309,13 +3309,16 @@
     "yield-panel"
    ],
    "touched_by": [
+    "Build Analyst Scorecard",
     "conditions",
     "COT Release Watch",
     "Fetch Crop Progress",
     "bake crop tour",
+    "Generate Daily Briefing",
     "Dairy prices",
     "Freshness \u2014 seed static prices, dateModified, sitemap lastmod",
     "Fetch Prices",
+    "Rebuild Call Scorecard",
     "Release watch",
     "Report day live: graded result within a minute",
     "storage",
