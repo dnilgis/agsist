@@ -73,10 +73,80 @@ jobs:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           mode: ${{ vars.ENGINE_MODE }}
 
+      - name: Is this run the release poller?
+        id: plan
+        run: python3 scripts/release_poll.py plan | tee -a "$GITHUB_OUTPUT"
+
+      - name: Quick look
+        id: look
+        if: steps.plan.outputs.poller != '1'
+        timeout-minutes: 5
+        run: python scripts/release_poll.py cot --cot-file data/cot.json --once >> "$GITHUB_OUTPUT"
+
+      - name: Set up now?
+        id: need
+        if: steps.plan.outputs.poller == '1' || steps.look.outputs.moved == 'true' || steps.look.outputs.send_only == '1' || inputs.force == true
+        run: echo "go=1" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.go == '1'
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/workflows/cot-release-watch.yml
+
+      - name: Install dependencies
+        if: steps.need.outputs.go == '1'
+        run: pip install --quiet yfinance==1.7.0 pandas==3.0.6
+
+      - name: Prove the readers
+        if: steps.need.outputs.go == '1'
+        run: |
+          python scripts/cot_calendar.py
+          python scripts/cot_deep.py --selftest
+
+      - name: Deep history from raw
+        id: rawpull
+        continue-on-error: true
+        if: steps.need.outputs.go == '1'
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: bash scripts/pull_raw.sh data/cot-deep.json
+
+      - name: Prove the statistics
+        id: selftest
+        continue-on-error: true
+        if: steps.need.outputs.go == '1'
+        run: python scripts/cot_analysis.py --selftest
+
+      - name: Test the Funds this week sender and its loop
+        id: cot_mail_test
+        if: steps.need.outputs.go == '1'
+        continue-on-error: true
+        run: |
+          python scripts/send_cot_weekly.py --selftest
+          python3 scripts/test_send_loops.py
+
+      - name: Keep the history as it was
+        if: steps.need.outputs.go == '1'
+        run: cp data/cot-history.json "$RUNNER_TEMP/cot-history.prev.json"
+
+      - name: Wait for the release
+        id: wait
+        if: steps.plan.outputs.poller == '1'
+        timeout-minutes: 90
+        run: python scripts/release_poll.py cot --cot-file data/cot.json >> "$GITHUB_OUTPUT"
+
       - name: Has the report moved?
         id: probe
-        timeout-minutes: 65
-        run: python scripts/release_poll.py cot --cot-file data/cot.json >> "$GITHUB_OUTPUT"
+        env:
+          MOVED: ${{ steps.wait.outputs.moved || steps.look.outputs.moved }}
+          LATEST: ${{ steps.wait.outputs.latest || steps.look.outputs.latest }}
+          REASON: ${{ steps.wait.outputs.reason || steps.look.outputs.reason }}
+          SEND_ONLY: ${{ steps.wait.outputs.send_only || steps.look.outputs.send_only }}
+          SEEN: ${{ steps.wait.outputs.probe_seen_at || steps.look.outputs.probe_seen_at }}
+        run: |
+          { echo "moved=$MOVED"; echo "latest=$LATEST"; echo "reason=$REASON"; echo "send_only=$SEND_ONLY"; echo "probe_seen_at=$SEEN"; } | tee -a "$GITHUB_OUTPUT"
 
       - name: Nothing new
         if: steps.probe.outputs.moved != 'true' && inputs.force != true
@@ -85,26 +155,16 @@ jobs:
           if [ "${{ steps.probe.outputs.send_only }}" = "1" ]; then echo "This week's report is already in: only the email step runs (its flag stops a repeat)."; fi
           echo "This is the expected outcome for all but one run a week."
 
-      - uses: actions/setup-python@v5
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: pip install --quiet yfinance==1.7.0 pandas==3.0.6
-
-      - name: Prove the readers
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: |
-          python scripts/cot_calendar.py
-          python scripts/cot_deep.py --selftest
-
       - name: Fetch the new report
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: python scripts/fetch_cot.py
+        timeout-minutes: 20
+        env:
+          LATEST: ${{ steps.probe.outputs.latest }}
+        run: |
+          if [ -n "$LATEST" ]; then python scripts/fetch_cot.py --want "$LATEST" --wait-s 900 --every 5
+          else python scripts/fetch_cot.py; fi
       - name: Instant Funds alert, push
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
+        if: (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') && steps.rawpull.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 3
         env:
@@ -118,47 +178,19 @@ jobs:
 
       - name: Attach prices
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: python scripts/enrich_cot_prices.py
-
-      - name: Deep history from raw
-        id: rawpull
-        continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1'
-        env:
-          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: bash scripts/pull_raw.sh data/cot-deep.json
+        run: python scripts/enrich_cot_prices.py --fast "$RUNNER_TEMP/cot-history.prev.json"
 
       - name: Append the week to the deep history
         id: deep
         continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
+        if: (steps.probe.outputs.moved == 'true' || inputs.force == true) && steps.rawpull.outcome == 'success'
         run: python scripts/cot_deep.py --append
-
-      - name: Save the deep history to raw
-        if: (steps.probe.outputs.moved == 'true' || inputs.force == true) && steps.deep.outcome == 'success'
-        env:
-          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-          RAW_SOFT: '1'
-        run: bash scripts/push_raw.sh "cot deep history" data/cot-deep.json
-
-      - name: Prove the statistics
-        id: selftest
-        continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: python scripts/cot_analysis.py --selftest
 
       - name: Run the analysis
         id: analysis
         continue-on-error: true
         if: (steps.probe.outputs.moved == 'true' || inputs.force == true) && steps.selftest.outcome == 'success'
         run: python scripts/cot_analysis.py
-
-      - name: Options positions
-        continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: |
-          python scripts/cot_options.py --selftest
-          python scripts/cot_options.py
 
       - name: Re-bake the head tags and crawler summary
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
@@ -183,60 +215,64 @@ jobs:
           PY
           trap - ERR
 
-      - name: Refresh the report card's positioning line
-        id: wpi
-        continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
-        run: |
-          python scripts/report_bands.py --selftest
-          python scripts/build_whats_priced_in.py
-          python - <<'PY'
-          import sys
-          sys.path.insert(0, "scripts")
-          import prerender_wpi_scorecard as p
-          orig, new, fname = p.bake_wpi()
-          if new != orig:
-              open(fname, "w", encoding="utf-8").write(new)
-              print("Baked", fname)
-          else:
-              print(fname, "already in sync")
-          PY
-
       - name: Commit
         id: commit
         if: steps.probe.outputs.moved == 'true' || inputs.force == true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
         run: |
           git config user.name  "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          for f in data/cot.json data/cot-history.json data/cot-analysis.json data/cot-options.json data/cot-questions.json data/whats-priced-in.json; do
+          for f in data/cot.json data/cot-history.json data/cot-analysis.json data/cot-questions.json; do
             mkdir -p "/tmp/keep/$(dirname "$f")"; cp "$f" "/tmp/keep/$f" 2>/dev/null || true
           done
           for i in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard origin/main
-            for f in data/cot.json data/cot-history.json data/cot-analysis.json data/cot-options.json data/cot-questions.json data/whats-priced-in.json; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            for f in data/cot.json data/cot-history.json data/cot-analysis.json data/cot-questions.json; do
               [ -f "/tmp/keep/$f" ] && cp "/tmp/keep/$f" "$f"
             done
             if ! python scripts/bake_seo.py --page cot.html >/dev/null || ! python -c "import sys; sys.path.insert(0, 'scripts'); import prerender_wpi_scorecard as p; o, n, f = p.bake_cot(); n != o and open(f, 'w', encoding='utf-8').write(n)"; then
               git checkout -- cot.html; echo "::warning::re-baking cot.html on the new main failed; cot.html left as it is on main"
             fi
-            if ! python -c "import sys; sys.path.insert(0, 'scripts'); import prerender_wpi_scorecard as p; o, n, f = p.bake_wpi(); n != o and open(f, 'w', encoding='utf-8').write(n)"; then
-              git checkout -- usda-calendar.html; echo "::warning::re-baking usda-calendar.html on the new main failed; left as it is on main"
-            fi
             git add data/cot.json data/cot-history.json cot.html
-            git add data/whats-priced-in.json usda-calendar.html 2>/dev/null || true
             git add data/cot-analysis.json 2>/dev/null || true
-            git add data/cot-options.json 2>/dev/null || true
             git add data/cot-questions.json 2>/dev/null || true
             if git diff --staged --quiet; then
-              echo "Probe said the report moved but nothing changed on disk — investigate."
+              echo "Probe said the report moved but nothing changed on disk: investigate."
               exit 0
             fi
-            git commit -m "chore: COT ${{ steps.probe.outputs.latest }} released [skip ci]"
-            if git push; then echo "published (attempt $i)"; exit 0; fi
+            git commit -q -m "chore: COT ${{ steps.probe.outputs.latest }} released [skip ci]"
+            if git push -q; then
+              echo "committed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_OUTPUT"
+              echo "published (attempt $i)"
+              bash .github/pages-kick.sh
+              exit 0
+            fi
             sleep $((RANDOM % 4 + 3))
           done
           echo "ERROR: could not push after 5 attempts"; exit 1
+      - name: Email Funds this week
+        id: email
+        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') && steps.cot_mail_test.outcome == 'success' && steps.rawpull.outcome == 'success' }}
+        env:
+          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
+          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
+          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
+          FROM_NAME:    ${{ secrets.FROM_NAME }}
+          REPLY_TO:     ${{ secrets.REPLY_TO }}
+          LIST_URL:     ${{ secrets.LIST_URL }}
+          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SEND:         ${{ ((github.event_name != 'workflow_dispatch' && vars.FUNDS_WEEKLY_LIVE == '1') || (github.event_name == 'workflow_dispatch' && inputs.send_email == true)) && '1' || '' }}
+        run: |
+          python scripts/send_cot_weekly.py
+          echo "email_done_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_OUTPUT"
+
       - name: Instant Funds alert, email
         if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true || steps.probe.outputs.send_only == '1') && steps.rawpull.outcome == 'success' }}
         continue-on-error: true
@@ -264,6 +300,82 @@ jobs:
           fi
           python scripts/send_flash.py cot --email-only
 
+      - name: Options positions
+        id: options
+        continue-on-error: true
+        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true) }}
+        run: |
+          python scripts/cot_options.py --selftest
+          python scripts/cot_options.py
+
+      - name: Refresh the report card's positioning line
+        id: wpi
+        continue-on-error: true
+        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true) }}
+        run: |
+          python scripts/report_bands.py --selftest
+          python scripts/build_whats_priced_in.py
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          import prerender_wpi_scorecard as p
+          orig, new, fname = p.bake_wpi()
+          if new != orig:
+              open(fname, "w", encoding="utf-8").write(new)
+              print("Baked", fname)
+          else:
+              print(fname, "already in sync")
+          PY
+
+      - name: Commit the options and the report card
+        id: commit_rest
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
+        run: |
+          for f in data/cot-options.json data/whats-priced-in.json; do
+            mkdir -p "/tmp/keep2/$(dirname "$f")"; cp "$f" "/tmp/keep2/$f" 2>/dev/null || true
+          done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            for f in data/cot-options.json data/whats-priced-in.json; do
+              [ -f "/tmp/keep2/$f" ] && cp "/tmp/keep2/$f" "$f"
+            done
+            if ! python -c "import sys; sys.path.insert(0, 'scripts'); import prerender_wpi_scorecard as p; o, n, f = p.bake_wpi(); n != o and open(f, 'w', encoding='utf-8').write(n)"; then
+              git checkout -- usda-calendar.html; echo "::warning::re-baking usda-calendar.html on the new main failed; left as it is on main"
+            fi
+            git add data/cot-options.json 2>/dev/null || true
+            git add data/whats-priced-in.json usda-calendar.html 2>/dev/null || true
+            if git diff --staged --quiet; then echo "options and report card unchanged"; exit 0; fi
+            git commit -q -m "chore: COT ${{ steps.probe.outputs.latest }} options and report card [skip ci]"
+            if git push -q; then
+              echo "published (attempt $i)"
+              bash .github/pages-kick.sh
+              exit 0
+            fi
+            sleep $((RANDOM % 4 + 3))
+          done
+          echo "::warning::could not push the options and the report card after 5 attempts; cot.yml's evening run carries them"
+
+      - name: Save the deep history to raw
+        if: ${{ !cancelled() && ((steps.probe.outputs.moved == 'true' || inputs.force == true) && steps.deep.outcome == 'success') }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_SOFT: '1'
+        run: bash scripts/push_raw.sh "cot deep history" data/cot-deep.json
+
+      - name: Release timing
+        if: ${{ always() && steps.probe.outputs.moved == 'true' }}
+        env:
+          PROBE_SEEN_AT: ${{ steps.probe.outputs.probe_seen_at }}
+          COMMITTED_AT: ${{ steps.commit.outputs.committed_at }}
+          EMAIL_DONE_AT: ${{ steps.email.outputs.email_done_at }}
+        run: |
+          python3 scripts/release_poll.py timing "probe_seen_at=$PROBE_SEEN_AT" "committed_at=$COMMITTED_AT" "email_done_at=$EMAIL_DONE_AT" | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Bake result
         if: steps.bake.outcome == 'failure'
         run: |
@@ -290,27 +402,3 @@ jobs:
       - name: cot.html matches data/cot.json
         if: ${{ !cancelled() && steps.commit.outcome == 'success' }}
         run: python scripts/check_cot_baked.py
-
-      - name: Test the Funds this week sender and its loop
-        id: cot_mail_test
-        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') }}
-        run: |
-          python scripts/send_cot_weekly.py --selftest
-          python3 scripts/test_send_loops.py
-
-      - name: Email Funds this week
-        if: ${{ !cancelled() && (steps.commit.outcome == 'success' || steps.probe.outputs.send_only == '1') && steps.cot_mail_test.outcome == 'success' && steps.rawpull.outcome == 'success' }}
-        env:
-          SMTP_HOST:    ${{ secrets.SMTP_HOST }}
-          SMTP_PORT:    ${{ secrets.SMTP_PORT }}
-          SMTP_USER:    ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
-          SMTP_PASS:    ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
-          FROM_ADDR:    ${{ secrets.FROM_ADDR }}
-          FROM_NAME:    ${{ secrets.FROM_NAME }}
-          REPLY_TO:     ${{ secrets.REPLY_TO }}
-          LIST_URL:     ${{ secrets.LIST_URL }}
-          LIST_TOKEN:   ${{ secrets.LIST_TOKEN }}
-          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
-          SEND:         ${{ ((github.event_name != 'workflow_dispatch' && vars.FUNDS_WEEKLY_LIVE == '1') || (github.event_name == 'workflow_dispatch' && inputs.send_email == true)) && '1' || '' }}
-        run: python scripts/send_cot_weekly.py
