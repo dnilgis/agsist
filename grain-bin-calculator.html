@@ -104,10 +104,13 @@
     .read-note { margin-top: 16px; padding: 12px; background: var(--bg); border-radius:var(--r-md); border-left: 3px solid var(--green); font-size:1rem; color: var(--text-dim); }
     .read-note strong { color: var(--text); }
     .ref-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size:0.78rem; }
-    .ref-table th { background: var(--bg); padding: 7px 8px; text-align: center; color: var(--text-dim); font-size:0.755rem; font-weight: 700; text-transform:none; letter-spacing:0; border: 1px solid var(--border); }
-    .ref-table td { padding: 7px 8px; text-align: center; border: 1px solid var(--border); }
+    .ref-table th { background: var(--bg); padding: 7px 8px; color: var(--text-dim); font-size:0.755rem; font-weight: 700; text-transform:none; letter-spacing:0; border: 1px solid var(--border); }
+    .ref-table td { padding: 7px 8px; border: 1px solid var(--border); }
     .ref-table tr:hover td { background: var(--surface2); }
     .ref-table .hl { color: var(--gold); font-weight: 700; }
+    /* numbers line up on the right; the first column (the bin) and text columns stay left (Dec 11, 2026) */
+    .ref-table :is(th, td):not(:first-child) { text-align: right; }
+    .ref-table :is(th, td):first-child, .ref-table.rt-text2 :is(th, td):nth-child(2) { text-align: left; }
     /* v2: volume details collapse toggle */
     .vol-toggle { font-family: 'JetBrains Mono', monospace; font-size:0.755rem; color: var(--text-dim); cursor: pointer; background: none; border: none; padding: 2px 0; margin-bottom: 4px; text-decoration: underline dotted; }
     .vol-detail { overflow: hidden; max-height: 0; transition: max-height 0.2s ease; }
@@ -214,7 +217,7 @@
     <nav class="breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools">All tools</a> &rsaquo; Grain bin calculator</nav>
     <div class="calc-title"><h1>Grain bin calculator</h1></div>
     <p class="gb-byline">Updated <time datetime="2026-12-10">Dec 10, 2026</time></p>
-    <p class="gb-intro" style="font-size:.95rem;color:var(--text-dim);line-height:1.5;margin:.2rem 0 .8rem">A 30 by 24 ft round bin holds about 13,600 bushels of grain, level full.</p>
+    <p class="gb-intro" style="font-size:.95rem;color:var(--text-dim);line-height:1.5;margin:.2rem 0 .8rem">A 30 by 24 ft round bin holds about 13,600 bushels of grain, level full; peaked, about 14,960.</p>
     <script src="/components/grain-bin.js?v=4"></script>
     <script src="/components/grain-shrink.js?v=4"></script>
     <div class="grid-2">
@@ -382,20 +385,20 @@
               <path id="svg-surface" d="" fill="none" stroke="#daa520" stroke-width="2" opacity="0.8" clip-path="url(#bin-clip)"/>
               <path id="svg-above" d="" fill="url(#grain-tex)" opacity="0.85"/>
               <path id="svg-above-line" d="" fill="none" stroke="#daa520" stroke-width="2" opacity="0.8"/>
-              <g id="dim-d-g" font-family="'JetBrains Mono',monospace" font-size="10" fill="#8a8a82">
+              <g id="dim-d-g" font-family="'JetBrains Mono',monospace" font-size="13" fill="#8a8a82">
                 <line x1="55" y1="258" x2="225" y2="258" stroke="#6a6a62" stroke-width="1"/>
                 <line x1="55" y1="254" x2="55" y2="262" stroke="#6a6a62" stroke-width="1"/>
                 <line x1="225" y1="254" x2="225" y2="262" stroke="#6a6a62" stroke-width="1"/>
                 <text id="dim-d" x="140" y="272" text-anchor="middle">30 ft &#8960;</text>
               </g>
-              <g font-family="'JetBrains Mono',monospace" font-size="10" fill="#8a8a82">
+              <g font-family="'JetBrains Mono',monospace" font-size="13" fill="#8a8a82">
                 <line x1="240" y1="65" x2="240" y2="245" stroke="#6a6a62" stroke-width="1"/>
                 <line x1="236" y1="65" x2="244" y2="65" stroke="#6a6a62" stroke-width="1"/>
                 <line x1="236" y1="245" x2="244" y2="245" stroke="#6a6a62" stroke-width="1"/>
                 <text id="dim-h" x="258" y="160" text-anchor="middle" transform="rotate(90,258,160)">24 ft</text>
               </g>
               <text id="cap-num" x="140" y="200" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="700" fill="#fff" opacity="0.9">-</text>
-              <text id="cap-unit" x="140" y="216" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" font-weight="700" fill="#daa520" opacity="0.7">BUSHELS</text>
+              <text id="cap-unit" x="140" y="216" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="13" font-weight="700" fill="#daa520" opacity="0.7">BUSHELS</text>
             </svg>
           </div>
 
@@ -447,10 +450,10 @@
 
           <div class="section-label">Bushels and weight</div>
           <div class="result-row"><span class="result-label">Bin bushels (volume)</span><span class="result-value highlight" id="rTotBu" style="font-size:1.2rem">-</span></div>
-          <div class="field-hint" id="basis-note"></div>
+          <div class="field-hint" id="basis-note">Dealer charts read about 5 to 6.5% higher: they count a 28&deg; peak and 6% pack. <a href="#dealer-check">Why</a></div>
           <div class="result-row" id="room-eave-row"><span class="result-label" id="rRoomEaveLabel">Room left to the eave (level)</span><span class="result-value" id="rRoomEave">-</span></div>
           <div class="result-row" id="room-peak-row"><span class="result-label">Room left to a full peak</span><span class="result-value" id="rRoomPeak">-</span></div>
-          <div class="field-hint" id="room-note"></div>
+          <div class="field-hint" id="room-note">A full peak is the bin filled to the eave and peaked at 25&deg;: 14,957 bu. Leave room under the roof for the spreader and air.</div>
           <div class="result-row"><span class="result-label" id="rMktLabel">Market bushels (56 lb)</span><span class="result-value" id="rMktBu">-</span></div>
           <div class="result-row"><span class="result-label">Weight</span><span class="result-value" id="rWeight">-</span></div>
 
@@ -504,7 +507,7 @@
       <div class="gb-ask" aria-live="off" aria-atomic="false"><div data-stack data-signup-ask="Email me my top local bid and the markets, every morning" data-source="page:grain-bin-calculator"></div></div>
     </section>
     <script src="/components/share-kit.js?v=1"></script>
-    <script src="/components/bin-yard.js?v=3"></script>
+    <script src="/components/bin-yard.js?v=4"></script>
   <style>@media print{.ag-sponsor-ribbon{display:none!important}}</style><aside class="ag-sponsor-ribbon" id="ag-sponsor" data-slot="grain-bin-calculator"></aside><!-- /grid-2 -->
 
     <div class="content-section">
@@ -543,7 +546,7 @@
       <details class="gb-check" id="dealer-check">
         <summary>Check three real bins against the dealer charts</summary>
         <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Three real bins against the dealer charts (scrolls sideways)">
-          <table class="ref-table">
+          <table class="ref-table rt-text2">
             <thead><tr><th>Bin</th><th>Eave</th><th>Dealer chart</th><th>Dealer setting</th><th>Plain setting</th></tr></thead>
             <tbody>
 <tr><td>GSI 30 ft, 9 rings</td><td>24 ft 2 in, 12 in floor</td><td>15,337</td><td class="hl">15,550 (+1.4%)</td><td>14,484 (&minus;5.6%)</td></tr>
@@ -1033,7 +1036,7 @@
 
     var tY=fillR>0.25?(grainY+BB)/2:BB-20;
     $('cap-num').setAttribute('y',tY);
-    $('cap-unit').setAttribute('y',tY+17);
+    $('cap-unit').setAttribute('y',tY+18);
     $('cap-num').textContent=isFinite(bu)?fN(bu):NA;   // same figure as the headline, 0 included
     var shown=fillR>0.12||(sh==='hopper'&&bu>0);
     // White reads on grain; off the grain (low fill, or only the hopper full) use the label gray

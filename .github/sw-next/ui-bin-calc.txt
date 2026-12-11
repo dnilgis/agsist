@@ -1,0 +1,1 @@
+Grain bin calculator: the results hold still as they fill, the chart labels read 11 px or more, the size chart lines its numbers up on the right (bin-yard.js?v=4)

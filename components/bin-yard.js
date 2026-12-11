@@ -336,7 +336,9 @@
       /* small things (markers, a bin narrower than its label) carry the label under them */
       var under = !c || (!o.crew && it.t !== 'flat' && it.d * px * 0.95 < Math.max(3.2 * (o.fs || 12), names[i].length * (o.fs || 12) * 0.6));
       var y0 = under ? e.h / 2 + fs * 1.05 : -(lab.length - 1) * fs * 0.6 + fs * 0.35;
-      lab.forEach(function (l, k) { g += '<text class="by-t ' + l[1] + '" y="' + f1(y0 + k * fs * 1.2) + '" font-size="' + (fs * (k === 0 && c ? 1.05 : 0.95)).toFixed(2) + '">' + esc(l[0]) + '</text>'; });
+      /* o.minPx: no label drawn smaller than this on screen (the map passes the --chart-fs token, 11 px) */
+      lab.forEach(function (l, k) { var lf = fs * (k === 0 && c ? 1.05 : 0.95); if (o.minPx) lf = Math.max(lf, Math.ceil(o.minPx / px * 100) / 100);
+        g += '<text class="by-t ' + l[1] + '" y="' + f1(y0 + k * fs * 1.2) + '" font-size="' + lf.toFixed(2) + '">' + esc(l[0]) + '</text>'; });
       s += g + '</g>';
     });
     return s;
@@ -572,10 +574,12 @@
   function note(s) { var n = $('by-status'); n.textContent = s; clearTimeout(noteT); noteT = setTimeout(function () { n.textContent = ''; }, 5000); }
 
   function pxPerFt() { var w = mapEl.getBoundingClientRect().width || 600; return w / view.w; }
+  /* the sitewide chart label size (components/styles.css --chart-fs), 11 px when it is not there */
+  function chartFs() { var v = 0; try { v = parseFloat(getComputedStyle(doc.documentElement).getPropertyValue('--chart-fs')); } catch (e) {} return v >= 11 ? v : 11; }
   function drawMap() {
     var px = pxPerFt();
     mapEl.setAttribute('viewBox', [view.x, view.y, view.w, view.h].map(f1).join(' '));
-    mapEl.innerHTML = gridSvg(px) + svgItems(S.items, { px: px, fs: px > 2.6 ? 12 : 11, sel: sel, hit: true, compact: px < 2.6 });
+    mapEl.innerHTML = gridSvg(px) + svgItems(S.items, { px: px, fs: px > 2.6 ? 12 : 11, minPx: chartFs(), sel: sel, hit: true, compact: px < 2.6 });
     mapEl.classList.toggle('by-zoomed', view.w < YARD_W - 0.5);
   }
   function drawTable() {
