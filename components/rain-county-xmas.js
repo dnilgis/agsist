@@ -12,9 +12,10 @@
 
    WIRING: one plain (not deferred) script tag right after the .rc-sell block, so the words are set while the page is
    still being read, before the first paint (nothing moves):
-     <script src="/components/rain-county-xmas.js?v=1"></script>
+     <script src="/components/rain-county-xmas.js?v=2"></script>
    It then reads data/rain-print.json itself and sets the words again only when the file's dates differ from the page's
-   (a page built before the dates changed). A failed read keeps the page's dates.
+   (a page built before the dates changed); a cutoff the file no longer holds counts as none, so the normal words show.
+   A failed read keeps the page's dates.
    window.AGSIST_TODAY ("YYYY-MM-DD") is set only by tests. Pure helpers on window.AgsistRcXmas (and module.exports). */
 (function (root) {
   'use strict';
@@ -86,8 +87,12 @@
   try { apply(box, t, f0, p0); } catch (e) { /* the baked words stay */ }
   if (typeof root.fetch !== 'function') return;
   root.fetch('/data/rain-print.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    var f = j && j.framed_christmas_cutoff, p = j && j.print_christmas_cutoff;
-    if (!ISO.test(f || '') || !ISO.test(p || '') || (f === f0 && p === p0)) return;
+    if (!j || typeof j !== 'object') return;   // a failed read keeps the page's dates
+    /* Dec 12, 2026: a cutoff the file no longer holds (null, blank, not a date) means the offer was withdrawn: it counts as
+       empty, so state() gives '' and the normal words show (as /rain-print's own words do), never the page's baked dates */
+    var f = ISO.test(j.framed_christmas_cutoff || '') ? j.framed_christmas_cutoff : '';
+    var p = ISO.test(j.print_christmas_cutoff || '') ? j.print_christmas_cutoff : '';
+    if (f === f0 && p === p0) return;
     box.setAttribute('data-framed-until', f); box.setAttribute('data-print-until', p);
     apply(box, t, f, p);
   }).catch(function () {});
