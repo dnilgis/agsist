@@ -214,7 +214,7 @@
       var host = el.querySelector('#cbs-map');
       if (md && host) {
         mapLib().then(function (M) {
-          if (!M || !host.isConnected) { if (host.parentNode) host.parentNode.removeChild(host.closest('figure') || host); return; }
+          if (!M || !host.isConnected) { var fig = host.closest('figure') || host; if (fig.parentNode) fig.parentNode.removeChild(fig); return; }
           M.mount(host, { states: md.states, selected: md.states[own] ? own : null, name: 'Corn median bid by state', plain: true, hint: 'Tap a state to open its bids. ' + (md.metric === 'cash' ? 'Dollars a bushel.' : 'Cents a bushel against futures.') });
         });
         var btn = el.querySelector('#cbs-save'), say = el.querySelector('#cbs-save-st');
