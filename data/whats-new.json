@@ -16,6 +16,13 @@
    "link": "/infographic/"
   },
   {
+   "id": "2026-12-11-friday-home-tap",
+   "date": "2026-12-11",
+   "title": "Funds report row and its email link no longer overlap",
+   "line": "On a phone, Email me Fridays now sits on the Today and this week line. A tap on the funds report row opens the report.",
+   "link": "/"
+  },
+  {
    "id": "2026-12-10-crop-tour-december",
    "date": "2026-12-10",
    "title": "Crop Tour: USDA's December yield",
@@ -63,6 +70,13 @@
    "title": "Rain Print line back on county rain pages",
    "line": "The line under each county's Rain Print went missing after Dec 9 on county rain pages. It is back, with its order buttons.",
    "link": "/rain"
+  },
+  {
+   "id": "2026-12-10-usda-numbers-no-survey",
+   "date": "2026-12-10",
+   "title": "USDA's numbers on report day, survey or not",
+   "line": "With no trade survey on file, the report-day email, instant alert and homepage card still give USDA's figures beside last month's.",
+   "link": "/usda-calendar"
   },
   {
    "id": "2026-12-10-xmas-gift-off",
