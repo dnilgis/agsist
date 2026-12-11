@@ -1459,14 +1459,6 @@
    ]
   },
   {
-   "key": "dir:40585",
-   "rule": "name+town",
-   "candidates": [
-    "e53mdbn6pq",
-    "e9tjk3czve"
-   ]
-  },
-  {
    "key": "dir:40728",
    "rule": "company+0.5mi",
    "candidates": [
