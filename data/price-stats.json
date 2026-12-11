@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-09T21:50:50Z",
+  "updated": "2026-12-10T21:54:55Z",
   "corn": {
-    "pct": 30,
-    "cur": 4.3975,
+    "pct": 37,
+    "cur": 4.4575,
     "lo": 3.6775,
     "hi": 8.1825,
     "median": 4.6363,
     "n": 262,
     "years": 5,
-    "read": "At the 30th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 37th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       5.885,
       5.9325,
@@ -277,7 +277,7 @@
   },
   "soybean": {
     "pct": 57,
-    "cur": 12.71,
+    "cur": 12.7175,
     "lo": 9.3875,
     "hi": 17.455,
     "median": 12.075,
@@ -551,14 +551,14 @@
     "hist_to": "2026-12-07"
   },
   "wheat": {
-    "pct": 20,
-    "cur": 5.385,
+    "pct": 33,
+    "cur": 5.6625,
     "lo": 4.985,
     "hi": 13.48,
     "median": 6.0013,
     "n": 262,
     "years": 5,
-    "read": "At the 20th percentile of the last 5 years \u2014 historically low \u2014 below most of the last 5 years (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 33rd percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       7.82,
       7.75,
@@ -827,7 +827,7 @@
   },
   "cattle": {
     "pct": 72,
-    "cur": 217.15,
+    "cur": 218.2,
     "lo": 131.575,
     "hi": 257.45,
     "median": 184.45,
@@ -1101,14 +1101,14 @@
     "hist_to": "2026-12-07"
   },
   "feeders": {
-    "pct": 73,
-    "cur": 322.375,
+    "pct": 75,
+    "cur": 325.925,
     "lo": 153.125,
     "hi": 375.5,
     "median": 249.6375,
     "n": 262,
     "years": 5,
-    "read": "At the 73rd percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 75th percentile of the last 5 years \u2014 historically high \u2014 above most of the last 5 years (n = 262 weekly closes, continuous front-month).",
     "hist": [
       164.875,
       160.25,

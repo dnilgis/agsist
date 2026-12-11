@@ -2,11 +2,32 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-11-farm-bill-1211",
+   "date": "2026-12-11",
+   "title": "Farm bill status for Dec 11",
+   "line": "The farm bill page adds H.R. 11270 and the House stopgap text, which would extend the 2018 farm bill through at least Sep 30, 2027.",
+   "link": "/farm-bill"
+  },
+  {
    "id": "2026-12-11-friday-chart-reference-prices",
    "date": "2026-12-11",
    "title": "Friday Chart: crop reference prices",
    "line": "The 2026 soybean effective reference price is $10.71, $2.31 over the old statutory $8.40. Six crops side by side, to save or print.",
    "link": "/infographic/"
+  },
+  {
+   "id": "2026-12-10-crop-tour-december",
+   "date": "2026-12-10",
+   "title": "Crop Tour: USDA's December yield",
+   "line": "The Crop Tour page now shows USDA's December corn yield, 179.6, unchanged from November.",
+   "link": "/crop-tour"
+  },
+  {
+   "id": "2026-12-10-drone-links",
+   "date": "2026-12-10",
+   "title": "Spray drone operators near you",
+   "line": "Custom rates and Farmland Atlas county pages now count the spray drone operators listed on our sister site, US Drone Map.",
+   "link": "/custom-rates"
   },
   {
    "id": "2026-12-10-export-sales",
@@ -30,11 +51,25 @@
    "link": "/markets"
   },
   {
+   "id": "2026-12-10-land-value",
+   "date": "2026-12-10",
+   "title": "What is my land worth: a county estimate from recorded sales",
+   "line": "County land sale and Farmland Atlas pages now show an estimate per acre from recorded farm sales, with the count and range. Enter your acres for a total.",
+   "link": "/land-sales/"
+  },
+  {
    "id": "2026-12-10-rain-print-line",
    "date": "2026-12-10",
    "title": "Rain Print line back on county rain pages",
    "line": "The line under each county's Rain Print went missing after Dec 9 on county rain pages. It is back, with its order buttons.",
    "link": "/rain"
+  },
+  {
+   "id": "2026-12-10-xmas-gift-off",
+   "date": "2026-12-10",
+   "title": "Christmas gift card off the busiest pages",
+   "line": "The framed Rain Print order date has passed, so the gift card is off the PRF, cash bids and ARC/PLC pages. They open in their usual order again.",
+   "link": "/prf"
   },
   {
    "id": "2026-12-09-atlas-counts",

@@ -1,5 +1,5 @@
 {
- "generated":"2026-12-10",
+ "generated":"2026-12-11",
  "units":"integer cents per bushel",
  "note":"Basis history by elevator, commodity and delivery month.",
  "publicFrom":"2026-10-12",
@@ -31,9 +31,9 @@
    "kb":1.4
   },
   "IA":{
-   "rows":9539,
+   "rows":9566,
    "facilities":534,
-   "kb":443.9
+   "kb":446.4
   },
   "ID":{
    "rows":2,
@@ -41,24 +41,24 @@
    "kb":0.4
   },
   "IL":{
-   "rows":12793,
+   "rows":12837,
    "facilities":279,
-   "kb":577.7
+   "kb":580.3
   },
   "IN":{
-   "rows":1445,
+   "rows":1451,
    "facilities":83,
-   "kb":65.3
+   "kb":65.7
   },
   "KS":{
-   "rows":8352,
+   "rows":8355,
    "facilities":265,
-   "kb":370.0
+   "kb":370.7
   },
   "KY":{
    "rows":170,
    "facilities":11,
-   "kb":8.4
+   "kb":8.5
   },
   "LA":{
    "rows":4,
@@ -66,14 +66,14 @@
    "kb":0.5
   },
   "MI":{
-   "rows":501,
+   "rows":516,
    "facilities":26,
-   "kb":22.5
+   "kb":23.1
   },
   "MN":{
-   "rows":6201,
+   "rows":6264,
    "facilities":164,
-   "kb":276.2
+   "kb":279.2
   },
   "MO":{
    "rows":530,
@@ -86,14 +86,14 @@
    "kb":7.7
   },
   "ND":{
-   "rows":9403,
+   "rows":9447,
    "facilities":71,
-   "kb":395.4
+   "kb":397.8
   },
   "NE":{
-   "rows":11791,
+   "rows":11901,
    "facilities":276,
-   "kb":536.2
+   "kb":541.4
   },
   "NY":{
    "rows":13,
@@ -101,14 +101,14 @@
    "kb":0.9
   },
   "OH":{
-   "rows":5798,
+   "rows":5837,
    "facilities":91,
-   "kb":248.2
+   "kb":250.0
   },
   "OK":{
-   "rows":4341,
+   "rows":4347,
    "facilities":81,
-   "kb":182.0
+   "kb":182.5
   },
   "OR":{
    "rows":15,
@@ -126,9 +126,9 @@
    "kb":0.5
   },
   "SD":{
-   "rows":2633,
+   "rows":2651,
    "facilities":116,
-   "kb":115.1
+   "kb":115.9
   },
   "TN":{
    "rows":90,
@@ -138,7 +138,7 @@
   "TX":{
    "rows":640,
    "facilities":18,
-   "kb":27.4
+   "kb":27.5
   },
   "WA":{
    "rows":162,
@@ -146,9 +146,9 @@
    "kb":8.3
   },
   "WI":{
-   "rows":3206,
+   "rows":3218,
    "facilities":115,
-   "kb":148.4
+   "kb":149.1
   },
   "WY":{
    "rows":31,
