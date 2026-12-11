@@ -567,6 +567,7 @@ function cotStartPolling(){
     if (COT_POLL) clearInterval(COT_POLL);
     COT_POLL = setInterval(function(){
       cotLoad(true);
+      cotFlash();
       var age = Date.now() - t0;
       var want = age < 1200000 ? 15000 : age < 3600000 ? 45000 : 120000;
       if (want !== COT_POLL_STEP) { COT_POLL_STEP = want; arm(want); }
@@ -585,6 +586,28 @@ function cotStopPolling(){ if (COT_POLL) { clearInterval(COT_POLL); COT_POLL = n
    changes and is NOT a live region; #cot-rel-live announces the state changes only (countdown to due, due to
    updated, and so on), never the minutes. */
 var COT_REL_STATE = '';
+/* THE NEW NUMBERS BEFORE THE PAGE (Dec 11, 2026). A full site deploy takes minutes (13 after the Dec 11 release),
+   while the release job writes its one checked line, from the same files it then commits, to our own alert server
+   within seconds of CFTC's file (the instant alert, components/flash-alerts.js reads the same line). While the bar
+   says "out, updating", the page asks for that line with each poll and shows it in the bar, with the rest of the
+   page still on the report before. Only a line for today's release counts; once the new report is on the page the
+   bar moves on to "Updated today" and the line goes. Nothing is asked for on any other day. */
+var COT_FLASH = '', COT_FLASH_AT = 0;
+function cotFlash(){
+  var G = window.AgCotGlance, r = G && G.release && COT_SUMMARY ? G.release(COT_SUMMARY, null, Date.now()) : null;
+  if (!r || (r.state !== 'due' && r.state !== 'late') || Date.now() - COT_FLASH_AT < 10000) return;
+  COT_FLASH_AT = Date.now();
+  var today = COT_SUMMARY.next_release;
+  fetch('https://agsist-api.dnilgis.workers.dev/flash/latest', { cache: 'no-store' })
+    .then(function(x){ return x.ok ? x.json() : null; })
+    .then(function(d){
+      var f = d && d.flashes && d.flashes.filter(function(v){ return v && v.kind === 'cot' && v.day === today && typeof v.text === 'string'; })[0];
+      if (!f) return;
+      COT_FLASH = f.text.replace(/\.?\s*$/, '.') + ' The rest of this page is updating.';
+      cotTick();
+    })
+    .catch(function(){});
+}
 /* THE BAR TURNS OVER AT 3:30, NOT UP TO A MINUTE AFTER (Nov 7). It used to refresh every 60 s counted from whenever
    the script started, so a reader watching the countdown saw "under 1 m" for up to a minute past the release before
    "out at 3:30 PM ET, updating", and the minutes changed at a different second on every load. Each refresh now sets
@@ -617,7 +640,9 @@ function cotTick(){
   if (!r || r.state === 'none') { cotStopPolling(); return; }
   /* past the release time and still on the old report: poll for it */
   if (r.state === 'due' || r.state === 'late') cotStartPolling(); else cotStopPolling();
-  if (el && el.textContent !== r.text) el.textContent = r.text;
+  var words = (r.state === 'due' || r.state === 'late') && COT_FLASH ? COT_FLASH : r.text;
+  if (r.state === 'due' || r.state === 'late') cotFlash(); else COT_FLASH = '';
+  if (el && el.textContent !== words) el.textContent = words;
   if (bar) bar.setAttribute('data-state', r.state);
   var a = document.getElementById('cot-rel-a');
   if (a && r.inbox && a.textContent !== r.inbox) a.textContent = r.inbox;
