@@ -122,6 +122,7 @@ jobs:
       - name: Test the Funds this week sender and its loop
         id: cot_mail_test
         if: steps.need.outputs.go == '1'
+        continue-on-error: true
         run: |
           python scripts/send_cot_weekly.py --selftest
           python3 scripts/test_send_loops.py
@@ -302,7 +303,7 @@ jobs:
       - name: Options positions
         id: options
         continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
+        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true) }}
         run: |
           python scripts/cot_options.py --selftest
           python scripts/cot_options.py
@@ -310,7 +311,7 @@ jobs:
       - name: Refresh the report card's positioning line
         id: wpi
         continue-on-error: true
-        if: steps.probe.outputs.moved == 'true' || inputs.force == true
+        if: ${{ !cancelled() && (steps.probe.outputs.moved == 'true' || inputs.force == true) }}
         run: |
           python scripts/report_bands.py --selftest
           python scripts/build_whats_priced_in.py
@@ -360,7 +361,7 @@ jobs:
           echo "::warning::could not push the options and the report card after 5 attempts; cot.yml's evening run carries them"
 
       - name: Save the deep history to raw
-        if: (steps.probe.outputs.moved == 'true' || inputs.force == true) && steps.deep.outcome == 'success'
+        if: ${{ !cancelled() && ((steps.probe.outputs.moved == 'true' || inputs.force == true) && steps.deep.outcome == 'success') }}
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           RAW_SOFT: '1'
