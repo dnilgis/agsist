@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "marketing_year": "2026/27",
   "note": "USDA FAS Export Sales Reporting.",
   "corn": {
     "weekly_net_mt": 950817,
     "cumulative_mt": 33464469,
-    "usda_target_mt": 83188275,
-    "pct_of_target": 40.2,
+    "usda_target_mt": 80648175,
+    "pct_of_target": 41.5,
     "report_date": "2026-12-03",
     "marketing_year": "2026/27",
     "prev_year_cumulative_mt": 45834674,
     "prev_year_week": "2025-12-04",
     "vs_prev_year_pct": -27.0,
     "target_my": "2026/27",
-    "usda_target_src": "3,275 Mbu, November WASDE (2026-11-10)",
+    "usda_target_src": "3,175 Mbu, December WASDE (2026-12-10)",
     "weekly_exports_mt": 1258824,
     "unknown_net_mt": 75382,
     "buyers": [
@@ -44,15 +44,15 @@
   "soybeans": {
     "weekly_net_mt": 2268869,
     "cumulative_mt": 37341311,
-    "usda_target_mt": 46811520,
-    "pct_of_target": 79.8,
+    "usda_target_mt": 47355840,
+    "pct_of_target": 78.9,
     "report_date": "2026-12-03",
     "marketing_year": "2026/27",
     "prev_year_cumulative_mt": 23155485,
     "prev_year_week": "2025-12-04",
     "vs_prev_year_pct": 61.3,
     "target_my": "2026/27",
-    "usda_target_src": "1,720 Mbu, November WASDE (2026-11-10)",
+    "usda_target_src": "1,740 Mbu, December WASDE (2026-12-10)",
     "weekly_exports_mt": 1551944,
     "unknown_net_mt": 438500,
     "buyers": [
@@ -99,7 +99,7 @@
     "prev_year_week": "2025-12-04",
     "vs_prev_year_pct": -25.5,
     "target_my": "2026/27",
-    "usda_target_src": "750 Mbu, November WASDE (2026-11-10)",
+    "usda_target_src": "750 Mbu, December WASDE (2026-12-10)",
     "weekly_exports_mt": 212607,
     "unknown_net_mt": 33142,
     "buyers": [
@@ -249,7 +249,7 @@
     ]
   },
   "report_date": "2026-12-03",
-  "fetched": "2026-12-10T14:48:13Z",
+  "fetched": "2026-12-11T13:25:45Z",
   "released_at": "2026-12-10T13:30:00Z",
   "released_basis": "schedule",
   "released_rule": "week ending Thursday, released the next Thursday 8:30 am ET (Friday after a Thursday holiday)",
@@ -258,7 +258,7 @@
     "released": "2026-12-10",
     "released_at": "2026-12-10T13:30:00Z",
     "first_seen": "2026-12-10T13:32:12Z",
-    "wasde_month": "November",
+    "wasde_month": "December",
     "rows": [
       {
         "key": "corn",
@@ -268,8 +268,8 @@
         "shipped_mt": 1258824,
         "net": "37.4 million bu",
         "shipped": "49.6 million bu",
-        "sold_pct": 40,
-        "wasde": "November",
+        "sold_pct": 41,
+        "wasde": "December",
         "avg5_pct": 50
       },
       {
@@ -280,8 +280,8 @@
         "shipped_mt": 1551944,
         "net": "83.4 million bu",
         "shipped": "57.0 million bu",
-        "sold_pct": 80,
-        "wasde": "November",
+        "sold_pct": 79,
+        "wasde": "December",
         "avg5_pct": 67
       },
       {
@@ -293,7 +293,7 @@
         "net": "14.7 million bu",
         "shipped": "7.8 million bu",
         "sold_pct": 70,
-        "wasde": "November",
+        "wasde": "December",
         "avg5_pct": 70
       },
       {
@@ -330,9 +330,9 @@
       "Soybeans to unknown destinations: 16.1 million bu."
     ],
     "lines": [
-      "Corn: net sales 37.4 million bu, shipments 49.6 million bu; sold so far is 40% of USDA's November export estimate (5-year average by this week: 50%).",
-      "Soybeans: net sales 83.4 million bu, shipments 57.0 million bu; sold so far is 80% of USDA's November export estimate (5-year average by this week: 67%).",
-      "Wheat: net sales 14.7 million bu, shipments 7.8 million bu; sold so far is 70% of USDA's November export estimate (5-year average by this week: 70%).",
+      "Corn: net sales 37.4 million bu, shipments 49.6 million bu; sold so far is 41% of USDA's December export estimate (5-year average by this week: 50%).",
+      "Soybeans: net sales 83.4 million bu, shipments 57.0 million bu; sold so far is 79% of USDA's December export estimate (5-year average by this week: 67%).",
+      "Wheat: net sales 14.7 million bu, shipments 7.8 million bu; sold so far is 70% of USDA's December export estimate (5-year average by this week: 70%).",
       "Sorghum: net sales 1.4 million bu, shipments 181 thousand bu.",
       "Soybean meal: net sales 74,300 metric tons, shipments 270,100 metric tons.",
       "Soybean oil: net sales 1,900 metric tons, shipments 1,600 metric tons.",

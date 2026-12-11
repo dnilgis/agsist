@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-11",
+      "date_display": "Friday, December 11, 2026",
+      "headline": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+      "teaser": "March corn is at $4.48¼ overnight, up 1¾¢ from Thursday's $4.46½ settle.",
+      "market_mood": "mixed",
+      "surprise_count": 2,
+      "sections": 2,
+      "url": "/daily/2026-12-11",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-10",
       "date_display": "Thursday, December 10, 2026",
       "headline": "USDA's WASDE and Crop Production comes out today at 11 a.m. CT",
@@ -3097,5 +3108,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-10T12:05:57.911421+00:00"
+  "updated": "2026-12-11T12:04:10.904430+00:00"
 }
