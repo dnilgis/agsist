@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 10 Dec 2026 12:06:02 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 12:05:06 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18</title>
+      <link>https://agsist.com/daily/2026-12-11</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 12:04:10 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>2026 ARC/PLC signup deadline at your county FSA office is Friday, Dec. 18.
+• Grains after WASDE
+• Livestock and energy
+Read more: https://agsist.com/daily/2026-12-11</description>
+    </item>
     <item>
       <title>USDA's WASDE and Crop Production comes out today at 11 a.m. CT</title>
       <link>https://agsist.com/daily/2026-12-10</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-13</description>
 • Grains: corn flat, beans soft
 • Cattle and crude
 Read more: https://agsist.com/daily/2026-11-12</description>
-    </item>
-    <item>
-      <title>Corn slips 2½ cents to $4.46½ after Tuesday's yield cut</title>
-      <link>https://agsist.com/daily/2026-11-11</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-11</guid>
-      <pubDate>Wed, 11 Nov 2026 14:18:21 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Dec corn is at $4.46½ overnight, 2½ cents under Tuesday's $4.49 settle. A Farm Policy News item says USDA's yield cut was bigger than traders expected, and corn had its best day in three months.
-• Cattle up, cash hogs soft
-• Crude firms on Iran doubts
-Read more: https://agsist.com/daily/2026-11-11</description>
     </item>
   </channel>
 </rss>
