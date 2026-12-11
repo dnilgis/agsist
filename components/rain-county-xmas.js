@@ -52,7 +52,7 @@
   function apply(box, t, f, p) {
     var doc = box.ownerDocument, year = box.getAttribute('data-year'), st = state(t, year, f, p);
     var p1 = box.querySelector('p'), ship = box.querySelector('.rc-ship'), sy = box.querySelector('.rc-sy');
-    var two = box.querySelector('.rc-two'), mk = (two || p1).querySelector('a.btn:not(.rc-ly)'), ly = box.querySelector('a.rc-ly');
+    var two = box.querySelector('.rc-two'), mk = (two || p1).querySelector('a.btn:not(.rc-sl)'), ly = box.querySelector('a.rc-sl');
     if (!p1 || !mk) return st;
     if (ship) ship.textContent = words(st, t, year, f, p);
     if (sy) sy.hidden = st === 'xmas';
@@ -62,8 +62,8 @@
         p1.parentNode.insertBefore(two, p1.nextSibling);
         if (mk.previousSibling && mk.previousSibling.nodeType === 3) mk.parentNode.removeChild(mk.previousSibling);
       }
-      if (!ly) {
-        ly = doc.createElement('a'); ly.className = 'btn btn-primary rc-ly'; ly.href = box.getAttribute('data-ly');
+      if (!ly) {   // rc-sl, not rc-ly: rain-county-print.js counts an rc-ly tap as the line under the print's, this one is county-sell
+        ly = doc.createElement('a'); ly.className = 'btn btn-primary rc-sl'; ly.href = box.getAttribute('data-ly');
         ly.textContent = 'Last year, by Christmas';
       }
       two.appendChild(ly); two.appendChild(doc.createTextNode(' ')); two.appendChild(mk);
