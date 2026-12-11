@@ -189,7 +189,7 @@ function cotBarDated() {
   var r = G.release(COT_SUMMARY, cxAligned() ? CX_A : null, Date.now());
   return !!r && r.state === 'updated';
 }
-function renderVerdict() {
+function renderGlanceVerdict() {
   var G = window.AgCotGlance, v = document.getElementById('cg-verdict');
   if (!G || !COT_SUMMARY || !v) return;
   var cx = cxAligned() ? CX_A : null;
@@ -201,7 +201,7 @@ function renderGlance() {
   var G = window.AgCotGlance, tb = document.getElementById('cg-rows');
   if (!G || !COT_SUMMARY) return;
   var cx = cxAligned() ? CX_A : null;
-  renderVerdict();
+  renderGlanceVerdict();
   if (!tb) return;
   var rs = G.rows(COT_SUMMARY, cx);
   tb.innerHTML = rs.map(function (r) {
@@ -356,8 +356,8 @@ function renderCard(key, d) {
   var currPct = Math.max(0, Math.min(100, ((net  - min52) / range) * 100));
   var fillStart = Math.min(zeroPct, currPct);
   var fillWidth = Math.abs(currPct - zeroPct);
-  var fillClr = isLong ? 'rgba(74,171,76,.35)' : 'rgba(239,68,68,.32)';
-  var dotClr  = isLong ? 'var(--green)' : '#ef4444';
+  var fillClr = isLong ? 'rgba(var(--green-rgb),.35)' : 'rgba(var(--red-rgb),.32)';
+  var dotClr  = isLong ? 'var(--green)' : 'var(--red)';
 
   var zeroEl = document.getElementById('zero-' + key);
   var fillEl = document.getElementById('fill-' + key);
@@ -667,7 +667,7 @@ function cotTick(){
     COT_REL_STATE = r.state;
     /* the answer line's "Next report" follows the bar, and the dates line under "Funds this week" with it */
     if (window.AgCotChart && window.AgCotChart.answerLine) window.AgCotChart.answerLine();
-    renderVerdict();
+    renderGlanceVerdict();
   }
 }
 cotTick();
