@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-12-track-record-checked",
+   "date": "2026-12-12",
+   "title": "Forecast record shows when it was checked",
+   "line": "The forecast record now gives two dates: its newest locked or graded call, and the day the record was last read and verified.",
+   "link": "/usda-calendar#scorecard"
+  },
+  {
    "id": "2026-12-11-cot-fast",
    "date": "2026-12-11",
    "title": "Funds this week, faster on report day",
