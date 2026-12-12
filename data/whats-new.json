@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-12-ui-look",
+   "date": "2026-12-12",
+   "title": "Easier reading, one green and one red",
+   "line": "Long text keeps to about 70 letters a line. Up is the same green and down the same red on every price. Dark mode text is a little softer.",
+   "link": "/"
+  },
+  {
    "id": "2026-12-11-cot-fast",
    "date": "2026-12-11",
    "title": "Funds this week, faster on report day",
