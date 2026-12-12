@@ -195,6 +195,13 @@
     .rs-answer{font-size:1.05rem;line-height:1.6;color:var(--text);max-width:640px;margin:14px 0 4px}
     .rs-lead2{font-size:.92rem;line-height:1.6;color:var(--text-dim);max-width:640px;margin:0 0 12px}
     .rs-hero{margin:14px 0;border-top:1px solid var(--border)}
+    /* Dec 11, 2026 (layout shift 0.015 at 390): the rent ask is drawn by components/signup-ask.js with its Daily opt-in line,
+       taller than the site-wide room for an ask (styles.css: 122, 101, 73 px), so it keeps its own drawn height from the
+       first paint, before and after the script: 172 px under 520 px wide, 151 px to 899, 123 px from 900 (the longest
+       state name, South Carolina, measured the same as Iowa) */
+    .rs-wrap div[data-topic^="rent:"][data-ok]{display:block;box-sizing:border-box;min-height:173px;margin:14px 0}
+    @media (min-width:520px){.rs-wrap div[data-topic^="rent:"][data-ok]{min-height:151px}}
+    @media (min-width:900px){.rs-wrap div[data-topic^="rent:"][data-ok]{min-height:123px}}
     .rs-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:9px 0;border-bottom:1px solid var(--border)}
     .rs-stat .v{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--text);min-width:8.5rem}
     .rs-stat .l{font-size:.88rem;color:var(--text)}
@@ -352,7 +359,7 @@
 <div id="site-footer"></div>
 <script src="/components/usmap.js?v=1" defer></script>
 <script>document.addEventListener('DOMContentLoaded',function(){var h=document.getElementById('rh-map');if(!h||!window.AgUSMap)return;var d=JSON.parse(h.getAttribute('data-map')),p=false,m;function st(){var o={};for(var k in d){var x=d[k];o[k]=p?{fill:x.pc||'',text:x.pv==='n/a'?'no pasture rent published':x.pv+' an acre, pasture',href:x.h}:{fill:x.c,text:x.v+' an acre, cropland',href:x.h};}return o;}m=AgUSMap.mount(h,{states:st(),hint:'Tap a state for every county.',name:'Map of median county cash rent by state'});var sw=document.querySelector('.rh-sw');if(!sw)return;var cc=document.querySelector('.rh-ccap'),pc=document.querySelector('.rh-pcap');sw.addEventListener('click',function(e){var b=e.target.closest('button[data-rh]');if(!b)return;p=b.getAttribute('data-rh')==='p';Array.prototype.forEach.call(sw.querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});if(cc)cc.hidden=p;if(pc)pc.hidden=!p;m.update(st());});});</script>
-<script src="/components/loader.js?v=38"></script>
+<script src="/components/loader.js?v=39"></script>
 <script src="/components/rain-print-promo.js?v=13" defer></script>
 <script>
 (function(){var t=document.getElementById('rs-table');if(!t)return;

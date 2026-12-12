@@ -97,10 +97,10 @@
     "NC"
    ],
    "cadence": "weekly",
-   "week_begin": "2026-11-23",
-   "week_end": "2026-11-27",
-   "published": "2026-11-24",
-   "credit": "USDA AMS, North Carolina Production Cost Report (Weekly), Nov 24, 2026",
+   "week_begin": "2026-12-07",
+   "week_end": "2026-12-11",
+   "published": "2026-12-11",
+   "credit": "USDA AMS, North Carolina Production Cost Report (Weekly), Dec 11, 2026",
    "items": [
     {
      "key": "ams",
@@ -156,10 +156,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 4.38,
-     "high": 4.7,
-     "avg": 4.61,
-     "change": -0.28,
+     "low": 3.62,
+     "high": 4.27,
+     "avg": 4.0,
+     "change": -0.61,
      "thin": false
     },
     {
@@ -192,10 +192,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 1.6,
-     "high": 1.78,
-     "avg": 1.68,
-     "change": -0.08,
+     "low": 1.54,
+     "high": 1.72,
+     "avg": 1.59,
+     "change": -0.09,
      "thin": false
     },
     {
@@ -206,8 +206,8 @@
      "freight": "F.O.B.",
      "low": 490.0,
      "high": 900.0,
-     "avg": 635.0,
-     "change": 0.0,
+     "avg": 640.0,
+     "change": 5.0,
      "thin": false
     },
     {
@@ -796,15 +796,15 @@
  "daily_line": {
   "key": "diesel",
   "date": "2026-12-11",
-  "text": "Farm diesel in USDA's dealer survey: Iowa $3.97 a gallon, Illinois $4.12, Oklahoma $4.65, Pacific Northwest $5.22 delivered (USDA AMS production cost reports, Dec 11)."
+  "text": "Farm diesel in USDA's dealer survey: Iowa $3.97 a gallon, Illinois $4.12, Oklahoma $4.65, North Carolina $4.00, Pacific Northwest $5.22 delivered (USDA AMS production cost reports, Dec 11)."
  },
  "status": {
   "ok": true,
-  "checked": "2026-12-11T20:25:51Z",
+  "checked": "2026-12-12T02:10:41Z",
   "notes": {
    "3657": "Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out; Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out"
   },
   "reconcile": "Illinois 2026-12-11: PDF and MARS agree on 6 products"
  },
- "generated": "2026-12-11T20:25:51Z"
+ "generated": "2026-12-12T02:10:41Z"
 }
