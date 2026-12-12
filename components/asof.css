@@ -10,3 +10,10 @@
 .asof-offline{margin:.6rem 0;padding:.5rem .75rem;border:1px solid var(--border);border-left:3px solid var(--text-muted);
   border-radius:var(--r-sm,2px);background:var(--surface);color:var(--text);font-size:.88rem;line-height:1.4}
 .asof-offline[hidden]{display:none}
+/* Paper has no "yesterday": print the stamp's own date and time (the title asof.js writes), Dec 11 2026 */
+@media print{
+  time.asof[title]>span{display:none}
+  time.asof[title]::after{content:"Updated " attr(title)}
+  time.asof[title][data-asof-prefix]::after{content:attr(data-asof-prefix) " " attr(title)}
+  time.asof[title][data-asof-prefix=""]::after{content:attr(title)}
+}
