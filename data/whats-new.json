@@ -9,6 +9,13 @@
    "link": "/usda-calendar#scorecard"
   },
   {
+   "id": "2026-12-12-ui-asks-dates",
+   "date": "2026-12-12",
+   "title": "Dates that say their year",
+   "line": "The ARC/PLC reminder names the year on a deadline next year. The nearest bid email box names the town and state. Printed pages show the update date.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-11-cot-fast",
    "date": "2026-12-11",
    "title": "Funds this week, faster on report day",
@@ -49,6 +56,13 @@
    "title": "County rain pages: the Christmas order date by the day you read it",
    "line": "County rain pages offer last year's Rain Print for Christmas only through the order-by date. After it, they say past years ship after Christmas.",
    "link": "/rain"
+  },
+  {
+   "id": "2026-12-11-ui-cls-rates-rent",
+   "date": "2026-12-11",
+   "title": "Custom rates and cash rent pages hold still",
+   "line": "On a phone the custom rates answer and the cash rent email box no longer push the page down as they load. Funds this week shows the report date once.",
+   "link": "/custom-rates"
   },
   {
    "id": "2026-12-11-usda-latest-no-survey",
