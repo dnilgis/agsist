@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:05:06 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:13:01 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Funds sold corn for a 12th straight week</title>
+      <link>https://agsist.com/daily/2026-12-12</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 12:11:58 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Money managers sold 28,313 contracts of corn in the week to Tuesday, Dec. 8, CFTC data show. That leaves them 113,738 contracts net short. Over 12 weeks they sold 528,198 contracts.
+• Grains and oilseeds
+• Livestock and energy
+Read more: https://agsist.com/daily/2026-12-12</description>
+    </item>
     <item>
       <title>2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18</title>
       <link>https://agsist.com/daily/2026-12-11</link>
@@ -331,18 +342,6 @@ Read more: https://agsist.com/daily/2026-11-14</description>
 • Grains bounce overnight
 • Hogs and cattle
 Read more: https://agsist.com/daily/2026-11-13</description>
-    </item>
-    <item>
-      <title>Hogs near $56 as pork cutout slips; export sales due 7:30</title>
-      <link>https://agsist.com/daily/2026-11-12</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-12</guid>
-      <pubDate>Thu, 12 Nov 2026 11:48:21 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>December hogs settled at $56.03 while the national cash hog price sat at $43.25. That gap is about $12.78 a hundredweight, and futures buyers are paying well over what packers paid on the kill.
-• Hogs: futures above cash
-• Grains: corn flat, beans soft
-• Cattle and crude
-Read more: https://agsist.com/daily/2026-11-12</description>
     </item>
   </channel>
 </rss>

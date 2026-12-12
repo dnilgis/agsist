@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- AGSIST Daily issues from the last two days, for Google News. Written by scripts/generate_daily.py on every publish; an empty list is normal on a quiet weekend. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url><loc>https://agsist.com/daily/2026-12-12</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-12T06:11:58-06:00</news:publication_date><news:title>Funds sold corn for a 12th straight week</news:title></news:news></url>
   <url><loc>https://agsist.com/daily/2026-12-11</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-11T06:04:10-06:00</news:publication_date><news:title>2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18</news:title></news:news></url>
-  <url><loc>https://agsist.com/daily/2026-12-10</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-10T06:05:05-06:00</news:publication_date><news:title>USDA&apos;s WASDE and Crop Production comes out today at 11 a.m. CT</news:title></news:news></url>
-  <url><loc>https://agsist.com/daily/2026-12-09</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-09T06:04:43-06:00</news:publication_date><news:title>Farm bill deal released, groups line up behind it</news:title></news:news></url>
 </urlset>
