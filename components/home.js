@@ -43,7 +43,7 @@ try {
     var zeroPct=Math.max(0,Math.min(100,((0-min52)/range)*100));
     var currPct=Math.max(0,Math.min(100,((net-min52)/range)*100));
     var fillStart=Math.min(zeroPct,currPct),fillWidth=Math.abs(currPct-zeroPct);
-    var fillClr=isLong?'rgba(34,197,94,.4)':'rgba(239,68,68,.38)',dotClr=isLong?'var(--green)':'#ef4444';
+    var fillClr=isLong?'rgba(var(--green-rgb),.4)':'rgba(var(--red-rgb),.38)',dotClr=isLong?'var(--green)':'var(--red)';
     if(zeroEl)zeroEl.style.left=zeroPct.toFixed(1)+'%';
     if(fillEl){fillEl.style.left=fillStart.toFixed(1)+'%';fillEl.style.width=fillWidth.toFixed(1)+'%';fillEl.style.background=fillClr;}
     if(dotEl){dotEl.style.left=currPct.toFixed(1)+'%';dotEl.style.background=dotClr;}
@@ -485,10 +485,10 @@ try {
    data/markets.json publishes only what passed. This block renders that list
    as is, so there is one filter, not a second copy here that drifts. */
 var MAX_CARDS=4;
-function pc(n){return n>=70?'var(--green)':n>=50?'var(--gold)':n>=30?'var(--text-dim)':'#ef4444';}
-function barBg(n){var rgb=n>=70?'34,197,94':n>=50?'218,165,32':n>=30?'140,140,130':'239,68,68';return'rgb('+rgb+')';}
+function pc(n){return n>=70?'var(--green)':n>=50?'var(--gold)':n>=30?'var(--text-dim)':'var(--red)';}
+function barBg(n){return n>=70?'var(--green)':n>=50?'rgb(218,165,32)':n>=30?'rgb(140,140,130)':'var(--red)';}
 function tLeft(iso){if(!iso)return'';try{var d=(new Date(iso).getTime()-Date.now())/86400000;if(d<0)return'';if(d<1)return'Today';if(d<2)return'Tomorrow';if(d<=30)return Math.round(d)+'d left';return'~'+Math.round(d/30)+'mo';}catch(e){return'';}}
-var TIER_COLORS={1:'color:var(--green);border-color:rgba(34,197,94,.25);background:rgba(34,197,94,.06)',2:'color:var(--gold);border-color:rgba(var(--gold-rgb),.25);background:rgba(var(--gold-rgb),.06)',3:'color:var(--blue);border-color:rgba(91,163,224,.25);background:rgba(91,163,224,.06)'};
+var TIER_COLORS={1:'color:var(--green);border-color:rgba(var(--green-rgb),.25);background:rgba(var(--green-rgb),.06)',2:'color:var(--gold);border-color:rgba(var(--gold-rgb),.25);background:rgba(var(--gold-rgb),.06)',3:'color:var(--blue);border-color:rgba(91,163,224,.25);background:rgba(91,163,224,.06)'};
 var TIER_LABELS={1:'DIRECT AG',2:'TRADE / ENERGY',3:'MACRO'};
 function render(list){
   var grid=document.getElementById('kalshi-grid');

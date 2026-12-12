@@ -329,11 +329,11 @@
 .cot-caption{font-size:.84rem;color:var(--text-muted);line-height:1.45;margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
 .cot-dir{font-family:var(--font-body);font-size:.765rem;font-weight:700;letter-spacing:0;text-transform:none;padding:.1rem .32rem;border-radius:3px;flex-shrink:0;}
 .cot-dir.long{color:var(--green);background:var(--surface2);}
-.cot-dir.short{color:#ef4444;background:var(--surface2);}
+.cot-dir.short{color:var(--red);background:var(--surface2);}
 .cot-dir.nc{color:var(--text-muted);background:var(--surface2);}
 .cot-verdict{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .65rem;border-radius:var(--r-lg);font-size:.824rem;font-weight:700;letter-spacing:.03em;border:1px solid;transition:all .3s;}
 .cot-verdict.long{background:var(--surface2);color:var(--green);border-color:var(--border-2)}
-.cot-verdict.short{background:var(--surface2);color:#ef4444;border-color:var(--border-2)}
+.cot-verdict.short{background:var(--surface2);color:var(--red);border-color:var(--border-2)}
 .cot-verdict.mixed{background:var(--surface2);color:var(--text-dim);border-color:var(--border)}
 .cot-rows{display:flex;flex-direction:column;gap:.5rem;flex:1}
 .cot-row-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.2rem}
@@ -344,7 +344,7 @@
 .cot-net{font-family:"JetBrains Mono",monospace;font-size:.824rem;font-weight:700;color:var(--text)}
 .cot-chg{font-family:"JetBrains Mono",monospace;font-size:.765rem;font-weight:700}
 .cot-chg.up{color:var(--green)}
-.cot-chg.dn{color:#ef4444}
+.cot-chg.dn{color:var(--red)}
 .cot-chg.nc{color:var(--text-muted)}
 .cot-bar-wrap{position:relative;height:8px;border-radius:4px;background:var(--surface2);overflow:visible}
 .cot-bar-fill{position:absolute;top:0;height:100%;border-radius:4px;transition:left .5s,width .5s}
@@ -356,7 +356,7 @@
 .cot-full-link{font-size:.824rem;font-weight:600;color:var(--gold);text-decoration:none;padding:.22rem .52rem;border:1px solid var(--border-2);border-radius:var(--r-md);transition:border-color .15s;}
 .cot-full-link:hover{border-color:var(--gold)}
 .tariff-status-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .65rem;border-radius:var(--r-lg);font-size:.824rem;font-weight:700;letter-spacing:.03em;border:1px solid;}
-.tariff-status-badge.elevated{background:var(--surface2);color:#ef4444;border-color:var(--border-2);}
+.tariff-status-badge.elevated{background:var(--surface2);color:var(--red);border-color:var(--border-2);}
 .tariff-status-badge.normal{background:var(--surface2);color:var(--green);border-color:var(--border-2);}
 .tariff-status-badge.mixed{background:var(--surface2);color:var(--gold);border-color:var(--border-2);}
 .tariff-rows{display:flex;flex-direction:column;gap:.38rem;flex:1;}
@@ -364,7 +364,7 @@
 .tariff-row-comm{font-size:.824rem;font-weight:700;color:var(--text);flex:1;min-width:0;}
 .tariff-row-dest{font-size:.765rem;color:var(--text-muted);flex-shrink:0;}
 .tariff-row-rate{font-family:"JetBrains Mono",monospace;font-size:.824rem;font-weight:700;flex-shrink:0;min-width:44px;text-align:right;}
-.tariff-row-rate.elevated{color:#ef4444;}
+.tariff-row-rate.elevated{color:var(--red);}
 .tariff-row-rate.normal{color:var(--green);}
 .tariff-row-rate.mixed{color:var(--gold);}
 @media(max-width:480px){
@@ -451,11 +451,11 @@
 .crop-ge-val{font-family:"JetBrains Mono",monospace;font-size:.824rem;font-weight:700;}
 .crop-ge-val.good{color:var(--green);}
 .crop-ge-val.fair{color:var(--gold);}
-.crop-ge-val.poor{color:#ef4444;}
+.crop-ge-val.poor{color:var(--red);}
 .crop-chg-row{display:flex;gap:.55rem;margin-top:.1rem;}
 .crop-chg{font-family:"JetBrains Mono",monospace;font-size:.765rem;font-weight:700;}
 .crop-chg.up{color:var(--green);}
-.crop-chg.dn{color:#ef4444;}
+.crop-chg.dn{color:var(--red);}
 .crop-chg.nc{color:var(--text-muted);}
 .crop-chg-lbl{font-size:.765rem;color:var(--text-muted);}
 .crop-plant-row{display:flex;align-items:center;gap:.35rem;margin-top:.15rem;}
@@ -485,14 +485,14 @@
 .export-pace-fill{height:100%;border-radius:3px;transition:width .5s;}
 .export-pace-fill.on-track{background:var(--green);}
 .export-pace-fill.lagging{background:var(--gold-fill,var(--gold));}
-.export-pace-fill.behind{background:#ef4444;}
+.export-pace-fill.behind{background:var(--red);}
 .export-pace-fill.no-data{background:var(--surface3,#1d2324);}
 .export-pace-pct{font-family:"JetBrains Mono",monospace;font-size:.765rem;font-weight:700;flex-shrink:0;}
 .export-wk-lbl{font-size:.765rem;font-weight:600;color:var(--text-muted);}
 .export-cumul{font-family:"JetBrains Mono",monospace;font-size:.765rem;color:var(--text-muted);margin-top:.2rem;}
 .export-pace-pct.on-track{color:var(--green);}
 .export-pace-pct.lagging{color:var(--gold);}
-.export-pace-pct.behind{color:#ef4444;}
+.export-pace-pct.behind{color:var(--red);}
 .export-pace-pct.no-data{color:var(--text-muted);}
 /* WHY A COMMODITY HAS NO FIGURE THIS WEEK. The widget prints one date for all
      three rows, so a row whose own week was a year old rendered under this
@@ -564,7 +564,7 @@
 .daily-yc{display:none;margin:.85rem 0 1rem;padding:.75rem .9rem;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md)}
 .daily-yc-pill{display:inline-flex;align-items:center;gap:.3rem;padding:.18rem .55rem;border-radius:var(--r-lg);font-family:"JetBrains Mono",monospace;font-size:.765rem;font-weight:700;letter-spacing:0;text-transform:none;border:1px solid;white-space:nowrap}
 .yc-pill--good{color:var(--green);background:var(--surface2);border-color:var(--border-2)}
-.yc-pill--bad{color:#ef4444;background:var(--surface2);border-color:var(--border-2)}
+.yc-pill--bad{color:var(--red);background:var(--surface2);border-color:var(--border-2)}
 .yc-pill--pending{color:var(--gold);background:var(--surface2);border-color:var(--border-2)}
 .daily-yc-note{color:var(--text-muted);}
 .daily-spread{display:none;margin:1rem 0;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--border-2);border-radius:var(--r-md)}
@@ -969,6 +969,10 @@ html.has-zip #bids-list-area:has(.bids-skeleton){min-height:760px}
 .land-lead .land-v{font-size:1.294rem}
 .land-v .n{font-family:"JetBrains Mono",monospace}
 .land-s{font-size:.824rem;color:var(--text-dim);line-height:1.45}
+.land-ask{margin:0 0 8px;font-size:.882rem;line-height:1.4}
+/* Reading width for the two long text blocks (Dec 12, 2026; --measure in styles.css) */
+#answer-price-home p,.hp-terms p{max-width:var(--measure)}
+.land-ask a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .land-links{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.824rem}
 .land-links a{color:var(--text-dim);text-decoration:none;display:inline-flex;min-height:32px;align-items:center}
 .land-links a:hover{color:var(--text);text-decoration:underline}
@@ -1028,12 +1032,7 @@ html[data-theme="light"] #daily-teaser-sponsor:not(.empty-state){color:var(--ad-
 .prices-strip .t-unit{font:500 .765rem/1 "JetBrains Mono",monospace;color:var(--text-muted);margin-left:-.15rem}
 .prices-strip .t-price:empty+.t-unit{display:none}
 .prices-strip .t-price,.prices-strip .t-chg{font-variant-numeric:tabular-nums}
-/* Key contracts: unit beside the price. Up/down in the light theme: the
-   theme's --green #2e7d4f and --red #c0492f measured only 4.61:1 and 4.53:1
-   on the rendered #f4f5f3 behind these tiles (4.40/4.33 on --bg2 #eef0ed),
-   so two darker light-theme variants are used here, measured 5.87:1 and
-   5.71:1 on #f4f5f3 and 5.60:1 / 5.45:1 on #eef0ed. */
-[data-theme="light"]{--r7-up:#276b43;--r7-dn:#a63f28}
+/* Key contracts: unit beside the price. Up and down: var(--green) and var(--red) in both themes (Dec 12, 2026) */
 #f-prices .price-cards-grid .r7-pl{display:flex;align-items:baseline;gap:8px;min-width:0}
 #f-prices .price-cards-grid .r7-pl .pc-price{min-width:0;overflow:visible}
 .r7-frac{font-size:.55em;font-weight:600;letter-spacing:0;margin-left:.15em}
@@ -1044,8 +1043,6 @@ html[data-theme="light"] #daily-teaser-sponsor:not(.empty-state){color:var(--ad-
    contract chip ship empty and stay out of sight until written. */
 #f-prices .price-cards-grid .pc-range:has(.pc-range-labels>span:first-child:empty){visibility:hidden}
 #f-prices .price-cards-grid .pc-contract:empty{display:none}
-[data-theme="light"] #f-prices .pc-chg-val.up,[data-theme="light"] #f-prices .r7-chg.up,[data-theme="light"] #f-prices .r7-pct.up,[data-theme="light"] .crop-chg.up{color:var(--r7-up)!important}
-[data-theme="light"] #f-prices .pc-chg-val.dn,[data-theme="light"] #f-prices .r7-chg.dn,[data-theme="light"] #f-prices .r7-pct.dn,[data-theme="light"] .crop-chg.dn,[data-theme="light"] .crop-ge-val.poor{color:var(--r7-dn)!important}
 /* Ledger rows: one alignment line, hairlines, no boxes. */
 .r7-ledgers{margin:0 0 8px}
 @media(min-width:1240px){
@@ -1073,8 +1070,8 @@ html[data-theme="light"] #daily-teaser-sponsor:not(.empty-state){color:var(--ad-
 #f-prices .r7-led .pc-price:empty::before{font-size:.765rem}
 #f-prices .r7-unit{font:500 .765rem/1 "JetBrains Mono",monospace;color:var(--text-muted)}
 #f-prices .r7-ch,#f-prices .r7-pc{text-align:right;white-space:nowrap;font:500 .824rem/1.3 "JetBrains Mono",monospace}
-#f-prices .r7-chg.up,#f-prices .r7-pct.up{color:#8ceeb2}
-#f-prices .r7-chg.dn,#f-prices .r7-pct.dn{color:#ffa198}
+#f-prices .r7-chg.up,#f-prices .r7-pct.up{color:var(--green)}
+#f-prices .r7-chg.dn,#f-prices .r7-pct.dn{color:var(--red)}
 #f-prices .r7-chg.nc,#f-prices .r7-pct.nc{color:var(--text-muted)}
 #f-prices .r7-rg{display:grid;grid-template-columns:auto auto;grid-template-areas:"bar bar" "lo hi";row-gap:5px;align-items:center;min-width:0;font:500 .765rem/1 "JetBrains Mono",monospace;color:var(--text-muted);white-space:nowrap}
 #f-prices .r7-lo{grid-area:lo}
@@ -1193,10 +1190,8 @@ html.s7-no-hail #idx1-land .land-grid{grid-template-columns:minmax(0,1fr)}
 #cot-rows .r7-up{color:var(--green)}
 #cot-rows .r7-dn{color:var(--red)}
 #cot-rows .r7-dim{opacity:.85}
-/* Light theme: darker up/down for these small figures, measured to 4.5:1 on the widget. */
+/* Up and down: the one green and one red in both themes (Dec 12, 2026; measured in test/up-down-tokens.test.mjs). */
 html[data-theme="light"] #cot-rows .cot-dir.short,html[data-theme="light"] #cot-rows .cot-chg.dn{color:var(--red)}
-html[data-theme="light"] #cot-rows .r7-up{color:#23663f}
-html[data-theme="light"] #cot-rows .r7-dn{color:#9a3620}
 .r7-nc-usda{font-family:"JetBrains Mono",monospace;font-size:.765rem;color:var(--text-muted);margin-top:4px;font-variant-numeric:tabular-nums}
 #r7-pa-now{font-family:"JetBrains Mono",monospace;font-size:.765rem;color:var(--text-muted);min-height:1.1em;font-variant-numeric:tabular-nums}
 @media(max-width:600px){
@@ -1875,7 +1870,7 @@ html[data-look] #idx1-land .m-fold--lite>summary.m-fold-sum>span{color:var(--tex
 @media(max-width:360px){
 .daily-teaser .teaser-line1{flex-wrap:wrap!important}
 }
-/* Off-palette red (#ef4444) was 3.8:1 on the light theme; the --red token
+/* Off-palette red (var(--red)) was 3.8:1 on the light theme; the --red token
    passes AA in both. */
 :is(.spray-day.stop .spray-day-status,.cot-dir.short,.cot-verdict.short,.cot-chg.dn,.tariff-status-badge.elevated,.tariff-row-rate.elevated,.crop-ge-val.poor,.crop-chg.dn,.export-pace-pct.behind,.fert-chg-val.up,.yc-pill--bad,.dh-fc--stop){color:var(--red)!important}
 [data-theme="light"] :is(.s7-note,.gs-more,.pbc-more) a{color:#86600f}

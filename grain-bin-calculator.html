@@ -9,8 +9,8 @@
   <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <!-- /static-nav:fonts -->
-  <link rel="preload" href="/components/styles.css?v=31" as="style">
-  <link rel="stylesheet" href="/components/styles.css?v=31">
+  <link rel="preload" href="/components/styles.css?v=32" as="style">
+  <link rel="stylesheet" href="/components/styles.css?v=32">
   <link rel="icon" href="/img/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
   <link rel="apple-touch-icon"                    href="/img/apple-touch-icon.png">
@@ -129,6 +129,8 @@
     .content-section { max-width: 1100px; margin: 24px auto 0; }
     .content-section h2 { font-family:var(--font-display); font-size: 1.1rem; color: var(--text); margin-bottom: 8px; font-weight: 600; }
     .content-section p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.65; margin-bottom: 14px; }
+    /* Reading width (Dec 12, 2026; --measure in styles.css): the reading text only, not the cards or the calculator */
+    .content-section p, .gb-sources li, .by-tl li:not(:has(input)), #dealer-check p.gb-small, .src-fold p.gb-small, .by-kit p.by-fine, #bin-print p.by-lede, .by-left p.by-hint { max-width: var(--measure); }
     .content-section a { color: var(--green); }
     #pack:disabled { opacity: .55; cursor: not-allowed; }
     .gb-byline { font-size: 0.8rem; color: var(--text-dim); max-width: 1100px; margin: -4px auto 12px; }

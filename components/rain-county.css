@@ -3,6 +3,8 @@
    from components/styles.css tokens, so light and dark both work. */
 .rc { max-width: 980px; margin: 0 auto; padding: 0 16px 2.5rem; }
 .rc h1 { margin: .2rem 0 .7rem; max-width: 24em; }
+/* Reading width (Dec 12, 2026; --measure in styles.css): the page's text and lists, not its print, map or tables */
+.rc :is(p, li):not(.rc-buy, .rc-links, :has(.btn)) { max-width: var(--measure); }   /* a line of buttons or links keeps its 46em: they stay where they were */
 .rc h2 { font-size: var(--fs-xl); margin: 2rem 0 .5rem; line-height: 1.25; }
 .rc p, .rc li { line-height: 1.6; }
 .rc p { margin: 0 0 .8rem; }
