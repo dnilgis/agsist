@@ -256,7 +256,10 @@
   /* The line under the hero: which region each number is from, the newest
      posted date and the co-op count. */
   /* Dec 6, 2026 (answers first, no walls of text): one short line. The region is in the lede and the
-     heading, so it is not said a third time here. With nothing current: empty(). */
+     heading, so it is not said a third time here. With nothing current: empty().
+     Dec 12, 2026: no "Read <date>" here any more. It printed the day the file was written, which moves on a
+     run where a co-op page failed. The page says once, in its made-by line, the day every co-op page was last
+     read with prices (checkedLine(), the file's checked date, baked by scripts/bake_fert_page.mjs). */
   function bar(data, today) {
     var d = valid(data, today);
     if (!d) return empty(data, today);
@@ -264,7 +267,15 @@
     d.summary.forEach(function (p) { (p.coops || []).forEach(function (id) { ids[id] = 1; }); });
     /* the co-ops whose prices are on the cards (a co-op read with no price, or none current, is not counted) */
     return 'From ' + count(Object.keys(ids).length || d.coops_current, 'co-op', 'co-ops') + (n ? ', newest price posted <strong>' + esc(shortDate(n, true)) + '</strong>' : '') +
-      staleNote(d, n) + '. Read ' + esc(shortDate(String(d.generated || '').slice(0, 10), true)) + '.';
+      staleNote(d, n) + '.';
+  }
+
+  /* The made-by line's first sentence: "Data: each co-op’s posted price, last checked Dec 11, 2026.", from the file's
+     checked date (fetch_coop_fert.py: the last run that read every co-op page with prices). No checked date in the
+     file: the schedule only, never a date it cannot back. */
+  function checkedLine(data) {
+    var c = String((data && data.checked) || '').slice(0, 10);
+    return 'Data: each co-op’s posted price, ' + (isDate(c) ? 'last checked ' + shortDate(c, true) : 'read each weekday') + '.';
   }
 
   /* The newest date any co-op row shows with a real cash price and no flag, current or not. */
@@ -323,7 +334,7 @@
     return t ? t + more(data, today) : '';
   }
 
-  var api = { valid: valid, reage: reage, section: section, top: top, more: more, bar: bar, empty: empty, last: last, newest: newest,
+  var api = { valid: valid, reage: reage, section: section, top: top, more: more, bar: bar, checkedLine: checkedLine, empty: empty, last: last, newest: newest,
     card: card, posted: posted, shortDate: shortDate, days: days, ctToday: ctToday, STATE: STATE };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.FertCoops = api;
