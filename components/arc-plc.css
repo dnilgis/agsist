@@ -1,6 +1,8 @@
 /* ARC or PLC calculator and its state/county pages (components/arc-plc.js,
    scripts/build_arc_plc.py). Site tokens only, so light and dark both work. */
 .ap-wrap{max-width:920px;margin:0 auto;padding:var(--page-top) 16px 3rem;color:var(--text);line-height:var(--lh-body)}
+/* Reading width on the hub and state pages (Dec 12, 2026; --measure in styles.css); the county pages' cards keep theirs */
+#main.ap-wrap:not(.ap-simple) :is(p,li){max-width:var(--measure)}
 .ap-wrap h1{margin:.2rem 0 .7rem}
 .ap-wrap h2,.ap-h2{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;line-height:var(--lh-snug);margin:2rem 0 .6rem;color:var(--text)}
 .ap-wrap h3,.ap-h3{font-size:var(--fs-lg);font-weight:700;margin:1.3rem 0 .4rem;color:var(--text)}

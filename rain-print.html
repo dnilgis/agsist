@@ -891,6 +891,8 @@
   /* No sponsors on Rain Print (2026-10-18): the shared footer's Advertise link, its supporter strip and the
      static footer's Sponsor link stay hidden on this page. Done here, not in loader.js or footer.html. */
   #site-footer a[href^="/sponsor"],#site-footer a[href^="/sponsor"]+.footer-sep,#site-footer #footer-adspace{display:none!important}
+    /* Reading width for the folds below the order box (Dec 12, 2026; --measure in styles.css) */
+  section[aria-labelledby="rp-faq-h"] details p,#rp-terms p,#rp-biz-d :is(p,li){max-width:calc(var(--measure) - 2ch)}
   </style>
 </head>
 <body class="no-sw">

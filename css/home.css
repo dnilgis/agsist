@@ -970,6 +970,8 @@ html.has-zip #bids-list-area:has(.bids-skeleton){min-height:760px}
 .land-v .n{font-family:"JetBrains Mono",monospace}
 .land-s{font-size:.824rem;color:var(--text-dim);line-height:1.45}
 .land-ask{margin:0 0 8px;font-size:.882rem;line-height:1.4}
+/* Reading width for the two long text blocks (Dec 12, 2026; --measure in styles.css) */
+#answer-price-home p,.hp-terms p{max-width:var(--measure)}
 .land-ask a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .land-links{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.824rem}
 .land-links a{color:var(--text-dim);text-decoration:none;display:inline-flex;min-height:32px;align-items:center}
