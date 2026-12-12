@@ -355,7 +355,7 @@
      from its own signup dates. */
   function arcplc(el) {
     var ds = String(el.getAttribute('data-deadlines') || '').split(/\s+/), now = Date.now();
-    /* a date in another year carries its year (Dec 11 2026: after the Dec 18 reminder day the ask
+    /* a date in another year carries its year (after the Dec 18 reminder day the ask
        said "Mar 15" under "Sign up for 2026 by Dec 18", which read as this coming March of 2026) */
     var yr = new Date(now).getFullYear();
     function when(x) { return md(x) + (x.getFullYear() !== yr ? ', ' + x.getFullYear() : ''); }
