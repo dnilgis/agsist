@@ -1,0 +1,1 @@
+Look: the farm sale email ask leaves home's first screen, one green and one red for up and down, softer dark dim text, reading text near 70 letters a line (styles.css?v=32, home.css?v=57, home.js?v=37, rain-county.css?v=22, here.js?v=79, ARC/PLC v32)
