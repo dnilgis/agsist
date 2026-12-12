@@ -178,16 +178,30 @@ function cotMarkCard(key, present) {
    (components/cot-glance.js row: market | long or short | rank | change). The
    rank and the weight word come with cot-analysis.json for the same report;
    until then the cells carry neither rather than guess. */
+/* The line under "Funds this week": the crowded verdict when it fits one line, else the report's dates ("As of Tue,
+   Dec 8, released Fri, Dec 11"). Dec 11, 2026: while the release bar on top says "Updated today with the report of
+   Tuesday, Dec 8", those dates would say the same thing twice above the answer, so the dates are left out then (the line
+   keeps its room, so nothing under it moves); on any other state of the bar they stay. cotTick() calls this again when
+   the bar changes state. */
+function cotBarDated() {
+  var G = window.AgCotGlance, bar = document.getElementById('cot-rel');
+  if (!G || !G.release || !COT_SUMMARY || !bar || bar.hidden || !bar.getClientRects().length) return false;
+  var r = G.release(COT_SUMMARY, cxAligned() ? CX_A : null, Date.now());
+  return !!r && r.state === 'updated';
+}
+function renderGlanceVerdict() {
+  var G = window.AgCotGlance, v = document.getElementById('cg-verdict');
+  if (!G || !COT_SUMMARY || !v) return;
+  var cx = cxAligned() ? CX_A : null;
+  var vt = G.verdict(COT_SUMMARY, cx), alt = cotBarDated() ? '' : G.asOfShort(COT_SUMMARY, cx);
+  v.textContent = vt || alt;
+  if (vt && v.scrollWidth > v.clientWidth + 1) v.textContent = alt;   /* one line only */
+}
 function renderGlance() {
   var G = window.AgCotGlance, tb = document.getElementById('cg-rows');
   if (!G || !COT_SUMMARY) return;
   var cx = cxAligned() ? CX_A : null;
-  var v = document.getElementById('cg-verdict');
-  if (v) {
-    var vt = G.verdict(COT_SUMMARY, cx), alt = G.asOfShort(COT_SUMMARY, cx);
-    v.textContent = vt || alt;
-    if (vt && v.scrollWidth > v.clientWidth + 1) v.textContent = alt;   /* one line only */
-  }
+  renderGlanceVerdict();
   if (!tb) return;
   var rs = G.rows(COT_SUMMARY, cx);
   tb.innerHTML = rs.map(function (r) {
@@ -342,8 +356,8 @@ function renderCard(key, d) {
   var currPct = Math.max(0, Math.min(100, ((net  - min52) / range) * 100));
   var fillStart = Math.min(zeroPct, currPct);
   var fillWidth = Math.abs(currPct - zeroPct);
-  var fillClr = isLong ? 'rgba(74,171,76,.35)' : 'rgba(239,68,68,.32)';
-  var dotClr  = isLong ? 'var(--green)' : '#ef4444';
+  var fillClr = isLong ? 'rgba(var(--green-rgb),.35)' : 'rgba(var(--red-rgb),.32)';
+  var dotClr  = isLong ? 'var(--green)' : 'var(--red)';
 
   var zeroEl = document.getElementById('zero-' + key);
   var fillEl = document.getElementById('fill-' + key);
@@ -651,8 +665,9 @@ function cotTick(){
     /* the first paint is not news; later changes of state are */
     if (live && COT_REL_STATE) live.textContent = r.state === 'countdown' ? 'Next report: ' + r.next.replace(/^Next report: /, '') : r.text;
     COT_REL_STATE = r.state;
-    /* the answer line's "Next report" follows the bar */
+    /* the answer line's "Next report" follows the bar, and the dates line under "Funds this week" with it */
     if (window.AgCotChart && window.AgCotChart.answerLine) window.AgCotChart.answerLine();
+    renderGlanceVerdict();
   }
 }
 cotTick();

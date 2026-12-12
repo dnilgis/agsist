@@ -26,6 +26,8 @@
 
 /* the first-screen answer */
 .crh{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:1rem 1.1rem 1.1rem;margin:1rem 0 1.4rem}
+/* Dec 11, 2026: a reader with a state on record: the answer and its pickers hold their room, hidden, until the page script has drawn that state (custom-rates.html sets cr-hold before paint) */
+html.cr-hold .crh-a,html.cr-hold .crh-chips,html.cr-hold .crh-pick{visibility:hidden}
 .crh-pick{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:.6rem .8rem;margin:0 0 .7rem}
 .crh-pick>label:first-child{grid-area:q}.crh-pick>label:last-child{grid-area:s}.crh-pick>.crh-count{grid-area:c}
 .crh-pick{grid-template-areas:"q s" "c c"}
@@ -79,6 +81,8 @@
 .crb-l[data-lay=stack] .crb-sl,.crb-l[data-lay=stack] .crb-sh{display:block;right:0}
 .crb-l[data-lay=stack] .crb-sh{top:calc(100% + 46px)}
 .crb-l[data-lay=stack]{margin-bottom:4.65rem}
+/* first paint only (the page script drops data-narrow once it measures): names that fit one line from 360 px stack under it */
+@media(max-width:359px){.crb-l[data-narrow=stack] .crb-lh{display:none}.crb-l[data-narrow=stack] .crb-sl,.crb-l[data-narrow=stack] .crb-sh{display:block;right:0}.crb-l[data-narrow=stack] .crb-sh{top:calc(100% + 46px)}.crb-l[data-narrow=stack]{margin-bottom:4.65rem}}
 .cro-b .crb{margin-bottom:1.15rem}
 .crb-l s{padding:0 6px;margin-left:-6px;border-radius:var(--r-md)}
 .crb-l i{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}

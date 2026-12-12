@@ -1,1 +1,0 @@
-Signups and stamps: the ARC/PLC reminder ask prints the year on a date in another year, the nearest bid email box names the town with its state, printed pages show the update date, not yesterday (signup-ask.js?v=27, loader.js?v=39 and CV 127, county-near-bid.js?v=9, asof.css?v=3)
