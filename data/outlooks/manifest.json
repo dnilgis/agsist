@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-11T06:07:47+00:00",
+  "fetched_at": "2026-12-12T00:01:15+00:00",
   "files": {
     "noaa_prcp_30day.gif": {
       "bytes": 316413,
@@ -37,7 +37,7 @@
     },
     "usdm_latest.png": {
       "bytes": 385674,
-      "changed": true,
+      "changed": false,
       "data_valid": "2026-12-08",
       "sha256": "265107a28043f6e6280932347507fecbb8ab0f2ba2a55573725317c300d60bac",
       "source": "https://droughtmonitor.unl.edu/data/png/20261208/20261208_usdm.png",
