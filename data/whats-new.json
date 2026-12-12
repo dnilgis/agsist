@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-12-fert-checked",
+   "date": "2026-12-12",
+   "title": "Fertilizer page shows when co-op prices were checked",
+   "line": "The fertilizer page now gives two dates: when each co-op posted its price, and when we last checked every co-op page.",
+   "link": "/fertilizer"
+  },
+  {
+   "id": "2026-12-12-state-bids-fold",
+   "date": "2026-12-12",
+   "title": "State cash bid pages are shorter",
+   "line": "Each state's town lists now open with a tap, the count on the button. A ZIP box under the best bids finds the bids nearest you.",
+   "link": "/cash-bids/iowa/"
+  },
+  {
    "id": "2026-12-12-track-record-checked",
    "date": "2026-12-12",
    "title": "Forecast record shows when it was checked",
@@ -14,6 +28,13 @@
    "title": "Dates that say their year",
    "line": "The ARC/PLC reminder names the year on a deadline next year. The nearest bid email box names the town and state. Printed pages show the update date.",
    "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-12-ui-look",
+   "date": "2026-12-12",
+   "title": "Easier reading, one green and one red",
+   "line": "Long text keeps to about 70 letters a line. Up is the same green and down the same red on every price. Dark mode text is a little softer.",
+   "link": "/"
   },
   {
    "id": "2026-12-11-cot-fast",
