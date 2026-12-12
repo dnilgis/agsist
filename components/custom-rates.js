@@ -250,8 +250,8 @@
     var c = function (v) { return dollars(shown(v, op.u) * n * f); };
     var me = S.st && op.by[sv(S.st)] ? op.by[sv(S.st)][0] : null;
     var head = me != null ? c(me) + ' at ' + stName(sv(S.st)) + '\'s average' :
-      op.md != null ? c(op.md) + ' at the middle' : op.n === 1 ? c(op.by[Object.keys(op.by)[0]][0]) + ' at ' + stName(Object.keys(op.by)[0]) + '\'s average' : '';
-    var mid = me != null && op.md != null ? '. ' + c(op.md) + ' at the middle' : '';
+      op.md != null ? c(op.md) + ' at the median' : op.n === 1 ? c(op.by[Object.keys(op.by)[0]][0]) + ' at ' + stName(Object.keys(op.by)[0]) + '\'s average' : '';
+    var mid = me != null && op.md != null ? '. ' + c(op.md) + ' at the median' : '';
     var rng = op.lo != null ? (head ? '. ' : '') + c(op.lo) + ' to ' + c(op.hi) + ' across the states' : '';
     return '<label class="cr-qty">For <input type="number" inputmode="numeric" min="0" step="any" data-qu="' + esc(op.u) + '" value="' + n + '" aria-label="How many ' + esc(q[1]) + '"> ' + esc(q[1]) + '</label>: ' +
       '<b>' + head + '</b>' + mid + rng + '.';
