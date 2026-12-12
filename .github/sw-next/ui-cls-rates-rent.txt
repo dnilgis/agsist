@@ -1,0 +1,1 @@
+Custom rates and cash rent pages hold still on a phone: the answer paints at its final size, a saved state waits for its own number, the rent ask keeps its room; site breadcrumbs on custom rates; /cot in the site red and green, no second date line under the bar (custom-rates.js?v=13, custom-rates.css?v=10, cot-page.js?v=15)
