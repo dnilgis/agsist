@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-12-fert-checked",
+ "date": "2026-12-12",
+ "title": "Fertilizer page shows when co-op prices were checked",
+ "line": "The fertilizer page now gives two dates: when each co-op posted its price, and when we last checked every co-op page.",
+ "link": "/fertilizer"
+}
