@@ -7,9 +7,9 @@
  ],
  "cadence": "weekly",
  "source": "USDA AMS, North Carolina Production Cost Report (Weekly)",
- "credit": "USDA AMS, North Carolina Production Cost Report (Weekly), Nov 24, 2026",
- "published": "2026-11-24",
- "week_begin": "2026-11-23",
+ "credit": "USDA AMS, North Carolina Production Cost Report (Weekly), Dec 11, 2026",
+ "published": "2026-12-11",
+ "week_begin": "2026-12-07",
  "terms": "Dealer asking prices, low, high and average, as USDA printed them.",
  "products": [
   {
@@ -22,14 +22,10 @@
    "high": 825.0,
    "avg": 767.5,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 767.5,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 648.5,
     "change": 119.0
    },
@@ -43,18 +39,14 @@
    "freight": "F.O.B.",
    "low": 490.0,
    "high": 900.0,
-   "avg": 635.0,
+   "avg": 640.0,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 635.0,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 410.0,
-    "change": 225.0
+    "change": 230.0
    },
    "why_year": null
   },
@@ -68,14 +60,10 @@
    "high": 1086.0,
    "avg": 985.5,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 985.5,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 1007.5,
     "change": -22.0
    },
@@ -91,14 +79,10 @@
    "high": 595.0,
    "avg": 557.67,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 557.67,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 542.33,
     "change": 15.34
    },
@@ -114,14 +98,10 @@
    "high": 702.0,
    "avg": 624.0,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 624.0,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 585.67,
     "change": 38.33
    },
@@ -137,14 +117,10 @@
    "high": 592.0,
    "avg": 553.0,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 553.0,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 526.33,
     "change": 26.67
    },
@@ -160,14 +136,10 @@
    "high": 810.0,
    "avg": 753.33,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 753.33,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 700.67,
     "change": 52.66
    },
@@ -183,14 +155,10 @@
    "high": 99.0,
    "avg": 85.33,
    "thin": false,
-   "prev": {
-    "published": "2026-11-13",
-    "avg": 85.33,
-    "change": 0.0
-   },
-   "why_prev": null,
+   "prev": null,
+   "why_prev": "no_prev_report",
    "year": {
-    "published": "2025-11-26",
+    "published": "2025-12-12",
     "avg": 78.33,
     "change": 7.0
    },
@@ -366,6 +334,12 @@
     585.0,
     702.0,
     624.0
+   ],
+   [
+    "2026-12-11",
+    585.0,
+    702.0,
+    624.0
    ]
   ],
   "blend-10-10-10": [
@@ -533,6 +507,12 @@
    ],
    [
     "2026-11-24",
+    492.0,
+    592.0,
+    553.0
+   ],
+   [
+    "2026-12-11",
     492.0,
     592.0,
     553.0
@@ -706,6 +686,12 @@
     725.0,
     810.0,
     753.33
+   ],
+   [
+    "2026-12-11",
+    725.0,
+    810.0,
+    753.33
    ]
   ],
   "dap": [
@@ -873,6 +859,12 @@
    ],
    [
     "2026-11-24",
+    885.0,
+    1086.0,
+    985.5
+   ],
+   [
+    "2026-12-11",
     885.0,
     1086.0,
     985.5
@@ -1046,6 +1038,12 @@
     68.0,
     99.0,
     85.33
+   ],
+   [
+    "2026-12-11",
+    68.0,
+    99.0,
+    85.33
    ]
   ],
   "potash": [
@@ -1213,6 +1211,12 @@
    ],
    [
     "2026-11-24",
+    510.0,
+    595.0,
+    557.67
+   ],
+   [
+    "2026-12-11",
     510.0,
     595.0,
     557.67
@@ -1386,6 +1390,12 @@
     490.0,
     900.0,
     635.0
+   ],
+   [
+    "2026-12-11",
+    490.0,
+    900.0,
+    640.0
    ]
   ],
   "urea": [
@@ -1553,6 +1563,12 @@
    ],
    [
     "2026-11-24",
+    710.0,
+    825.0,
+    767.5
+   ],
+   [
+    "2026-12-11",
     710.0,
     825.0,
     767.5
@@ -3743,11 +3759,89 @@
      "change": 0.0
     }
    }
+  },
+  {
+   "published": "2026-12-11",
+   "week_begin": "2026-12-07",
+   "items": {
+    "ams": {
+     "name": "Ammonium Sulfate",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 585.0,
+     "high": 702.0,
+     "avg": 624.0,
+     "change": 0.0
+    },
+    "blend-10-10-10": {
+     "name": "Blend (10-10-10)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 492.0,
+     "high": 592.0,
+     "avg": 553.0,
+     "change": 0.0
+    },
+    "calcium-nitrate": {
+     "name": "Calcium Nitrate",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 725.0,
+     "high": 810.0,
+     "avg": 753.33,
+     "change": 0.0
+    },
+    "dap": {
+     "name": "DAP (Diammonium Phosphate 18-46-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 885.0,
+     "high": 1086.0,
+     "avg": 985.5,
+     "change": 0.0
+    },
+    "lime": {
+     "name": "Lime",
+     "unit": "$/ton",
+     "freight": "Delivered (Applied)",
+     "low": 68.0,
+     "high": 99.0,
+     "avg": 85.33,
+     "change": 0.0
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 510.0,
+     "high": 595.0,
+     "avg": 557.67,
+     "change": 0.0
+    },
+    "uan30": {
+     "name": "Liquid Nitrogen (30-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 490.0,
+     "high": 900.0,
+     "avg": 640.0,
+     "change": 5.0
+    },
+    "urea": {
+     "name": "Urea (46-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 710.0,
+     "high": 825.0,
+     "avg": 767.5,
+     "change": 0.0
+    }
+   }
   }
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-11T20:25:56Z",
+  "checked": "2026-12-12T02:10:46Z",
   "notes": []
  }
 }
