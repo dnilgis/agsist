@@ -56,8 +56,7 @@
   --fs-xl: 1.35rem;
   --fs-title: clamp(1.65rem, 1.1rem + 2.2vw, 2.5rem);
   --lh-tight: 1.12; --lh-snug: 1.35; --lh-body: 1.65;
-  /* Reading width (Dec 12, 2026): 52ch of Inter holds near 70 letters a line. Pages cap their own reading
-     blocks with it, by selector, never a page-wide main p rule (cards and grids); test/prose-measure-browser.test.mjs */
+  /* Reading width (Dec 12, 2026): 52ch is near 70 letters a line; pages cap their own reading blocks with it */
   --measure: 52ch;
   --title-case: none;
   --link: var(--brand);

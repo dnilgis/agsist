@@ -1032,9 +1032,7 @@ html[data-theme="light"] #daily-teaser-sponsor:not(.empty-state){color:var(--ad-
 .prices-strip .t-unit{font:500 .765rem/1 "JetBrains Mono",monospace;color:var(--text-muted);margin-left:-.15rem}
 .prices-strip .t-price:empty+.t-unit{display:none}
 .prices-strip .t-price,.prices-strip .t-chg{font-variant-numeric:tabular-nums}
-/* Key contracts: unit beside the price. Up and down are the site's one green and one red
-   (var(--green), var(--red)) in both themes (Dec 12, 2026); test/up-down-tokens.test.mjs measures
-   them on the backgrounds behind these rows. */
+/* Key contracts: unit beside the price. Up and down: var(--green) and var(--red) in both themes (Dec 12, 2026) */
 #f-prices .price-cards-grid .r7-pl{display:flex;align-items:baseline;gap:8px;min-width:0}
 #f-prices .price-cards-grid .r7-pl .pc-price{min-width:0;overflow:visible}
 .r7-frac{font-size:.55em;font-weight:600;letter-spacing:0;margin-left:.15em}
