@@ -1,6 +1,6 @@
 {
  "schema": "agsist-audience/2",
- "built": "2026-12-11T12:01:41+00:00",
+ "built": "2026-12-12T01:56:26+00:00",
  "ranges": [
   {
    "id": "7d",
@@ -6223,28 +6223,28 @@
    "country": "US"
   },
   "bing": {
-   "start": "2026-11-13",
+   "start": "2026-11-20",
    "end": "2026-12-09",
    "rows": [
     {
      "q": "agsist",
-     "clicks": 48,
-     "impr": 352
-    },
-    {
-     "q": "grain markets today",
-     "clicks": 20,
-     "impr": 222
+     "clicks": 55,
+     "impr": 446
     },
     {
      "q": "grain prices at coop pawnee city ne",
-     "clicks": 16,
-     "impr": 30
+     "clicks": 40,
+     "impr": 60
     },
     {
-     "q": "grain prices today",
-     "clicks": 14,
-     "impr": 405
+     "q": "grain markets today",
+     "clicks": 26,
+     "impr": 189
+    },
+    {
+     "q": "agri trails co-op grain prices",
+     "clicks": 19,
+     "impr": 54
     },
     {
      "q": "dorchester coop pawnee city location grain prices",
@@ -6252,24 +6252,34 @@
      "impr": 26
     },
     {
-     "q": "agri trails co-op grain prices",
-     "clicks": 10,
-     "impr": 24
+     "q": "harvest fuel relief program 2026",
+     "clicks": 9,
+     "impr": 257
+    },
+    {
+     "q": "scoular grain cash bids today",
+     "clicks": 9,
+     "impr": 17
     },
     {
      "q": "corn prices today",
-     "clicks": 9,
-     "impr": 744
+     "clicks": 8,
+     "impr": 615
     },
     {
-     "q": "harvest fuel relief program 2026",
-     "clicks": 9,
-     "impr": 175
+     "q": "grain prices today",
+     "clicks": 8,
+     "impr": 352
     },
     {
-     "q": "grain markets",
+     "q": "arc plc",
+     "clicks": 7,
+     "impr": 136
+    },
+    {
+     "q": "iowa state custom farming rates 2026",
      "clicks": 6,
-     "impr": 181
+     "impr": 807
     },
     {
      "q": "scoular grain cash bids",
@@ -6277,34 +6287,19 @@
      "impr": 28
     },
     {
-     "q": "grain prices today near me",
+     "q": "arc plc calculator",
      "clicks": 6,
-     "impr": 16
-    },
-    {
-     "q": "arc plc",
-     "clicks": 5,
-     "impr": 111
+     "impr": 12
     },
     {
      "q": "harvest fuel relief program",
      "clicks": 5,
-     "impr": 106
+     "impr": 169
     },
     {
-     "q": "grain prices",
+     "q": "arc vs plc 2026",
      "clicks": 5,
-     "impr": 87
-    },
-    {
-     "q": "corn and soybean prices today",
-     "clicks": 5,
-     "impr": 29
-    },
-    {
-     "q": "scoular grain cash bids today",
-     "clicks": 5,
-     "impr": 13
+     "impr": 31
     },
     {
      "q": "texas a&m arc plc calculator",
@@ -6312,28 +6307,33 @@
      "impr": 7
     },
     {
-     "q": "iowa state custom farming rates 2026",
+     "q": "iowa custom rates 2026",
      "clicks": 4,
-     "impr": 621
+     "impr": 375
     },
     {
      "q": "harvest fuel relief",
      "clicks": 4,
-     "impr": 127
+     "impr": 155
     },
     {
-     "q": "arc vs plc 2026",
+     "q": "iowa custom farm rates 2026",
      "clicks": 4,
-     "impr": 19
+     "impr": 120
+    },
+    {
+     "q": "bunge bellevue ohio cash bids",
+     "clicks": 4,
+     "impr": 89
     }
    ],
    "country": "worldwide"
   }
  },
  "email": {
-  "subscribers": 395,
+  "subscribers": 401,
   "asOf": "2026-12-11",
-  "people": 509
+  "people": 515
  },
  "returns": {
   "through": "2026-12-09",
@@ -7248,41 +7248,41 @@
   "ga4": {
    "ok": true,
    "through": "2026-12-09",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "gsc": {
    "ok": true,
    "site": "sc-domain:agsist.com",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "email": {
    "ok": true,
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "returns": {
    "ok": true,
    "through": "2026-12-09",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "cotKit": {
    "ok": true,
    "through": "2026-12-09",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "aiVisits": {
    "ok": true,
    "through": "2026-12-09",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   },
   "fieldKit": {
    "ok": true,
    "through": "2026-12-09",
-   "fetched": "2026-12-11T12:01:41+00:00"
+   "fetched": "2026-12-12T01:56:26+00:00"
   }
  }
 }
