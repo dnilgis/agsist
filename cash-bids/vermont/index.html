@@ -63,6 +63,7 @@
 <main class="cbt-wrap" id="main" data-unread-only>
 <nav class="breadcrumb" aria-label="Breadcrumb" style="min-height:1.4em;margin:14px 0 6px"><a href="/">Home</a> &rsaquo; <a href="/cash-bids">Cash bids</a> &rsaquo; <span aria-current="page">Vermont</span></nav>
 <h1>Vermont cash grain bids and basis today</h1>
+<form class="cbt-zip" action="/cash-bids" method="get" role="search" style="margin:14px 0 12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)"><label for="cbt-zip-in" style="display:block;font-weight:700;margin:0 0 8px">The bids nearest your farm</label><div style="display:flex;gap:8px;max-width:26rem"><input id="cbt-zip-in" name="zip" type="tel" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required autocomplete="postal-code" placeholder="Enter ZIP code" style="flex:1;min-width:0;min-height:48px;box-sizing:border-box;padding:.6rem .9rem;font:inherit;font-size:1rem;color:var(--text);background:var(--surface2);border:2px solid var(--border);border-radius:var(--r-md)"><button type="submit" style="min-height:48px;padding:.6rem 1.2rem;border:none;border-radius:var(--btn-r);background:var(--btn-primary-bg);color:var(--btn-primary-ink);font:inherit;font-weight:700;cursor:pointer">Find bids</button></div></form>
 <p class="cbt-sub cbt-about">Bids and basis from elevators in the AGSIST network, read directly from each
 elevator&rsquo;s own bid board. This is the network&rsquo;s sample, not every elevator in Vermont; the
 <a href="/cash-bids">live cash bids page</a> finds the ones nearest your ZIP.</p>
@@ -70,7 +71,7 @@ elevator&rsquo;s own bid board. This is the network&rsquo;s sample, not every el
 <h2 id="basis">Vermont basis today</h2><div class="cbt-note"><b>No basis number today.</b> No elevator here had a fresh corn, soybean or wheat bid on a named futures month.</div>
 <h2 id="towns">0 towns with a current bid</h2>
 <div class="cbt-note"><b>No current bid.</b> No elevator the AGSIST network reads in this state has a bid we could confirm right now.</div>
-<h2>Towns with elevators AGSIST does not read yet</h2><p class="cbt-cloud"><a href="/cash-bids/vermont/saint-albans-bay">Saint Albans Bay</a></p>
+<h2>Towns with elevators AGSIST does not read yet</h2><details class="cbt-later cbt-fold"><summary>All 1 town</summary><p class="cbt-cloud"><a href="/cash-bids/vermont/saint-albans-bay">Saint Albans Bay</a></p></details>
 <aside class="ag-sponsor-ribbon" data-slot="cash-bids-vermont"></aside>
 <p class="cbt-sub" style="margin-top:18px"><a href="/cash-bids">Cash bids by ZIP</a> &middot; <a href="/basis#by-state">Basis in every state, and USDA regions vs normal</a> &middot; <a href="/cash-bid-index">AGSIST Cash Bid Index</a></p>
 <nav class="xl-st" aria-label="Same state on AGSIST" style="font-size:.85rem;line-height:1.8;margin:18px 0"><b>Vermont on AGSIST:</b> <a href="/rent/vermont">Cash rent</a> &middot; <a href="/farmland-atlas/vermont/">Farmland Atlas</a> &middot; <a href="/land-sales/vermont/">Farmland sales</a> &middot; <a href="/rain/vermont">Rain by county</a> &middot; <a href="/prf/vermont">PRF pasture insurance</a> &middot; <a href="/hail-map/vermont">Hail map</a></nav>
