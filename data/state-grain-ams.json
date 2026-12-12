@@ -1,6 +1,6 @@
 {
  "schema": "agsist-state-grain-ams/1",
- "generated": "2026-12-11T23:28:26Z",
+ "generated": "2026-12-12T15:10:27Z",
  "method": "USDA AMS state daily grain reports through My Market News. Country elevator bids only. Basis is USDA's reported figure, withheld where USDA's rows disagree or too few regions report.",
  "states": {
   "IA": {

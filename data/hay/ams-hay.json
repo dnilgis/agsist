@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T23:28:20Z",
+ "updated": "2026-12-12T15:10:20Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, state hay reports",
  "note": "Confirmed trades as AMS reports them, $ per ton, by grade and bale type. Each report has its own date. Not blended with the NASS monthly prices in hay-prices.json.",
  "reports": [
@@ -161,7 +161,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -382,7 +382,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -392,7 +392,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -613,7 +613,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -1529,7 +1529,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -1539,7 +1539,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    },
    "title": "Iowa Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
@@ -1720,7 +1720,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -1730,7 +1730,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -1816,7 +1816,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -1826,7 +1826,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -1917,7 +1917,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -2048,7 +2048,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -2058,44 +2058,114 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    },
    "title": "Montana Direct Hay Report",
-   "heading": "Direct Hay Weighted Average Report for week ending 11/27/2026",
-   "date": "2026-11-25",
-   "week_ending": "2026-11-27",
-   "last_reported": "2026-11-09",
+   "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
+   "date": "2026-12-11",
+   "week_ending": "2026-12-11",
+   "last_reported": "2026-11-23",
    "tons": {
     "hay": {
-     "week": 32.0,
-     "last": 180.0,
-     "year": 900.0
-    },
-    "straw": {
-     "week": 0.0,
-     "last": 150.0,
-     "year": 75.0
+     "week": 3710.0,
+     "last": 32.0,
+     "year": 1910.0
     },
     "total": {
-     "week": 32.0,
-     "last": 330.0,
-     "year": 975.0
+     "week": 3710.0,
+     "last": 32.0,
+     "year": 1910.0
     }
    },
-   "comment": "Compared to last report(11-13-26): Hay sold generally steady. Demand for hay is mostly moderate. Supplies are mostly moderate. Hay sale have slowed drastically as warm weather and fall regrowth continue to keep cattle out on pastures and range. Many remain out on pasture and range despite some fall snow. Fall regrowth and warm weather coupled with early hay purchases have curbed hay demand over the last few weeks.",
+   "comment": "Compared to last report(11-27-26): Hay sold generally steady. Demand for hay is mostly moderate to good. Demand has increased in the southern portions of the state as ranchers look to purchase hay in this tax year. Supplies have also tightened as ranchers have been active in purchasing hay over the last few weeks. Supplies are mostly light to moderate depending on location.",
    "rows": [
     {
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
-     "grade": "Fair",
+     "grade": "Good",
+     "basis": "trade",
+     "region": null,
+     "bale": "Large Round",
+     "qty": 1800.0,
+     "lo": 225.0,
+     "hi": 250.0,
+     "avg": 229.17,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
+     "grade": "Good",
      "basis": "trade",
      "region": null,
      "bale": "Large Square 3x4",
-     "qty": 32.0,
-     "lo": 230.0,
-     "hi": 230.0,
-     "avg": 230.0,
+     "qty": 500.0,
+     "lo": 225.0,
+     "hi": 225.0,
+     "avg": 225.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa/Grass Mix",
+     "grade": "Good",
+     "basis": "trade",
+     "region": null,
+     "bale": "Large Square 3x4",
+     "qty": 110.0,
+     "lo": 225.0,
+     "hi": 225.0,
+     "avg": 225.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Barley",
+     "grade": "",
+     "basis": "trade",
+     "region": null,
+     "bale": "Large Round",
+     "qty": 600.0,
+     "lo": 200.0,
+     "hi": 200.0,
+     "avg": 200.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Grass",
+     "grade": "Utility",
+     "basis": "trade",
+     "region": null,
+     "bale": "Large Square 3x4",
+     "qty": 200.0,
+     "lo": 180.0,
+     "hi": 180.0,
+     "avg": 180.0,
+     "freight": "F.O.B.",
+     "desc": "Old Crop"
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa/Grass Mix",
+     "grade": "Fair",
+     "basis": "trade",
+     "region": "North",
+     "bale": "Large Round",
+     "qty": 500.0,
+     "lo": 150.0,
+     "hi": 160.0,
+     "avg": 153.0,
      "freight": "F.O.B.",
      "desc": ""
     }
@@ -2260,7 +2330,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -2481,7 +2551,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -2762,7 +2832,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -2938,7 +3008,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -2948,7 +3018,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    },
    "title": "Utah Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
@@ -3154,7 +3224,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    },
    "title": "Nevada Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -3225,7 +3295,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3235,7 +3305,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3245,7 +3315,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3255,7 +3325,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3265,7 +3335,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3275,7 +3345,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3285,7 +3355,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3295,7 +3365,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3305,7 +3375,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3441,7 +3511,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3451,7 +3521,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 10 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -3872,7 +3942,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -4188,7 +4258,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -4339,7 +4409,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   },
   {
@@ -4349,7 +4419,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 5 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-11T23:28:20Z"
+    "checked": "2026-12-12T15:10:20Z"
    }
   }
  ]
