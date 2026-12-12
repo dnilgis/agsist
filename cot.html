@@ -113,7 +113,7 @@
 .cot-pctl.cold { color:var(--cx-cold); }
 .cot-insight { font-size:0.765rem; line-height:1.5; color:var(--text-dim); margin-top:.5rem; padding-top:.5rem; border-top:1px solid var(--border); }
 .cot-insight b { color:var(--text); font-weight:700; }
-.cot-insight .up { color:var(--green); } .cot-insight .dn { color:#ef4444; }
+.cot-insight .up { color:var(--green); } .cot-insight .dn { color:var(--red); }
 .cot-read { border:1px solid var(--border-2); background:var(--surface2); border-radius:var(--r-lg); padding:.9rem 1.1rem; margin-bottom:1.25rem; }
 .cot-read-tag { font-family:var(--font-body); font-size:0.755rem; font-weight:800; letter-spacing:0; text-transform:none; color:var(--text-dim); margin-bottom:.35rem; }
 .cot-read-body { font-size:.86rem; line-height:1.6; color:var(--text); }
@@ -168,7 +168,7 @@
   line-height: 1.15; letter-spacing: -.01em;
 }
 .cvb-badge.long  { color: var(--green); }
-.cvb-badge.short { color: #ef4444; }
+.cvb-badge.short { color: var(--red); }
 .cvb-badge.mixed { color: var(--text-dim); }
 .cvb-text { font-size: .85rem; color: var(--text-muted); line-height: 1.55; max-width: 68ch; }
 .cvb-meta {
@@ -204,7 +204,7 @@
   padding: .12rem .45rem; border-radius:var(--r-lg); border: 1px solid;
 }
 .cot-card-verdict.long  { color: var(--green); background: var(--surface2);  border-color: var(--border-2); }
-.cot-card-verdict.short { color: #ef4444;      background: var(--surface2);  border-color: var(--border-2); }
+.cot-card-verdict.short { color: var(--red);      background: var(--surface2);  border-color: var(--border-2); }
 .cot-card-verdict.flat  { color: var(--text-muted); background: var(--surface2); border-color: var(--border); }
 
 .cot-card-net {
@@ -212,12 +212,12 @@
   line-height: 1; margin-bottom: .1rem;
 }
 .cot-card-net.long  { color: var(--green); }
-.cot-card-net.short { color: #ef4444; }
+.cot-card-net.short { color: var(--red); }
 .cot-card-net.flat  { color: var(--text-dim); }
 
 .cot-card-chg { font-family: 'JetBrains Mono', monospace; font-size:0.78rem; font-weight: 700; margin-bottom: .5rem; }
 .cot-card-chg.up { color: var(--green); }
-.cot-card-chg.dn { color: #ef4444; }
+.cot-card-chg.dn { color: var(--red); }
 .cot-card-chg.nc { color: var(--text-muted); }
 
 .cot-card-bar-wrap {
@@ -239,15 +239,12 @@
 /* ── Chart section ── */
 
 /* ── Explainer ── */
-/* 2026-10-08 light mode: the bright red and blue fail on white (3.8:1 and
-   2.7:1); light mode takes darker inks. */
+/* 2026-10-08 light mode: the bright blue fails on white (2.7:1); light mode takes a darker ink.
+   Dec 11, 2026: short, down and the gain colour are the site's own --red and --green, light and dark (styles.css). */
 :root { --cx-cold:#5ba3e0; }
 [data-theme="light"] { --cx-cold:#2563a8; }
-[data-theme="light"] .cot-insight .dn, [data-theme="light"] .cvb-badge.short, [data-theme="light"] .cot-card-verdict.short,
-[data-theme="light"] .cot-card-net.short, [data-theme="light"] .cot-card-chg.dn { color:#b91c1c; }
 [data-theme="light"] .cot-explainer-title { color:#2b6cb0; }
 [data-theme="light"] .cx-pick button[aria-pressed="true"] { color:#735410; }
-[data-theme="light"] .cx-hz button[aria-pressed="true"] { color:#256b41; }
 .cot-explainer {
   background: var(--surface); border: 1px solid var(--border); border-radius:var(--r-lg);
   padding: 1rem 1.1rem; margin-bottom: 1.25rem;
@@ -1013,7 +1010,7 @@ details.fold.cot-all>.fold-body{padding:1rem 0 0}
 <script src="/components/share-kit.js?v=1"></script>
 <script src="/components/cot-kit.js?v=3"></script>
 <script src="/components/cot-chart.js?v=13"></script>
-<script src="/components/cot-page.js?v=14"></script>
+<script src="/components/cot-page.js?v=15"></script>
 <script src="/components/qr.js?v=11"></script>
 <script src="/components/cot-print.js?v=5"></script>
 <script src="/components/cot-share.js?v=2"></script>

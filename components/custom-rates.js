@@ -196,6 +196,7 @@
       if (!bar.offsetParent || !bar.querySelector('.crb-lh')) return;
       var r = bar.getBoundingClientRect();
       var inside = function (e) { var q = e.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; };
+      bar.removeAttribute('data-narrow');   /* the first paint's guess for phones under 360 px; measured from here on */
       bar.setAttribute('data-lay', 'dots');
       var lo = bar.querySelector('.crb-lo'), hi = bar.querySelector('.crb-hi');
       if (lo.getBoundingClientRect().right + 12 <= hi.getBoundingClientRect().left && inside(lo) && inside(hi)) return;
@@ -249,8 +250,8 @@
     var c = function (v) { return dollars(shown(v, op.u) * n * f); };
     var me = S.st && op.by[sv(S.st)] ? op.by[sv(S.st)][0] : null;
     var head = me != null ? c(me) + ' at ' + stName(sv(S.st)) + '\'s average' :
-      op.md != null ? c(op.md) + ' at the middle' : op.n === 1 ? c(op.by[Object.keys(op.by)[0]][0]) + ' at ' + stName(Object.keys(op.by)[0]) + '\'s average' : '';
-    var mid = me != null && op.md != null ? '. ' + c(op.md) + ' at the middle' : '';
+      op.md != null ? c(op.md) + ' at the median' : op.n === 1 ? c(op.by[Object.keys(op.by)[0]][0]) + ' at ' + stName(Object.keys(op.by)[0]) + '\'s average' : '';
+    var mid = me != null && op.md != null ? '. ' + c(op.md) + ' at the median' : '';
     var rng = op.lo != null ? (head ? '. ' : '') + c(op.lo) + ' to ' + c(op.hi) + ' across the states' : '';
     return '<label class="cr-qty">For <input type="number" inputmode="numeric" min="0" step="any" data-qu="' + esc(op.u) + '" value="' + n + '" aria-label="How many ' + esc(q[1]) + '"> ' + esc(q[1]) + '</label>: ' +
       '<b>' + head + '</b>' + mid + rng + '.';
@@ -929,6 +930,7 @@
         status('');
         sheetUi();
         setState(first, true);
+        document.documentElement.classList.remove('cr-hold');   /* the answer is drawn for the reader's state: show it */
         /* a saved ZIP with no state on record yet: the state comes from our own ZIP table, unless the reader picked one meanwhile */
         if (!first && window.AgSavedPlace) window.AgSavedPlace.full().then(function (pl) {
           if (!S.st && pl && pl.state && S.b.names[pl.state]) setState(pl.state, true);
@@ -939,6 +941,7 @@
       })
       .catch(function () {
         S.failed = true;
+        document.documentElement.classList.remove('cr-hold');
         status('The going rates did not load, so your state and the per-state numbers are not shown. The rates below are as of the last build; each state\'s page still has its whole survey.', true);
         $('cr-me').textContent = 'Not loaded.';
         var qb = $('cr-quote'); if (qb) qb.innerHTML = '<p class="fine">The quote needs the rates, which did not load. Reload to try again.</p>';

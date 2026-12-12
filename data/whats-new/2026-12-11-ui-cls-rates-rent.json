@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-11-ui-cls-rates-rent",
+ "date": "2026-12-11",
+ "title": "Custom rates and cash rent pages hold still",
+ "line": "On a phone the custom rates answer and the cash rent email box no longer push the page down as they load. Funds this week shows the report date once.",
+ "link": "/custom-rates"
+}
