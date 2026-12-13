@@ -26,7 +26,8 @@
   var STATUSES = ['mfj', 'single', 'hoh', 'mfs'];
   function num(v) { return typeof v === 'number' && isFinite(v); }
   function n0(v) { return num(v) ? v : 0; }
-  function c2(v) { return Math.round((v + (v >= 0 ? 1e-9 : -1e-9)) * 100) / 100; }
+  /* to the cent, half away from zero, as the forms round each line (the 1e-6 of a cent absorbs float error) */
+  function c2(v) { return (v < 0 ? -1 : 1) * Math.round(Math.abs(v) * 100 + 1e-6) / 100; }
 
   /* tax on taxable income from a schedule of [over, rate, base] rows */
   function schedTax(rows, ti) {
@@ -50,16 +51,16 @@
   }
 
   function seTax(F, profit, wages) {
-    var se = F.se, ne = profit > 0 ? profit * se.net_earnings_factor : 0;
+    var se = F.se, ne = profit > 0 ? c2(profit * se.net_earnings_factor) : 0;
     if (ne < se.min_net_earnings) ne = 0;
     var room = Math.max(0, se.ss_wage_base - Math.max(0, n0(wages)));
-    var ss = Math.min(ne, room) * se.ss_rate, med = ne * se.medicare_rate;
-    return { ne: ne, ss: ss, medicare: med, total: ss + med, half: (ss + med) * se.deductible_half };
+    var ss = c2(Math.min(ne, room) * se.ss_rate), med = c2(ne * se.medicare_rate);
+    return { ne: ne, ss: ss, medicare: med, total: c2(ss + med), half: c2((ss + med) * se.deductible_half) };
   }
   function addlMedicare(F, status, wages, ne) {
     var a = F.additional_medicare, thr = a[status], w = Math.max(0, n0(wages));
     var onW = Math.max(0, w - thr), onSE = Math.max(0, ne - Math.max(0, thr - w));
-    return (onW + onSE) * a.rate;
+    return c2((onW + onSE) * a.rate);
   }
 
   /* the whole estimate. p = {status, profit, wages, other} */
@@ -68,25 +69,25 @@
     var profit = n0(p.profit), wages = Math.max(0, n0(p.wages)), other = n0(p.other);
     var se = seTax(F, profit, wages);
     var am = addlMedicare(F, status, wages, se.ne);
-    var agi = profit + wages + other - se.half;
+    var agi = c2(profit + wages + other - se.half);
     var std = F.standard_deduction[status];
-    var tiBefore = Math.max(0, agi - std);
-    var q = F.qbi, qbiBase = Math.max(0, profit - se.half), qbi = 0, qbiOut = false;
-    if (tiBefore <= q.threshold[status]) qbi = Math.min(q.rate * qbiBase, q.rate * tiBefore);
+    var tiBefore = Math.max(0, c2(agi - std));
+    var q = F.qbi, qbiBase = Math.max(0, c2(profit - se.half)), qbi = 0, qbiOut = false;
+    if (tiBefore <= q.threshold[status]) qbi = c2(Math.min(q.rate * qbiBase, q.rate * tiBefore));
     else if (qbiBase > 0) qbiOut = true;
-    var ti = Math.max(0, tiBefore - qbi);
+    var ti = Math.max(0, c2(tiBefore - qbi));
     var rows = F.brackets[status];
-    var income = schedTax(rows, ti);
+    var income = c2(schedTax(rows, ti));
     return {
       status: status, profit: profit, wages: wages, other: other,
       se: se, addlMedicare: am, agi: agi, std: std, tiBeforeQbi: tiBefore, qbi: qbi, qbiLeftOut: qbiOut, ti: ti,
-      incomeTax: income, total: income + se.total + am, bracket: rateAt(rows, ti), next: nextEdge(rows, ti)
+      incomeTax: income, total: c2(income + se.total + am), bracket: rateAt(rows, ti), next: nextEdge(rows, ti)
     };
   }
   function totalAt(F, p, profit) { var q = {}; for (var k in p) q[k] = p[k]; q.profit = profit; return estimate(F, q).total; }
 
   /* what $1,000 more farm profit adds to this year's federal tax */
-  function per1000(F, p) { return totalAt(F, p, n0(p.profit) + 1000) - totalAt(F, p, n0(p.profit)); }
+  function per1000(F, p) { return c2(totalAt(F, p, n0(p.profit) + 1000) - totalAt(F, p, n0(p.profit))); }
 
   /* farm profit to add before taxable income reaches the next bracket edge (whole dollars, rounded up) */
   function toNextEdge(F, p) {
@@ -105,7 +106,7 @@
     var add = Math.max(0, n0(bu)) * Math.max(0, n0(price));
     var base = estimate(F, p).total, more = totalAt(F, p, n0(p.profit) + add);
     var k = totalAt(F, p, n0(p.profit) + 1000 * Math.max(0, n0(price))) - base;
-    return { revenue: add, taxIfSold: more, taxIfJanuary: base, change: more - base, per1000bu: k };
+    return { revenue: c2(add), taxIfSold: more, taxIfJanuary: base, change: c2(more - base), per1000bu: c2(k) };
   }
 
   /* prepaid inputs: the 50% of other farm expenses limit (Pub. 225 chapter 4) */
@@ -114,7 +115,7 @@
     var over = lim != null && a > lim;
     var now = exception || lim == null ? a : Math.min(a, lim);
     var base = estimate(F, p).total, after = totalAt(F, p, n0(p.profit) - now);
-    return { amount: a, limit: lim, over: over, deductNow: now, carried: a - now, change: after - base, checked: lim != null };
+    return { amount: a, limit: lim, over: over, deductNow: now, carried: c2(a - now), change: c2(after - base), checked: lim != null };
   }
 
   /* section 179 cap: dollar limit after the phase-out, then the business income limit */
@@ -145,12 +146,12 @@
     var c = Math.max(0, n0(cost));
     var cap = s179Cap(F, c, c, n0(p.profit) + n0(p.wages));
     var base = estimate(F, p).total;
-    var hy = c * macrsRow(F, years)[0], mq = c * F.macrs.mid_quarter_q4_first_year[String(years)] / 100;
-    function after(d) { return totalAt(F, p, n0(p.profit) - d) - base; }
+    var hy = c2(c * macrsRow(F, years)[0]), mq = c2(c * F.macrs.mid_quarter_q4_first_year[String(years)] / 100);
+    function after(d) { return c2(totalAt(F, p, n0(p.profit) - d) - base); }
     return {
       cost: c, years: years,
       s179: { deduct: cap.allowed, carryover: cap.carryover, change: after(cap.allowed) },
-      bonus: { deduct: c * F.bonus.rate, change: after(c * F.bonus.rate) },
+      bonus: { deduct: c2(c * F.bonus.rate), change: after(c2(c * F.bonus.rate)) },
       macrs: { deduct: hy, change: after(hy), mq4: mq, mq4change: after(mq) }
     };
   }
@@ -158,13 +159,13 @@
   /* Schedule J: tax with elected farm income spread over the three base years (2026 Schedule J lines) */
   function scheduleJ(F, status, ti, efi, base) {
     var J = F.schedule_j, e = Math.max(0, Math.min(n0(efi), Math.max(0, n0(ti))));
-    var t26 = schedTax(F.brackets[status], ti), line4 = schedTax(F.brackets[status], ti - e), add = 0;
+    var t26 = c2(schedTax(F.brackets[status], ti)), line4 = c2(schedTax(F.brackets[status], ti - e)), add = 0;
     J.base_years.forEach(function (y, i) {
       var rows = J[String(y)][status], b = n0(base[i]);
-      add += schedTax(rows, b + e / 3) - schedTax(rows, b);
+      add += c2(schedTax(rows, b + e / 3)) - c2(schedTax(rows, b));
     });
-    var withJ = line4 + add;
-    return { efi: e, without: t26, withJ: withJ, saving: t26 - withJ };
+    var withJ = c2(line4 + add);
+    return { efi: e, without: t26, withJ: withJ, saving: c2(t26 - withJ) };
   }
   /* the elected farm income (in $100 steps, up to taxable income and farm profit) that saves the most */
   function bestJ(F, status, ti, farmIncome, base) {
