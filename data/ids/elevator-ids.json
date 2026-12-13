@@ -1,7 +1,7 @@
 {
  "schema": "agsist-elevator-ids/1",
  "note": "Which id each key holds. A key keeps its id; ids are never renumbered or reused. minted: AGSIST ids (a + 5 digits) with the key that first held each; into: merged into a bids-repo elevId. events: every merge and split. retired: bids-repo ids the bids repo folded into another row (into), or that left its directory with no fold (rule vanished: into the one row all their keys match, else a new AGSIST id; an event back if the id returns), never used again; their keys hold the survivor; keys: the keys that held it when it was retired (the Oct 27 2026 retirements filled from this ledger as it stood before them, commit 3dd4c29b39d).",
- "next": 567,
+ "next": 568,
  "minted": {
   "a00001": {
    "first": "basis:AL|AGREX INC|MONTGOMERY",
@@ -2396,6 +2396,10 @@
   "a00566": {
    "first": "basis:IA|SCOULAR|CORLEY",
    "since": "2026-12-01"
+  },
+  "a00567": {
+   "first": "basis:ND|VALLEY UNITED COOP|BUXTON",
+   "since": "2026-12-13"
   }
  },
  "retired": {
@@ -2719,6 +2723,15 @@
    "rule": "phone",
    "keys": [
     "basis:SD|WEST-CON|ABERDEEN"
+   ]
+  },
+  "e7js8ymc85": {
+   "into": "a00567",
+   "on": "2026-12-13",
+   "rule": "vanished",
+   "keys": [
+    "basis:ND|VALLEY UNITED COOP|BUXTON",
+    "bids:Valley United Coop||Buxton|ND"
    ]
   },
   "e7vxhxfvpa": {
@@ -5323,6 +5336,12 @@
     "e9tjk3czve"
    ],
    "why": "some keys now match a bids-repo row"
+  },
+  {
+   "on": "2026-12-13",
+   "retire": "e7js8ymc85",
+   "into": "a00567",
+   "why": "gone from the bids repo's directory with no mergedFrom; its keys keep a new AGSIST id"
   }
  ],
  "keys": {
@@ -7995,7 +8014,7 @@
   "basis:ND|VALLEY UNITED CO-OP|HILLSBORO": "e4c63b6g81",
   "basis:ND|VALLEY UNITED CO-OP|REYNOLDS": "egktc8kgbv",
   "basis:ND|VALLEY UNITED COOP|ALTON": "e4c63b6g81",
-  "basis:ND|VALLEY UNITED COOP|BUXTON": "e7js8ymc85",
+  "basis:ND|VALLEY UNITED COOP|BUXTON": "a00567",
   "basis:ND|VALLEY UNITED COOP|REYNOLDS-BUXTON": "exphtfek27",
   "basis:ND|VALLEY UNITED COOP|THOMPSON": "e8ydhj7f09",
   "basis:ND|WALSH GRAIN TERMINAL|WALSH GRAIN TERMINAL": "eyjbrdp9dy",
@@ -9677,7 +9696,7 @@
   "bids:VERBIO North America LLC||Nevada|IA": "emknz275z3",
   "bids:Valley Springs Farmers Coop||Valley Springs|SD": "ehxkgda35t",
   "bids:Valley United Coop||Alton|ND": "e4c63b6g81",
-  "bids:Valley United Coop||Buxton|ND": "e7js8ymc85",
+  "bids:Valley United Coop||Buxton|ND": "a00567",
   "bids:Valley United Coop||Halstad|MN": "exzd9bd8m9",
   "bids:Walnut Hill Grain LLC||Shelby|OH": "e1419mq87d",
   "bids:Wheatfield Grain||Crescent City|IL": "edqf6z0rb3",

@@ -383,7 +383,8 @@
       var gap = usual - total, U = commas(usual.toFixed(dp)), gAbs = Math.abs(gap), gmin = numOk(D.gapmin) ? +D.gapmin : 0.5;   // D.gapmin: the smallest difference the page itself prints (Field Scout: 0.25)
       m.uText = preview ? U + ' in normal by ' + fmtDate(D.asof) : U + ' in a normal year' + (+D.miss > 0 ? ', same days' : '');
       // each fact once: the headline says the percent, the rows say this year, the normal and the gap
-      m.gapText = gAbs >= gmin ? commas(gAbs.toFixed(dp)) + ' in' + (gap > 0 ? ' short' : ' more') : '';
+      // the gap as the page prints it (16.40 less 15.90 is 0.4999... in floating point; the page says 0.50, Taos County NM Dec 13 2026)
+      m.gapText = +gAbs.toFixed(dp) >= gmin ? commas(gAbs.toFixed(dp)) + ' in' + (gap > 0 ? ' short' : ' more') : '';
     }
     m.total = T; m.pct = numOk(D.pct) ? +D.pct : null;
     // quiet month ticks on the baseline (the wide design): the first of each month after Jan 1 that is not within 12 days of the last day
