@@ -13,6 +13,8 @@
      reduced motion), and Share / Save the picture: a 1200 x 630 card that stands alone.
      Fewer than 5 report days held: no chart, the two figures show instead.
    The drawing, readout, ranges, toggles, card and buttons are the shared kit, components/ag-chart.js.
+   - A price the fetch read but held back (status.hogs.held): the block says cash hogs are on hold, since when, why,
+     and the last price that passed, labelled as that; no chart (Dec 13, 2026).
    Exports window.AgHogCash (and module.exports for the tests). */
 (function (root) {
   'use strict';
@@ -52,9 +54,32 @@
   /* a year-ago day drawn on this year's axis; Feb 29 has no partner and is left out */
   function nextYear(d) { if (d.slice(5) === '02-29') return null; return (+d.slice(0, 4) + 1) + d.slice(4); }
 
+  /* The hold (Dec 13, 2026): when the fetch read USDA's report but refused its price (status.hogs.held, the day it began),
+     the block says so and since when, with the last price it could check, labelled as that. From Nov 20 the negotiated base
+     ran more than 30% under lean hog futures and the page hid the block once that price was 5 trading days old, saying
+     nothing. A plain fetch failure is not a hold: the stale rule still applies to it. */
+  function heldOf(doc) {
+    var st = doc && doc.status && doc.status.hogs, h = doc && doc.hogs, n = h && (h.negotiated || h.total);
+    if (!st || st.ok !== false || !iso(st.held) || !h || !iso(h.report_date) || !n || !pos(n.base)) return null;
+    var killed = (h.slaughter_dates || []).filter(iso).sort();
+    return { since: st.held, last: h.report_date, val: money(n.base), killed: killed,
+      why: /futures/.test(st.note || '') ? 'the price in the reports since then is more than 30% away from lean hog futures' : 'the reports since then did not pass our checks' };
+  }
+  function heldLine(H) {
+    return 'Cash hogs are on hold since ' + short(H.since) + ': ' + H.why + ', so we are not showing it until it can be checked. ' +
+      'The last price that passed was ' + H.val + ' a cwt in the ' + short(H.last) + ' report' +
+      (H.killed.length ? ' (hogs killed ' + H.killed.map(short).join(' and ') + ')' : '') + '.';
+  }
+
   /* What the block shows, or null to keep it hidden. */
   function view(doc, nowMs) {
     var h = doc && doc.hogs, n = h && h.negotiated;
+    var H = heldOf(doc);
+    if (H) {
+      var hc = doc.cutout, cut = null;
+      if (hc && iso(hc.date) && pos(hc.carcass) && !stale(hc.date, nowMs)) cut = { val: money(hc.carcass), date: hc.date, meta: long(hc.date), change: null, down: false };
+      return { held: H, hogs: null, cutout: cut, chart: null };
+    }
     if (!h || !n || !iso(h.report_date) || !pos(n.base)) return null;
     if (stale(h.report_date, nowMs)) return null;
     var hist = doc.history || {};
@@ -157,6 +182,12 @@
     return 'Cash hogs: national negotiated base price, barrows and gilts' + (k ? ' (' + esc(k) + ')' : '') + '. Pork cutout: negotiated sales. Source: USDA AMS, ' + esc(long(v.chart.to)) + '.';
   }
   function html(v) {
+    if (v.held) {
+      return '<div class="hc-figs"><div class="hc-fg"><span class="lbl">Cash hogs</span><div class="ct-price">On hold</div></div>' +
+        (v.cutout ? '<div class="hc-fg"><span class="lbl">Pork cutout</span><div class="ct-price">' + esc(v.cutout.val) + '</div></div>' : '') +
+        '<p class="ct-read hc-meta hc-held">' + esc(heldLine(v.held)) + (v.cutout ? ' Pork cutout: negotiated sales, ' + esc(v.cutout.meta) + '.' : '') +
+        ' Source: USDA AMS.</p></div>';
+    }
     if (v.chart) {
       var K = root.AgChart || KIT, st = story(K.slice(config(v), 92));
       return '<h3 class="hc-head">' + esc(st.head) + '</h3><p class="hc-take">' + esc(st.take) + '</p>' +
@@ -190,7 +221,7 @@
   }
 
   var KIT = root.AgChart || (typeof require === 'function' ? require('./ag-chart.js') : null);
-  var api = { view: view, render: render, config: config, story: story, html: html, tradingDays: tradingDays, stale: stale, STALE_TRADING_DAYS: STALE_TRADING_DAYS };
+  var api = { view: view, render: render, config: config, story: story, html: html, tradingDays: tradingDays, stale: stale, heldLine: heldLine, STALE_TRADING_DAYS: STALE_TRADING_DAYS };
   root.AgHogCash = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
