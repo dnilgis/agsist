@@ -225,12 +225,12 @@
       {"id": "retirement", "name": "Solo 401(k), SEP and cash balance plans", "verdict": "real", "srcs": [["p560", "What's New; chapters 2 and 4; chapter 5, Rate Table for Self-Employed"], ["i8995", "what reduces qualified business income"]]},
       {"id": "estate", "name": "Estate tools: special use value, section 6166 and step-up", "verdict": "real", "srcs": [["rp2532", "sections 2.14 and 4.41"], ["i706", "Section 6166 Installment Payments"], ["p559", "Basis of inherited property"], ["p551", "Property Received as a Gift"]]},
       {"id": "syndicated", "name": "Syndicated conservation easements", "verdict": "trap", "status": "listed transaction", "srcs": [["n201710", "the listing notice"], ["ir202630", "item 9, Non-cash charitable contribution schemes"], ["p526", "Reminders, the 2.5 times basis rule"]]},
-      {"id": "captive", "name": "Micro-captive insurance (section 831(b))", "verdict": "trap", "status": "listed transaction or transaction of interest", "srcs": [["td10029", "26 CFR 1.6011-10 and 1.6011-11"], ["ir2024105", "Micro-captive insurance arrangements"]]},
-      {"id": "mis", "name": "Monetized installment sales", "verdict": "trap", "status": "proposed as a listed transaction", "srcs": [["ir2023139", "the proposed regulations"], ["ir2024104", "Monetized installment sales"]]},
+      {"id": "captive", "name": "Micro-captive insurance (section 831(b))", "verdict": "trap", "status": "transactions of interest", "srcs": [["td10029", "26 CFR 1.6011-10 and 1.6011-11"], ["ir2024105", "Micro-captive insurance arrangements"]]},
+      {"id": "mis", "name": "Monetized installment sales", "verdict": "trap", "status": "proposed regulations", "srcs": [["ir2023139", "the proposed regulations"], ["ir2024104", "Monetized installment sales"]]},
       {"id": "mills", "name": "Research credit and ERC refund mills", "verdict": "trap", "status": "Dirty Dozen", "srcs": [["ir202485", "Employee Retention Credit promoters"], ["rcfaq", "the five items of information"]]},
-      {"id": "pure-trust", "name": "Pure trust schemes", "verdict": "trap", "status": "abusive trust", "srcs": [["abtrust", "Facts (Section I)"]]},
-      {"id": "hobby", "name": "Hobby farm losses (section 183)", "verdict": "trap", "status": "not deductible", "srcs": [["p225", "chapter 4, Not-for-Profit (Hobby) Farming"]]},
-      {"id": "qsbs", "name": "The small business stock exclusion (section 1202)", "verdict": "trap", "status": "farming excluded", "srcs": [["p550", "chapter 4, Section 1202 exclusion, active business test"]]}
+      {"id": "pure-trust", "name": "Pure trust schemes", "verdict": "trap", "status": "abusive trust tax evasion schemes", "srcs": [["abtrust", "Facts (Section I)"]]},
+      {"id": "hobby", "name": "Hobby farm losses (section 183)", "verdict": "trap", "status": "Not deductible", "srcs": [["p225", "chapter 4, Not-for-Profit (Hobby) Farming"]]},
+      {"id": "qsbs", "name": "The small business stock exclusion (section 1202)", "verdict": "trap", "status": "Farming is excluded", "srcs": [["p550", "chapter 4, Section 1202 exclusion, active business test"]]}
     ]
   },
   "items": [
