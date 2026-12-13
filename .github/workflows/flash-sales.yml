@@ -1,0 +1,113 @@
+name: Flash Sales
+
+# USDA's daily export sales announcements (the "flash sales"), read the moment FAS posts them on a business day.
+# The run waits in its job from 8:00 ET (scripts/fetch_flash_sales.py: every 15 s, every 5 s from 8:58:30 to
+# 9:06, once a minute to 9:30) and writes the pre-written story (scripts/report_story.py). No email: no reader list
+# gets flash sales yet. New schedule lines (approved Dec 13): 7:41 AM ET winter (12:41 UTC) and summer (11:41 UTC).
+
+on:
+  schedule:
+    - cron: '41 12 * * 1-5'
+    - cron: '41 11 * * 1-5'
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 15"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ ((github.event.workflow_run.name == 'Fetch Grain Bids' && vars.CLOCK_LIVE == '1') || (github.event.workflow_run.name == 'Tick 15' && !(contains(github.event.workflow_run.display_title, ' flash-sales.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))) && format('flash-sales-{0}', github.run_id) || 'flash-sales' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 15' || (contains(github.event.workflow_run.display_title, ' flash-sales.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cron_gate.py
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cron_gate.py tick --workflow flash-sales.yml --max-lag 30
+          --cron "41 12 * * 1-5"
+          --cron "41 11 * * 1-5"
+
+  flash-sales:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test the reader and the stories
+        run: |
+          python scripts/fetch_flash_sales.py --selftest
+          python scripts/report_story.py --selftest
+
+      - name: Wait for today's announcements (business days)
+        id: wait
+        timeout-minutes: 120
+        run: python scripts/fetch_flash_sales.py wait
+
+      - name: Pre-written flash sale story
+        if: steps.wait.outputs.found == '1'
+        run: python scripts/report_story.py write flash-sales
+
+      - name: Commit the flash sales
+        if: steps.wait.outputs.found == '1'
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          git add data/flash-sales.json data/report-stories/flash-sales.json
+          if git diff --staged --quiet; then echo "No change."; exit 0; fi
+          git commit -m "chore: flash sales $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            echo "push rejected (attempt $i), resyncing onto latest main"
+            cp data/flash-sales.json "$RUNNER_TEMP/flash-sales.json"
+            cp data/report-stories/flash-sales.json "$RUNNER_TEMP/report-story-fs.json"
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data/report-stories
+            cp "$RUNNER_TEMP/flash-sales.json" data/flash-sales.json
+            cp "$RUNNER_TEMP/report-story-fs.json" data/report-stories/flash-sales.json
+            git add data/flash-sales.json data/report-stories/flash-sales.json
+            if git diff --staged --quiet; then echo "remote already current"; exit 0; fi
+            git commit -m "chore: flash sales $(date -u +%F)"
+            sleep $(( (RANDOM % 4) + 1 ))
+          done
+          echo "::error::could not push the flash sales after 5 attempts"
+          exit 1
