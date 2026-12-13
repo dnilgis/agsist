@@ -92,6 +92,7 @@ jobs:
           set -eo pipefail
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
+          FILES="data/hay"
           [ -e data/hay ] || { echo "No output; nothing to commit."; exit 0; }
           bash scripts/push_changed.sh --msg "Update hay prices $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]" \
-            --then 'if [ -e data/hay/hay-prices.json ]; then python scripts/fetch_hay_prices.py --stamp; fi' --also hay-prices.html -- data/hay
+            --then 'if [ -e data/hay/hay-prices.json ]; then python scripts/fetch_hay_prices.py --stamp; fi' --also hay-prices.html -- $FILES
