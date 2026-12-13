@@ -58,7 +58,9 @@
   }
   /* nothing ticked: every item shows; otherwise the every-farm items and those for what is ticked */
   function ckShow() {
-    var picks = q('#ck-pick input:checked').map(function (b) { return b.value; });
+    var on = q('#ck-pick input:checked'), picks = on.map(function (b) { return b.value; });
+    var pk = $('ck-chosen');
+    if (pk) pk.textContent = on.length ? 'Picked: ' + on.map(function (b) { return b.parentNode.textContent.trim(); }).join(', ') + '.' : 'Picked: none, so every item is listed.';
     q('.ck-i').forEach(function (el) {
       var f = (el.getAttribute('data-for') || '').split(' ');
       el.hidden = picks.length > 0 && f.indexOf('all') < 0 && !f.some(function (x) { return picks.indexOf(x) >= 0; });

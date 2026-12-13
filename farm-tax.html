@@ -87,19 +87,20 @@
     .ft .srcs li{font-size:.86rem}
     @media(max-width:480px){.ft-answer{padding-left:12px;padding-right:12px}.ft-in input{width:7.4rem}fieldset.ft-in{padding-left:.6rem;padding-right:.6rem}.ft-t{font-size:.8rem}.ft-t th,.ft-t td{padding:.35rem .3rem}}
     @media print{#site-header,#site-footer,.skip,.breadcrumb,.ft-form,.ft-faq,.ft-rel{display:none!important}html,body,main{background:#fff!important;color:#000!important}.ft p,.ft li,.ft b,.ft-v{color:#000!important}}
-    .ck-pick{border:1px solid var(--border);border-radius:var(--r-lg,10px);padding:.6rem .8rem;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+    .ck-pick{border:1px solid var(--border);border-radius:var(--r-lg);padding:.6rem .8rem;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1rem}
     .ck-pick legend{font-weight:700;padding:0 .3rem}
     .ck-pick label,.ck-a label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px}
     .ck-hint{font-size:.84rem;color:var(--text-muted)}
+    .ck-chosen{font-size:.9rem;color:var(--text);margin:.2rem 0 .6rem}
     .ck-i{border-top:1px solid var(--border);padding:.6rem 0}
     .ck-i[hidden]{display:none}
     .ck-t,.ck-q{margin:.2rem 0}
     .ck-a{border:0;padding:0;margin:.2rem 0;display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center}
     .ck-a legend{float:left;margin-right:.6rem;font-size:.88rem;color:var(--text-muted)}
     .ck-n{display:block;font-size:.88rem;color:var(--text-muted)}
-    .ck-n textarea{display:block;width:100%;max-width:40rem;box-sizing:border-box;margin-top:.2rem;font:inherit;color:var(--text);background:var(--bg,transparent);border:1px solid var(--border);border-radius:6px;padding:.4rem}
+    .ck-n textarea{display:block;width:100%;max-width:40rem;box-sizing:border-box;margin-top:.2rem;font:inherit;color:var(--text);background:var(--bg,transparent);border:1px solid var(--border);border-radius:var(--r-md);padding:.4rem}
     .ck-s{font-size:.82rem;color:var(--text-muted);margin:.2rem 0}
-    .ck-btn{min-height:44px;padding:0 1rem;border:1px solid var(--border);border-radius:var(--r-lg,10px);background:transparent;color:var(--text);font:inherit;cursor:pointer}
+    .ck-btn{min-height:44px;padding:0 1rem;border:1px solid var(--border);border-radius:var(--r-lg);background:transparent;color:var(--text);font:inherit;cursor:pointer}
     @media print{
       html.ck-printing body>*:not(main),html.ck-printing .ft>*:not(.ck-print-keep){display:none!important}
       html.ck-printing .ck-print-keep{display:block!important}
@@ -314,6 +315,7 @@
         <label><input type="checkbox" value="family"> Hired family</label>
       </fieldset>
       <p class="ck-hint" id="ck-hint">Every item shows until you tick what applies; then only those items and the ones for every farm show.</p>
+      <p class="ck-chosen" id="ck-chosen">Picked: none, so every item is listed.</p>
       <h3 class="ck-h">For every farm</h3>
       <div class="ck-l" id="ck-all">
         <div class="ck-i" id="ck-deferred" data-for="all">
@@ -366,7 +368,7 @@
           <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Pub. 560, 2025 edition (2026 limits), chapters 2 and 4.</p>
         </div>
         <div class="ck-i" id="ck-est" data-for="all">
-          <p class="ck-t"><b>Estimated tax.</b> With two-thirds of gross income from farming, pay all 2026 estimated tax by Jan 15, 2027, or file and pay by Mar 1, 2027.</p>
+          <p class="ck-t"><b>Estimated tax.</b> If at least two-thirds of gross income for 2025 or 2026 is from farming, pay all 2026 estimated tax by Jan 15, 2027. Or file and pay by Mar 1, 2027.</p>
           <p class="ck-q"><b>Ask your accountant:</b> Does my farm income share meet the two-thirds test?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-est" value="yes"> Yes</label><label><input type="radio" name="ck-est" value="no"> No</label><label><input type="radio" name="ck-est" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-est"></textarea></label>
@@ -380,7 +382,7 @@
           <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026).</p>
         </div>
         <div class="ck-i" id="ck-fuel" data-for="all">
-          <p class="ck-t"><b>Fuel tax credit.</b> Federal tax on undyed fuel used on the farm for farming purposes comes back as a credit on Form 4136, filed with the return. Highway use does not count.</p>
+          <p class="ck-t"><b>Fuel tax credit.</b> Federal tax on undyed fuel used on the farm for farming purposes comes back as a credit on Form 4136, filed with the return. Or claim a refund on Form 8849 for any quarter with $750 or more, by the last day of the next quarter. Highway use does not count.</p>
           <p class="ck-q"><b>Ask your accountant:</b> Do my gallon records support a Form 4136 credit for 2026?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-fuel" value="yes"> Yes</label><label><input type="radio" name="ck-fuel" value="no"> No</label><label><input type="radio" name="ck-fuel" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-fuel"></textarea></label>
@@ -439,21 +441,21 @@
           <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-land">Splitting a land purchase</a>. </span>Source: Pub. 225 (2026), chapter 7, Depletion.</p>
         </div>
         <div class="ck-i" id="ck-machine" data-for="machine">
-          <p class="ck-t"><b>Tractors and machinery.</b> New farm machinery is 5-year property and used is 7-year. Section 179 or bonus can take the whole cost in 2026 if it is in service by Dec 31.</p>
+          <p class="ck-t"><b>Tractors and machinery.</b> New farm machinery is 5-year property and used is 7-year. Section 179 can take the whole cost in 2026 if it is in service by Dec 31. So can bonus, for property acquired after Jan 19, 2025.</p>
           <p class="ck-q"><b>Ask your accountant:</b> 179, bonus or regular, given my income this year and next?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-machine" value="yes"> Yes</label><label><input type="radio" name="ck-machine" value="no"> No</label><label><input type="radio" name="ck-machine" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-machine"></textarea></label>
           <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-tractor">Tractor examples</a>. </span>Source: Pub. 225 (2026), chapter 7, Table 7-1.</p>
         </div>
         <div class="ck-i" id="ck-bin" data-for="bin">
-          <p class="ck-t"><b>Grain bins.</b> A grain bin is 7-year property and Section 179 property, and bonus applies, once it is in service by Dec 31.</p>
+          <p class="ck-t"><b>Grain bins.</b> A grain bin is 7-year property and Section 179 property, once it is in service by Dec 31. Bonus applies if it was acquired after Jan 19, 2025.</p>
           <p class="ck-q"><b>Ask your accountant:</b> How should the pad and foundation be treated?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-bin" value="yes"> Yes</label><label><input type="radio" name="ck-bin" value="no"> No</label><label><input type="radio" name="ck-bin" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-bin"></textarea></label>
           <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-bin">Grain bin example</a>. </span>Source: Pub. 225 (2026), chapter 7.</p>
         </div>
         <div class="ck-i" id="ck-tile" data-for="tile land">
-          <p class="ck-t"><b>Drainage tile.</b> Drainage tile is 15-year property and Section 179 property, and bonus applies. The soil and water conservation deduction does not cover it.</p>
+          <p class="ck-t"><b>Drainage tile.</b> Drainage tile is 15-year property and Section 179 property, and bonus applies if acquired after Jan 19, 2025. The soil and water conservation deduction does not cover it.</p>
           <p class="ck-q"><b>Ask your accountant:</b> 179, bonus or 15-year depreciation for this tile?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-tile" value="yes"> Yes</label><label><input type="radio" name="ck-tile" value="no"> No</label><label><input type="radio" name="ck-tile" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-tile"></textarea></label>
