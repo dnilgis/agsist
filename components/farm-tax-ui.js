@@ -31,12 +31,48 @@
     $('ft-keep').checked = true;
     FIELDS.forEach(function (id) { if (s[id] != null && $(id)) $(id).value = s[id]; });
     if (s['ft-price'] != null && s['ft-price'] !== '') st.priceTyped = true;
+    if (s.ck) ckSet(s.ck);
   }
   function keep() {
     if (!$('ft-keep').checked) { lsSet(null); return; }
     var o = {};
     FIELDS.forEach(function (id) { if ($(id)) o[id] = $(id).value; });
+    o.ck = ckGet();
     lsSet(JSON.stringify(o));
+  }
+
+  /* ---- the year-end checklist: picks, Applies? answers and notes, kept only with the tick above ---- */
+  function q(sel) { var w = $('ck-sec'); return w ? Array.prototype.slice.call(w.querySelectorAll(sel)) : []; }
+  function ckGet() {
+    var o = { picks: [], ans: {}, notes: {} };
+    q('#ck-pick input:checked').forEach(function (b) { o.picks.push(b.value); });
+    q('.ck-a input:checked').forEach(function (r) { o.ans[r.name] = r.value; });
+    q('textarea[data-ck]').forEach(function (t) { if (t.value) o.notes[t.getAttribute('data-ck')] = t.value.slice(0, 2000); });
+    return o;
+  }
+  function ckSet(o) {
+    q('#ck-pick input').forEach(function (b) { b.checked = (o.picks || []).indexOf(b.value) >= 0; });
+    q('.ck-a input').forEach(function (r) { r.checked = o.ans && o.ans[r.name] === r.value; });
+    q('textarea[data-ck]').forEach(function (t) { var v = o.notes && o.notes[t.getAttribute('data-ck')]; if (typeof v === 'string') t.value = v; });
+    ckShow();
+  }
+  /* nothing ticked: every item shows; otherwise the every-farm items and those for what is ticked */
+  function ckShow() {
+    var picks = q('#ck-pick input:checked').map(function (b) { return b.value; });
+    q('.ck-i').forEach(function (el) {
+      var f = (el.getAttribute('data-for') || '').split(' ');
+      el.hidden = picks.length > 0 && f.indexOf('all') < 0 && !f.some(function (x) { return picks.indexOf(x) >= 0; });
+    });
+  }
+  function ckInit() {
+    var w = $('ck-sec');
+    if (!w) return;
+    w.addEventListener('change', function (ev) { if (ev.target && ev.target.closest && ev.target.closest('#ck-pick')) ckShow(); keep(); });
+    w.addEventListener('input', function (ev) { if (ev.target && ev.target.tagName === 'TEXTAREA') keep(); });
+    var b = $('ck-print'), root = document.documentElement;
+    if (b) b.addEventListener('click', function () { root.classList.add('ck-printing'); window.print(); });
+    window.addEventListener('afterprint', function () { root.classList.remove('ck-printing'); });
+    ckShow();
   }
 
   /* ---- the price ---- */
@@ -159,6 +195,7 @@
   function init() {
     rollover();
     if (!T || !$('ft-form')) return;
+    ckInit();
     restore();
     $('ft-form').addEventListener('input', function (ev) {
       if (ev.target && ev.target.id === 'ft-price') { st.priceTyped = ev.target.value !== ''; if (!st.priceTyped) pickPrice(); }

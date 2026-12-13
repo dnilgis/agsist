@@ -17,6 +17,9 @@
     "f8995": {"name": "IRS Form 8995 and its instructions, Qualified Business Income Deduction Simplified Computation, 2025 (the latest posted)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf"},
     "f1040es": {"name": "IRS Form 1040-ES, Estimated Tax for Individuals, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"},
     "osu2023": {"name": "Ohio State University Extension, Farm Office: Excess Fertilizer Tax Strategy, Robert Moore, Jan 24, 2023", "read": "2026-12-13", "url": "https://farmoffice.osu.edu/blog/tue-01242023-1205pm/excess-fertilizer-tax-strategy"},
+    "i1099mec": {"name": "IRS Instructions for Forms 1099-MISC and 1099-NEC, Rev. December 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"},
+    "p560": {"name": "IRS Publication 560, Retirement Plans for Small Business, 2025 edition (the latest posted; it gives the 2026 limits)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/p560.pdf"},
+    "i8995": {"name": "IRS Instructions for Form 8995, Qualified Business Income Deduction Simplified Computation, 2025 (the latest posted)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf"},
     "farmdoc2014": {"name": "farmdoc daily (University of Illinois): Donating Crops Can Mean Substantial 2014 Tax Savings for Farmers, Marc Lovell, Aug 22, 2014", "read": "2026-12-13", "url": "https://farmdocdaily.illinois.edu/2014/08/donating-crops-can-mean-substantial-2014-tax-savings.html"}
   },
   "brackets": {
@@ -63,7 +66,7 @@
   },
   "recovery_years": {
     "src": "p225", "where": "chapter 7, Table 7-1, Farm Property Recovery Periods (GDS)", "read": "2026-12-13",
-    "new_machinery": 5, "used_machinery": 7, "grain_bin": 7, "fences_ag": 7, "drainage": 15, "water_wells": 15, "paved_lots": 15, "farm_buildings": 20, "single_purpose_structures": 10,
+    "new_machinery": 5, "used_machinery": 7, "grain_bin": 7, "fences_ag": 7, "drainage": 15, "water_wells": 15, "paved_lots": 15, "farm_buildings": 20, "single_purpose_structures": 10, "breeding_cattle": 5, "breeding_goats_sheep": 5, "breeding_hogs": 3,
     "note": "New farm machinery is 5-year property when its original use starts with you and it was placed in service after 2017 (not grain bins, fences or land improvements). Farm 3, 5, 7 and 10-year property placed in service after 2017 may use 200% declining balance; farm 15 and 20-year property uses 150% declining balance (Pub. 225, chapter 7, Property used in farming business)."
   },
   "macrs": {
@@ -116,6 +119,23 @@
   "optional_method": {
     "src": "p225", "where": "chapter 12, Farm Optional Method and Table 12-1; Earning credits in 2026", "read": "2026-12-13",
     "gross_farm_income_max": 11340, "net_farm_profit_under": 8186, "max_net_earnings": 7560, "per_credit": 1890
+  },
+  "info_returns": {
+    "src": "i1099mec", "where": "What's New: Filing dates (section 6071(c)) and the increase in the threshold for tax years beginning after 2025", "read": "2026-12-13",
+    "nec_threshold": 2000, "nec_due_rule": "Jan 31; a Saturday, Sunday or legal holiday moves it to the next business day", "nec_due_2026_forms": "2027-02-01"
+  },
+  "retirement": {
+    "src": "p560", "where": "What's New (2026 limits); chapter 2, Deadline for setting up a SEP and Time limit for making contributions; chapter 4, Set-up deadline", "read": "2026-12-13",
+    "elective_deferral_2026": 24500, "defined_contribution_2026": 72000,
+    "sep_deadline": "due date of the return, including extensions", "qualified_plan_setup": "last day of the tax year, with an exception for a new one-participant 401(k)"
+  },
+  "fuel_credit": {
+    "src": "p225", "where": "chapter 14, Fuel Excise Tax Credits and Refunds, Farming purposes and Table 14-2 (Form 4136 with the return, or Form 8849 quarterly); chapter 3, Fuel tax credit and refund", "read": "2026-12-13",
+    "form": "4136"
+  },
+  "cooperatives": {
+    "src": "i8995", "where": "Who Can Take the Deduction (cooperatives, section 199A(g)) and Determining if information reported on your Form 1099-PATR is included in QBI (patron reduction, Form 8995-A)", "read": "2026-12-13",
+    "form_with_qualified_payments": "8995-A"
   },
   "items": [
     {"id": "fertility", "certainty": "unruled", "note": "No published ruling or regulation. Ohio State Extension reports a 1992 IRS technical advice memorandum that put the burden on the taxpayer to prove the extent, value and depletion rate; a TAM is not authority.", "srcs": [["osu2023", "Excess Fertilizer Tax Strategy"], ["p225", "chapter 6, Allocating the Basis; chapter 4, Fertilizer and Lime"]]},

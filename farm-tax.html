@@ -87,6 +87,31 @@
     .ft .srcs li{font-size:.86rem}
     @media(max-width:480px){.ft-answer{padding-left:12px;padding-right:12px}.ft-in input{width:7.4rem}fieldset.ft-in{padding-left:.6rem;padding-right:.6rem}.ft-t{font-size:.8rem}.ft-t th,.ft-t td{padding:.35rem .3rem}}
     @media print{#site-header,#site-footer,.skip,.breadcrumb,.ft-form,.ft-faq,.ft-rel{display:none!important}html,body,main{background:#fff!important;color:#000!important}.ft p,.ft li,.ft b,.ft-v{color:#000!important}}
+    .ck-pick{border:1px solid var(--border);border-radius:var(--r-lg,10px);padding:.6rem .8rem;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+    .ck-pick legend{font-weight:700;padding:0 .3rem}
+    .ck-pick label,.ck-a label{display:inline-flex;align-items:center;gap:.35rem;min-height:44px}
+    .ck-hint{font-size:.84rem;color:var(--text-muted)}
+    .ck-i{border-top:1px solid var(--border);padding:.6rem 0}
+    .ck-i[hidden]{display:none}
+    .ck-t,.ck-q{margin:.2rem 0}
+    .ck-a{border:0;padding:0;margin:.2rem 0;display:flex;flex-wrap:wrap;gap:0 1rem;align-items:center}
+    .ck-a legend{float:left;margin-right:.6rem;font-size:.88rem;color:var(--text-muted)}
+    .ck-n{display:block;font-size:.88rem;color:var(--text-muted)}
+    .ck-n textarea{display:block;width:100%;max-width:40rem;box-sizing:border-box;margin-top:.2rem;font:inherit;color:var(--text);background:var(--bg,transparent);border:1px solid var(--border);border-radius:6px;padding:.4rem}
+    .ck-s{font-size:.82rem;color:var(--text-muted);margin:.2rem 0}
+    .ck-btn{min-height:44px;padding:0 1rem;border:1px solid var(--border);border-radius:var(--r-lg,10px);background:transparent;color:var(--text);font:inherit;cursor:pointer}
+    @media print{
+      html.ck-printing body>*:not(main),html.ck-printing .ft>*:not(.ck-print-keep){display:none!important}
+      html.ck-printing .ck-print-keep{display:block!important}
+      html.ck-printing .ck-pick,html.ck-printing .ck-hint,html.ck-printing .ck-pr,html.ck-printing .ck-on{display:none!important}
+      .ck-i{break-inside:avoid;page-break-inside:avoid;border-top:1px solid #999}
+      .ck-i[hidden]{display:none!important}
+      .ck-a input{-webkit-appearance:none;appearance:none;width:14px;height:14px;border:1.5px solid #000;border-radius:2px;margin:0}
+      .ck-a input:checked{background:#000}
+      .ck-n textarea{min-height:5.5em;border:1px solid #666;resize:none;color:#000;background:#fff}
+      .ck-btn{display:none}
+      body{background:#fff!important;color:#000!important}
+    }
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://agsist.com/farm-tax#app", "name": "Farm tax planner", "url": "https://agsist.com/farm-tax", "description": "Free year-end farm tax planner for 2026: what selling grain now or in January, prepaying inputs, Section 179 and Schedule J do to your federal tax.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isAccessibleForFree": true, "author": {"@id": "https://agsist.com/#organization"}, "publisher": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com/"}, "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "All tools", "item": "https://agsist.com/tools"}, {"@type": "ListItem", "position": 3, "name": "Farm tax planner", "item": "https://agsist.com/farm-tax"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it better to sell grain before or after Jan 1?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your top rate this year against next year. Grain sold and paid for by Dec 31 is 2026 income; paid in January, 2027 income. Each 1,000 bushels adds the price times 1,000 to farm profit, taxed at your top income tax rate plus self-employment tax. The calculator shows that cost and how many bushels fit before the next bracket."}}, {"@type": "Question", "name": "What is the 50% rule for prepaid farm inputs?", "acceptedAnswer": {"@type": "Answer", "text": "On the cash method, prepaid feed, seed and fertilizer are deductible the year paid up to a limit. The limit is 50% of your other deductible farm expenses, depreciation included. The rest is deducted the year you use it. A farm-related taxpayer is exempt when the excess came from unusual circumstances. So is one whose prepaid supplies over the last 3 years were under 50% of other expenses."}}, {"@type": "Question", "name": "Does a grain bin paid for but not yet built qualify for Section 179?", "acceptedAnswer": {"@type": "Answer", "text": "No. Section 179 and bonus depreciation start the year the property is placed in service, which for a bin means built and ready to use. A bin paid for in December and finished in March is a 2027 deduction."}}, {"@type": "Question", "name": "Is drainage tile Section 179 property?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pub. 225 names field drainage tile, and fences that confine livestock, as farm land improvements that qualify for Section 179. Tile is 15-year property and qualifies for bonus depreciation too. It is not a section 175 soil and water expense; those are for earthen work."}}, {"@type": "Question", "name": "What is Schedule J farm income averaging?", "acceptedAnswer": {"@type": "Answer", "text": "Schedule J taxes part of this year's farm income at the rates of the 3 prior years. A third of the elected farm income is added to each of 2023, 2024 and 2025. It lowers income tax when one of those years had room in a lower bracket. It does not change self-employment tax."}}, {"@type": "Question", "name": "When are a farmer's estimated taxes due for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "If at least two-thirds of your gross income for 2025 or 2026 is from farming, pay all your 2026 estimated tax by Jan 15, 2027. Or file your 2026 return and pay all the tax by Mar 1, 2027, and no estimated payments are needed."}}, {"@type": "Question", "name": "Does a deferred payment contract move grain income to next year?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when it is a bona fide contract that pays in the next year and you cannot demand the money sooner. If the contract lets you take payment any time after delivery, the sale counts in the year of delivery."}}]}]}</script>
 <link rel="stylesheet" href="/components/src-fold.css?v=2">
@@ -266,9 +291,227 @@
       <h2 id="deadlines">Deadlines</h2>
       <ul class="ft-dl">
         <li><b>Dec 31, 2026.</b> Machines and bins in service, grain paid for, inputs paid for.</li>
+        <li><b>Dec 31, 2026.</b> Last day to set up a qualified retirement plan such as a 401(k) for 2026, with exceptions in Pub. 560.</li>
         <li><b>Jan 15, 2027.</b> Farmers can pay all 2026 estimated tax by this date, if at least two-thirds of gross income for 2025 or 2026 is from farming.</li>
+        <li><b>Feb 1, 2027.</b> Forms 1099-NEC for 2026 are due (Jan 31 falls on a Sunday).</li>
         <li><b>Mar 1, 2027.</b> Or file your 2026 return and pay all the tax by this date, and skip estimated payments.</li>
+        <li><b>With your 2026 return.</b> A SEP set up and funded by the due date, extensions included. Form 4136 for the fuel tax credit.</li>
       </ul>
+
+      <!-- checklist -->
+      <section class="ck-print-keep" id="ck-sec" aria-labelledby="checklist">
+      <h2 id="checklist">Year-end checklist for your accountant</h2>
+      <p>One line on each item, the question to ask, and room for notes. Print it or save it as a PDF to take along. Nothing here is sent anywhere. With "Remember these numbers on this device" ticked above, your answers stay in this browser.</p>
+      <fieldset class="ck-pick" id="ck-pick"><legend>What did you buy or sell this year?</legend>
+        <label><input type="checkbox" value="land"> Land</label>
+        <label><input type="checkbox" value="machine"> Tractor or machinery</label>
+        <label><input type="checkbox" value="bin"> Grain bin</label>
+        <label><input type="checkbox" value="tile"> Drainage tile</label>
+        <label><input type="checkbox" value="building"> Machine shed or other building</label>
+        <label><input type="checkbox" value="breeding"> Breeding livestock</label>
+        <label><input type="checkbox" value="prepaid"> Prepaid inputs</label>
+        <label><input type="checkbox" value="conservation"> Conservation work</label>
+        <label><input type="checkbox" value="family"> Hired family</label>
+      </fieldset>
+      <p class="ck-hint" id="ck-hint">Every item shows until you tick what applies; then only those items and the ones for every farm show.</p>
+      <h3 class="ck-h">For every farm</h3>
+      <div class="ck-l" id="ck-all">
+        <div class="ck-i" id="ck-deferred" data-for="all">
+          <p class="ck-t"><b>Deferred-payment contracts.</b> Grain delivered in 2026 on a contract that pays in 2027 counts in 2027, if you cannot ask for the money sooner.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Do my 2026 contracts meet that test?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-deferred" value="yes"> Yes</label><label><input type="radio" name="ck-deferred" value="no"> No</label><label><input type="radio" name="ck-deferred" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-deferred"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deferred">Deferred payment contracts and CCC loans</a>. </span>Source: Pub. 225 (2026), chapter 3.</p>
+        </div>
+        <div class="ck-i" id="ck-mal" data-for="all">
+          <p class="ck-t"><b>CCC marketing loans.</b> A marketing assistance loan can be reported as income the year you take it, as if the crop were sold. Once you do that, later loans follow the same way.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> How were my past loans reported, and does that fit 2026?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-mal" value="yes"> Yes</label><label><input type="radio" name="ck-mal" value="no"> No</label><label><input type="radio" name="ck-mal" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-mal"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deferred">Deferred payment contracts and CCC loans</a>. </span>Source: Pub. 225 (2026), chapter 3, Market Assistance Loans.</p>
+        </div>
+        <div class="ck-i" id="ck-s451f" data-for="all">
+          <p class="ck-t"><b>Crop insurance and disaster payments.</b> Payments for a 2026 crop loss can be put off to 2027 when you normally sell that crop the year after harvest.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does my selling history let me move the 2026 payment to 2027?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-s451f" value="yes"> Yes</label><label><input type="radio" name="ck-s451f" value="no"> No</label><label><input type="radio" name="ck-s451f" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-s451f"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-s451f">Crop insurance deferral</a>. </span>Source: Pub. 225 (2026), chapter 3.</p>
+        </div>
+        <div class="ck-i" id="ck-s451g" data-for="all breeding">
+          <p class="ck-t"><b>Livestock sold early because of weather.</b> Extra head sold because of drought, flood or other weather can be reported a year later, or replaced to put off the gain.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Do my 2026 sales qualify, and which of the two rules fits?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-s451g" value="yes"> Yes</label><label><input type="radio" name="ck-s451g" value="no"> No</label><label><input type="radio" name="ck-s451g" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-s451g"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-s451g">Weather-forced livestock sales</a>. </span>Source: Pub. 225 (2026), chapter 3.</p>
+        </div>
+        <div class="ck-i" id="ck-usda" data-for="all">
+          <p class="ck-t"><b>USDA program payments.</b> Most government program payments are income on Schedule F the year you receive them. Some conservation cost-share can be left out of income, with a cut in basis.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does any 2026 cost-share payment qualify to be left out?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-usda" value="yes"> Yes</label><label><input type="radio" name="ck-usda" value="no"> No</label><label><input type="radio" name="ck-usda" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-usda"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deferred">Income timing</a>. </span>Source: Pub. 225 (2026), chapter 3, Agricultural Program Payments.</p>
+        </div>
+        <div class="ck-i" id="ck-gift" data-for="all">
+          <p class="ck-t"><b>Grain given to children or charity.</b> Grain given away before it is sold is not reported as your sale, on one reading; the cost of raising it is not deductible.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Is the gift complete, and does that reading fit my farm?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-gift" value="yes"> Yes</label><label><input type="radio" name="ck-gift" value="no"> No</label><label><input type="radio" name="ck-gift" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-gift"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-gift">Gifting grain</a>. </span>Source: Pub. 225 (2026), chapters 3 and 4; University of Illinois farmdoc, 2014.</p>
+        </div>
+        <div class="ck-i" id="ck-retire" data-for="all">
+          <p class="ck-t"><b>Retirement contributions.</b> For 2026, 401(k) deferrals go up to $24,500, and a defined contribution plan up to $72,000 in total. A SEP can be set up and funded by the return due date, extensions included. A qualified plan such as a 401(k) is set up by Dec 31, with exceptions in Pub. 560.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Which plan fits my 2026 farm profit, and what is my limit?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-retire" value="yes"> Yes</label><label><input type="radio" name="ck-retire" value="no"> No</label><label><input type="radio" name="ck-retire" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-retire"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Pub. 560, 2025 edition (2026 limits), chapters 2 and 4.</p>
+        </div>
+        <div class="ck-i" id="ck-est" data-for="all">
+          <p class="ck-t"><b>Estimated tax.</b> With two-thirds of gross income from farming, pay all 2026 estimated tax by Jan 15, 2027, or file and pay by Mar 1, 2027.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does my farm income share meet the two-thirds test?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-est" value="yes"> Yes</label><label><input type="radio" name="ck-est" value="no"> No</label><label><input type="radio" name="ck-est" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-est"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Form 1040-ES (2026).</p>
+        </div>
+        <div class="ck-i" id="ck-nec" data-for="all">
+          <p class="ck-t"><b>Forms 1099-NEC for people you paid.</b> A non-employee paid $2,000 or more in 2026 gets a Form 1099-NEC. It is due Jan 31, a Sunday in 2027, so the due date is Feb 1, 2027.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Who needs a 2026 Form 1099-NEC from me?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-nec" value="yes"> Yes</label><label><input type="radio" name="ck-nec" value="no"> No</label><label><input type="radio" name="ck-nec" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-nec"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026).</p>
+        </div>
+        <div class="ck-i" id="ck-fuel" data-for="all">
+          <p class="ck-t"><b>Fuel tax credit.</b> Federal tax on undyed fuel used on the farm for farming purposes comes back as a credit on Form 4136, filed with the return. Highway use does not count.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Do my gallon records support a Form 4136 credit for 2026?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-fuel" value="yes"> Yes</label><label><input type="radio" name="ck-fuel" value="no"> No</label><label><input type="radio" name="ck-fuel" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-fuel"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Pub. 225 (2026), chapter 14.</p>
+        </div>
+        <div class="ck-i" id="ck-qbi" data-for="all">
+          <p class="ck-t"><b>QBI and cooperatives.</b> With qualified payments on a Form 1099-PATR, QBI is figured on Form 8995-A with a patron reduction. Some cooperatives also qualify for a section 199A(g) deduction.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> What does my 1099-PATR show, and does the calculator&#x27;s QBI still fit?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-qbi" value="yes"> Yes</label><label><input type="radio" name="ck-qbi" value="no"> No</label><label><input type="radio" name="ck-qbi" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-qbi"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#ft-form">The calculator</a>. </span>Source: Instructions for Form 8995, 2025 (the latest posted).</p>
+        </div>
+        <div class="ck-i" id="ck-schedj" data-for="all">
+          <p class="ck-t"><b>Income averaging.</b> Part of 2026 farm income can be taxed at the rates of 2023, 2024 and 2025 on Schedule J.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does Schedule J lower my 2026 tax?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-schedj" value="yes"> Yes</label><label><input type="radio" name="ck-schedj" value="no"> No</label><label><input type="radio" name="ck-schedj" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-schedj"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#averaging">Schedule J</a>. </span>Source: Instructions for Schedule J (2026).</p>
+        </div>
+        <div class="ck-i" id="ck-se" data-for="all">
+          <p class="ck-t"><b>Self-employment tax.</b> Farm profit carries 15.3% self-employment tax on 92.35% of it, up to the 2026 wage base of $184,500, then 2.9%.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does the farm optional method help me earn Social Security credits?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-se" value="yes"> Yes</label><label><input type="radio" name="ck-se" value="no"> No</label><label><input type="radio" name="ck-se" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-se"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-optional">Farm optional method</a>. </span>Source: Schedule SE (2026).</p>
+        </div>
+        <div class="ck-i" id="ck-records" data-for="all">
+          <p class="ck-t"><b>Records to bring.</b> Grain settlement sheets, every Form 1099 you received, closing statements and bills of sale, the depreciation schedule, the last three returns and fuel records.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> What else does my 2026 return need?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-records" value="yes"> Yes</label><label><input type="radio" name="ck-records" value="no"> No</label><label><input type="radio" name="ck-records" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-records"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#deadlines">Deadlines</a>. </span>Source: Pub. 225 (2026), chapter 1.</p>
+        </div>
+      </div>
+      <h3 class="ck-h">For what you bought or sold</h3>
+      <div class="ck-l" id="ck-picked">
+        <div class="ck-i" id="ck-land-split" data-for="land">
+          <p class="ck-t"><b>Land purchase price.</b> Land is not depreciated. Buildings, tile, fences and wells bought with it can be, so the price is split among them.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> How should my purchase price be split, and on what appraisal?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-land-split" value="yes"> Yes</label><label><input type="radio" name="ck-land-split" value="no"> No</label><label><input type="radio" name="ck-land-split" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-land-split"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-land">Splitting a land purchase</a>. </span>Source: Pub. 225 (2026), chapters 6 and 7.</p>
+        </div>
+        <div class="ck-i" id="ck-land-fert" data-for="land">
+          <p class="ck-t"><b>Soil fertility bought with land.</b> There is no published ruling or regulation. A 1992 IRS technical advice memorandum put the burden on the taxpayer to prove the nutrients&#x27; extent, value and depletion rate. Such a memorandum is not authority.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Is a fertility allocation worth the risk on this farm?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-land-fert" value="yes"> Yes</label><label><input type="radio" name="ck-land-fert" value="no"> No</label><label><input type="radio" name="ck-land-fert" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-land-fert"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-fertility">Soil fertility on land you buy</a>. </span>Source: Ohio State University Extension, 2023, on the 1992 memorandum.</p>
+        </div>
+        <div class="ck-i" id="ck-land-depl" data-for="land">
+          <p class="ck-t"><b>Timber or minerals on the land.</b> Part of the price paid for standing timber or minerals can be recovered through depletion as it is cut or mined.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does any of the price belong to timber or minerals?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-land-depl" value="yes"> Yes</label><label><input type="radio" name="ck-land-depl" value="no"> No</label><label><input type="radio" name="ck-land-depl" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-land-depl"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-land">Splitting a land purchase</a>. </span>Source: Pub. 225 (2026), chapter 7, Depletion.</p>
+        </div>
+        <div class="ck-i" id="ck-machine" data-for="machine">
+          <p class="ck-t"><b>Tractors and machinery.</b> New farm machinery is 5-year property and used is 7-year. Section 179 or bonus can take the whole cost in 2026 if it is in service by Dec 31.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> 179, bonus or regular, given my income this year and next?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-machine" value="yes"> Yes</label><label><input type="radio" name="ck-machine" value="no"> No</label><label><input type="radio" name="ck-machine" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-machine"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-tractor">Tractor examples</a>. </span>Source: Pub. 225 (2026), chapter 7, Table 7-1.</p>
+        </div>
+        <div class="ck-i" id="ck-bin" data-for="bin">
+          <p class="ck-t"><b>Grain bins.</b> A grain bin is 7-year property and Section 179 property, and bonus applies, once it is in service by Dec 31.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> How should the pad and foundation be treated?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-bin" value="yes"> Yes</label><label><input type="radio" name="ck-bin" value="no"> No</label><label><input type="radio" name="ck-bin" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-bin"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-bin">Grain bin example</a>. </span>Source: Pub. 225 (2026), chapter 7.</p>
+        </div>
+        <div class="ck-i" id="ck-tile" data-for="tile land">
+          <p class="ck-t"><b>Drainage tile.</b> Drainage tile is 15-year property and Section 179 property, and bonus applies. The soil and water conservation deduction does not cover it.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> 179, bonus or 15-year depreciation for this tile?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-tile" value="yes"> Yes</label><label><input type="radio" name="ck-tile" value="no"> No</label><label><input type="radio" name="ck-tile" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-tile"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-tile">Drainage tile example</a>. </span>Source: Pub. 225 (2026), chapters 5 and 7.</p>
+        </div>
+        <div class="ck-i" id="ck-building" data-for="building">
+          <p class="ck-t"><b>Machine sheds and other buildings.</b> A general farm building is 20-year property and not Section 179 property. A single-purpose livestock or horticultural structure is 10-year property and is Section 179 property.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Is my building general-purpose or single-purpose?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-building" value="yes"> Yes</label><label><input type="radio" name="ck-building" value="no"> No</label><label><input type="radio" name="ck-building" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-building"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-shed">Machine shed example</a>. </span>Source: Pub. 225 (2026), chapter 7, Table 7-1.</p>
+        </div>
+        <div class="ck-i" id="ck-breed-buy" data-for="breeding">
+          <p class="ck-t"><b>Breeding livestock bought.</b> Bought breeding cattle, sheep and goats are 5-year property; breeding hogs are 3-year property.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> 179, bonus or regular depreciation on the animals bought?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-breed-buy" value="yes"> Yes</label><label><input type="radio" name="ck-breed-buy" value="no"> No</label><label><input type="radio" name="ck-breed-buy" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-breed-buy"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-breeding">Raised breeding stock</a>. </span>Source: Pub. 225 (2026), chapter 7, Table 7-1.</p>
+        </div>
+        <div class="ck-i" id="ck-breed-sale" data-for="breeding">
+          <p class="ck-t"><b>Raised breeding stock sold.</b> Raised breeding animals held long enough are sold at capital gain rates, without self-employment tax.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Did my 2026 sales meet the holding period?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-breed-sale" value="yes"> Yes</label><label><input type="radio" name="ck-breed-sale" value="no"> No</label><label><input type="radio" name="ck-breed-sale" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-breed-sale"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-breeding">Raised breeding stock</a>. </span>Source: Pub. 225 (2026), chapters 8 and 9.</p>
+        </div>
+        <div class="ck-i" id="ck-prepaid" data-for="prepaid">
+          <p class="ck-t"><b>Prepaid inputs.</b> Seed, feed and fertilizer paid for in 2026 for use in 2027 are deductible in 2026 up to half your other farm expenses, with exceptions.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Is my prepay under the 50% limit, or does an exception fit?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-prepaid" value="yes"> Yes</label><label><input type="radio" name="ck-prepaid" value="no"> No</label><label><input type="radio" name="ck-prepaid" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-prepaid"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#prepay">Prepaid inputs</a>. </span>Source: Pub. 225 (2026), chapter 4.</p>
+        </div>
+        <div class="ck-i" id="ck-s175" data-for="conservation land">
+          <p class="ck-t"><b>Soil and water conservation work.</b> Terraces, waterways and ponds can be deducted under section 175, up to 25% of gross farm income, with the rest carried forward. The work must fit a plan approved by NRCS or a state agency.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Does my work fit an approved plan?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-s175" value="yes"> Yes</label><label><input type="radio" name="ck-s175" value="no"> No</label><label><input type="radio" name="ck-s175" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-s175"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-s175">Section 175</a>. </span>Source: Pub. 225 (2026), chapter 5.</p>
+        </div>
+        <div class="ck-i" id="ck-s180" data-for="conservation land prepaid">
+          <p class="ck-t"><b>Lime and fertilizer.</b> Lime and fertilizer that enrich farmland can be deducted in the year paid instead of spread over the years it lasts (section 180).</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Should 2026 lime be deducted now or spread out?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-s180" value="yes"> Yes</label><label><input type="radio" name="ck-s180" value="no"> No</label><label><input type="radio" name="ck-s180" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-s180"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-s180">Section 180</a>. </span>Source: Pub. 225 (2026), chapter 4.</p>
+        </div>
+        <div class="ck-i" id="ck-family" data-for="family">
+          <p class="ck-t"><b>Wages to your children.</b> Wages to your child under 18 from a sole proprietor, or a partnership of only the parents, carry no social security or Medicare tax.</p>
+          <p class="ck-q"><b>Ask your accountant:</b> Are the duties, hours and pay records enough to support the wages?</p>
+          <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-family" value="yes"> Yes</label><label><input type="radio" name="ck-family" value="no"> No</label><label><input type="radio" name="ck-family" value="ask"> Ask</label></fieldset>
+          <label class="ck-n">Notes<textarea rows="2" data-ck="ck-family"></textarea></label>
+          <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-wages">Children&#x27;s wages</a>. </span>Source: Pub. 225 (2026), chapter 13.</p>
+        </div>
+      </div>
+      <p class="ck-pr"><button type="button" id="ck-print" class="ck-btn">Print the checklist</button> <span class="ft-src">Or save it as a PDF from the print window.</span></p>
+      </section>
+      <!-- /checklist -->
 
       <h2 id="lesser-known">Lesser-known farm tax rules</h2>
       <p>Each rule opens to what it is, who it fits, a dollar example and how sure it is. <b>Settled law</b> is in the Code. <b>IRS guidance</b> is the IRS's own publications. <b>Not ruled on</b> means no published ruling or regulation.</p>
@@ -399,6 +642,9 @@
         <li>IRS Revenue Procedure 2023-34 (2024 inflation adjustments). The 2024 single bracket edge the Schedule J instructions misprint once. Read Dec 13, 2026.</li>
         <li>Ohio State University Extension, Farm Office: Excess Fertilizer Tax Strategy, Robert Moore, Jan 24, 2023. The excess soil fertility strategy and its risks. Read Dec 13, 2026.</li>
         <li>farmdoc daily (University of Illinois): Donating Crops Can Mean Substantial 2014 Tax Savings for Farmers, Marc Lovell, Aug 22, 2014. Gifts of raised grain, as taught by ag tax educators. Read Dec 13, 2026.</li>
+        <li>IRS Instructions for Forms 1099-MISC and 1099-NEC, Rev. December 2026. The $2,000 threshold for 2026 payments and the Jan 31 due date, moved to the next business day. Read Dec 13, 2026.</li>
+        <li>IRS Publication 560, Retirement Plans for Small Business, 2025 edition (the latest posted, with 2026 limits). SEP and qualified plan deadlines, the $24,500 and $72,000 limits for 2026. Read Dec 13, 2026.</li>
+        <li>IRS Instructions for Form 8995, 2025 (the latest posted). Patrons of cooperatives and Form 1099-PATR. Read Dec 13, 2026.</li>
       </ul>
       <p class="ft-src">Every figure the calculator uses is read from these, each with its own date read. The Social Security wage base is from the IRS 2026 Schedule SE; ssa.gov did not answer our request.</p>
       </details>
