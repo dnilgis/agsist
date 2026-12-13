@@ -148,10 +148,12 @@
     var base = estimate(F, p).total;
     var hy = c2(c * macrsRow(F, years)[0]), mq = c2(c * F.macrs.mid_quarter_q4_first_year[String(years)] / 100);
     function after(d) { return c2(totalAt(F, p, n0(p.profit) - d) - base); }
+    /* a write-off larger than all of this year's income: AGI goes below zero and that part is a net operating loss */
+    function unused(d) { var q = {}; for (var k in p) q[k] = p[k]; q.profit = n0(p.profit) - d; return Math.max(0, c2(-estimate(F, q).agi)); }
     return {
       cost: c, years: years,
       s179: { deduct: cap.allowed, carryover: cap.carryover, change: after(cap.allowed) },
-      bonus: { deduct: c2(c * F.bonus.rate), change: after(c2(c * F.bonus.rate)) },
+      bonus: { deduct: c2(c * F.bonus.rate), change: after(c2(c * F.bonus.rate)), loss: unused(c2(c * F.bonus.rate)) },
       macrs: { deduct: hy, change: after(hy), mq4: mq, mq4change: after(mq) }
     };
   }

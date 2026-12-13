@@ -118,14 +118,14 @@
     "gross_farm_income_max": 11340, "net_farm_profit_under": 8186, "max_net_earnings": 7560, "per_credit": 1890
   },
   "items": [
-    {"id": "fertility", "certainty": "unruled", "srcs": [["osu2023", "Excess Fertilizer Tax Strategy"], ["p225", "chapter 6, Allocating the Basis; chapter 4, Fertilizer and Lime"]]},
+    {"id": "fertility", "certainty": "unruled", "note": "No published ruling or regulation. Ohio State Extension reports a 1992 IRS technical advice memorandum that put the burden on the taxpayer to prove the extent, value and depletion rate; a TAM is not authority.", "srcs": [["osu2023", "Excess Fertilizer Tax Strategy"], ["p225", "chapter 6, Allocating the Basis; chapter 4, Fertilizer and Lime"]]},
     {"id": "land-split", "certainty": "irs", "srcs": [["p225", "chapter 6, Allocating the Basis, Land and buildings; chapter 7, Table 7-1"], ["p946", "Table A-1"]]},
     {"id": "s180", "certainty": "settled", "srcs": [["p225", "chapter 4, Fertilizer and Lime (Code section 180)"]]},
     {"id": "s175", "certainty": "settled", "srcs": [["p225", "chapter 5, Soil and Water Conservation Expenses (Code section 175)"]]},
     {"id": "s451f", "certainty": "settled", "srcs": [["p225", "chapter 3, Crop Insurance and Crop Disaster Payments (Code section 451(f), Regulations section 1.451-6)"]]},
     {"id": "s451g", "certainty": "settled", "srcs": [["p225", "chapter 3, Sales Caused by Weather-Related Conditions and Table 3-2 (Code sections 451(g) and 1033(e))"]]},
     {"id": "breeding", "certainty": "settled", "srcs": [["p225", "chapter 8, Section 1231 transactions; chapter 12, Gain or loss (not self-employment earnings)"]]},
-    {"id": "gift-grain", "certainty": "irs", "srcs": [["p225", "chapter 3, Crop shares you give to others (gift); chapter 4, Cost related to gifts"], ["farmdoc2014", "Donating Crops Can Mean Substantial 2014 Tax Savings"]]},
+    {"id": "gift-grain", "certainty": "unruled", "note": "Two parts: the landlord crop-share rule and no deduction for the cost of a crop given away are Pub. 225 text; the no-sale treatment of an operator's own grain, and the dollar saving, rest on farmdoc (2014), which cites no IRS ruling.", "srcs": [["p225", "chapter 3, Crop shares you give to others (gift); chapter 4, Cost related to gifts"], ["farmdoc2014", "Donating Crops Can Mean Substantial 2014 Tax Savings"]]},
     {"id": "child-wages", "certainty": "settled", "srcs": [["p225", "chapter 4, Child as an employee; chapter 13, Family Employees"], ["rp2532", "section 4.14(2), dependent standard deduction"]]},
     {"id": "optional-method", "certainty": "settled", "srcs": [["p225", "chapter 12, Farm Optional Method, Table 12-1 and Earning credits in 2026"]]},
     {"id": "land-sale", "certainty": "settled", "srcs": [["p225", "chapter 8, Like-Kind Exchanges for Real Property; chapter 10, Installment Sales; Reminders, section 1062"], ["p544", "chapter 1, Deferred Exchange, identification and receipt requirements"]]}

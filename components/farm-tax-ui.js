@@ -95,7 +95,8 @@
       if (price > 0) et += ', or ' + Math.floor(edge.profitAway / price).toLocaleString('en-US') + ' bushels at ' + cents(price);
       et += '.';
     } else et += ' That is the top bracket.';
-    if (e.qbiLeftOut) et += ' Over the QBI threshold the page leaves that deduction out, so your tax may be lower.';
+    if (e.qbiLeftOut) et += ' Over the QBI threshold the page leaves that deduction out. Between ' + money(F.qbi.threshold[e.status]) + ' and ' + money(F.qbi.phase_in_end[e.status]) +
+      ' of taxable income a partial deduction can apply, and above that the wage and property limits decide, so the tax shown is on the high side.';
     $('ft-edge').textContent = et;
 
     var tb = $('ft-rows'), warn = [], math = [];
@@ -117,7 +118,9 @@
     if (eq > 0) {
       var yrs = +$('ft-kind').value, q = T.equipment(F, p, eq, yrs);
       row(tb, 'Equipment, Section 179', money(e.total + q.s179.change), money(e.total), signed(q.s179.change));
-      row(tb, 'Equipment, bonus', money(e.total + q.bonus.change), money(e.total), signed(q.bonus.change));
+      row(tb, 'Equipment, bonus', money(e.total + q.bonus.change) + (q.bonus.loss > 0.004 ? ', and a ' + money(q.bonus.loss) + ' loss to carry forward' : ''), money(e.total), signed(q.bonus.change));
+      if (q.bonus.loss > 0.004) warn.push('Bonus here is more than all your 2026 income. About ' + money(q.bonus.loss) + ' is left over and becomes a net operating loss you carry forward, so 2026 tax stops at ' + money(e.total + q.bonus.change) + '.');
+      warn.push('Section 179 here counts only this purchase toward the ' + money(F.section_179.phase_out_start) + ' phase-out, not your other 2026 purchases.');
       row(tb, 'Equipment, regular ' + yrs + '-year', money(e.total + q.macrs.change), money(e.total), signed(q.macrs.change));
       if (q.s179.carryover > 0.004) warn.push('Section 179 stops at your business income here; ' + money(q.s179.carryover) + ' carries to next year. Bonus has no such cap.');
       math.push('equipment ' + cents(eq) + ': 179 ' + cents(q.s179.deduct) + ', bonus ' + cents(q.bonus.deduct) + ', regular year one ' + cents(q.macrs.deduct) + ' (mid-quarter ' + cents(q.macrs.mq4) + ')');
@@ -142,7 +145,19 @@
     keep();
   }
 
+  /* after Dec 31 of the tax year (Chicago date) the year-end moves are past: say what the figures are now for */
+  function chicagoDay() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return null; }
+  }
+  function rollover() {
+    var el = $('ft-lede'), y = el && +el.getAttribute('data-tax-year'), d = chicagoDay();
+    if (!y || !d || d <= y + '-12-31') return;
+    el.innerHTML = '<b>These are ' + y + ' figures, for filing your ' + y + ' return.</b> Dec 31, ' + y + ' has passed, so a sale or a purchase now lands in ' +
+      (y + 1) + '. ' + (y + 1) + ' figures arrive when the IRS posts them.';
+  }
+
   function init() {
+    rollover();
     if (!T || !$('ft-form')) return;
     restore();
     $('ft-form').addEventListener('input', function (ev) {
