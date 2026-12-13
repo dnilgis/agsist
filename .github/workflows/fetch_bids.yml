@@ -237,6 +237,7 @@ jobs:
       - name: Daily bid snapshot to the raw branch
         if: github.event.inputs.dry_run != 'true'
         continue-on-error: true
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
           NOW: ${{ github.event.inputs.bid_snapshot }}
@@ -258,6 +259,7 @@ jobs:
       - name: Evening bid snapshot to the raw branch
         if: github.event.inputs.dry_run != 'true'
         continue-on-error: true
+        timeout-minutes: 5
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           RAW_SOFT: '1'
