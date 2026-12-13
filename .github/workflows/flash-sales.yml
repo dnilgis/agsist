@@ -82,6 +82,7 @@ jobs:
 
       - name: Pre-written flash sale story
         if: steps.wait.outputs.found == '1'
+        continue-on-error: true
         run: python scripts/report_story.py write flash-sales
 
       - name: Commit the flash sales
@@ -89,20 +90,21 @@ jobs:
         run: |
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          git add data/flash-sales.json data/report-stories/flash-sales.json
+          git add data/flash-sales.json
+          if [ -f data/report-stories/flash-sales.json ]; then git add data/report-stories/flash-sales.json; fi
           if git diff --staged --quiet; then echo "No change."; exit 0; fi
           git commit -m "chore: flash sales $(date -u +%F)"
           for i in 1 2 3 4 5; do
             if git push; then echo "pushed on attempt $i"; exit 0; fi
             echo "push rejected (attempt $i), resyncing onto latest main"
             cp data/flash-sales.json "$RUNNER_TEMP/flash-sales.json"
-            cp data/report-stories/flash-sales.json "$RUNNER_TEMP/report-story-fs.json"
+            rm -f "$RUNNER_TEMP/report-story-fs.json"
+            if [ -f data/report-stories/flash-sales.json ]; then cp data/report-stories/flash-sales.json "$RUNNER_TEMP/report-story-fs.json"; fi
             git fetch origin main
             git reset --hard origin/main
-            mkdir -p data/report-stories
             cp "$RUNNER_TEMP/flash-sales.json" data/flash-sales.json
-            cp "$RUNNER_TEMP/report-story-fs.json" data/report-stories/flash-sales.json
-            git add data/flash-sales.json data/report-stories/flash-sales.json
+            git add data/flash-sales.json
+            if [ -f "$RUNNER_TEMP/report-story-fs.json" ]; then mkdir -p data/report-stories; cp "$RUNNER_TEMP/report-story-fs.json" data/report-stories/flash-sales.json; git add data/report-stories/flash-sales.json; fi
             if git diff --staged --quiet; then echo "remote already current"; exit 0; fi
             git commit -m "chore: flash sales $(date -u +%F)"
             sleep $(( (RANDOM % 4) + 1 ))
