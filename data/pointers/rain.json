@@ -33,6 +33,10 @@
    "to": "/rain/arkansas",
    "since": "2026-12-12"
   },
+  "rain/arkansas/poinsett-county.html": {
+   "to": "/rain/arkansas",
+   "since": "2026-12-13"
+  },
   "rain/california/sutter-county.html": {
    "to": "/rain/california",
    "since": "2026-12-12"
@@ -101,6 +105,10 @@
    "to": "/rain/michigan",
    "since": "2026-12-11"
   },
+  "rain/minnesota/watonwan-county.html": {
+   "to": "/rain/minnesota",
+   "since": "2026-12-13"
+  },
   "rain/mississippi/benton-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-12"
@@ -136,6 +144,10 @@
   "rain/missouri/ozark-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
+  },
+  "rain/missouri/pemiscot-county.html": {
+   "to": "/rain/missouri",
+   "since": "2026-12-13"
   },
   "rain/missouri/ripley-county.html": {
    "to": "/rain/missouri",
@@ -228,6 +240,10 @@
   "rain/texas/madison-county.html": {
    "to": "/rain/texas",
    "since": "2026-12-05"
+  },
+  "rain/texas/montague-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-13"
   },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
