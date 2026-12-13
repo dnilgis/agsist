@@ -21,7 +21,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +40,7 @@ jobs:
           node-version: '20'
       - name: Checks (gate)
         id: checks
+        timeout-minutes: 5
         run: |
           python3 scripts/rp_buyer_email.py --selftest
           node scripts/test_rp_order_worker.mjs
