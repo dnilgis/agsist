@@ -59,6 +59,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: Engine checkout
         uses: ./.github/actions/engine
         with:
@@ -87,26 +89,9 @@ jobs:
         run: python scripts/fetch_hay_prices.py
       - name: Commit if changed (race-tolerant)
         run: |
-          set -e
+          set -eo pipefail
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          FILES="data/hay"
-          rm -rf /tmp/hp && mkdir -p /tmp/hp
-          for f in $FILES; do
-            [ -e "$f" ] && cp -r --parents "$f" /tmp/hp/ || true
-          done
-          [ -n "$(ls -A /tmp/hp)" ] || { echo "No output; nothing to commit."; exit 0; }
-          BR="${GITHUB_REF_NAME:-main}"
-          for i in 1 2 3 4 5; do
-            git fetch origin "$BR"
-            git reset --hard "origin/$BR"
-            cp -r /tmp/hp/. ./
-            [ -e data/hay/hay-prices.json ] && python scripts/fetch_hay_prices.py --stamp
-            for f in $FILES hay-prices.html; do [ -e "$f" ] && git add "$f" || true; done
-            if git diff --staged --quiet; then echo "No change."; exit 0; fi
-            git commit -m "Update hay prices $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
-            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
-            echo "Push race on attempt $i; re-syncing to origin/$BR..."
-            sleep $((RANDOM % 4 + 2))
-          done
-          echo "Failed to push after 5 attempts."; exit 1
+          [ -e data/hay ] || { echo "No output; nothing to commit."; exit 0; }
+          bash scripts/push_changed.sh --msg "Update hay prices $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]" \
+            --then 'if [ -e data/hay/hay-prices.json ]; then python scripts/fetch_hay_prices.py --stamp; fi' --also hay-prices.html -- data/hay

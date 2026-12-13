@@ -61,6 +61,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: Engine checkout
         uses: ./.github/actions/engine
         with:
@@ -84,21 +86,7 @@ jobs:
       - name: Commit if changed (race-tolerant)
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) }}
         run: |
-          set -e
+          set -eo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          rm -rf /tmp/st && mkdir -p /tmp/st && cp -r data/storage /tmp/st/
-          BR="${GITHUB_REF_NAME:-main}"
-          for i in 1 2 3 4 5; do
-            git fetch origin "$BR"
-            git reset --hard "origin/$BR"
-            mkdir -p data/storage && cp -r /tmp/st/storage/. data/storage/
-            python scripts/seed_static.py --only storage
-            git add -A data/storage basis.html
-            if git diff --staged --quiet; then echo "No change."; exit 0; fi
-            git commit -m "data: grain storage capacity vs production"
-            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
-            echo "Push race on attempt $i; re-syncing"
-            sleep $((RANDOM % 4 + 2))
-          done
-          echo "Failed to push after 5 attempts."; exit 1
+          bash scripts/push_changed.sh --msg "data: grain storage capacity vs production" --then "python scripts/seed_static.py --only storage" --also basis.html -- data/storage
