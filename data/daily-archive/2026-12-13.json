@@ -1,0 +1,626 @@
+{
+  "headline": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+  "lead": "Crude fell 5.8% on Friday while wheat gave back a few cents and the other grains hardly moved. Diesel for spring fieldwork has moved with crude, so cheaper fuel is the one real change in the market today.",
+  "teaser": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+  "one_number": {
+    "value": "5.8%",
+    "unit": "WTI crude drop in Friday's trade",
+    "context": "It is a last trade, not a settle. Diesel for spring fieldwork has moved with crude, so watch it. Grains moved little."
+  },
+  "sections": [
+    {
+      "title": "Grains and oilseeds",
+      "body": "- March wheat settled at $5.60¼ on Friday, down 6½¢ from Thursday's $5.66¾ settle. Planned ceasefire talk got the blame in Friday's market recap from Feedstuffs.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Livestock and dairy",
+      "body": "- Beef Magazine says cattle futures finished the week sharply lower after a midweek break, while cash feeders and the beef cutout held firm.\n- December lean hogs settled at $54.75 on Friday, up 0.5% from Thursday's $54.475 settle.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "R-CALF study finds COOL mandate costly, small premiums",
+      "body": "The study says benefits are too small to likely lift cattle producer returns.",
+      "tag": "LIVESTOCK",
+      "link": "https://www.beefmagazine.com/market-news/cool-r-calf-study-details-expensive-mandate-with-little-punch",
+      "source": "beefmagazine.com",
+      "news_id": "N5"
+    },
+    {
+      "title": "Elevator spreads move on WASDE supply numbers",
+      "body": "A new analysis shows how USDA's supply figures shape grain elevator calendar spreads.",
+      "tag": "GRAINS",
+      "link": "https://www.feedstuffs.com/grain-market-news/how-wasde-influences-grain-elevator-decisions",
+      "source": "feedstuffs.com",
+      "news_id": "N2"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Thursday, Dec 17, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
+    },
+    {
+      "time": "Friday, Dec. 18",
+      "desc": "2026 ARC/PLC signup deadline at your county FSA office."
+    }
+  ],
+  "source_summary": "CME settlements, Feedstuffs, Beef Magazine, USDA and FSA calendars",
+  "date": "Sunday, December 13, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 0,
+    "word_count": 192,
+    "news_coverage": {
+      "ok": 6,
+      "total": 26,
+      "items": 42,
+      "dark": [
+        "nass.usda.gov",
+        "agri-pulse.com",
+        "world-grain.com",
+        "agweb.com",
+        "agproud.com",
+        "brownfieldagnews.com",
+        "drovers.com",
+        "dairyherd.com",
+        "porkbusiness.com",
+        "farmpolicynews.illinois.edu",
+        "farmdocdaily.illinois.edu",
+        "usda.gov",
+        "dtnpf.com",
+        "agriculture.com",
+        "farmprogress.com",
+        "reuters.com",
+        "extension.iastate.edu",
+        "extension.umn.edu",
+        "extension.purdue.edu",
+        "cpc.ncep.noaa.gov"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "lead": [
+        "$4.44",
+        "2½¢",
+        "$4.46½",
+        "$77.20",
+        "5.8%",
+        "$81.91"
+      ],
+      "one_number.value": [
+        "5.8%"
+      ],
+      "sections": [
+        "$4.44",
+        "2½¢",
+        "$4.46½",
+        "$12.64¼",
+        "7¾¢",
+        "$12.72",
+        "$5.60¼",
+        "6½¢",
+        "$5.66¾",
+        "$216.275",
+        "0.8%",
+        "$218.00",
+        "$320.975",
+        "1.3%",
+        "$325.325",
+        "$54.75",
+        "0.5%",
+        "$54.475"
+      ],
+      "headline": []
+    },
+    "board": {
+      "corn": [
+        4.44
+      ],
+      "beans": [
+        12.64
+      ],
+      "wheat": [
+        5.6
+      ],
+      "oats": [
+        3.5
+      ],
+      "cattle": [
+        216.275
+      ],
+      "feeders": [
+        320.975
+      ],
+      "hogs": [
+        54.75
+      ],
+      "milk": [
+        17.19
+      ],
+      "meal": [
+        351.3
+      ],
+      "soyoil": [
+        56.52
+      ],
+      "crude": [
+        77.2
+      ],
+      "natgas": [
+        3.97
+      ],
+      "gold": [
+        3743.7
+      ],
+      "silver": [
+        43.29
+      ],
+      "dollar": [
+        105.51
+      ],
+      "sp500": [
+        7066.17
+      ]
+    }
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "locked_prices": {
+    "corn": 4.44,
+    "corn-dec": 4.2725,
+    "beans": 12.6425,
+    "beans-nov": 11.98,
+    "wheat": 5.6025,
+    "oats": 3.5025,
+    "cattle": 216.27499,
+    "feeders": 320.97501,
+    "hogs": 54.75,
+    "milk": 17.19,
+    "meal": 351.29999,
+    "soyoil": 56.52,
+    "crude": 77.2,
+    "natgas": 3.971,
+    "gold": 3743.69995,
+    "silver": 43.292,
+    "dollar": 105.51,
+    "sp500": 7066.16992,
+    "bitcoin": 47556.76172
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.465,
+      "pct": -0.5599,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Mar '27"
+    },
+    "corn-dec": {
+      "prev": 4.3175,
+      "pct": -1.0423,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "beans": {
+      "prev": 12.72,
+      "pct": -0.6093,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Jan '27"
+    },
+    "beans-nov": {
+      "prev": 12.0075,
+      "pct": -0.229,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "wheat": {
+      "prev": 5.6675,
+      "pct": -1.1469,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Mar '27"
+    },
+    "oats": {
+      "prev": 3.5425,
+      "pct": -1.1291,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "cattle": {
+      "prev": 218.0,
+      "pct": -0.7913,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 325.325,
+      "pct": -1.3371,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 54.475,
+      "pct": 0.5048,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Dec '26"
+    },
+    "milk": {
+      "prev": 17.18,
+      "pct": 0.0582,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10",
+      "contract": "Dec '26"
+    },
+    "meal": {
+      "prev": 351.2,
+      "pct": 0.0285,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "soyoil": {
+      "prev": 58.15,
+      "pct": -2.8031,
+      "kind": "settle",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "crude": {
+      "prev": 81.91,
+      "pct": -5.7502,
+      "kind": "last",
+      "at": "2026-12-11T22:00:00Z",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "natgas": {
+      "prev": 3.974,
+      "pct": -0.0755,
+      "kind": "last",
+      "at": "2026-12-11T22:00:00Z",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "gold": {
+      "prev": 3745.8,
+      "pct": -0.0561,
+      "kind": "last",
+      "at": "2026-12-11T22:00:00Z",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "silver": {
+      "prev": 43.903,
+      "pct": -1.3917,
+      "kind": "last",
+      "at": "2026-12-11T22:00:00Z",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "dollar": {
+      "prev": 105.67,
+      "pct": -0.1514,
+      "kind": "last",
+      "at": "2026-12-12T07:01:18Z",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "sp500": {
+      "prev": 7046.5698,
+      "pct": 0.2782,
+      "kind": "last",
+      "at": "2026-12-12T07:01:18Z",
+      "date": "2026-12-11",
+      "prev_date": "2026-12-10"
+    },
+    "bitcoin": {
+      "prev": 46876.6289,
+      "pct": 1.4509,
+      "kind": "last",
+      "at": "2026-12-12T07:01:18Z",
+      "date": "2026-12-12",
+      "prev_date": "2026-12-10"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-12T07:01:18Z",
+    "quote_session": "2026-12-11",
+    "prev_close_session": "2026-12-10"
+  },
+  "basis_wow": {
+    "print": false,
+    "rows": [
+      {
+        "st": "IA",
+        "name": "Iowa",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 311,
+        "moved": 219,
+        "companies": 53
+      },
+      {
+        "st": "KS",
+        "name": "Kansas",
+        "crop": "soybeans",
+        "wow": -10.0,
+        "n": 97,
+        "moved": 55,
+        "companies": 20
+      },
+      {
+        "st": "ND",
+        "name": "North Dakota",
+        "crop": "soybeans",
+        "wow": 5.0,
+        "n": 35,
+        "moved": 18,
+        "companies": 13
+      },
+      {
+        "st": "OH",
+        "name": "Ohio",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 56,
+        "moved": 38,
+        "companies": 20
+      },
+      {
+        "st": "OH",
+        "name": "Ohio",
+        "crop": "soybeans",
+        "wow": 5.0,
+        "n": 31,
+        "moved": 17,
+        "companies": 13
+      }
+    ],
+    "why": "the same states within 5 cents of the last print",
+    "snapshot": "2026-12-13T11:09:05Z"
+  },
+  "chart_series": {
+    "corn": [
+      4.5675,
+      4.605,
+      4.6475,
+      4.65,
+      4.6025,
+      4.5825,
+      4.535,
+      4.555,
+      4.465,
+      4.44
+    ],
+    "soybeans": [
+      12.61,
+      12.71,
+      12.7325,
+      12.62,
+      12.58,
+      12.5475,
+      12.645,
+      12.695,
+      12.72,
+      12.6425
+    ]
+  },
+  "chart_dates": [
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11"
+    ],
+    "soybeans": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11"
+    ]
+  },
+  "chart_window": "Nov 30 - Dec 11",
+  "quote_strip": {
+    "asof": "2026-12-12T07:01:18Z",
+    "session": "2026-12-11",
+    "vs_session": "2026-12-10",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.44,
+        "prev": 4.465,
+        "pct": -0.5599,
+        "kind": "settle",
+        "date": "2026-12-11"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.6425,
+        "prev": 12.72,
+        "pct": -0.6093,
+        "kind": "settle",
+        "date": "2026-12-11"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.6025,
+        "prev": 5.6675,
+        "pct": -1.1469,
+        "kind": "settle",
+        "date": "2026-12-11"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−16 1/4¢ (−3.53%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+6 1/4¢ (+0.50%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−24 1/4¢ (−4.15%)"
+        }
+      ]
+    },
+    {
+      "label": "Month to date",
+      "window": "month",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−12 3/4¢ (−2.79%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+3 1/4¢ (+0.26%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−28 3/4¢ (−4.88%)"
+        }
+      ]
+    }
+  ],
+  "week_ahead": {
+    "title": "The week ahead",
+    "head": "Reports this week",
+    "monday": "2026-12-14",
+    "items": [
+      {
+        "date": "2026-12-17",
+        "day": "Thu Dec 17",
+        "text": "Export Sales, 7:30 AM CT"
+      },
+      {
+        "date": "2026-12-18",
+        "day": "Fri Dec 18",
+        "text": "COT report, 2:30 PM CT"
+      }
+    ],
+    "lines": [
+      "Thu Dec 17: Export Sales, 7:30 AM CT",
+      "Fri Dec 18: COT report, 2:30 PM CT"
+    ],
+    "notes": [],
+    "source": "USDA and CFTC release calendars"
+  },
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-13T12:14:22.772948+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 0,
+  "surprises": [],
+  "price_validation_clean": true,
+  "market_closed": true,
+  "market_status_reason": "weekend",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "deadline",
+    "tier": 5,
+    "key": "2026 ARC/PLC signup deadline",
+    "value": "2026-12-18",
+    "headline": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+    "lead": [
+      "2026 ARC/PLC signup deadline at your county FSA office is Friday, Dec. 18."
+    ],
+    "figure": null,
+    "date": "2026-12-13",
+    "move_date": null,
+    "ledger": [
+      {
+        "id": "deadline:2026 ARC/PLC signup deadline",
+        "value": "2026-12-18",
+        "unit": "date",
+        "file": "usda-calendar.ics",
+        "key": "2026 ARC/PLC signup deadline",
+        "as_of": "2026-12-13",
+        "sample": "FSA",
+        "comparable": "deadline",
+        "kind": "history"
+      }
+    ],
+    "withheld": []
+  },
+  "writer_headline": "R-CALF study finds COOL mandate costly, small premiums",
+  "writer_lead": "18. WTI crude traded at $77.20 in Friday's last trade, down 5.8% from Thursday's $81.91 settle. Lower crude is a cost story for diesel, not a grain story.",
+  "headline_fix": {
+    "result": "follow",
+    "original": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+    "headline": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+    "tries": [],
+    "follow": [
+      "teaser"
+    ]
+  },
+  "first_published_at": "2026-12-13T12:14:22.772948+00:00"
+}

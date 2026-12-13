@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 12:13:01 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 12:15:18 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18</title>
+      <link>https://agsist.com/daily/2026-12-13</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 12:14:22 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Crude fell 5.8% on Friday while wheat gave back a few cents and the other grains hardly moved. Diesel for spring fieldwork has moved with crude, so cheaper fuel is the one real change in the market today.
+• Grains and oilseeds
+• Livestock and dairy
+Read more: https://agsist.com/daily/2026-12-13</description>
+    </item>
     <item>
       <title>Funds sold corn for a 12th straight week</title>
       <link>https://agsist.com/daily/2026-12-12</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-11-15</description>
 • Beans lead the grains
 • Cattle and hogs gain
 Read more: https://agsist.com/daily/2026-11-14</description>
-    </item>
-    <item>
-      <title>Corn, beans and wheat firm overnight after Thursday's drop</title>
-      <link>https://agsist.com/daily/2026-11-13</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-13</guid>
-      <pubDate>Fri, 13 Nov 2026 11:48:31 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Dec corn is at $4.48¼ overnight, up 5¾ cents after two straight lower closes. Jan beans are at $12.37¼ and Dec wheat at $5.95. Thursday's selling got partly undone before the weekend, but corn still sits near its recent low.
-• Grains bounce overnight
-• Hogs and cattle
-Read more: https://agsist.com/daily/2026-11-13</description>
     </item>
   </channel>
 </rss>
