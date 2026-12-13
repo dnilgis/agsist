@@ -144,6 +144,7 @@ report-day-live.yml	48 15,16 8-12,30,31 * *
 report-day.yml	13 18 * * 1-5
 report-day.yml	47 16 * * 1-5
 rma-prices.yml	10 22 * * *
+rp-buyer-email.yml	7,37 * * * *
 rp-canada-stations.yml	23 9 3 * *
 rp-design-email.yml	23 * * * *
 schedule-guard.yml	37 14 * * 1

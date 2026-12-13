@@ -1,6 +1,8 @@
 name: Rain Print buyer email
 
 on:
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -13,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -74,7 +77,7 @@ jobs:
           RP_FROM_NAME: ${{ vars.RP_FROM_NAME }}
           SIG_TO: ${{ secrets.SIG_TO }}
           SIG_TEST_EMAILS: ${{ secrets.SIG_TEST_EMAILS }}
-          DRY_RUN: ${{ inputs.dry_run != false && '1' || '' }}
+          DRY_RUN: ${{ github.event_name != 'schedule' && inputs.dry_run != false && '1' || '' }}
         run: python3 scripts/rp_buyer_email.py
       - name: Tell Sig the buyer email job failed
         if: ${{ failure() }}
@@ -82,7 +85,9 @@ jobs:
         continue-on-error: true
         env:
           IN_SEND: ${{ steps.send.outcome == 'failure' && '1' || '' }}
-          DRY: ${{ inputs.dry_run != false && '1' || '' }}
+          DRY: ${{ github.event_name != 'schedule' && inputs.dry_run != false && '1' || '' }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           OWNER_TO: ${{ secrets.SIG_TO }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
@@ -92,8 +97,22 @@ jobs:
           FROM_ADDR: ${{ secrets.FROM_ADDR }}
         run: |
           python3 - <<'PY'
-          import os, smtplib, ssl, sys
+          import json, os, smtplib, ssl, sys, urllib.request
           from email.message import EmailMessage
+          if os.environ.get("EVENT") == "schedule":
+              try:
+                  rq = urllib.request.Request("%s/repos/%s/actions/workflows/rp-buyer-email.yml/runs?status=completed&per_page=5"
+                                              % (os.environ.get("GITHUB_API_URL", "https://api.github.com"), os.environ.get("GITHUB_REPOSITORY", "")),
+                                              headers={"Authorization": "Bearer " + os.environ.get("GH_TOKEN", ""), "Accept": "application/vnd.github+json"})
+                  runs = [r for r in json.load(urllib.request.urlopen(rq, timeout=20)).get("workflow_runs", [])
+                          if str(r.get("id")) != os.environ.get("GITHUB_RUN_ID")]
+                  if runs and runs[0].get("conclusion") == "failure":
+                      print("failure alert: the run before this one failed too and already told Sig; not mailing again")
+                      sys.exit(0)
+              except SystemExit:
+                  raise
+              except Exception as ex:
+                  print("failure alert: could not read the earlier runs (%s); mailing" % type(ex).__name__)
           subject = "Rain Print buyer email job failed" + (" (dry run)" if os.environ.get("DRY") else "")
           if os.environ.get("IN_SEND"):
               lines = ["The Rain Print buyer email job failed in its send step.", "",
@@ -104,6 +123,9 @@ jobs:
               lines = ["The Rain Print buyer email job failed before its send step.", "",
                        "Nothing was sent to the buyer; rerun it. Your paid order alert did not go either; the rerun sends it."]
           lines += ["", "To rerun: open the run and choose Re-run all jobs (it keeps the same dry_run)."]
+          if os.environ.get("EVENT") == "schedule":
+              lines += ["This was a scheduled run: the next one tries again within 30 minutes. "
+                        "If that one fails too, you get no second email until a run passes."]
           sys.path.insert(0, "scripts")
           try:
               import log_safe
