@@ -245,7 +245,7 @@
 .fert-source a:hover{text-decoration:underline}
 
 /* === Decision layer: verdict + nutrient table + calculator === */
-.fert-verdict{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--r-lg);padding:.9rem 1rem;margin-bottom:1.25rem}
+.fert-verdict{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--r-lg);padding:.9rem 1rem;margin-bottom:1.25rem;min-height:294px}
 .fv-title{font-family:var(--font-display);font-size:0.77rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-dim);margin-bottom:.6rem}
 .fv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-bottom:.55rem}
 .fv-chip{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:.5rem .6rem}
@@ -253,10 +253,16 @@
 .fv-chip-src{font-size:0.795rem;font-weight:700;color:var(--text);margin:.12rem 0;line-height:1.15}
 .fv-chip-val{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;color:var(--green)}
 .fv-chip-val span{font-size:0.74rem;color:var(--text-muted);font-weight:400}
-.fv-note{font-size:.76rem;color:var(--text-muted);margin:0 0 .6rem}
-.fv-afford{font-size:0.792rem;color:var(--text-dim);line-height:1.55;padding-top:.5rem;border-top:1px solid var(--border)}
+.fv-note{font-size:.76rem;color:var(--text-muted);margin:0 0 .6rem;min-height:21px}
+.fv-afford{font-size:0.792rem;color:var(--text-dim);line-height:1.55;padding-top:.5rem;border-top:1px solid var(--border);min-height:72px}
+.fv-afford.fv-wait{visibility:hidden}
 .fv-afford strong{color:var(--text)}
+.fv-grid{min-height:117px}
 @media(max-width:560px){.fv-grid{grid-template-columns:1fr 1fr}}
+/* Dec 13 2026: the cheapest box opens on its filled size, measured at 390, 360 and 320 wide (and 1280 above); it sits on the first screen since the co-op cards above it got short */
+@media(max-width:560px){.fert-verdict{min-height:567px}.fv-note{min-height:64px}.fv-grid{min-height:242px}.fv-afford{min-height:177px}}
+@media(max-width:375px){.fert-verdict{min-height:638px}.fv-grid{min-height:293px}.fv-afford{min-height:197px}}
+@media(max-width:340px){.fert-verdict{min-height:727px}.fv-note{min-height:85px}.fv-grid{min-height:340px}.fv-afford{min-height:218px}}
 
 .fert-nutrient{margin-bottom:1.25rem}
 .fert-nutrient-table{width:100%;border-collapse:collapse;font-size:0.785rem}
@@ -382,11 +388,11 @@
   <details class="fert-trend" id="fert-trend"><summary>How the middle price has moved, by product</summary><div class="ft-body"></div></details>
   <aside class="nc-n" data-near-coop="fert" aria-label="Your area"><p><a href="/cash-bids">See this for your area</a></p></aside>
 
-  <div class="fert-verdict" id="fert-verdict" hidden>
+  <div class="fert-verdict" id="fert-verdict">
     <div class="fv-title">Cheapest of the products tracked here</div>
     <p class="fv-note" id="fv-note">Loading prices&hellip;</p>
     <div class="fv-grid" id="fv-cheapest"></div>
-    <div class="fv-afford" id="fv-afford" hidden></div>
+    <div class="fv-afford fv-wait" id="fv-afford"></div>
   </div>
   <aside class="ag-sponsor-ribbon" id="ag-sponsor" data-slot="fertilizer"></aside>
 
@@ -626,7 +632,7 @@ function renderAfford(){
       +'Corn is '+money2(STATE.cornPx)+'/bu ('+esc(STATE.cornLabel)+', before basis, as of '+esc(cd)+'). '
       +(STATE.nPrice!=null?'A ton of '+esc(STATE.nName)+' (~'+money(STATE.nPrice)+') buys about '+Math.round(STATE.nPrice/STATE.cornPx)+' bushels of corn at '+money2(STATE.cornPx)+'/bu. ':'')
       +'A higher ratio means nitrogen is dear relative to corn.';
-    el.hidden=false;}
+    el.hidden=false;el.classList.remove('fv-wait');}
 }
 /* The cost-per-pound table, its typed quotes and the cheapest nitrogen line: components/fert-nutrient.js, from the same rows. */
 function renderTable(rows,products){
