@@ -99,6 +99,17 @@ jobs:
         continue-on-error: true
         run: python scripts/generated_sets.py dependents cash-bids rain farmland-atlas --stage
 
+      - name: Elevator network lines (state level, site only)
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: |
+          python3 scripts/elevator_alert.py --selftest > /dev/null || { echo "::warning::elevator alert: selftest failed, no line written"; exit 0; }
+          bash scripts/fetch_private.sh raw || { echo "::warning::elevator alert: the snapshots were not read, no line written"; exit 0; }
+          python3 scripts/elevator_alert.py run --ref origin/raw --out data/elevator-alerts.json \
+            || echo "::warning::elevator alert: not written (the pages are unaffected)"
+
       - name: Kept score of our state basis against USDA's (private)
         continue-on-error: true
         timeout-minutes: 6
@@ -131,6 +142,7 @@ jobs:
           git add -A data/atlas/pct
           git add -A cash-bids data/pointers data/sponsor-slots.json sitemap-cash-bids.xml cash-bids.html basis.html data/state-basis data/basis-states.json data/elevator-counts.json data/search-index.json data/search-elevators.json data/search-places.json img/og/cash-bids.jpg rain sitemap-rain.xml farmland-atlas farmland-atlas.html sitemap-atlas.xml
           if [ -f data/land/sources.json ]; then git add data/land/sources.json; fi
+          if [ -f data/elevator-alerts.json ]; then git add data/elevator-alerts.json; fi
           if git diff --staged --quiet; then echo "no change"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git diff --staged --shortstat
           SAVE=$RUNNER_TEMP/cbp-save; rm -rf "$SAVE"; mkdir -p "$SAVE"
@@ -156,6 +168,7 @@ jobs:
             git add -A data/atlas/pct
             git add -A cash-bids data/pointers data/sponsor-slots.json sitemap-cash-bids.xml cash-bids.html basis.html data/state-basis data/basis-states.json data/elevator-counts.json data/search-index.json data/search-elevators.json data/search-places.json img/og/cash-bids.jpg rain sitemap-rain.xml farmland-atlas farmland-atlas.html sitemap-atlas.xml
             if [ -f data/land/sources.json ]; then git add data/land/sources.json; fi
+            if [ -f data/elevator-alerts.json ]; then git add data/elevator-alerts.json; fi
             if git diff --staged --quiet; then echo "no change"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
             git commit -q -m "pages: rebuild /cash-bids town pages from the elevator network"
             if git push -q origin HEAD:main; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
