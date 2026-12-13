@@ -18,6 +18,7 @@
   function money(v) { var a = Math.abs(T.c2(v)); return (v < -0.004 ? '-' : '') + '$' + a.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
   function cents(v) { var a = Math.abs(T.c2(v)); return (v < -0.004 ? '-' : '') + '$' + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function signed(v) { return (v > 0.004 ? '+' : '') + money(v); }
+  function day(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso)); if (!m) return String(iso); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]); }
   function pct(r) { return Math.round(r * 100) + '%'; }
   var FIELDS = ['ft-status', 'ft-profit', 'ft-wages', 'ft-other', 'ft-crop', 'ft-bu', 'ft-price', 'ft-prepay', 'ft-exp', 'ft-equip', 'ft-kind', 'ft-b1', 'ft-b2', 'ft-b3'];
 
@@ -57,7 +58,7 @@
     }
     var n = st.prices && st.prices.nearby && st.prices.nearby[NEAR[crop]], q = n && st.prices.quotes && st.prices.quotes[n.key];
     if (q && q.close > 0) {
-      setPrice(q.close / 100, 'Starting price: ' + esc(n.label) + ' ' + esc(crop) + ' futures' + (q.close_date ? ', ' + esc(q.close_date) : '') +
+      setPrice(q.close / 100, 'Starting price: ' + esc(n.label) + ' ' + esc(crop) + ' futures' + (q.close_date ? ', close of ' + esc(day(q.close_date)) : '') +
         '. That is futures, not a local bid; type your own.');
       return;
     }
