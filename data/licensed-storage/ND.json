@@ -23,15 +23,15 @@
 "bushels":529961407
 },
 "join":{
-"joined":57,
+"joined":65,
 "of":383,
-"rate":0.1488,
+"rate":0.1697,
 "by_rule":{
-"name+town":57,
+"name+town":65,
 "alias+town":0
 },
-"with_bids_key":55,
-"unjoined":321,
+"with_bids_key":62,
+"unjoined":313,
 "ambiguous":5
 },
 "locations":[
@@ -723,10 +723,8 @@
 "ent_bu":5147000,
 "ent_n":3,
 "lic_twice":false,
-"id":"e7js8ymc85",
-"src":[
-"valleyunited-buxton"
-],
+"id":"a00567",
+"src":[],
 "how":"name+town"
 },
 {
@@ -3735,9 +3733,11 @@
 "ent_bu":6236000,
 "ent_n":2,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"eaf8t3xkn9",
+"src":[
+"fullcircleag-forman"
+],
+"how":"name+town"
 },
 {
 "lic":"1239",
@@ -4511,9 +4511,11 @@
 "ent_bu":29155000,
 "ent_n":6,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"e0dm016tzy",
+"src":[
+"known:ADM Grain|Enderlin, ND (Northern Sun)|Enderlin|ND"
+],
+"how":"name+town"
 },
 {
 "lic":"1270",
@@ -4529,9 +4531,11 @@
 "ent_bu":29155000,
 "ent_n":6,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"ebheqtpgjd",
+"src":[
+"adm-hebronnd"
+],
+"how":"name+town"
 },
 {
 "lic":"1158",
@@ -4547,9 +4551,11 @@
 "ent_bu":29155000,
 "ent_n":6,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"e9kd9vqdh8",
+"src":[
+"adm-henslernd"
+],
+"how":"name+town"
 },
 {
 "lic":"1272",
@@ -4601,9 +4607,11 @@
 "ent_bu":29155000,
 "ent_n":6,
 "lic_twice":true,
-"id":null,
-"src":[],
-"how":null
+"id":"ec8h9grabh",
+"src":[
+"known:ADM Grain|Velva, ND|Velva|ND"
+],
+"how":"name+town"
 },
 {
 "lic":"102",
@@ -5431,9 +5439,11 @@
 "ent_bu":6653000,
 "ent_n":3,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"ek267s9edg",
+"src":[
+"known:Cargill US|Wahpeton, SSNA|Wahpeton|ND"
+],
+"how":"name+town"
 },
 {
 "lic":"2027",
@@ -5449,9 +5459,11 @@
 "ent_bu":6653000,
 "ent_n":3,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"ek621x1jfz",
+"src":[
+"known:Cargill US|West Fargo, GOS|West Fargo|ND"
+],
+"how":"name+town"
 },
 {
 "lic":"2181",
@@ -6817,9 +6829,11 @@
 "ent_bu":19079000,
 "ent_n":13,
 "lic_twice":false,
-"id":null,
-"src":[],
-"how":null
+"id":"e89n50n8y7",
+"src":[
+"cendakcooperative-niles"
+],
+"how":"name+town"
 },
 {
 "lic":"3262",
@@ -8058,12 +8072,6 @@
 "city":"Luverne"
 },
 {
-"i":200,
-"why":"no facility of this operator in this town in our list",
-"lic":"1240",
-"city":"Forman"
-},
-{
 "i":201,
 "why":"no facility of this operator in this town in our list",
 "lic":"1239",
@@ -8250,24 +8258,6 @@
 "city":"Cavalier"
 },
 {
-"i":242,
-"why":"no facility of this operator in this town in our list",
-"lic":"896",
-"city":"Enderlin"
-},
-{
-"i":243,
-"why":"no facility of this operator in this town in our list",
-"lic":"1270",
-"city":"Hebron"
-},
-{
-"i":244,
-"why":"no facility of this operator in this town in our list",
-"lic":"1158",
-"city":"Hensler"
-},
-{
 "i":245,
 "why":"no facility of this operator in this town in our list",
 "lic":"1272",
@@ -8278,12 +8268,6 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"1092",
 "city":"Rogers"
-},
-{
-"i":247,
-"why":"no facility of this operator in this town in our list",
-"lic":"662",
-"city":"Velva"
 },
 {
 "i":249,
@@ -8542,18 +8526,6 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"1066",
 "city":"Spiritwood"
-},
-{
-"i":293,
-"why":"no facility of this operator in this town in our list",
-"lic":"985",
-"city":"Wahpeton"
-},
-{
-"i":294,
-"why":"no facility of this operator in this town in our list",
-"lic":"2027",
-"city":"West Fargo"
 },
 {
 "i":295,
@@ -8938,12 +8910,6 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"311",
 "city":"Heimdal"
-},
-{
-"i":369,
-"why":"no facility of this operator in this town in our list",
-"lic":"1138",
-"city":"Niles"
 },
 {
 "i":373,
