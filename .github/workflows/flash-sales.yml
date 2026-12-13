@@ -1,9 +1,7 @@
 name: Flash Sales
 
-# USDA's daily export sales announcements (the "flash sales"), read the moment FAS posts them on a business day.
-# The run waits in its job from 8:00 ET (scripts/fetch_flash_sales.py: every 15 s, every 5 s from 8:58:30 to
-# 9:06, once a minute to 9:30) and writes the pre-written story (scripts/report_story.py). No email: no reader list
-# gets flash sales yet. New schedule lines (approved Dec 13): 7:41 AM ET winter (12:41 UTC) and summer (11:41 UTC).
+# USDA's daily flash sales: waits from 8:00 ET on business days and writes the pre-written story.
+# New schedule lines approved by Sig Dec 13: 12:41 and 11:41 UTC (7:41 AM ET winter and summer).
 
 on:
   schedule:
