@@ -138,13 +138,19 @@ jobs:
               ok = False
               user = (os.environ.get("SMTP_USER") or "").strip()
               pw = (os.environ.get("SMTP_PASS") or "").strip()
+              host = (os.environ.get("SMTP_HOST") or "").strip()
+              fa = (os.environ.get("FROM_ADDR") or "").strip()
+              if not fa and "@" in user:
+                  fa = user
               m = EmailMessage()
               m["Subject"] = subject
-              m["From"] = (os.environ.get("FROM_ADDR") or "").strip() or user
+              m["From"] = fa
               m["To"] = (os.environ.get("OWNER_TO") or "").strip() or "sig@agsist.com"
               m.set_content("\n".join(lines + ["", "Run: " + os.environ.get("RUN_URL", "")]) + "\n")
               try:
-                  c = smtplib.SMTP(os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or "587"), timeout=30)
+                  if not (host and fa and user and pw):
+                      raise RuntimeError("no SMTP_HOST, sender or login in this step")
+                  c = smtplib.SMTP(host, int(os.environ.get("SMTP_PORT") or "587"), timeout=30)
                   c.starttls(context=ssl.create_default_context())
                   c.login(user, pw)
                   c.send_message(m)
