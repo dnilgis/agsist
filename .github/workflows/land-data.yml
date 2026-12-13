@@ -317,15 +317,17 @@ jobs:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           BUILT: ${{ github.ref_name == 'main' && (steps.engine2.outputs.sha || steps.engine.outputs.sha) || '' }}
         run: |
-          set -e
+          set -eo pipefail
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          rm -rf /tmp/ld && mkdir -p /tmp/ld
+          rm -rf /tmp/ld && mkdir -p /tmp/ld && : > /tmp/ld-deleted.z
           P="data/land"; if [ "$PAGES" = "success" ]; then P="data/land land-sales data/land-sales sitemap-land-sales.xml"; fi
-          { git diff -z --name-only HEAD -- $P; git ls-files -z -o --exclude-standard -- $P; } | while IFS= read -r -d '' f; do
-            if [ -f "$f" ]; then cp --parents "$f" /tmp/ld/; fi
-          done
-          [ -n "$(ls -A /tmp/ld)" ] || { echo "No output; nothing to commit."; exit 0; }
+          git diff -z --name-only HEAD -- $P > /tmp/ld-list.z
+          git ls-files -z -o --exclude-standard -- $P >> /tmp/ld-list.z
+          while IFS= read -r -d '' f; do
+            if [ -f "$f" ]; then cp --parents "$f" /tmp/ld/; else printf '%s\0' "$f" >> /tmp/ld-deleted.z; fi
+          done < /tmp/ld-list.z
+          if [ -z "$(ls -A /tmp/ld)" ] && [ ! -s /tmp/ld-deleted.z ]; then echo "No output; nothing to commit."; exit 0; fi
           BR="${GITHUB_REF_NAME:-main}"
           for i in 1 2 3 4 5; do
             git fetch origin "$BR"
@@ -333,9 +335,12 @@ jobs:
             if [ -d /tmp/ld/data ]; then mkdir -p data && cp -r /tmp/ld/data/. data/; fi
             if [ -d /tmp/ld/land-sales ]; then cp -r /tmp/ld/land-sales .; fi
             if [ -f /tmp/ld/sitemap-land-sales.xml ]; then cp /tmp/ld/sitemap-land-sales.xml .; fi
+            if [ -s /tmp/ld-deleted.z ]; then xargs -0 git rm -q --ignore-unmatch -- < /tmp/ld-deleted.z; fi
             python3 scripts/land_keep_stamp_only.py data/land
             git add data/land
-            [ -d land-sales ] && git add land-sales data/land-sales sitemap-land-sales.xml || true
+            if [ "$PAGES" = "success" ]; then
+              for p in land-sales data/land-sales sitemap-land-sales.xml; do if [ -e "$p" ]; then git add "$p"; fi; done
+            fi
             python3 scripts/generated_sets.py dependents land-sales --stage || true
             if git diff --staged --quiet; then echo "No change."; exit 0; fi
             git commit -m "Update land data $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
