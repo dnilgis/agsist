@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-13-basis-premium-mixup",
+ "date": "2026-12-13",
+ "title": "Premium beans kept out of plain basis history",
+ "line": "When an elevator posts a Plenish or other premium bean bid for the same month as its plain bid, the basis history now follows the plain bid, so no fake jump shows.",
+ "link": "/cash-bids"
+}
