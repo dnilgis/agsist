@@ -101,7 +101,7 @@ jobs:
 
       - name: Elevator network lines (state level, site only)
         continue-on-error: true
-        timeout-minutes: 6
+        timeout-minutes: 3
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |

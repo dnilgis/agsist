@@ -28,8 +28,8 @@
     var all = el.getAttribute('data-elevator-alert') === 'all';
     el.innerHTML = (all ? '<h2 class="ea-h">Across the elevator network</h2>' : '')
       + lines.map(function (l) { return '<p class="ea-line">' + esc(l.line) + '</p>'; }).join('')
-      + '<p class="ea-how">Counted from the elevators AGSIST reads each weekday, each against its own bid the day '
-      + 'before, same delivery and futures month. No elevator is named.</p>';
+      + '<p class="ea-how">Counted from the elevators AGSIST reads each weekday, each against its own bid at the '
+      + 'reading before (Friday\'s on a Monday), same delivery and futures month. No elevator is named.</p>';
     el.hidden = false;
   }
   function css() {
