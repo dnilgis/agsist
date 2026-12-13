@@ -18,7 +18,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,14 +36,32 @@ jobs:
         with:
           node-version: '20'
       - name: Checks (gate)
+        id: checks
         run: |
           python3 scripts/rp_buyer_email.py --selftest
           node scripts/test_rp_order_worker.mjs
+      - name: Browser fonts
+        id: fonts
+        timeout-minutes: 5
+        uses: ./.github/actions/browser-fonts
       - name: Browser
+        id: browser
+        timeout-minutes: 9
         run: |
-          npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
+          ok=0
+          for i in 1 2 3; do
+            if npm install --no-save --no-audit --no-fund playwright@1.56.1 && npx playwright install chromium; then ok=1; break; fi
+            echo "::warning::browser install attempt $i of 3 failed"
+            [ "$i" = 3 ] || sleep $((20 * i))
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not install Chromium after 3 attempts"; exit 1; }
+          CH=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)
+          [ -x "$CH" ] || { echo "::error::no Chromium binary under ~/.cache/ms-playwright"; exit 1; }
+          miss=$(ldd "$CH" | grep "not found" || true)
+          [ -z "$miss" ] || { echo "::error::Chromium is missing system libraries (the runner image changed): $miss"; exit 1; }
       - name: Run
+        id: send
+        timeout-minutes: 14
         env:
           LIST_URL: ${{ secrets.LIST_URL }}
           LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
@@ -58,3 +76,58 @@ jobs:
           SIG_TEST_EMAILS: ${{ secrets.SIG_TEST_EMAILS }}
           DRY_RUN: ${{ inputs.dry_run != false && '1' || '' }}
         run: python3 scripts/rp_buyer_email.py
+      - name: Tell Sig the buyer email job failed
+        if: ${{ failure() }}
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          IN_SEND: ${{ steps.send.outcome == 'failure' && '1' || '' }}
+          DRY: ${{ inputs.dry_run != false && '1' || '' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OWNER_TO: ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+        run: |
+          python3 - <<'PY'
+          import os, smtplib, ssl, sys
+          from email.message import EmailMessage
+          subject = "Rain Print buyer email job failed" + (" (dry run)" if os.environ.get("DRY") else "")
+          if os.environ.get("IN_SEND"):
+              lines = ["The Rain Print buyer email job failed in its send step.", "",
+                       "Each order is marked before its email goes, so a rerun never sends one twice. "
+                       "The run log counts any email that failed after its mark; those are not sent again on their own.",
+                       "Read the run log, then rerun it."]
+          else:
+              lines = ["The Rain Print buyer email job failed before its send step.", "",
+                       "Nothing was sent to the buyer; rerun it. Your paid order alert did not go either; the rerun sends it."]
+          lines += ["", "To rerun: open the run and choose Re-run all jobs (it keeps the same dry_run)."]
+          sys.path.insert(0, "scripts")
+          try:
+              import log_safe
+          except Exception:
+              log_safe = None
+          if log_safe is not None:
+              ok = log_safe.owner_mail(subject, lines)
+          else:
+              ok = False
+              user = (os.environ.get("SMTP_USER") or "").strip()
+              pw = (os.environ.get("SMTP_PASS") or "").strip()
+              m = EmailMessage()
+              m["Subject"] = subject
+              m["From"] = (os.environ.get("FROM_ADDR") or "").strip() or user
+              m["To"] = (os.environ.get("OWNER_TO") or "").strip() or "sig@agsist.com"
+              m.set_content("\n".join(lines + ["", "Run: " + os.environ.get("RUN_URL", "")]) + "\n")
+              try:
+                  c = smtplib.SMTP(os.environ.get("SMTP_HOST") or "smtp.gmail.com", int(os.environ.get("SMTP_PORT") or "587"), timeout=30)
+                  c.starttls(context=ssl.create_default_context())
+                  c.login(user, pw)
+                  c.send_message(m)
+                  c.quit()
+                  ok = True
+              except Exception as ex:
+                  print("failure alert not mailed (%s)" % type(ex).__name__)
+          print("failure alert to Sig: " + ("sent" if ok else "NOT sent"))
+          PY
