@@ -145,6 +145,7 @@
       if (x.pl.lines.length || x.pl.median) { html += blockOf(x.pl, x.c, town, i); drawn.push(x); }
       else html += '<p class="cbt-sub"><b>' + x.c[1] + ':</b> no weekly basis to show. ' + x.pl.notes.map(esc).join(' ') + '</p>';
     });
+    html += '<p class="cbt-sub">Source: each elevator&rsquo;s own posted bids, read every weekday by AGSIST. State median: the same method as the state basis table.</p>';
     return { html: html, plans: drawn };
   }
   function open(box) {
