@@ -16,6 +16,13 @@
    "link": "/rain"
   },
   {
+   "id": "2026-12-13-farm-tax",
+   "date": "2026-12-13",
+   "title": "Farm tax planner for year-end choices",
+   "line": "New: what selling grain now or in January, prepaying inputs, or a machine or bin does to your 2026 federal tax, with income averaging.",
+   "link": "/farm-tax"
+  },
+  {
    "id": "2026-12-13-findings",
    "date": "2026-12-13",
    "title": "Three findings from our own records",
@@ -27,6 +34,13 @@
    "date": "2026-12-13",
    "title": "Rain chart shows a half-inch gap",
    "line": "When a county page says rain is exactly half an inch above or below normal, its running-total chart now shows that gap too.",
+   "link": "/rain"
+  },
+  {
+   "id": "2026-12-13-rain-station-pick",
+   "date": "2026-12-13",
+   "title": "Airport rain gauges give way where a nearby one agrees better",
+   "line": "Airport rain gauges tend to read low. A county page now uses a nearby co-op gauge instead when it sits close by and reads closer to the county average.",
    "link": "/rain"
   },
   {
