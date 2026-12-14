@@ -1,6 +1,8 @@
 name: Rain Print buyer email
 
 on:
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -13,37 +15,75 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: read
   contents: read
+
+env:
+  PW_VERSION: '1.56.1'
+  CACHE_GEN: '1'
 
 jobs:
   run:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
           ref: main
       - name: Engine checkout
+        id: engine
         uses: ./.github/actions/engine
         with:
           token: ${{ secrets.PRIVATE_REPO_TOKEN }}
           mode: ${{ vars.ENGINE_MODE }}
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        id: python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - name: Set up Node
+        id: node
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
       - name: Checks (gate)
+        id: checks
+        timeout-minutes: 5
         run: |
           python3 scripts/rp_buyer_email.py --selftest
           node scripts/test_rp_order_worker.mjs
+      - name: Cache the Playwright browser
+        id: cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-${{ runner.os }}-${{ env.PW_VERSION }}-g${{ env.CACHE_GEN }}
+      - name: Browser fonts
+        id: fonts
+        timeout-minutes: 5
+        continue-on-error: true
+        uses: ./.github/actions/browser-fonts
       - name: Browser
+        id: browser
+        timeout-minutes: 9
         run: |
-          npm install --no-save playwright@1.56.1
-          npx playwright install --with-deps chromium
+          ok=0
+          for i in 1 2 3; do
+            if npm install --no-save --no-audit --no-fund "playwright@$PW_VERSION" && npx playwright install chromium; then ok=1; break; fi
+            echo "::warning::browser install attempt $i of 3 failed"
+            [ "$i" = 3 ] || sleep $((20 * i))
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not install Chromium after 3 attempts"; exit 1; }
+          CH=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)
+          [ -x "$CH" ] || { echo "::error::no Chromium binary under ~/.cache/ms-playwright"; exit 1; }
+          miss=$(ldd "$CH" | grep "not found" || true)
+          [ -z "$miss" ] || { echo "::error::Chromium is missing system libraries (the runner image changed): $miss"; exit 1; }
       - name: Run
+        id: send
+        timeout-minutes: 14
         env:
           LIST_URL: ${{ secrets.LIST_URL }}
           LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
@@ -56,5 +96,148 @@ jobs:
           RP_FROM_NAME: ${{ vars.RP_FROM_NAME }}
           SIG_TO: ${{ secrets.SIG_TO }}
           SIG_TEST_EMAILS: ${{ secrets.SIG_TEST_EMAILS }}
-          DRY_RUN: ${{ inputs.dry_run != false && '1' || '' }}
+          DRY_RUN: ${{ github.event_name != 'schedule' && inputs.dry_run != false && '1' || '' }}
         run: python3 scripts/rp_buyer_email.py
+      - name: Tell Sig the buyer email job failed
+        id: alert
+        if: ${{ failure() }}
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          IN_SEND: ${{ steps.send.outcome == 'failure' && '1' || '' }}
+          FAILED_STEP: ${{ steps.checkout.outcome == 'failure' && 'Checkout' || steps.engine.outcome == 'failure' && 'Engine checkout' || steps.python.outcome == 'failure' && 'Set up Python' || steps.node.outcome == 'failure' && 'Set up Node' || steps.checks.outcome == 'failure' && 'Checks (gate)' || steps.cache.outcome == 'failure' && 'Cache the Playwright browser' || steps.browser.outcome == 'failure' && 'Browser' || steps.send.outcome == 'failure' && 'Run' || 'unknown' }}
+          DRY: ${{ github.event_name != 'schedule' && inputs.dry_run != false && '1' || '' }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OWNER_TO: ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+        run: |
+          python3 - <<'PY'
+          import json, os, smtplib, ssl, sys, urllib.request
+          from email.message import EmailMessage
+          TOLD_STEP = "Sig has this failure (alert sent by this run or the scheduled run before it)"
+          def told(why):
+              print(why)
+              with open(os.environ.get("GITHUB_OUTPUT") or os.devnull, "a") as fh:
+                  fh.write("told=1\n")
+          def api(path):
+              rq = urllib.request.Request(os.environ.get("GITHUB_API_URL", "https://api.github.com") + path,
+                                          headers={"Authorization": "Bearer " + os.environ.get("GH_TOKEN", ""),
+                                                   "Accept": "application/vnd.github+json"})
+              return json.load(urllib.request.urlopen(rq, timeout=20))
+          from datetime import datetime, timezone
+          NOT_STEPS = {"Browser fonts", "Tell Sig the buyer email job failed", TOLD_STEP}
+          extra = []
+          if os.environ.get("EVENT") == "schedule":
+              quiet = False
+              repo = os.environ.get("GITHUB_REPOSITORY", "")
+              step = os.environ.get("FAILED_STEP") or "unknown"
+              hour_of = lambda r: int((r.get("run_started_at") or r.get("created_at") or "")[11:13])
+              try:
+                  runs, streak, ended, page = [], [], False, 0
+                  while not ended and page < 10:
+                      page += 1
+                      got = api("/repos/%s/actions/workflows/rp-buyer-email.yml/runs?status=completed&per_page=100&page=%d" % (repo, page)).get("workflow_runs", [])
+                      for r in got:
+                          if str(r.get("id")) == os.environ.get("GITHUB_RUN_ID"):
+                              continue
+                          runs.append(r)
+                          if r.get("event") != "schedule" or r.get("conclusion") != "failure":
+                              ended = True
+                              break
+                          streak.append(r)
+                      if len(got) < 100:
+                          ended = True
+                  prev = runs[0] if runs else {}
+                  if streak:
+                      since = (streak[-1].get("run_started_at") or streak[-1].get("created_at") or "").replace("T", " ").replace("Z", " UTC")
+                      if since:
+                          extra.append(("Still failing since %s (the first failed scheduled run in a row)." if ended else
+                                        "Still failing at least since %s (the oldest run looked at; the row goes back further).") % since)
+                  if streak and streak[0] is prev:
+                      steps = [st for jb in api("/repos/%s/actions/runs/%s/jobs" % (repo, prev["id"])).get("jobs", [])
+                               for st in jb.get("steps", [])]
+                      prev_told = any(st.get("name") == TOLD_STEP and st.get("conclusion") == "success" for st in steps)
+                      prev_step = next((st.get("name") for st in steps
+                                        if st.get("conclusion") == "failure" and st.get("name") not in NOT_STEPS), None)
+                      if prev_told and prev_step == step:
+                          quiet = True
+                      elif prev_told:
+                          extra.append("This run failed at the step %s; the run before failed at %s." % (step, prev_step or "a step that could not be read"))
+              except Exception as ex:
+                  print("failure alert: could not read the earlier run (%s); mailing" % type(ex).__name__)
+                  quiet = False
+              if quiet:
+                  try:
+                      hour = hour_of(api("/repos/%s/actions/runs/%s" % (repo, os.environ.get("GITHUB_RUN_ID", ""))))
+                  except Exception:
+                      hour = int(os.environ.get("NOW_HOUR_UTC") or datetime.now(timezone.utc).hour)
+                  try:
+                      prev_hour = hour_of(prev)
+                  except Exception:
+                      prev_hour = None
+                  if hour == 13 and prev_hour != 13:
+                      quiet = False
+                      extra.insert(0, "The morning email for a buyer email outage that is still going on: one a day while it lasts.")
+              if quiet:
+                  told("failure alert: the scheduled run before this one failed the same way and Sig has it; not mailing again")
+                  sys.exit(0)
+          subject = "Rain Print buyer email job failed" + (" (dry run)" if os.environ.get("DRY") else "")
+          if os.environ.get("IN_SEND"):
+              lines = ["The Rain Print buyer email job failed in its send step.", "",
+                       "Each order is marked before its email goes, so a rerun never sends one twice. "
+                       "The run log counts any email that failed after its mark; those are not sent again on their own.",
+                       "Read the run log, then rerun it."]
+          else:
+              lines = ["The Rain Print buyer email job failed before its send step.", "",
+                       "Nothing was sent to the buyer; rerun it. Your paid order alert did not go either; the rerun sends it."]
+          if extra:
+              lines += [""] + extra
+          lines += ["", "To rerun: open the run and choose Re-run all jobs (it keeps the same dry_run)."]
+          if os.environ.get("EVENT") == "schedule":
+              lines += ["This was a scheduled run: the next one tries again within 30 minutes. "
+                        "While scheduled runs keep failing the same way you get one of these a day (the 13:07 UTC run), "
+                        "and one at once if a run fails at a different step or one of these emails did not go out."]
+          sys.path.insert(0, "scripts")
+          try:
+              import log_safe
+          except Exception:
+              log_safe = None
+          if log_safe is not None:
+              ok = log_safe.owner_mail(subject, lines)
+          else:
+              ok = False
+              user = (os.environ.get("SMTP_USER") or "").strip()
+              pw = (os.environ.get("SMTP_PASS") or "").strip()
+              host = (os.environ.get("SMTP_HOST") or "").strip()
+              fa = (os.environ.get("FROM_ADDR") or "").strip()
+              if not fa and "@" in user:
+                  fa = user
+              m = EmailMessage()
+              m["Subject"] = subject
+              m["From"] = fa
+              m["To"] = (os.environ.get("OWNER_TO") or "").strip() or "sig@agsist.com"
+              m.set_content("\n".join(lines + ["", "Run: " + os.environ.get("RUN_URL", "")]) + "\n")
+              try:
+                  if not (host and fa and user and pw):
+                      raise RuntimeError("no SMTP_HOST, sender or login in this step")
+                  c = smtplib.SMTP(host, int(os.environ.get("SMTP_PORT") or "587"), timeout=30)
+                  c.starttls(context=ssl.create_default_context())
+                  c.login(user, pw)
+                  c.send_message(m)
+                  c.quit()
+                  ok = True
+              except Exception as ex:
+                  print("failure alert not mailed (%s)" % type(ex).__name__)
+          print("failure alert to Sig: " + ("sent" if ok else "NOT sent"))
+          if ok:
+              told("failure alert: Sig has it")
+          PY
+      - name: Sig has this failure (alert sent by this run or the scheduled run before it)
+        if: ${{ failure() && steps.alert.outputs.told == '1' }}
+        run: echo "the failure alert went out, now or from the scheduled run before this one"

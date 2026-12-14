@@ -1,0 +1,153 @@
+{
+  "about": "Every federal figure behind /farm-tax, for tax year 2026, each with the IRS source it was read from and the date it was read. Hand kept: change a number only from the source named beside it. The page covers one tax year; the freshness registry flags this file when the next tax year starts (tax_year_start + 364 days).",
+  "tax_year": 2026,
+  "tax_year_start": "2026-01-01",
+  "read": "2026-12-13",
+  "sources": {
+    "rp2532": {"name": "IRS Revenue Procedure 2025-32 (2026 inflation adjustments, as amended by the One, Big, Beautiful Bill Act)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"},
+    "rp2334": {"name": "IRS Revenue Procedure 2023-34 (2024 inflation adjustments)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf"},
+    "p225": {"name": "IRS Publication 225, Farmer's Tax Guide, 2026 edition (for 2026 returns)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/p225.pdf"},
+    "p946": {"name": "IRS Publication 946, How To Depreciate Property, 2025 edition (the latest posted)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/p946.pdf"},
+    "p544": {"name": "IRS Publication 544, Sales and Other Dispositions of Assets, 2025 edition (the latest posted)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/p544.pdf"},
+    "i1040sj": {"name": "IRS Instructions for Schedule J (Form 1040), 2026, revised Dec 8, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i1040sj.pdf"},
+    "f1040sj": {"name": "IRS Schedule J (Form 1040), 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/f1040sj.pdf"},
+    "f1040sse": {"name": "IRS Schedule SE (Form 1040), 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/f1040sse.pdf"},
+    "i1040sse": {"name": "IRS Instructions for Schedule SE (Form 1040), 2026, revised Aug 5, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i1040sse.pdf"},
+    "i8959": {"name": "IRS Instructions for Form 8959, Additional Medicare Tax, 2026, revised Oct 30, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i8959.pdf"},
+    "f8995": {"name": "IRS Form 8995 and its instructions, Qualified Business Income Deduction Simplified Computation, 2025 (the latest posted)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf"},
+    "f1040es": {"name": "IRS Form 1040-ES, Estimated Tax for Individuals, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/f1040es.pdf"},
+    "osu2023": {"name": "Ohio State University Extension, Farm Office: Excess Fertilizer Tax Strategy, Robert Moore, Jan 24, 2023", "read": "2026-12-13", "url": "https://farmoffice.osu.edu/blog/tue-01242023-1205pm/excess-fertilizer-tax-strategy"},
+    "i1099mec": {"name": "IRS Instructions for Forms 1099-MISC and 1099-NEC, Rev. December 2026", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"},
+    "p560": {"name": "IRS Publication 560, Retirement Plans for Small Business, 2025 edition (the latest posted; it gives the 2026 limits)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/p560.pdf"},
+    "i8995": {"name": "IRS Instructions for Form 8995, Qualified Business Income Deduction Simplified Computation, 2025 (the latest posted)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf"},
+    "farmdoc2014": {"name": "farmdoc daily (University of Illinois): Donating Crops Can Mean Substantial 2014 Tax Savings for Farmers, Marc Lovell, Aug 22, 2014", "read": "2026-12-13", "url": "https://farmdocdaily.illinois.edu/2014/08/donating-crops-can-mean-substantial-2014-tax-savings.html"}
+  },
+  "brackets": {
+    "src": "rp2532", "where": "section 4.01, Tables 1 to 4 (section 1(j)(2)(A) to (D))", "read": "2026-12-13",
+    "note": "Each row: [taxable income over, rate, tax at that edge as printed]. The page figures tax with this schedule; the IRS tax tables used under $100,000 can differ by a few dollars.",
+    "mfj": [[0, 0.10, 0], [24800, 0.12, 2480], [100800, 0.22, 11600], [211400, 0.24, 35932], [403550, 0.32, 82048], [512450, 0.35, 116896], [768700, 0.37, 206583.50]],
+    "hoh": [[0, 0.10, 0], [17700, 0.12, 1770], [67450, 0.22, 7740], [105700, 0.24, 16155], [201750, 0.32, 39207], [256200, 0.35, 56631], [640600, 0.37, 191171]],
+    "single": [[0, 0.10, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [640600, 0.37, 192979.25]],
+    "mfs": [[0, 0.10, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [384350, 0.37, 103291.75]]
+  },
+  "standard_deduction": {
+    "src": "rp2532", "where": "section 4.14(1), section 63(c)(2)", "read": "2026-12-13",
+    "mfj": 32200, "hoh": 24150, "single": 16100, "mfs": 16100,
+    "dependent": {"min": 1350, "plus_earned": 450, "where": "section 4.14(2), section 63(c)(5)"}
+  },
+  "se": {
+    "src": "f1040sse", "where": "Schedule SE (2026) lines 4a, 7, 10, 11 and 13; wage base also in Pub. 225 (2026) What's New and the Schedule SE instructions", "read": "2026-12-13",
+    "net_earnings_factor": 0.9235, "ss_rate": 0.124, "medicare_rate": 0.029, "deductible_half": 0.5,
+    "ss_wage_base": 184500, "min_net_earnings": 400,
+    "note": "The Social Security wage base was also to be read from SSA; ssa.gov refused the request from the build machine, so the base is from the IRS 2026 Schedule SE, its instructions and Pub. 225 (2026), which agree."
+  },
+  "additional_medicare": {
+    "src": "i8959", "where": "Form 8959 instructions (2026), threshold table", "read": "2026-12-13",
+    "rate": 0.009, "mfj": 250000, "mfs": 125000, "single": 200000, "hoh": 200000
+  },
+  "qbi": {
+    "src": "rp2532", "where": "section 4.26 (section 199A(e)(2) thresholds and phase-in ranges); the 20% rate and the reduction for the deductible part of SE tax from the Form 8995 instructions", "read": "2026-12-13",
+    "rate": 0.20,
+    "threshold": {"mfj": 403500, "mfs": 201775, "single": 201750, "hoh": 201750},
+    "phase_in_end": {"mfj": 553500, "mfs": 276775, "single": 276750, "hoh": 276750},
+    "note": "The page figures the simple deduction (Form 8995) only when taxable income before it is at or under the threshold. Above it the wage and property limits apply and the page leaves the deduction out and says so."
+  },
+  "section_179": {
+    "src": "rp2532", "where": "section 4.24 (section 179(b)(1) and (b)(2)); the same figures in Pub. 225 (2026) chapter 7, Dollar Limits", "read": "2026-12-13",
+    "limit": 2560000, "phase_out_start": 4090000, "suv_limit": 32000
+  },
+  "bonus": {
+    "src": "p225", "where": "chapter 7, Claiming the Special Depreciation Allowance (100% for qualified property acquired and placed in service after Jan 19, 2025; MACRS recovery period of 20 years or less; new or certain used property)", "read": "2026-12-13",
+    "rate": 1.0, "acquired_after": "2025-01-19", "max_recovery_years": 20
+  },
+  "excess_business_loss": {
+    "src": "rp2532", "where": "section 4.31 (section 461(l)(3)(A)(ii)(II))", "read": "2026-12-13",
+    "mfj": 512000, "other": 256000
+  },
+  "recovery_years": {
+    "src": "p225", "where": "chapter 7, Table 7-1, Farm Property Recovery Periods (GDS)", "read": "2026-12-13",
+    "new_machinery": 5, "used_machinery": 7, "grain_bin": 7, "fences_ag": 7, "drainage": 15, "water_wells": 15, "paved_lots": 15, "farm_buildings": 20, "single_purpose_structures": 10, "breeding_cattle": 5, "breeding_goats_sheep": 5, "breeding_hogs": 3,
+    "note": "New farm machinery is 5-year property when its original use starts with you and it was placed in service after 2017 (not grain bins, fences or land improvements). Farm 3, 5, 7 and 10-year property placed in service after 2017 may use 200% declining balance; farm 15 and 20-year property uses 150% declining balance (Pub. 225, chapter 7, Property used in farming business)."
+  },
+  "macrs": {
+    "src": "p946", "where": "Appendix A, Table A-1 (half-year convention) and Table A-5 (mid-quarter, placed in service in the fourth quarter)", "read": "2026-12-13",
+    "half_year": {
+      "5": [20.00, 32.00, 19.20, 11.52, 11.52, 5.76],
+      "7": [14.29, 24.49, 17.49, 12.49, 8.93, 8.92, 8.93, 4.46],
+      "15": [5.00, 9.50, 8.55, 7.70, 6.93, 6.23, 5.90, 5.90, 5.91, 5.90, 5.91, 5.90, 5.91, 5.90, 5.91, 2.95],
+      "20": [3.750, 7.219, 6.677, 6.177, 5.713, 5.285, 4.888, 4.522, 4.462, 4.461, 4.462, 4.461, 4.462, 4.461, 4.462, 4.461, 4.462, 4.461, 4.462, 4.461, 2.231]
+    },
+    "mid_quarter_q4_first_year": {"5": 5.00, "7": 3.57, "15": 1.25, "20": 0.938},
+    "mid_quarter_rule": "The mid-quarter convention applies when more than 40% of the year's depreciable basis (after section 179, before bonus) was placed in service in the last 3 months (Pub. 946, chapter 4)."
+  },
+  "schedule_j": {
+    "src": "i1040sj", "where": "2023, 2024 and 2025 Tax Rate Schedules printed in the 2026 Schedule J instructions; the line steps from Schedule J (Form 1040) 2026", "read": "2026-12-13",
+    "base_years": [2023, 2024, 2025],
+    "note_2024": "The 2024 single schedule in the instructions prints 47,140 in one cell and 47,150 in the next row; Rev. Proc. 2023-34 says 47,150, used here.",
+    "2023": {
+      "mfj": [[0, 0.10, 0], [22000, 0.12, 2200], [89450, 0.22, 10294], [190750, 0.24, 32580], [364200, 0.32, 74208], [462500, 0.35, 105664], [693750, 0.37, 186601.50]],
+      "hoh": [[0, 0.10, 0], [15700, 0.12, 1570], [59850, 0.22, 6868], [95350, 0.24, 14678], [182100, 0.32, 35498], [231250, 0.35, 51226], [578100, 0.37, 172623.50]],
+      "single": [[0, 0.10, 0], [11000, 0.12, 1100], [44725, 0.22, 5147], [95375, 0.24, 16290], [182100, 0.32, 37104], [231250, 0.35, 52832], [578125, 0.37, 174238.25]],
+      "mfs": [[0, 0.10, 0], [11000, 0.12, 1100], [44725, 0.22, 5147], [95375, 0.24, 16290], [182100, 0.32, 37104], [231250, 0.35, 52832], [346875, 0.37, 93300.75]]
+    },
+    "2024": {
+      "mfj": [[0, 0.10, 0], [23200, 0.12, 2320], [94300, 0.22, 10852], [201050, 0.24, 34337], [383900, 0.32, 78221], [487450, 0.35, 111357], [731200, 0.37, 196669.50]],
+      "hoh": [[0, 0.10, 0], [16550, 0.12, 1655], [63100, 0.22, 7241], [100500, 0.24, 15469], [191950, 0.32, 37417], [243700, 0.35, 53977], [609350, 0.37, 181954.50]],
+      "single": [[0, 0.10, 0], [11600, 0.12, 1160], [47150, 0.22, 5426], [100525, 0.24, 17168.50], [191950, 0.32, 39110.50], [243725, 0.35, 55678.50], [609350, 0.37, 183647.25]],
+      "mfs": [[0, 0.10, 0], [11600, 0.12, 1160], [47150, 0.22, 5426], [100525, 0.24, 17168.50], [191950, 0.32, 39110.50], [243725, 0.35, 55678.50], [365600, 0.37, 98334.75]]
+    },
+    "2025": {
+      "mfj": [[0, 0.10, 0], [23850, 0.12, 2385], [96950, 0.22, 11157], [206700, 0.24, 35302], [394600, 0.32, 80398], [501050, 0.35, 114462], [751600, 0.37, 202154.50]],
+      "hoh": [[0, 0.10, 0], [17000, 0.12, 1700], [64850, 0.22, 7442], [103350, 0.24, 15912], [197300, 0.32, 38460], [250500, 0.35, 55484], [626350, 0.37, 187031.50]],
+      "single": [[0, 0.10, 0], [11925, 0.12, 1192.50], [48475, 0.22, 5578.50], [103350, 0.24, 17651], [197300, 0.32, 40199], [250525, 0.35, 57231], [626350, 0.37, 188769.75]],
+      "mfs": [[0, 0.10, 0], [11925, 0.12, 1192.50], [48475, 0.22, 5578.50], [103350, 0.24, 17651], [197300, 0.32, 40199], [250525, 0.35, 57231], [375800, 0.37, 101077.25]]
+    }
+  },
+  "prepaid_supplies": {
+    "src": "p225", "where": "chapter 4, Prepaid Farm Supplies, Deduction limit and Exceptions", "read": "2026-12-13",
+    "limit_share_of_other_expenses": 0.5
+  },
+  "estimated_tax": {
+    "src": "f1040es", "where": "Form 1040-ES (2026), Farming and fishing, and the payment due dates", "read": "2026-12-13",
+    "farm_share_of_gross_income": "two-thirds", "pay_all_by": "2027-01-15", "or_file_and_pay_by": "2027-03-01",
+    "safe_harbor_share_farm": "66 2/3%"
+  },
+  "s175": {
+    "src": "p225", "where": "chapter 5, Soil and Water Conservation Expenses, 25% Limit on Deduction", "read": "2026-12-13",
+    "limit_share_of_gross_farm_income": 0.25
+  },
+  "optional_method": {
+    "src": "p225", "where": "chapter 12, Farm Optional Method and Table 12-1; Earning credits in 2026", "read": "2026-12-13",
+    "gross_farm_income_max": 11340, "net_farm_profit_under": 8186, "max_net_earnings": 7560, "per_credit": 1890
+  },
+  "info_returns": {
+    "src": "i1099mec", "where": "What's New: Filing dates (section 6071(c)) and the increase in the threshold for tax years beginning after 2025", "read": "2026-12-13",
+    "nec_threshold": 2000, "nec_due_rule": "Jan 31; a Saturday, Sunday or legal holiday moves it to the next business day", "nec_due_2026_forms": "2027-02-01"
+  },
+  "retirement": {
+    "src": "p560", "where": "What's New (2026 limits); chapter 2, Deadline for setting up a SEP and Time limit for making contributions; chapter 4, Set-up deadline", "read": "2026-12-13",
+    "elective_deferral_2026": 24500, "defined_contribution_2026": 72000,
+    "sep_deadline": "due date of the return, including extensions", "qualified_plan_setup": "last day of the tax year, with an exception for a new one-participant 401(k)"
+  },
+  "fuel_credit": {
+    "src": "p225", "where": "chapter 14, Fuel Excise Tax Credits and Refunds, Farming purposes and Table 14-2 (Form 4136 with the return, or Form 8849 quarterly); chapter 3, Fuel tax credit and refund", "read": "2026-12-13",
+    "form": "4136"
+  },
+  "cooperatives": {
+    "src": "i8995", "where": "Who Can Take the Deduction (cooperatives, section 199A(g)) and Determining if information reported on your Form 1099-PATR is included in QBI (patron reduction, Form 8995-A)", "read": "2026-12-13",
+    "form_with_qualified_payments": "8995-A"
+  },
+  "items": [
+    {"id": "fertility", "certainty": "unruled", "note": "No published ruling or regulation. Ohio State Extension reports a 1992 IRS technical advice memorandum that put the burden on the taxpayer to prove the extent, value and depletion rate; a TAM is not authority.", "srcs": [["osu2023", "Excess Fertilizer Tax Strategy"], ["p225", "chapter 6, Allocating the Basis; chapter 4, Fertilizer and Lime"]]},
+    {"id": "land-split", "certainty": "irs", "srcs": [["p225", "chapter 6, Allocating the Basis, Land and buildings; chapter 7, Table 7-1"], ["p946", "Table A-1"]]},
+    {"id": "s180", "certainty": "settled", "srcs": [["p225", "chapter 4, Fertilizer and Lime (Code section 180)"]]},
+    {"id": "s175", "certainty": "settled", "srcs": [["p225", "chapter 5, Soil and Water Conservation Expenses (Code section 175)"]]},
+    {"id": "s451f", "certainty": "settled", "srcs": [["p225", "chapter 3, Crop Insurance and Crop Disaster Payments (Code section 451(f), Regulations section 1.451-6)"]]},
+    {"id": "s451g", "certainty": "settled", "srcs": [["p225", "chapter 3, Sales Caused by Weather-Related Conditions and Table 3-2 (Code sections 451(g) and 1033(e))"]]},
+    {"id": "breeding", "certainty": "settled", "srcs": [["p225", "chapter 8, Section 1231 transactions; chapter 12, Gain or loss (not self-employment earnings)"]]},
+    {"id": "gift-grain", "certainty": "unruled", "note": "Two parts: the landlord crop-share rule and no deduction for the cost of a crop given away are Pub. 225 text; the no-sale treatment of an operator's own grain, and the dollar saving, rest on farmdoc (2014), which cites no IRS ruling.", "srcs": [["p225", "chapter 3, Crop shares you give to others (gift); chapter 4, Cost related to gifts"], ["farmdoc2014", "Donating Crops Can Mean Substantial 2014 Tax Savings"]]},
+    {"id": "child-wages", "certainty": "settled", "srcs": [["p225", "chapter 4, Child as an employee; chapter 13, Family Employees"], ["rp2532", "section 4.14(2), dependent standard deduction"]]},
+    {"id": "optional-method", "certainty": "settled", "srcs": [["p225", "chapter 12, Farm Optional Method, Table 12-1 and Earning credits in 2026"]]},
+    {"id": "land-sale", "certainty": "settled", "srcs": [["p225", "chapter 8, Like-Kind Exchanges for Real Property; chapter 10, Installment Sales; Reminders, section 1062"], ["p544", "chapter 1, Deferred Exchange, identification and receipt requirements"]]}
+  ]
+}
