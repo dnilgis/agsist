@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 113,
- "with_known_cadence": 113,
+ "count": 114,
+ "with_known_cadence": 114,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -799,6 +799,7 @@
     "Build NASS Series",
     "NCEI hail backfill",
     "The wire",
+    "Noon Reports",
     "Planting date station normals",
     "Prediction bot \u2014 call and grade",
     "prf outlook",
@@ -1166,6 +1167,7 @@
     "Fetch Export Sales",
     "Flash Sales",
     "NASS Livestock",
+    "Noon Reports",
     "Rebuild Feed Manifest",
     "Report day live: graded result within a minute"
    ],
@@ -1744,6 +1746,30 @@
   },
   {
    "path": "data/land-sales/map/mi.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/mn.json",
    "pages": [
     "land-sales/index.html"
    ],
