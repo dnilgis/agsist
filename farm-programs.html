@@ -78,7 +78,9 @@
     .fp-lfp b{color:var(--text)}
     .fp-lfp details{margin:0 0 .4rem}
     .fp-lfp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--text);font-size:.95rem}
-    .fp-lfp .fp-cs{font-size:.9rem!important;line-height:1.7!important}
+    .fp-lfp .fp-cs{list-style:none;margin:0 0 .4rem;padding:0}
+    .fp-lfp .fp-cs li{font-size:.9rem;line-height:1.45;padding:.15rem 0;break-inside:avoid}
+    @media(min-width:700px){.fp-lfp .fp-cs{columns:2;column-gap:1.5rem}}
     @media print{#site-header,#site-footer,.fp-pick,.skip{display:none!important}.fp{padding:0}.fp-row{break-inside:avoid}.fp a{color:inherit}}
   </style>
 <script type="application/ld+json">
@@ -236,12 +238,12 @@
           if(L){
             var on=all.filter(function(f){return L.counties[f];}).sort(function(x,y){return ix[x].n<ix[y].n?-1:1;});
             h+='<p><b>FSA’s '+Y+' LFP list:</b> '+(on.length?num(on.length)+' '+esc(sn)+(on.length===1?' county':' counties'):'no '+esc(sn)+' county')+', '+when+'. Source: USDA Farm Service Agency.</p>';
-            if(on.length)h+='<details><summary>Show the '+(on.length===1?'county':num(on.length)+' counties')+'</summary><p class="fp-cs">'+on.map(function(f){var m=L.counties[f][0];return link(f)+': up to '+m+' monthly payment'+(m===1?'':'s');}).join('; ')+'.</p></details>';
+            if(on.length)h+='<details><summary>Show the '+(on.length===1?'county':num(on.length)+' counties')+'</summary><ul class="fp-cs">'+on.map(function(f){var m=L.counties[f][0];return '<li>'+link(f)+': up to '+m+' monthly payment'+(m===1?'':'s')+'</li>';}).join('')+'</ul></details>';
           }
           if(dm&&all.length){
             var dr=all.filter(function(f){return dm.c[f];}).sort(function(x,y){return dm.c[y][0]-dm.c[x][0]||(ix[x].n<ix[y].n?-1:1);});
             h+='<p><b>Drought Monitor, not FSA’s ruling:</b> '+num(dr.length)+' of '+num(all.length)+' '+esc(sn)+' counties had some part in D2 (severe) drought or worse on a '+Y+' weekly map, through '+md(dm.through)+'. Source: U.S. Drought Monitor.</p>';
-            if(dr.length)h+='<details><summary>Weeks by county</summary><p class="fp-cs">'+dr.map(function(f){var c=dm.c[f];return link(f)+': D2 or worse '+c[0]+(c[0]===1?' week':' weeks')+(c[1]?', D3 or worse '+c[1]:'')+(c[2]?', D4 '+c[2]:'');}).join('; ')+'.</p>'+
+            if(dr.length)h+='<details><summary>Weeks by county</summary><ul class="fp-cs">'+dr.map(function(f){var c=dm.c[f];return '<li>'+link(f)+': D2 or worse '+c[0]+(c[0]===1?' week':' weeks')+(c[1]?', D3 or worse '+c[1]:'')+(c[2]?', D4 '+c[2]:'')+'</li>';}).join('')+'</ul>'+
               '<p>FSA counts only weeks in each pasture’s normal grazing period, so these counts are not its ruling. Your county FSA office has it.</p></details>';
           }
           if(!h){box.hidden=true;return;}
