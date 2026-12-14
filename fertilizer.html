@@ -245,7 +245,7 @@
 .fert-source a:hover{text-decoration:underline}
 
 /* === Decision layer: verdict + nutrient table + calculator === */
-.fert-verdict{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--r-lg);padding:.9rem 1rem;margin-bottom:1.25rem}
+.fert-verdict{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:var(--r-lg);padding:.9rem 1rem;margin-bottom:1.25rem;min-height:294px}
 .fv-title{font-family:var(--font-display);font-size:0.77rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-dim);margin-bottom:.6rem}
 .fv-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-bottom:.55rem}
 .fv-chip{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:.5rem .6rem}
@@ -253,10 +253,16 @@
 .fv-chip-src{font-size:0.795rem;font-weight:700;color:var(--text);margin:.12rem 0;line-height:1.15}
 .fv-chip-val{font-family:'JetBrains Mono',monospace;font-size:.9rem;font-weight:700;color:var(--green)}
 .fv-chip-val span{font-size:0.74rem;color:var(--text-muted);font-weight:400}
-.fv-note{font-size:.76rem;color:var(--text-muted);margin:0 0 .6rem}
-.fv-afford{font-size:0.792rem;color:var(--text-dim);line-height:1.55;padding-top:.5rem;border-top:1px solid var(--border)}
+.fv-note{font-size:.76rem;color:var(--text-muted);margin:0 0 .6rem;min-height:21px}
+.fv-afford{font-size:0.792rem;color:var(--text-dim);line-height:1.55;padding-top:.5rem;border-top:1px solid var(--border);min-height:72px}
+.fv-afford.fv-wait{visibility:hidden}
 .fv-afford strong{color:var(--text)}
+.fv-grid{min-height:117px}
 @media(max-width:560px){.fv-grid{grid-template-columns:1fr 1fr}}
+/* Dec 13 2026: the cheapest box opens on its filled size, measured at 390, 360 and 320 wide (and 1280 above); it sits on the first screen since the co-op cards above it got short */
+@media(max-width:560px){.fert-verdict{min-height:567px}.fv-note{min-height:64px}.fv-grid{min-height:242px}.fv-afford{min-height:177px}}
+@media(max-width:375px){.fert-verdict{min-height:638px}.fv-grid{min-height:293px}.fv-afford{min-height:197px}}
+@media(max-width:340px){.fert-verdict{min-height:727px}.fv-note{min-height:85px}.fv-grid{min-height:340px}.fv-afford{min-height:218px}}
 
 .fert-nutrient{margin-bottom:1.25rem}
 .fert-nutrient-table{width:100%;border-collapse:collapse;font-size:0.785rem}
@@ -382,11 +388,11 @@
   <details class="fert-trend" id="fert-trend"><summary>How the middle price has moved, by product</summary><div class="ft-body"></div></details>
   <aside class="nc-n" data-near-coop="fert" aria-label="Your area"><p><a href="/cash-bids">See this for your area</a></p></aside>
 
-  <div class="fert-verdict" id="fert-verdict" hidden>
+  <div class="fert-verdict" id="fert-verdict">
     <div class="fv-title">Cheapest of the products tracked here</div>
     <p class="fv-note" id="fv-note">Loading prices&hellip;</p>
     <div class="fv-grid" id="fv-cheapest"></div>
-    <div class="fv-afford" id="fv-afford" hidden></div>
+    <div class="fv-afford fv-wait" id="fv-afford"></div>
   </div>
   <aside class="ag-sponsor-ribbon" id="ag-sponsor" data-slot="fertilizer"></aside>
 
@@ -626,8 +632,10 @@ function renderAfford(){
       +'Corn is '+money2(STATE.cornPx)+'/bu ('+esc(STATE.cornLabel)+', before basis, as of '+esc(cd)+'). '
       +(STATE.nPrice!=null?'A ton of '+esc(STATE.nName)+' (~'+money(STATE.nPrice)+') buys about '+Math.round(STATE.nPrice/STATE.cornPx)+' bushels of corn at '+money2(STATE.cornPx)+'/bu. ':'')
       +'A higher ratio means nitrogen is dear relative to corn.';
-    el.hidden=false;}
+    el.hidden=false;el.classList.remove('fv-wait');}
 }
+/* the ratio line holds its room (invisible) until it fills; once the prices or the corn quote settle without it, it goes */
+function noAfford(){var el=document.getElementById('fv-afford');if(el&&el.classList.contains('fv-wait'))el.hidden=true;}
 /* The cost-per-pound table, its typed quotes and the cheapest nitrogen line: components/fert-nutrient.js, from the same rows. */
 function renderTable(rows,products){
   var FN=window.AgFertNutrient;
@@ -760,7 +768,7 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
     var fvn=document.getElementById('fv-note');if(fvn)fvn.textContent=FS.coverNote({prices:rows},today);
     var prods=analyze(rows);STATE.products=prods;
     var nS=cheapest(prods,'N',straightN);STATE.nCost=nS?nS.cost:null;STATE.nPrice=nS?nS.product.price:null;STATE.nName=nS?nS.name:'urea';STATE.nAsOf=nS?nS.product.as_of||null:null;STATE.nSrc=nS?nS.product.srcLabel||null:null;
-    renderVerdict(prods);renderTable(rows,prods);initCalc();renderAfford();
+    renderVerdict(prods);renderTable(rows,prods);initCalc();renderAfford();if(STATE.nCost==null)noAfford();
     if(window.gtag)gtag('event','fertilizer_view',{products:rows.length,usda:us.length});
   })();
 }).catch(function(){
@@ -769,13 +777,14 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
   var lw=document.getElementById('fert-lede-when');if(lw)lw.textContent='';
   var fv=document.getElementById('fv-cheapest');if(fv)fv.innerHTML='<p class="calc-hint">'+msg+'</p>';
   var vb=document.getElementById('fert-verdict');if(vb)vb.hidden=false;
+  noAfford();
   var tb=document.getElementById('fert-nutrient-body');if(tb)tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--text-muted)">'+msg+'</td></tr>';
   var co=document.getElementById('calc-out');if(co)co.innerHTML='<p class="calc-hint">'+msg+'</p>';
   var nc=document.getElementById('fert-ncheap');if(nc)nc.innerHTML='<p class="fn-none">'+msg+'</p>';
 });
 
 fetch('/data/prices.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
-  if(!data)return;var q=data.quotes||{};
+  if(!data){noAfford();return;}var q=data.quotes||{};
   // Henry Hub: the NG=F front-month quote, dated by its own close_date (2026-10-16: it showed no date at all).
   var ng=q.natgas||null;if(ng){var price=ng.close||ng.price||ng.last||null;var el=document.getElementById('natgas-price');var nd=/^\d{4}-\d{2}-\d{2}$/.test(ng.close_date||'')?ng.close_date:null;
     if(el&&price!=null&&nd){el.textContent='$'+parseFloat(price).toFixed(3);var nw=document.getElementById('natgas-when');if(nw)nw.textContent='NYMEX front-month futures, '+(ng.close_kind==='settle'?'settled ':ng.close_kind==='last'?'latest delayed trade, not the settle, ':'as of ')+shortDate(nd)+', '+nd.slice(0,4);}}
@@ -790,7 +799,8 @@ fetch('/data/prices.json').then(function(r){return r.ok?r.json():null;}).then(fu
   if(dk&&dk.close!=null&&(tk(dk)===yy||!dk.ticker))cn=dk;else if(al&&al.close!=null&&tk(al)===yy)cn=al;
   var lab='Dec \''+(tk(cn)||yy)+' corn futures';
   if(cn){var cp=cn.close||cn.price||cn.last||null;if(cp!=null){cp=parseFloat(cp);if(cp>50)cp=cp/100;STATE.cornPx=cp;STATE.cornLabel=lab;STATE.cornDate=cn.close_date?String(cn.close_date).slice(0,10):(data.fetched?String(data.fetched).slice(0,10):null);renderAfford();}}
-}).catch(function(){});
+  if(!STATE.cornPx)noAfford();
+}).catch(function(){noAfford();});
 })();
 </script>
 
