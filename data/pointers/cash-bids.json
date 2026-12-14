@@ -1,6 +1,10 @@
 {
  "about": "Pointer pages for retired pages: path, where it sends readers, and the date retired.",
  "pointers": {
+  "cash-bids/arkansas/piggott.html": {
+   "to": "/cash-bids/arkansas/",
+   "since": "2026-12-14"
+  },
   "cash-bids/company/ag-partners.html": {
    "to": "/cash-bids/company/",
    "since": "2026-11-19"
