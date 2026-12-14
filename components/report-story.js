@@ -1,6 +1,7 @@
 /* AGSIST "Just out": the pre-written report story, on the report's own page. 2026-12-13.
 
-   A box marked data-report-story="crop-progress" (or "export-sales flash-sales") shows today's story for
+   A box marked data-report-story="crop-progress" (or "export-sales flash-sales eia-ethanol", or
+   "cattle-on-feed hogs-and-pigs") shows today's story for
    those reports: a headline and two or three plain lines, picked and filled from the numbers by
    scripts/report_story.py when the report is read. Nothing is written here; this file only lays out
    the words.
@@ -23,7 +24,12 @@
   var WINDOWS = {
     'crop-progress': [[1, 2], 15 * 60 + 59, 16 * 60 + 25],
     'export-sales': [[4, 5], 8 * 60 + 29, 8 * 60 + 55],
-    'flash-sales': [[1, 2, 3, 4, 5], 8 * 60, 9 * 60 + 40]
+    'flash-sales': [[1, 2, 3, 4, 5], 8 * 60, 9 * 60 + 40],
+    /* EIA's weekly ethanol file lands between about 10:35 a.m. and 12:35 p.m. ET (Wednesday; Thursday after a holiday) */
+    'eia-ethanol': [[3, 4], 10 * 60 + 29, 12 * 60 + 45],
+    /* NASS's livestock reports, 3:00 p.m. ET on their release day (any weekday) */
+    'cattle-on-feed': [[1, 2, 3, 4, 5], 14 * 60 + 59, 15 * 60 + 45],
+    'hogs-and-pigs': [[1, 2, 3, 4, 5], 14 * 60 + 59, 15 * 60 + 45]
   };
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
