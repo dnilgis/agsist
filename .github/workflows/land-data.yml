@@ -15,7 +15,7 @@ on:
         type: string
         default: ""
       task:
-        description: "vt (Vermont transfers only, then the summaries and sale pages), nj (New Jersey only, the same way), md (Maryland only, the same way), fl (Florida only, from the prepared files, to agsist-data), services, discover (services + county search in every discover state), discover:MN,IA (only those states), transfers (or sales), all, wi-newest (Wisconsin months not on file yet, plus the newest again), wi-transfers (every Wisconsin month; wi-transfers:N for the newest N), or wi-explore (WI screens to a side branch); map-geo (look up the section centers the farm sale map still lacks, then the pages); layers or layers-discover (dispatch only: check the services the Field Scout on-and-around card reads, save their answers to the raw branch); comp-live (dispatch only: open the live comp report and say whether owner, soil and crop history came back); soil-probe, soil:IL, soil:IN, soil:WI or soil-attrs (dispatch only: section soil for each keyed farm sale, BLM PLSS and USDA SSURGO, answers to the raw branch only); soilr-probe, soilr-all or soilr:IL, soilr:IN, soilr:WI (dispatch only: the same from the gridded soil map and the Cropland Data Layer)"
+        description: "vt (Vermont transfers only, then the summaries and sale pages), nj (New Jersey only, the same way), md (Maryland only, the same way), fl (Florida only, from the prepared files, to agsist-data), services, discover (services + county search in every discover state), discover:MN,IA (only those states), transfers (or sales), all, wi-newest (Wisconsin months not on file yet, plus the newest again), wi-transfers (every Wisconsin month; wi-transfers:N for the newest N), or wi-explore (WI screens to a side branch); ny-explore (dispatch only: the New York Sales Web screens, to the raw branch); map-geo (look up the section centers the farm sale map still lacks, then the pages); layers or layers-discover (dispatch only: check the services the Field Scout on-and-around card reads, save their answers to the raw branch); comp-live (dispatch only: open the live comp report and say whether owner, soil and crop history came back); soil-probe, soil:IL, soil:IN, soil:WI or soil-attrs (dispatch only: section soil for each keyed farm sale, BLM PLSS and USDA SSURGO, answers to the raw branch only); soilr-probe, soilr-all or soilr:IL, soilr:IN, soilr:WI (dispatch only: the same from the gridded soil map and the Cropland Data Layer)"
         type: string
         default: "services"
   schedule:
@@ -98,6 +98,7 @@ jobs:
           python3 scripts/dev/quiet.py selftest-land-keep-stamp-only -- python scripts/land_keep_stamp_only.py --selftest
           python3 scripts/dev/quiet.py selftest-comp-report-live -- python scripts/comp_report_live.py --selftest
           python3 scripts/dev/quiet.py selftest-wi-retr-browser -- python scripts/wi_retr_browser.py --selftest
+          python3 scripts/dev/quiet.py selftest-ny-salesweb-browser -- python scripts/ny_salesweb_browser.py --selftest
           python3 scripts/dev/quiet.py selftest-probe-field-layers -- python scripts/probe_field_layers.py --selftest
           python3 scripts/dev/quiet.py selftest-build-land-summary -- python scripts/build_land_summary.py --selftest
           python3 scripts/dev/quiet.py selftest-land-soil -- python scripts/land_soil.py --selftest
@@ -131,6 +132,14 @@ jobs:
           git -c user.name="AGSIST Bot" -c user.email=bot@agsist.com add -A
           git -c user.name="AGSIST Bot" -c user.email=bot@agsist.com commit -qm "WI RETR explore $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:$B"
+      - name: New York Sales Web screens in a browser (explore only, to the raw branch)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'ny-explore' }}
+        timeout-minutes: 20
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pw"
+          "$RUNNER_TEMP/pw/bin/pip" install -q playwright==1.56.0
+          "$RUNNER_TEMP/pw/bin/python" -m playwright install --with-deps chromium >/dev/null
+          "$RUNNER_TEMP/pw/bin/python" scripts/ny_salesweb_browser.py --explore data/land-raw/sales/ny-explore || echo "::warning::New York explore stopped; see its log on the raw branch"
       - name: Check parcel services
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || inputs.task == 'services' || inputs.task == 'discover' || startsWith(inputs.task, 'discover:') || inputs.task == 'all') }}
         run: |
