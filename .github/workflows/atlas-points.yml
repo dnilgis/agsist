@@ -62,6 +62,8 @@ jobs:
       IN_ONLY: ${{ inputs.only || '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: Engine checkout
         uses: ./.github/actions/engine
         with:
@@ -100,26 +102,14 @@ jobs:
         run: bash scripts/push_raw.sh "atlas points raw" data/atlas/src/points
       - name: Commit if changed (race-tolerant)
         run: |
-          set -e
+          set -eo pipefail
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          rm -rf /tmp/ap && mkdir -p /tmp/ap
-          [ -s data/atlas/points/index.json ] && cp -r data/atlas/points /tmp/ap/
-          [ -s data/usdronemap.json ] && cp data/usdronemap.json /tmp/ap/
-          [ -e /tmp/ap/points ] || [ -e /tmp/ap/usdronemap.json ] || { echo "No output; nothing to commit."; exit 0; }
-          BR="${GITHUB_REF_NAME:-main}"
-          for i in 1 2 3 4 5; do
-            git fetch origin "$BR"
-            git reset --hard "origin/$BR"
-            if [ -e /tmp/ap/points ]; then rm -rf data/atlas/points && mkdir -p data/atlas && cp -r /tmp/ap/points data/atlas/ && git add -A data/atlas/points; fi
-            if [ -e /tmp/ap/usdronemap.json ]; then cp /tmp/ap/usdronemap.json data/usdronemap.json && git add data/usdronemap.json; fi
-            if git diff --staged --quiet; then echo "No change."; exit 0; fi
-            git commit -m "Update atlas points $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
-            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
-            echo "Push race on attempt $i; re-syncing to origin/$BR..."
-            sleep $((RANDOM % 4 + 2))
-          done
-          echo "Failed to push after 5 attempts."; exit 1
+          P=""
+          if [ -s data/atlas/points/index.json ]; then P="data/atlas/points"; fi
+          if [ -s data/usdronemap.json ]; then P="$P data/usdronemap.json"; fi
+          [ -n "$P" ] || { echo "No output; nothing to commit."; exit 0; }
+          bash scripts/push_changed.sh --msg "Update atlas points $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]" -- $P
       - name: Red when the US Drone Map read failed
         if: steps.drone.outcome == 'failure'
         run: |
