@@ -52,6 +52,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: Engine checkout
         uses: ./.github/actions/engine
         with:
@@ -75,21 +77,7 @@ jobs:
           python scripts/build_agstocks_page.py --check
       - name: Commit if changed (race-tolerant)
         run: |
-          set -e
+          set -eo pipefail
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          rm -rf /tmp/ags && mkdir -p /tmp/ags
-          cp -r --parents data/agstocks ag-stocks.html /tmp/ags/
-          BR="${GITHUB_REF_NAME:-main}"
-          for i in 1 2 3 4 5; do
-            git fetch origin "$BR"
-            git reset --hard "origin/$BR"
-            mkdir -p data && cp -r /tmp/ags/data/. data/ && cp /tmp/ags/ag-stocks.html .
-            git add -A data/agstocks ag-stocks.html
-            if git diff --staged --quiet; then echo "No change."; exit 0; fi
-            git commit -m "Ag stocks $(date -u +%Y-%m-%d) [skip ci]"
-            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
-            echo "Push race on attempt $i; re-syncing to origin/$BR..."
-            sleep $((RANDOM % 4 + 2))
-          done
-          echo "Failed to push after 5 attempts."; exit 1
+          bash scripts/push_changed.sh --msg "Ag stocks $(date -u +%Y-%m-%d) [skip ci]" --then "python scripts/build_agstocks_page.py" -- data/agstocks ag-stocks.html
