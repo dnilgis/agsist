@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 12:15:18 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:05:10 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Crude fell 5.8% Friday; Iowa farm diesel was $3.97 on Dec. 11</title>
+      <link>https://agsist.com/daily/2026-12-14</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 12:04:11 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>WTI crude oil settled down $4.71 Friday at $77.20, a 5.8% drop; Iowa farm diesel was $3.97 a gallon in USDA's Dec. 11 survey. Illinois farm diesel was $4.12.
+• Grains edge lower overnight
+• Cattle and meal
+Read more: https://agsist.com/daily/2026-12-14</description>
+    </item>
     <item>
       <title>2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18</title>
       <link>https://agsist.com/daily/2026-12-13</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-11-16</description>
 • Grains settle higher Friday
 • Cattle firm, hogs edge up
 Read more: https://agsist.com/daily/2026-11-15</description>
-    </item>
-    <item>
-      <title>Soybeans gain 3.2% on the week; cattle and hogs rise too</title>
-      <link>https://agsist.com/daily/2026-11-14</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-14</guid>
-      <pubDate>Sat, 14 Nov 2026 12:11:03 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Jan soybeans settled Friday at $12.31½, up 37¾ cents on the week. Corn added only 4 cents. Beans did the lifting while the other grains stood nearly still, and that gap is what a bushel of beans earned this week.
-• Beans lead the grains
-• Cattle and hogs gain
-Read more: https://agsist.com/daily/2026-11-14</description>
     </item>
   </channel>
 </rss>
