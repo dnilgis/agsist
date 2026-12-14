@@ -3,7 +3,7 @@
    Up to three stacked releases, never a carousel. The first is the next release with a countdown (redrawn each
    minute, not announced) and one line built only from numbers this site already published; then up to two more in
    the next seven days, one line each. After a release time passes, its row says "Out today" with the headline
-   number once our own data file carries the new report, or "Out at <time> ET, updating" until it does, for the
+   number once our own data file carries the new report, or "Out at <time> CT, updating" until it does, for the
    rest of that day (Eastern).
 
    WHERE THE DATES COME FROM (nothing is typed here):
@@ -13,7 +13,8 @@
      USDA       /usda-calendar.ics (scripts/build_usda_ics.mjs, from the report list on /usda-calendar).
      Crop       Progress: Mondays 4:00 PM ET in season, the next business day after a Monday holiday, through the
                 season's last Monday (CP_LAST, the table in scripts/usda_dates.py CROP_PROGRESS_LAST).
-   Times are Eastern, as CFTC and USDA publish them and as the rest of the report rows on this page print them.
+   Times are kept in Eastern, as CFTC and USDA publish them, and printed in Central (clock()), as the ticker, the
+   Daily and /usda-calendar print them (Dec 14, 2026).
 
    NO LAYOUT SHIFT: scripts/seed_static.py (happening_seed) bakes the same rows server-side (the JS-off text), and
    css/home.css holds each line's room. The live region (#hap-say) speaks only when a row changes state.
@@ -98,7 +99,14 @@
     var g = Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10), h, mi), p = etParts(g);
     return g - (Date.UTC(+p.day.slice(0, 4), +p.day.slice(5, 7) - 1, +p.day.slice(8, 10), p.h, p.mi) - g);
   }
-  function clock(h, mi) { return ((h % 12) || 12) + ':' + ('0' + mi).slice(-2) + ' ' + (h < 12 ? 'AM' : 'PM') + ' ET'; }
+  /* the clock a reader sees is Central time, as the ticker, the Daily and /usda-calendar print it (Dec 14, 2026) */
+  function clock(at) {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(at)).forEach(function (x) { p[x.type] = x.value; });
+    var h = +p.hour % 24, mi = +p.minute;
+    return ((h % 12) || 12) + ':' + ('0' + mi).slice(-2) + ' ' + (h < 12 ? 'AM' : 'PM') + ' CT';
+  }
   function short(s) { return DOW[wd(s)] + ' ' + MON[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10)); }
   function md(s) { return MON[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10)); }
   function reportIso(s) {      /* cot.json report_date, "November 03, 2026" */
@@ -169,7 +177,7 @@
 
   /* ---- the words ---- */
   function when(r, nowMs, bake) {
-    var today = etParts(nowMs).day, t = clock(r.h, r.mi);
+    var today = etParts(nowMs).day, t = clock(r.at);
     var d = bake ? short(r.day) + ',' : r.day === today ? 'today' : r.day === add(today, 1) ? 'tomorrow' : short(r.day) + ',';
     return d + ' ' + t + (r.moved ? ', holiday week' : '');
   }
@@ -266,7 +274,7 @@
         var ol = outLine(r, D || {});
         o.state = ol.state;
         if (ol.t) o.t = ol.t;
-        o.w = ol.state === 'wait' ? 'Out at ' + clock(r.h, r.mi) + ', updating' : 'Out today at ' + clock(r.h, r.mi);
+        o.w = ol.state === 'wait' ? 'Out at ' + clock(r.at) + ', updating' : 'Out today at ' + clock(r.at);
         o.x = ol.state === 'wait' ? (i === 0 ? teaser(r, D || {}) : '') : ol.x;
       } else {
         o.w = when(r, nowMs);

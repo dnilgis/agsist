@@ -538,7 +538,7 @@
       if(!next.length){put('report',NL(),'No later dates in the calendar file yet.');return;}
       var t0=next[0].t,same=next.filter(function(e){return +e.t===+t0;}).map(function(e){return shortName(e.name);});
       var days=Math.round((new Date(t0.getFullYear(),t0.getMonth(),t0.getDate())-new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()))/864e5);
-      put('report','<span class="s7-line">'+tzParts(t0,'America/New_York',{weekday:'short'})+', '+dateLong(t0,'America/New_York').replace(/, \d{4}$/,'')+'</span><span class="s7-line"><small>'+timeIn(t0,'America/New_York')+' ET</small></span>',
+      put('report','<span class="s7-line">'+tzParts(t0,'America/New_York',{weekday:'short'})+', '+dateLong(t0,'America/New_York').replace(/, \d{4}$/,'')+'</span><span class="s7-line"><small>'+timeIn(t0,'America/Chicago')+' CT</small></span>',
         esc(same.join(' and '))+'. '+(days===0?'Today.':(days===1?'Tomorrow.':'In '+days+' days.')));
     });
   }
