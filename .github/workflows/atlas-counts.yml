@@ -62,6 +62,8 @@ jobs:
       IN_ONLY: ${{ inputs.only || '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: Engine checkout
         uses: ./.github/actions/engine
         with:
@@ -84,21 +86,8 @@ jobs:
           else python scripts/fetch_atlas_counts.py || echo "::warning::a source did not update; its last good file stays"; fi
       - name: Commit if changed (race-tolerant)
         run: |
-          set -e
+          set -eo pipefail
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
           [ -n "$(ls -A data/atlas/counts 2>/dev/null)" ] || { echo "No output; nothing to commit."; exit 0; }
-          rm -rf /tmp/ac && mkdir -p /tmp/ac && cp -r data/atlas/counts /tmp/ac/
-          BR="${GITHUB_REF_NAME:-main}"
-          for i in 1 2 3 4 5; do
-            git fetch origin "$BR"
-            git reset --hard "origin/$BR"
-            mkdir -p data/atlas/counts && cp /tmp/ac/counts/*.json data/atlas/counts/
-            git add data/atlas/counts
-            if git diff --staged --quiet; then echo "No change."; exit 0; fi
-            git commit -m "Update atlas counts $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
-            if git push origin "HEAD:$BR"; then echo "Pushed on attempt $i."; exit 0; fi
-            echo "Push race on attempt $i; re-syncing to origin/$BR..."
-            sleep $((RANDOM % 4 + 2))
-          done
-          echo "Failed to push after 5 attempts."; exit 1
+          bash scripts/push_changed.sh --msg "Update atlas counts $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]" -- data/atlas/counts
