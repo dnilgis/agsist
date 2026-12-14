@@ -25,7 +25,7 @@ the as-of date shown with it. Each daily briefing has a permanent dated URL.
 Each figure below is read from the same file the site's pages read and carries that file's own date. A page can be newer than this list.
 
 - Cash bids: 25,477 bid prices (crop and delivery period) on the last read of the elevator boards, Dec 14, 2026, 00:15 UTC (https://agsist.com/cash-bids).
-- Elevators with a current bid: 2,193, in 1,692 towns, counted Dec 14, 2026, 13:08 UTC (https://agsist.com/cash-bids).
+- Elevators with a current bid: 2,186, in 1,687 towns, counted Dec 14, 2026, 14:57 UTC (https://agsist.com/cash-bids).
 - AGSIST Daily: latest issue Dec 14, 2026, at https://agsist.com/daily/2026-12-14 (the newest is always at https://agsist.com/daily).
 - County rain: 2026 totals for each county page, from NOAA daily station records, through Dec 13, 2026 (https://agsist.com/rain).
 - AGSIST USDA feeder steer index, not the CME index: $332.98 per cwt for the week Dec 7 to Dec 13, 2026, from USDA AMS auction reports; first count, late reports can still change it (https://agsist.com/cattle-auction-prices).
