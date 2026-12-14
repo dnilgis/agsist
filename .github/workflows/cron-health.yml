@@ -1,4 +1,5 @@
 name: Cron health
+# Job health: every clock, once each half hour, with a daily note on rows red for days.
 
 on:
   workflow_run:
@@ -192,6 +193,12 @@ jobs:
           BREVO_MONTHLY: ${{ vars.BREVO_MONTHLY }}
           BREVO_RENEW_DAY: ${{ vars.BREVO_RENEW_DAY }}
           CLOCK_LIVE: ${{ vars.CLOCK_LIVE }}
+          OWNER_TO:  ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
         run: python3 scripts/cron_health.py --out private/data/cron-health.json
 
       - name: Save
