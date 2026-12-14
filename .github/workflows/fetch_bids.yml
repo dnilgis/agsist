@@ -247,6 +247,7 @@ jobs:
       - name: Daily bid snapshot to the raw branch
         if: github.event.inputs.dry_run != 'true'
         continue-on-error: true
+        timeout-minutes: 5
         env:
           GH_TOKEN: ${{ github.token }}
           NOW: ${{ github.event.inputs.bid_snapshot }}
@@ -264,6 +265,25 @@ jobs:
             || { echo "::warning::bid snapshot for $day not built (the bids update is unaffected)"; exit 0; }
           bash scripts/push_raw.sh "bid snapshot $day" "$f" \
             || echo "::warning::bid snapshot for $day not saved to raw; the next run today retries (the bids update is unaffected)"
+
+      - name: Evening bid snapshot to the raw branch
+        if: github.event.inputs.dry_run != 'true'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_SOFT: '1'
+        run: |
+          day=$(python3 scripts/bid_snapshots.py due --slot 1800) || { echo "::warning::evening bid snapshot: due check failed"; exit 0; }
+          [ -n "$day" ] || { echo "evening bid snapshot: not in the window (weekdays from 18:00 CT)"; exit 0; }
+          f="bids-daily/${day:0:4}/${day}-1800.json.gz"
+          if GH_TOKEN="$PRIVATE_REPO_TOKEN" gh api -X GET "repos/dnilgis/feedbag/contents/$f?ref=raw" --silent >/dev/null 2>&1; then
+            echo "evening bid snapshot: $f is already on raw"; exit 0
+          fi
+          python3 scripts/dev/quiet.py bid-snapshot-1800 -- python3 scripts/bid_snapshots.py build --from bids-full.json --day "$day" --slot 1800 \
+            || { echo "::warning::evening bid snapshot for $day not built (the bids update is unaffected)"; exit 0; }
+          bash scripts/push_raw.sh "bid snapshot $day 18:00 CT" "$f" \
+            || echo "::warning::evening bid snapshot for $day not saved to raw; the next run tonight retries (the bids update is unaffected)"
 
       - name: Bid flags to the raw branch
         if: github.event.inputs.dry_run != 'true'
