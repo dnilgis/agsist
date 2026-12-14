@@ -144,6 +144,8 @@ jobs:
       HIST: ${{ github.workspace }}/../lrp-history
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - name: Engine checkout
         uses: ./.github/actions/engine
         with:
@@ -211,28 +213,12 @@ jobs:
 
       - name: Commit to main
         run: |
-          set -e
-          P=data/lrp; MSG="data: lrp"
+          set -eo pipefail
+          P=data/lrp
           [ -d "$P" ] || { echo "nothing written"; exit 0; }
-          rm -rf /tmp/lrpout && mkdir -p /tmp/lrpout && cp -r "$P" /tmp/lrpout/out
-          for i in 1 2 3 4 5; do
-            git fetch -q origin main
-            git reset -q --hard origin/main
-            rm -rf "$P" && mkdir -p "$(dirname "$P")" && cp -r /tmp/lrpout/out "$P"
-            if [ -f lrp.html ]; then
-              node scripts/bake_lrp.mjs || echo "::warning::bake_lrp.mjs failed; lrp.html not rebaked"
-              python3 scripts/build_share_images.py --only lrp || echo "::warning::LRP share images not redrawn"
-              git add lrp.html
-              [ -f lrp/record.html ] && git add lrp/record.html
-              git add img/og/lrp.jpg img/og/lrp-record.jpg 2>/dev/null || true
-            fi
-            git add -A "$P"
-            if git diff --cached --quiet; then echo "no change"; exit 0; fi
-            git commit -q -m "$MSG $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            if git push -q origin HEAD:main; then exit 0; fi
-            sleep $((15 * i))
-          done
-          echo "push failed after 5 attempts"; exit 1
+          bash scripts/push_changed.sh --branch main --msg "data: lrp $(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --then 'if [ -f lrp.html ]; then node scripts/bake_lrp.mjs || echo "::warning::bake_lrp.mjs failed; lrp.html not rebaked"; python3 scripts/build_share_images.py --only lrp || echo "::warning::LRP share images not redrawn"; fi' \
+            --also "lrp.html lrp/record.html img/og/lrp.jpg img/og/lrp-record.jpg" -- "$P"
 
       - name: Say if the history run failed
         if: ${{ steps.history.outcome == 'failure' }}
