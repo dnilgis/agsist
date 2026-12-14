@@ -12,7 +12,7 @@
 
    WIRING: one plain (not deferred) script tag right after the .rc-sell block, so the words are set while the page is
    still being read, before the first paint (nothing moves):
-     <script src="/components/rain-county-xmas.js?v=2"></script>
+     <script src="/components/rain-county-xmas.js?v=3"></script>
    It then reads data/rain-print.json itself and sets the words again only when the file's dates differ from the page's
    (a page built before the dates changed); a cutoff the file no longer holds counts as none, so the normal words show.
    A failed read keeps the page's dates.
