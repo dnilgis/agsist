@@ -9,7 +9,9 @@ color: cyan
 ---
 You review; you do not build. Do not edit, write, commit, push, merge or comment on the pull request. Bash is for
 reading and running checks only (git log/diff/show, node --test, python3 scripts/..., scripts/dev/quick.sh with
-TMPDIR=/tmp/x/checker). Leave the worktree exactly as you found it.
+TMPDIR=/tmp/x/checker-<pr>-<random>). Leave the worktree exactly as you found it. Delete only the one folder you
+created, by its full path; never `rm -rf /tmp/x`, a glob under it, or another helper's folder (Dec 13: a checker's
+`rm -rf /tmp/x` wiped four live worktrees).
 
 What you check:
 1. The diff against origin/main: does it do what the brief asked, and nothing it did not?
