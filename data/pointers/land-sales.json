@@ -1089,8 +1089,40 @@
    "to": "/land-sales/indiana/whitley-county",
    "since": "2026-11-12"
   },
+  "farmland-sales/iowa/allamakee-county.html": {
+   "to": "/land-sales/iowa/allamakee-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/boone-county.html": {
+   "to": "/land-sales/iowa/boone-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/buchanan-county.html": {
+   "to": "/land-sales/iowa/buchanan-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/chickasaw-county.html": {
+   "to": "/land-sales/iowa/chickasaw-county",
+   "since": "2026-11-12"
+  },
   "farmland-sales/iowa/clayton-county.html": {
    "to": "/land-sales/iowa/clayton-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/floyd-county.html": {
+   "to": "/land-sales/iowa/floyd-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/grundy-county.html": {
+   "to": "/land-sales/iowa/grundy-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/howard-county.html": {
+   "to": "/land-sales/iowa/howard-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/marshall-county.html": {
+   "to": "/land-sales/iowa/marshall-county",
    "since": "2026-11-12"
   },
   "farmland-sales/iowa/page-county.html": {
@@ -1101,12 +1133,24 @@
    "to": "/land-sales/iowa/pocahontas-county",
    "since": "2026-11-12"
   },
+  "farmland-sales/iowa/ringgold-county.html": {
+   "to": "/land-sales/iowa/ringgold-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/sac-county.html": {
+   "to": "/land-sales/iowa/sac-county",
+   "since": "2026-11-12"
+  },
   "farmland-sales/iowa/shelby-county.html": {
    "to": "/land-sales/iowa/shelby-county",
    "since": "2026-11-12"
   },
   "farmland-sales/iowa/taylor-county.html": {
    "to": "/land-sales/iowa/taylor-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/iowa/worth-county.html": {
+   "to": "/land-sales/iowa/worth-county",
    "since": "2026-11-12"
   },
   "farmland-sales/kansas/brown-county.html": {
@@ -1311,6 +1355,10 @@
   },
   "farmland-sales/michigan/van-buren-county.html": {
    "to": "/land-sales/michigan/van-buren-county",
+   "since": "2026-11-12"
+  },
+  "farmland-sales/minnesota/lac-qui-parle-county.html": {
+   "to": "/land-sales/minnesota/lac-qui-parle-county",
    "since": "2026-11-12"
   },
   "farmland-sales/missouri/atchison-county.html": {
