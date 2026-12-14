@@ -1,0 +1,19 @@
+{
+ "history": {
+  "crop-progress": {
+   "corn_ge": {
+    "2026": {
+     "2026-10-25": 56.0
+    }
+   },
+   "soybeans_ge": {
+    "2026": {
+     "2026-10-11": 57.0
+    }
+   }
+  }
+ },
+ "kind": "crop-progress",
+ "note": "Pre-written report stories, written as each USDA report comes out: the newest story per report, the release ids published (never twice) and the weekly history the season and marketing-year lines are counted on.",
+ "v": 1
+}
