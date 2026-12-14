@@ -1,0 +1,315 @@
+{
+ "atlas_generated": "2026-12-12T11:26:16Z",
+ "found": "Dec 13, 2026",
+ "gate": {
+  "max_r": -0.4,
+  "min_counties": 30,
+  "z": 3.29
+ },
+ "rent_gen": "2026-12-06",
+ "states": {
+  "AL": {
+   "n": 32,
+   "r": 0.0213,
+   "why": "the relation is weaker than the gate (r 0.02, z 0.11)",
+   "year": 2026,
+   "z": 0.115
+  },
+  "AR": {
+   "n": 20,
+   "r": -0.4143,
+   "why": "too few counties (20, need 30)",
+   "year": 2026
+  },
+  "AZ": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "CA": {
+   "n": 4,
+   "r": -0.2832,
+   "why": "too few counties (4, need 30)",
+   "year": 2026
+  },
+  "CO": {
+   "n": 16,
+   "r": 0.2595,
+   "why": "too few counties (16, need 30)",
+   "year": 2026
+  },
+  "CT": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "DE": {
+   "n": 3,
+   "r": -0.4927,
+   "why": "too few counties (3, need 30)",
+   "year": 2026
+  },
+  "FL": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "GA": {
+   "n": 50,
+   "r": 0.3562,
+   "why": "the relation is weaker than the gate (r 0.36, z 2.55)",
+   "year": 2026,
+   "z": 2.554
+  },
+  "IA": {
+   "n": 99,
+   "r": -0.3119,
+   "why": "the relation is weaker than the gate (r -0.31, z -3.16)",
+   "year": 2026,
+   "z": -3.1614
+  },
+  "ID": {
+   "n": 0,
+   "why": "the Atlas rents are from 2025, the page from 2026",
+   "year": 2026
+  },
+  "IL": {
+   "n": 85,
+   "ok": true,
+   "r": -0.8538,
+   "year": 2026,
+   "z": -11.4998
+  },
+  "IN": {
+   "n": 88,
+   "ok": true,
+   "r": -0.5975,
+   "year": 2026,
+   "z": -6.3541
+  },
+  "KS": {
+   "n": 91,
+   "r": -0.2945,
+   "why": "the relation is weaker than the gate (r -0.29, z -2.85)",
+   "year": 2026,
+   "z": -2.8472
+  },
+  "KY": {
+   "n": 71,
+   "r": -0.1887,
+   "why": "the relation is weaker than the gate (r -0.19, z -1.58)",
+   "year": 2026,
+   "z": -1.5753
+  },
+  "LA": {
+   "n": 17,
+   "r": -0.4788,
+   "why": "too few counties (17, need 30)",
+   "year": 2026
+  },
+  "MA": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "MD": {
+   "n": 20,
+   "r": -0.4797,
+   "why": "too few counties (20, need 30)",
+   "year": 2026
+  },
+  "ME": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "MI": {
+   "n": 60,
+   "ok": true,
+   "r": -0.4842,
+   "year": 2026,
+   "z": -3.9902
+  },
+  "MN": {
+   "n": 72,
+   "ok": true,
+   "r": -0.7238,
+   "year": 2026,
+   "z": -7.6059
+  },
+  "MO": {
+   "n": 89,
+   "ok": true,
+   "r": -0.7143,
+   "year": 2026,
+   "z": -8.3087
+  },
+  "MS": {
+   "n": 39,
+   "r": 0.0597,
+   "why": "the relation is weaker than the gate (r 0.06, z 0.36)",
+   "year": 2026,
+   "z": 0.3585
+  },
+  "MT": {
+   "n": 3,
+   "r": 0.9144,
+   "why": "too few counties (3, need 30)",
+   "year": 2026
+  },
+  "NC": {
+   "n": 67,
+   "r": -0.2451,
+   "why": "the relation is weaker than the gate (r -0.25, z -2.00)",
+   "year": 2026,
+   "z": -2.0016
+  },
+  "ND": {
+   "n": 48,
+   "ok": true,
+   "r": -0.5207,
+   "year": 2026,
+   "z": -3.8728
+  },
+  "NE": {
+   "n": 78,
+   "ok": true,
+   "r": -0.4544,
+   "year": 2026,
+   "z": -4.2457
+  },
+  "NH": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "NJ": {
+   "n": 8,
+   "r": -0.2932,
+   "why": "too few counties (8, need 30)",
+   "year": 2026
+  },
+  "NM": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "NV": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "NY": {
+   "n": 41,
+   "r": -0.1538,
+   "why": "the relation is weaker than the gate (r -0.15, z -0.96)",
+   "year": 2026,
+   "z": -0.9555
+  },
+  "OH": {
+   "n": 73,
+   "ok": true,
+   "r": -0.6027,
+   "year": 2026,
+   "z": -5.8347
+  },
+  "OK": {
+   "n": 20,
+   "r": 0.4303,
+   "why": "too few counties (20, need 30)",
+   "year": 2026
+  },
+  "OR": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "PA": {
+   "n": 49,
+   "ok": true,
+   "r": -0.5191,
+   "year": 2026,
+   "z": -3.9005
+  },
+  "SC": {
+   "n": 25,
+   "r": 0.2014,
+   "why": "too few counties (25, need 30)",
+   "year": 2026
+  },
+  "SD": {
+   "n": 53,
+   "ok": true,
+   "r": -0.5565,
+   "year": 2026,
+   "z": -4.4384
+  },
+  "TN": {
+   "n": 53,
+   "r": -0.2103,
+   "why": "the relation is weaker than the gate (r -0.21, z -1.51)",
+   "year": 2026,
+   "z": -1.5094
+  },
+  "TX": {
+   "n": 60,
+   "r": -0.2092,
+   "why": "the relation is weaker than the gate (r -0.21, z -1.60)",
+   "year": 2026,
+   "z": -1.6028
+  },
+  "UT": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "VA": {
+   "n": 52,
+   "ok": true,
+   "r": -0.4496,
+   "year": 2026,
+   "z": -3.3897
+  },
+  "VT": {
+   "n": 0,
+   "r": null,
+   "why": "too few counties (0, need 30)",
+   "year": 2026
+  },
+  "WA": {
+   "n": 3,
+   "r": 0.6796,
+   "why": "too few counties (3, need 30)",
+   "year": 2026
+  },
+  "WI": {
+   "n": 63,
+   "ok": true,
+   "r": -0.4589,
+   "year": 2026,
+   "z": -3.8416
+  },
+  "WV": {
+   "n": 5,
+   "r": -0.422,
+   "why": "too few counties (5, need 30)",
+   "year": 2026
+  },
+  "WY": {
+   "n": 1,
+   "r": null,
+   "why": "too few counties (1, need 30)",
+   "year": 2026
+  }
+ }
+}
