@@ -2,7 +2,7 @@
   "about": "Every federal figure behind /farm-tax, for tax year 2026, each with the IRS source it was read from and the date it was read. Hand kept: change a number only from the source named beside it. The page covers one tax year; the freshness registry flags this file when the next tax year starts (tax_year_start + 364 days).",
   "tax_year": 2026,
   "tax_year_start": "2026-01-01",
-  "read": "2026-12-13",
+  "read": "2026-12-14",
   "sources": {
     "rp2532": {"name": "IRS Revenue Procedure 2025-32 (2026 inflation adjustments, as amended by the One, Big, Beautiful Bill Act)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"},
     "rp2334": {"name": "IRS Revenue Procedure 2023-34 (2024 inflation adjustments)", "read": "2026-12-13", "url": "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf"},
@@ -39,7 +39,10 @@
     "ir202485": {"name": "IRS news release IR-2024-85, Dirty Dozen: aggressive Employee Retention Credit promoters, Mar 29, 2024", "read": "2026-12-13", "url": "https://www.irs.gov/newsroom/dirty-dozen-beware-of-aggressive-promoters-who-dupe-taxpayers-into-making-questionable-employee-retention-credit-claims-risks-continue-for-small-businesses-special-withdrawal-program-remains-available"},
     "rcfaq": {"name": "IRS, Research credit claims (section 41) on amended returns, frequently asked questions, revised Oct 1, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/businesses/corporations/research-credit-claims-section-41-on-amended-returns-frequently-asked-questions"},
     "abtrust": {"name": "IRS, Abusive trust tax evasion schemes: Facts (Section I), revised Sep 6, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/abusive-trust-tax-evasion-schemes-facts-section-i"},
-    "irscrt": {"name": "IRS, Charitable remainder trusts, revised Jul 27, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/charities-non-profits/charitable-remainder-trusts"}
+    "irscrt": {"name": "IRS, Charitable remainder trusts, revised Jul 27, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/charities-non-profits/charitable-remainder-trusts"},
+    "pl11921": {"name": "Public Law 119-21, the One, Big, Beautiful Bill Act, Jul 4, 2025: section 70424 (Code 170(p)) and section 70425 (Code 170(b)(1)(I) and 170(d)(1)(C))", "read": "2026-12-14", "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf"},
+    "n201517": {"name": "IRS Notice 2015-17, employer payment plans under the Affordable Care Act market reforms", "read": "2026-12-14", "url": "https://www.irs.gov/pub/irs-drop/n-15-17.pdf"},
+    "fr202316650": {"name": "Federal Register 2023-16650, Identification of Monetized Installment Sale Transactions as Listed Transactions, proposed rule, Aug 4, 2023; no final rule found in the Federal Register", "read": "2026-12-14", "url": "https://www.federalregister.gov/d/2023-16650"}
   },
   "brackets": {
     "src": "rp2532", "where": "section 4.01, Tables 1 to 4 (section 1(j)(2)(A) to (D))", "read": "2026-12-13",
@@ -146,7 +149,7 @@
   "retirement": {
     "src": "p560", "where": "What's New (2026 limits, catch-up and defined benefit limits); chapter 2, Deadline for setting up a SEP and Time limit for making contributions; chapter 4, Set-up deadline", "read": "2026-12-13",
     "elective_deferral_2026": 24500, "defined_contribution_2026": 72000,
-    "catch_up_2026": 8000, "defined_benefit_2026": 290000,
+    "catch_up_2026": 8000, "catch_up_60_63_2026": 11250, "defined_benefit_2026": 290000,
     "self_employed_rate_at_25": 0.2, "self_employed_rate_where": "chapter 5, Rate Table for Self-Employed (a 25% plan rate is 0.200000 of net earnings less the deductible part of SE tax)",
     "sep_deadline": "due date of the return, including extensions", "qualified_plan_setup": "last day of the tax year, with an exception for a new one-participant 401(k)"
   },
@@ -173,6 +176,10 @@
   "rental_home": {
     "src": "p527", "where": "chapter 1, Rental of property also used as your home", "read": "2026-12-13",
     "excluded_if_rented_days_under": 15
+  },
+  "charity_2026": {
+    "src": "pl11921", "where": "section 70424: cash gifts by people who do not itemize, $1,000 ($2,000 joint); section 70425: itemized gifts count only above 0.5% of the contribution base, and in a year the percentage limit is exceeded the amount held back carries forward; both for taxable years beginning after Dec 31, 2025", "read": "2026-12-14",
+    "nonitemizer_cash": {"mfj": 2000, "single": 1000, "hoh": 1000, "mfs": 1000}, "floor_rate": 0.005
   },
   "conservation": {
     "src": "p526", "where": "Limit based on 100% of AGI (qualified farmer or rancher); Carryovers; Reminders, Disallowance of deduction for certain conservation contributions by partnerships and S corporations", "read": "2026-12-13",
@@ -212,21 +219,21 @@
     "cards": [
       {"id": "kids", "name": "Hiring your children", "verdict": "real", "srcs": [["p225", "chapter 4, Child as an employee; chapter 13, Family Employees"], ["rp2532", "sections 4.14(1) and 4.14(2)"]]},
       {"id": "grain-wages", "name": "Paying farm wages in grain", "verdict": "conditions", "srcs": [["p15", "section 5, Noncash wages, including commodity wages, paid to farmworkers"], ["p225", "chapter 4, Property for services"]]},
-      {"id": "spouse-plan", "name": "A health plan for an employee spouse (section 105)", "verdict": "conditions", "srcs": [["p15b", "Accident and Health Benefits"], ["p15", "section 3, Family Employees"], ["p225", "chapter 4, Self-employed health insurance deduction"], ["i8995", "what reduces qualified business income"]]},
+      {"id": "spouse-plan", "name": "A health plan for an employee spouse (section 105)", "verdict": "conditions", "srcs": [["p15b", "Accident and Health Benefits"], ["p15", "section 3, Family Employees"], ["p225", "chapter 4, Self-employed health insurance deduction"], ["i8995", "what reduces qualified business income"], ["n201517", "employer payment plans; Code 9831(a)(2), a plan with fewer than two employees"]]},
       {"id": "augusta", "name": "Renting your home to the farm (the Augusta rule)", "verdict": "conditions", "srcs": [["p527", "chapter 1, Rental of property also used as your home"]]},
       {"id": "vehicle", "name": "Vehicles over 6,000 pounds", "verdict": "conditions", "srcs": [["p225", "What's New and chapter 7"], ["p946", "chapters 2 and 5"]]},
       {"id": "costseg", "name": "Cost segregation studies", "verdict": "conditions", "srcs": [["p225", "chapter 7, Table 7-1 and Claiming the Special Depreciation Allowance"], ["p946", "chapter 4, recovery periods, and Table A-1"]]},
-      {"id": "gift", "name": "Gifts of raised grain", "verdict": "conditions", "srcs": [["p225", "chapter 3, Crop shares you give to others; chapter 4, Cost related to gifts"], ["farmdoc2014", "Donating Crops Can Mean Substantial 2014 Tax Savings"], ["rp2532", "section 4.42"]]},
+      {"id": "gift", "name": "Gifts of raised grain", "verdict": "conditions", "srcs": [["p225", "chapter 3, Crop shares you give to others; chapter 4, Cost related to gifts"], ["farmdoc2014", "Donating Crops Can Mean Substantial 2014 Tax Savings"], ["rp2532", "section 4.42"], ["p526", "Ordinary Income Property"], ["pl11921", "section 70424"]]},
       {"id": "breeding", "name": "Selling raised breeding stock", "verdict": "real", "srcs": [["p225", "chapter 8, Section 1231 transactions; chapter 12, Gain or loss"]]},
       {"id": "installment", "name": "Installment sales at retirement", "verdict": "real", "srcs": [["p537", "Figuring Installment Sale Income; Depreciation Recapture Income; Dealer sales"], ["p225", "chapter 10, Installment Sales"]]},
       {"id": "crt", "name": "Charitable remainder trusts", "verdict": "conditions", "srcs": [["irscrt", "How a charitable remainder trust works; Illegal uses"], ["ir2024104", "Charitable Remainder Annuity Trusts"]]},
       {"id": "exchange", "name": "Like-kind exchange of land (1031)", "verdict": "real", "srcs": [["p544", "chapter 1, Like-Kind Exchanges"]]},
-      {"id": "easement", "name": "A conservation easement you donate yourself", "verdict": "conditions", "srcs": [["p526", "Limit based on 100% of AGI; Carryovers; Reminders"]]},
+      {"id": "easement", "name": "A conservation easement you donate yourself", "verdict": "conditions", "srcs": [["p526", "Limit based on 100% of AGI; Carryovers; Reminders"], ["pl11921", "section 70425"]]},
       {"id": "retirement", "name": "Solo 401(k), SEP and cash balance plans", "verdict": "real", "srcs": [["p560", "What's New; chapters 2 and 4; chapter 5, Rate Table for Self-Employed"], ["i8995", "what reduces qualified business income"]]},
       {"id": "estate", "name": "Estate tools: special use value, section 6166 and step-up", "verdict": "real", "srcs": [["rp2532", "sections 2.14 and 4.41"], ["i706", "Section 6166 Installment Payments"], ["p559", "Basis of inherited property"], ["p551", "Property Received as a Gift"]]},
       {"id": "syndicated", "name": "Syndicated conservation easements", "verdict": "trap", "status": "listed transaction", "srcs": [["n201710", "the listing notice"], ["ir202630", "item 9, Non-cash charitable contribution schemes"], ["p526", "Reminders, the 2.5 times basis rule"]]},
       {"id": "captive", "name": "Micro-captive insurance (section 831(b))", "verdict": "trap", "status": "transactions of interest", "srcs": [["td10029", "26 CFR 1.6011-10 and 1.6011-11"], ["ir2024105", "Micro-captive insurance arrangements"]]},
-      {"id": "mis", "name": "Monetized installment sales", "verdict": "trap", "status": "proposed regulations", "srcs": [["ir2023139", "the proposed regulations"], ["ir2024104", "Monetized installment sales"]]},
+      {"id": "mis", "name": "Monetized installment sales", "verdict": "trap", "status": "proposed regulations", "srcs": [["ir2023139", "the proposed regulations"], ["ir2024104", "Monetized installment sales"], ["fr202316650", "the proposed rule; no final rule"]]},
       {"id": "mills", "name": "Research credit and ERC refund mills", "verdict": "trap", "status": "Dirty Dozen", "srcs": [["ir202485", "Employee Retention Credit promoters"], ["rcfaq", "the five items of information"]]},
       {"id": "pure-trust", "name": "Pure trust schemes", "verdict": "trap", "status": "abusive trust tax evasion schemes", "srcs": [["abtrust", "Facts (Section I)"]]},
       {"id": "hobby", "name": "Hobby farm losses (section 183)", "verdict": "trap", "status": "Not deductible", "srcs": [["p225", "chapter 4, Not-for-Profit (Hobby) Farming"]]},
