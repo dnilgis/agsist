@@ -57,13 +57,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Browser fonts
+        timeout-minutes: 5
+        continue-on-error: true
+        uses: ./.github/actions/browser-fonts
       - name: Pick the place and draw its print
         id: draw
         continue-on-error: true
         run: |
           pip install -q pillow==12.3.0
           npm install --silent --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 >/dev/null
-          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium >/dev/null
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium >/dev/null
           d=$(TZ=America/Chicago date +%F)
           python3 scripts/print_of_day.py --date "$d" --out "$RUNNER_TEMP/pick.json"
           PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node scripts/render_print_of_day.mjs "$RUNNER_TEMP/pick.json" "daily/img/print-$d.png"
@@ -327,6 +331,12 @@ jobs:
       - name: Install dependencies
         run: pip install feedparser==6.0.14 requests==2.34.2 pillow==12.3.0
 
+      - name: Browser fonts
+        if: ${{ (github.event_name == 'schedule' || inputs.send_email == true) && (inputs.format || vars.DAILY_FORMAT || 'v2') == 'v2' }}
+        timeout-minutes: 5
+        continue-on-error: true
+        uses: ./.github/actions/browser-fonts
+
       - name: Print of the day, drawn and put on agsist.com
         id: podraw
         if: ${{ (github.event_name == 'schedule' || inputs.send_email == true) && (inputs.format || vars.DAILY_FORMAT || 'v2') == 'v2' }}
@@ -337,7 +347,7 @@ jobs:
           PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
         run: |
           npm install --silent --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 >/dev/null
-          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium >/dev/null
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium >/dev/null
           d=$(TZ=America/Chicago date +%F); f="daily/img/print-$d.png"
           python3 scripts/print_of_day.py --date "$d" --out "$RUNNER_TEMP/pick.json"
           PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node scripts/render_print_of_day.mjs "$RUNNER_TEMP/pick.json" "$f"
@@ -416,7 +426,7 @@ jobs:
           if [ ! -f "$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" ]; then
             npm install --silent --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 >/dev/null
           fi
-          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium >/dev/null
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium >/dev/null
           PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" node scripts/render_daily_chart.mjs data/daily.json "$f"
           python3 scripts/print_of_day.py --compress "$f"
           cp "$f" "$RUNNER_TEMP/chart.png"
