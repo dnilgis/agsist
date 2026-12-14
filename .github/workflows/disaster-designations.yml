@@ -71,12 +71,18 @@ jobs:
       - name: Fetch and write data/disaster/designations.json
         timeout-minutes: 15
         run: python scripts/fetch_disaster_designations.py
+      - name: LFP eligible counties selftest
+        run: python scripts/fetch_lfp_eligibility.py --selftest
+      - name: Fetch and write data/farm-programs/lfp.json
+        timeout-minutes: 5
+        continue-on-error: true
+        run: python scripts/fetch_lfp_eligibility.py
       - name: Commit if changed (race-tolerant)
         run: |
           set -e
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          FILES="data/disaster/designations.json"
+          FILES="data/disaster/designations.json data/farm-programs/lfp.json"
           rm -rf /tmp/dd && mkdir -p /tmp/dd
           for f in $FILES; do
             [ -e "$f" ] && cp -r --parents "$f" /tmp/dd/ || true
