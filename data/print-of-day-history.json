@@ -1,0 +1,17 @@
+{"picks": [
+{"date": "2026-11-30", "fips": "20075", "kind": "wettest", "scope": "farm states"},
+{"date": "2026-12-01", "fips": "38007", "kind": "driest", "scope": "farm states"},
+{"date": "2026-12-02", "fips": "20075", "kind": "wettest", "scope": "lower 48"},
+{"date": "2026-12-03", "fips": "05051", "kind": "driest", "scope": "lower 48"},
+{"date": "2026-12-04", "fips": "20075", "kind": "wettest", "scope": "farm states"},
+{"date": "2026-12-05", "fips": "38007", "kind": "driest", "scope": "farm states"},
+{"date": "2026-12-06", "fips": "20075", "kind": "wettest", "scope": "lower 48"},
+{"date": "2026-12-07", "fips": "05051", "kind": "driest", "scope": "lower 48"},
+{"date": "2026-12-08", "fips": "20075", "kind": "wettest", "scope": "farm states"},
+{"date": "2026-12-09", "fips": "38007", "kind": "driest", "scope": "farm states"},
+{"date": "2026-12-10", "fips": "20075", "kind": "wettest", "scope": "lower 48"},
+{"date": "2026-12-11", "fips": "56005", "kind": "driest", "scope": "lower 48"},
+{"date": "2026-12-12", "fips": "20075", "kind": "wettest", "scope": "farm states"},
+{"date": "2026-12-13", "fips": "38007", "kind": "driest", "scope": "farm states"},
+{"date": "2026-12-14", "fips": "20075", "kind": "wettest", "scope": "lower 48"}
+]}
