@@ -2908,6 +2908,22 @@
     {"id": "nass-hgpg-0926", "kind": "html",
      "url": "https://esmis.nal.usda.gov/sites/default/release-files/796073/hgpg0926.txt",
      "title": "USDA NASS Quarterly Hogs and Pigs (Sep 2026), text",
-     "why": "Pre-written Hogs and Pigs story: a real past release, saved as the reader's test file"}
+     "why": "Pre-written Hogs and Pigs story: a real past release, saved as the reader's test file"},
+    {"id": "nass-grst-pub", "kind": "html",
+     "url": "https://esmis.nal.usda.gov/publication/grain-stocks",
+     "title": "ESMIS Grain Stocks publication page (grain-stocks)",
+     "why": "Pre-written Jan 12 report stories: the list of past release files, to save real releases as test files"},
+    {"id": "nass-cropan-pub-summary", "kind": "html",
+     "url": "https://esmis.nal.usda.gov/publication/crop-production-annual-summary",
+     "title": "ESMIS Crop Production Annual Summary publication page (crop-production-annual-summary)",
+     "why": "Pre-written Jan 12 report stories: the list of past release files, to save real releases as test files"},
+    {"id": "nass-cropan-pub-annual", "kind": "html",
+     "url": "https://esmis.nal.usda.gov/publication/crop-production-annual",
+     "title": "ESMIS Crop Production Annual Summary publication page (crop-production-annual)",
+     "why": "Pre-written Jan 12 report stories: the list of past release files, to save real releases as test files"},
+    {"id": "nass-crop-pub", "kind": "html",
+     "url": "https://esmis.nal.usda.gov/publication/crop-production",
+     "title": "ESMIS Crop Production publication page (crop-production)",
+     "why": "Pre-written Jan 12 report stories: the list of past release files, to save real releases as test files"}
 ]
 }
