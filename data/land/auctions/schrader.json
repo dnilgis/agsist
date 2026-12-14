@@ -1,9 +1,9 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-14",
  "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
  "credit_url": "https://www.schraderauction.com/auctions/recent_auctions",
  "last_run": {
-  "captured": "2026-12-10",
+  "captured": "2026-12-14",
   "dropped_future_date": 0,
   "dropped_no_county": 0,
   "dropped_not_farmland": 0,
@@ -8581,6 +8581,81 @@
     }
    ],
    "url": "https://www.schraderauction.com/auctions/9685"
+  },
+  {
+   "auction_id": "9675",
+   "county": "Kosciusko",
+   "county_fips": "18085",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-08",
+   "headline_acres": 162.5,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 2800000,
+   "tracts": [
+    {
+     "per_acre": 17220,
+     "sold": 2800000,
+     "tracts": "1-4"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9675"
+  },
+  {
+   "auction_id": "9682",
+   "county": "Whitley",
+   "county_fips": "18183",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-09",
+   "headline_acres": 48,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 808550,
+   "tracts": [
+    {
+     "per_acre": null,
+     "sold": 808550,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9682"
+  },
+  {
+   "auction_id": "9690",
+   "county": "DeKalb",
+   "county_fips": "18033",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-10",
+   "headline_acres": 60.23,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 1570000,
+   "tracts": [
+    {
+     "per_acre": 16444,
+     "sold": 320000,
+     "tracts": "1+2"
+    },
+    {
+     "per_acre": null,
+     "sold": 200000,
+     "tracts": "3"
+    },
+    {
+     "per_acre": null,
+     "sold": 550000,
+     "tracts": "4"
+    },
+    {
+     "per_acre": 18519,
+     "sold": 500000,
+     "tracts": "5+6"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9690"
   }
  ],
  "source": "schrader"
