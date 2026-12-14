@@ -1,0 +1,119 @@
+name: NASS Livestock
+
+# NASS livestock releases and their stories; the clock names this on Tick 15, no schedule line.
+
+on:
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 15"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ ((github.event.workflow_run.name == 'Fetch Grain Bids' && vars.CLOCK_LIVE == '1') || (github.event.workflow_run.name == 'Tick 15' && !(contains(github.event.workflow_run.display_title, ' nass-livestock.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))) && format('nass-livestock-{0}', github.run_id) || 'nass-livestock' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 15' || (contains(github.event.workflow_run.display_title, ' nass-livestock.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/cattle-on-feed.json
+            data/hogs-and-pigs.json
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "go=1" >> "$GITHUB_OUTPUT"; echo "started by hand: the reader looks once outside a window"
+          else
+            python3 scripts/fetch_nass_livestock.py gate
+          fi
+
+  livestock:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test the reader and the stories
+        run: |
+          python scripts/fetch_nass_livestock.py --selftest
+          python scripts/report_story.py --selftest
+
+      - name: Wait for today's release
+        id: wait
+        timeout-minutes: 90
+        run: python scripts/fetch_nass_livestock.py wait
+
+      - name: Pre-written livestock story
+        if: steps.wait.outputs.found == '1'
+        continue-on-error: true
+        env:
+          REPORT: ${{ steps.wait.outputs.report }}
+        run: python scripts/report_story.py write "$REPORT"
+
+      - name: Commit the release
+        if: steps.wait.outputs.found == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
+          REPORT: ${{ steps.wait.outputs.report }}
+          AS_OF: ${{ steps.wait.outputs.as_of }}
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          case "$REPORT" in cattle-on-feed|hogs-and-pigs) ;; *) echo "::error::unknown report $REPORT"; exit 1 ;; esac
+          cp "data/$REPORT.json" "$RUNNER_TEMP/livestock.json"
+          rm -f "$RUNNER_TEMP/report-story-ls.json"
+          if [ -f "data/report-stories/$REPORT.json" ]; then cp "data/report-stories/$REPORT.json" "$RUNNER_TEMP/report-story-ls.json"; fi
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/livestock.json" "data/$REPORT.json"
+            git add "data/$REPORT.json"
+            if [ -f "$RUNNER_TEMP/report-story-ls.json" ]; then mkdir -p data/report-stories; cp "$RUNNER_TEMP/report-story-ls.json" "data/report-stories/$REPORT.json"; git add "data/report-stories/$REPORT.json"; fi
+            if git diff --staged --quiet; then echo "remote already current"; exit 0; fi
+            git commit -q -m "chore: NASS $REPORT as of $AS_OF"
+            if git push -q; then
+              echo "pushed on attempt $i"
+              bash .github/pages-kick.sh
+              exit 0
+            fi
+            echo "push rejected (attempt $i), resyncing onto latest main"
+            sleep $(( (RANDOM % 4) + 1 ))
+          done
+          echo "::error::could not push the $REPORT release after 5 attempts"
+          exit 1

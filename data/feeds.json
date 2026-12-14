@@ -771,6 +771,7 @@
     "Dairy prices",
     "Disaster designations",
     "Drought county week",
+    "EIA Ethanol",
     "Fetch Export Sales",
     "Fall nitrogen soil temperature",
     "Bake farm-bill page",
@@ -794,6 +795,7 @@
     "Fetch Markets",
     "MESH radar hail swaths \u2014 daily",
     "Morning report",
+    "NASS Livestock",
     "Build NASS Series",
     "NCEI hail backfill",
     "The wire",
@@ -1160,8 +1162,10 @@
    "touched_by": [
     "COT Release Watch",
     "Fetch Crop Progress",
+    "EIA Ethanol",
     "Fetch Export Sales",
     "Flash Sales",
+    "NASS Livestock",
     "Rebuild Feed Manifest",
     "Report day live: graded result within a minute"
    ],

@@ -1,0 +1,116 @@
+name: EIA Ethanol
+
+# EIA weekly ethanol file and its story; the clock names this on Tick 15, no schedule line.
+
+on:
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 15"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ ((github.event.workflow_run.name == 'Fetch Grain Bids' && vars.CLOCK_LIVE == '1') || (github.event.workflow_run.name == 'Tick 15' && !(contains(github.event.workflow_run.display_title, ' eia-ethanol.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))) && format('eia-ethanol-{0}', github.run_id) || 'eia-ethanol' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 15' || (contains(github.event.workflow_run.display_title, ' eia-ethanol.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/eia-ethanol.json
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "go=1" >> "$GITHUB_OUTPUT"; echo "started by hand: the reader looks once outside a window"
+          else
+            python3 scripts/fetch_eia_ethanol.py gate
+          fi
+
+  ethanol:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install xlrd (EIA's Excel file)
+        run: pip install --quiet xlrd==2.0.1
+
+      - name: Test the reader and the stories
+        run: |
+          python scripts/fetch_eia_ethanol.py --selftest
+          python scripts/report_story.py --selftest
+
+      - name: Wait for this week's ethanol file
+        id: wait
+        timeout-minutes: 300
+        run: python scripts/fetch_eia_ethanol.py wait
+
+      - name: Pre-written ethanol story
+        if: steps.wait.outputs.found == '1'
+        continue-on-error: true
+        run: python scripts/report_story.py write eia-ethanol
+
+      - name: Commit the ethanol week
+        if: steps.wait.outputs.found == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          cp data/eia-ethanol.json "$RUNNER_TEMP/eia-ethanol.json"
+          rm -f "$RUNNER_TEMP/report-story-eth.json"
+          if [ -f data/report-stories/eia-ethanol.json ]; then cp data/report-stories/eia-ethanol.json "$RUNNER_TEMP/report-story-eth.json"; fi
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/eia-ethanol.json" data/eia-ethanol.json
+            git add data/eia-ethanol.json
+            if [ -f "$RUNNER_TEMP/report-story-eth.json" ]; then mkdir -p data/report-stories; cp "$RUNNER_TEMP/report-story-eth.json" data/report-stories/eia-ethanol.json; git add data/report-stories/eia-ethanol.json; fi
+            if git diff --staged --quiet; then echo "remote already current"; exit 0; fi
+            git commit -q -m "chore: EIA ethanol week ending ${{ steps.wait.outputs.week }}"
+            if git push -q; then
+              echo "pushed on attempt $i"
+              bash .github/pages-kick.sh
+              exit 0
+            fi
+            echo "push rejected (attempt $i), resyncing onto latest main"
+            sleep $(( (RANDOM % 4) + 1 ))
+          done
+          echo "::error::could not push the ethanol week after 5 attempts"
+          exit 1
