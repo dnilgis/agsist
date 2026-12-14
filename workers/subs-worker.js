@@ -4433,7 +4433,8 @@ async function rprDispatch(env) {
               own last 7 days: a problem below 60%; and the file itself past 3 hours old
      health   the newest cron-health.yml run (GitHub's run list): a problem past 3 hours
      commits  bids commits in the last 6 hours against the median of the same count over the last 7 days: below 60%
-     orders   paid Rain Print orders with no buyer email after 2 hours (rpoList, the same pass as /rp-order/list)
+     orders   paid Rain Print orders with no buyer email after 2 hours: a read-only pass over rpo: records (no write,
+              no Stripe call, at most 40 reads a run; more are counted as unread)
    A source that cannot be read 4 runs in a row (2 hours) is a problem too. A median needs a day of readings and
    leaves out readings that were themselves low, so a long outage never becomes the new normal.
    The email: one form:watchdog:<ts>:<rand> record (counts only, no name, address or order) and a start of
@@ -4547,11 +4548,15 @@ async function wdRun(env, f) {
     hist.commits.push({ t: now, n, low });
     if (low) issues.push({ id: "commits", line: "Bid commits in the last 6 hours: " + n + ", against a 7-day median of " + wdNum(usual) + " (" + Math.round(100 * n / usual) + "%)." });
   });
-  // 5. paid Rain Print orders with no buyer email after 2 hours (counts only)
+  // 5. paid Rain Print orders with no buyer email after 2 hours (counts only). READ-ONLY: never rpoList, which can
+  //    write records, settle serials and call Stripe in a race with the webhook. Orders pressed in the last 3 days,
+  //    newest first, at most WD_ORDER_READS values a run; the rest are counted as unread.
+  let ordersUnread = 0;
   await read("orders", async () => {
-    const out = await rpoList(env, 3);
-    const n = (out.orders || []).filter(o => o.paid && !o.mailed && now - (Date.parse(o.paid.at) || now) > WD_ORDER_MS).length;
-    if (n) issues.push({ id: "orders", line: "Paid Rain Print orders with no buyer email after 2 hours: " + n + "." });
+    const r = await wdOrders(env, now);
+    ordersUnread = r.unread;
+    if (r.unmailed) issues.push({ id: "orders", line: "Paid Rain Print orders with no buyer email after 2 hours: " + r.unmailed + "." });
+    if (r.unread) issues.push({ id: "orders-unread", line: "Rain Print orders from the last 3 days the watchdog did not read this run: " + r.unread + "." });
   });
   for (const src of Object.keys(WD_NAMES))
     if ((hist.fails[src] || 0) >= WD_READ_FAILS) issues.push({ id: "read-" + src, line: "The watchdog could not read " + WD_NAMES[src] + " for " + wdHours(hist.fails[src] * 18e5) + " hours." });
@@ -4571,9 +4576,28 @@ async function wdRun(env, f) {
     mail = await wdDispatch(env, f);
   }
   await env.SUBS.put(WD_HIST, JSON.stringify(hist));
-  const last = { at: new Date(now).toISOString(), seen, issues: issues.map(i => i.id), sent: due.map(i => i.id), mail: mail || null };
+  const last = { at: new Date(now).toISOString(), seen, orders_unread: ordersUnread, issues: issues.map(i => i.id), sent: due.map(i => i.id), mail: mail || null };
   await env.SUBS.put(WD_LAST, JSON.stringify(last));
   return Object.assign({ record: record || null }, last);
+}
+// The orders check: lists rpo: keys (the press time is in the key), reads at most WD_ORDER_READS of the last 3 days'
+// newest first, and counts paid records with no buyer email (mailed) after 2 hours, one per paid session. No write,
+// no Stripe call.
+const WD_ORDER_READS = 40, WD_ORDER_DAYS_MS = 3 * 864e5;
+async function wdOrders(env, now) {
+  const keys = (await listKeys(env, "rpo:")).filter(k => RPO_KEY_RE.test(k) && Number(k.split(":")[1]) >= now - WD_ORDER_DAYS_MS)
+    .sort((a, b) => Number(b.split(":")[1]) - Number(a.split(":")[1]) || (a < b ? 1 : -1));
+  const seen = new Set();
+  let unmailed = 0;
+  for (const k of keys.slice(0, WD_ORDER_READS)) {
+    let r = null;
+    try { r = JSON.parse(await env.SUBS.get(k)); } catch (e) { r = null; }
+    if (!r || !r.paid || r.mailed || r.kind) continue;
+    const at = Date.parse(r.paid.at), sid = r.paid.session || k;
+    if (!Number.isFinite(at) || now - at <= WD_ORDER_MS || seen.has(sid)) continue;
+    seen.add(sid); unmailed++;
+  }
+  return { unmailed, unread: Math.max(0, keys.length - WD_ORDER_READS) };
 }
 // Starts .github/workflows/form-digest.yml at once (the same token as rpoDispatch); its hourly run is the backup.
 async function wdDispatch(env, f) {
