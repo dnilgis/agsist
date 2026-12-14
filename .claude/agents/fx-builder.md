@@ -19,7 +19,8 @@ How you work:
    `git -c user.name=dnilgis -c user.email=dnilgis@users.noreply.github.com commit` (plain message, WIP is fine) and
    `git push origin fx/<name>`. Never push main, never force. The container can restart at any time.
 4. Test while building with `TMPDIR=/tmp/x/<name> bash scripts/dev/verify.sh` (quick.sh plus the record the stop gate
-   reads). A skipped test is not a pass. Never weaken a test. Never run the full checks.sh while another full run goes.
+   reads), in your own folder /tmp/x/<name> or the scratchpad. Delete only folders you created, by full path; never
+   `rm -rf /tmp/x`, a glob under it, or another helper's folder. A skipped test is not a pass. Never weaken a test. Never run the full checks.sh while another full run goes.
 5. Before you report: the brief's checks, `python3 scripts/check_site_budget.py`, `python3 scripts/build_feeds.py &&
    python3 scripts/test_feeds.py`, and the global guards quick.sh does not pick for your files:
    `node --test test/no-live-date-pins.test.mjs test/r8fix.test.mjs test/raw-readers.test.mjs` (date pins, the
