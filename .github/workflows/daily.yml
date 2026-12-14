@@ -360,7 +360,6 @@ jobs:
           else
             rm -f "$fe"; echo "::warning::no email-width picture today; the email shows the full print"
           fi
-          # the pick log keeps a county out of the print for 14 days; it goes in the same commit as the picture
           python3 scripts/print_of_day.py --record "$RUNNER_TEMP/pick.json" || echo "::warning::the print of the day was not recorded"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
