@@ -660,29 +660,32 @@
   /* the "Your area" box (components/ys-calendar.js) reads the same list, weekly rows included */
   window.AGSIST_REPORTS=REPORTS;
 
-  /* US federal holidays 2025-2026 (observed dates). A weekly release that falls on one moves to
+  /* US federal holidays 2025-2027 (observed dates). A weekly release that falls on one moves to
      the next business day, which is what USDA does (Crop Progress comes out Tuesday after a Monday
      holiday; Export Sales on Friday of Thanksgiving week). Until 2026-10-10 these weeks were
      dropped from the list, so the "Next report" card skipped the Oct 13 Crop Progress. The row
-     says it moved and from which day. */
-  const FED_HOLIDAYS=new Set(['2025-01-01','2025-01-20','2025-02-17','2025-05-26','2025-06-19','2025-07-04','2025-09-01','2025-10-13','2025-11-11','2025-11-27','2025-12-25','2026-01-01','2026-01-19','2026-02-16','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-10-12','2026-11-11','2026-11-26','2026-12-25']);
+     says it moved and from which day. The weekly rows run to Dec 31 of the last year listed. */
+  const FED_HOLIDAYS=new Set(['2025-01-01','2025-01-20','2025-02-17','2025-05-26','2025-06-19','2025-07-04','2025-09-01','2025-10-13','2025-11-11','2025-11-27','2025-12-25','2026-01-01','2026-01-19','2026-02-16','2026-05-25','2026-06-19','2026-07-03','2026-09-07','2026-10-12','2026-11-11','2026-11-26','2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-10-11','2027-11-11','2027-11-25','2027-12-24']);
   function isoUTC(d){return d.toISOString().slice(0,10);}
   /* the next weekday that is not a federal holiday, in UTC */
   function nextBizDay(iso){var d=new Date(iso+'T00:00:00Z');do{d.setUTCDate(d.getUTCDate()+1);}while(d.getUTCDay()===0||d.getUTCDay()===6||FED_HOLIDAYS.has(isoUTC(d)));return isoUTC(d);}
   function movedNote(iso){var d=new Date(iso+'T00:00:00Z');return ' Moved from '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCDate()+' for the federal holiday.';}
   /* all date math in UTC so the weekday never depends on the reader's time zone */
   (function(){
-    const end=Date.UTC(2026,11,31);
+    const end=Date.UTC(Math.max.apply(null,Array.from(FED_HOLIDAYS,function(h){return +h.slice(0,4);})),11,31);
     let cur=new Date(Date.UTC(2025,0,2));
     while(cur.getUTCDay()!==4)cur.setUTCDate(cur.getUTCDate()+1);
     while(cur.getTime()<=end){
-      const iso=isoUTC(cur),hol=FED_HOLIDAYS.has(iso);
-      /* A holiday earlier in the week (Columbus Day, Veterans Day on a Wednesday)
-         often pushes Export Sales to Friday, but not always, so the row keeps
-         Thursday and says it may slip, the way the homepage strip does. */
+      const iso=isoUTC(cur),mon=isoUTC(new Date(cur.getTime()-3*864e5));
+      /* FAS: a holiday on the Monday moves it to Friday (Labor Day and Columbus Day 2026), as does one
+         on the Thursday itself. One on the Friday before or the Tuesday or Wednesday keeps Thursday,
+         and the row says it may slip (scripts/usda_dates.py, export_sales_maybe_late). */
+      const hol=FED_HOLIDAYS.has(iso)||FED_HOLIDAYS.has(mon);
       let wkHol='';
-      for(let b=1;b<=3&&!hol;b++){const d=new Date(cur.getTime()-b*86400000),di=isoUTC(d);if(FED_HOLIDAYS.has(di)){wkHol=' Holiday week ('+movedNote(di).replace(/^ Moved from | for the federal holiday\.$/g,'')+'): Thursday or Friday. FAS often releases it a day late in a holiday week.';break;}}
-      REPORTS.push({date:hol?nextBizDay(iso):iso,name:'Export Sales',type:'export',time:'8:30 AM ET',moved:hol,desc:'Weekly net export sales (corn, soybeans, wheat), USDA FAS.'+(hol?movedNote(iso):wkHol)});
+      [6,2,1].forEach(function(b){const di=isoUTC(new Date(cur.getTime()-b*864e5));if(hol||wkHol||!FED_HOLIDAYS.has(di))return;
+        const nb=nextBizDay(iso),fri=isoUTC(new Date(cur.getTime()+864e5));
+        wkHol=' Holiday week ('+movedNote(di).replace(/^ Moved from | for the federal holiday\.$/g,'')+'): '+(nb===fri?'Thursday or Friday. FAS often releases it a day late in a holiday week.':'Thursday or '+movedNote(nb).replace(/^ Moved from | for the federal holiday\.$/g,'')+'. FAS may release it late in a holiday week.');});
+      REPORTS.push({date:hol?nextBizDay(iso):iso,name:'Export Sales',type:'export',time:'8:30 AM ET',moved:hol,desc:'Weekly net export sales (corn, soybeans, wheat), USDA FAS.'+(FED_HOLIDAYS.has(iso)?movedNote(iso):hol?movedNote(iso).replace(' for the federal holiday.',': FAS moves it to Friday after a Monday holiday.'):wkHol)});
       cur.setUTCDate(cur.getUTCDate()+7);
     }
   })();
