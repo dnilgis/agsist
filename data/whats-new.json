@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-14-arc-plc-dec-prices",
+   "date": "2026-12-14",
+   "title": "ARC/PLC: FSA's December prices",
+   "line": "ARC/PLC pages use FSA's Dec 10 prices. The 2026 price fell for wheat, barley, oats, rice, peas, lentils and small chickpeas, and rose for seed cotton and large chickpeas.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-13-basis-premium-mixup",
    "date": "2026-12-13",
    "title": "Premium beans kept out of plain basis history",
