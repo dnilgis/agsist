@@ -112,7 +112,10 @@
       : pl.lines.slice(0, LINES_MAX).map(function (l, i) { return { key: 'e' + i, name: l.name, points: kitPoints(l.pts), dash: DASH[i % 5], color: 'var(--cbw' + (i % 5 + 1) + ')', card: PAL[i % 5] }; });
     return { series: series, gaps: 10, minPoints: 1, pad: 2, unit: '¢/bu', axisTitle: 'Basis vs futures, ¢/bu', fmt: basisText, tick: basisText,
       legend: series.length > 1, intTicks: true, weekly: true, height: { phone: 220, wide: 260 },
-      foot: function () { return 'One value a week: the last weekday it was read. A break in a line: the delivery month or futures contract changed.'; } };
+      foot: function () {
+        var br = series.some(function (x) { return x.points.some(function (p) { return p.b; }); });
+        return 'One value a week, from the last weekday it was read.' + (br ? ' A dotted stretch: the delivery month or futures contract changed there, so that step is not only a price move.' : '');
+      } };
   }
 
   var kitReady = null;
@@ -127,7 +130,7 @@
     return kitReady;
   }
 
-  function townOf(box) { var h = box.ownerDocument && box.ownerDocument.querySelector('h1'); var m = h && /in (.+?)(?: today)?$/.exec(h.textContent || ''); return m ? m[1].replace(/,.*$/, '') : ''; }
+  function townOf(box) { var h = box.ownerDocument && box.ownerDocument.querySelector('h1'); var m = h && /\bbids in (.+?)(?: today)?$/.exec((h.textContent || '').trim()); return m ? m[1].replace(/,.*$/, '') : ''; }
   /* -> the HTML of the box body and the plans drawn (also run under node by the tests) */
   function body(data, boards, sn, town) {
     if (data && data.missing) return { html: '<p class="cbt-sub">No weekly basis on record for ' + esc(sn) + ' yet.</p>', plans: [] };
