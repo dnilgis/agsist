@@ -5,6 +5,11 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * WATCHDOG (2026-12-14, Sig approved Dec 14): a Cloudflare schedule (wrangler.api.toml [triggers], every 30 minutes)
+ *   runs wdRun: published prices age, boards read OK and bids commits against their own 7-day medians, the newest
+ *   cron-health run, and paid Rain Print orders with no buyer email after 2 hours. A problem is mailed to the owner at
+ *   most once in 12 hours through a form:watchdog record and the form digest (counts only). GET /watchdog (Bearer
+ *   only) answers the last run. No new binding or secret. Every other route answers as before.
  * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
  *   more standing topic, exports: one email after each USDA Weekly Export Sales release (scripts/send_export_sales.py
  *   from export_sales.yml, right after the week is read), from the box on the /markets Export Sales block. Its own
@@ -4418,6 +4423,171 @@ async function rprDispatch(env) {
   } catch (e) { return "failed"; }
 }
 
+// ---------- Watchdog (Dec 14, 2026; Sig approved Dec 14) ----------
+/* Every pipeline hangs off one outside scheduler, and the health checks run inside the same chain they check. This
+   runs on the Worker's own Cloudflare schedule (wrangler.api.toml [triggers], every 30 minutes) and checks OUTPUT,
+   not runs, from outside GitHub's scheduler:
+     prices   the published data/prices.json "fetched" stamp, counting only the hours the prices job fetches
+              (the same Central-time hours as prices.yml): a problem past 2 hours of those hours
+     boards   data/bids-stats.json stats.locations (boards read OK in the latest bids file) against the median of its
+              own last 7 days: a problem below 60%; and the file itself past 3 hours old
+     health   the newest cron-health.yml run (GitHub's run list): a problem past 3 hours
+     commits  bids commits in the last 6 hours against the median of the same count over the last 7 days: below 60%
+     orders   paid Rain Print orders with no buyer email after 2 hours (rpoList, the same pass as /rp-order/list)
+   A source that cannot be read 4 runs in a row (2 hours) is a problem too. A median needs a day of readings and
+   leaves out readings that were themselves low, so a long outage never becomes the new normal.
+   The email: one form:watchdog:<ts>:<rand> record (counts only, no name, address or order) and a start of
+   form-digest.yml with GH_DISPATCH_TOKEN; scripts/form_digest.py mails it to the owner on its own and marks it,
+   and its hourly run is the backup. Each problem goes out at most once in 12 hours (wd:sent:<id>).
+   KV: wd:hist (the readings, 7 days), wd:last (the last run, GET /watchdog, Bearer only). No new secret or binding. */
+const WD_HIST = "wd:hist", WD_LAST = "wd:last", WD_SENT = "wd:sent:";
+const WD_KEEP_MS = 7 * 864e5, WD_MIN_SPAN_MS = 864e5, WD_LOW = 0.6, WD_RESEND_S = 12 * 3600;
+const WD_PRICES_OPEN_MS = 2 * 3600e3, WD_BOARDS_AGE_MS = 3 * 3600e3, WD_HEALTH_MS = 3 * 3600e3, WD_ORDER_MS = 2 * 3600e3;
+const WD_COMMIT_WINDOW_MS = 6 * 3600e3, WD_COMMIT_PAGES = 3, WD_COMMITS_MIN_MEDIAN = 8, WD_READ_FAILS = 4;
+const WD_SITE = "https://agsist.com", WD_GH = "https://api.github.com";
+const WD_NAMES = { prices: "the futures prices file", boards: "the bids counts file", health: "the health check's run list",
+  commits: "the bids commit list", orders: "the Rain Print orders" };
+const WD_CT = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const WD_DOW = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
+// The hours prices.yml fetches (its "hours" job), Central time.
+function wdPricesOpen(ms) {
+  const p = {};
+  for (const x of WD_CT.formatToParts(new Date(ms))) p[x.type] = x.value;
+  const d = WD_DOW[p.weekday], hm = Number(p.hour) * 100 + Number(p.minute);
+  if (d === 7) return hm >= 1845;
+  if (d >= 1 && d <= 4) return hm < 1400 || hm >= 1845;
+  if (d === 5) return hm < 1400 || hm >= 2330;
+  return hm < 200;
+}
+// Milliseconds of fetching hours between two times, in 15-minute steps; stops once past `cap`.
+function wdOpenMs(from, to, cap) {
+  let n = 0;
+  for (let t = from; t < to && n <= cap; t += 9e5) if (wdPricesOpen(t)) n += Math.min(9e5, to - t);
+  return n;
+}
+function wdMedian(xs) {
+  if (!xs.length) return null;
+  const s = xs.slice().sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+// The usual level from the kept readings: the last 7 days, low readings left out, at least a day of them.
+function wdUsual(rows, now) {
+  const ok = rows.filter(r => !r.low && r.t >= now - WD_KEEP_MS);
+  if (!ok.length || now - ok[0].t < WD_MIN_SPAN_MS) return null;
+  return wdMedian(ok.map(r => r.n));
+}
+function wdHours(ms) { return (Math.round(ms / 360e3) / 10).toFixed(1); }
+function wdNum(n) { return Math.round(n).toLocaleString("en-US"); }
+async function wdJson(f, url, headers) {
+  const r = await f(url, { headers: Object.assign({ "User-Agent": "agsist-api", Accept: "application/json" }, headers || {}), cf: { cacheTtl: 0 } });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+function wdGhHeaders(env) {
+  const h = { Accept: "application/vnd.github+json" };
+  if (typeof env.GH_DISPATCH_TOKEN === "string" && env.GH_DISPATCH_TOKEN) h.Authorization = "Bearer " + env.GH_DISPATCH_TOKEN;
+  return h;
+}
+// One run. `f` is fetch (the tests pass their own). Returns what was found and what was sent; counts only.
+async function wdRun(env, f) {
+  f = f || fetch;
+  const now = Date.now(), bust = "?wd=" + Math.floor(now / 6e4);
+  let hist = null;
+  try { hist = JSON.parse(await env.SUBS.get(WD_HIST)); } catch (e) { hist = null; }
+  if (!hist || typeof hist !== "object") hist = {};
+  hist.boards = Array.isArray(hist.boards) ? hist.boards.filter(r => r.t >= now - WD_KEEP_MS) : [];
+  hist.commits = Array.isArray(hist.commits) ? hist.commits.filter(r => r.t >= now - WD_KEEP_MS) : [];
+  hist.fails = hist.fails && typeof hist.fails === "object" ? hist.fails : {};
+  const issues = [], seen = {};
+  const read = async (src, fn) => {
+    try { const v = await fn(); hist.fails[src] = 0; seen[src] = "ok"; return v; }
+    catch (e) { hist.fails[src] = (hist.fails[src] || 0) + 1; seen[src] = "unread"; return undefined; }
+  };
+  // 1. prices
+  await read("prices", async () => {
+    const d = await wdJson(f, WD_SITE + "/data/prices.json" + bust);
+    const t = Date.parse(d && d.fetched);
+    if (!Number.isFinite(t)) throw new Error("no stamp");
+    const open = wdOpenMs(t, now, WD_PRICES_OPEN_MS);
+    if (open > WD_PRICES_OPEN_MS)
+      issues.push({ id: "prices", line: "Futures prices on the site are " + wdHours(now - t) + " hours old, and the prices job should have run in that time." });
+  });
+  // 2. boards read OK against their own 7-day median
+  await read("boards", async () => {
+    const d = await wdJson(f, WD_SITE + "/data/bids-stats.json" + bust);
+    const t = Date.parse(d && d.fetched), n = Number(d && d.stats && d.stats.locations);
+    if (!Number.isFinite(t) || !Number.isFinite(n)) throw new Error("no count");
+    if (now - t > WD_BOARDS_AGE_MS)
+      issues.push({ id: "boards-old", line: "The bids file was last written " + wdHours(now - t) + " hours ago." });
+    const usual = wdUsual(hist.boards, now);
+    const low = usual != null && n < WD_LOW * usual;
+    if (!hist.boards.length || hist.boards[hist.boards.length - 1].t < t) hist.boards.push({ t, n, low });
+    if (low) issues.push({ id: "boards", line: "Bid boards read OK: " + wdNum(n) + ", against a 7-day median of " + wdNum(usual) + " (" + Math.round(100 * n / usual) + "%)." });
+  });
+  // 3. cron-health's newest run
+  await read("health", async () => {
+    const d = await wdJson(f, WD_GH + "/repos/dnilgis/agsist/actions/workflows/cron-health.yml/runs?per_page=1", wdGhHeaders(env));
+    const r = d && Array.isArray(d.workflow_runs) ? d.workflow_runs[0] : null;
+    const t = Date.parse(r && r.created_at);
+    if (!Number.isFinite(t)) throw new Error("no run");
+    if (now - t > WD_HEALTH_MS) issues.push({ id: "health", line: "The health check last ran " + wdHours(now - t) + " hours ago." });
+  });
+  // 4. bids commits in the last 6 hours against the same count over 7 days
+  await read("commits", async () => {
+    const since = new Date(now - WD_COMMIT_WINDOW_MS).toISOString();
+    let n = 0;
+    for (let p = 1; p <= WD_COMMIT_PAGES; p++) {
+      const d = await wdJson(f, WD_GH + "/repos/dnilgis/bids/commits?since=" + since + "&per_page=100&page=" + p, wdGhHeaders(env));
+      if (!Array.isArray(d)) throw new Error("not a list");
+      n += d.length;
+      if (d.length < 100) break;
+    }
+    const usual = wdUsual(hist.commits, now);
+    const low = usual != null && usual >= WD_COMMITS_MIN_MEDIAN && n < WD_LOW * usual;
+    hist.commits.push({ t: now, n, low });
+    if (low) issues.push({ id: "commits", line: "Bid commits in the last 6 hours: " + n + ", against a 7-day median of " + wdNum(usual) + " (" + Math.round(100 * n / usual) + "%)." });
+  });
+  // 5. paid Rain Print orders with no buyer email after 2 hours (counts only)
+  await read("orders", async () => {
+    const out = await rpoList(env, 3);
+    const n = (out.orders || []).filter(o => o.paid && !o.mailed && now - (Date.parse(o.paid.at) || now) > WD_ORDER_MS).length;
+    if (n) issues.push({ id: "orders", line: "Paid Rain Print orders with no buyer email after 2 hours: " + n + "." });
+  });
+  for (const src of Object.keys(WD_NAMES))
+    if ((hist.fails[src] || 0) >= WD_READ_FAILS) issues.push({ id: "read-" + src, line: "The watchdog could not read " + WD_NAMES[src] + " for " + wdHours(hist.fails[src] * 18e5) + " hours." });
+  // one email per problem per 12 hours
+  const due = [];
+  for (const i of issues) {
+    let sent = null;
+    try { sent = await env.SUBS.get(WD_SENT + i.id); } catch (e) { sent = null; }
+    if (!sent) due.push(i);
+  }
+  let mail = "", record = "";
+  if (due.length) {
+    const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+    record = "form:watchdog:" + now + ":" + rnd;
+    await env.SUBS.put(record, JSON.stringify({ kind: "watchdog", ts: now, n: 0, ids: due.map(i => i.id), lines: due.map(i => i.line) }), { expirationTtl: 30 * 86400 });
+    for (const i of due) await env.SUBS.put(WD_SENT + i.id, String(now), { expirationTtl: WD_RESEND_S });
+    mail = await wdDispatch(env, f);
+  }
+  await env.SUBS.put(WD_HIST, JSON.stringify(hist));
+  const last = { at: new Date(now).toISOString(), seen, issues: issues.map(i => i.id), sent: due.map(i => i.id), mail: mail || null };
+  await env.SUBS.put(WD_LAST, JSON.stringify(last));
+  return Object.assign({ record: record || null }, last);
+}
+// Starts .github/workflows/form-digest.yml at once (the same token as rpoDispatch); its hourly run is the backup.
+async function wdDispatch(env, f) {
+  if (typeof env.GH_DISPATCH_TOKEN !== "string" || !env.GH_DISPATCH_TOKEN) return "no token";
+  try {
+    const r = await f(WD_GH + "/repos/dnilgis/agsist/actions/workflows/form-digest.yml/dispatches", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + env.GH_DISPATCH_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "agsist-api", "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { dry_run: "false" } }),
+    });
+    return r.status === 204 ? "started" : "HTTP " + r.status;
+  } catch (e) { return "failed"; }
+}
+
 export default {
   // v5.13: one place that turns a missing UNSUB_SECRET into a clear refusal.
   async fetch(req, env) {
@@ -4436,6 +4606,10 @@ export default {
           { status: 503, headers: Object.assign({ "Content-Type": "text/html;charset=utf-8" }, PAGE_HEADERS) });
       return json({ ok: false, error: "temporarily unavailable" }, 503, cors(req));
     }
+  },
+  // The watchdog (above): the Cloudflare schedule in wrangler.api.toml, every 30 minutes.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(wdRun(env).catch(e => console.error("watchdog: " + (e && e.message || "error"))));
   },
 };
 
@@ -6449,6 +6623,13 @@ async function handle(req, env) {
       const days = Number.isFinite(d) ? Math.min(120, Math.max(1, Math.floor(d))) : 14;
       const out = await rpoList(env, days);
       return json(Object.assign({ ok: true, days }, out), 200, Object.assign({ "Cache-Control": "no-store" }, ac));
+    }
+    // The watchdog's last run (counts and problem names only). Bearer only.
+    if (path === "/watchdog" && req.method === "GET") {
+      if (!sig) return json({ ok: false }, 403, ac);
+      let last = null;
+      try { last = JSON.parse(await env.SUBS.get(WD_LAST)); } catch (e) { last = null; }
+      return json({ ok: true, last }, 200, Object.assign({ "Cache-Control": "no-store" }, ac));
     }
     // v5.36: the buyer's "here's your print" email went out for this paid record (scripts/rp_buyer_email.py).
     // Only the time and the session id are kept; never the address it went to.
