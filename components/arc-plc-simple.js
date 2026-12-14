@@ -521,19 +521,26 @@
      this script (the sheet, a Text and an Email with the page address); at the tap, Text and Email take the words on the
      page: the county, each main crop's pick, its expected dollars and the signup line. Copy link copies the address.
      Every tap is counted by channel (arc_plc_share: method print, pdf, text, email or copy; names and counts only). */
+  /* Dec 14, 2026: a page built before the 2026 close carries the 2027 answer too, behind the date gate (loader.js
+     initUntil); only what shows goes in the words, and the year is the shown answer's (data-y) */
+  function shown(sel) {
+    return [].filter.call(d.querySelectorAll(sel), function (p) { return !(p.closest && p.closest('[hidden]')); });
+  }
   function shareWords() {
-    var h = d.querySelector('h1'), out = [(h ? h.textContent : 'ARC or PLC') + ' for 2026'];
-    [].forEach.call(d.querySelectorAll('#ap-answer .ap-pk'), function (p) {
+    var yb = shown('#ap-answer [data-y], #quick-answer [data-y]')[0], ly = d.querySelector('[data-ly]');
+    var y = (yb && yb.getAttribute('data-y')) || (ly && ly.getAttribute('data-ly')) || '2026';
+    var h = d.querySelector('h1'), out = [(h ? h.textContent : 'ARC or PLC') + ' for ' + y];
+    shown('#ap-answer .ap-pk').forEach(function (p) {
       var c = p.querySelector('.ap-pkc'), b = p.querySelector('.ap-pkb'), t = p.querySelector('.ap-tier'), l = p.querySelector('.ap-pk2');
       out.push(c.textContent + ' ' + b.textContent + (t ? ' (' + t.textContent.toLowerCase() + ')' : '') + '. ' + (l ? l.textContent.replace(/\.?$/, '.') : ''));
     });
-    var dl = d.querySelector('#ap-answer .ap-deadline');
+    var dl = shown('#ap-answer .ap-deadline')[0];
     if (dl) out.push(dl.textContent);
     if (out.length === 1) {
       /* the hub: its deadline line and the national answer */
-      out[0] = 'ARC or PLC for 2026, by county';
+      out[0] = 'ARC or PLC for ' + y + ', by county';
       /* Dec 6, 2026: the box is one line per crop; each goes in as its own line, the "pick your county above" line left out */
-      [].forEach.call(d.querySelectorAll('.ap-first, #quick-answer .ap-lead p:not(.ap-lead-go)'), function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
+      shown('.ap-first, #quick-answer .ap-lead p:not(.ap-lead-go):not(.ap-jan)').forEach(function (p) { out.push(p.textContent.replace(/\s+/g, ' ').trim()); });
     }
     return out;
   }
