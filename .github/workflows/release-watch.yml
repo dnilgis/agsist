@@ -1,6 +1,6 @@
 name: Release watch
 
-# USDA releases read at the minute they land, a review list of new farm policy items, and one bill's official status.
+# USDA releases read as they land, a farm policy review list, and one bill's official status.
 
 on:
   workflow_run:
