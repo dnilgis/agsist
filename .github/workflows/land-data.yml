@@ -28,6 +28,10 @@ on:
 permissions:
   contents: write
 
+env:
+  PW_VERSION: '1.56.0'
+  CACHE_GEN: '1'
+
 jobs:
   gate:
     if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 07' || (contains(github.event.workflow_run.display_title, ' land-data.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
@@ -114,12 +118,28 @@ jobs:
           command -v pdftotext >/dev/null || echo "no pdftotext; layouts saved as PDF only"
           S="$(echo "${{ inputs.probe_states }}" | tr -cd 'A-Za-z ')"
           python scripts/fetch_land_sales.py --probe $S
+      - name: Cache the Playwright browser
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.task == 'wi-explore') || (github.event_name == 'workflow_dispatch' && inputs.task == 'comp-live') }}
+        continue-on-error: true
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-py-${{ runner.os }}-${{ env.PW_VERSION }}-g${{ env.CACHE_GEN }}
       - name: Wisconsin RETR screens in a browser (explore only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'wi-explore' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/pw"
-          "$RUNNER_TEMP/pw/bin/pip" install -q playwright==1.56.0
-          "$RUNNER_TEMP/pw/bin/python" -m playwright install --with-deps chromium >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            if "$RUNNER_TEMP/pw/bin/pip" install -q "playwright==$PW_VERSION" && "$RUNNER_TEMP/pw/bin/python" -m playwright install chromium >/dev/null; then ok=1; break; fi
+            echo "::warning::browser install attempt $i of 3 failed"
+            [ "$i" = 3 ] || sleep $((20 * i))
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not install Chromium after 3 attempts"; exit 1; }
+          CH=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)
+          [ -x "$CH" ] || { echo "::error::no Chromium binary under ~/.cache/ms-playwright"; exit 1; }
+          miss=$(ldd "$CH" | grep "not found" || true)
+          [ -z "$miss" ] || { echo "::error::Chromium is missing system libraries (the runner image changed): $miss"; exit 1; }
           "$RUNNER_TEMP/pw/bin/python" scripts/wi_retr_browser.py --explore "$RUNNER_TEMP/wi-explore"
       - name: Keep the explore screens
         if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.task == 'wi-explore' }}
@@ -148,8 +168,17 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.task == 'comp-live' }}
         run: |
           python3 -m venv "$RUNNER_TEMP/pwc"
-          "$RUNNER_TEMP/pwc/bin/pip" install -q playwright==1.56.0
-          "$RUNNER_TEMP/pwc/bin/python" -m playwright install --with-deps chromium >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            if "$RUNNER_TEMP/pwc/bin/pip" install -q "playwright==$PW_VERSION" && "$RUNNER_TEMP/pwc/bin/python" -m playwright install chromium >/dev/null; then ok=1; break; fi
+            echo "::warning::browser install attempt $i of 3 failed"
+            [ "$i" = 3 ] || sleep $((20 * i))
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not install Chromium after 3 attempts"; exit 1; }
+          CH=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)
+          [ -x "$CH" ] || { echo "::error::no Chromium binary under ~/.cache/ms-playwright"; exit 1; }
+          miss=$(ldd "$CH" | grep "not found" || true)
+          [ -z "$miss" ] || { echo "::error::Chromium is missing system libraries (the runner image changed): $miss"; exit 1; }
           "$RUNNER_TEMP/pwc/bin/python" scripts/comp_report_live.py
       - name: Section soil for the keyed farm sales
         if: ${{ github.event_name == 'workflow_dispatch' && startsWith(inputs.task, 'soil') && !startsWith(inputs.task, 'soilr') && inputs.task != 'soil-attrs' }}
@@ -239,13 +268,29 @@ jobs:
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.probe && inputs.task == 'nj' }}
         timeout-minutes: 45
         run: python3 scripts/dev/quiet.py transfers-nj -- python scripts/fetch_land_sales.py NJ || echo "::warning::New Jersey deeds were not written"
+      - name: Cache the Playwright browser
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && steps.wi.outputs.behind == '1') || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all' || inputs.task == 'wi-newest' || inputs.task == 'wi-transfers' || startsWith(inputs.task, 'wi-transfers:')) }}
+        continue-on-error: true
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684  # v4.2.3
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-py-${{ runner.os }}-${{ env.PW_VERSION }}-g${{ env.CACHE_GEN }}
       - name: Wisconsin transfer returns (browser)
         continue-on-error: true
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.probe) && (((github.event_name == 'schedule' || github.event_name == 'workflow_run') && needs.gate.outputs.mode != 'weekly') || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && steps.wi.outputs.behind == '1') || inputs.task == 'transfers' || inputs.task == 'sales' || inputs.task == 'all' || inputs.task == 'wi-newest' || inputs.task == 'wi-transfers' || startsWith(inputs.task, 'wi-transfers:')) }}
         run: |
           python3 -m venv "$RUNNER_TEMP/pw"
-          "$RUNNER_TEMP/pw/bin/pip" install -q playwright==1.56.0
-          "$RUNNER_TEMP/pw/bin/python" -m playwright install --with-deps chromium >/dev/null
+          ok=0
+          for i in 1 2 3; do
+            if "$RUNNER_TEMP/pw/bin/pip" install -q "playwright==$PW_VERSION" && "$RUNNER_TEMP/pw/bin/python" -m playwright install chromium >/dev/null; then ok=1; break; fi
+            echo "::warning::browser install attempt $i of 3 failed"
+            [ "$i" = 3 ] || sleep $((20 * i))
+          done
+          [ "$ok" = 1 ] || { echo "::error::could not install Chromium after 3 attempts"; exit 1; }
+          CH=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)
+          [ -x "$CH" ] || { echo "::error::no Chromium binary under ~/.cache/ms-playwright"; exit 1; }
+          miss=$(ldd "$CH" | grep "not found" || true)
+          [ -z "$miss" ] || { echo "::error::Chromium is missing system libraries (the runner image changed): $miss"; exit 1; }
           T="${{ inputs.task }}"
           M=$(echo "$T" | sed -n 's/^wi-transfers:\([0-9][0-9]*\)$/\1/p')
           if [ "$T" = "wi-transfers" ] || [ -n "$M" ]; then NEW=""; MERGE=""; else NEW="--newest-only"; MERGE="--merge"; fi
