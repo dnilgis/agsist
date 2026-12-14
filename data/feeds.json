@@ -166,20 +166,17 @@
     "farmland-atlas.html"
    ],
    "written_by": [
-    "Atlas points",
     "farmland-atlas"
    ],
    "touched_by": [
-    "Atlas points",
     "farmland-atlas"
    ],
-   "cadence": "2 launches monthly, on days 12 and 15 at about 4am, 5am Central",
+   "cadence": "1 launch monthly, on day 12 at about 4am Central",
    "curated": false,
    "planned": false,
    "external": false,
    "url": null,
    "crons": [
-    "29 10 15 * *",
     "17 9 12 * *"
    ],
    "max_gap_hours": null,
