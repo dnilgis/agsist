@@ -5,6 +5,12 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.84 (2026-12-14): PROJECTED PRICE NOTICE. /notice takes one more topic, projprice:<YYYY>: one email when
+ *   February sets that crop year's crop insurance projected prices, before the Mar 15 sales closing (the one ask
+ *   on the ARC/PLC pages once the 2026 signup closed Dec 18). scripts/send_notice.py mails it on Mar 1 from the
+ *   same reminder job as arcplc:. The year is this one or the next, and the ask is taken only before Mar 5 of
+ *   that year. Same record as every notice: note:<email>.t[topic] = {ts, src}; no ZIP or place. No new binding
+ *   or secret. Every other route and topic answers as before.
  * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
  *   more standing topic, exports: one email after each USDA Weekly Export Sales release (scripts/send_export_sales.py
  *   from export_sales.yml, right after the week is read), from the box on the /markets Export Sales block. Its own
@@ -1906,6 +1912,14 @@ function noticeTopic(v, anyDate) {
     if (anyDate) return t;
     const now = new Date(), cy = now.getUTCFullYear(), y = +ry[1];
     return y === cy || (y === cy - 1 && now.getUTCMonth() === 0) ? t : null;
+  }
+  // v5.84: projprice:<YYYY>, this year or the next, asked before Mar 5 of that year (the email goes out Mar 1)
+  const pp = /^projprice:(\d{4})$/.exec(t);
+  if (pp) {
+    const y = +pp[1], cy = new Date().getUTCFullYear();
+    if (y !== cy && y !== cy + 1) return anyDate && y >= 2027 && y <= cy + 1 ? t : null;
+    if (!anyDate && Date.now() >= Date.UTC(y, 2, 5)) return null;
+    return t;
   }
   let m = /^rent:([a-z]{2})$/.exec(t);
   if (m) return RENT_STATES.has(m[1]) ? t : null;
