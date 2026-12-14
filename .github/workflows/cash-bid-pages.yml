@@ -78,7 +78,8 @@ jobs:
         timeout-minutes: 3
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: bash scripts/fetch_private.sh raw || echo "::warning::since 3 pm line: the snapshots were not read; the pages show none"
+        run: |
+          bash scripts/fetch_private.sh raw || echo "::warning::since 3 pm line: the snapshots were not read; the pages show none"
 
       - name: Build pages from the network feed
         env:
