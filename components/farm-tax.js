@@ -8,10 +8,15 @@
  *   SE tax          net earnings = 92.35% of net farm profit (none under $400); 12.4% on net earnings up to the
  *                   Social Security wage base less W-2 wages; 2.9% on all of it (Schedule SE 2026)
  *   Add'l Medicare  0.9% on wages and SE earnings over the filing status threshold (Form 8959)
- *   AGI             farm profit + wages + other income - half the SE tax
- *   QBI             20% of (farm profit - half the SE tax), capped at 20% of taxable income before it, only
+ *   AGI             farm profit + wages + other income - half the SE tax - adj
+ *   adj             Schedule 1 deductions tied to the farm (self-employed health insurance, your own SEP or
+ *                   401(k) deposit): they lower AGI and qualified business income, never SE tax (Form 8995
+ *                   instructions); the tax moves section uses it
+ *   below           deductions taken after AGI on top of the standard deduction (from 2026, the cash gift to charity
+ *                   a non-itemizer may deduct, P.L. 119-21 section 70424): they lower taxable income only
+ *   QBI             20% of (farm profit - half the SE tax - adj), capped at 20% of taxable income before it, only
  *                   while taxable income before it is at or under the threshold (Form 8995); above, left out
- *   income tax      the 2026 rate schedule on AGI - standard deduction - QBI
+ *   income tax      the 2026 rate schedule on AGI - standard deduction - below - QBI
  * Not in it: credits, itemized deductions, capital gains rates, the net investment income tax, state tax.
  *
  * window.AgFarmTax (browser) / module.exports (node).
@@ -66,13 +71,13 @@
   /* the whole estimate. p = {status, profit, wages, other} */
   function estimate(F, p) {
     var status = STATUSES.indexOf(p.status) >= 0 ? p.status : 'mfj';
-    var profit = n0(p.profit), wages = Math.max(0, n0(p.wages)), other = n0(p.other);
+    var profit = n0(p.profit), wages = Math.max(0, n0(p.wages)), other = n0(p.other), adj = Math.max(0, n0(p.adj)), below = Math.max(0, n0(p.below));
     var se = seTax(F, profit, wages);
     var am = addlMedicare(F, status, wages, se.ne);
-    var agi = c2(profit + wages + other - se.half);
+    var agi = c2(profit + wages + other - se.half - adj);
     var std = F.standard_deduction[status];
-    var tiBefore = Math.max(0, c2(agi - std));
-    var q = F.qbi, qbiBase = Math.max(0, c2(profit - se.half)), qbi = 0, qbiOut = false;
+    var tiBefore = Math.max(0, c2(agi - std - below));
+    var q = F.qbi, qbiBase = Math.max(0, c2(profit - se.half - adj)), qbi = 0, qbiOut = false;
     if (tiBefore <= q.threshold[status]) qbi = c2(Math.min(q.rate * qbiBase, q.rate * tiBefore));
     else if (qbiBase > 0) qbiOut = true;
     var ti = Math.max(0, c2(tiBefore - qbi));
