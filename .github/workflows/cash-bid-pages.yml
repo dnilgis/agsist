@@ -73,6 +73,13 @@ jobs:
       - name: Selftest (gate)
         run: python scripts/build_cash_bid_pages.py --selftest
 
+      - name: Bid snapshots for the since 3 pm line
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: bash scripts/fetch_private.sh raw || echo "::warning::since 3 pm line: the snapshots were not read; the pages show none"
+
       - name: Build pages from the network feed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
