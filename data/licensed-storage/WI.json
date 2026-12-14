@@ -16,15 +16,15 @@
 "in_state":81
 },
 "join":{
-"joined":16,
+"joined":17,
 "of":83,
-"rate":0.1928,
+"rate":0.2048,
 "by_rule":{
-"name+town":16,
+"name+town":17,
 "alias+town":0
 },
-"with_bids_key":15,
-"unjoined":63,
+"with_bids_key":16,
+"unjoined":62,
 "ambiguous":4
 },
 "locations":[
@@ -719,9 +719,11 @@
 "name":"Reddy Feed & Grain LLC",
 "city":"Stitzer",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ew1vm1q1mw",
+"src":[
+"reddyagservice-stitzer"
+],
+"how":"name+town"
 },
 {
 "lic":"310263",
@@ -1250,12 +1252,6 @@
 "city":"Menomonie"
 },
 {
-"i":60,
-"why":"no facility of this operator in this town in our list",
-"lic":"548122",
-"city":"Stitzer"
-},
-{
 "i":61,
 "why":"no facility of this operator in this town in our list",
 "lic":"310263",
@@ -1357,7 +1353,7 @@
 "i":44,
 "why":"2 facilities of this operator in this town",
 "ids":[
-"a00441",
+"eaptfre4ay",
 "ew7m06c83v"
 ],
 "lic":"204116",
