@@ -9,6 +9,13 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-14-daily-print-norepeat",
+   "date": "2026-12-14",
+   "title": "More places in the Daily's Print of the day",
+   "line": "A county now shows as the Daily's Print of the day at most once in 14 days. The next one down takes its turn, with its true rank.",
+   "link": "/daily"
+  },
+  {
    "id": "2026-12-14-ethanol-story",
    "date": "2026-12-14",
    "title": "Weekly ethanol output, as soon as EIA posts it",
@@ -28,6 +35,13 @@
    "title": "Cattle on Feed and Hogs and Pigs, minutes after NASS",
    "line": "On release day the cattle page shows NASS's Cattle on Feed and Hogs and Pigs numbers, against a year ago and the report before.",
    "link": "/cattle-futures-prices"
+  },
+  {
+   "id": "2026-12-14-ne-storage",
+   "date": "2026-12-14",
+   "title": "Licensed storage on more Nebraska town pages",
+   "line": "Eleven more Nebraska elevator locations now show their state licensed storage, and the line keeps up as our elevator list changes.",
+   "link": "/cash-bids/nebraska"
   },
   {
    "id": "2026-12-13-basis-premium-mixup",
