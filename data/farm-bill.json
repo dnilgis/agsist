@@ -31,7 +31,7 @@
   },
   {
    "k": "Lapsed",
-   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. H.R.&nbsp;1520 renews it; it went to the President Dec 11, not signed as of Dec 14."
+   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. H.R.&nbsp;1520, sent to the President Dec 11, would renew it; not signed as of Dec 14."
   },
   {
    "k": "Next step",
@@ -141,7 +141,7 @@
   },
   {
    "stage": "Deadline",
-   "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520 renews it; sent to the President Dec 11",
+   "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520, sent to the President Dec 11, would renew it",
    "mk": "miss",
    "label": "lapsed"
   }
@@ -151,7 +151,7 @@
    "date": "Jan 1, 2027",
    "iso": "2027-01-01",
    "what": "Permanent law, dairy first",
-   "means": "Unless H.R. 1520 becomes law, the 1949 Act starts with milk: USDA would have to support it at parity, which CRS put at 252% of the market price in July 2025."
+   "means": "Unless H.R. 1520 becomes law, the 1949 Act starts with milk: USDA must support it at parity, 252% of the market price (CRS, July 2025)."
   },
   {
    "date": "Jan 3, 2027",
