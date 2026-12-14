@@ -1,7 +1,6 @@
 name: EIA Ethanol
 
-# EIA's weekly ethanol file, read the minute it changes on a release day, and the pre-written story. No schedule
-# line: the clock names this workflow on its Tick 15 run inside a release window until the week is in.
+# EIA weekly ethanol file and its story; the clock names this on Tick 15, no schedule line.
 
 on:
   workflow_run:

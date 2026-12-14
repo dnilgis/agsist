@@ -1,8 +1,6 @@
 name: NASS Livestock
 
-# NASS's 3:00 p.m. ET livestock reports (Cattle on Feed, Quarterly Hogs and Pigs), read the minute ESMIS lists the
-# release, and the pre-written story. No schedule line: the clock names this workflow on its Tick 15 run from
-# 2:25 to 3:45 p.m. ET on a release day until the release is in.
+# NASS livestock releases and their stories; the clock names this on Tick 15, no schedule line.
 
 on:
   workflow_run:
