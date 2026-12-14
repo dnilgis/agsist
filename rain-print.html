@@ -955,8 +955,8 @@
         function sd(s){var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(String(s||''));return m?M[+m[1]-1]+' '+(+m[2]):'';}
         function words(t,pc,fc,cy){var D=/^\d{4}-\d{2}-\d{2}$/;t=String(t||'');pc=String(pc||'');fc=String(fc||'');
           if(!D.test(t)||!D.test(pc)||!D.test(fc)||t>pc.slice(0,4)+'-12-25'||t<pc.slice(0,4)+'-10-01')return '';
-          if(t>pc&&t>fc)return 'For Christmas: past years ordered now ship after Christmas. Too late for the mail? The digital file comes by email in 1 business day, or give a card now and the '+cy+' print in January.';
-          var by=t<=pc&&t<=fc?'framed by '+sd(fc)+', or as a print by '+sd(pc):t<=pc?'as a print by '+sd(pc)+' (framed now ships after Christmas)':'framed by '+sd(fc)+' (a print now ships after Christmas)';
+          if(t>pc&&t>fc)return 'For Christmas: past years ordered now arrive after Christmas. Too late for the mail? The digital file comes by email in 1 business day, or give a card now and the '+cy+' print in January.';
+          var by=t<=pc&&t<=fc?'framed by '+sd(fc)+', or as a print by '+sd(pc):t<=pc?'as a print by '+sd(pc)+' (framed now arrives after Christmas)':'framed by '+sd(fc)+' (a print now arrives after Christmas)';
           return 'For Christmas: last year ('+(cy-1)+'), or any past year, comes by Christmas if you order it '+by+'. This year ('+cy+') is a card to give now, the print in January.';}
         var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
         var t=p.year+'-'+p.month+'-'+p.day,e=document.getElementById('rp-xmas-early'),a=document.getElementById('rp-xmas-alt');
