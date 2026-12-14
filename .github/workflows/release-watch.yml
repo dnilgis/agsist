@@ -1,6 +1,6 @@
 name: Release watch
 
-# USDA releases read at the minute they land, and a review list of new farm policy items.
+# USDA releases read at the minute they land, a review list of new farm policy items, and one bill's official status.
 
 on:
   workflow_run:
@@ -127,3 +127,51 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
           FROM_ADDR: ${{ secrets.FROM_ADDR }}
         run: python3 scripts/policy_radar.py run
+
+  outcome:
+    needs: gate
+    if: needs.gate.outputs.radar == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: bill-outcome
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            farm-bill.html
+            data/farm-bill.json
+            data/answer-blocks.json
+            img/og/farm-bill.jpg
+            fonts/inter-var.woff2
+            fonts/jetbrains-mono-var.woff2
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - name: Test the reader this run is about to use
+        run: python3 scripts/bill_outcome.py --selftest
+      - name: Read the bill's official status
+        id: read
+        run: python3 scripts/bill_outcome.py run --save "$RUNNER_TEMP/bill-status.xml"
+      - name: Share image
+        if: steps.read.outputs.changed == '1'
+        continue-on-error: true
+        run: |
+          pip install --quiet pillow==12.3.0
+          python3 scripts/build_share_images.py --only farm-bill
+      - name: Commit the page
+        if: steps.read.outputs.changed == '1'
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          bash scripts/push_changed.sh --branch main --msg "chore: farm bill status from the official bill record" \
+            --then "python3 scripts/bill_outcome.py apply --status $RUNNER_TEMP/bill-status.xml" \
+            -- farm-bill.html data/farm-bill.json data/answer-blocks.json img/og/farm-bill.jpg
