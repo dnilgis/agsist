@@ -2,11 +2,25 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-13-basis-premium-mixup",
+   "date": "2026-12-13",
+   "title": "Premium beans kept out of plain basis history",
+   "line": "An elevator's basis history now follows its plain bean bid. A Plenish or other premium bid for the same month no longer shows as a fake jump.",
+   "link": "/cash-bids"
+  },
+  {
    "id": "2026-12-13-data-oddities",
    "date": "2026-12-13",
    "title": "Odd readings set aside, and said so",
    "line": "A lone rain reading far above every gauge around it is set aside. Barn prices far from the same class's sales at every barn that week are dropped. Held hog prices say so.",
    "link": "/rain"
+  },
+  {
+   "id": "2026-12-13-findings",
+   "date": "2026-12-13",
+   "title": "Three findings from our own records",
+   "line": "County pages show claim history then and now. Some state rent pages tie rent to claims. Illinois sales show what company buyers paid.",
+   "link": "/land-sales/illinois/"
   },
   {
    "id": "2026-12-13-rain-chart-half-inch",
