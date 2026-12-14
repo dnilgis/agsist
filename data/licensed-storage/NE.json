@@ -24,16 +24,16 @@
 }
 },
 "join":{
-"joined":97,
+"joined":108,
 "of":191,
-"rate":0.5079,
+"rate":0.5654,
 "by_rule":{
-"name+town":61,
+"name+town":72,
 "alias+town":36
 },
-"with_bids_key":97,
-"unjoined":87,
-"ambiguous":7
+"with_bids_key":108,
+"unjoined":77,
+"ambiguous":6
 },
 "locations":[
 {
@@ -166,9 +166,11 @@
 "st":"NE",
 "fips":"31145",
 "bu":5103646,
-"id":null,
-"src":[],
-"how":null
+"id":"exndfa0mc5",
+"src":[
+"agvalley-bartley"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -178,9 +180,11 @@
 "st":"NE",
 "fips":"31049",
 "bu":4417635,
-"id":null,
-"src":[],
-"how":null
+"id":"ekwrs6nvsy",
+"src":[
+"agvalley-bigsprings"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -190,9 +194,11 @@
 "st":"NE",
 "fips":"31065",
 "bu":11817796,
-"id":null,
-"src":[],
-"how":null
+"id":"ew4s9hty4v",
+"src":[
+"agvalley-edison"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -230,9 +236,11 @@
 "st":"NE",
 "fips":"31065",
 "bu":1645343,
-"id":null,
-"src":[],
-"how":null
+"id":"ewxr2q1pyt",
+"src":[
+"agvalley-holbrook"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -242,9 +250,11 @@
 "st":"KS",
 "fips":"20039",
 "bu":1501327,
-"id":null,
-"src":[],
-"how":null
+"id":"er3f50141x",
+"src":[
+"agvalley-jennings"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -282,9 +292,11 @@
 "st":"KS",
 "fips":"20137",
 "bu":3893441,
-"id":null,
-"src":[],
-"how":null
+"id":"ebqg33k1r7",
+"src":[
+"agvalley-norton"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -294,9 +306,11 @@
 "st":"NE",
 "fips":"31083",
 "bu":4907324,
-"id":null,
-"src":[],
-"how":null
+"id":"eptnnf9m9f",
+"src":[
+"agvalley-orleans"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -330,9 +344,11 @@
 "st":"NE",
 "fips":"31065",
 "bu":2190853,
-"id":null,
-"src":[],
-"how":null
+"id":"es0vyhzms8",
+"src":[
+"agvalley-wilsonville"
+],
+"how":"name+town"
 },
 {
 "lic":"91",
@@ -382,9 +398,11 @@
 "st":"NE",
 "fips":"31125",
 "bu":2286759,
-"id":null,
-"src":[],
-"how":null
+"id":"ef6x80aqtd",
+"src":[
+"frontiercooperative-belgrade"
+],
+"how":"name+town"
 },
 {
 "lic":"153",
@@ -674,7 +692,7 @@
 "bu":55422,
 "id":"e6gq7tm8k9",
 "src":[
-"known:Frontier Cooperative|Martell|Martell|NE"
+"frontiercooperative-martell"
 ],
 "how":"name+town"
 },
@@ -876,9 +894,11 @@
 "st":"NE",
 "fips":"31141",
 "bu":1182630,
-"id":null,
-"src":[],
-"how":null
+"id":"eqmhjrz4gm",
+"src":[
+"frontiercooperative-tarnov"
+],
+"how":"name+town"
 },
 {
 "lic":"153",
@@ -2322,9 +2342,11 @@
 "st":"NE",
 "fips":"31135",
 "bu":3681396,
-"id":null,
-"src":[],
-"how":null
+"id":"eptvcq27vx",
+"src":[
+"scoularview-madrid"
+],
+"how":"name+town"
 },
 {
 "lic":"2129",
@@ -2579,48 +2601,6 @@
 "city":"Arapahoe"
 },
 {
-"i":10,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Bartley"
-},
-{
-"i":11,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Big Springs"
-},
-{
-"i":12,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Edison"
-},
-{
-"i":15,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Holbrook"
-},
-{
-"i":16,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Jennings"
-},
-{
-"i":19,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Norton"
-},
-{
-"i":20,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Orleans"
-},
-{
 "i":21,
 "why":"no facility of this operator in this town in our list",
 "lic":"22",
@@ -2633,22 +2613,10 @@
 "city":"Stapleton"
 },
 {
-"i":23,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Wilsonville"
-},
-{
 "i":24,
 "why":"no facility of this operator in this town in our list",
 "lic":"91",
 "city":"Johnson"
-},
-{
-"i":27,
-"why":"no facility of this operator in this town in our list",
-"lic":"153",
-"city":"Belgrade"
 },
 {
 "i":45,
@@ -2673,12 +2641,6 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"153",
 "city":"Syracuse SE"
-},
-{
-"i":63,
-"why":"no facility of this operator in this town in our list",
-"lic":"153",
-"city":"Tarnov"
 },
 {
 "i":71,
@@ -3060,9 +3022,8 @@
 },
 {
 "i":74,
-"why":"3 facilities of this operator in this town",
+"why":"2 facilities of this operator in this town",
 "ids":[
-"a00342",
 "esvtgcjxv8",
 "etbzjsj9wx"
 ],
@@ -3093,21 +3054,11 @@
 "i":128,
 "why":"2 facilities of this operator in this town",
 "ids":[
-"a00370",
-"eakd3f0f6z"
+"eakd3f0f6z",
+"eft4nkw8qj"
 ],
 "lic":"471",
 "city":"Friend"
-},
-{
-"i":174,
-"why":"2 facilities of this operator in this town",
-"ids":[
-"a00378",
-"eptvcq27vx"
-],
-"lic":"2129",
-"city":"Madrid"
 },
 {
 "i":186,

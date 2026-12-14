@@ -168,6 +168,8 @@ jobs:
             || echo "::warning::North Dakota storage not joined again this run; the last join stays"
           python3 scripts/dev/quiet.py wi-storage-rejoin -- python scripts/fetch_wi_storage.py --rejoin \
             || echo "::warning::Wisconsin storage not joined again this run; the last join stays"
+          python3 scripts/dev/quiet.py ne-storage-rejoin -- python scripts/fetch_ne_capacity.py --rejoin \
+            || echo "::warning::Nebraska storage not joined again this run; the last join stays"
 
       - name: Elevator contacts for the homepage card
         continue-on-error: true
@@ -215,7 +217,7 @@ jobs:
           [ -f data/bids-stats.json ] && git add data/bids-stats.json || true
           [ -d data/bids-prev ] && git add -A data/bids-prev || true
           [ -d data/elevator-contacts ] && git add -A data/elevator-contacts || true
-          git add data/licensed-storage/ND.json data/licensed-storage/WI.json 2>/dev/null || true
+          git add data/licensed-storage/ND.json data/licensed-storage/WI.json data/licensed-storage/NE.json 2>/dev/null || true
           git diff --staged --quiet && echo "No changes" && exit 0
           git commit -m "Update grain bids + basis map + basis history $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           pushed=0
