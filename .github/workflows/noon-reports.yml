@@ -1,7 +1,6 @@
 name: Noon Reports
 
-# USDA's noon ET crop reports (WASDE, Crop Production annual, Grain Stocks) and their stories; the clock names this
-# on Tick 15, no schedule line.
+# USDA noon crop reports and their stories; the clock names this on Tick 15, no schedule line.
 
 on:
   workflow_run:
