@@ -88,10 +88,16 @@
       var l = pl.lines[0]; s = stretch(l.pts);
       return { head: c[1] + ' basis at ' + l.name + ', week by week', take: since(s[0], s[1], fw) + '.' };
     }
-    var ends = pl.lines.map(function (x) { return x.pts[x.pts.length - 1]; }), lo = Math.min.apply(null, ends.map(function (p) { return p.v; })), hi = Math.max.apply(null, ends.map(function (p) { return p.v; }));
-    var last = ends.reduce(function (a, p) { return p.d > a ? p.d : a; }, '');
+    /* a range only when every line ends on the same day, delivery month and contract; else each line's own value */
+    var ends = pl.lines.map(function (x) { return x.pts[x.pts.length - 1]; }), e0 = ends[0];
+    var same = ends.every(function (p) { return p.d === e0.d && p.key === e0.key; });
+    if (same) {
+      var vs = ends.map(function (p) { return p.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+      return { head: c[1] + ' basis in ' + (town || 'town') + ', week by week',
+        take: pl.lines.length + ' elevators on ' + dayText(e0.d) + ', ' + (lo === hi ? 'all at ' + basisText(lo) : 'from ' + basisText(lo) + ' to ' + basisText(hi)) + ', all ' + refText(e0.key, fw) + '.' };
+    }
     return { head: c[1] + ' basis in ' + (town || 'town') + ', week by week',
-      take: pl.lines.length + ' elevators, latest week ' + (lo === hi ? 'all at ' + basisText(lo) : 'from ' + basisText(lo) + ' to ' + basisText(hi)) + ', each for its nearest delivery month (through ' + dayText(last) + ').' };
+      take: 'Latest for each elevator: ' + pl.lines.map(function (l, i) { var p = ends[i]; return l.name + ' ' + basisText(p.v) + ' on ' + dayText(p.d) + ' (' + refText(p.key, fw) + ')'; }).join('; ') + '.' };
   }
   function table(name, pts, cw, med) {
     var rows = pts.slice().reverse().map(function (p) {
@@ -105,7 +111,7 @@
       : pl.lines.map(function (l) { return table(l.name, l.pts, c[3], false); }).join('');
     return '<div class="cbw-crop" data-crop="' + i + '"><h3 class="cbw-h">' + esc(st.head) + '</h3><p class="cbw-l">' + esc(st.take) + '</p>' +
       '<div class="cbw-kit"></div><details class="cbw-more"><summary>Every week in a table</summary>' + tabs + '</details>' +
-      (pl.notes.length ? '<p class="cbt-sub">' + pl.notes.map(esc).join(' ') + '</p>' : '') + '</div>';
+      (pl.notes.length || pl.lines.length > LINES_MAX ? '<p class="cbt-sub">' + pl.lines.slice(LINES_MAX).map(function (l) { return esc(l.name) + ': not drawn, the chart shows ' + LINES_MAX + ' lines; see the table.'; }).concat(pl.notes.map(esc)).join(' ') + '</p>' : '') + '</div>';
   }
   function config(pl, c) {
     var series = pl.median ? [{ key: 'm', name: pl.sn + ' median', points: kitPoints(pl.median), color: 'var(--cbw1)', card: PAL[0] }]
@@ -191,7 +197,7 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { stretch: stretch, plan: plan, body: body, story: story, kitPoints: kitPoints, basisText: basisText, refText: refText, config: config, MIN_WEEKS: MIN_WEEKS };
+    module.exports = { LINES_MAX: LINES_MAX, stretch: stretch, plan: plan, body: body, story: story, kitPoints: kitPoints, basisText: basisText, refText: refText, config: config, MIN_WEEKS: MIN_WEEKS };
   } else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
