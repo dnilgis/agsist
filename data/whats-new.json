@@ -9,11 +9,25 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-14-ethanol-story",
+   "date": "2026-12-14",
+   "title": "Weekly ethanol output, as soon as EIA posts it",
+   "line": "Each Wednesday the markets page shows EIA's ethanol output for the week, against the week before and a year ago.",
+   "link": "/markets"
+  },
+  {
    "id": "2026-12-14-farm-bill-1214",
    "date": "2026-12-14",
    "title": "Farm bill status for Dec 14",
    "line": "The House passed the new farm bill, H.R. 11270, and Congress sent the President a stopgap that would renew the 2018 farm bill.",
    "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-14-livestock-story",
+   "date": "2026-12-14",
+   "title": "Cattle on Feed and Hogs and Pigs, minutes after NASS",
+   "line": "On release day the cattle page shows NASS's Cattle on Feed and Hogs and Pigs numbers, against a year ago and the report before.",
+   "link": "/cattle-futures-prices"
   },
   {
    "id": "2026-12-13-basis-premium-mixup",
