@@ -169,7 +169,7 @@
           <legend>Year-end moves you are weighing</legend>
           <label>Prepaid inputs, $<input id="ft-prepay" type="number" inputmode="numeric" step="1000" min="0" value="0"></label>
           <label>Other farm expenses this year, $<input id="ft-exp" type="number" inputmode="numeric" step="1000" min="0" placeholder="for the 50% check"></label>
-          <label>Equipment placed in service by Dec 31, $<input id="ft-equip" type="number" inputmode="numeric" step="1000" min="0" value="0"></label>
+          <label><span data-until="2026-12-31" data-after="Equipment placed in service in 2026">Equipment placed in service by Dec 31</span>, $<input id="ft-equip" type="number" inputmode="numeric" step="1000" min="0" value="0"></label>
           <label>What it is<select id="ft-kind"><option value="5">New farm machine (5-year)</option><option value="7">Used machine or grain bin (7-year)</option><option value="15">Drainage tile (15-year)</option></select></label>
         </fieldset>
         <fieldset class="ft-in">
@@ -198,7 +198,7 @@
       <details class="box" id="ft-mathbox"><summary>Show the math</summary><div id="ft-math" class="eq">Enter your numbers above.</div></details>
 
       <h2 id="sell">Sell now or in January</h2>
-      <p>On the cash method, grain income counts in the year you are paid. Each 1,000 bushels sold before Dec 31 adds the price times 1,000 to 2026 farm profit. That adds income tax at your top rate and self-employment tax.</p>
+      <p>On the cash method, grain income counts in the year you are paid. <span data-until="2026-12-31" data-after="Each 1,000 bushels sold and paid for in 2026 added the price times 1,000 to 2026 farm profit. That added income tax at your top rate and self-employment tax.">Each 1,000 bushels sold before Dec 31 adds the price times 1,000 to 2026 farm profit. That adds income tax at your top rate and self-employment tax.</span></p>
       <p>Self-employment tax is 15.3% of 92.35% of farm profit, up to the Social Security wage base of $184,500 for 2026. Above that, only the 2.9% Medicare part applies. Half of it comes off your income.</p>
       <p>The number that matters most is how far you are from the next bracket. Bushels sold inside your current bracket cost the same rate as the rest. Bushels that cross into the next one cost more.</p>
       <h3 id="deferred">Deferred payment contracts and CCC loans</h3>
@@ -365,7 +365,7 @@
           <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-gift">Gifting grain</a>. </span>Source: Pub. 225 (2026), chapters 3 and 4; University of Illinois farmdoc, 2014.</p>
         </div>
         <div class="ck-i" id="ck-retire" data-for="all">
-          <p class="ck-t"><b>Retirement contributions.</b> For 2026, 401(k) deferrals go up to $24,500, and a defined contribution plan up to $72,000 in total. A SEP can be set up and funded by the return due date, extensions included. A qualified plan such as a 401(k) is set up by Dec 31, with exceptions in Pub. 560.</p>
+          <p class="ck-t"><b>Retirement contributions.</b> For 2026, 401(k) deferrals go up to $24,500, and a defined contribution plan up to $72,000 in total. A SEP can be set up and funded by the return due date, extensions included. <span data-until="2026-12-31" data-after="A qualified plan such as a 401(k) had to be set up within 2026 to take 2026 deferrals, with exceptions in Pub. 560.">A qualified plan such as a 401(k) is set up by Dec 31, with exceptions in Pub. 560.</span></p>
           <p class="ck-q"><b>Ask your accountant:</b> Which plan fits my 2026 farm profit, and what is my limit?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-retire" value="yes"> Yes</label><label><input type="radio" name="ck-retire" value="no"> No</label><label><input type="radio" name="ck-retire" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-retire"></textarea></label>
@@ -452,7 +452,7 @@
           <p class="ck-s"><span class="ck-on">On this page: <a href="#ex-tractor">Tractor examples</a>. </span>Source: Pub. 225 (2026), chapter 7, Table 7-1.</p>
         </div>
         <div class="ck-i" id="ck-bin" data-for="bin">
-          <p class="ck-t"><b>Grain bins.</b> A grain bin is 7-year property and Section 179 property, once it is in service by Dec 31. Bonus applies if it was acquired after Jan 19, 2025.</p>
+          <p class="ck-t"><b>Grain bins.</b> A grain bin is 7-year property and Section 179 property<span data-until="2026-12-31" data-after=", once it was in service in 2026.">, once it is in service by Dec 31.</span> Bonus applies if it was acquired after Jan 19, 2025.</p>
           <p class="ck-q"><b>Ask your accountant:</b> How should the pad and foundation be treated?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-bin" value="yes"> Yes</label><label><input type="radio" name="ck-bin" value="no"> No</label><label><input type="radio" name="ck-bin" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-bin"></textarea></label>
