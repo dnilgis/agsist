@@ -9,6 +9,13 @@
    "link": "/arc-plc"
   },
   {
+   "id": "2026-12-14-cal-holidays",
+   "date": "2026-12-14",
+   "title": "USDA calendar runs through 2027",
+   "line": "The USDA calendar now lists Export Sales through 2027 and moves it to Friday after a Monday holiday, as USDA does.",
+   "link": "/usda-calendar"
+  },
+  {
    "id": "2026-12-14-daily-print-norepeat",
    "date": "2026-12-14",
    "title": "More places in the Daily's Print of the day",
@@ -42,6 +49,13 @@
    "title": "Licensed storage on more Nebraska town pages",
    "line": "Eleven more Nebraska elevator locations now show their state licensed storage, and the line keeps up as our elevator list changes.",
    "link": "/cash-bids/nebraska"
+  },
+  {
+   "id": "2026-12-14-noon-reports-story",
+   "date": "2026-12-14",
+   "title": "WASDE, Crop Production and Grain Stocks, minutes after USDA",
+   "line": "On report day the USDA calendar shows the WASDE, the January crop summary and Grain Stocks, against USDA's last figures and the trade.",
+   "link": "/usda-calendar"
   },
   {
    "id": "2026-12-13-basis-premium-mixup",

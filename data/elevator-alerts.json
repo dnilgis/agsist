@@ -1,14 +1,18 @@
 {
- "day": "2026-12-11",
+ "day": "2026-12-14",
  "lines": [],
  "note": "State-level lines from the bids posted by the elevators AGSIST reads: many elevators in one state moving basis the same way, or bids gone or far off their neighbours on two readings. No elevator is named. Site only.",
  "recent": [
   {
    "day": "2026-12-11",
    "lines": []
+  },
+  {
+   "day": "2026-12-14",
+   "lines": []
   }
  ],
  "skip": [],
- "updated": "2026-12-14T04:18:07Z",
+ "updated": "2026-12-14T22:04:03Z",
  "v": 1
 }
