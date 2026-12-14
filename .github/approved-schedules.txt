@@ -85,6 +85,8 @@ fertilizer-coops.yml	41 13 * * 1-5
 fetch-fsa-arcplc.yml	37 13 * * 1
 fetch_bids.yml	7 * * * *
 fetch_outlooks.yml	43 */2 * * *
+flash-sales.yml	41 11 * * 1-5
+flash-sales.yml	41 12 * * 1-5
 forecast-registry.yml	0 16 * * 6
 form-digest.yml	41 * * * *
 freshness.yml	35 13 * * 1-5
