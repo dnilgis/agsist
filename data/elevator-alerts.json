@@ -1,7 +1,7 @@
 {
  "day": null,
  "lines": [],
- "note": "State-level lines from the elevator network (scripts/elevator_alert.py): many elevators in one state moving basis the same way, or bids gone or far off their neighbours on two readings. No elevator is named. Site only.",
+ "note": "State-level lines from the bids posted by the elevators AGSIST reads: many elevators in one state moving basis the same way, or bids gone or far off their neighbours on two readings. No elevator is named. Site only.",
  "recent": [],
  "skip": [],
  "updated": null,
