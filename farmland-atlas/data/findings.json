@@ -1,0 +1,20 @@
+{
+ "atlas_generated": "2026-12-12T11:26:16Z",
+ "found": "Dec 13, 2026",
+ "gate_insured_years": 15,
+ "national": {
+  "best_b": 0.712079578062843,
+  "best_bx": 0.6121274895381489,
+  "fifth": 460,
+  "n": 2300,
+  "states": 37,
+  "states_worse": 28,
+  "worst_b": 0.9690069929194478,
+  "worst_bx": 0.966228410602947,
+  "x": 1.3608127838121067,
+  "x_ex": 1.5784757703529502,
+  "years": 19,
+  "years_worse": 14
+ },
+ "through_crop_year": 2025
+}
