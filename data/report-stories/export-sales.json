@@ -64,7 +64,7 @@
   }
  },
  "kind": "export-sales",
- "note": "Pre-written report stories (scripts/report_story.py): the newest story per report, the release ids published (never twice) and the weekly history the season and marketing-year lines are counted on.",
+ "note": "Pre-written report stories, written as each USDA report comes out: the newest story per report, the release ids published (never twice) and the weekly history the season and marketing-year lines are counted on.",
  "seeded": "2026-12-13: weekly net sales of the 2026/27 marketing year, weeks ending Sep 3 to Dec 3, as each week was first committed to data/export-sales.json",
  "v": 1
 }
