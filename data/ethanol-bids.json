@@ -1,6 +1,6 @@
 {
  "schema": "agsist-ethanol-bids/1",
- "generated": "2026-12-14T15:25:31Z",
+ "generated": "2026-12-14T21:58:39Z",
  "source": "USDA AMS",
  "credit": "USDA AMS, National Daily Ethanol Report and National Weekly Grain Co-Products Report",
  "corn": {
@@ -186,41 +186,41 @@
  "coproducts": {
   "report": "National Weekly Grain Co-Products Report",
   "slug": "3618",
-  "week_of": "2026-11-30",
-  "week_end": "2026-12-04",
-  "published": "2026-12-07 09:22:12",
-  "year_ago_week_of": "2025-12-01",
+  "week_of": "2026-12-07",
+  "week_end": "2026-12-11",
+  "published": "2026-12-14 10:11:09",
+  "year_ago_week_of": "2025-12-08",
   "rows": [
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Illinois",
     "unit": "$/ton",
-    "price": 214.0,
-    "year_ago": 179.0
+    "price": 208.5,
+    "year_ago": 170.0
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Indiana",
     "unit": "$/ton",
-    "price": 178.5,
-    "year_ago": 152.63
+    "price": 179.88,
+    "year_ago": 152.88
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Iowa",
     "unit": "$/ton",
-    "price": 160.15,
-    "year_ago": 141.74
+    "price": 161.54,
+    "year_ago": 142.81
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Kansas",
     "unit": "$/ton",
-    "price": 230.0,
+    "price": 240.0,
     "year_ago": 175.0
    },
    {
@@ -228,15 +228,15 @@
     "name": "Dried distillers grains (10% moisture)",
     "area": "Michigan",
     "unit": "$/ton",
-    "price": 177.63,
-    "year_ago": 150.0
+    "price": 179.25,
+    "year_ago": 150.5
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Minnesota",
     "unit": "$/ton",
-    "price": 165.0,
+    "price": 167.0,
     "year_ago": 153.75
    },
    {
@@ -244,24 +244,24 @@
     "name": "Dried distillers grains (10% moisture)",
     "area": "Missouri",
     "unit": "$/ton",
-    "price": 207.5,
-    "year_ago": 179.5
+    "price": 210.0,
+    "year_ago": 182.5
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Nebraska",
     "unit": "$/ton",
-    "price": 186.67,
-    "year_ago": 162.71
+    "price": 190.33,
+    "year_ago": 167.71
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Ohio",
     "unit": "$/ton",
-    "price": 183.25,
-    "year_ago": 157.63
+    "price": 183.88,
+    "year_ago": 158.13
    },
    {
     "product": "ddgs",
@@ -269,7 +269,7 @@
     "area": "South Dakota",
     "unit": "$/ton",
     "price": 178.33,
-    "year_ago": 147.67
+    "year_ago": 152.5
    },
    {
     "product": "ddgs",
@@ -277,15 +277,15 @@
     "area": "Wisconsin",
     "unit": "$/ton",
     "price": 168.5,
-    "year_ago": 137.5
+    "year_ago": 141.0
    },
    {
     "product": "wdg",
     "name": "Wet distillers grains (65-70%)",
     "area": "Iowa",
     "unit": "$/ton",
-    "price": 70.0,
-    "year_ago": 51.5
+    "price": 55.0,
+    "year_ago": 55.0
    },
    {
     "product": "wdg",
@@ -293,7 +293,7 @@
     "area": "Kansas",
     "unit": "$/ton",
     "price": 68.33,
-    "year_ago": 64.67
+    "year_ago": 63.0
    },
    {
     "product": "wdg",
@@ -309,15 +309,15 @@
     "area": "Missouri",
     "unit": "$/ton",
     "price": 60.0,
-    "year_ago": 57.0
+    "year_ago": 60.0
    },
    {
     "product": "wdg",
     "name": "Wet distillers grains (65-70%)",
     "area": "Nebraska",
     "unit": "$/ton",
-    "price": 58.5,
-    "year_ago": 57.5
+    "price": 59.67,
+    "year_ago": 58.33
    },
    {
     "product": "wdg",
@@ -332,23 +332,23 @@
     "name": "Distillers corn oil",
     "area": "Eastern Cornbelt",
     "unit": "cents/lb",
-    "price": 64.1,
-    "year_ago": 54.92
+    "price": 62.94,
+    "year_ago": 54.02
    },
    {
     "product": "corn_oil",
     "name": "Distillers corn oil",
     "area": "Iowa",
     "unit": "cents/lb",
-    "price": 63.1,
-    "year_ago": 53.44
+    "price": 62.0,
+    "year_ago": 53.0
    },
    {
     "product": "corn_oil",
     "name": "Distillers corn oil",
     "area": "Kansas",
     "unit": "cents/lb",
-    "price": 61.0,
+    "price": 60.0,
     "year_ago": 50.0
    },
    {
@@ -356,24 +356,32 @@
     "name": "Distillers corn oil",
     "area": "Minnesota",
     "unit": "cents/lb",
-    "price": 64.0,
-    "year_ago": 54.63
+    "price": 63.0,
+    "year_ago": 53.75
+   },
+   {
+    "product": "corn_oil",
+    "name": "Distillers corn oil",
+    "area": "Missouri",
+    "unit": "cents/lb",
+    "price": 63.5,
+    "year_ago": 54.5
    },
    {
     "product": "corn_oil",
     "name": "Distillers corn oil",
     "area": "Nebraska",
     "unit": "cents/lb",
-    "price": 64.0,
-    "year_ago": 55.25
+    "price": 62.0,
+    "year_ago": 54.57
    },
    {
     "product": "corn_oil",
     "name": "Distillers corn oil",
     "area": "South Dakota",
     "unit": "cents/lb",
-    "price": 65.0,
-    "year_ago": 54.66
+    "price": 63.75,
+    "year_ago": 53.6
    },
    {
     "product": "corn_oil",
@@ -381,7 +389,7 @@
     "area": "Wisconsin",
     "unit": "cents/lb",
     "price": 63.0,
-    "year_ago": 53.0
+    "year_ago": 52.0
    }
   ]
  },
