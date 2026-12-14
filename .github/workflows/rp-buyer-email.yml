@@ -137,19 +137,29 @@ jobs:
               quiet = False
               repo = os.environ.get("GITHUB_REPOSITORY", "")
               step = os.environ.get("FAILED_STEP") or "unknown"
+              hour_of = lambda r: int((r.get("run_started_at") or r.get("created_at") or "")[11:13])
               try:
-                  runs = [r for r in api("/repos/%s/actions/workflows/rp-buyer-email.yml/runs?status=completed&per_page=30" % repo)
-                          .get("workflow_runs", []) if str(r.get("id")) != os.environ.get("GITHUB_RUN_ID")]
-                  prev = runs[0] if runs else {}
-                  if prev.get("event") == "schedule" and prev.get("conclusion") == "failure":
-                      streak = []
-                      for r in runs:
+                  runs, streak, ended, page = [], [], False, 0
+                  while not ended and page < 10:
+                      page += 1
+                      got = api("/repos/%s/actions/workflows/rp-buyer-email.yml/runs?status=completed&per_page=100&page=%d" % (repo, page)).get("workflow_runs", [])
+                      for r in got:
+                          if str(r.get("id")) == os.environ.get("GITHUB_RUN_ID"):
+                              continue
+                          runs.append(r)
                           if r.get("event") != "schedule" or r.get("conclusion") != "failure":
+                              ended = True
                               break
                           streak.append(r)
-                      since = streak[-1].get("run_started_at") or streak[-1].get("created_at") or ""
+                      if len(got) < 100:
+                          ended = True
+                  prev = runs[0] if runs else {}
+                  if streak:
+                      since = (streak[-1].get("run_started_at") or streak[-1].get("created_at") or "").replace("T", " ").replace("Z", " UTC")
                       if since:
-                          extra.append("Still failing since %s (the first failed scheduled run in a row)." % since.replace("T", " ").replace("Z", " UTC"))
+                          extra.append(("Still failing since %s (the first failed scheduled run in a row)." if ended else
+                                        "Still failing at least since %s (the oldest run looked at; the row goes back further).") % since)
+                  if streak and streak[0] is prev:
                       steps = [st for jb in api("/repos/%s/actions/runs/%s/jobs" % (repo, prev["id"])).get("jobs", [])
                                for st in jb.get("steps", [])]
                       prev_told = any(st.get("name") == TOLD_STEP and st.get("conclusion") == "success" for st in steps)
@@ -164,11 +174,14 @@ jobs:
                   quiet = False
               if quiet:
                   try:
-                      started = api("/repos/%s/actions/runs/%s" % (repo, os.environ.get("GITHUB_RUN_ID", ""))).get("run_started_at") or ""
-                      hour = int(started[11:13])
+                      hour = hour_of(api("/repos/%s/actions/runs/%s" % (repo, os.environ.get("GITHUB_RUN_ID", ""))))
                   except Exception:
-                      hour = datetime.now(timezone.utc).hour
-                  if hour == 13:
+                      hour = int(os.environ.get("NOW_HOUR_UTC") or datetime.now(timezone.utc).hour)
+                  try:
+                      prev_hour = hour_of(prev)
+                  except Exception:
+                      prev_hour = None
+                  if hour == 13 and prev_hour != 13:
                       quiet = False
                       extra.insert(0, "The morning email for a buyer email outage that is still going on: one a day while it lasts.")
               if quiet:
