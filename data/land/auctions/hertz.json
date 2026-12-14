@@ -1,0 +1,432 @@
+{
+ "checked": "2026-12-14",
+ "credit": "Results reported by Hertz Farm Management",
+ "credit_url": "https://www.hertz.ag/real-estate/results",
+ "last_run": {
+  "captured": "2026-12-14",
+  "kept": 17,
+  "no_result": 6,
+  "pages": 1,
+  "parcels_partly_reported": 1,
+  "records_seen": 25,
+  "withheld_multi_county": 2
+ },
+ "records": [
+  {
+   "auction_id": "2026-09-15-bw167441",
+   "county": "Howard",
+   "county_fips": "19089",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-15",
+   "headline_acres": 154,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 15300,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 16600,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167441"
+  },
+  {
+   "auction_id": "2026-09-16-bw167939",
+   "county": "Livingston",
+   "county_fips": "17105",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-16",
+   "headline_acres": 238.34,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IL",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 11400,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 10000,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167939"
+  },
+  {
+   "auction_id": "2026-09-17-bw167534",
+   "county": "Marshall",
+   "county_fips": "19127",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-17",
+   "headline_acres": 190.81,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": null,
+     "sold": 305000,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 6827,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167534"
+  },
+  {
+   "auction_id": "2026-09-18-bw167699",
+   "county": "Ringgold",
+   "county_fips": "19159",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-18",
+   "headline_acres": 104.95,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 5622,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167699"
+  },
+  {
+   "auction_id": "2026-09-22-bw167697",
+   "county": "Mercer",
+   "county_fips": "17131",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-22",
+   "headline_acres": 232.5,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IL",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 11700,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 6100,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167697"
+  },
+  {
+   "auction_id": "2026-09-23-bw167617",
+   "county": "Edgar",
+   "county_fips": "17045",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-23",
+   "headline_acres": 390.72,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IL",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 16500,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 16600,
+     "sold": null,
+     "tracts": "2"
+    },
+    {
+     "per_acre": 16500,
+     "sold": null,
+     "tracts": "3"
+    },
+    {
+     "per_acre": 16600,
+     "sold": null,
+     "tracts": "4"
+    },
+    {
+     "per_acre": null,
+     "sold": 60000,
+     "tracts": "5"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167617"
+  },
+  {
+   "auction_id": "2026-09-24-bw167601",
+   "county": "DeWitt",
+   "county_fips": "17039",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-24",
+   "headline_acres": 138.67,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IL",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 15000,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw167601"
+  },
+  {
+   "auction_id": "2026-09-24-bw168402",
+   "county": "Allamakee",
+   "county_fips": "19005",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-24",
+   "headline_acres": 38.37,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 11248,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw168402"
+  },
+  {
+   "auction_id": "2026-09-25-bw168323",
+   "county": "Grundy",
+   "county_fips": "19075",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-09-25",
+   "headline_acres": 115.75,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 14000,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw168323"
+  },
+  {
+   "auction_id": "2026-10-28-bw169863",
+   "county": "Buchanan",
+   "county_fips": "19019",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-10-28",
+   "headline_acres": 160,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 12600,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw169863"
+  },
+  {
+   "auction_id": "2026-11-04-bw171057",
+   "county": "Lac qui Parle",
+   "county_fips": "27073",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-11-04",
+   "headline_acres": 80,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "MN",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 10200,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw171057"
+  },
+  {
+   "auction_id": "2026-11-06-bw171020",
+   "county": "Henry",
+   "county_fips": "17073",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-11-06",
+   "headline_acres": 129.79,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IL",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 11200,
+     "sold": null,
+     "tracts": "1"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw171020"
+  },
+  {
+   "auction_id": "2026-11-10-bw170755",
+   "county": "Floyd",
+   "county_fips": "19067",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-11-10",
+   "headline_acres": 114.41,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 10700,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 11000,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw170755"
+  },
+  {
+   "auction_id": "2026-11-12-bw170757",
+   "county": "Boone",
+   "county_fips": "19015",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-11-12",
+   "headline_acres": 249.49,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 15400,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 15400,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw170757"
+  },
+  {
+   "auction_id": "2026-11-20-bw170963",
+   "county": "Sac",
+   "county_fips": "19161",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-11-20",
+   "headline_acres": 80,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 13800,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 13800,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw170963"
+  },
+  {
+   "auction_id": "2026-12-03-bw172520",
+   "county": "Worth",
+   "county_fips": "19195",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-12-03",
+   "headline_acres": 190.83,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 16100,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 16100,
+     "sold": null,
+     "tracts": "2"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw172520"
+  },
+  {
+   "auction_id": "2026-12-10-bw173156",
+   "county": "Chickasaw",
+   "county_fips": "19037",
+   "credit": "Results reported by Hertz Farm Management",
+   "date": "2026-12-10",
+   "headline_acres": 525.23,
+   "kind": "auction",
+   "source": "hertz",
+   "state": "IA",
+   "total_sold": null,
+   "tracts": [
+    {
+     "per_acre": 19200,
+     "sold": null,
+     "tracts": "1"
+    },
+    {
+     "per_acre": 16600,
+     "sold": null,
+     "tracts": "2"
+    },
+    {
+     "per_acre": 17900,
+     "sold": null,
+     "tracts": "3"
+    },
+    {
+     "per_acre": 17400,
+     "sold": null,
+     "tracts": "4"
+    }
+   ],
+   "url": "https://www.hertz.ag/real-estate/auction/bw173156"
+  }
+ ],
+ "source": "hertz"
+}
