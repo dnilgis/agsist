@@ -160,6 +160,15 @@ jobs:
           python3 scripts/dev/quiet.py river-key -- python scripts/river_key.py --river-dir "$r" \
             || echo "::warning::river key not rebuilt this run; the last one stays"
 
+      - name: Licensed storage joined to the new ids
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python3 scripts/dev/quiet.py nd-storage-rejoin -- python scripts/fetch_nd_storage.py --rejoin \
+            || echo "::warning::North Dakota storage not joined again this run; the last join stays"
+          python3 scripts/dev/quiet.py wi-storage-rejoin -- python scripts/fetch_wi_storage.py --rejoin \
+            || echo "::warning::Wisconsin storage not joined again this run; the last join stays"
+
       - name: Elevator contacts for the homepage card
         continue-on-error: true
         run: python3 scripts/dev/quiet.py elevator-contacts -- python scripts/build_elevator_contacts.py
@@ -206,6 +215,7 @@ jobs:
           [ -f data/bids-stats.json ] && git add data/bids-stats.json || true
           [ -d data/bids-prev ] && git add -A data/bids-prev || true
           [ -d data/elevator-contacts ] && git add -A data/elevator-contacts || true
+          git add data/licensed-storage/ND.json data/licensed-storage/WI.json 2>/dev/null || true
           git diff --staged --quiet && echo "No changes" && exit 0
           git commit -m "Update grain bids + basis map + basis history $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           pushed=0
