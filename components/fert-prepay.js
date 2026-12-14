@@ -69,13 +69,13 @@
     '.fert-prepay>summary{cursor:pointer;color:var(--gold);font-weight:700;padding:.65rem 0;min-height:44px;box-sizing:border-box}' +
     '.fpp-note,.fpp-src{font-size:.8rem;color:var(--text-dim);line-height:1.5;margin:.25rem 0 .75rem}' +
     '.fpp-line{font-size:.85rem;color:var(--text);margin:0 0 .35rem;line-height:1.45}' +
-    '.fpp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:.5rem}' +
+    '.fpp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-bottom:.5rem}' +
     '.fpp-p{min-width:0}.fpp-h{font-size:.9rem;margin:0 0 .35rem;color:var(--text)}' +
     '.fpp-t{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums}' +
     '.fpp-t th,.fpp-t td{text-align:left;padding:.3rem .35rem;border-bottom:1px solid var(--border);vertical-align:top}' +
     '.fpp-t thead th{color:var(--text-muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}' +
     '.fpp-t td.r,.fpp-t thead th:not(:first-child){text-align:right;white-space:nowrap}' +
-    '.fpp-t tbody th{font-weight:600;color:var(--text)}' +
+    '.fpp-t tbody th{font-weight:600;color:var(--text);white-space:nowrap}' +
     '.fpp-sub{display:block;color:var(--text-muted);font-size:.72rem}';
 
   function boot() {
