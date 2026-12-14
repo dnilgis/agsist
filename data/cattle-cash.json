@@ -10,12 +10,12 @@
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-11T21:55:44Z"
+   "checked": "2026-12-14T15:25:19Z"
   },
   "fed_steer": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-11T21:55:44Z"
+   "checked": "2026-12-14T15:25:19Z"
   }
  },
  "fed_steer": {
@@ -25,5 +25,5 @@
   "source": "USDA AMS LM_CT150, 5 Area Weekly Weighted Average Direct Slaughter Cattle",
   "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2477"
  },
- "updated": "2026-12-11T21:55:44Z"
+ "updated": "2026-12-14T15:25:19Z"
 }
