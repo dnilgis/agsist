@@ -828,7 +828,7 @@ body .dv3-chart-lab,body .dv3-edge-label,body .dv3-cca-label,body .dv3-sec-title
   </nav>
 <!-- /static-nav:footer -->
 </div>
-<script src="/components/loader.js?v=39" defer></script>
+<script src="/components/loader.js?v=40" defer></script>
 <script>
 (function(){
 'use strict';
@@ -1543,7 +1543,7 @@ if(form){
   var zipIn=document.getElementById('dv3-zip'),subMsg=document.getElementById('dv3-sub-msg');
   if(zipIn)zipIn.addEventListener('input',function(){zipIn.removeAttribute('aria-invalid');zipIn.value=zipIn.value.replace(/\D/g,'').slice(0,5);});
   function done(){
-    form.innerHTML='<p style="color:var(--green);text-align:center;padding:.5rem 0">On the list. Your first briefing arrives tomorrow morning.</p>';
+    form.innerHTML='<p style="color:var(--green);text-align:center;padding:.5rem 0">Check your email to confirm. Your first briefing comes the morning after you press the link.</p>';
   }
   function fail(msg,el){subMsg.textContent=msg;if(el){el.setAttribute('aria-invalid','true');el.focus();}}
   form.addEventListener('submit',function(e){

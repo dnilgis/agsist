@@ -159,9 +159,10 @@
     return /^\d{5}$/.test(z) ? z : '';
   }
 
-  /* The Daily goes out every morning, weekends included. */
+  /* The Daily goes out every morning, weekends included. Since Dec 15, 2026 a new address gets one confirm email
+     first and joins when the reader presses its link (the worker answers confirm: true for every address). */
   function okText() {
-    return 'You’re in. First email tomorrow morning.';
+    return 'Check your email to confirm. The Daily starts when you press the link.';
   }
 
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {} }
@@ -498,7 +499,7 @@
         if (res.ok) {
           el.setAttribute('data-sa-done', '1');
           // queued (2026-10-22): the worker was blocked and the signup went to the backup form (loader.js)
-          el.innerHTML = '<p class="sa-ok" tabindex="-1">' + esc(queued(res) || OK + (topic && daily ? ' AGSIST Daily starts tomorrow.' : '')) + '</p>';
+          el.innerHTML = '<p class="sa-ok" tabindex="-1">' + esc(queued(res) || OK + (topic && daily ? ' Check your email to confirm AGSIST Daily.' : '')) + '</p>';
           var ok = el.querySelector('.sa-ok'); try { ok.focus({ preventScroll: true }); } catch (x) { ok.focus(); }
           oneMore(el, { gave: topic ? 'notice' : 'daily', topic: topic, email: email, zip: zipUsed || (topic ? zipStart(el) : ''), reports: topic ? true : reports });
           return;
@@ -801,7 +802,7 @@
           + (dz ? '</label> <span class="sa-mzl">ZIP, optional <input class="sa-mz" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" value="' + esc(zipv) + '" aria-label="ZIP for your top local bid, optional"></span>' : ''),
         field: dz,
         send: function (f) { return subscribe(dz ? { email: email, source: source, zip: f.zip, zipField: true, askId: 'onemore' } : { email: email, source: source, zip: zipv, askId: 'onemore' }); },
-        ok: 'You are on AGSIST Daily, first email tomorrow morning.' };
+        ok: 'Check your email to confirm AGSIST Daily. It starts when you press the link.' };
       if (zipv && had.indexOf('zip') < 0) O.zip = { field: 1, label: 'Tell me when</label> <select class="sa-mc" aria-label="Crop"><option value="corn">corn</option><option value="soybeans">soybeans</option><option value="wheat">wheat</option></select>'
           + ' within ' + MILES + ' mi of ZIP ' + zipv + ' pays $<input class="sa-mp" type="number" inputmode="decimal" step="0.01" min="1" max="32" aria-label="Price you want, dollars a bushel">',
         send: function (f) { return post(WORKER + '/elevator-watch-subscribe', alertBody(email, zipv, f.crop, f.cents)); },

@@ -244,7 +244,7 @@
       ]).then(function (r) {
         var dr = r[0], pr = r[1], okD = !!(dr && dr.ok), okP = !!(pr && pr.ok), done = [], errs = [];
         var at = o.place || ('ZIP ' + zip);
-        if (okD) { done.push('<b>You are on AGSIST Daily.</b> The first one comes tomorrow morning, starting with the top bids near ' + esc(at) + '.'); ga('bid_alert_ok', { source: o.source, part: 'daily' }); }
+        if (okD) { done.push('<b>Check your email to confirm AGSIST Daily.</b> When you press the link, it starts with the top bids near ' + esc(at) + '.'); ga('bid_alert_ok', { source: o.source, part: 'daily' }); }
         if (okP) { done.push('<b>Check your email to confirm the price alert</b> (' + esc(NAMES[crop.value]) + ' at ' + esc(money(cents)) + ' within ' + MILES + ' mi). The confirm email can take about 30 minutes; nothing about this alert is sent until you press it.'); ga('bid_alert_ok', { source: o.source, part: 'price', crop: crop.value }); }
         if (wantD && !okD) errs.push(why(dr, 'morning email'));
         if (wantP && !okP) errs.push(why(pr, 'price alert'));

@@ -144,7 +144,7 @@
         if (/^\d{5}$/.test(z)) body.zip = z;
         post('/subscribe', body).then(function (r2) {
           if (r2.ok && window.AgsistSignup && window.AgsistSignup.setSignedUp) window.AgsistSignup.setSignedUp();
-          done(r2.ok ? 'The AGSIST Daily will carry the weekly cattle line.' : 'The Daily signup did not go through; the alert did.');
+          done(r2.ok ? 'Check your email to confirm AGSIST Daily. Once you press the link, it carries the weekly cattle line.' : 'The Daily signup did not go through; the alert did.');
         });
       });
     });

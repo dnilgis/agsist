@@ -9,6 +9,10 @@ on:
         description: "Report what would be sent; send and record nothing"
         type: boolean
         default: false
+      confirm_test:
+        description: "Send only one sample Daily confirm email to the owner (SIG_TO); every other step is skipped, no list read, nothing marked"
+        type: boolean
+        default: false
   workflow_run:
     workflows: ["Fetch Grain Bids", "Tick 01"]
     types: [completed]
@@ -46,7 +50,9 @@ jobs:
           python3 scripts/send_zip_alert.py --selftest
           python3 scripts/test_zip_alert.py
           python3 scripts/send_welcome.py --selftest
+          python3 scripts/send_daily_confirm.py --selftest
       - name: Send
+        if: ${{ !inputs.confirm_test }}
         env:
           LIST_URL: ${{ secrets.LIST_URL }}
           LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
@@ -62,7 +68,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
         run: python3 scripts/send_elevator_watch.py
       - name: Send ZIP alerts
-        if: ${{ !cancelled() && steps.gate.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.gate.outcome == 'success' && !inputs.confirm_test }}
         env:
           LIST_URL: ${{ secrets.LIST_URL }}
           LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
@@ -77,8 +83,37 @@ jobs:
           REPLY_TO: ${{ secrets.REPLY_TO }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
         run: python3 scripts/send_zip_alert.py
+      - name: Daily confirm emails
+        if: ${{ !cancelled() && steps.gate.outcome == 'success' && !inputs.confirm_test }}
+        env:
+          LIST_URL: ${{ secrets.LIST_URL }}
+          LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+          FROM_NAME: ${{ secrets.FROM_NAME }}
+          REPLY_TO: ${{ secrets.REPLY_TO }}
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
+        run: python3 scripts/send_daily_confirm.py
+      - name: Daily confirm test email to the owner
+        if: ${{ !cancelled() && steps.gate.outcome == 'success' && inputs.confirm_test }}
+        env:
+          OWNER_TO: ${{ secrets.SIG_TO }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+          FROM_NAME: ${{ secrets.FROM_NAME }}
+          REPLY_TO: ${{ secrets.REPLY_TO }}
+        run: python3 scripts/send_daily_confirm.py --test-to-owner
       - name: Welcome new Daily readers
-        if: ${{ !cancelled() && steps.gate.outcome == 'success' && github.event_name != 'workflow_run' }}
+        if: ${{ !cancelled() && steps.gate.outcome == 'success' && github.event_name != 'workflow_run' && !inputs.confirm_test }}
         env:
           LIST_URL: ${{ secrets.LIST_URL }}
           LIST_TOKEN: ${{ secrets.LIST_TOKEN }}

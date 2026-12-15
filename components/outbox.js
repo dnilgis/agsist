@@ -63,7 +63,7 @@
   var CONTACT = 'sig@agsist.com';
   // each route's own success line, as the page says it when the worker answers at once (signup-ask.js)
   var SIGNED = {
-    '/subscribe': 'You are on AGSIST Daily, first email tomorrow morning.',
+    '/subscribe': 'Check your email to confirm AGSIST Daily.',
     '/notice': 'You are signed up for that email.',
     '/alert-subscribe': 'Hail alerts are on. They arrive the morning after radar-estimated hail touches your spot.',
     '/watch-subscribe': 'Check your inbox for a confirmation link for the county watch. It can take up to 30 minutes. Look in spam if it is not there.',

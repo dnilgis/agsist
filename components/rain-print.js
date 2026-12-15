@@ -4415,7 +4415,8 @@
         $('rp-mailme-form').hidden = true;
         $('rp-mailme-open').setAttribute('aria-expanded', 'false');
         $('rp-mailme-open').parentNode.hidden = true;
-        out.textContent = 'Sent. The link to this design is on its way to your email, with one reminder tomorrow unless you order it.';
+        out.textContent = 'Sent. The link to this design is on its way to your email, with one reminder tomorrow unless you order it.' +
+          (daily ? ' Check your email to confirm AGSIST Daily: it starts when you press the link.' : '');
         ga('rain_print_design_email', { daily: daily ? 1 : 0 });
       });
   }

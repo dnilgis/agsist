@@ -62,7 +62,7 @@
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { ok: !!(r.ok && d && d.ok === true), status: r.status, data: d }; }); }, function () { return { ok: false, status: 0 }; });
     req.then(function (res) {
       btn.disabled = false;
-      if (res && res.ok) { msg.className = 'hsu-m ok'; msg.textContent = S && S.okText ? S.okText() : 'Done. Check your email.'; f.querySelector('.hsu-r').hidden = true; ga('home_local_ok', { source: source }); }
+      if (res && res.ok) { msg.className = 'hsu-m ok'; msg.textContent = S && S.okText ? S.okText() : 'Check your email to confirm.'; f.querySelector('.hsu-r').hidden = true; ga('home_local_ok', { source: source }); }
       else msg.textContent = S && S.errText ? S.errText(res) : 'That did not go through. Nothing was saved. Try again in a minute.';
     });
   });

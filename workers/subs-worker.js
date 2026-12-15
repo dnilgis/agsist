@@ -5,6 +5,30 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * vNEXT (2026-12-15): DAILY CONFIRM (Sig, Dec 15: "Daily signups get a confirm step"). Before this a script could
+ *   put any address on the Daily: /subscribe, /notice with daily:true and /rp-remind with daily:true wrote sub:<email>
+ *   at once. Now a NEW address is kept as dpend:<email> (dailyAsk) and the address joins the Daily only when the reader
+ *   presses the button behind the link in one confirm email (a Daily stop deletes dpend:, so that link dies). An address already on the Daily takes the old path
+ *   (putSub: the ask's ZIP, reports, county line and cattle merged as before) and gets no email: nobody on the list is
+ *   asked to confirm and nobody is dropped. The answer is the same either way, {ok:true, confirm:true}, so it never
+ *   says whether an address is on the list. Notice topics (rent, ARC/PLC, rain, land, gauges, exports and the rest)
+ *   and the hail alert keep their single opt-in; only their "Also send AGSIST Daily" box waits for the confirm. The
+ *   backup form's signups are still added straight to the list (Oct 22 rule): scripts/restore_signups.py sends
+ *   dr = hmac16(address + "|dr") with UNSUB_SECRET on its /subscribe post, and a good dr takes the old path (putSub).
+ *   POST /import (owner token) is unchanged.
+ *   GET  /daily-pending        (Bearer LIST_TOKEN only; a ?token= is refused) the addresses due a confirm email, with
+ *                              x, n and lid: asked since the last email, the last one 24 h ago or more (one email per
+ *                              address per 24 h), the link not expired. scripts/send_daily_confirm.py reads it.
+ *   POST /daily-pending-mark   {email, n} (same auth): that email went; stamps m (and counts mc). A record whose n
+ *                              changed or that is gone answers {ok, skipped}.
+ *   GET/POST /daily-confirm?k=<link id>&x=&n=&t=  (and ?e=, through agsist.com/e and /fd/daily-confirm): GET shows a
+ *                              button and changes nothing (a mail scanner may open it); POST runs putSub with the
+ *                              fields the asks carried (the elevator of a town card included), deletes dpend:, and
+ *                              counts dcf:<ms>:<rand> (8 days, no address). t = hmac16(id + "|dc|" + x + "|" + n) with
+ *                              UNSUB_SECRET. Dead after x (7 days), after use, and after the record is replaced.
+ *   GET /count adds daily_pending {pending, due, mailed, by_source, confirmed_h24, confirmed_d7}: counts only; daily,
+ *   by_source and people count confirmed readers only, as before. One new rate row (/daily-confirm, POST only). No
+ *   new binding, secret or schedule.
  * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
  *   more standing topic, exports: one email after each USDA Weekly Export Sales release (scripts/send_export_sales.py
  *   from export_sales.yml, right after the week is read), from the box on the /markets Export Sales block. Its own
@@ -1379,6 +1403,7 @@ const LINK_TAILS = {
   "/elevator-watch-unsubscribe": q => { const w = (q.get("w") || "").trim().toLowerCase(); return w ? "|ew|" + w : "|ew"; },
   "/price-watch-confirm": q => "|pc|" + (q.get("p") || "").trim().toLowerCase(),
   "/price-watch-unsubscribe": q => { const p = (q.get("p") || "").trim().toLowerCase(); return p ? "|pw|" + p : "|pw"; },
+  "/daily-confirm": q => "|dc|" + String(q.get("x") || "") + "|" + String(q.get("n") || ""),   // DAILY CONFIRM
 };
 // The stop links are checked with unsubOk (they work even without the
 // secret, as before); the confirm links and daily-elev need it.
@@ -1567,6 +1592,7 @@ const RATE = {
   // 24-character random key cannot be walked at 60 tries an hour.
   "/daily-elev": [10, 30, 300], "/daily-elev/me": [60, 300, 3000], "/daily-elev/set": [60, 300, 3000],
   "/daily-cattle": [10, 30, 300],   // v5.77: the cattle line's off link
+  "/daily-confirm": [10, 30, 1000],   // DAILY CONFIRM: the button press behind a signed link (no mail)
 };
 // Within one Worker isolate the hourly count is exact (JavaScript runs one
 // request at a time), so a burst that lands before KV has caught up is still
@@ -1768,6 +1794,83 @@ async function putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) {
   return "";
 }
 
+// DAILY CONFIRM (Sig, Dec 15: "Daily signups get a confirm step"). A NEW address asking for the Daily (POST /subscribe,
+// /notice with daily:true, /rp-remind with daily:true) is kept as dpend:<email> and gets one confirm email; it joins
+// the Daily (sub:<email>, through putSub, as before) only when the reader presses the button behind the signed link.
+// An address already on the Daily takes the old path (putSub) with no email: never asked to confirm, never dropped.
+// The record: {ts first ask, a last ask, x link expiry (ms), n nonce (16 hex), m last confirm email (ms, 0 none),
+// mc emails so far, src, and the Daily fields the ask carried: zip, reports, cw, cattle, el}. Each ask moves x to 7
+// days out and keeps n; the key lives a day past x. The link: t = hmac16(<address or link id> + "|dc|" + x + "|" + n)
+// with UNSUB_SECRET, so it cannot be made without the secret, it dies at its own x, and once the address is confirmed
+// (the record deleted) or the record is replaced after expiry (a new n), it is dead too: no replay.
+const DC_LIFE_MS = 7 * 864e5;
+const DC_GAP_MS = 864e5;   // one confirm email per address per 24 h
+const DC_N_RE = /^[0-9a-f]{16}$/, DC_X_RE = /^\d{13}$/;
+function dcNonce() {
+  return [...crypto.getRandomValues(new Uint8Array(8))].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function dcRec(raw) {
+  let p = null;
+  try { p = raw ? JSON.parse(raw) : null; } catch (e) { p = null; }
+  return p && typeof p === "object" && !Array.isArray(p) && DC_N_RE.test(String(p.n || "")) && Number.isFinite(p.x) ? p : null;
+}
+// due for a confirm email: asked since the last one, the last one 24 h ago or more, the link still good
+function dcDue(p, now) {
+  return !!p && p.x > now && (Number(p.a) || 0) > (Number(p.m) || 0) && now - (Number(p.m) || 0) >= DC_GAP_MS;
+}
+async function dcPut(env, email, p) {
+  const ttl = Math.max(60, Math.ceil((p.x - Date.now()) / 1000) + 86400);
+  const meta = { ts: p.ts, a: p.a, m: p.m, x: p.x, src: p.src };
+  await env.SUBS.put("dpend:" + email, JSON.stringify(p), { expirationTtl: ttl, metadata: meta });
+}
+// "" done, "retry" when a store read failed (the caller answers 503 and the browser keeps the signup)
+async function dailyAsk(env, email, src, zipIn, repIn, cwIn, elIn, catIn) {
+  let had;
+  try { had = await env.SUBS.get("sub:" + email); } catch (e) { return "retry"; }
+  if (had !== null && had !== undefined) return putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn);   // already a reader
+  let p;
+  try { p = dcRec(await env.SUBS.get("dpend:" + email)); } catch (e) { return "retry"; }
+  const now = Date.now();
+  if (!p || p.x <= now) p = { ts: now, n: dcNonce(), m: 0, mc: 0 };
+  p.a = now;
+  p.x = now + DC_LIFE_MS;
+  p.src = String(src || "").slice(0, 60) || String(p.src || "");
+  const zip = subZip(zipIn), reports = subBool(repIn), cw = subBool(cwIn), cattle = subBool(catIn);
+  if (zip) p.zip = zip;
+  if (reports !== null) p.reports = reports;
+  if (cw !== null) p.cw = cw;
+  if (cattle !== null) p.cattle = cattle;
+  if (!p.el && typeof elIn === "string" && elIn.length === 8 && /^[0-9a-f]{8}$/.test(elIn)) p.el = elIn;
+  await dcPut(env, email, p);
+  return "";
+}
+// counts for /count: never an address
+async function dcCounts(env) {
+  const now = Date.now(), out = { pending: 0, due: 0, mailed: 0, by_source: {}, confirmed_h24: 0, confirmed_d7: 0 };
+  let cursor;
+  do {
+    const page = await env.SUBS.list({ prefix: "dpend:", cursor });
+    for (const k of page.keys) {
+      let p = k.metadata && Number.isFinite(k.metadata.x) ? k.metadata : null;
+      if (!p) p = dcRec(await env.SUBS.get(k.name));
+      if (!p || p.x <= now) continue;
+      out.pending++;
+      if (Number(p.m) > 0) out.mailed++;
+      if (dcDue(p, now)) out.due++;
+      const s = String(p.src || "") || "(none)";
+      out.by_source[s] = (out.by_source[s] || 0) + 1;
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  for (const k of await listKeys(env, "dcf:")) {
+    const ms = Number((/^dcf:(\d+):/.exec(k) || [])[1]);
+    if (!ms) continue;
+    if (now - ms <= 864e5) out.confirmed_h24++;
+    if (now - ms <= 7 * 864e5) out.confirmed_d7++;
+  }
+  return out;
+}
+
 // v5.13: the daily list from list() alone. Every write of sub:<email> since
 // v5.13 carries the record as KV key metadata, which list() returns with the
 // key, so a page of up to 1,000 readers is ONE KV operation instead of one per
@@ -1947,7 +2050,8 @@ const FD_PAGE = Symbol("fdPage");
 function fdMark(r, msg, extraHtml, status) { r[FD_PAGE] = { msg, extraHtml: extraHtml || "", status: status || 200 }; return r; }
 const FD_ROUTES = new Set(["/unsubscribe", "/alert-unsubscribe", "/notice-unsubscribe", "/daily-elev", "/daily-cw", "/daily-cattle",
   "/watch-confirm", "/watch-unsubscribe", "/elevator-watch-confirm", "/elevator-watch-unsubscribe",
-  "/price-watch-confirm", "/price-watch-unsubscribe", "/rp-remind/stop", "/sponsor-confirm", "/sponsor-decide"]);
+  "/price-watch-confirm", "/price-watch-unsubscribe", "/rp-remind/stop", "/sponsor-confirm", "/sponsor-decide",
+  "/daily-confirm"]);   // DAILY CONFIRM
 function fdText(h) {
   return String(h || "").replace(/<[^>]*>/g, "").replace(/&middot;/g, "\u00b7").replace(/&quot;/g, "\"")
     .replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
@@ -4834,13 +4938,14 @@ async function handle(req, env) {
 
     // ---------- daily briefing: subscribe ----------
     if (path === "/subscribe" && req.method === "POST") {
-      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null, catIn = null;
+      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null, catIn = null, drIn = "";
       const ct = req.headers.get("Content-Type") || "";
       try {
         if (ct.includes("json")) {
           const b = await req.json();
           email = b.email || ""; src = b.source || ""; trap = b._gotcha || "";
           zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at); elIn = b.elevator; catIn = b.cattle;
+          drIn = typeof b.dr === "string" ? b.dr : "";   // DAILY CONFIRM: the backup form's restore job (signed)
         } else {
           const f = await req.formData();
           email = f.get("email") || ""; src = f.get("source") || ""; trap = f.get("_gotcha") || "";
@@ -4854,9 +4959,56 @@ async function handle(req, env) {
       const slow = await rateLimit(req, env, path);
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or from before this address's record: nothing written
-      if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true }, 200, cors(req));
-      if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) === "retry") return retryable(req);
-      return json({ ok: true }, 200, cors(req));
+      if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true, confirm: true }, 200, cors(req));
+      // DAILY CONFIRM: a signup the backup form kept during an outage is added straight to the list (Oct 22 rule) when
+      // scripts/restore_signups.py signs it: dr = hmac16(address + "|dr") with UNSUB_SECRET, which no page holds.
+      if (drIn && env.UNSUB_SECRET && safeEq(drIn, await hmac16(email + "|dr", env.UNSUB_SECRET))) {
+        if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) === "retry") return retryable(req);
+        return json({ ok: true }, 200, cors(req));
+      }
+      // A new address waits for its confirm link; one already on the Daily is merged as before.
+      // The same answer either way (confirm: true), so it never says whether an address is on the list.
+      if (await dailyAsk(env, email, src, zipIn, repIn, cwIn, elIn, catIn) === "retry") return retryable(req);
+      return json({ ok: true, confirm: true }, 200, cors(req));
+    }
+
+    // ---------- DAILY CONFIRM: the link in the confirm email ----------
+    // GET /daily-confirm?e=&x=&n=&t= (or ?k=<link id>&x=&n=&t=, through agsist.com/e) shows a button and changes
+    // nothing (a mail scanner may open it); POST puts the address on the Daily. t = hmac16(<address or id> + "|dc|" +
+    // x + "|" + n). The link dies at x (7 days), and once used: the pending record (holding n) is deleted on confirm.
+    if (path === "/daily-confirm") {
+      const e = (url.searchParams.get("e") || "").trim().toLowerCase();
+      const x = String(url.searchParams.get("x") || ""), n = String(url.searchParams.get("n") || "");
+      const t = url.searchParams.get("t") || "";
+      if (req.method !== "GET" && req.method !== "POST") return json({ ok: false, error: "method" }, 405);
+      if (!(EMAIL_RE.test(e) && DC_X_RE.test(x) && DC_N_RE.test(n) && safeEq(t, await hmac16(e + "|dc|" + x + "|" + n, env.UNSUB_SECRET))))
+        return htmlPage("That link isn't valid.", "<p>Check the email it came in, or sign up again at <a href=\"https://agsist.com/daily\">agsist.com/daily</a>.</p>", 403);
+      const again = "<p>Sign up again at <a href=\"https://agsist.com/daily\">agsist.com/daily</a> and we send a new link.</p>";
+      if (Number(x) <= Date.now()) return htmlPage("This confirm link has expired.", again);
+      if (req.method === "POST") { const slow = await rateLimit(req, env, path); if (slow) return slow; }
+      let had, p;
+      try { had = await env.SUBS.get("sub:" + e); p = dcRec(await env.SUBS.get("dpend:" + e)); }
+      catch (ex) { return htmlPage("This is not working right now.", "<p>Try the link again in a few minutes. Nothing was changed.</p>", 503); }
+      const onIt = () => htmlPage("You are on AGSIST Daily.", "<p>It comes every morning: the markets and the top bids near you, free.</p>" +
+        "<p>Every Daily has a stop link at the bottom.</p><p><a href=\"https://agsist.com/daily\">See this morning's Daily</a></p>");
+      if (had !== null && had !== undefined) {
+        if (p && p.n === n) await env.SUBS.delete("dpend:" + e);
+        return onIt();
+      }
+      if (!p || p.n !== n || p.x <= Date.now())
+        return htmlPage("This confirm link no longer works.", again);
+      if (req.method === "GET") {
+        return htmlPage("Start AGSIST Daily?",
+          "<p>One email every morning: the markets and the top bids near you, free.</p>" +
+          "<form method=\"POST\" action=\"" + act(e, t, "&x=" + x + "&n=" + n) + "\">" +
+          "<button type=\"submit\" style=\"font:inherit;padding:10px 22px;cursor:pointer\">Yes, send me the Daily</button></form>" +
+          "<p style=\"color:#666\">Nothing starts until you press the button.</p>");
+      }
+      const done = await putSub(env, e, p.src, p.zip, p.reports, p.cw, p.el, p.cattle);
+      if (done === "retry") return htmlPage("This is not working right now.", "<p>Try the link again in a few minutes. Nothing was changed.</p>", 503);
+      await env.SUBS.delete("dpend:" + e);
+      try { await env.SUBS.put("dcf:" + Date.now() + ":" + dcNonce().slice(0, 8), "", { expirationTtl: 8 * 86400 }); } catch (ex) { /* a count only */ }
+      return onIt();
     }
 
     // ---------- v5.11: one-time notices (rent release, ARC/PLC reminder) ----------
@@ -4917,8 +5069,8 @@ async function handle(req, env) {
       await env.SUBS.put("note:" + email, JSON.stringify(r));
       const daily = subBool(b.daily) === true;
       if (daily && !(qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))))
-        if (await putSub(env, email, src, b.zip, b.reports, b.cw) === "retry") return retryable(req);
-      return json({ ok: true, topic, daily }, 200, cors(req));
+        if (await dailyAsk(env, email, src, b.zip, b.reports, b.cw) === "retry") return retryable(req);   // DAILY CONFIRM
+      return json(daily ? { ok: true, topic, daily, confirm: true } : { ok: true, topic, daily }, 200, cors(req));
     }
 
     if (path === "/notice-unsubscribe") {
@@ -5022,6 +5174,8 @@ async function handle(req, env) {
         if (had) await countUnsub(env, isAlert ? "alerts" : "daily", req);
         // v5.11: "No more emails" covers the one-time notices too.
         if (!isAlert) await env.SUBS.delete("note:" + e);
+        // vNEXT: a stop also ends a Daily signup still waiting for its confirm, so its emailed link dies
+        if (!isAlert) await env.SUBS.delete("dpend:" + e);
         // v5.73: a kept signup from before now is not put back (the Daily stop also stops the notices)
         await markUnsub(env, isAlert ? "alert" : "daily", e);
         if (!isAlert) await markUnsub(env, "note", e);
@@ -5351,7 +5505,48 @@ async function handle(req, env) {
         ...(await noticeCounts(env)),
         // v5.82: browsers that asked for instant release alerts, by report. Counts only.
         push: await pushCounts(env).catch(() => ({ error: "unreadable" })),
+        // DAILY CONFIRM: new addresses waiting to confirm (not in daily, by_source or people until they do), and
+        // confirmations in the last 24 h and 7 days. Counts only.
+        daily_pending: await dcCounts(env).catch(() => ({ error: "unreadable" })),
       }, 200, { "Access-Control-Allow-Origin": "*" });
+    }
+
+    // DAILY CONFIRM: the sender's two routes. Bearer LIST_TOKEN only; a ?token= in the address is refused outright.
+    if (path === "/daily-pending" || path === "/daily-pending-mark") {
+      const ns = { "Cache-Control": "no-store" };
+      if (!bearer || !authed || url.searchParams.has("token")) return json({ ok: false }, 403, ns);
+      const now = Date.now();
+      if (path === "/daily-pending") {
+        if (req.method !== "GET") return json({ ok: false, error: "GET only" }, 405, ns);
+        const out = [];
+        let cursor;
+        do {
+          const page = await env.SUBS.list({ prefix: "dpend:", cursor });
+          for (const k of page.keys) {
+            const m = k.metadata && Number.isFinite(k.metadata.x) ? k.metadata : null;
+            if (m && !dcDue(m, now)) continue;   // the metadata says not due: no read
+            const p = dcRec(await env.SUBS.get(k.name));
+            if (!dcDue(p, now)) continue;
+            const email = k.name.slice(6);
+            if (!EMAIL_RE.test(email)) continue;
+            // an address that joined by another road meanwhile (an import) is not asked again
+            if (await env.SUBS.get("sub:" + email) !== null) continue;
+            out.push({ email, x: p.x, n: p.n, ts: p.a, mc: Number(p.mc) || 0 });
+          }
+          cursor = page.list_complete ? undefined : page.cursor;
+        } while (cursor);
+        return json(await lidAttach(env, out), 200, ns);
+      }
+      if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405, ns);
+      let b = {};
+      try { b = await req.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, ns); }
+      const email = String((b && b.email) || "").trim().toLowerCase(), n = String((b && b.n) || "");
+      if (!EMAIL_RE.test(email) || !DC_N_RE.test(n)) return json({ ok: false, error: "bad args" }, 400, ns);
+      const p = dcRec(await env.SUBS.get("dpend:" + email));
+      if (!p || p.n !== n) return json({ ok: true, skipped: true }, 200, ns);   // confirmed or replaced while the job ran
+      p.m = now; p.mc = (Number(p.mc) || 0) + 1;
+      await dcPut(env, email, p);
+      return json({ ok: true }, 200, ns);
     }
 
     // v5.11: the one-time notices, for the job that mails them. ?topic= is a
@@ -6559,9 +6754,10 @@ async function handle(req, env) {
       const slow = await rateLimit(req, env, path);
       if (slow) return slow;
       await rprPut(env, k, { email, code, ref, ts: Date.now(), src: String(b.source || "").slice(0, 60), sent: null, reminded: null, done: null });
-      if (subBool(b.daily) === true) await putSub(env, email, String(b.source || "").slice(0, 60));
+      const daily = subBool(b.daily) === true;
+      if (daily) await dailyAsk(env, email, String(b.source || "").slice(0, 60));   // DAILY CONFIRM: a new address waits for its link
       const job = await rprDispatch(env);
-      return json({ ok: true, job: job === "started" ? "started" : "later" }, 200, c);
+      return json(Object.assign({ ok: true, job: job === "started" ? "started" : "later" }, daily ? { confirm: true } : {}), 200, c);
     }
     if (path === "/rp-remind/list" && req.method === "GET") {
       if (!sig) return json({ ok: false }, 403, ac);

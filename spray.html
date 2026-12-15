@@ -2132,7 +2132,7 @@ h2.edu-title,h2.dicamba-box-head,h2.window-head,h3.inv-title,h3.nozzle-card-head
   </nav>
 <!-- /static-nav:footer -->
 </div>
-<script src="/components/loader.js?v=39" defer></script>
+<script src="/components/loader.js?v=40" defer></script>
 <script src="/components/rain-print-promo.js?v=13" defer></script>
 <script src="/components/geo.js?v=42" defer></script>
 <script>
@@ -2445,7 +2445,7 @@ h2.edu-title,h2.dicamba-box-head,h2.window-head,h3.inv-title,h3.nozzle-card-head
       .then(function(r){if(!r.ok)throw new Error(r.status);
         _ss();
         try{if(window.gaEvent)gaEvent('email_signup',{page:'spray',source:'spray-tool'});}catch(e){}
-        if(form)form.innerHTML='<div style="text-align:center;padding:.4rem 0"><div style="font-size:1.6rem">\u2713</div><div style="font-size:.85rem;font-weight:700;color:var(--text);margin-top:.2rem">You\u2019re subscribed.</div><div style="font-size:0.785rem;color:var(--text-muted);line-height:1.5;margin-top:.2rem">AGSIST Daily arrives every morning. Check your spam folder once.</div></div>';
+        if(form)form.innerHTML='<div style="text-align:center;padding:.4rem 0"><div style="font-size:1.6rem">\u2713</div><div style="font-size:.85rem;font-weight:700;color:var(--text);margin-top:.2rem">Check your email to confirm.</div><div style="font-size:0.785rem;color:var(--text-muted);line-height:1.5;margin-top:.2rem">AGSIST Daily starts when you press the link. Look in spam if it is not there.</div></div>';
       })
       .catch(function(){
         if(btn){btn.disabled=false;btn.textContent=btn.dataset.label||'Subscribe';}

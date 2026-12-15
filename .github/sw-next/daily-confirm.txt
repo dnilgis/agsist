@@ -1,0 +1,1 @@
+Daily signups: a new reader confirms by email before the first Daily, every form says Check your email to confirm (signup-ask.js?v=28, outbox.js?v=7, cb-signup.js?v=5, home-signup.js?v=3, feeder-alert.js?v=3, rain-print.js?v=108, rain-county-print.js?v=70, here.js?v=81, county-near-bid.js?v=10, loader.js?v=40 and CV 128)
