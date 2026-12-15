@@ -193,12 +193,6 @@ jobs:
           BREVO_MONTHLY: ${{ vars.BREVO_MONTHLY }}
           BREVO_RENEW_DAY: ${{ vars.BREVO_RENEW_DAY }}
           CLOCK_LIVE: ${{ vars.CLOCK_LIVE }}
-          OWNER_TO:  ${{ secrets.SIG_TO }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
-          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
-          FROM_ADDR: ${{ secrets.FROM_ADDR }}
         run: python3 scripts/cron_health.py --out private/data/cron-health.json
 
       - name: Save
@@ -208,6 +202,23 @@ jobs:
           RAW_BRANCH: private-data
           RAW_SOFT: '1'
         run: bash scripts/push_raw.sh "cron health" private/data/cron-health.json
+
+      - name: Email rows red for more than 2 days (only once today's marker is read back)
+        if: steps.h.outputs.stuck == '1'
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_BRANCH: private-data
+          RAW_SOFT: '1'
+          OWNER_TO:  ${{ secrets.SIG_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER || secrets.GMAIL_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
+          FROM_ADDR: ${{ secrets.FROM_ADDR }}
+        run: |
+          rm -f private/data/cron-health.json
+          bash scripts/pull_raw.sh private/data/cron-health.json || true
+          python3 scripts/cron_health.py --send-stuck "$RUNNER_TEMP/stuck-mail.json" --saved private/data/cron-health.json
 
       - name: Late
         if: steps.h.outputs.red == '1'
