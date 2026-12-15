@@ -36,7 +36,7 @@
   var N_ORDER = ['anhydrous', 'urea', 'uan32', 'uan28'];
   /* the fertility bill's starting rates on this page (180-bu corn: 0.9 lb N, 0.38 lb P2O5, 0.29 lb K2O a bushel; the
      removal figures are UW Extension A2809 Table 4.2), so the per-acre column and the bill start from the same numbers */
-  var YIELD = 180, RATE = { N: 0.9 * YIELD, P: 0.38 * YIELD, K: 0.29 * YIELD };
+  var YIELD = 180, RATE = { N: Math.round(0.9 * YIELD * 10) / 10, P: Math.round(0.38 * YIELD * 10) / 10, K: Math.round(0.29 * YIELD * 10) / 10 };
   var MIN_COOPS = 2, STALE_DAYS = 60, MONTH_MIN = 21, MONTH_MAX = 45;
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
