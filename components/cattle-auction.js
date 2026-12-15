@@ -15,6 +15,12 @@
  * when the file does not load, the baked glance stays and the "Prices did not
  * load" box shows. Nothing here invents or fills a number.
  *
+ * Dec 15, 2026 (fx/cattle-best): the barns USDA reports through My Market News only (`page_barns` in the data file,
+ * grades 1 and 1-2 together) list with the rest, so the finder covers every state with a single-barn USDA report;
+ * the answer box above the controls says the nearest sale's price for the weight class picked; each card adds the
+ * steer over heifer spread and the change from a year ago for that class; "What moved" gives each USDA state
+ * summary's week in one line.
+ *
  * The pure functions are exported for test/cattle-auction.test.mjs.
  */
 (function (root) {
@@ -43,6 +49,9 @@
     return Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
   }
   function hasSales(b) { return !!(b && b.sales && b.sales.length && b.sales[0].classes); }
+  /* every barn the finder lists: the barns read from USDA's PDFs, then the barns read through My Market News only
+   * (page_barns, Dec 15), each with a sale on file */
+  function finderBarns(D) { return ((D && D.barns) || []).concat((D && D.page_barns) || []).filter(hasSales); }
   /* Barns with a sale, fresh ones first (latest sale within STALE_DAYS of todayIso), then older ones, each group by
    * miles (Dec 6 audit: Mankato 56001 showed Sheldon IA, last sale Sep 17, above Sioux Falls Nov 30 and Denison
    * Dec 3). Without todayIso the order is by miles only. */
@@ -120,6 +129,60 @@
     });
     return out;
   }
+  /* the class key a barn's sale is read with: a barn whose report USDA's My Market News gives with grades 1 and 1-2
+   * together (`grades: "all"`, the page barns) is read as "<sex>|all" whatever grade is picked */
+  function keyFor(b, sex, grade) { return sex + '|' + (b && b.grades === 'all' ? 'all' : grade); }
+  /* one class of a barn's latest sale for a sex and grade, or null */
+  function classAt(b, sex, grade, cls) {
+    var c = ((b.sales[0].classes || {})[keyFor(b, sex, grade)] || {})[String(cls)];
+    return c && c.head > 0 && c.cwt > 0 ? c : null;
+  }
+  /* Steers over heifers at one weight class of one sale, same grade: $/cwt and $/head, both sexes MIN_HEAD head or
+   * more; null otherwise. Never two sales or two barns. Pure. */
+  function spread(b, grade, cls) {
+    if (!hasSales(b)) return null;
+    var st = classAt(b, 'steers', grade, cls), hf = classAt(b, 'heifers', grade, cls);
+    if (!st || !hf || st.head < MIN_HEAD || hf.head < MIN_HEAD) return null;
+    return { cls: cls, cwt: Math.round((st.cwt - hf.cwt) * 100) / 100, per_head: Math.round((perHead(st) - perHead(hf)) * 100) / 100,
+      steers: st, heifers: hf };
+  }
+  /* The barn's change from about a year ago for one sex and class (data file `year_ago`, written by the fetch from the
+   * barn's history: grades 1 and 1-2 together on both sales, 5 head or more on each), only when it belongs to the sale
+   * on screen; null otherwise. Pure. */
+  function yearAgo(b, sex, cls) {
+    var y = b && b.year_ago, s0 = hasSales(b) && b.sales[0];
+    var r = y && s0 && y.of === s0.date && y[sex] && y[sex][String(cls)];
+    if (!r || !(r.cwt > 0) || !(r.then > 0)) return null;
+    return { date: y.date, cls: cls, cwt: r.cwt, then: r.then, chg: Math.round((r.cwt - r.then) * 100) / 100,
+      per_head: r.per_head, then_per_head: r.then_per_head,
+      chg_head: r.per_head > 0 && r.then_per_head > 0 ? Math.round((r.per_head - r.then_per_head) * 100) / 100 : null };
+  }
+  /* The nearest-sale answer: the first barn in the page's own order (`list`, as nearest() gives it, the old barns left
+   * out) whose latest sale sold the picked class; `closer` names the barns ahead of it that did not. null when none
+   * did. Pure. */
+  function answer(list, sex, grade, cls) {
+    var closer = [];
+    for (var i = 0; i < (list || []).length; i++) {
+      var x = list[i];
+      if (x.stale) continue;
+      var c = classAt(x.barn, sex, grade, cls);
+      if (c) return { barn: x.barn, mi: x.mi, row: c, closer: closer, pooled: x.barn.grades === 'all' };
+      closer.push(x.barn.name || x.barn.state);
+    }
+    return null;
+  }
+  /* What moved at one USDA state summary: its latest report against the one before (within PRIOR_DAYS), every class
+   * with MIN_HEAD head or more on both, the latest within STALE_DAYS of todayIso. null when nothing compares. Pure. */
+  function moved(b, key, todayIso) {
+    if (!hasSales(b) || !b.sales[1]) return null;
+    var s0 = b.sales[0];
+    if (todayIso && (daysBetween(s0.date, todayIso) > STALE_DAYS || daysBetween(s0.date, todayIso) < 0)) return null;
+    var rows = classRows(b, key).filter(function (r) { return r.chg != null; });
+    if (!rows.length) return null;
+    var big = rows.slice().sort(function (x, y) { return Math.abs(y.chg) - Math.abs(x.chg) || x.cls - y.cls; })[0];
+    return { state: b.state, date: s0.date, prior: b.sales[1].date, n: rows.length, receipts: s0.receipts || 0,
+      up: rows.filter(function (r) { return r.chg > 0; }).length, down: rows.filter(function (r) { return r.chg < 0; }).length, big: big };
+  }
   function money(x, dp) {
     if (x == null || !isFinite(x)) return '';
     var s = Math.abs(x).toFixed(dp == null ? 2 : dp).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -133,6 +196,18 @@
   function niceDate(iso) {
     var d = new Date(iso + 'T12:00:00Z');
     return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
+  }
+  function shortDate(iso) { return niceDate(iso).replace(/, \d{4}$/, ''); }
+  function clsName(c) { return c + '-' + (c + 99) + ' lb'; }
+  /* "Dec 13 against Dec 7: all 6 weight classes down; biggest move 800-899 lb, down $12.90 to $324.95." Pure. */
+  function movedText(m) {
+    var flat = m.n - m.up - m.down, how;
+    if (m.n === 1) how = 'one weight class compares';
+    else if (m.up === m.n) how = 'all ' + m.n + ' weight classes up';
+    else if (m.down === m.n) how = 'all ' + m.n + ' weight classes down';
+    else how = [m.up ? m.up + ' up' : '', m.down ? m.down + ' down' : '', flat ? flat + ' unchanged' : ''].filter(Boolean).join(', ') + ' of ' + m.n + ' weight classes';
+    var b = m.big, mv = b.chg > 0 ? 'up ' + money(b.chg) + ' to ' : b.chg < 0 ? 'down ' + money(-b.chg) + ' to ' : 'unchanged at ';
+    return shortDate(m.date) + ' against ' + shortDate(m.prior) + ': ' + how + '; ' + (m.n === 1 ? '' : 'biggest move ') + clsName(b.cls) + ', ' + mv + money(b.cwt) + '.';
   }
   /* the plain mark on a barn whose newest sale is more than OLD_DAYS old: "Last sale Oct 15, 2025" */
   function lastSale(b) { return 'Last sale ' + niceDate(b.sales[0].date); }
@@ -160,7 +235,8 @@
   var ST = { AL: 'Alabama', AR: 'Arkansas', CO: 'Colorado', FL: 'Florida', GA: 'Georgia', IA: 'Iowa', ID: 'Idaho', IL: 'Illinois',
     IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky', MN: 'Minnesota', MO: 'Missouri', MS: 'Mississippi', MT: 'Montana', NC: 'North Carolina', ND: 'North Dakota',
     NE: 'Nebraska', NM: 'New Mexico', OK: 'Oklahoma', OR: 'Oregon', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas',
-    UT: 'Utah', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming' };
+    UT: 'Utah', VA: 'Virginia', WA: 'Washington', WI: 'Wisconsin', WY: 'Wyoming', SC: 'South Carolina', PA: 'Pennsylvania', NY: 'New York',
+    WV: 'West Virginia', MD: 'Maryland' };
   /* One glance line (Dec 6: no "today" in the box; a report more than AGE_DAYS old carries its age, e.g. "South
    * Dakota, report of Nov 23 (13 days old, 31,118 head)"). Pure. */
   var AGE_DAYS = 7;
@@ -220,17 +296,17 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, OLD_DAYS: OLD_DAYS, isGone: isGone, isOld: isOld, stateBarns: stateBarns, lastSale: lastSale, today: today, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { keyFor: keyFor, classAt: classAt, spread: spread, yearAgo: yearAgo, answer: answer, moved: moved, movedText: movedText, finderBarns: finderBarns, clsName: clsName, glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, OLD_DAYS: OLD_DAYS, isGone: isGone, isOld: isOld, stateBarns: stateBarns, lastSale: lastSale, today: today, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
   if (typeof document === 'undefined') return;
 
   /* ---------- page ---------- */
-  var S = { data: null, sex: 'steers', grade: '1', here: null, label: '', state: '', seq: 0, shown: [], vogPick: '' };
+  var S = { data: null, sex: 'steers', grade: '1', cls: 500, here: null, label: '', state: '', seq: 0, shown: [], vogPick: '' };
   function $(id) { return document.getElementById(id); }
   function status(msg, err) { var el = $('sb-status'); el.textContent = msg || ''; el.className = 'sb-status' + (err ? ' err' : ''); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify({ sex: S.sex, grade: S.grade, zip: $('sb-zip').value || '', state: S.state, cog: ($('vog-cog') || {}).value || '' })); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ sex: S.sex, grade: S.grade, cls: S.cls, zip: $('sb-zip').value || '', state: S.state, cog: ($('vog-cog') || {}).value || '' })); } catch (e) {} }
   function getJSON(url, ms) {
     var c = typeof AbortController === 'function' ? new AbortController() : null, to;
     var timer = new Promise(function (_, rej) { to = setTimeout(function () { if (c) c.abort(); rej(new Error('timeout')); }, ms || 9000); });
@@ -270,8 +346,20 @@
       '<p class="sb-sale"><span class="sb-last">' + lastSale(b) + '</span></p>' +
       '<p class="sb-src">No newer USDA report from this barn. Reported by USDA AMS, not the barn.</p>' + pageLink(b) + '</section>';
   }
+  function gradeWords(b) { return b.grades === 'all' ? 'Medium and Large 1 and 1-2 together' : 'Medium and Large ' + S.grade; }
+  /* the picked class's extra lines on a card: steers over heifers, and the change from a year ago */
+  function moreLine(b) {
+    var out = [], sp = spread(b, S.grade, S.cls), ya = yearAgo(b, S.sex, S.cls);
+    if (sp) out.push('Steers over heifers at ' + clsName(S.cls) + ': <b>' + money(sp.cwt) + ' a cwt</b>' +
+      (sp.per_head ? ', ' + money(sp.per_head, 0) + ' a head' : '') + '.');
+    if (ya) out.push(clsName(S.cls) + ' ' + sexWord() + ' against a year ago (sale of ' + niceDate(ya.date) + '): <b>' +
+      (ya.chg > 0 ? 'up ' + money(ya.chg) : ya.chg < 0 ? 'down ' + money(-ya.chg) : 'unchanged') + ' a cwt</b>, ' + money(ya.then) + ' then, ' +
+      money(ya.cwt) + ' now' + (ya.chg_head != null && ya.chg ? ' (' + (ya.chg_head > 0 ? '+' : '-') + money(Math.abs(ya.chg_head), 0) + ' a head)' : '') +
+      (b.grades === 'all' ? '' : ', grades 1 and 1-2 together on both') + '.');
+    return out.length ? '<p class="sb-more">' + out.join(' ') + '</p>' : '';
+  }
   function card(b, mi) {
-    var s0 = b.sales[0], key = S.sex + '|' + S.grade;
+    var s0 = b.sales[0], key = keyFor(b, S.sex, S.grade);
     var age = daysBetween(s0.date, today());
     if (age > OLD_DAYS) return oldCard(b, mi);
     var rows = classRows(b, key);
@@ -279,22 +367,23 @@
     var where = b.town ? esc(b.town) + ', ' + esc(b.state) : esc(b.state) + ' ' + esc(kind);
     var h = '<section class="sb-card"><header><h3>' + esc(title(b)) + '</h3>' +
       '<p class="sb-where">' + where + (mi != null ? ' &middot; ' + Math.round(mi) + ' mi' : '') + '</p></header>';
-    h += '<p class="sb-sale">Sale of <b>' + niceDate(s0.date) + '</b>' + (s0.receipts ? ' &middot; ' + s0.receipts.toLocaleString('en-US') + ' head on the report' : '') +
+    h += '<p class="sb-sale">Sale of <b>' + niceDate(s0.date) + '</b>' + (s0.prelim ? ' (preliminary)' : '') + (s0.receipts ? ' &middot; ' + s0.receipts.toLocaleString('en-US') + ' head on the report' : '') +
       (age > STALE_DAYS ? ' <span class="sb-old">' + age + ' days old</span>' : '') + '</p>';
+    if (b.grades === 'all') h += '<p class="sb-src">USDA gives this barn\'s prices with grades 1 and 1-2 together, so both grades show here.</p>';
     var barnWhy = rows.length && rows.every(function (r) { return r.chg == null && /sale/.test(r.chgWhy) && r.chgWhy === rows[0].chgWhy; }) ? rows[0].chgWhy : '';
     if (barnWhy === 'first sale on file') h += '<p class="sb-src">First sale on file; the change shows after the next USDA report.</p>';
     else if (barnWhy) h += '<p class="sb-src">No change shown: ' + esc(barnWhy) + '.</p>';
     if (!rows.length) {
-      h += '<p class="sb-none">No ' + (S.sex === 'steers' ? 'steers' : 'heifers') + ' graded Medium and Large ' + S.grade + ' in the 300 to 899 lb classes on this report.</p>';
+      h += '<p class="sb-none">No ' + (S.sex === 'steers' ? 'steers' : 'heifers') + ' graded ' + gradeWords(b) + ' in the 300 to 899 lb classes on this report.</p>';
     } else {
       h += '<div class="sb-tw"><table class="sb-t"><thead><tr><th scope="col">Weight<small>lb</small></th><th scope="col">Head</th><th scope="col">Avg $/cwt<small>range</small></th><th scope="col">$/head<small>at avg wt</small></th><th scope="col">vs prior<small>$/cwt</small></th></tr></thead><tbody>';
       rows.forEach(function (r) {
         var chg = r.chg == null ? (barnWhy ? '' : '<span class="sb-dim">' + esc(r.chgWhy) + '</span>')
           : '<span class="' + (r.chg > 0 ? 'up' : r.chg < 0 ? 'dn' : '') + '">' + signed(r.chg) + '</span>';
-        h += '<tr><th scope="row">' + r.cls + '-' + (r.cls + 99) + '</th><td>' + r.head + '</td><td><b>' + r.cwt.toFixed(2) + '</b><small>' +
+        h += '<tr' + (r.cls === S.cls ? ' class="sb-pick"' : '') + '><th scope="row">' + r.cls + '-' + (r.cls + 99) + '</th><td>' + r.head + '</td><td><b>' + r.cwt.toFixed(2) + '</b><small>' +
           r.lo.toFixed(2) + '-' + r.hi.toFixed(2) + '</small></td><td>' + money(r.per_head, 0) + '<small>' + r.avg_wt + ' lb</small></td><td>' + chg + '</td></tr>';
       });
-      h += '</tbody></table></div>' + vogLine(valueOfGain(s0, key, today()));
+      h += '</tbody></table></div>' + moreLine(b) + vogLine(valueOfGain(s0, key, today()));
     }
     h += '<p class="sb-src">' + (s0.noted_head ? s0.noted_head + ' head with a note on the report (value added, fleshy, unweaned and the like) are left out of the averages. ' : '') +
       'Reported by USDA AMS, not the barn.</p>' + pageLink(b) + '</section>';
@@ -330,10 +419,59 @@
     el.hidden = false;
   }
 
+  /* The answer box (Dec 15): the nearest sale's price for the weight class picked, first on a phone screen. ZIP: the
+     first barn in the list's order that sold the class; state: the same over the state's list (its USDA summary first). */
+  function clsSelect() {
+    return '<select id="sb-cls" aria-label="Weight class">' + CLASSES.map(function (c) {
+      return '<option value="' + c + '"' + (c === S.cls ? ' selected' : '') + '>' + clsName(c) + '</option>';
+    }).join('') + '</select>';
+  }
+  function renderAnswer(list, where) {
+    var el = $('sb-answer');
+    if (!el) return;
+    if (!list) { el.hidden = true; el.innerHTML = ''; return; }
+    var a = answer(list, S.sex, S.grade, S.cls), h = '<p class="sb-ah">' + where + ': ' + clsSelect() + ' ' + sexWord() + '</p>';
+    if (!a) {
+      h += '<p class="sb-src">None of these barns sold ' + clsName(S.cls) + ' ' + sexWord() + ' on its latest sale. Pick another weight.</p>';
+    } else {
+      var b = a.barn, s0 = b.sales[0], r = a.row, key = keyFor(b, S.sex, S.grade);
+      var pr = classRows(b, key).filter(function (x) { return x.cls === S.cls; })[0], ya = yearAgo(b, S.sex, S.cls), sp = spread(b, S.grade, S.cls);
+      var ch = [];
+      if (pr && pr.chg != null) ch.push((pr.chg > 0 ? 'Up ' + money(pr.chg) : pr.chg < 0 ? 'Down ' + money(-pr.chg) : 'Unchanged') + ' from ' + shortDate(b.sales[1].date));
+      if (ya) ch.push((ya.chg > 0 ? 'up ' + money(ya.chg) : ya.chg < 0 ? 'down ' + money(-ya.chg) : 'unchanged') + ' from a year ago' + (b.grades === 'all' ? '' : '*'));
+      if (sp) ch.push('steers over heifers ' + money(sp.cwt));
+      if (ch.length) ch[0] = ch[0].charAt(0).toUpperCase() + ch[0].slice(1);
+      h += '<p class="sb-ap"><b>' + money(r.cwt) + '</b> a cwt <span class="sb-dot">&middot;</span> <b>' + money(perHead(r), 0) + '</b> a head</p>' +
+        '<p class="sb-aw"><b>' + esc(title(b)) + '</b>' + (b.town ? ', ' + esc(b.town) + ', ' + esc(b.state) : '') + (a.mi != null ? ', ' + Math.round(a.mi) + ' mi' : '') +
+        '. Sale of ' + niceDate(s0.date) + ': ' + r.head + ' head at ' + r.avg_wt + ' lb.</p>' +
+        (ch.length ? '<p class="sb-ac">' + ch.join(', ') + ' a cwt.</p>' : '') +
+        '<p class="sb-src">' + esc(gradeWords(b)) + ', USDA AMS.' + (ya && b.grades !== 'all' ? ' *Grades 1 and 1-2 together on both sales.' : '') +
+        (a.closer.length ? ' ' + (a.closer.length === 1 ? 'One barn listed ahead' : a.closer.length + ' barns listed ahead') + ' sold none.' : '') + '</p>';
+    }
+    el.innerHTML = h;
+    el.hidden = false;
+  }
+  /* What moved this week, by state: each USDA state summary's latest report against the one before, one line each,
+     most head first, for the sex and grade picked */
+  var MOVED_TOP = 6;
+  function renderMoved(states) {
+    var box = $('sb-moved');
+    if (!box) return;
+    var key = S.sex + '|' + S.grade, t = today();
+    var ms = states.map(function (b) { return moved(b, key, t); }).filter(Boolean)
+      .sort(function (x, y) { return y.receipts - x.receipts || (x.state < y.state ? -1 : 1); });
+    if (!ms.length) { box.hidden = true; return; }
+    $('sb-moved-k').textContent = 'Medium and Large ' + S.grade + ' ' + sexWord();
+    var li = ms.map(function (m) { return '<li><b>' + esc(ST[m.state] || m.state) + '</b>, ' + esc(movedText(m)) + '</li>'; });
+    $('sb-moved-l').innerHTML = li.slice(0, MOVED_TOP).join('') + (li.length > MOVED_TOP ? '<li class="sb-mall"><details><summary>All ' + li.length +
+      ' states</summary><ul>' + li.slice(MOVED_TOP).join('') + '</ul></details></li>' : '');
+    box.hidden = false;
+  }
+
   function render() {
     var out = $('sb-results'), D = S.data;
     if (!D) return;
-    var barns = (D.barns || []).filter(hasSales), states = (D.states || []).filter(hasSales), own = D.own || [];
+    var barns = finderBarns(D), states = (D.states || []).filter(hasSales), own = D.own || [];
     if (!barns.length && !states.length) return;
     renderGlance(states);
     $('sb-empty').hidden = true;
@@ -343,7 +481,9 @@
       var inState = barns.filter(function (b) { return b.state === S.state; });
       var sum = states.filter(function (b) { return b.state === S.state; });
       var ownIn = own.filter(function (b) { return b.state === S.state; });
-      stateBarns(sum.concat(inState), S.state, t0).forEach(function (b) {
+      var sl = stateBarns(sum.concat(inState), S.state, t0);
+      renderAnswer(sl.map(function (b) { return { barn: b, mi: S.here ? miles(S.here, b) : null, stale: isOld(b, t0) }; }), 'Latest sale in ' + esc(ST[S.state] || S.state));
+      sl.forEach(function (b) {
         shown.push(b);
         if (isOld(b, t0)) gone += card(b, S.here ? miles(S.here, b) : null); else h += card(b, S.here ? miles(S.here, b) : null);
       });
@@ -355,6 +495,7 @@
       $('sb-head').textContent = inState.length || sum.length || ownIn.length ? 'Barns in ' + S.state : 'No barn on file in ' + S.state + ' yet';
     } else if (S.here) {
       var n = nearest(barns, S.here, MAX_NEAR, NEAR_MILES, today());
+      renderAnswer(n.list, n.far ? 'Closest sale on file' : 'Nearest sale');
       n.list.forEach(function (x) {
         shown.push(x.barn);
         if (x.stale) gone += card(x.barn, x.mi); else h += card(x.barn, x.mi);
@@ -368,14 +509,18 @@
       if (gone) h += '<h3 class="sb-ownh">' + OLD_HEAD + '</h3>' + gone;
       $('sb-head').textContent = n.far ? 'No barn on file within ' + NEAR_MILES + ' miles of ' + S.label + '. The closest:' : 'Nearest barns to ' + S.label;
     } else {
+      renderAnswer(null);
       $('sb-head').textContent = 'Enter a ZIP or pick a state';
     }
+    renderMoved(states);
     out.innerHTML = h;
     unhold();
     S.shown = shown.length ? shown : states.slice().sort(function (a, b) { return (b.sales[0].receipts || 0) - (a.sales[0].receipts || 0); });
     renderVog();
     var latest = barns.concat(states).map(function (b) { return b.sales[0].date; }).sort().pop();
-    $('sb-asof').textContent = barns.length + ' barns with a sale on file' + (own.length ? ', and ' + own.length + ' more listed that USDA does not report' : '') +
+    var nst = {};
+    barns.concat(states).forEach(function (b) { nst[b.state] = 1; });
+    $('sb-asof').textContent = barns.length + ' barns in ' + Object.keys(nst).length + ' states with a sale on file' + (own.length ? ', and ' + own.length + ' more listed that USDA does not report' : '') +
       '. Newest sale ' + niceDate(latest) + '. Checked ' + niceDate(String(D.updated).slice(0, 10)) + '.';
   }
 
@@ -384,8 +529,8 @@
   function renderVog() {
     var box = $('vog'), sel = $('vog-barn'), out = $('vog-out');
     if (!box || !sel || !out) return;
-    var key = S.sex + '|' + S.grade, t = today();
-    var opts = S.shown.map(function (b) { return { b: b, v: valueOfGain(b.sales[0], key, t), id: b.id || b.state }; })
+    var t = today();
+    var opts = S.shown.map(function (b) { return { b: b, v: valueOfGain(b.sales[0], keyFor(b, S.sex, S.grade), t), id: b.id || b.state }; })
       .filter(function (o) { return o.v.ok; });
     box.hidden = false;
     var keep = S.vogPick || sel.value;
@@ -449,6 +594,7 @@
     if (saved) {
       if (saved.sex === 'steers' || saved.sex === 'heifers') S.sex = saved.sex;
       if (saved.grade === '1' || saved.grade === '1-2') S.grade = saved.grade;
+      if (CLASSES.indexOf(+saved.cls) >= 0) S.cls = +saved.cls;
       if (/^\d{5}$/.test(saved.zip || '')) $('sb-zip').value = saved.zip;
       if (/^[A-Z]{2}$/.test(saved.state || '')) S.state = saved.state;
       if ($('vog-cog') && /^\$?\d{0,2}(\.\d{0,3})?$/.test(saved.cog || '')) $('vog-cog').value = saved.cog || '';
@@ -467,14 +613,17 @@
     sync();
     seg('data-sex', function (v) { S.sex = v; });
     seg('data-grade', function (v) { S.grade = v; });
+    if ($('sb-answer')) $('sb-answer').addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'sb-cls' && CLASSES.indexOf(+e.target.value) >= 0) { S.cls = +e.target.value; save(); render(); var c = $('sb-cls'); if (c) c.focus(); }
+    });
     $('sb-go').addEventListener('click', byZip);
     $('sb-zip').addEventListener('keydown', function (e) { if (e.key === 'Enter') byZip(); });
     $('sb-state').addEventListener('change', function () { S.state = this.value; save(); render(); });
     getJSON(DATA + '?t=' + Math.floor(Date.now() / 6e5), 9000).then(function (d) {
-      if (!d || !((d.barns || []).some(hasSales) || (d.states || []).some(hasSales))) return unwait();
+      if (!d || !(finderBarns(d).length || (d.states || []).some(hasSales))) return unwait();
       S.data = d;
       var st = {}, sel = $('sb-state');
-      (d.barns || []).concat(d.states || []).forEach(function (b) { if (hasSales(b)) st[b.state] = 1; });
+      finderBarns(d).concat(d.states || []).forEach(function (b) { if (hasSales(b)) st[b.state] = 1; });
       (d.own || []).forEach(function (b) { if (/^[A-Z]{2}$/.test(b.state || '')) st[b.state] = 1; });
       Object.keys(st).sort().forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = k; sel.appendChild(o); });
       $('sb-controls').hidden = false;
