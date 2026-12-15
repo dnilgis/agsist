@@ -66,17 +66,20 @@
     return age > OLD_DAYS ? 2 : age > STALE_DAYS ? 1 : 0;
   }
   function isOld(b, todayIso) { return hasSales(b) && tier(b, todayIso) === 2; }
-  /* Dec 15 benchmark (fx/cattle-fresh): no barn is ever dropped. Within range, the barns with a sale in the last
-   * OLD_DAYS come first (fresh before 15 to 30 days, each by miles), at most max of them; after them every barn in range
-   * whose newest sale is older than that, by miles, each card saying "Last sale <date>". With no barn in range, the 3
-   * closest in the same order. (Dec 6 dropped a barn quiet past GONE_DAYS, Sheldon IA; it now lists last instead.) */
+  /* Dec 15 benchmark (fx/cattle-fresh): no barn is ever dropped. Within range: the max nearest barns with a sale in the
+   * last OLD_DAYS, shown fresh first (within STALE_DAYS, then 15 to 30 days, each by miles: the Dec 6 order); after them
+   * every barn in range whose newest sale is older than OLD_DAYS, by miles, each card saying "Last sale <date>". The
+   * max is taken by miles before the fresh-first order, so a barn in town with a sale 19 days ago is never pushed off
+   * by fresher barns farther away. With no barn in range, the 3 closest in the fresh-first order. (Dec 6 dropped a barn
+   * quiet past GONE_DAYS, Sheldon IA; it now lists last instead.) */
   function nearest(barns, here, max, within, todayIso) {
+    function order(x, y) { return x.tier - y.tier || x.mi - y.mi; }
     var all = (barns || []).filter(function (b) { return hasSales(b) && isFinite(b.lat) && isFinite(b.lon); })
       .map(function (b) { var t = tier(b, todayIso); return { barn: b, mi: miles(here, b), old: t > 0 ? 1 : 0, tier: t, stale: t === 2 }; })
-      .sort(function (x, y) { return x.tier - y.tier || x.mi - y.mi; });
+      .sort(function (x, y) { return x.mi - y.mi; });
     var close = all.filter(function (x) { return x.mi <= within; });
-    if (!close.length) return { list: all.slice(0, 3), far: true };
-    var live = close.filter(function (x) { return !x.stale; }).slice(0, max);
+    if (!close.length) return { list: all.slice().sort(order).slice(0, 3), far: true };
+    var live = close.filter(function (x) { return !x.stale; }).slice(0, max).sort(order);
     return { list: live.concat(close.filter(function (x) { return x.stale; })), far: false };
   }
   /* One state's barns: newest-sale tier first (the "Last sale <date>" barns last), the file's order within a tier. */
