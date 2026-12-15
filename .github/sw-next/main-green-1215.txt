@@ -1,1 +1,0 @@
-Break-even: the price bar stays up when the picked contract has no close
