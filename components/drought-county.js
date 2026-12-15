@@ -40,6 +40,11 @@
       if(!now[0])say='No part of the county is dry or in drought on this map.';
       else if(!now[1])say='Not in drought. '+f1(now[0])+'% of it is abnormally dry (D0).';
       else say='<strong>'+f1(now[1])+'%</strong> of the county is in drought (D1 or worse)'+(now[2]?'; <strong>'+f1(now[2])+'%</strong> severe (D2) or worse':'')+(now[3]?'; '+f1(now[3])+'% extreme (D3) or worse':'')+'.';
+      /* the drought share's change in words, beside the answer: the same subtraction the table shows */
+      var mv=[];
+      if(wk1&&(now[1]||wk1[1]))mv.push(chg(now[1],wk1[1])+' from a week before');
+      if(wk4&&(now[1]||wk4[1]))mv.push(chg(now[1],wk4[1])+' from four weeks before');
+      if(mv.length)say+=' In drought: '+mv.join(', ')+'.';
       head+='<p class="dm-county-say" style="margin:.1rem 0 .3rem;font-size:.98rem">'+say+'</p>';
       return head+bar+key+t+'<p style="margin:0 0 .6rem;font-size:.8rem;color:var(--text-muted)">Percent of the county&rsquo;s area, U.S. Drought Monitor county statistics (NDMC). Each row counts that category and every worse one; the bar splits them. A week before is the map valid '+esc(day(w.prev))+'; four weeks before, '+esc(day(w.prev4))+'.'+(old?' <strong>This is not the newest map: the weekly read is late.</strong>':'')+'</p>';
     }
@@ -79,6 +84,7 @@
       var st=c.station||{},gauge=(st.net==='cocorahs'?'CoCoRaHS volunteer gauge':'NOAA weather station')+(st.name?' at '+esc(st.name):'');
       var thru=esc(day(c.as_of));
       var t='Since Jan 1: <strong>'+inch(c.total)+'</strong>'+(c.pct!=null?', <strong>'+c.pct+'% of usual</strong> (usual '+inch(c.usual)+')':'')+', through '+thru+'.';
+      var lately=recentHtml(c,thru);
       var m=c.months||[],li=[],first=0; /* months run from January */
       for(var j=Math.max(0,m.length-2);j<m.length;j++){
         var x=m[j];if(!x||!x[3])continue;
@@ -86,8 +92,22 @@
         var gap=x[2]<x[3]?' (gauge reported '+x[2]+' of '+x[3]+' days)':'';
         li.push(part+': '+inch(x[0])+(x[1]!=null?', usual '+inch(x[1]):'')+gap);
       }
-      return head+'<p style="margin:0 0 .2rem">'+t+'</p>'+(li.length?'<ul style="margin:.1rem 0 .2rem;padding-left:1.1rem">'+li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'')
+      return head+lately+'<p style="margin:0 0 .2rem">'+t+'</p>'+(li.length?'<ul style="margin:.1rem 0 .2rem;padding-left:1.1rem">'+li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>':'')
         +'<p style="margin:0 0 .6rem;font-size:.8rem;color:var(--text-muted)">One '+gauge+(c.missing?', which missed '+c.missing+(c.missing===1?' day':' days')+' this year':'')+'. Usual is the 1991-2020 normal (NOAA) added up over the days it reported. Daily records via RCC-ACIS.</p>';
+    }
+    /* The last 30 and 60 days at the same gauge (r30, r60 in the state file: [inches, usual or
+       null, percent or null], "m" when a day in the window has no reading). Written by the rain
+       fetch from the gauge's own days and NOAA's 1991-2020 daily normals; a window with a missing
+       day says so and shows no figure. */
+    function recentOne(x,n){
+      if(x==null)return '';
+      if(x==='m')return '<li>Last '+n+' days: not shown, the gauge missed a day in them</li>';
+      if(!x||x.length!==3)return '';
+      return '<li>Last '+n+' days: <strong>'+inch(x[0])+'</strong>'+(x[2]!=null?', <strong>'+x[2]+'% of usual</strong> (usual '+inch(x[1])+')':x[1]!=null?' (usual '+inch(x[1])+')':'')+'</li>';
+    }
+    function recentHtml(c,thru){
+      var li=recentOne(c.r30,30)+recentOne(c.r60,60);
+      return li?'<ul class="dm-lately" style="margin:.1rem 0 .3rem;padding-left:1.1rem">'+li+'</ul><p style="margin:0 0 .3rem;font-size:.8rem;color:var(--text-muted)">Rain lately, through '+thru+'.</p>':'';
     }
     function missingYears(d){
       if(d.missing_years)return d.missing_years.map(Number);
@@ -114,16 +134,17 @@
         Array.prototype.forEach.call(list.querySelectorAll('button'),function(b){b.addEventListener('click',function(){pick(hits[+b.getAttribute('data-k')]);});});
       }).catch(function(){list.innerHTML='<span style="font-size:.82rem;color:var(--text-muted)">The county list did not load. Reload the page.</span>';});
     }
-    function pick(h){
+    function pick(h,saved){
       list.innerHTML='';q.value=h[1];out.textContent='Loading '+h[1]+'\u2026';
+      var note=saved?'<p class="dm-saved" style="margin:0 0 .3rem;font-size:.8rem;color:var(--text-muted)">From the place saved on this device. Type another county to change it.</p>':'';
       var wkP=loadWeek();
       fetch('https://dnilgis.github.io/agsist-data/data/atlas/counties/'+h[0]+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(c){return wkP.then(function(w){return [c,w];});}).then(function(cw){
-        var c=cw[0],wkb=weekHtml(cw[1],h[0])+streakHtml(cw[1],h[0])+'<div id="dm-county-rain"></div>';
-        remember(h);
+        var c=cw[0],wkb=weekHtml(cw[1],h[0])+'<div id="dm-county-rain"></div>'+streakHtml(cw[1],h[0]);
+        if(!saved)remember(h);
         if(q.value!==h[1])return;
         var d=c.drought||{},links='<a href="'+esc(h[2])+'" style="color:var(--gold)">Full county record in the Atlas</a>';
         if(d.status!=='ok'){
-          out.innerHTML='<strong>'+esc(h[1])+'</strong>'+wkb+'<div style="font-weight:700;margin:.1rem 0 .15rem">Since 2000</div>Withheld in the Atlas ('+esc(String(d.status||'no drought record').replace(/^withheld:\s*/,''))+'). '+links;
+          out.innerHTML=note+'<strong>'+esc(h[1])+'</strong>'+wkb+'<div style="font-weight:700;margin:.1rem 0 .15rem">Since 2000</div>Withheld in the Atlas ('+esc(String(d.status||'no drought record').replace(/^withheld:\s*/,''))+'). '+links;
           return;
         }
         var miss=missingYears(d),exc=miss.length?' except '+miss.join(', '):'';
@@ -135,7 +156,7 @@
         if(miss.length)rows.push(miss.join(', ')+' left out: the Atlas copy of that year is incomplete, so it is in no total here');
         if(wy&&wy.d2>0)rows.push('Worst year: '+wy.year+', '+wy.d2+' weeks'+(wy.tied&&wy.tied.length?' (tied with '+wy.tied.join(', ')+')':''));
         var built=c.generated?new Date(c.generated).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):'';
-        out.innerHTML='<strong>'+esc(h[1])+'</strong>'+wkb+'<div style="font-weight:700;margin:.1rem 0 .15rem">Since 2000</div>Weeks with at least half the county in D2 or worse:'
+        out.innerHTML=note+'<strong>'+esc(h[1])+'</strong>'+wkb+'<div style="font-weight:700;margin:.1rem 0 .15rem">Since 2000</div>Weeks with at least half the county in D2 or worse:'
           +'<ul style="margin:.3rem 0 .4rem;padding-left:1.1rem">'+rows.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>'
           +'<span style="font-size:.8rem;color:var(--text-muted)">U.S. Drought Monitor county statistics (NDMC), counted by the Atlas'+(built?', built '+esc(built):'')+'. Half the county is the Atlas&rsquo;s line, not an FSA program rule.</span>'
           +'<div id="dm-county-links" style="margin-top:.4rem">'+links+'</div>';
@@ -165,8 +186,26 @@
       var f=null;
       try{f=new URLSearchParams(location.search).get('county');}catch(e){}
       if(!f){try{f=localStorage.getItem('agsist-drought-county');}catch(e){}}
-      if(!f||!/^\d{5}$/.test(f))return;
+      if(!f||!/^\d{5}$/.test(f))return fromPlace();
       loadIdx().then(function(a){for(var i=0;i<a.length;i++){if(a[i][0]===f){pick(a[i]);return;}}}).catch(function(){});
+    }
+    /* No county picked yet: the place saved on this browser (the ZIP or spot in the header), when
+       it names one county without doubt. Two counties of that name in the state (Baltimore city and
+       county): nothing is picked. */
+    function placeKey(t){return String(t||'').toLowerCase().replace(/\s+(county|parish|borough|census area|city and borough|municipality)$/,'').replace(/^st\.?\s+/,'saint ').replace(/[^a-z]/g,'');}
+    function matchPlace(a,st,cty){
+      if(!/^[A-Z]{2}$/.test(st||'')||!cty)return null;
+      var k=placeKey(cty),hits=[];
+      for(var i=0;i<a.length;i++){var p=String(a[i][1]).split(', ');if(p[1]===st&&placeKey(p[0])===k)hits.push(a[i]);}
+      return hits.length===1?hits[0]:null;
+    }
+    window.agsistDroughtMatchPlace=matchPlace;
+    function fromPlace(){
+      var P=window.AgSavedPlace;if(!P||!P.full)return;
+      try{P.full().then(function(p){
+        if(!p||!p.state||!p.county||q.value.trim())return;
+        loadIdx().then(function(a){var h=matchPlace(a,p.state,p.county);if(h&&!q.value.trim()){pick(h,true);}}).catch(function(){});
+      },function(){});}catch(e){}
     }
     q.addEventListener('input',show);
     startFrom();
