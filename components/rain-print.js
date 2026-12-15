@@ -347,8 +347,8 @@
     while (k < n) { t += 86400000; cur = new Date(t).toISOString().slice(0, 10); if (isBizDay(cur, hol)) k++; }
     return cur;
   }
-  /* THE DIGITAL FILE AFTER THE MAIL (Dec 15, 2026 audit J3). Past both cutoffs the Christmas line said "The digital
-     file comes by email in 1 business day" through Dec 25, but ordered Thu Dec 24 the proof (and the file with the OK)
+  /* THE DIGITAL FILE AFTER THE MAIL (Dec 15, 2026 audit J3). Past both cutoffs the Christmas line promised the digital
+     file by email in 1 business day through Dec 25, but ordered Thu Dec 24 the proof (and the file with the OK)
      comes Mon Dec 28, after the holiday and the weekend. The day the proof comes, by the same business-day sum the
      Christmas dates use (proof_business_days, weekends and holidays skipped), while that is Dec 24 or earlier; else ''
      (and '' when the number is missing: no promise from a guess). From that day the line leads with the card, which
