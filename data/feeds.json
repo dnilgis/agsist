@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 113,
- "with_known_cadence": 113,
+ "count": 114,
+ "with_known_cadence": 114,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -1746,6 +1746,30 @@
   },
   {
    "path": "data/land-sales/map/mi.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/mn.json",
    "pages": [
     "land-sales/index.html"
    ],
