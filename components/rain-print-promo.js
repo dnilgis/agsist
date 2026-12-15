@@ -155,8 +155,8 @@
     if (mode === 'land') return 'For the landlord or the tenant: a year of rain on the home farm or the rented ground, printed for the wall. Order framed by ' + shortDate(by) + '.';
     return "A year of your farm's rain, as a gift. Order framed by " + shortDate(by) + '.';
   }
-  // The homepage card: {angle, title, text, price} or null.
-  function cardFor(cfg, today) {
+  // The homepage card: {angle, title, text, price} or null. zip: the saved ZIP, if any (the gift card opens this year's print there).
+  function cardFor(cfg, today, zip) {
     if (!cfg || cfg.promote !== true || !ISO.test(today || '')) return null;
     var price = typeof cfg.print12x18 === 'number' && cfg.print12x18 > 0
       ? 'Prints from $' + cfg.print12x18 + ', shipping included.' : '';
@@ -170,7 +170,8 @@
     }
     var dec24 = cut.slice(0, 4) + '-12-24';   // the cutoff's own December, so a stale cutoff never runs a gift line all next year
     if (cut && today > cut && today <= dec24 && typeof cfg.gift_card_title === 'string' && cfg.gift_card_title) {
-      return { angle: 'gift', title: 'Still need a gift?', href: '/rain-print', cta: 'Make yours',
+      // this year's print, like the late line (Dec 14, 2026: plain /rain-print opened on last year, which no longer comes by Christmas)
+      return { angle: 'gift', title: 'Still need a gift?', href: lateHref(zip, today), cta: 'Make yours',
         text: 'Give this year’s Rain Print. Print a card to give now, for under the tree; the print ships in January, once the year is in.', price: price };
     }
     return { angle: 'evergreen', title: 'A year of rain, printed for the wall', href: '/rain-print', cta: 'Make yours',
@@ -184,9 +185,9 @@
     var y = pc.slice(0, 4);
     if (fc.slice(0, 4) !== y || today < y + '-10-01' || today > y + '-12-25') return '';
     if (today <= pc && today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + ', a print by ' + shortDate(pc) + '.';
-    if (today <= pc) return 'For Christmas delivery, order a print by ' + shortDate(pc) + '. A framed print ordered now ships after Christmas.';
-    if (today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + '. A print ordered now ships after Christmas.';
-    return 'A past year ordered now ships after Christmas. The digital file still comes by email in 1 business day, or give this year\u2019s print: a card to give now, the print in January.';
+    if (today <= pc) return 'For Christmas delivery, order a print by ' + shortDate(pc) + '. A framed print ordered now arrives after Christmas.';
+    if (today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + '. A print ordered now arrives after Christmas.';
+    return 'A past year ordered now arrives after Christmas. The digital file still comes by email in 1 business day, or give this year\u2019s print: a card to give now, the print in January.';
   }
   // Where "see" points: the saved ZIP and last year when known, else the plain page.
   function seeHref(zip, today) {
@@ -252,10 +253,10 @@
       var el = els[i], mode = resolveMode(cfg, el.getAttribute('data-rain-print-promo') || '', today);
       var place = mode || 'gift';
       if (mode === 'card') {
-        var c = cardFor(cfg, today);
+        var c = cardFor(cfg, today, savedZip());
         if (!c) continue;
         css();
-        el.innerHTML = '<div class="rp-card"><a class="rp-card-main" href="' + esc(withSrc(withFrom(c.href, 'home'), c.href === '/rain-print' ? srcTag(el.getAttribute('data-src'), root.location && root.location.pathname) : '')) + '" data-from="home" data-placement="home-card-' + c.angle + '">' +
+        el.innerHTML = '<div class="rp-card"><a class="rp-card-main" href="' + esc(withSrc(withFrom(c.href, 'home'), /^\/rain-print(?:\?|$)/.test(c.href) ? srcTag(el.getAttribute('data-src'), root.location && root.location.pathname) : '')) + '" data-from="home" data-placement="home-card-' + c.angle + '">' +
           '<span class="rp-card-i"><img src="/img/photos/rp-slot-card.jpg" width="720" height="480" alt="A framed Rain Print of Chetek, Wisconsin, 2025, hanging on a wall: the year\u2019s rain below the line, snow above" loading="lazy" decoding="async"></span>' +
           '<span class="rp-card-b"><span class="rp-card-t">' + esc(c.title) + '</span><span class="rp-card-x">' + esc(c.text) + '</span>' +
           '<span class="rp-card-p">' + (c.price ? esc(c.price) + ' ' : '') + '<b>' + esc(c.cta) + ' &rarr;</b></span></span></a>' +
