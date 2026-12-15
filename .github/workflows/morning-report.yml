@@ -3,7 +3,7 @@ name: Morning report
 on:
   schedule:
     - cron: '40 11,12 * * *'
-    # the evening report, 5:47 pm Central: 22:47 UTC in CDT, 23:47 UTC in CST (the gate picks the one that is 5:47 pm)
+    # evening run approved Dec 15: 5:47 pm Central is 22:47 UTC in CDT, 23:47 UTC in CST
     - cron: '47 22,23 * * *'
   workflow_run:
     workflows: ["Fetch Grain Bids", "Tick 04"]
@@ -150,14 +150,8 @@ jobs:
           SNAPSHOT: .morning-report/counts.json
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
           KIND: ${{ needs.gate.outputs.kind }}
-          # the evening report sends only when this repository variable is 1; until then it is a dry run
           EVENING_REPORT_LIVE: ${{ vars.EVENING_REPORT_LIVE }}
-        run: |
-          if [ "$KIND" = evening ]; then
-            python3 scripts/morning_report.py --evening
-          else
-            python3 scripts/morning_report.py
-          fi
+        run: python3 scripts/morning_report.py
       - name: Reader counts by area to the private-data branch
         if: ${{ !cancelled() && inputs.dry_run != true && needs.gate.outputs.kind != 'evening' }}
         continue-on-error: true
