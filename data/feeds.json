@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 114,
- "with_known_cadence": 114,
+ "count": 116,
+ "with_known_cadence": 116,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -1020,6 +1020,33 @@
    "why_quiet": "Every elevator the bid network knows, read or not. The town page builder lists the ones it cannot read, with a link for the elevator to ask to post its own bids, and the elevator desk matches each request against it. Unreachable means the town pages leave that list out and the desk says to check by hand; nothing breaks."
   },
   {
+   "path": "data/drought/county-week.json",
+   "pages": [
+    "farm-programs.html"
+   ],
+   "written_by": [
+    "Drought county week"
+   ],
+   "touched_by": [
+    "Accuracy pass",
+    "Drought county week",
+    "Fetch Grain Bids",
+    "Friday Chart spec"
+   ],
+   "cadence": "2 launches on a fixed schedule at about 8am, 9am Central",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "52 13 * * 4",
+    "37 14 * * 5"
+   ],
+   "max_gap_hours": 143.2,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
    "path": "data/drought/summary.json",
    "pages": [
     "rain.html"
@@ -1258,6 +1285,30 @@
    "max_gap_hours": null,
    "quiet": null,
    "why_quiet": null
+  },
+  {
+   "path": "data/farm-programs/lfp.json",
+   "pages": [
+    "farm-programs.html"
+   ],
+   "written_by": [
+    "Disaster designations"
+   ],
+   "touched_by": [
+    "Disaster designations",
+    "Rebuild Feed Manifest"
+   ],
+   "cadence": "1 launch on a fixed schedule at about 5am Central",
+   "curated": false,
+   "planned": true,
+   "external": false,
+   "url": null,
+   "crons": [
+    "47 10 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": "planned",
+   "why_quiet": "FSA's LFP eligible county list has not been read yet. Until it is, no page shows an LFP list line."
   },
   {
    "path": "data/fert-prices/2863.json",
