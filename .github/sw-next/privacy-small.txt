@@ -1,0 +1,1 @@
+Privacy: the weather and bids lookup sends the map service your place to about 1 km, not the exact spot; the elevator sign-up map loads its map code from this site (geo.js?v=43)

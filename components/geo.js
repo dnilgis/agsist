@@ -649,8 +649,11 @@ function fetchWeather(lat, lon, label, known) {
 // Writes to BOTH window.AGSIST_GEO (legacy, used by bids-homepage.js) and
 // window.AGSIST_STATE.weather (primary, read by homepage RMA date lookup
 // and other pages that need refined location without another fetch).
+/* Dec 14: the map service gets the place to 2 decimals (about 1 km), never the
+   exact spot. Zoom 18 stays: it still returns the ZIP and county from the rounded point. */
+function geoRound(v) { return (Math.round(Number(v) * 100) / 100).toFixed(2); }
 function propagateLocation(lat, lon, label, known) {
-  fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lon+'&format=json&zoom=18&addressdetails=1')
+  fetch('https://nominatim.openstreetmap.org/reverse?lat='+geoRound(lat)+'&lon='+geoRound(lon)+'&format=json&zoom=18&addressdetails=1')
     .then(function(r) { return r.json(); })
     .then(function(geo) {
       var addr = (geo && geo.address) || {};
