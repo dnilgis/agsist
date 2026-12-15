@@ -1,1 +1,1 @@
-Cash bids: the median corn and soybean bid above the map, and a focus ring on the map states (cb-sample.js?v=15, usmap.js?v=3)
+Cash bids: the map states show a ring when you tab to them (cb-sample.js?v=15, usmap.js?v=3)
