@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-15-breakeven-no-price",
+ "date": "2026-12-15",
+ "title": "Break-even price bar stays put",
+ "line": "When the price file has no close for the picked contract, the break-even bar now says so and keeps its crop-year picker instead of vanishing.",
+ "link": "/breakeven"
+}
