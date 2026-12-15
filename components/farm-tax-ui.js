@@ -20,6 +20,7 @@
   function signed(v) { return (v > 0.004 ? '+' : '') + money(v); }
   function day(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso)); if (!m) return String(iso); return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]); }
   function pct(r) { return Math.round(r * 100) + '%'; }
+  var TICKS = ['ft-old1', 'ft-old2'];
   var FIELDS = ['ft-status', 'ft-profit', 'ft-wages', 'ft-other', 'ft-crop', 'ft-bu', 'ft-price', 'ft-prepay', 'ft-exp', 'ft-equip', 'ft-kind', 'ft-b1', 'ft-b2', 'ft-b3'];
 
   function lsGet() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -30,6 +31,7 @@
     if (!s || typeof s !== 'object') return;
     $('ft-keep').checked = true;
     FIELDS.forEach(function (id) { if (s[id] != null && $(id)) $(id).value = s[id]; });
+    TICKS.forEach(function (id) { if (typeof s[id] === 'boolean' && $(id)) $(id).checked = s[id]; });
     if (s['ft-price'] != null && s['ft-price'] !== '') st.priceTyped = true;
     if (s.ck) ckSet(s.ck);
   }
@@ -37,6 +39,7 @@
     if (!$('ft-keep').checked) { lsSet(null); return; }
     var o = {};
     FIELDS.forEach(function (id) { if ($(id)) o[id] = $(id).value; });
+    TICKS.forEach(function (id) { if ($(id)) o[id] = $(id).checked; });
     o.ck = ckGet();
     lsSet(JSON.stringify(o));
   }
@@ -116,9 +119,16 @@
     th.scope = 'row'; th.textContent = name; tr.appendChild(th);
     cell(tr, a); cell(tr, b); cell(tr, c); tb.appendChild(tr);
   }
+  /* the 65-or-over ticks: the spouse box counts only on a joint return, and is greyed out on the others */
+  function oldTicks(status) {
+    var you = $('ft-old1'), sp = $('ft-old2'), joint = status === 'mfj';
+    if (sp) sp.disabled = !joint;
+    return (you && you.checked ? 1 : 0) + (joint && sp && sp.checked ? 1 : 0);
+  }
   function render() {
     if (!F || !T) return;
-    var p = { status: $('ft-status').value, profit: val('ft-profit') || 0, wages: Math.max(0, val('ft-wages') || 0), other: val('ft-other') || 0 };
+    var status = $('ft-status').value;
+    var p = { status: status, profit: val('ft-profit') || 0, wages: Math.max(0, val('ft-wages') || 0), other: val('ft-other') || 0, old: oldTicks(status) };
     var e = T.estimate(F, p), k = T.per1000(F, p), edge = T.toNextEdge(F, p);
     var price = val('ft-price'), bu = val('ft-bu');
     $('ft-total').textContent = 'About ' + money(e.total) + ' of 2026 federal income and self-employment tax under the plan as it stands.';
@@ -171,12 +181,15 @@
         math.push('Schedule J: elect ' + cents(j.efi) + '; income tax ' + cents(j.without) + ' -> ' + cents(j.withJ));
       } else row(tb, 'Income averaging', 'No saving at these numbers', '', '$0');
     } else row(tb, 'Income averaging', 'Enter all three years', '', '');
+    if (e.status === 'mfs' && e.old > 0) warn.push('The ' + money(F.senior_deduction.amount) + ' deduction for those 65 or over needs a joint return if you are married, so it is left out here.');
+    else if (e.old > 0 && e.seniorEach < F.senior_deduction.amount) warn.push('Adjusted gross income over ' + money(F.senior_deduction.magi_over[e.status]) + ' cuts the ' + money(F.senior_deduction.amount) + ' deduction for those 65 or over to ' + money(e.seniorEach) + ' each.');
     $('ft-warn').textContent = warn.join(' ');
     math.unshift(
       'net earnings from self-employment = ' + cents(Math.max(0, p.profit)) + ' x 0.9235 = ' + cents(e.se.ne),
       'SE tax = ' + cents(e.se.ss) + ' Social Security + ' + cents(e.se.medicare) + ' Medicare = ' + cents(e.se.total),
       'AGI = ' + cents(p.profit) + ' + ' + cents(p.wages) + ' + ' + cents(p.other) + ' - ' + cents(e.se.half) + ' = ' + cents(e.agi),
-      'taxable income = ' + cents(e.agi) + ' - ' + cents(e.std) + ' standard deduction - ' + cents(e.qbi) + ' QBI = ' + cents(e.ti),
+      'taxable income = ' + cents(e.agi) + ' - ' + cents(e.std) + ' standard deduction' + (e.aged > 0 ? ' - ' + cents(e.aged) + ' more for 65 or over' : '') +
+        (e.senior > 0 ? ' - ' + cents(e.senior) + ' deduction for seniors' : '') + ' - ' + cents(e.qbi) + ' QBI = ' + cents(e.ti),
       'income tax on ' + cents(e.ti) + ' (2026 rate schedule) = ' + cents(e.incomeTax),
       'total = ' + cents(e.incomeTax) + ' + ' + cents(e.se.total) + (e.addlMedicare > 0.004 ? ' + ' + cents(e.addlMedicare) : '') + ' = ' + cents(e.total));
     $('ft-math').textContent = math.join('\n');
