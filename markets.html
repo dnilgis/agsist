@@ -197,7 +197,7 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
           <div class="pc-range-track"><div class="pc-range-fill" id="pcf-bean-near" style="width:0%"></div><div class="pc-range-dot" id="pcd-bean-near" style="left:0%"></div></div></div>
           <div><a href="/soybean-futures-prices" style="font-size:0.77rem;color:var(--gold);text-decoration:none">Full chart &rarr;</a></div>
         </div>
-        <div class="pc" id="pc-card-bean-nov"><div class="pc-head"><div class="pc-name">Beans</div><span class="pc-contract">Nov '27</span><span class="pc-unit">$/bu</span></div><div id="pcp-bean-nov" class="pc-price"><!--
+        <div class="pc" id="pc-card-bean-nov"><div class="pc-head"><div class="pc-name">Soybeans</div><span class="pc-contract">Nov '27</span><span class="pc-unit">$/bu</span></div><div id="pcp-bean-nov" class="pc-price"><!--
 --><!--SEED:mk:pcp-bean-nov-->$11.93¼<!--/SEED--><!--
 --></div><div id="pcc-bean-nov" class="pc-chg-val nc"><!--
 --><!--SEED:mk:pcc-bean-nov-->▼ −4¾¢ (−0.40%) &middot; Dec 14<!--/SEED--><!--
@@ -410,12 +410,14 @@ main > .breadcrumb{max-width:1400px;margin:12px auto 0;padding:0 var(--sp-lg)}
   /* Grain prices, moves and ranges: the site's one formatter (components/util.js). */
   function grain$(v){return v!=null?AG.px.price(v):'-';}
   /* Each market in its own unit (seed_static.py _mk_price is the twin):
-     livestock to the tick ($224.975/cwt), soybean oil in cents a pound,
-     the dollar index and the S&P as index points with no "$". */
-  var TICK={cattle:1,feeders:1,hogs:1},CENTS={soyoil:1},INDEX={dollar:1,sp500:1};
+     livestock to the tick ($224.975/cwt), live and feeder cattle with the
+     half-cent tick as a fraction the way grain shows a quarter ($321.87½, Sig
+     Dec 15, 2026), soybean oil in cents a pound, the dollar index and the S&P
+     as index points with no "$". */
+  var TICK={cattle:1,feeders:1,hogs:1},HALF={cattle:1,feeders:1},CENTS={soyoil:1},INDEX={dollar:1,sp500:1};
   /* toFixed first (exact binary value, as seed_static.py _fixed and the homepage do): silver's 56.995 close is $56.99 on every page;
      toLocaleString alone rounded the decimal text and printed $57.00 over the seeded $56.99 (audit N13, Oct 17) */
-  function num(v,key){return TICK[key]?AG.px.cash(v,{dollar:false}):Number((+v).toFixed(2)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function num(v,key){return HALF[key]?AG.px.price(+v*100,{dollar:false}):TICK[key]?AG.px.cash(v,{dollar:false}):Number((+v).toFixed(2)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function dollar$(v,key){if(v==null)return'-';var n=num(Math.abs(v),key);return (v<0?'\u2212':'')+(INDEX[key]||CENTS[key]?'':'$')+n+(CENTS[key]?'\u00a2':'');}
   function chgStr(net,pct,isGrain,key){if(net==null)return'-';if(isGrain)return AG.px.change(net,pct).t;var a=net>0?'▲':net<0?'▼':'';var s=net>0?'+':net<0?'\u2212':'';return (a?a+' ':'')+s+num(Math.abs(net),key)+(CENTS[key]?'\u00a2':'')+' ('+AG.px.pct(pct)+')';} /* cents first, percent second — reader request 2026-07-20 */
   var MK_NAMES={'corn':'Corn','corn-dec':'Dec corn','beans':'Soybeans','beans-nov':'Nov soybeans','wheat':'Wheat','oats':'Oats','cattle':'Live cattle','feeders':'Feeder cattle','hogs':'Lean hogs','milk':'Class III milk','crude':'Crude WTI','natgas':'Natural gas','meal':'Soybean meal','soyoil':'Soybean oil','gold':'Gold','silver':'Silver','dollar':'Dollar Index','sp500':'S&P 500'};
