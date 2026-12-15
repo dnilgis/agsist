@@ -192,7 +192,7 @@
     /* No county picked yet: the place saved on this browser (the ZIP or spot in the header), when
        it names one county without doubt. Two counties of that name in the state (Baltimore city and
        county): nothing is picked. */
-    function placeKey(t){return String(t||'').toLowerCase().replace(/\s+(county|parish|borough|census area|city and borough|municipality)$/,'').replace(/^st\.?\s+/,'saint ').replace(/[^a-z]/g,'');}
+    function placeKey(t){return String(t||'').toLowerCase().replace(/\s+(county|parish|borough|census area|city and borough|municipality|city)$/,'').replace(/^st\.?\s+/,'saint ').replace(/[^a-z]/g,'');}
     function matchPlace(a,st,cty){
       if(!/^[A-Z]{2}$/.test(st||'')||!cty)return null;
       var k=placeKey(cty),hits=[];
