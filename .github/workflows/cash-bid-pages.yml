@@ -121,6 +121,8 @@ jobs:
       - name: Each elevator's basis against its own 6-month record (site, once a day)
         continue-on-error: true
         timeout-minutes: 4
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
           python3 scripts/my_elevator.py --selftest > /dev/null || { echo "::warning::my elevator: selftest failed, nothing written"; exit 0; }
           git rev-parse -q --verify origin/raw > /dev/null || bash scripts/fetch_private.sh raw || { echo "::warning::my elevator: the snapshots were not read, nothing written"; exit 0; }
