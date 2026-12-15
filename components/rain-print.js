@@ -347,6 +347,26 @@
     while (k < n) { t += 86400000; cur = new Date(t).toISOString().slice(0, 10); if (isBizDay(cur, hol)) k++; }
     return cur;
   }
+  /* THE DIGITAL FILE AFTER THE MAIL (Dec 15, 2026 audit J3). Past both cutoffs the Christmas line said "The digital
+     file comes by email in 1 business day" through Dec 25, but ordered Thu Dec 24 the proof (and the file with the OK)
+     comes Mon Dec 28, after the holiday and the weekend. The day the proof comes, by the same business-day sum the
+     Christmas dates use (proof_business_days, weekends and holidays skipped), while that is Dec 24 or earlier; else ''
+     (and '' when the number is missing: no promise from a guess). From that day the line leads with the card, which
+     comes by email within minutes. rain-print.html's early copy and rain-print-promo.js count it the same way for the
+     days they can be in (test/rp-xmas-late.test.mjs). Pure. */
+  function fileByXmas(todayIso, j) {
+    var t = String(todayIso || ''), n = j && j.proof_business_days;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t) || !Number.isInteger(n) || n < 0 || n >= 40) return '';
+    var d = addBizDays(t, n, holidaysFor(j, t));
+    return d <= t.slice(0, 4) + '-12-24' ? d : '';
+  }
+  /* The Christmas line once both cutoffs have passed (through Dec 25), for a past year: the file's day while it still
+     comes by Christmas Eve, else the card first. cy: this year. */
+  function lateXmas(todayIso, j, cy) {
+    var d = fileByXmas(todayIso, j);
+    return d ? 'For Christmas: past years ordered now arrive after Christmas. Too late for the mail? The digital file comes by email by ' + shortDate(d) + ', or give a card now and the ' + cy + ' print in January.'
+      : 'For Christmas: give a card now, by email within minutes, and the ' + cy + ' print in January. A past year or the digital file ordered now comes after Christmas.';
+  }
   function christmasCutoff(j, id, year) {
     var tr = j && j.transit_business_days && j.transit_business_days[id];
     var parts = [j && j.proof_business_days, j && j.approve_business_days, j && j.ship_business_days, tr];
@@ -2027,7 +2047,7 @@
   var api = { buyLine: buyLine, xmasShort: xmasShort, promiseLine: promiseLine, GUARANTEE: GUARANTEE, familyMessage: familyMessage, countyFips: countyFips, encodeCode: encodeCode, decodeCode: decodeCode, toParams: toParams, fromParams: fromParams,
     designUrl: designUrl, shortUrl: shortUrl, STANDARD_LINK: STANDARD_LINK, SHEET: SHEET, sheetBoxes: sheetBoxes, safeInArt: safeInArt, standardMatrix: standardMatrix, normalize: normalize, defaults: defaults, dayIndex: dayIndex, LIMITS: LIMITS, STYLES: Object.keys(STYLE),
     chicagoToday: chicagoToday, yearMode: yearMode, lastRecorded: lastRecorded, cutoffNote: cutoffNote, xmasTap: xmasTap, GIFT_PREFIX: GIFT_PREFIX,
-    bizCutoffNote: bizCutoffNote, bizChristmasLine: bizChristmasLine, bizTownCheck: bizTownCheck, uspsHolidays: uspsHolidays, holidaysFor: holidaysFor, christmasCutoff: christmasCutoff, arriveBy: arriveBy, arriveText: arriveText, addBizDays: addBizDays, shortDate: shortDate, bizRows: bizRows, bizRowFor: bizRowFor, bizRange: bizRange, bizQuote: bizQuote, bizQuoteMax: function (j) { return bizQuoteMax(j, bizTiers(j && j.business_tiers)); }, BIZ_MIN: BIZ_MIN, BIZ_MAX: BIZ_MAX,
+    bizCutoffNote: bizCutoffNote, bizChristmasLine: bizChristmasLine, bizTownCheck: bizTownCheck, uspsHolidays: uspsHolidays, holidaysFor: holidaysFor, christmasCutoff: christmasCutoff, arriveBy: arriveBy, arriveText: arriveText, addBizDays: addBizDays, fileByXmas: fileByXmas, lateXmas: lateXmas, shortDate: shortDate, bizRows: bizRows, bizRowFor: bizRowFor, bizRange: bizRange, bizQuote: bizQuote, bizQuoteMax: function (j) { return bizQuoteMax(j, bizTiers(j && j.business_tiers)); }, BIZ_MIN: BIZ_MIN, BIZ_MAX: BIZ_MAX,
     printable: printable, hasUnprintable: hasUnprintable, dateProblems: dateProblems, dayProblem: dayProblem, LABEL_PRESETS: LABEL_PRESETS, checkoutRef: checkoutRef, hashRef: hashRef, orderRecord: orderRecord, frameColor: frameColor, frameOf: frameOf, shortRefOf: shortRefOf, cutLabels: cutLabels, linkProblem: linkProblem, sidPlain: sidPlain, stationName: stationName, stationParts: stationParts, stationLabel: stationLabel, milesText: milesText, geoPick: geoPick, geocodeQuery: geocodeQuery, shorterPlaces: shorterPlaces, placeLabel: placeLabel,
     parsePcpn: parsePcpn, snowTraceRaw: snowTraceRaw, derive: derive, previewArt: previewArt, paidText: paidText, paidFromUrl: paidFromUrl, dayWords: dayWords, markersOn: markersOn, placeLongOf: placeLongOf, cmpNoteFor: cmpNoteFor, closeOpenS: closeOpenS, notTwice: notTwice, thinWords: thinWords, againWords: againWords, priceDateFor: priceDateFor, ldPriceDates: ldPriceDates, suggestWords: suggestWords, stKey: stKey, pngWithDpi: pngWithDpi, jpegWithDpi: jpegWithDpi, showDry: showDry, DRY_MIN: DRY_MIN, stuckRun: stuckRun, STUCK_DAYS: STUCK_DAYS, STUCK_USUAL: STUCK_USUAL, stationNormal: stationNormal, stationExtremes: stationExtremes, pickStation: pickStation, placeShown: placeShown, placeTidy: placeTidy, townCase: townCase, missRank: missRank, snowStateOf: snowStateOf, snowCount: snowCount, snowCountry: snowCountry, snowLimitKm: snowLimitKm, pickWhy: pickWhy, snowWord: snowWord, SNOW_SLACK_MI: SNOW_SLACK_MI, overlayDaily: overlayDaily, stairPath: stairPath, riserSpan: riserSpan, locOf: locOf, isCanada: isCanada, orderPrices: orderPrices, daily: daily, stations: stations, geoFind: geoFind,
     cropInput: cropInput, orderCrop: orderCrop, tempInput: tempInput, histInput: histInput, withoutTemp: withoutTemp, tempStationOk: tempStationOk, tempWords: tempWords, TEMP_KINDS: TEMP_KINDS, HIST_MIN: HIST_MIN, TEMP_GAP_OK: TEMP_GAP_OK, OPT_FLAGS: OPT_FLAGS };
@@ -3235,7 +3255,6 @@
     // a gift card holder reads the card's banner, not the buying lines (2026-10-20)
     if (typeof GIFT !== 'undefined' && GIFT && (GIFT.usable || GIFT.prepaid)) { top.hidden = true; why.hidden = true; return; }
     // one product past its date and the other not: say which (2026-10-14, panel 3)
-    var lateMail = ' Too late for the mail? The digital file comes by email in 1 business day, or give a card now and the ' + CURRENT_YEAR + ' print in January.';
     var gift = giftYear(), ly = CURRENT_YEAR - 1;
     /* "Last year, by Christmas" beside "This year, in January" (2026-10-19, board B: a county link opened this
        year's print and nobody said last year still comes by Christmas). While a cutoff is ahead the first screen
@@ -3244,7 +3263,7 @@
       : TODAY <= pc ? 'as a print by ' + shortDate(pc) + ' (framed now arrives after Christmas)'
       : 'framed by ' + shortDate(fc) + ' (a print now arrives after Christmas)';
     var thisYr = 'This year (' + CURRENT_YEAR + ') is a card to give now, the print in January.';
-    top.textContent = late ? (gift ? 'For Christmas: a card to give now, the print in January.' : 'For Christmas: past years ordered now arrive after Christmas.' + lateMail)
+    top.textContent = late ? (gift ? 'For Christmas: a card to give now, the print in January.' : lateXmas(TODAY, J, CURRENT_YEAR))
       : gift ? 'For Christmas: ' + thisYr.charAt(0).toLowerCase() + thisYr.slice(1) + ' Last year (' + ly + ') comes by Christmas if you order it ' + by + '.'
       : 'For Christmas: last year (' + ly + '), or any past year, comes by Christmas if you order it ' + by + '. ' + thisYr;
     top.hidden = false;

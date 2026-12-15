@@ -177,8 +177,25 @@
     return { angle: 'evergreen', title: 'A year of rain, printed for the wall', href: '/rain-print', cta: 'Make yours',
       text: 'Type your town and see every rain of the year at the nearest weather station, printed on 13 x 19 paper. Free to make.', price: price };
   }
+  /* The day the digital file's proof comes, ordered today (proof_business_days business days: weekends, Christmas as
+     the Postal Service keeps it and the file's holidays off) while that is Dec 24 or earlier, else ''; '' with no proof
+     days (no promise from a guess). components/rain-print.js fileByXmas, for the days past the cutoffs (Dec 15, 2026
+     audit J3: ordered Dec 24 the file comes Dec 28; test/rp-xmas-late.test.mjs holds the copies to one answer). */
+  function fileByXmas(cfg, today) {
+    var n = cfg && cfg.proof_business_days, hol = cfg && Array.isArray(cfg.holidays) ? cfg.holidays : [];
+    if (!ISO.test(today || '') || typeof n !== 'number' || n % 1 || n < 0 || n >= 40) return '';
+    var e = today.slice(0, 4) + '-12-24', s = new Date(Date.parse(today.slice(0, 4) + '-12-25T12:00:00Z')).getUTCDay();
+    var x = Date.parse(today + 'T12:00:00Z'), k = 0, c = today;
+    while (k < n && c <= e) {
+      x += 864e5; c = new Date(x).toISOString().slice(0, 10);
+      var w = new Date(x).getUTCDay();
+      if (w && w < 6 && !(c === e && s === 6) && hol.indexOf(c) < 0) k++;
+    }
+    return c <= e ? c : '';
+  }
   /* The Christmas order-by sentence for /gifts-for-farmers, or '' outside
-     Oct 1..Dec 25 of the cutoffs' year or when a cutoff is missing. */
+     Oct 1..Dec 25 of the cutoffs' year or when a cutoff is missing. Past both cutoffs: the file's day while it still
+     comes by Christmas Eve, then the card first (it comes by email within minutes). */
   function xmasLine(cfg, today) {
     var pc = cfg && cfg.print_christmas_cutoff, fc = cfg && cfg.framed_christmas_cutoff;
     if (!ISO.test(pc || '') || !ISO.test(fc || '') || !ISO.test(today || '')) return '';
@@ -187,7 +204,10 @@
     if (today <= pc && today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + ', a print by ' + shortDate(pc) + '.';
     if (today <= pc) return 'For Christmas delivery, order a print by ' + shortDate(pc) + '. A framed print ordered now arrives after Christmas.';
     if (today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + '. A print ordered now arrives after Christmas.';
-    return 'A past year ordered now arrives after Christmas. The digital file still comes by email in 1 business day, or give this year\u2019s print: a card to give now, the print in January.';
+    var d = fileByXmas(cfg, today);
+    if (d) return 'A past year ordered now arrives after Christmas. The digital file still comes by email by ' + shortDate(d) + ', or give this year\u2019s print: a card to give now, the print in January.';
+    if (typeof (cfg && cfg.proof_business_days) !== 'number') return 'A past year ordered now arrives after Christmas. Give this year\u2019s print: a card to give now, the print in January.';
+    return 'Give this year\u2019s print: a card to give now, the print in January. The card comes by email within minutes; a past year or the digital file ordered now comes after Christmas.';
   }
   // Where "see" points: the saved ZIP and last year when known, else the plain page.
   function seeHref(zip, today) {
@@ -201,7 +221,7 @@
     if (/^\d{5}$/.test(String(zip || '')) && y > 1900) return '/rain-print?place=' + zip + '&year=' + y;
     return '/rain-print';
   }
-  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, lateOn: lateOn, lastDayOn: lastDayOn, lateLine: lateLine, xmasLine: xmasLine, seeHref: seeHref, lateHref: lateHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
+  var api = { srcTag: srcTag, withSrc: withSrc, withFrom: function (h, f) { return withFrom(h, f); }, isOn: isOn, lineFor: lineFor, cardFor: cardFor, lateOn: lateOn, lastDayOn: lastDayOn, lateLine: lateLine, xmasLine: xmasLine, fileByXmas: fileByXmas, seeHref: seeHref, lateHref: lateHref, chicagoToday: chicagoToday, gaugeHook: gaugeHook, autoMode: autoMode, resolveMode: resolveMode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.AgsistRainPromo = api;
 
