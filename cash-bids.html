@@ -527,6 +527,13 @@ html.cb-zip #cb-top,html.cb-zip #cb-sample{display:none}
 .cbx td b{display:block;font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--text)}
 .cbx td a{color:var(--brand,var(--gold));font-weight:600}
 .cbx-e,.cbx-t{display:block;color:var(--text-muted);font-size:.78rem;line-height:1.35}
+.cb-ans{max-width:34rem;margin:0 auto 1.1rem;padding:.75rem 0 .7rem;text-align:left;border-top:2px solid var(--brand,var(--gold));border-bottom:1px solid var(--border)}
+.cb-empty .cb-ans h2{font-family:inherit;font-size:.95rem;line-height:1.3;color:var(--text);margin:0 0 .5rem}
+.cb-ans-g{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.cb-ans-k{display:block;font-size:.78rem;font-weight:600;color:var(--text-muted)}
+.cb-ans-c b{display:block;font-family:'JetBrains Mono',monospace;font-size:1.65rem;line-height:1.15;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.cb-ans-b{display:block;font-size:.8rem;line-height:1.35;color:var(--text-dim)}
+.cb-empty p.cb-ans-f{max-width:none;margin:.55rem 0 0;font-size:.78rem;line-height:1.4;color:var(--text-muted)}
 
 </style>
 <link rel="stylesheet" href="/components/cb-layout.css?v=2">
@@ -678,6 +685,7 @@ html.cb-zip #cb-top,html.cb-zip #cb-sample{display:none}
     </details>
     <div id="cb-results" role="region" aria-label="Cash bid results">
       <div class="cb-empty">
+        <!--CB-ANS--><!--/CB-ANS-->
         <div class="cb-sample cb-sample-wait" id="cb-sample" aria-hidden="true"></div><noscript><style>.cb-sample-wait{display:none}</style></noscript>
         <!--CB-TOP--><section class="cb-top" id="cb-top" aria-labelledby="cb-top-h"><h2 id="cb-top-h">Highest posted bids in the biggest states</h2><p class="cbx-n">The 5 states with the most elevators AGSIST reads, each bid as the elevator posted it. Enter a ZIP code above for the bids near you.</p><table class="cbx"><thead><tr><th scope="col">State</th><th scope="col">Corn</th><th scope="col">Soybeans</th></tr></thead><tbody><tr><th scope="row">Iowa</th><td><b>$4.70</b> <a href="/cash-bids/iowa/davenport">Davenport</a><span class="cbx-e">River Valley Cooperative</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T19:53:09Z">Dec 14, 1:53 pm CT</time></span></td><td><b>$12.31</b> <a href="/cash-bids/iowa/wever">Wever</a><span class="cbx-e">Heartland Co-op</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-11T21:10:02Z">Dec 11, 3:10 pm CT</time></span></td></tr><tr><th scope="row">Nebraska</th><td><b>$4.70</b> <a href="/cash-bids/nebraska/bridgeport">Bridgeport</a><span class="cbx-e">Crossroads Coop</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T19:53:09Z">Dec 14, 1:53 pm CT</time></span></td><td><b>$12.41</b> ADM Fremont<span class="cbx-e">Frontier Cooperative</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T19:53:09Z">Dec 14, 1:53 pm CT</time></span></td></tr><tr><th scope="row">Illinois</th><td><b>$4.65</b> <a href="/cash-bids/illinois/east-saint-louis">East Saint Louis</a><span class="cbx-e">Bunge</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T20:21:07Z">Dec 14, 2:21 pm CT</time></span></td><td><b>$13.04</b> <a href="/cash-bids/illinois/cairo">Cairo</a><span class="cbx-e">Bunge</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T20:31:32Z">Dec 14, 2:31 pm CT</time></span></td></tr><tr><th scope="row">Kansas</th><td><b>$4.75</b> <a href="/cash-bids/kansas/liberal">Liberal</a><span class="cbx-e">CoMark Equity Alliance LLC</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T20:21:07Z">Dec 14, 2:21 pm CT</time></span></td><td><b>$12.59</b> <a href="/cash-bids/kansas/emporia">Emporia</a><span class="cbx-e">Farmers Cooperative Dorchester</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T19:43:26Z">Dec 14, 1:43 pm CT</time></span></td></tr><tr><th scope="row">Minnesota</th><td><b>$4.15</b> <a href="/cash-bids/minnesota/magnolia">Magnolia</a><span class="cbx-e">New Vision Co-op</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T19:43:26Z">Dec 14, 1:43 pm CT</time></span></td><td><b>$12.49</b> <a href="/cash-bids/minnesota/mankato">Mankato</a><span class="cbx-e">New Vision Co-op</span><span class="cbx-t">Dec delivery, posted <time datetime="2026-12-14T19:43:26Z">Dec 14, 1:43 pm CT</time></span></td></tr></tbody></table></section><!--/CB-TOP-->
         <section class="ea-news" data-elevator-alert="all" aria-label="Across the elevator network" hidden></section><script src="/components/elevator-alert.js?v=1" defer></script>
@@ -842,7 +850,7 @@ html.cb-zip #cb-top,html.cb-zip #cb-sample{display:none}
 <script src="/components/cb-myelev.js?v=14" defer></script>
 <script src="/components/cb-rank.js?v=7"></script>
 <script src="/components/cb-vs-state.js?v=4"></script>
-<script src="/components/cb-sample.js?v=14" defer></script>
+<script src="/components/cb-sample.js?v=15" defer></script>
 <script src="/components/bids-fallback.js?v=1"></script><script src="/components/bid-period.js?v=1"></script><script src="/components/bid-filter.js?v=3"></script><script src="/components/cash-bids.js?v=28"></script>
   <script src="/components/next-links.js?v=4" defer></script>
   <script src="/components/support.js?v=2" defer></script>
