@@ -1,0 +1,1 @@
+Privacy: the weather forecast lookup and Field Scout's weather send the place to about 110 m, not 11 m; the privacy page names Brevo as the email sender (nws.js?v=2, geo.js?v=44, spray-wind.js?v=5, field-scout.js?v=54, field-scout-read.js?v=41)

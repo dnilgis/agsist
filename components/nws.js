@@ -35,7 +35,9 @@
     return fetch(url, { headers: { Accept: 'application/geo+json' }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (t) clearTimeout(t); return r; }, function (e) { if (t) clearTimeout(t); throw e; });
   }
-  function r4(x) { return Math.round(x * 1e4) / 1e4; }
+  // Dec 15, 2026: the NWS gets the point to 3 decimals (about 110 m), the same rounding as every reverse
+  // geocoder call (components/geo.js). Its forecast cell is 2.5 km, so the answer is the same.
+  function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
   function num(v) { return (typeof v === 'number' && isFinite(v)) ? v : null; }
 
   /* ---------- the network, once per page per point and per cell ---------- */
@@ -57,9 +59,9 @@
   }
   function point(lat, lon, o) {
     o = o || {};
-    var key = 'p' + r4(lat) + ',' + r4(lon);
+    var key = 'p' + geoRound(lat) + ',' + geoRound(lon);
     return once(key, function () {
-      return json(API + '/points/' + r4(lat) + ',' + r4(lon), o.get).then(function (j) {
+      return json(API + '/points/' + geoRound(lat) + ',' + geoRound(lon), o.get).then(function (j) {
         var p = j && j.properties;
         if (!p || !p.gridId || p.gridX == null || p.gridY == null) throw new Error('NWS: no forecast cell for this point');
         var rl = p.relativeLocation && p.relativeLocation.properties;

@@ -417,7 +417,7 @@ function _shareZip(z, typed) {
 }
 
 // components/nws.js, loaded once when a page asks for weather (pages that load it themselves skip this)
-var _NWS_SRC = '/components/nws.js?v=1', _nwsP = null;
+var _NWS_SRC = '/components/nws.js?v=2', _nwsP = null;
 function _nwsReady() {
   if (window.AgNWS) return Promise.resolve(window.AgNWS);
   if (!_nwsP) _nwsP = new Promise(function(ok, no) {

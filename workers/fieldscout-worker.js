@@ -831,13 +831,19 @@ async function proxyHail(url, cors) {
 
 // ── 6. US Drought Monitor point lookup (the USDM endpoint sends NO CORS
 // headers, so the browser can't call it directly — proxy it server-side). ──
+// Dec 15, 2026: the drought services get the point to 3 decimals (about 110 m), never the exact spot, with the
+// same rounding the site uses for every outside lookup (components/geo.js). The cache key was already 3 decimals.
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
+
 async function proxyDrought(url, cors) {
-  const lat = url.searchParams.get('lat'), lon = url.searchParams.get('lon');
-  if (!lat || !lon) return json({ error: 'need lat & lon' }, cors, 400);
+  const rawLat = url.searchParams.get('lat'), rawLon = url.searchParams.get('lon');
+  if (!rawLat || !rawLon) return json({ error: 'need lat & lon' }, cors, 400);
+  if (!isFinite(+rawLat) || !isFinite(+rawLon)) return json({ error: 'need lat & lon' }, cors, 400);
+  const lat = geoRound(rawLat), lon = geoRound(rawLon);
 
   // Drought category changes weekly; cache the answer per point for 6 hours so a
   // flaky upstream can't hammer the page (and corner-drag re-runs are free).
-  const dk = new Request('https://fs-cache/drought/' + (+lat).toFixed(3) + ',' + (+lon).toFixed(3));
+  const dk = new Request('https://fs-cache/drought/' + lat + ',' + lon);
   const dCache = caches.default;
   const dHit = await dCache.match(dk);
   if (dHit) return withCors(dHit, cors);
@@ -882,6 +888,7 @@ async function proxyDrought(url, cors) {
 }
 
 async function droughtCountyFallback(lat, lon) {
+  lat = geoRound(lat); lon = geoRound(lon);  // the FCC area lookup gets 3 decimals too (its own guard)
   const fr = await fetchWithTimeout('https://geo.fcc.gov/api/census/block/find?latitude='
     + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&format=json&showall=false',
     withUA({}), 5000);

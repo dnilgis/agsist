@@ -708,7 +708,7 @@ function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); 
   function toMph(q){ if(!q||q.value==null||!isFinite(q.value)) return null; var u=String(q.unitCode||''); return Math.round(/m_s-1/.test(u)?q.value*2.23694:/km_h-1/.test(u)?q.value*0.621371:q.value); }
   function loadWeather(c){
     var gen = FSX.fieldGen;
-    nwsJSON(NWS+'/points/'+c.lat.toFixed(4)+','+c.lng.toFixed(4))
+    nwsJSON(NWS+'/points/'+geoRound(c.lat)+','+geoRound(c.lng))
       .then(function(pt){ var u=pt&&pt.properties&&pt.properties.observationStations; if(!u) throw new Error('no stations'); return nwsJSON(u); })
       .then(function(st){
         var f=st&&st.features&&st.features[0], sp=f&&f.properties; if(!sp||!sp.stationIdentifier) throw new Error('no station');

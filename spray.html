@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/components/asof.css?v=3">
 <script src="/components/util.js?v=21"></script>
 <script src="/components/asof.js?v=1"></script>
-<script src="/components/nws.js?v=1"></script>
+<script src="/components/nws.js?v=2"></script>
 <link rel="stylesheet" href="/components/states.css?v=3"><script src="/components/states.js?v=1" defer></script><script>/* a saved location: the forecast panel shows and the setup box does not, from first paint (autoLoad swapped them after paint and the page jumped) */try{var _l=JSON.parse(localStorage.getItem('agsist-wx-loc')||'null');if((_l&&_l.lat&&_l.lon)||/[?&]f=-?\d/.test(location.search))document.documentElement.classList.add('spray-has-loc');}catch(e){}</script>
 <link rel="icon" href="/img/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
@@ -1192,7 +1192,7 @@ h2.edu-title,h2.dicamba-box-head,h2.window-head,h3.inv-title,h3.nozzle-card-head
           <p class="sw-lede">The forecast wind around your field, hour by hour, coloured by the spray band at the boom, with the best spray windows below it. Check your product label.</p>
           <div id="sw-root" class="sw-root" aria-busy="true"><p class="sw-ph">The wind map loads when you get here.</p></div>
         </section>
-        <script>/* The wind view's code (components/spray-wind.js, Leaflet, the map) loads only once a field is set and the reader nears this section, or at once for a shared ?f= link. */(function(){var done=false;function go(){if(done||!window.AgSprayField)return;done=true;var s=document.createElement('script');s.src='/components/spray-wind.js?v=4';s.defer=true;document.head.appendChild(s);}function arm(){if(done)return;if(/[?&]f=/.test(location.search)||location.hash==='#wind'){go();return;}var el=document.getElementById('wind');if(!el||!('IntersectionObserver' in window)){go();return;}var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();go();}},{rootMargin:'400px 0px'});io.observe(el);}document.addEventListener('agsist:spray-field',arm);if(window.AgSprayField)arm();})();</script>
+        <script>/* The wind view's code (components/spray-wind.js, Leaflet, the map) loads only once a field is set and the reader nears this section, or at once for a shared ?f= link. */(function(){var done=false;function go(){if(done||!window.AgSprayField)return;done=true;var s=document.createElement('script');s.src='/components/spray-wind.js?v=5';s.defer=true;document.head.appendChild(s);}function arm(){if(done)return;if(/[?&]f=/.test(location.search)||location.hash==='#wind'){go();return;}var el=document.getElementById('wind');if(!el||!('IntersectionObserver' in window)){go();return;}var io=new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting;})){io.disconnect();go();}},{rootMargin:'400px 0px'});io.observe(el);}document.addEventListener('agsist:spray-field',arm);if(window.AgSprayField)arm();})();</script>
       </div>
       <div class="edu has-fold fade-up" id="section-factors">
         <details class="fold">
@@ -1783,7 +1783,7 @@ h2.edu-title,h2.dicamba-box-head,h2.window-head,h3.inv-title,h3.nozzle-card-head
   <script>(function(){var g=document.querySelector('.spr-rel');if(g)g.addEventListener('click',function(e){var a=e.target.closest('a[href^="/"]');if(a&&window.gaEvent)gaEvent('spray_related',{to:a.getAttribute('href')});});var dw=document.getElementById('spr-dw');if(dw)dw.addEventListener('click',function(){if(window.gaEvent)gaEvent('spray_outbound',{to:'driftwatch'});});})();</script>
 </section>
 </section>
-<section class="ptab" id="p-urea" role="tabpanel" aria-labelledby="urea" data-css="/components/fold/urea.css?v=2" data-js="/components/fert-pick.js?v=2 /components/nws.js?v=1 /components/fold/urea.js?v=3">
+<section class="ptab" id="p-urea" role="tabpanel" aria-labelledby="urea" data-css="/components/fold/urea.css?v=2" data-js="/components/fert-pick.js?v=2 /components/nws.js?v=2 /components/fold/urea.js?v=3">
 <noscript><link rel="stylesheet" href="/components/fold/urea.css?v=2"></noscript>
 <p class="ptab-note" data-ptab-note hidden></p>
 <section class="hero page-head">
@@ -2134,7 +2134,7 @@ h2.edu-title,h2.dicamba-box-head,h2.window-head,h3.inv-title,h3.nozzle-card-head
 </div>
 <script src="/components/loader.js?v=39" defer></script>
 <script src="/components/rain-print-promo.js?v=13" defer></script>
-<script src="/components/geo.js?v=43" defer></script>
+<script src="/components/geo.js?v=44" defer></script>
 <script>
 /* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
 function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
