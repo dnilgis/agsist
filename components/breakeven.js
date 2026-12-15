@@ -416,9 +416,12 @@
   function updateLiveBar() {
     var bar = $('live-bar'); if (!_livePrices) { bar.style.display = 'none'; return; }
     var c = crop(); autoYear(c); var ck = contractFor(c), q = _livePrices[ck]; syncYearSelect(c);
-    if (!q || q.close == null) { bar.style.display = 'none'; return; }
-    var ft = _pricesFetched ? new Date(_pricesFetched).getTime() : NaN, stale = !(isFinite(ft) && (Date.now() - ft) <= 60 * 3600000);
     var ub = bar.querySelector('button'), ce = $('live-chg-val');
+    /* the picked contract with no close in the file (Dec 15, 2026: a price run after the Dec corn roll wrote Dec '27 with
+       no close): the bar stays up with its crop-year picker and says so. Hiding it dropped the 155 px it held and moved
+       the whole column (layout shift 0.11 on /breakeven at 1280, saved ZIP). */
+    if (!q || q.close == null) { $('live-crop-name').textContent = contractLabel(c, ck); $('live-price-val').textContent = '-'; delete bar.dataset.price; if (ub) ub.style.display = 'none'; ce.textContent = 'no price on file for this contract, enter your own price'; ce.className = 'chg-tag'; bar.style.display = 'flex'; return; }
+    var ft = _pricesFetched ? new Date(_pricesFetched).getTime() : NaN, stale = !(isFinite(ft) && (Date.now() - ft) <= 60 * 3600000);
     $('live-crop-name').textContent = contractLabel(c, ck);
     if (stale) { $('live-price-val').textContent = '-'; delete bar.dataset.price; if (ub) ub.style.display = 'none'; ce.textContent = 'price file is stale, enter your own price'; ce.className = 'chg-tag'; bar.style.display = 'flex'; return; }
     if (ub) ub.style.display = '';
