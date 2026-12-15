@@ -159,7 +159,8 @@
     /* wheat in a state 10% or more off its normal crop (data-dep): a Close answer waits on the county's crop */
     var dep = !!c.dep && tw === 'close';
     if (dep) g = w !== 'mismatch' ? 'At a normal crop the two come out close. Your county' + RS + 's 2026 crop is what decides it.' : g.replace(/^Either one: too close to call/, 'At a normal crop it is too close to call');
-    return '<div class="ap-ans"><span class="ap-big">' + (dep ? 'Depends on your county' + RS + 's 2026 crop' : big) + '</span>' + (dep ? '' : tier(tw)) + '</div><p>' + g + '</p>' + erp + oth + '<p class="ap-y2">' + yearLine(v.w7, c.oy, R.oy) + '</p>';
+    /* Dec 15, 2026: no tier that only repeats the big word (a 2027 card with no price outlook: "No answer yet" once), as the build */
+    return '<div class="ap-ans"><span class="ap-big">' + (dep ? 'Depends on your county' + RS + 's 2026 crop' : big) + '</span>' + (dep || big === TIER[shapeOf(tw)] ? '' : tier(tw)) + '</div><p>' + g + '</p>' + erp + oth + '<p class="ap-y2">' + yearLine(v.w7, c.oy, R.oy) + '</p>';
   }
   /* a card element -> what level() needs (the attributes the build writes) */
   function cardOf(art, seg) {
