@@ -13,7 +13,9 @@
  *   asked to confirm and nobody is dropped. The answer is the same either way, {ok:true, confirm:true}, so it never
  *   says whether an address is on the list. Notice topics (rent, ARC/PLC, rain, land, gauges, exports and the rest)
  *   and the hail alert keep their single opt-in; only their "Also send AGSIST Daily" box waits for the confirm. The
- *   backup form's imports (POST /import) are added as before (Oct 22 rule).
+ *   backup form's signups are still added straight to the list (Oct 22 rule): scripts/restore_signups.py sends
+ *   dr = hmac16(address + "|dr") with UNSUB_SECRET on its /subscribe post, and a good dr takes the old path (putSub).
+ *   POST /import (owner token) is unchanged.
  *   GET  /daily-pending        (Bearer LIST_TOKEN only; a ?token= is refused) the addresses due a confirm email, with
  *                              x, n and lid: asked since the last email, the last one 24 h ago or more (one email per
  *                              address per 24 h), the link not expired. scripts/send_daily_confirm.py reads it.
@@ -4936,13 +4938,14 @@ async function handle(req, env) {
 
     // ---------- daily briefing: subscribe ----------
     if (path === "/subscribe" && req.method === "POST") {
-      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null, catIn = null;
+      let email = "", src = "", trap = "", zipIn = null, repIn = null, cwIn = null, qa = null, elIn = null, catIn = null, drIn = "";
       const ct = req.headers.get("Content-Type") || "";
       try {
         if (ct.includes("json")) {
           const b = await req.json();
           email = b.email || ""; src = b.source || ""; trap = b._gotcha || "";
           zipIn = b.zip; repIn = b.reports; cwIn = b.cw; qa = queuedAt(b.queued_age_ms, b.queued_at); elIn = b.elevator; catIn = b.cattle;
+          drIn = typeof b.dr === "string" ? b.dr : "";   // DAILY CONFIRM: the backup form's restore job (signed)
         } else {
           const f = await req.formData();
           email = f.get("email") || ""; src = f.get("source") || ""; trap = f.get("_gotcha") || "";
@@ -4957,7 +4960,13 @@ async function handle(req, env) {
       if (slow) return slow;
       // v5.73: a kept signup from before a stop link, or from before this address's record: nothing written
       if (qa !== null && await staleQueued(env, "daily", email, qa, [], await subTs(env, email))) return json({ ok: true, confirm: true }, 200, cors(req));
-      // DAILY CONFIRM: a new address waits for its confirm link; one already on the Daily is merged as before.
+      // DAILY CONFIRM: a signup the backup form kept during an outage is added straight to the list (Oct 22 rule) when
+      // scripts/restore_signups.py signs it: dr = hmac16(address + "|dr") with UNSUB_SECRET, which no page holds.
+      if (drIn && env.UNSUB_SECRET && safeEq(drIn, await hmac16(email + "|dr", env.UNSUB_SECRET))) {
+        if (await putSub(env, email, src, zipIn, repIn, cwIn, elIn, catIn) === "retry") return retryable(req);
+        return json({ ok: true }, 200, cors(req));
+      }
+      // A new address waits for its confirm link; one already on the Daily is merged as before.
       // The same answer either way (confirm: true), so it never says whether an address is on the list.
       if (await dailyAsk(env, email, src, zipIn, repIn, cwIn, elIn, catIn) === "retry") return retryable(req);
       return json({ ok: true, confirm: true }, 200, cors(req));

@@ -45,8 +45,8 @@
   var ROUTES = { 'unsubscribe': 1, 'alert-unsubscribe': 1, 'notice-unsubscribe': 1, 'watch-unsubscribe': 1,
     'elevator-watch-unsubscribe': 1, 'price-watch-unsubscribe': 1, 'rp-remind/stop': 1,
     'daily-elev': 0, 'daily-cw': 0, 'daily-cattle': 0, 'watch-confirm': 0, 'elevator-watch-confirm': 0, 'price-watch-confirm': 0,
-    'sponsor-confirm': 0, 'sponsor-decide': 0 };
-  var KEEP = ['k', 't', 'f', 'w', 'p', 'topic', 'i', 'd'];
+    'sponsor-confirm': 0, 'sponsor-decide': 0, 'daily-confirm': 0 };
+  var KEEP = ['k', 't', 'f', 'w', 'p', 'topic', 'i', 'd', 'x', 'n'];
   var q = new URLSearchParams(location.search), a = q.get('a') || '';
   var $ = function (id) { return document.getElementById(id); };
   var msg = $('msg'), lines = $('lines'), act = $('act'), go = $('go');
@@ -93,7 +93,7 @@
   // the worker could not be reached (blocked, no CORS, a page instead of JSON, slow, down)
   // a confirm can wait (2026-10-22): the reader's press is kept on this device
   // (components/outbox.js) and sent when the worker answers again
-  var LATER = { 'watch-confirm': 1, 'elevator-watch-confirm': 1, 'price-watch-confirm': 1 }, keepMode = false;
+  var LATER = { 'watch-confirm': 1, 'elevator-watch-confirm': 1, 'price-watch-confirm': 1, 'daily-confirm': 1 }, keepMode = false;
   function down() {
     say('This is not working right now', ROUTES[a] ? [stopLine(), 'Or try again later.'] : ['Try again later. Nothing was changed.']);
     $('again-wrap').hidden = false;

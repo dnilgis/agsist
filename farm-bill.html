@@ -753,7 +753,7 @@ details.fold>summary>h2,details.fold>summary>h3{margin:0!important;padding:0!imp
       body:JSON.stringify({email:em.value.trim(),source:'farm-bill'})
     }).then(function(r){
       if(!r.ok)throw new Error('HTTP '+r.status);
-      f.innerHTML='<p style="margin:0;color:var(--green)">Subscribed. Farm Bill movement rides along in the daily briefing, there is no separate farm-bill-only list yet, so this signs you up for the briefing.</p>';
+      f.innerHTML='<p style="margin:0;color:var(--green)">Check your email to confirm. Farm Bill movement rides along in the daily briefing, there is no separate farm-bill-only list yet, so this signs you up for the briefing once you press the link.</p>';
       if(typeof gtag==='function')gtag('event','email_signup',{source:'farm-bill'});
     }).catch(function(){
       if(btn){btn.disabled=false;btn.textContent=lbl;}
