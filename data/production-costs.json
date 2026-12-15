@@ -89,117 +89,6 @@
     }
    ]
   },
-  "3051": {
-   "id": "3051",
-   "title": "Alabama Production Cost Report (Weekly)",
-   "region": "Alabama",
-   "states": [
-    "AL"
-   ],
-   "cadence": "weekly",
-   "week_begin": "2026-12-07",
-   "week_end": "2026-12-11",
-   "published": "2026-12-11",
-   "credit": "USDA AMS, Alabama Production Cost Report (Weekly), Dec 11, 2026",
-   "items": [
-    {
-     "key": "blend-13-13-13",
-     "name": "Blend (13-13-13)",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 573.0,
-     "high": 690.0,
-     "avg": 637.67,
-     "change": 0.0,
-     "thin": false
-    },
-    {
-     "key": "blend-17-17-17",
-     "name": "Blend (17-17-17)",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 695.0,
-     "high": 845.0,
-     "avg": 754.0,
-     "change": 0.0,
-     "thin": false
-    },
-    {
-     "key": "dap",
-     "name": "DAP (Diammonium Phosphate 18-46-0)",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 785.0,
-     "high": 1200.0,
-     "avg": 961.83,
-     "change": 0.0,
-     "thin": false
-    },
-    {
-     "key": "diesel",
-     "name": "No. 2 Diesel (Farm)",
-     "commod": "Fuels",
-     "unit": "$/gal",
-     "freight": "Delivered",
-     "low": 3.79,
-     "high": 4.7,
-     "avg": 4.32,
-     "change": -0.26,
-     "thin": false
-    },
-    {
-     "key": "lime",
-     "name": "Lime",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "Delivered (Applied)",
-     "low": 40.0,
-     "high": 75.0,
-     "avg": 59.17,
-     "change": 0.0,
-     "thin": false
-    },
-    {
-     "key": "potash",
-     "name": "Potash (Red 0-0-60)",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 505.0,
-     "high": 620.0,
-     "avg": 535.2,
-     "change": 0.0,
-     "thin": false
-    },
-    {
-     "key": "uan28",
-     "name": "Liquid Nitrogen (28-0-0)",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "Delivered (Applied)",
-     "low": 550.0,
-     "high": 650.0,
-     "avg": 600.0,
-     "change": 0.0,
-     "thin": false
-    },
-    {
-     "key": "urea",
-     "name": "Urea (46-0-0)",
-     "commod": "Fertilizer",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 730.0,
-     "high": 832.0,
-     "avg": 778.4,
-     "change": 0.0,
-     "thin": false
-    }
-   ]
-  },
   "3159": {
    "id": "3159",
    "title": "North Carolina Production Cost Report (Weekly)",
@@ -907,17 +796,15 @@
  "daily_line": {
   "key": "diesel",
   "date": "2026-12-11",
-  "text": "Farm diesel in USDA's dealer survey: Iowa $3.97 a gallon, Illinois $4.12, Oklahoma $4.65, North Carolina $4.00, Pacific Northwest $5.22 delivered, Alabama $4.32 delivered (USDA AMS production cost reports, Dec 11)."
+  "text": "Farm diesel in USDA's dealer survey: Iowa $3.97 a gallon, Illinois $4.12, Oklahoma $4.65, North Carolina $4.00, Pacific Northwest $5.22 delivered (USDA AMS production cost reports, Dec 11)."
  },
  "status": {
   "ok": true,
-  "checked": "2026-12-15T17:46:52Z",
+  "checked": "2026-12-14T15:25:17Z",
   "notes": {
-   "3657": "Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out; Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
-   "3051": "Manure (Solid) - Poultry: 15.0-25.0 outside the sane band (100, 3000), left out; Manure (Solid) - Poultry: 65.0-100.0 outside the sane band (100, 3000), left out",
-   "3726": "nothing new read; no price rows in the answer"
+   "3657": "Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out; Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out"
   },
   "reconcile": "Illinois 2026-12-11: PDF and MARS agree on 6 products"
  },
- "generated": "2026-12-15T17:46:52Z"
+ "generated": "2026-12-12T02:10:41Z"
 }

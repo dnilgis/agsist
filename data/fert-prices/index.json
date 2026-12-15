@@ -64,32 +64,12 @@
    "cadence": "biweekly",
    "title": "Pacific Northwest Production Cost Report (Bi-Weekly)",
    "published": "2026-12-11"
-  },
-  {
-   "id": "3051",
-   "region": "Alabama",
-   "states": [
-    "AL"
-   ],
-   "cadence": "weekly",
-   "title": "Alabama Production Cost Report (Weekly)",
-   "published": "2026-12-11"
-  },
-  {
-   "id": "3726",
-   "region": "Pennsylvania",
-   "states": [
-    "PA"
-   ],
-   "cadence": "biweekly",
-   "title": "Pennsylvania Production Cost Report (Bi-Weekly)",
-   "published": "2026-10-02"
   }
  ],
  "nearest": {
   "AL": {
-   "id": "3051",
-   "own": true
+   "id": null,
+   "own": false
   },
   "AK": {
    "id": null,
@@ -112,23 +92,23 @@
    "own": true
   },
   "CT": {
-   "id": "3726",
+   "id": null,
    "own": false
   },
   "DE": {
-   "id": "3726",
+   "id": "3159",
    "own": false
   },
   "DC": {
-   "id": "3726",
+   "id": "3159",
    "own": false
   },
   "FL": {
-   "id": "3051",
+   "id": null,
    "own": false
   },
   "GA": {
-   "id": "3051",
+   "id": "3159",
    "own": false
   },
   "HI": {
@@ -160,7 +140,7 @@
    "own": false
   },
   "LA": {
-   "id": "3051",
+   "id": "3621",
    "own": false
   },
   "ME": {
@@ -168,11 +148,11 @@
    "own": false
   },
   "MD": {
-   "id": "3726",
+   "id": "3159",
    "own": false
   },
   "MA": {
-   "id": "3726",
+   "id": null,
    "own": false
   },
   "MI": {
@@ -184,7 +164,7 @@
    "own": false
   },
   "MS": {
-   "id": "3051",
+   "id": null,
    "own": false
   },
   "MO": {
@@ -204,11 +184,11 @@
    "own": false
   },
   "NH": {
-   "id": "3726",
+   "id": null,
    "own": false
   },
   "NJ": {
-   "id": "3726",
+   "id": "3159",
    "own": false
   },
   "NM": {
@@ -216,7 +196,7 @@
    "own": false
   },
   "NY": {
-   "id": "3726",
+   "id": null,
    "own": false
   },
   "NC": {
@@ -228,7 +208,7 @@
    "own": false
   },
   "OH": {
-   "id": "3726",
+   "id": "3195",
    "own": false
   },
   "OK": {
@@ -240,11 +220,11 @@
    "own": true
   },
   "PA": {
-   "id": "3726",
-   "own": true
+   "id": "3159",
+   "own": false
   },
   "RI": {
-   "id": "3726",
+   "id": null,
    "own": false
   },
   "SC": {
@@ -256,7 +236,7 @@
    "own": false
   },
   "TN": {
-   "id": "3051",
+   "id": "3195",
    "own": false
   },
   "TX": {
@@ -268,7 +248,7 @@
    "own": true
   },
   "VT": {
-   "id": "3726",
+   "id": null,
    "own": false
   },
   "VA": {
@@ -280,7 +260,7 @@
    "own": true
   },
   "WV": {
-   "id": "3726",
+   "id": "3159",
    "own": false
   },
   "WI": {
