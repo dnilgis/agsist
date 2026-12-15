@@ -313,7 +313,7 @@
     var d = valid(data, today);
     if (!d) return '';
     var coops = byId(d), reg = regionOf(d), ids = {};
-    /* Dec 15, 2026 (Sig): one co-op with prices on the cards is said in the singular, "What one Kansas co-op is posting" */
+    /* Dec 15, 2026: one co-op with prices on the cards is said in the singular, "What one Kansas co-op is posting" */
     d.summary.forEach(function (p) { (p.coops || []).forEach(function (id) { ids[id] = 1; }); });
     var one = Object.keys(ids).length === 1;
     return '<h2 class="fert-related-title" id="fert-coops-h">What ' + (one ? 'one ' : '') + esc(reg || '') + (reg ? ' ' : '') + (one ? 'co-op is' : 'co-ops are') + ' posting</h2>' +

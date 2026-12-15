@@ -730,7 +730,7 @@ function ledeWhen(doc,today,us){
   var lo=ds[0],hi=ds[ds.length-1],rs=Object.keys(regs).sort(),reg=rs.length?list(rs)+' ':'';
   var when=lo===hi?f(hi,true):f(lo,lo.slice(0,4)!==hi.slice(0,4))+' to '+f(hi,true);
   if(u.length>nc.length)return 'Right now: '+(nc.length===1?'one '+reg+'co-op price':reg+'co-op prices')+' in the last 60 days, for '+names(nc)+', posted '+when+'.';
-  /* Dec 15, 2026 (Sig): one co-op behind every counted price is said so, "Right now: one Kansas co-op only, posted ...".
+  /* Dec 15, 2026: one co-op behind every counted price is said so, "Right now: one Kansas co-op only, posted ...".
      One only when every counted co-op row names its co-ops and they are the same one; otherwise the plural. */
   var ids={},solo=true;nc.forEach(function(r){if(r.src!=='coop')return;if(!Array.isArray(r.coops)||!r.coops.length){solo=false;return;}r.coops.forEach(function(c){ids[c]=1;});});
   var one=solo&&Object.keys(ids).length===1;
@@ -743,7 +743,7 @@ function ledeWhen(doc,today,us){
 /* Dec 15, 2026: the per-acre bill is priced from one state only. It mixed one Kansas co-op's N and K with the
    Iowa USDA survey's MAP. The rows are grouped by state (a co-op middle across states is its own group); the bill
    takes the group that prices the most of N, P and K, and on a tie the group with the co-op rows, which lead the page
-   (Sig's Dec 6 rule, unchanged: this only picks the bill's rows). {rows, where, left}: where names the state and the
+   (the Dec 6 rule, unchanged: this only picks the bill's rows). {rows, where, left}: where names the state and the
    dates; left, the states whose prices are not used. */
 function billRows(coop,us){
   coop=coop||[];us=us||[];
