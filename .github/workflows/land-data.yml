@@ -14,6 +14,10 @@ on:
         description: "Probe only: state codes to probe, space separated (CT MA FL); empty probes every state"
         type: string
         default: ""
+      seed_land_names:
+        description: "Land names: copy them out of the commit before the move when the private copy cannot be read (the first run after the move does this by itself when the copy is not on private-data)"
+        type: boolean
+        default: false
       task:
         description: "vt (Vermont transfers only, then the summaries and sale pages), nj (New Jersey only, the same way), md (Maryland only, the same way), fl (Florida only, from the prepared files, to agsist-data), services, discover (services + county search in every discover state), discover:MN,IA (only those states), transfers (or sales), all, wi-newest (Wisconsin months not on file yet, plus the newest again), wi-transfers (every Wisconsin month; wi-transfers:N for the newest N), or wi-explore (WI screens to a side branch); map-geo (look up the section centers the farm sale map still lacks, then the pages); layers or layers-discover (dispatch only: check the services the Field Scout on-and-around card reads, save their answers to the raw branch); comp-live (dispatch only: open the live comp report and say whether owner, soil and crop history came back); soil-probe, soil:IL, soil:IN, soil:WI or soil-attrs (dispatch only: section soil for each keyed farm sale, BLM PLSS and USDA SSURGO, answers to the raw branch only); soilr-probe, soilr-all or soilr:IL, soilr:IN, soilr:WI (dispatch only: the same from the gridded soil map and the Cropland Data Layer)"
         type: string
@@ -90,6 +94,49 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Land names, the private copy
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          SEED: ${{ github.event_name == 'workflow_dispatch' && inputs.seed_land_names || false }}
+        run: |
+          set -uo pipefail
+          . scripts/private_remote.sh
+          rc=1
+          for i in 1 2 3; do
+            git ls-remote --exit-code --heads "$REMOTE" private-data > /dev/null 2>&1; rc=$?
+            if [ "$rc" = 0 ] || [ "$rc" = 2 ]; then break; fi
+            sleep $((10 * i))
+          done
+          seed=0
+          if [ "$rc" = 0 ]; then
+            if ! git fetch -q --depth 1 "$REMOTE" private-data 2> "$RUNNER_TEMP/ln-fetch.err"; then
+              echo "::error::land names: private-data could not be fetched: $(tail -3 "$RUNNER_TEMP/ln-fetch.err" | tr '\n' ' ' | hide)"; exit 1
+            fi
+            F=$(git rev-parse FETCH_HEAD)
+            if git cat-file -e "$F:private/land-names" 2>/dev/null; then
+              git archive "$F" -- private/land-names | tar -x || { echo "::error::land names: could not unpack the private copy"; exit 1; }
+              echo "land names: private copy from private-data $(git rev-parse --short "$F")"
+            else
+              seed=1
+            fi
+          elif [ "$rc" = 2 ]; then
+            seed=1
+          elif [ "$SEED" = true ]; then
+            echo "::warning::land names: private-data could not be read; seeding by hand (seed_land_names)"
+            seed=1
+          else
+            echo "::error::land names: private-data could not be read from $WHERE; nothing is built (a hand run with seed_land_names copies them from the commit before the move)"
+            exit 1
+          fi
+          if [ "$seed" = 1 ]; then
+            C=$(gh api "repos/${GITHUB_REPOSITORY}/commits?path=data/land/names&sha=${GITHUB_REF_NAME}&per_page=1" --jq '.[0].sha' 2>/dev/null || true)
+            if [ -n "$C" ] && git fetch -q --depth 2 origin "$C" && P=$(git rev-parse "$C^1" 2>/dev/null) && git cat-file -e "$P:data/land/names"; then
+              python3 scripts/land_names_private.py seed --ref "$P"
+            fi
+          fi
+          python3 scripts/land_names_private.py ready
       - name: Install openpyxl (xlsx transfer files)
         run: pip install openpyxl==3.1.5 numpy==2.5.4 pyarrow==26.0.0
       - name: Selftests
@@ -355,6 +402,17 @@ jobs:
           rm -f data/land-hosted
       - name: Site budget
         run: python scripts/check_site_budget.py
+      - name: Save the land names (private repo, private-data branch)
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_BRANCH: private-data
+        run: |
+          set -eo pipefail
+          python3 scripts/land_names_private.py ready
+          python3 scripts/land_keep_stamp_only.py data/land
+          bash scripts/push_raw.sh "land names $(date -u +%Y-%m-%dT%H:%M:%SZ)" private/land-names
+          python3 scripts/land_names_private.py counts
       - name: Commit if changed (race-tolerant)
         if: ${{ !(github.event_name == 'workflow_dispatch' && startsWith(inputs.task, 'soil')) }}
         env:
@@ -394,6 +452,12 @@ jobs:
             sleep $((RANDOM % 4 + 2))
           done
           echo "Failed to push after 5 attempts."; exit 1
+      - name: Hand the land names to the worker (one sale a request on the site)
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          LIST_URL: ${{ secrets.LIST_URL }}
+          LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
+        run: python3 scripts/land_names_private.py push
       - name: The farm sale pages were refused
         if: ${{ steps.pages.outcome == 'failure' }}
         run: |

@@ -5,8 +5,10 @@
      /data/land-sales/latest.json     the newest monthly update in brief
      /data/land-sales/<st>.json       each county's latest few sales with the township point
    Names (a site rule, Oct 27): never in a page. A "Show buyer and seller" button
-   (button.ls-nm[data-ls-id][data-ls-f]) loads them on tap from /data/land/names/..., a folder
-   robots.txt blocks, with a "Remove my name" link beside them.
+   (button.ls-nm[data-ls-id][data-ls-f]) asks the agsist-api worker on tap for that one sale's names
+   (POST /land/names; behind the worker since Dec 15, 2026, no names file is published), with a
+   "Remove my name" link beside them. data-ls-f (/data/land/names/<st>/<fips>.json or <YYYY-MM>.json)
+   says which county or month the sale is in; the worker knows it as "<st>/<fips>" or "<YYYY-MM>".
 
    What it draws, each only where its host is:
      button.ls-nm                          the names tap (land-sales pages, and every block below)
@@ -35,6 +37,7 @@
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var NEAR_MI = 25;
   var REMOVE_TO = 'sig@agsist.com';
+  var NAMES_API = 'https://agsist-api.dnilgis.workers.dev/land/names';
   var cache = {};
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -60,6 +63,20 @@
   }
 
   /* ── the names tap ───────────────────────────────────────────── */
+  /* the county or month a button's data-ls-f names, as the worker keys it; null for anything else */
+  function namesKey(f) {
+    var m = /^\/data\/land\/names\/([a-z]{2}\/\d{5}|\d{4}-\d{2})\.json$/.exec(f || '');
+    return m ? m[1] : null;
+  }
+  /* one sale's names from the worker, one sale a request (it refuses more): {v, lg} or null */
+  function askNames(key, id) {
+    var k = 'names:' + key + ':' + id;
+    if (!cache[k]) cache[k] = fetch(NAMES_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ f: key, id: id }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (!j || j.ok !== true) throw new Error('no'); return j; })
+      .catch(function () { delete cache[k]; return null; });
+    return cache[k];
+  }
   function removeHref(id) {
     return 'mailto:' + REMOVE_TO + '?subject=' + encodeURIComponent('Remove my name, farm sale ' + id)
       + '&body=' + encodeURIComponent('Please take my name off farm sale ' + id + ' on agsist.com.');
@@ -75,16 +92,16 @@
   function onTap(ev) {
     var b = ev.target && ev.target.closest ? ev.target.closest('button.ls-nm') : null;
     if (!b || b.getAttribute('aria-busy') === 'true') return;
-    var id = b.getAttribute('data-ls-id'), f = b.getAttribute('data-ls-f');
-    if (!id || !/^\/data\/land\/names\//.test(f || '')) return;
+    var id = b.getAttribute('data-ls-id'), f = b.getAttribute('data-ls-f'), key = namesKey(f);
+    if (!id || !key) return;
     b.setAttribute('aria-busy', 'true'); b.textContent = 'Loading names';
-    get(f).then(function (d) {
+    askNames(key, id).then(function (d) {
       b.removeAttribute('aria-busy');
       if (!d) { b.textContent = 'Names did not load. Tap to try again'; return; }
-      var v = (d.sales && id in d.sales) ? d.sales[id] : (d.buyers && id in d.buyers) ? d.buyers[id] : null;
+      var v = d.v === undefined ? null : d.v;
       /* this button and any other for the same sale and file (the row's and its detail panel's) */
       /* a legal description held back because it names a party comes with the names */
-      var lg = d.legals && d.legals[id];
+      var lg = d.lg;
       Array.prototype.forEach.call(document.querySelectorAll('span.ls-lgh[data-ls-id="' + id + '"]'), function (x) {
         x.textContent = lg || 'not in our copy';
       });

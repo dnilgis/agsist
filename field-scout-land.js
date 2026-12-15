@@ -973,28 +973,35 @@
       (bad.length ? ' Did not load just now: ' + bad.join(', ') + '.' : '') +
       ' Only ' + (stName || 'this state') + '\u2019s records are searched; sales across a state line are not.';
   };
-  // Names on the tap (Oct 27 and Nov 4, 2026): each row's seller and buyer from its county's names
-  // file (data/land/<st>/names/<fips>.json, robots-blocked: s and b, the distinct names, at the row's si and bi),
-  // trusted only when the file's read time and row count are the county file's. Fills r.grantor and r.grantee in
+  // Names on the tap (Oct 27 and Nov 4, 2026; behind the worker since Dec 15, 2026): each row's seller and buyer from
+  // the agsist-api worker, one row a request (POST /land/names {f, i, t, n}; it refuses more). x._nf is the county's
+  // names_file, /data/land/<st>/names/<fips>.json: an identifier only, no file is published there. The worker answers
+  // only when the county file's read time and row count are the ones it holds. Fills r.grantor and r.grantee in
   // memory; resolves to how many rows got names.
+  FSLand.NAMES_API = 'https://agsist-api.dnilgis.workers.dev/land/names';
   var _names = {};
+  function askRow(x) {
+    var m = /^\/data\/land\/([a-z]{2})\/names\/(\d{5})\.json$/.exec(x._nf || '');
+    if (!m || !(x._i >= 0) || x._nt == null || x._nn == null) return Promise.resolve(null);
+    var body = { f: m[1] + '/' + m[2], i: x._i, t: String(x._nt), n: x._nn }, k = JSON.stringify(body);
+    if (!_names[k]) _names[k] = fetch(FSLand.NAMES_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: k })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (j) { if (!j || j.ok !== true) throw new Error('no'); return j; })
+      .catch(function () { delete _names[k]; return null; });
+    return _names[k];
+  }
   FSLand.loadNames = function (rows) {
-    var by = {};
+    var all = [];
     (rows || []).forEach(function (r) {
-      [r].concat(r.grpRows || []).forEach(function (x) { if (x && x._nf && /^\/data\/land\/[a-z]{2}\/names\/\d{5}\.json$/.test(x._nf)) (by[x._nf] = by[x._nf] || []).push(x); });
+      [r].concat(r.grpRows || []).forEach(function (x) { if (x && x._nf && all.indexOf(x) < 0) all.push(x); });
     });
-    return Promise.all(Object.keys(by).map(function (u) {
-      if (!_names[u]) _names[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(function () { delete _names[u]; return null; });
-      return _names[u].then(function (d) {
-        var n = 0;
-        if (!d || !d.s || !d.b) return 0;
-        by[u].forEach(function (x) {
-          if (d.n !== x._nn || String(d.fetched_utc) !== String(x._nt)) return;
-          x.grantor = x.si != null ? d.s[x.si] || null : null; x.grantee = x.bi != null ? d.b[x.bi] || null : null;
-          if (d.lg && d.lg[String(x._i)]) x.legalNamed = d.lg[String(x._i)];
-          n++;
-        });
-        return n;
+    return Promise.all(all.map(function (x) {
+      return askRow(x).then(function (d) {
+        if (!d || d.stale) return 0;
+        if (d.removed) { x.grantor = null; x.grantee = null; x.namesRemoved = true; return 1; }
+        x.grantor = d.s || null; x.grantee = d.b || null;
+        if (d.lg) x.legalNamed = d.lg;
+        return 1;
       });
     })).then(function (ns) {
       (rows || []).forEach(function (r) { if (r.grpRows && r.grpRows[0] && r.grantor == null) { r.grantor = r.grpRows[0].grantor; r.grantee = r.grpRows[0].grantee; r.legalNamed = r.grpRows[0].legalNamed; } });
@@ -1455,7 +1462,8 @@
           t.disabled = true; t.textContent = 'Loading names';
           FSLand.loadNames([d.r]).then(function (n) {
             var who = d.el.querySelector('#fl-sd-who'); if (!who || SD !== d) return;
-            who.innerHTML = n ? 'Seller: ' + esc(d.r.grantor || 'not in the record') + '<br>Buyer: ' + esc(d.r.grantee || 'not in the record')
+            who.innerHTML = n && d.r.namesRemoved ? 'Names taken off this site at the owner&rsquo;s request.'
+              : n ? 'Seller: ' + esc(d.r.grantor || 'not in the record') + '<br>Buyer: ' + esc(d.r.grantee || 'not in the record')
               : 'The names did not load. <button type="button" class="fl-btn" data-sd="names">Try again</button>';
             var lgl = d.el.querySelector('#fl-sd-legal');
             if (lgl && n) lgl.textContent = d.r.legalNamed || 'not in our copy';
