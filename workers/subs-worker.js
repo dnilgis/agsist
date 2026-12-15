@@ -8,7 +8,7 @@
  * vNEXT (2026-12-15): DAILY CONFIRM (Sig, Dec 15: "Daily signups get a confirm step"). Before this a script could
  *   put any address on the Daily: /subscribe, /notice with daily:true and /rp-remind with daily:true wrote sub:<email>
  *   at once. Now a NEW address is kept as dpend:<email> (dailyAsk) and the address joins the Daily only when the reader
- *   presses the button behind the link in one confirm email. An address already on the Daily takes the old path
+ *   presses the button behind the link in one confirm email (a Daily stop deletes dpend:, so that link dies). An address already on the Daily takes the old path
  *   (putSub: the ask's ZIP, reports, county line and cattle merged as before) and gets no email: nobody on the list is
  *   asked to confirm and nobody is dropped. The answer is the same either way, {ok:true, confirm:true}, so it never
  *   says whether an address is on the list. Notice topics (rent, ARC/PLC, rain, land, gauges, exports and the rest)
@@ -5174,6 +5174,8 @@ async function handle(req, env) {
         if (had) await countUnsub(env, isAlert ? "alerts" : "daily", req);
         // v5.11: "No more emails" covers the one-time notices too.
         if (!isAlert) await env.SUBS.delete("note:" + e);
+        // vNEXT: a stop also ends a Daily signup still waiting for its confirm, so its emailed link dies
+        if (!isAlert) await env.SUBS.delete("dpend:" + e);
         // v5.73: a kept signup from before now is not put back (the Daily stop also stops the notices)
         await markUnsub(env, isAlert ? "alert" : "daily", e);
         if (!isAlert) await markUnsub(env, "note", e);
