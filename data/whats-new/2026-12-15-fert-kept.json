@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-15-fert-kept",
+ "date": "2026-12-15",
+ "title": "Fertilizer page keeps a co-op's newest prices",
+ "line": "When a co-op's page does not load, the fertilizer page keeps that co-op's newest posted prices instead of an older sheet.",
+ "link": "/fertilizer"
+}
