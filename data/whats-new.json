@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-15-breakeven-no-price",
+   "date": "2026-12-15",
+   "title": "Break-even price bar stays put",
+   "line": "When the price file has no close for the picked contract, the break-even bar now says so and keeps its crop-year picker instead of vanishing.",
+   "link": "/breakeven"
+  },
+  {
+   "id": "2026-12-15-fert-kept",
+   "date": "2026-12-15",
+   "title": "Fertilizer page keeps a co-op's newest prices",
+   "line": "When a co-op's page does not load, the fertilizer page keeps that co-op's newest posted prices instead of an older sheet.",
+   "link": "/fertilizer"
+  },
+  {
    "id": "2026-12-14-arc-plc-dec-prices",
    "date": "2026-12-14",
    "title": "ARC/PLC: FSA's December prices",

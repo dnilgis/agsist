@@ -110,7 +110,7 @@
     now = now || new Date();
     var P = px(), live = ovnLive(now), nt = (now instanceof Date ? now : new Date(now)).getTime();
     if (!live) return null;
-    var quotes = data && data.quotes, rolled = quotes && P.roll ? P.roll(quotes) : quotes, items = [], missing = [], by = {};
+    var quotes = data && data.quotes, rolled = quotes && P.roll ? P.roll(quotes, new Date(nt)) : quotes, items = [], missing = [], by = {};
     ['ZC', 'ZS'].forEach(function (root) {
       var sym = syms && syms[root] && new RegExp('^' + root + '[FGHJKMNQUVXZ]\\d{2}$').test(syms[root]) ? syms[root] : '';
       var it = null, own = sym && quotes ? findSym(quotes, sym) : null, r = own ? ovnOf(own, live, nt) : null;

@@ -1,57 +1,19 @@
 {
-  "fetched": "2026-12-14T10:09:49Z",
+  "fetched": "2026-12-15T10:10:14Z",
   "version": 5,
-  "count": 1,
-  "total_found": 1,
+  "count": 0,
+  "total_found": 0,
   "tier_breakdown": {
     "direct_ag": 0,
     "trade_energy": 0,
-    "macro_weather": 1
+    "macro_weather": 0
   },
   "published_tier_breakdown": {
     "direct_ag": 0,
     "trade_energy": 0,
-    "macro_weather": 1
+    "macro_weather": 0
   },
-  "published_event_count": 1,
-  "categories": {
-    "Economy & Markets": [
-      {
-        "platform": "Polymarket",
-        "ticker": "1250462",
-        "title": "Will South African inflation be between 4.1% and 4.4% in 2026?",
-        "yes": 9,
-        "no": 91,
-        "volume_24h": 222.507784,
-        "close_time": "2027-01-21T04:59:00Z",
-        "time_left": "Closes in ~1mo",
-        "url": "https://polymarket.com/event/south-africa-annual-inflation-2026",
-        "slug": "south-africa-annual-inflation-2026",
-        "event_title": "",
-        "relevance": 40,
-        "tier": 3,
-        "category": "Economy & Markets",
-        "why_it_matters": "Inflation erodes farm margins when input costs rise faster than commodity prices."
-      }
-    ]
-  },
-  "markets": [
-    {
-      "platform": "Polymarket",
-      "ticker": "1250462",
-      "title": "Will South African inflation be between 4.1% and 4.4% in 2026?",
-      "yes": 9,
-      "no": 91,
-      "volume_24h": 222.507784,
-      "close_time": "2027-01-21T04:59:00Z",
-      "time_left": "Closes in ~1mo",
-      "url": "https://polymarket.com/event/south-africa-annual-inflation-2026",
-      "slug": "south-africa-annual-inflation-2026",
-      "event_title": "",
-      "relevance": 40,
-      "tier": 3,
-      "category": "Economy & Markets",
-      "why_it_matters": "Inflation erodes farm margins when input costs rise faster than commodity prices."
-    }
-  ]
+  "published_event_count": 0,
+  "categories": {},
+  "markets": []
 }
