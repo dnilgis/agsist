@@ -87,6 +87,22 @@
     return out;
   }
 
+  /* When a row was posted, as the cards say it (Central time): "posted 2:10 pm CT" today, "posted Fri 2:10 pm CT"
+     within the week, "posted Dec 4" before that; '' when the time is missing. */
+  function postedWords(iso, now) {
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    try {
+      var day = function (x) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(x)); };
+      var d = day(t), today = day(now), age = ageDays(d, today);
+      var hm = new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }).replace(/\s?([AP])M$/, function (m, a) { return ' ' + a.toLowerCase() + 'm'; });
+      if (age < 0) return '';
+      if (age === 0) return 'posted ' + hm + ' CT';
+      if (age <= 6) return 'posted ' + new Date(t).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'America/Chicago' }) + ' ' + hm + ' CT';
+      return 'posted ' + md(d);
+    } catch (e) { return ''; }
+  }
+
   /* 2. the best posted bid within the haul */
   function kitRows() {
     try { var el = document.getElementById('skb-data'); return el ? JSON.parse(el.textContent).rows || {} : {}; } catch (e) { return {}; }
@@ -102,7 +118,7 @@
       });
       if (best) out.push('Best posted ' + CROP[c].toLowerCase() + ' bid within ' + mi + ' mi: <b>' + esc(best.c) + '</b> at '
         + esc(best.n) + ', ' + esc(best.t) + (best.mi == null ? '' : ' (' + Math.round(best.mi) + ' mi)')
-        + (best.dl ? ', ' + esc(best.dl) : '') + '.');
+        + (best.dl ? ', ' + esc(best.dl) : '') + (postedWords(best.p, now) ? ', ' + postedWords(best.p, now) : '') + '.');
     });
     return out;
   }
@@ -160,6 +176,6 @@
       if (s && s.classList && s.classList.contains('mye-h')) { setHaul(+s.value); document.querySelectorAll('.mye-t').forEach(draw); }
     });
   }
-  window.MyElevator = { recordLines: recordLines, bestWithin: bestWithin, contractWord: contractWord, cents: cents };
+  window.MyElevator = { recordLines: recordLines, bestWithin: bestWithin, postedWords: postedWords, contractWord: contractWord, cents: cents };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
