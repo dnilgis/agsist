@@ -21,6 +21,12 @@
     if (v === 0) return '0¢';
     return (v > 0 ? '+' : '−') + Math.abs(v) + '¢';
   }
+  /* The elevator's basis move between our 3 pm and 6 pm Central readings that day (the file's "late" column, set
+     only where the bid printed is the 6 pm one); nothing when the column is missing, null or 0. */
+  function late(v) {
+    if (typeof v !== 'number' || !v) return '';
+    return ' &middot; basis ' + (v > 0 ? 'up ' : 'down ') + Math.abs(v) + '¢ since 3 pm';
+  }
   var FMT = null;
   try {
     FMT = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -53,7 +59,7 @@
         var vs = r[ix.vs] ? 'vs ' + esc(r[ix.vs]) : 'month not named';
         var fl = r[ix.flag] ? '<br><span class="mut">' + esc(FLAG[r[ix.flag]] || r[ix.flag]) + '</span>' : '';
         out += '<tr><td>' + esc(r[ix.elevator]) + '<br><span class="mut">' + town + ' &middot; ' + esc(r[ix.delivery])
-          + ' &middot; posted ' + esc(when(r[ix.priced])) + '</span>' + fl + '</td>'
+          + ' &middot; posted ' + esc(when(r[ix.priced])) + late(ix.late == null ? null : r[ix.late]) + '</span>' + fl + '</td>'
           + '<td class="n">' + AG.px.cash(r[ix.cash]) + '</td>'
           + '<td class="n">' + money(r[ix.basis]) + '<br><span class="mut">' + vs + '</span></td>'
           + (wk ? '<td class="n">' + (r[ix.wow_cents] == null ? '<span class="mut" title="not posted both weeks">n/a</span>' : cents(r[ix.wow_cents])) + '</td>' : '')
