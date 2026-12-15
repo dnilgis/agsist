@@ -28,7 +28,8 @@
   var PRIOR_DAYS = 21;     // a prior sale older than this is not "last week"
   var MIN_HEAD = 5;        // fewer head than this on either sale: no change shown
   var STALE_DAYS = 14;
-  var GONE_DAYS = 60;      // a barn whose newest sale is older than this is not a "nearest" barn (its page still says when)
+  var GONE_DAYS = 60;      // barn_history.gone()'s twin (the town pages' rule); no longer drops a barn from this page
+  var OLD_DAYS = 30;       // a barn whose newest sale is older than this says "Last sale <date>" and lists after the rest
 
   /* ---------- pure ---------- */
   function miles(a, b) {
@@ -45,7 +46,9 @@
   /* Barns with a sale, fresh ones first (latest sale within STALE_DAYS of todayIso), then older ones, each group by
    * miles (Dec 6 audit: Mankato 56001 showed Sheldon IA, last sale Sep 17, above Sioux Falls Nov 30 and Denison
    * Dec 3). Without todayIso the order is by miles only. */
-  /* A quiet barn is gone from "nearest" only when the quiet is past GONE_DAYS and not its normal: longer than its
+  /* isGone is barn_history.gone()'s twin, kept equal by the tests; the town pages still use that rule. This page no
+   * longer drops a gone barn (Dec 15): it lists it last with its last sale date (nearest, below). Before: a quiet barn
+   * was gone from "nearest" only when the quiet is past GONE_DAYS and not its normal: longer than its
    * longest gap between two sales on file, or a month it never sells in once its history covers a year (b.rest, from
    * scripts/barn_history.py rest(); the town pages use barn_history.gone(), the same rule). Greenville IL (gaps to 98
    * days, sells in December) stays at 85 days quiet; Sheldon IA (April to October) drops in December. */
@@ -55,18 +58,32 @@
     if (idle <= GONE_DAYS) return false;
     return idle > (r.gap || 0) || (!!(r.months && r.months.length) && r.months.indexOf(+todayIso.slice(5, 7)) < 0);
   }
-  /* Dec 6 benchmark: a barn whose newest sale is more than GONE_DAYS old (Sheldon IA, Sep 17, 80 days) drops out of
-   * the list; only when no barn has a sale that recent does the list fall back to the old ones, each card with its age. */
+  /* How fresh a barn's newest sale is: 0 within STALE_DAYS, 1 within OLD_DAYS, 2 older (the "Last sale <date>" barns).
+   * Without todayIso every barn is 0. */
+  function tier(b, todayIso) {
+    if (!todayIso) return 0;
+    var age = daysBetween(b.sales[0].date, todayIso);
+    return age > OLD_DAYS ? 2 : age > STALE_DAYS ? 1 : 0;
+  }
+  function isOld(b, todayIso) { return hasSales(b) && tier(b, todayIso) === 2; }
+  /* Dec 15 benchmark (fx/cattle-fresh): no barn is ever dropped. Within range, the barns with a sale in the last
+   * OLD_DAYS come first (fresh before 15 to 30 days, each by miles), at most max of them; after them every barn in range
+   * whose newest sale is older than that, by miles, each card saying "Last sale <date>". With no barn in range, the 3
+   * closest in the same order. (Dec 6 dropped a barn quiet past GONE_DAYS, Sheldon IA; it now lists last instead.) */
   function nearest(barns, here, max, within, todayIso) {
-    function old(b) { return todayIso && daysBetween(b.sales[0].date, todayIso) > STALE_DAYS ? 1 : 0; }
-    function gone(b) { return isGone(b, todayIso); }
     var all = (barns || []).filter(function (b) { return hasSales(b) && isFinite(b.lat) && isFinite(b.lon); })
-      .map(function (b) { return { barn: b, mi: miles(here, b), old: old(b), gone: gone(b) }; })
-      .sort(function (x, y) { return x.old - y.old || x.mi - y.mi; });
-    var recent = all.filter(function (x) { return !x.gone; });
-    var list = recent.length ? recent : all;
-    var close = list.filter(function (x) { return x.mi <= within; });
-    return { list: (close.length ? close : list.slice(0, 3)).slice(0, max), far: !close.length };
+      .map(function (b) { var t = tier(b, todayIso); return { barn: b, mi: miles(here, b), old: t > 0 ? 1 : 0, tier: t, stale: t === 2 }; })
+      .sort(function (x, y) { return x.tier - y.tier || x.mi - y.mi; });
+    var close = all.filter(function (x) { return x.mi <= within; });
+    if (!close.length) return { list: all.slice(0, 3), far: true };
+    var live = close.filter(function (x) { return !x.stale; }).slice(0, max);
+    return { list: live.concat(close.filter(function (x) { return x.stale; })), far: false };
+  }
+  /* One state's barns: newest-sale tier first (the "Last sale <date>" barns last), the file's order within a tier. */
+  function stateBarns(barns, st, todayIso) {
+    return (barns || []).filter(function (b) { return hasSales(b) && b.state === st; })
+      .map(function (b, i) { return { b: b, i: i, t: tier(b, todayIso) }; })
+      .sort(function (x, y) { return x.t - y.t || x.i - y.i; }).map(function (x) { return x.b; });
   }
   /* barns USDA does not report: those within `within` miles, nearest first, at most max */
   function nearOwn(own, here, max, within) {
@@ -114,6 +131,8 @@
     var d = new Date(iso + 'T12:00:00Z');
     return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
   }
+  /* the plain mark on a barn whose newest sale is more than OLD_DAYS old: "Last sale Oct 15, 2025" */
+  function lastSale(b) { return 'Last sale ' + niceDate(b.sales[0].date); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* The no-ZIP first line (2026-10-17 search-terms check: "cattle prices today" 655, "feeder calf
@@ -198,7 +217,7 @@
     return { pays: per > 0, even: per === 0, per_lb: per, per_head: Math.round(per * v.lb * 100) / 100 };
   }
 
-  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, isGone: isGone, today: today, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
+  var api = { glanceItem: glanceItem, sitePlace: sitePlace, AGE_DAYS: AGE_DAYS, pageLink: pageLink, valueOfGain: valueOfGain, gainVerdict: gainVerdict, VOG_MIN_HEAD: VOG_MIN_HEAD, VOG_MIN_GAP: VOG_MIN_GAP, STALE_DAYS: STALE_DAYS, GONE_DAYS: GONE_DAYS, OLD_DAYS: OLD_DAYS, isGone: isGone, isOld: isOld, stateBarns: stateBarns, lastSale: lastSale, today: today, nearOwn: nearOwn, ownRanges: ownRanges, glance: glance, GLANCE_N: GLANCE_N, miles: miles, daysBetween: daysBetween, nearest: nearest, classRows: classRows, money: money, signed: signed,
     niceDate: niceDate, hasSales: hasSales, CLASSES: CLASSES, PRIOR_DAYS: PRIOR_DAYS, MIN_HEAD: MIN_HEAD, NEAR_MILES: NEAR_MILES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgSaleBarn = api;
@@ -238,10 +257,21 @@
     return typeof b.page === 'string' && /^\/cattle-auction\/[a-z-]+\/[a-z0-9-]+$/.test(b.page)
       ? '<p class="sb-page"><a href="' + esc(b.page) + '">' + esc(b.name) + ' sales and price history &rarr;</a></p>' : '';
   }
+  /* a barn with no sale in the last OLD_DAYS: its name, where, and "Last sale <date>", no price table (its own page
+     keeps every sale on file); listed after the barns with a recent sale under OLD_HEAD */
+  var OLD_HEAD = 'No USDA sale in the last ' + OLD_DAYS + ' days';
+  function oldCard(b, mi) {
+    var where = b.town ? esc(b.town) + ', ' + esc(b.state) : esc(b.state) + ' ' + esc(b.label || 'weekly summary');
+    return '<section class="sb-card sb-gone"><header><h3>' + esc(title(b)) + '</h3>' +
+      '<p class="sb-where">' + where + (mi != null ? ' &middot; ' + Math.round(mi) + ' mi' : '') + '</p></header>' +
+      '<p class="sb-sale"><span class="sb-last">' + lastSale(b) + '</span></p>' +
+      '<p class="sb-src">No newer USDA report from this barn. Reported by USDA AMS, not the barn.</p>' + pageLink(b) + '</section>';
+  }
   function card(b, mi) {
     var s0 = b.sales[0], key = S.sex + '|' + S.grade;
-    var rows = classRows(b, key);
     var age = daysBetween(s0.date, today());
+    if (age > OLD_DAYS) return oldCard(b, mi);
+    var rows = classRows(b, key);
     var kind = b.label || 'weekly summary';
     var where = b.town ? esc(b.town) + ', ' + esc(b.state) : esc(b.state) + ' ' + esc(kind);
     var h = '<section class="sb-card"><header><h3>' + esc(title(b)) + '</h3>' +
@@ -304,25 +334,35 @@
     if (!barns.length && !states.length) return;
     renderGlance(states);
     $('sb-empty').hidden = true;
-    var h = '', shown = [];
+    var h = '', shown = [], gone = '';
     if (S.state) {
+      var t0 = today();
       var inState = barns.filter(function (b) { return b.state === S.state; });
       var sum = states.filter(function (b) { return b.state === S.state; });
       var ownIn = own.filter(function (b) { return b.state === S.state; });
-      sum.concat(inState).forEach(function (b) { shown.push(b); h += card(b, S.here ? miles(S.here, b) : null); });
+      stateBarns(sum.concat(inState), S.state, t0).forEach(function (b) {
+        shown.push(b);
+        if (isOld(b, t0)) gone += card(b, S.here ? miles(S.here, b) : null); else h += card(b, S.here ? miles(S.here, b) : null);
+      });
       if (ownIn.length) {
         h += '<h3 class="sb-ownh">' + esc(ST[S.state] || S.state) + ' barns USDA does not report</h3>';
         ownIn.forEach(function (b) { h += ownCard(b, S.here ? miles(S.here, b) : null); });
       }
+      if (gone) h += '<h3 class="sb-ownh">' + OLD_HEAD + '</h3>' + gone;
       $('sb-head').textContent = inState.length || sum.length || ownIn.length ? 'Barns in ' + S.state : 'No barn on file in ' + S.state + ' yet';
     } else if (S.here) {
       var n = nearest(barns, S.here, MAX_NEAR, NEAR_MILES, today());
-      n.list.forEach(function (x) { shown.push(x.barn); h += card(x.barn, x.mi); });
+      n.list.forEach(function (x) {
+        shown.push(x.barn);
+        if (x.stale) gone += card(x.barn, x.mi); else h += card(x.barn, x.mi);
+      });
       var no = nearOwn(own, S.here, MAX_NEAR, NEAR_MILES);
       if (no.length) {
         h += '<h3 class="sb-ownh">Near you, not in a USDA report</h3>';
         no.forEach(function (x) { h += ownCard(x.barn, x.mi); });
       }
+      /* the barns with no USDA sale in OLD_DAYS go last, below the barns USDA does not report (Dec 15) */
+      if (gone) h += '<h3 class="sb-ownh">' + OLD_HEAD + '</h3>' + gone;
       $('sb-head').textContent = n.far ? 'No barn on file within ' + NEAR_MILES + ' miles of ' + S.label + '. The closest:' : 'Nearest barns to ' + S.label;
     } else {
       $('sb-head').textContent = 'Enter a ZIP or pick a state';
