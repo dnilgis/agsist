@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-15",
+      "date_display": "Tuesday, December 15, 2026",
+      "headline": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
+      "teaser": "Soybeans and meal fall again overnight; the 2026 ARC/PLC signup deadline at FSA is Friday.",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 3,
+      "url": "/daily/2026-12-15",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-14",
       "date_display": "Monday, December 14, 2026",
       "headline": "Crude fell 5.8% Friday; Iowa farm diesel was $3.97 on Dec. 11",
@@ -3141,5 +3152,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-14T12:05:05.556530+00:00"
+  "updated": "2026-12-15T12:03:59.159554+00:00"
 }
