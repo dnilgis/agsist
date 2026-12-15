@@ -15,8 +15,9 @@
  *                                     (Field Scout): {ok, s, b, lg}, or {ok, stale:true} for another read, or
  *                                     {ok, removed:true} for a sale taken down.
  *   ONE SALE A REQUEST, NEVER A LIST: any other key, an array, a second id or both forms answer 400; there is no public
- *   route that lists keys or returns a county. publicGate (Origin, JSON) and RATE "/land/names" (60 an hour, 200 a day
- *   per address, 3,000 a day in all) as for every public POST. Owner only (Bearer LIST_TOKEN, never ?token=):
+ *   route that lists keys or returns a county. publicGate (Origin, JSON) and its own limiter, lnRate (60 an hour, 200 a
+ *   day per address; past 1,000 a day in all, "busy" for an address that already had 20 that day, so a handful of
+ *   addresses cannot switch the names off for everyone). Owner only (Bearer LIST_TOKEN, never ?token=):
  *   GET /land/names/admin/hashes {ok, keys:{k: h}}; POST /land/names/admin/put {items:[{k, h, v}]} (25 at most);
  *   POST /land/names/admin/drop {keys:[...]} (100 at most). No new binding or secret. Every other route answers as before.
  * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
@@ -4640,8 +4641,41 @@ const LN_ID_RE = /^b?[0-9a-f]{9,10}$/;   // a sale or a monthly buyer (test/land
 const LN_MAX_BYTES = 600;            // a tap's body is under 100 bytes; anything bigger is not one sale
 const LN_PUT_MAX = 25, LN_DROP_MAX = 100;
 const LN_MEMO = new Map();           // parsed records, per isolate, 5 minutes
-Object.assign(RATE, { "/land/names": [60, 200, 3000] });
+// 60 an hour and 200 a day per address; 1,000 a day in all. Its own limiter, not rateLimit (checker on #1119): rateLimit
+// reads one KV list page of 1,000 keys, so a day cap over 1,000 was never the real one, and a handful of addresses at
+// 200 each could have switched the names off for everyone. Here the day total only refuses an address that has
+// already had LN_FAIR taps today: past 1,000 a heavy address gets "busy" for that request, a reader with a few taps
+// still gets the name.
+Object.assign(RATE, { "/land/names": [60, 200, 1000] });
+const LN_FAIR = 20;
 PUBLIC_POSTS.add("/land/names");
+async function lnRate(req, env) {
+  const [perHour, perDay, dayAll] = RATE["/land/names"];
+  const now = new Date();
+  const day = now.toISOString().slice(0, 10).replace(/-/g, ""), hh = String(now.getUTCHours()).padStart(2, "0");
+  const ip = req.headers.get("CF-Connecting-IP") || "";
+  const who = ip ? await hmac16("rate-ip|" + ipBucket(ip), env.UNSUB_SECRET) : "-";
+  const deny = () => json({ ok: false, error: "too many requests; try again later" }, 429, cors(req));
+  const mk = "/land/names|" + who + "|" + day + hh;
+  const n = RATE_MEM.get(mk) || 0;
+  if (n >= perHour) return deny();
+  if (RATE_MEM.size > 5000) RATE_MEM.clear();
+  RATE_MEM.set(mk, n + 1);
+  const base = "rlq:land/names:" + day + ":";
+  try {
+    // this address's own keys: at most perDay, so one page holds them all and the counts are exact
+    const mine = (await env.SUBS.list({ prefix: base + who + ":", limit: 1000 })).keys.map(k => k.name);
+    if (mine.length >= perDay) return deny();
+    if (mine.filter(k => k.startsWith(base + who + ":" + hh + ":")).length >= perHour) return deny();
+    if (mine.length >= LN_FAIR || who === "-") {
+      const all = await env.SUBS.list({ prefix: base, limit: dayAll });
+      if (all.keys.length >= dayAll || !all.list_complete) return json({ ok: false, error: "busy today" }, 429, cors(req));
+    }
+  } catch (e) { /* KV list failed: one tap is let through rather than a reader turned away */ }
+  const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
+  try { await env.SUBS.put(base + who + ":" + hh + ":" + rnd, "", { expirationTtl: 2 * 86400 }); } catch (e) { /* as above */ }
+  return null;
+}
 async function lnRecord(env, k) {
   const now = Date.now(), m = LN_MEMO.get(k);
   if (m && now - m.at < 300e3) return m.v;
@@ -4730,7 +4764,7 @@ async function landNamesRoute(req, env, path) {
   if (!b || typeof b !== "object" || Array.isArray(b)) return json({ ok: false, error: "bad json" }, 400, c);
   const pre = lnAnswer(b, {});
   if (pre.status === 400) return json(pre.body, 400, c);   // refused before it counts or reads anything
-  const slow = await rateLimit(req, env, "/land/names");
+  const slow = await lnRate(req, env);
   if (slow) return slow;
   const a = lnAnswer(b, await lnRecord(env, lnKeyOf(b.f)));
   return json(a.body, a.status, c);
