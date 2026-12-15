@@ -154,13 +154,13 @@
    "date": "Dec 18, 2026",
    "iso": "2026-12-18",
    "what": "ARC/PLC and DMC signup close",
-   "means": "Last day to elect ARC or PLC for 2026 and to sign up for 2027 Dairy Margin Coverage, at your FSA office."
+   "means": "Last day to elect ARC or PLC for 2026 and sign up for 2027 Dairy Margin Coverage at FSA."
   },
   {
    "date": "Jan 1, 2027",
    "iso": "2027-01-01",
    "what": "Permanent law, dairy first",
-   "means": "Unless H.R. 1520 becomes law, the 1949 Act starts with milk: a parity support price of 252% of the market price (CRS, July 2025).",
+   "means": "Unless H.R. 1520 becomes law, the 1949 Act sets milk's parity support at 252% of market price (CRS, July 2025).",
    "slot": "hr1520"
   },
   {
@@ -616,10 +616,10 @@
  },
  "inline": {
   "o-o1": "The extension ran out Sep 30. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. Unless H.R.&nbsp;1520 becomes law, permanent law starts with dairy <b>January 1, 2027</b>. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. Congress passed H.R.&nbsp;1520 Dec 11; the official record, last updated Dec 12, shows no signature yet.",
-  "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated December 12, does not show a signature yet. Until it becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
+  "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated December 12, does not show a signature yet. Unless H.R. 1520 becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
  },
  "outcome": {
-  "_note": "H.R. 1520 watch (scripts/bill_outcome.py, hourly in the policy radar slot). The page says law or vetoed only from the official bill status record: a Public Law number with its dated action, or a 'Vetoed by President.' action. A pocket veto is never claimed; until then the page says only that the record, as of its own last update, shows no signature (never a date or a law number from news). texts[state] fill the elements tagged slot hr1520 (pills, tldr, tracker, next90, byOperation.dairy.lines), the inline slots (o-o1: the Oct 1 heading and lede; o-faq: the FAQ answer), status_facts.stopgap.cleared.president and one farm-bill-status answer line (its review_by is never moved). Edit the texts here; the reader writes state, law, date, as_of, seen and record_updated.",
+  "_note": "H.R. 1520 watch (the bill outcome reader, hourly in the policy radar slot). The page says law or vetoed only from the official bill status record: a Public Law number with its dated action, or a 'Vetoed by President.' action. A pocket veto is never claimed; until then the page says only that the record, as of its own last update, shows no signature (never a date or a law number from news). texts[state] fill the elements tagged slot hr1520 (pills, tldr, tracker, next90, byOperation.dairy.lines), the inline slots (o-o1: the Oct 1 heading and lede; o-faq: the FAQ answer), status_facts.stopgap.cleared.president and one farm-bill-status answer line (its review_by is never moved). Edit the texts here; the reader writes state, law, date, as_of, seen and record_updated.",
   "bill": {
    "congress": 119,
    "type": "hr",
@@ -655,11 +655,11 @@
     },
     "next90": {
      "what": "Permanent law, dairy first",
-     "means": "Unless H.R. 1520 becomes law, the 1949 Act starts with milk: a parity support price of 252% of the market price (CRS, July 2025)."
+     "means": "Unless H.R. 1520 becomes law, the 1949 Act sets milk's parity support at 252% of market price (CRS, July 2025)."
     },
     "inline": {
      "o-o1": "The extension ran out Sep 30. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. Unless H.R.&nbsp;1520 becomes law, permanent law starts with dairy <b>January 1, 2027</b>. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. Congress passed H.R.&nbsp;1520 Dec 11; the official record, last updated {record_md}, shows no signature yet.",
-     "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated {record_md_long}, does not show a signature yet. Until it becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
+     "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated {record_md_long}, does not show a signature yet. Unless H.R. 1520 becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
     },
     "answer": "It would extend the 2018 farm bill through at least September 30, 2027; the official record, last updated {record_md}, shows no signature yet.",
     "fact": "presented to the President 2026-12-11; no signature and no public law number in the GPO record updated {record_stamp}, read {as_of_iso}",
@@ -713,7 +713,7 @@
     },
     "next90": {
      "what": "Permanent law, dairy first",
-     "means": "With H.R. 1520 vetoed, the 1949 Act starts with milk: a parity support price of 252% of the market price (CRS, July 2025)."
+     "means": "With H.R. 1520 vetoed, the 1949 Act sets milk's parity support at 252% of market price (CRS, July 2025)."
     },
     "inline": {
      "o-faq": "On December 11 Congress sent the President H.R. 1520, which would have renewed it; the President vetoed it on {date_long}. New CRP enrollment is paused, and without action permanent law begins to take effect <b>January 1, 2027</b>.",
