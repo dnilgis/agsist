@@ -312,8 +312,11 @@
   function top(data, today) {
     var d = valid(data, today);
     if (!d) return '';
-    var coops = byId(d), reg = regionOf(d);
-    return '<h2 class="fert-related-title" id="fert-coops-h">What ' + esc(reg || '') + (reg ? ' ' : '') + 'co-ops are posting</h2>' +
+    var coops = byId(d), reg = regionOf(d), ids = {};
+    /* Dec 15, 2026 (Sig): one co-op with prices on the cards is said in the singular, "What one Kansas co-op is posting" */
+    d.summary.forEach(function (p) { (p.coops || []).forEach(function (id) { ids[id] = 1; }); });
+    var one = Object.keys(ids).length === 1;
+    return '<h2 class="fert-related-title" id="fert-coops-h">What ' + (one ? 'one ' : '') + esc(reg || '') + (reg ? ' ' : '') + (one ? 'co-op is' : 'co-ops are') + ' posting</h2>' +
       '<div class="fert-cards">' + d.summary.map(function (p) { return card(p, coops); }).join('') + '</div>' +
       farNote(d, coops) +
       '<p class="fert-coop-note">Prices from ' + credits(d) + '. <a href="#fert-coops-more-h">Every co-op and every posted price</a>.</p>';

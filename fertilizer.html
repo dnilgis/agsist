@@ -553,8 +553,8 @@
 </div>
 <script src="/components/loader.js?v=39" defer></script>
 <script src="/components/geo.js?v=42" defer></script>
-<script src="/components/fert-sources.js?v=8"></script>
-<script src="/components/fert-coops.js?v=9"></script>
+<script src="/components/fert-sources.js?v=9"></script>
+<script src="/components/fert-coops.js?v=10"></script>
 <script src="/components/fert-nutrient.js?v=2"></script>
 <script src="/components/fert-pick.js?v=2"></script>
 <script src="/components/fert-trend.js?v=2" defer></script>
@@ -729,7 +729,11 @@ function ledeWhen(doc,today,us){
   var lo=ds[0],hi=ds[ds.length-1],rs=Object.keys(regs).sort(),reg=rs.length?list(rs)+' ':'';
   var when=lo===hi?f(hi,true):f(lo,lo.slice(0,4)!==hi.slice(0,4))+' to '+f(hi,true);
   if(u.length>nc.length)return 'Right now: '+(nc.length===1?'one '+reg+'co-op price':reg+'co-op prices')+' in the last 60 days, for '+names(nc)+', posted '+when+'.';
-  return 'Right now: '+(rs.length?list(rs)+' co-ops only':'co-op prices')+', posted '+when+(u.length?'; none for '+names(u):'')+'.';
+  /* Dec 15, 2026 (Sig): one co-op behind every counted price is said so, "Right now: one Kansas co-op only, posted ...".
+     One only when every counted co-op row names its co-ops and they are the same one; otherwise the plural. */
+  var ids={},solo=true;nc.forEach(function(r){if(r.src!=='coop')return;if(!Array.isArray(r.coops)||!r.coops.length){solo=false;return;}r.coops.forEach(function(c){ids[c]=1;});});
+  var one=solo&&Object.keys(ids).length===1;
+  return 'Right now: '+(rs.length?(one?'one '+list(rs)+' co-op only':list(rs)+' co-ops only'):'co-op prices')+', posted '+when+(u.length?'; none for '+names(u):'')+'.';
 }
 function getJ(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
 /* The reader's USDA report is read alongside the co-op files, so every box below draws in one pass (no late shift). */
