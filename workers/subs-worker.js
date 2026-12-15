@@ -15,9 +15,9 @@
  *                                     (Field Scout): {ok, s, b, lg}, or {ok, stale:true} for another read, or
  *                                     {ok, removed:true} for a sale taken down.
  *   ONE SALE A REQUEST, NEVER A LIST: any other key, an array, a second id or both forms answer 400; there is no public
- *   route that lists keys or returns a county. publicGate (Origin, JSON) and its own limiter, lnRate (60 an hour, 200 a
- *   day per address; past 1,000 a day in all, "busy" for an address that already had 20 that day, so a handful of
- *   addresses cannot switch the names off for everyone). Owner only (Bearer LIST_TOKEN, never ?token=):
+ *   route that lists keys or returns a county. publicGate (Origin, JSON) and its own limiter, lnRate: 60 an hour and 200 a
+ *   day per address (IPv6 by /64), 200 a day per network (IPv6 /48); past 1,000 a day in all, "busy" for an address
+ *   that already had 20 that day; at 3,000 a day in all, "busy" for everyone. Owner only (Bearer LIST_TOKEN, never ?token=):
  *   GET /land/names/admin/hashes {ok, keys:{k: h}}; POST /land/names/admin/put {items:[{k, h, v}]} (25 at most);
  *   POST /land/names/admin/drop {keys:[...]} (100 at most). No new binding or secret. Every other route answers as before.
  * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
@@ -4641,21 +4641,41 @@ const LN_ID_RE = /^b?[0-9a-f]{9,10}$/;   // a sale or a monthly buyer (test/land
 const LN_MAX_BYTES = 600;            // a tap's body is under 100 bytes; anything bigger is not one sale
 const LN_PUT_MAX = 25, LN_DROP_MAX = 100;
 const LN_MEMO = new Map();           // parsed records, per isolate, 5 minutes
-// 60 an hour and 200 a day per address; 1,000 a day in all. Its own limiter, not rateLimit (checker on #1119): rateLimit
-// reads one KV list page of 1,000 keys, so a day cap over 1,000 was never the real one, and a handful of addresses at
-// 200 each could have switched the names off for everyone. Here the day total only refuses an address that has
-// already had LN_FAIR taps today: past 1,000 a heavy address gets "busy" for that request, a reader with a few taps
-// still gets the name.
+// lnRate, its own limiter, not rateLimit (checker on #1119: rateLimit reads one KV page of 1,000 keys, so a day cap over
+// 1,000 was never the real one). Exactly:
+//   - 60 taps an hour and 200 a day per address (an IPv6 address counts by its /64);
+//   - 200 a day per network as well: an IPv6 /48 (all its /64s together), for IPv4 the address itself;
+//   - up to 1,000 taps a day in all, nobody is refused for the total;
+//   - past 1,000, "busy today" for an address that already had LN_FAIR (20) taps today; a reader with fewer still gets
+//     the name, so a handful of heavy addresses cannot switch the names off for everyone;
+//   - at LN_CEIL (3,000) a day in all, "busy today" for everyone, fresh addresses too: a scraper rotating addresses at
+//     19 taps each stops there.
+// Every accepted tap is one key rlq:land/names:<day>:<network>:<address>:<hour>:<random>, two days to live.
 Object.assign(RATE, { "/land/names": [60, 200, 1000] });
-const LN_FAIR = 20;
+const LN_FAIR = 20, LN_CEIL = 3000, LN_NET_DAY = 200;
 PUBLIC_POSTS.add("/land/names");
+function lnNet(ip) {
+  const b = ipBucket(ip);
+  return b.endsWith("::/64") ? b.slice(0, -5).split(":").slice(0, 3).join(":") + "::/48" : b;
+}
+async function lnTotal(env, prefix, upTo) {
+  let n = 0, cursor;
+  for (;;) {
+    const page = await env.SUBS.list(Object.assign({ prefix, limit: 1000 }, cursor ? { cursor } : {}));
+    n += page.keys.length;
+    if (page.list_complete || n >= upTo || !page.cursor) return n;
+    cursor = page.cursor;
+  }
+}
 async function lnRate(req, env) {
-  const [perHour, perDay, dayAll] = RATE["/land/names"];
+  const [perHour, perDay, soft] = RATE["/land/names"];
   const now = new Date();
   const day = now.toISOString().slice(0, 10).replace(/-/g, ""), hh = String(now.getUTCHours()).padStart(2, "0");
   const ip = req.headers.get("CF-Connecting-IP") || "";
   const who = ip ? await hmac16("rate-ip|" + ipBucket(ip), env.UNSUB_SECRET) : "-";
+  const net = ip ? await hmac16("rate-net|" + lnNet(ip), env.UNSUB_SECRET) : "-";
   const deny = () => json({ ok: false, error: "too many requests; try again later" }, 429, cors(req));
+  const busy = () => json({ ok: false, error: "busy today" }, 429, cors(req));
   const mk = "/land/names|" + who + "|" + day + hh;
   const n = RATE_MEM.get(mk) || 0;
   if (n >= perHour) return deny();
@@ -4663,17 +4683,18 @@ async function lnRate(req, env) {
   RATE_MEM.set(mk, n + 1);
   const base = "rlq:land/names:" + day + ":";
   try {
-    // this address's own keys: at most perDay, so one page holds them all and the counts are exact
-    const mine = (await env.SUBS.list({ prefix: base + who + ":", limit: 1000 })).keys.map(k => k.name);
+    // the network's keys: at most LN_NET_DAY, so one page holds them all and the counts are exact
+    const mineNet = (await env.SUBS.list({ prefix: base + net + ":", limit: 1000 })).keys.map(k => k.name);
+    if (mineNet.length >= LN_NET_DAY) return deny();
+    const mine = mineNet.filter(k => k.startsWith(base + net + ":" + who + ":"));
     if (mine.length >= perDay) return deny();
-    if (mine.filter(k => k.startsWith(base + who + ":" + hh + ":")).length >= perHour) return deny();
-    if (mine.length >= LN_FAIR || who === "-") {
-      const all = await env.SUBS.list({ prefix: base, limit: dayAll });
-      if (all.keys.length >= dayAll || !all.list_complete) return json({ ok: false, error: "busy today" }, 429, cors(req));
-    }
+    if (mine.filter(k => k.startsWith(base + net + ":" + who + ":" + hh + ":")).length >= perHour) return deny();
+    const all = await lnTotal(env, base, LN_CEIL);
+    if (all >= LN_CEIL) return busy();
+    if (all >= soft && (mine.length >= LN_FAIR || who === "-")) return busy();
   } catch (e) { /* KV list failed: one tap is let through rather than a reader turned away */ }
   const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(x => x.toString(16).padStart(2, "0")).join("");
-  try { await env.SUBS.put(base + who + ":" + hh + ":" + rnd, "", { expirationTtl: 2 * 86400 }); } catch (e) { /* as above */ }
+  try { await env.SUBS.put(base + net + ":" + who + ":" + hh + ":" + rnd, "", { expirationTtl: 2 * 86400 }); } catch (e) { /* as above */ }
   return null;
 }
 async function lnRecord(env, k) {
