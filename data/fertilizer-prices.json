@@ -1,200 +1,61 @@
 {
  "note": "From the co-op posted prices only. Nothing typed by hand, no other source blended in.",
- "updated": "2026-11-25",
- "prices": [
+ "updated": null,
+ "prices": [],
+ "per_lb": {},
+ "programs": {
+  "corn": null,
+  "soybeans": null,
+  "wheat": null
+ },
+ "missing": [
   {
    "key": "urea",
    "name": "Urea",
-   "symbol": "46-0-0",
-   "price": 552.9,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 552.9,
-   "high": 552.9,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for urea in the last 60 days. The last was posted Oct 6, 2026."
   },
   {
    "key": "anhydrous",
    "name": "Anhydrous ammonia",
-   "symbol": "82-0-0",
-   "price": 795.4,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 795.4,
-   "high": 795.4,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for anhydrous ammonia in the last 60 days. The last was posted Oct 6, 2026."
   },
   {
    "key": "uan28",
    "name": "UAN 28%",
-   "symbol": "28-0-0",
-   "price": 407.4,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 407.4,
-   "high": 407.4,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for UAN 28% in the last 60 days. The last was posted Oct 6, 2026."
   },
   {
    "key": "uan32",
    "name": "UAN 32%",
-   "symbol": "32-0-0",
-   "price": 455.9,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 455.9,
-   "high": 455.9,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+   "last_posted": "2026-09-24",
+   "why": "No co-op has posted a price for UAN 32% in the last 60 days. The last was posted Sep 24, 2026."
   },
   {
    "key": "dap",
    "name": "DAP",
-   "symbol": "18-46-0",
-   "price": 921.5,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 921.5,
-   "high": 921.5,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for DAP in the last 60 days. The last was posted Oct 6, 2026."
   },
-  {
-   "key": "potash",
-   "name": "Potash",
-   "symbol": "0-0-60",
-   "price": 465.6,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 465.6,
-   "high": 465.6,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "ams",
-   "name": "AMS",
-   "symbol": "21-0-0-24S",
-   "price": 543.2,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 543.2,
-   "high": 543.2,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  }
- ],
- "per_lb": {
-  "n": {
-   "usd": 0.601,
-   "from": "urea",
-   "as_of": "2026-11-25",
-   "how": "urea $552.90 a ton / (2,000 lb x 46% N) = $0.60 a lb of N (Farmers Coop, Kansas, posted Nov 25, 2026)"
-  },
-  "p": {
-   "usd": 0.7665,
-   "from": "dap",
-   "as_of": "2026-11-25",
-   "how": "DAP $921.50 a ton, less 360 lb of N at the urea price ($216), / 920 lb of P2O5 = $0.77 a lb of P2O5 (Farmers Coop, Kansas, posted Nov 25, 2026)"
-  },
-  "k": {
-   "usd": 0.388,
-   "from": "potash",
-   "as_of": "2026-11-25",
-   "how": "potash $465.60 a ton / (2,000 lb x 60% K2O) = $0.39 a lb of K2O (Farmers Coop, Kansas, posted Nov 25, 2026)"
-  }
- },
- "programs": {
-  "corn": {
-   "yield": 180,
-   "n_lb": 162,
-   "p_lb": 68,
-   "k_lb": 52,
-   "per_acre": 170,
-   "as_of": "2026-11-25"
-  },
-  "soybeans": {
-   "yield": 55,
-   "n_lb": 0,
-   "p_lb": 44,
-   "k_lb": 77,
-   "per_acre": 64,
-   "as_of": "2026-11-25"
-  },
-  "wheat": {
-   "yield": 70,
-   "n_lb": 84,
-   "p_lb": 35,
-   "k_lb": 24,
-   "per_acre": 87,
-   "as_of": "2026-11-25"
-  }
- },
- "missing": [
   {
    "key": "map",
    "name": "MAP",
    "last_posted": "2026-10-12",
    "why": "No co-op has posted a price for MAP in the last 60 days. The last was posted Oct 12, 2026."
+  },
+  {
+   "key": "potash",
+   "name": "Potash",
+   "last_posted": "2026-10-06",
+   "why": "No co-op has posted a price for potash in the last 60 days. The last was posted Oct 6, 2026."
+  },
+  {
+   "key": "ams",
+   "name": "AMS",
+   "last_posted": "2026-09-24",
+   "why": "No co-op has posted a price for AMS in the last 60 days. The last was posted Sep 24, 2026."
   },
   {
    "key": "10-34-0",
@@ -210,6 +71,6 @@
   }
  ],
  "notes": [],
- "checked": "2026-12-14",
- "generated": "2026-12-14T13:54:52Z"
+ "checked": "2026-12-15",
+ "generated": "2026-12-15T13:56:28Z"
 }
