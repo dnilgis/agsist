@@ -654,6 +654,9 @@ html[data-theme="light"] .formula-card code { color:#276c43; }
 <script src="/components/gdu-stages.js?v=1"></script>
 <script src="/components/prism.js?v=1"></script>
 <script>
+/* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
+
 (function(){
 'use strict';
 
@@ -771,7 +774,7 @@ document.getElementById('g-locate-btn').addEventListener('click',function(){
     userLat=pos.coords.latitude;
     userLon=pos.coords.longitude;
     userState=null;
-    fetch('https://nominatim.openstreetmap.org/reverse?lat='+userLat+'&lon='+userLon+'&format=json&zoom=5')
+    fetch('https://nominatim.openstreetmap.org/reverse?lat='+geoRound(userLat)+'&lon='+geoRound(userLon)+'&format=json&zoom=5')
       .then(function(r){return r.json();}).then(function(d){userState=(d&&d.address&&d.address.state)||null;calcGDU();}).catch(function(){});
     document.getElementById('g-loc-display').textContent='Location: '+userLat.toFixed(3)+'\u00b0N, '+Math.abs(userLon).toFixed(3)+'\u00b0W';
     document.getElementById('g-zip').value='';
