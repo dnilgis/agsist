@@ -61,6 +61,10 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
+  "rain/idaho/lewis-county.html": {
+   "to": "/rain/idaho",
+   "since": "2026-12-15"
+  },
   "rain/idaho/lincoln-county.html": {
    "to": "/rain/idaho",
    "since": "2026-12-12"
@@ -72,6 +76,10 @@
   "rain/indiana/scott-county.html": {
    "to": "/rain/indiana",
    "since": "2026-11-15"
+  },
+  "rain/iowa/winnebago-county.html": {
+   "to": "/rain/iowa",
+   "since": "2026-12-15"
   },
   "rain/kentucky/carter-county.html": {
    "to": "/rain/kentucky",
@@ -121,6 +129,10 @@
    "to": "/rain/mississippi",
    "since": "2026-12-14"
   },
+  "rain/mississippi/jefferson-county.html": {
+   "to": "/rain/mississippi",
+   "since": "2026-12-15"
+  },
   "rain/mississippi/pontotoc-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-11-30"
@@ -132,10 +144,6 @@
   "rain/mississippi/yalobusha-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-12"
-  },
-  "rain/missouri/chariton-county.html": {
-   "to": "/rain/missouri",
-   "since": "2026-12-14"
   },
   "rain/missouri/clark-county.html": {
    "to": "/rain/missouri",
@@ -248,6 +256,10 @@
   "rain/texas/montague-county.html": {
    "to": "/rain/texas",
    "since": "2026-12-13"
+  },
+  "rain/texas/reeves-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-15"
   },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",

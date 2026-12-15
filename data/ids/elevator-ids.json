@@ -1149,7 +1149,8 @@
   },
   "a00271": {
    "first": "basis:MN|NEXUS COOPERATIVE|OAKLAND",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "into": "e0bd11ergj"
   },
   "a00272": {
    "first": "basis:MN|NEXUS COOPERATIVE|ROSE CREEK",
@@ -2758,6 +2759,14 @@
     "basis:KS|FARMERS COOP OF DORCHESTER|MARYSVILLE"
    ]
   },
+  "e89q9hy5w7": {
+   "into": "ewv9ey0kyk",
+   "on": "2026-12-15",
+   "rule": "near+operator",
+   "keys": [
+    "basis:OH|PREMIER GRAIN, LLC|WILMINGTON"
+   ]
+  },
   "e8j46eta28": {
    "into": "ec96b6301z",
    "on": "2026-10-27",
@@ -3209,6 +3218,14 @@
     "basis:IL|TREMONT CO-OPERATIVE GRAIN CO.|DELAVAN"
    ]
   },
+  "em0p914hzd": {
+   "into": "egdzf2dshh",
+   "on": "2026-12-15",
+   "rule": "near+operator",
+   "keys": [
+    "basis:IA|NEW COOPERATIVE, INC.|ROCKWELL CITY"
+   ]
+  },
   "em1ye16x5g": {
    "into": "eecxsxez3e",
    "on": "2026-10-27",
@@ -3563,6 +3580,14 @@
    "rule": "phone",
    "keys": [
     "basis:IA|FRONTIER COOPERATIVE|COUNCIL BLUFFS"
+   ]
+  },
+  "eyj76jtfpy": {
+   "into": "exe7f4q1hd",
+   "on": "2026-12-15",
+   "rule": "near+operator",
+   "keys": [
+    "basis:IA|NEXUS COOPERATIVE|MASON CITY"
    ]
   },
   "eyr3x3wb4x": {
@@ -5342,6 +5367,30 @@
    "retire": "e7js8ymc85",
    "into": "a00567",
    "why": "gone from the bids repo's directory with no mergedFrom; its keys keep a new AGSIST id"
+  },
+  {
+   "on": "2026-12-15",
+   "merge": "a00271",
+   "into": "e0bd11ergj",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-15",
+   "retire": "e89q9hy5w7",
+   "into": "ewv9ey0kyk",
+   "why": "folded into ewv9ey0kyk by the bids repo (mergedFrom, rule near+operator)"
+  },
+  {
+   "on": "2026-12-15",
+   "retire": "em0p914hzd",
+   "into": "egdzf2dshh",
+   "why": "folded into egdzf2dshh by the bids repo (mergedFrom, rule near+operator)"
+  },
+  {
+   "on": "2026-12-15",
+   "retire": "eyj76jtfpy",
+   "into": "exe7f4q1hd",
+   "why": "folded into exe7f4q1hd by the bids repo (mergedFrom, rule near+operator)"
   }
  ],
  "keys": {
@@ -6042,7 +6091,7 @@
   "basis:IA|NEW COOPERATIVE, INC.|POMEROY": "er0h1x1q6x",
   "basis:IA|NEW COOPERATIVE, INC.|RANDS": "egdzf2dshh",
   "basis:IA|NEW COOPERATIVE, INC.|RED OAK": "eck4xk3rjs",
-  "basis:IA|NEW COOPERATIVE, INC.|ROCKWELL CITY": "em0p914hzd",
+  "basis:IA|NEW COOPERATIVE, INC.|ROCKWELL CITY": "egdzf2dshh",
   "basis:IA|NEW COOPERATIVE, INC.|ROELYN": "e7r8vd6w67",
   "basis:IA|NEW COOPERATIVE, INC.|ROWAN": "ebb06vr7g1",
   "basis:IA|NEW COOPERATIVE, INC.|SLOAN": "egqcba9xwa",
@@ -6079,7 +6128,7 @@
   "basis:IA|NEXUS COOPERATIVE|MANLY, IA": "e1b28bp43m",
   "basis:IA|NEXUS COOPERATIVE|MARBLE ROCK": "eyc33qtsrd",
   "basis:IA|NEXUS COOPERATIVE|MARBLE ROCK, IA": "eyc33qtsrd",
-  "basis:IA|NEXUS COOPERATIVE|MASON CITY": "eyj76jtfpy",
+  "basis:IA|NEXUS COOPERATIVE|MASON CITY": "exe7f4q1hd",
   "basis:IA|NEXUS COOPERATIVE|NORTHWOOD": "e6r4z55spr",
   "basis:IA|NEXUS COOPERATIVE|NORTHWOOD, IA": "e6r4z55spr",
   "basis:IA|NEXUS COOPERATIVE|OELWEIN": "eep9r7zwrv",
@@ -7680,7 +7729,7 @@
   "basis:MN|NEXUS COOPERATIVE|LONDON": "ekp4qd0a9k",
   "basis:MN|NEXUS COOPERATIVE|LONDON, MN": "ekp4qd0a9k",
   "basis:MN|NEXUS COOPERATIVE|MINNESOTA LAKE": "ew22nmsvrw",
-  "basis:MN|NEXUS COOPERATIVE|OAKLAND": "a00271",
+  "basis:MN|NEXUS COOPERATIVE|OAKLAND": "e0bd11ergj",
   "basis:MN|NEXUS COOPERATIVE|OAKLAND, MN": "e0bd11ergj",
   "basis:MN|NEXUS COOPERATIVE|ROSE CREEK": "e203h3ma6e",
   "basis:MN|NEXUS COOPERATIVE|ROSE CREEK, MN": "e203h3ma6e",
@@ -8544,7 +8593,7 @@
   "basis:OH|PREMIER GRAIN, LLC|MELVIN": "ewv9ey0kyk",
   "basis:OH|PREMIER GRAIN, LLC|SABINA": "enrtrepcv1",
   "basis:OH|PREMIER GRAIN, LLC|SOUTH SALEM": "a00396",
-  "basis:OH|PREMIER GRAIN, LLC|WILMINGTON": "e89q9hy5w7",
+  "basis:OH|PREMIER GRAIN, LLC|WILMINGTON": "ewv9ey0kyk",
   "basis:OH|RIDGEVILLE ELEVATOR|FAYETTE": "ed1pzt3yj3",
   "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE CORNERS": "ejx99j1dkp",
   "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE ELEVATOR- FAYETTE BRANCH": "ed1pzt3yj3",
