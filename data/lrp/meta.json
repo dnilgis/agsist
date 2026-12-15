@@ -207,8 +207,8 @@
   "2026": {
    "0801": [
     "20250930",
-    "20261204",
-    309
+    "20261207",
+    310
    ],
    "0802": [
     "20250930",
@@ -217,15 +217,15 @@
    ],
    "0815": [
     "20250930",
-    "20261203",
-    308
+    "20261204",
+    309
    ]
   },
   "2027": {
    "0801": [
     "20260930",
-    "20261204",
-    47
+    "20261207",
+    48
    ],
    "0802": [
     "20260930",
@@ -234,8 +234,8 @@
    ],
    "0815": [
     "20260930",
-    "20261203",
-    46
+    "20261204",
+    47
    ]
   }
  },
@@ -263,27 +263,27 @@
  "checks": {
   "aev_deleted": 0,
   "aev_restated": 923,
-  "aev_rows": 738335,
+  "aev_rows": 738514,
   "last_run": {
    "failed": 0,
    "left": 0,
    "read": 1,
-   "seconds": 3,
+   "seconds": 1,
    "stopped_for_time": false,
    "unreadable": 0
   },
-  "offer_days_written": 3349,
+  "offer_days_written": 3350,
   "offers_restated": 1,
   "rate_blank": 0,
   "rate_blank_examples": [],
   "rate_cost_off": 37,
   "rate_deleted": 0,
   "rate_price_off": 425998,
-  "rate_rows": 2390556
+  "rate_rows": 2392546
  },
- "files_read": 7008,
+ "files_read": 7010,
  "first_sales_date": "20130701",
- "last_sales_date": "20261214",
+ "last_sales_date": "20261215",
  "offer_days_by_reinsurance_year": {
   "2014": 238,
   "2015": 249,
@@ -298,7 +298,7 @@
   "2024": 248,
   "2025": 250,
   "2026": 251,
-  "2027": 114
+  "2027": 115
  },
  "products": {
   "0801": "Feeder Cattle",

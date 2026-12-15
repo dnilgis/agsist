@@ -13,5 +13,6 @@
 {"date": "2026-12-11", "fips": "56005", "kind": "driest", "scope": "lower 48"},
 {"date": "2026-12-12", "fips": "20075", "kind": "wettest", "scope": "farm states"},
 {"date": "2026-12-13", "fips": "38007", "kind": "driest", "scope": "farm states"},
-{"date": "2026-12-14", "fips": "20075", "kind": "wettest", "scope": "lower 48"}
+{"date": "2026-12-14", "fips": "20075", "kind": "wettest", "scope": "lower 48"},
+{"date": "2026-12-15", "fips": "37017", "kind": "driest", "scope": "lower 48"}
 ]}

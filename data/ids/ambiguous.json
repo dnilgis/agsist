@@ -1018,14 +1018,6 @@
    ]
   },
   {
-   "key": "basis:MN|NEXUS COOPERATIVE|OAKLAND",
-   "rule": "name+town",
-   "candidates": [
-    "e0bd11ergj",
-    "ejrkpbxgsr"
-   ]
-  },
-  {
    "key": "basis:MO|AGRISERVICES OF BRUNSWICK|BRUNSWICK",
    "rule": "name+town",
    "candidates": [
