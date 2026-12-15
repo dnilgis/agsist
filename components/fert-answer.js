@@ -284,7 +284,7 @@
     return '<h2 class="fert-related-title" id="fs-h">Every state survey, side by side</h2>' +
       '<p class="usda-lede">The newest USDA dealer survey from each region we read, and each state&rsquo;s current co-op posted prices, one table per ' +
       'product, lowest average first. Each row is one source with its own date; states are never averaged together. USDA figures are dealer asking ' +
-      'prices, F.O.B., as USDA printed them. As of ' + esc(md(today, true)) + '.</p>' + out.join('');
+      'prices, F.O.B., as USDA printed them, shown to compare: the co-op prices above are posted cash prices. As of ' + esc(md(today, true)) + '.</p>' + out.join('');
   }
 
   /* Browser: the baked answer is Iowa's; a saved state (or a pick) redraws it from the same files. */
