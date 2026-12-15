@@ -4636,7 +4636,7 @@ for (const p of Object.keys(HAY_RATE)) PUBLIC_POSTS.add(p);
 const LN_PRE = "lnm:";
 const LN_KEY_RE = /^(?:c:[a-z]{2}:\d{5}|m:\d{4}-\d{2})$/;
 const LN_F_RE = /^(?:([a-z]{2})\/(\d{5})|(\d{4}-\d{2}))$/;
-const LN_ID_RE = /^[0-9a-f]{10}$/;
+const LN_ID_RE = /^b?[0-9a-f]{9,10}$/;   // a sale or a monthly buyer (test/land-sales.test.mjs: the ids the pages carry)
 const LN_MAX_BYTES = 600;            // a tap's body is under 100 bytes; anything bigger is not one sale
 const LN_PUT_MAX = 25, LN_DROP_MAX = 100;
 const LN_MEMO = new Map();           // parsed records, per isolate, 5 minutes
