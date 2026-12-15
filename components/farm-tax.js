@@ -14,9 +14,16 @@
  *                   instructions); the tax moves section uses it
  *   below           deductions taken after AGI on top of the standard deduction (from 2026, the cash gift to charity
  *                   a non-itemizer may deduct, P.L. 119-21 section 70424): they lower taxable income only
+ *   aged            p.old: how many filers on the return are 65 or over (0, 1, or 2 on a joint return). Each adds the
+ *                   section 63(f) amount to the standard deduction (Rev. Proc. 2025-32 section 4.14(3): the married
+ *                   amount on a joint or separate return, the unmarried amount otherwise). On a separate return only
+ *                   the filer counts here.
+ *   senior          the enhanced deduction for seniors (Schedule 1-A 2026, Part V): $6,000 less 6% of MAGI over the
+ *                   threshold, figured once and taken for each filer 65 or over; none on a separate return. MAGI here
+ *                   is AGI (the page has no excluded foreign or Puerto Rico income). Lowers taxable income only.
  *   QBI             20% of (farm profit - half the SE tax - adj), capped at 20% of taxable income before it, only
  *                   while taxable income before it is at or under the threshold (Form 8995); above, left out
- *   income tax      the 2026 rate schedule on AGI - standard deduction - below - QBI
+ *   income tax      the 2026 rate schedule on AGI - standard deduction - aged - senior - below - QBI
  * Not in it: credits, itemized deductions, capital gains rates, the net investment income tax, state tax.
  *
  * window.AgFarmTax (browser) / module.exports (node).
@@ -68,15 +75,30 @@
     return c2((onW + onSE) * a.rate);
   }
 
-  /* the whole estimate. p = {status, profit, wages, other} */
+  /* the whole estimate. p = {status, profit, wages, other, adj, below, old} */
+  /* filers 65 or over that count on this return: up to 2 on a joint return, else 1 */
+  function oldCount(status, n) { return Math.max(0, Math.min(status === 'mfj' ? 2 : 1, Math.floor(n0(n)))); }
+  /* the section 63(f) addition to the standard deduction for the filers 65 or over */
+  function agedStd(F, status, n) {
+    var a = F.standard_deduction.aged;
+    return oldCount(status, n) * (status === 'mfj' || status === 'mfs' ? a.married : a.unmarried);
+  }
+  /* Schedule 1-A Part V: line 41 (the phased amount) for each filer 65 or over; none on a separate return */
+  function seniorDed(F, status, magi, n) {
+    var S = F.senior_deduction, k = oldCount(status, n), thr = S.magi_over[status];
+    if (!k || thr == null) return { each: 0, total: 0, cut: 0 };
+    var cut = c2(Math.max(0, n0(magi) - thr) * S.phase_out_rate), each = Math.max(0, c2(S.amount - cut));
+    return { each: each, total: c2(each * k), cut: cut };
+  }
+
   function estimate(F, p) {
     var status = STATUSES.indexOf(p.status) >= 0 ? p.status : 'mfj';
     var profit = n0(p.profit), wages = Math.max(0, n0(p.wages)), other = n0(p.other), adj = Math.max(0, n0(p.adj)), below = Math.max(0, n0(p.below));
     var se = seTax(F, profit, wages);
     var am = addlMedicare(F, status, wages, se.ne);
     var agi = c2(profit + wages + other - se.half - adj);
-    var std = F.standard_deduction[status];
-    var tiBefore = Math.max(0, c2(agi - std - below));
+    var std = F.standard_deduction[status], old = oldCount(status, p.old), aged = agedStd(F, status, old), sen = seniorDed(F, status, agi, old);
+    var tiBefore = Math.max(0, c2(agi - std - aged - sen.total - below));
     var q = F.qbi, qbiBase = Math.max(0, c2(profit - se.half - adj)), qbi = 0, qbiOut = false;
     if (tiBefore <= q.threshold[status]) qbi = c2(Math.min(q.rate * qbiBase, q.rate * tiBefore));
     else if (qbiBase > 0) qbiOut = true;
@@ -85,7 +107,7 @@
     var income = c2(schedTax(rows, ti));
     return {
       status: status, profit: profit, wages: wages, other: other,
-      se: se, addlMedicare: am, agi: agi, std: std, tiBeforeQbi: tiBefore, qbi: qbi, qbiLeftOut: qbiOut, ti: ti,
+      se: se, addlMedicare: am, agi: agi, std: std, old: old, aged: aged, senior: sen.total, seniorEach: sen.each, tiBeforeQbi: tiBefore, qbi: qbi, qbiLeftOut: qbiOut, ti: ti,
       incomeTax: income, total: c2(income + se.total + am), bracket: rateAt(rows, ti), next: nextEdge(rows, ti)
     };
   }
@@ -188,7 +210,7 @@
 
   return {
     STATUSES: STATUSES, c2: c2, schedTax: schedTax, rateAt: rateAt, nextEdge: nextEdge, seTax: seTax, addlMedicare: addlMedicare,
-    estimate: estimate, per1000: per1000, toNextEdge: toNextEdge, sellNow: sellNow, prepay: prepay,
+    oldCount: oldCount, agedStd: agedStd, seniorDed: seniorDed, estimate: estimate, per1000: per1000, toNextEdge: toNextEdge, sellNow: sellNow, prepay: prepay,
     s179Cap: s179Cap, macrsRow: macrsRow, fiveYears: fiveYears, equipment: equipment, scheduleJ: scheduleJ, bestJ: bestJ
   };
 });
