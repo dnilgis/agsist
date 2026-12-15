@@ -5,6 +5,20 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.84 (2026-12-15): LAND SALE NAMES BEHIND THE WORKER (Sig, Dec 15: "Land buyer and seller names move behind the
+ *   worker (both stores)"). The buyer and seller of a recorded farm sale left the public tree (data/land/names/** and
+ *   data/land/<st>/names/*.json, robots-blocked but downloadable whole); the land-data job keeps them private and hands
+ *   them here, one KV record a county (lnm:c:<st>:<fips>) and a monthly update (lnm:m:<YYYY-MM>).
+ *   POST /land/names  {f, id}         f "il/17001" or "2026-10", id one sale (10 hex): {ok, v, lg}. v is [seller, buyer],
+ *                                     a buyer's name (a monthly buyer id), 0 (taken down at the owner's request) or null.
+ *                     {f, i, t, n}    f "il/17001", i one row of the county file, t and n its read stamp and row count
+ *                                     (Field Scout): {ok, s, b, lg}, or {ok, stale:true} for another read, or
+ *                                     {ok, removed:true} for a sale taken down.
+ *   ONE SALE A REQUEST, NEVER A LIST: any other key, an array, a second id or both forms answer 400; there is no public
+ *   route that lists keys or returns a county. publicGate (Origin, JSON) and RATE "/land/names" (60 an hour, 200 a day
+ *   per address, 3,000 a day in all) as for every public POST. Owner only (Bearer LIST_TOKEN, never ?token=):
+ *   GET /land/names/admin/hashes {ok, keys:{k: h}}; POST /land/names/admin/put {items:[{k, h, v}]} (25 at most);
+ *   POST /land/names/admin/drop {keys:[...]} (100 at most). No new binding or secret. Every other route answers as before.
  * v5.83 (2026-12-10): EXPORT SALES, A THIRD STANDING LIST (Sig, Dec 10: "yes to an export email"). /notice takes one
  *   more standing topic, exports: one email after each USDA Weekly Export Sales release (scripts/send_export_sales.py
  *   from export_sales.yml, right after the week is read), from the box on the /markets Export Sales block. Its own
@@ -4618,6 +4632,110 @@ const HAY_RATE = {
 Object.assign(RATE, HAY_RATE);
 for (const p of Object.keys(HAY_RATE)) PUBLIC_POSTS.add(p);
 
+// ---------- v5.84: land sale names, one sale a request ----------
+const LN_PRE = "lnm:";
+const LN_KEY_RE = /^(?:c:[a-z]{2}:\d{5}|m:\d{4}-\d{2})$/;
+const LN_F_RE = /^(?:([a-z]{2})\/(\d{5})|(\d{4}-\d{2}))$/;
+const LN_ID_RE = /^[0-9a-f]{10}$/;
+const LN_MAX_BYTES = 600;            // a tap's body is under 100 bytes; anything bigger is not one sale
+const LN_PUT_MAX = 25, LN_DROP_MAX = 100;
+const LN_MEMO = new Map();           // parsed records, per isolate, 5 minutes
+Object.assign(RATE, { "/land/names": [60, 200, 3000] });
+PUBLIC_POSTS.add("/land/names");
+async function lnRecord(env, k) {
+  const now = Date.now(), m = LN_MEMO.get(k);
+  if (m && now - m.at < 300e3) return m.v;
+  let v = null;
+  try { v = await env.SUBS.get(LN_PRE + k, { type: "json", cacheTtl: 300 }); if (typeof v === "string") v = JSON.parse(v); } catch (e) { v = null; }
+  if (!v || typeof v !== "object" || Array.isArray(v)) v = null;
+  if (LN_MEMO.size > 60) LN_MEMO.clear();
+  LN_MEMO.set(k, { at: now, v });
+  return v;
+}
+// The one public answer: exactly one sale. Exported for test/land-names-worker.test.mjs.
+function lnAnswer(b, rec) {
+  const keys = Object.keys(b).sort().join(",");
+  const f = typeof b.f === "string" ? LN_F_RE.exec(b.f) : null;
+  if (!f) return { status: 400, body: { ok: false, error: "one sale at a time" } };
+  if (keys === "f,id") {
+    if (typeof b.id !== "string" || !LN_ID_RE.test(b.id)) return { status: 400, body: { ok: false, error: "one sale at a time" } };
+    if (!rec) return { status: 404, body: { ok: false, error: "no names for this sale" } };
+    const own = (o) => o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, b.id);
+    const v = own(rec.id) ? rec.id[b.id] : own(rec.by) ? rec.by[b.id] : null;
+    const lg = v === 0 ? null : own(rec.il) ? rec.il[b.id] : null;
+    return { status: 200, body: { ok: true, v: v === undefined ? null : v, lg } };
+  }
+  if (keys === "f,i,n,t" && f[1]) {
+    const i = b.i;
+    if (!Number.isInteger(i) || i < 0 || !Number.isInteger(b.n) || typeof b.t !== "string") return { status: 400, body: { ok: false, error: "one sale at a time" } };
+    if (!rec || !Array.isArray(rec.r)) return { status: 404, body: { ok: false, error: "no names for this county" } };
+    if (rec.t !== b.t || rec.n !== b.n || i >= rec.r.length) return { status: 200, body: { ok: true, stale: true } };
+    if (Array.isArray(rec.rm) && rec.rm.includes(i)) return { status: 200, body: { ok: true, removed: true } };
+    const [si, bi] = Array.isArray(rec.r[i]) ? rec.r[i] : [null, null];
+    const pick = (L, x) => Array.isArray(L) && Number.isInteger(x) && x >= 0 && x < L.length ? L[x] : null;
+    const lg = rec.lg && Object.prototype.hasOwnProperty.call(rec.lg, String(i)) ? rec.lg[String(i)] : null;
+    return { status: 200, body: { ok: true, s: pick(rec.s, si), b: pick(rec.b, bi), lg } };
+  }
+  return { status: 400, body: { ok: false, error: "one sale at a time" } };
+}
+function lnKeyOf(f) {
+  const m = LN_F_RE.exec(f);
+  return m ? (m[1] ? "c:" + m[1] + ":" + m[2] : "m:" + m[3]) : null;
+}
+async function landNamesRoute(req, env, path) {
+  const c = Object.assign({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex" }, cors(req));
+  if (path.startsWith("/land/names/admin/")) {
+    const bearer = /^Bearer\s+(\S+)\s*$/i.exec(req.headers.get("Authorization") || "");
+    if (!bearer || !env.LIST_TOKEN || !safeEq(bearer[1], env.LIST_TOKEN)) return json({ ok: false }, 403, c);
+    if (path === "/land/names/admin/hashes" && req.method === "GET") {
+      const keys = {};
+      let cursor;
+      do {
+        const r = await env.SUBS.list({ prefix: LN_PRE, cursor });
+        for (const k of r.keys) keys[k.name.slice(LN_PRE.length)] = (k.metadata && k.metadata.h) || "";
+        cursor = r.list_complete ? undefined : r.cursor;
+      } while (cursor);
+      return json({ ok: true, keys }, 200, c);
+    }
+    if (req.method !== "POST") return json({ ok: false, error: "not found" }, 404, c);
+    let b = null;
+    try { b = await req.json(); } catch (e) { b = null; }
+    if (!b || typeof b !== "object") return json({ ok: false, error: "bad json" }, 400, c);
+    if (path === "/land/names/admin/put") {
+      const items = Array.isArray(b.items) ? b.items : [];
+      if (!items.length || items.length > LN_PUT_MAX) return json({ ok: false, error: "1 to " + LN_PUT_MAX + " items" }, 400, c);
+      for (const it of items) {
+        if (!it || typeof it.k !== "string" || !LN_KEY_RE.test(it.k) || typeof it.h !== "string" || !/^[0-9a-f]{16}$/.test(it.h)
+            || !it.v || typeof it.v !== "object" || Array.isArray(it.v)) return json({ ok: false, error: "bad item" }, 400, c);
+      }
+      for (const it of items) { await env.SUBS.put(LN_PRE + it.k, JSON.stringify(it.v), { metadata: { h: it.h } }); LN_MEMO.delete(it.k); }
+      return json({ ok: true, put: items.length }, 200, c);
+    }
+    if (path === "/land/names/admin/drop") {
+      const keys = Array.isArray(b.keys) ? b.keys : [];
+      if (keys.length > LN_DROP_MAX || keys.some(k => typeof k !== "string" || !LN_KEY_RE.test(k))) return json({ ok: false, error: "bad keys" }, 400, c);
+      for (const k of keys) { await env.SUBS.delete(LN_PRE + k); LN_MEMO.delete(k); }
+      return json({ ok: true, dropped: keys.length }, 200, c);
+    }
+    return json({ ok: false, error: "not found" }, 404, c);
+  }
+  if (path !== "/land/names" || req.method !== "POST") return json({ ok: false, error: "not found" }, 404, c);
+  // publicGate (Origin, JSON) has already run: /land/names is in PUBLIC_POSTS.
+  if (Number(req.headers.get("Content-Length") || 0) > LN_MAX_BYTES) return json({ ok: false, error: "one sale at a time" }, 413, c);
+  let raw = "";
+  try { raw = await req.text(); } catch (e) { raw = ""; }
+  if (raw.length > LN_MAX_BYTES) return json({ ok: false, error: "one sale at a time" }, 413, c);
+  let b = null;
+  try { b = JSON.parse(raw); } catch (e) { b = null; }
+  if (!b || typeof b !== "object" || Array.isArray(b)) return json({ ok: false, error: "bad json" }, 400, c);
+  const pre = lnAnswer(b, {});
+  if (pre.status === 400) return json(pre.body, 400, c);   // refused before it counts or reads anything
+  const slow = await rateLimit(req, env, "/land/names");
+  if (slow) return slow;
+  const a = lnAnswer(b, await lnRecord(env, lnKeyOf(b.f)));
+  return json(a.body, a.status, c);
+}
+
 async function hayRoute(req, env, url, path) {
   const c = Object.assign({ "Cache-Control": "no-store" }, cors(req));
   const now = Date.now();
@@ -4831,6 +4949,9 @@ async function handle(req, env) {
 
     // v5.30: the hay board. Every /hay/ route lives in hayRoute; nothing else starts with /hay/.
     if (path.startsWith("/hay/")) return hayRoute(req, env, url, path);
+
+    // v5.84: land sale buyer and seller, one sale a request. Every /land/names route lives in landNamesRoute.
+    if (path === "/land/names" || path.startsWith("/land/names/")) return landNamesRoute(req, env, path);
 
     // ---------- daily briefing: subscribe ----------
     if (path === "/subscribe" && req.method === "POST") {

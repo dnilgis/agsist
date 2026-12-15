@@ -28,6 +28,10 @@ bids-full.json
 # Private basis forecast ledger (scripts/basis_ledger.py): raw branch only, never main.
 /basis-ledger/
 
+# Land sale buyer and seller names (Dec 15, 2026): private/land-names, read and written by the land builders in a job,
+# kept on the private repo's private-data branch (scripts/land_names_private.py), served one sale at a time by the worker.
+/private/
+
 # private, never published (2026-10-12)
 data/signups.json
 data/seo-opportunities.json

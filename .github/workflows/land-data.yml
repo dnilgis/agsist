@@ -90,6 +90,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Land sale buyer and seller names (Sig, Dec 15, 2026: behind the worker, both stores): never in the public tree. The
+      # builders read and write them in private/land-names (in .gitignore), kept on the private repo's private-data branch.
+      # The first run after the move copies them out of the commit before the one that took them out of the public tree.
+      # No copy, no build: the names of every sale read before would be lost.
+      - name: Land names, the private copy
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          RAW_BRANCH: private-data
+          RAW_SOFT: '1'
+        run: |
+          bash scripts/pull_raw.sh private/land-names
+          if ! python3 scripts/land_names_private.py ready > /dev/null; then
+            C=$(gh api "repos/${GITHUB_REPOSITORY}/commits?path=data/land/names&sha=${GITHUB_REF_NAME}&per_page=1" --jq '.[0].sha' 2>/dev/null || true)
+            if [ -n "$C" ] && git fetch -q --depth 2 origin "$C" && P=$(git rev-parse "$C^1" 2>/dev/null) && git cat-file -e "$P:data/land/names"; then
+              python3 scripts/land_names_private.py seed --ref "$P"
+            fi
+          fi
+          python3 scripts/land_names_private.py ready
       - name: Install openpyxl (xlsx transfer files)
         run: pip install openpyxl==3.1.5 numpy==2.5.4 pyarrow==26.0.0
       - name: Selftests
@@ -394,6 +414,23 @@ jobs:
             sleep $((RANDOM % 4 + 2))
           done
           echo "Failed to push after 5 attempts."; exit 1
+      # after the commit: the private names match the county files main now has (their read stamps), so they are
+      # saved only then. A failed save is red (no RAW_SOFT): the next run would read names from an older read.
+      - name: Save the land names (private repo, private-data branch)
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_BRANCH: private-data
+        run: |
+          [ -d private/land-names ] || { echo "no land names here"; exit 0; }
+          bash scripts/push_raw.sh "land names $(date -u +%Y-%m-%dT%H:%M:%SZ)" private/land-names
+          python3 scripts/land_names_private.py counts
+      - name: Hand the land names to the worker (one sale a request on the site)
+        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          LIST_URL: ${{ secrets.LIST_URL }}
+          LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
+        run: '[ -d private/land-names ] && python3 scripts/land_names_private.py push || echo "no land names here"'
       - name: The farm sale pages were refused
         if: ${{ steps.pages.outcome == 'failure' }}
         run: |
