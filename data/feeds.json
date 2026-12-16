@@ -117,6 +117,7 @@
     "Share images",
     "state-rent-pages",
     "Build State Stats (USDA NASS)",
+    "Tools hub dates",
     "State yield pages",
     "yield-panel"
    ],
@@ -322,7 +323,8 @@
     "Cattle cash prices"
    ],
    "touched_by": [
-    "Cattle cash prices"
+    "Cattle cash prices",
+    "Tools hub dates"
    ],
    "cadence": "2 launches on a fixed schedule at about 10am, 4pm Central",
    "curated": false,
@@ -1139,7 +1141,8 @@
    ],
    "written_by": [],
    "touched_by": [
-    "Rebuild Feed Manifest"
+    "Rebuild Feed Manifest",
+    "Tools hub dates"
    ],
    "cadence": "maintained by hand, not on a schedule",
    "curated": true,
@@ -2307,6 +2310,7 @@
    "touched_by": [
     "Morning report",
     "Build NASS Series",
+    "Tools hub dates",
     "State yield pages"
    ],
    "cadence": "2 launches monthly, on days 16 and 17 at about 7am, 8am Central",
@@ -2793,7 +2797,8 @@
     "Accuracy pass",
     "climate indices",
     "prf",
-    "seasonal models"
+    "seasonal models",
+    "Tools hub dates"
    ],
    "cadence": "1 launch Wednesdays at about 5am Central, and yearly, Dec 2",
    "curated": false,
@@ -3059,7 +3064,8 @@
    ],
    "written_by": [],
    "touched_by": [
-    "Rebuild Feed Manifest"
+    "Rebuild Feed Manifest",
+    "Tools hub dates"
    ],
    "cadence": "maintained by hand, not on a schedule",
    "curated": true,
@@ -3485,6 +3491,7 @@
     "Rebuild Call Scorecard",
     "Report day live: graded result within a minute",
     "storage",
+    "Tools hub dates",
     "WASDE watch \u2014 grade the report as it lands",
     "Build What's Priced In"
    ],

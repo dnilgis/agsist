@@ -101,3 +101,7 @@
 #p-drought .dm-wk-bar span{display: block; height: 100%;}
 #p-drought .dm-wk-key{display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: .76rem; color: var(--text-dim);}
 #p-drought .dm-wk-key i{display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .25rem; vertical-align: -1px;}
+/* Dec 15, 2026 (fx/drought-best): the county box sits right under the national answer, so a county's week is on the
+ first phone screen; the lede, credit and release times follow it. */
+.dm-hero:not(.dm-hero-more){border-bottom:0;margin-bottom:.5rem;padding-bottom:0}
+.dm-hero.dm-hero-more{padding-top:.1rem}

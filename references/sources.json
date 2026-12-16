@@ -2952,6 +2952,14 @@
     {"id": "nass-cropan23", "kind": "html",
      "url": "https://esmis.nal.usda.gov/sites/default/release-files/k3569432s/9306v916d/69700b71k/cropan23.txt",
      "title": "USDA NASS Crop Production 2022 Summary (Jan 2023), text",
-     "why": "Pre-written Crop Production story: a real past release, saved as the reader's test file"}
+     "why": "Pre-written Crop Production story: a real past release, saved as the reader's test file"},
+    {"id": "usda-oce-ag-in-drought", "kind": "pdf",
+     "url": "https://www.usda.gov/sites/default/files/documents/AgInDrought.pdf",
+     "title": "USDA Office of the Chief Economist, U.S. Agriculture in Drought (weekly, from Thursday's Drought Monitor)",
+     "why": "Drought tab national line: percent of corn and soybean area in drought; a real copy for the reader's test file (the sandbox cannot reach usda.gov or the UNL hosts)"},
+    {"id": "usda-oce-drought-page", "kind": "html",
+     "url": "https://www.usda.gov/oce/weather/drought",
+     "title": "USDA OCE weather and drought page (Ag in Drought links and data tables)",
+     "why": "Find the weekly Ag in Drought data table behind the PDF, for the drought tab's corn and soybean line"}
 ]
 }
