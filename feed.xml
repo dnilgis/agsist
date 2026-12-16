@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 12:05:07 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 12:14:04 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Ohio corn basis firms 5 cents in a week as futures slip</title>
+      <link>https://agsist.com/daily/2026-12-16</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 12:12:54 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Ohio corn basis firmed 5 cents in a week, the median of 55 bids at 19 companies, while futures slipped. A farmer delivering corn this week is getting a better bid against futures than last week, even as the board drifts lower.
+• Grains and oilseeds
+• Hogs
+Read more: https://agsist.com/daily/2026-12-16</description>
+    </item>
     <item>
       <title>2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18</title>
       <link>https://agsist.com/daily/2026-12-15</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-18</description>
 • Grains slow harvest, firm corn
 • Cattle and hogs ease Monday
 Read more: https://agsist.com/daily/2026-11-17</description>
-    </item>
-    <item>
-      <title>Crude slips on supply glut fears; corn flat at $4.46 overnight</title>
-      <link>https://agsist.com/daily/2026-11-16</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-16</guid>
-      <pubDate>Mon, 16 Nov 2026 11:49:15 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>WTI crude is at $88.23 overnight, down 0.4%, after Goldman Sachs said supply could outrun demand by 2 million barrels a day in 2027. Two more tankers hit mines in the Strait of Hormuz, yet oil still fell.
-• Grains quiet before Crop Progress
-• Cattle and hogs after Friday
-Read more: https://agsist.com/daily/2026-11-16</description>
     </item>
   </channel>
 </rss>

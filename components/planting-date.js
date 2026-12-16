@@ -351,8 +351,10 @@ function geocodeZip(q){
       $('pd-loc-display').textContent = 'Location: '+d[0].display_name.split(',').slice(0,2).join(',');
     });
 }
+/* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
 function reverseCounty(){
-  return fetch('https://nominatim.openstreetmap.org/reverse?lat='+userLat+'&lon='+userLon+'&format=json&zoom=10&addressdetails=1')
+  return fetch('https://nominatim.openstreetmap.org/reverse?lat='+geoRound(userLat)+'&lon='+geoRound(userLon)+'&format=json&zoom=10&addressdetails=1')
     .then(function(r){ return r.json(); }).then(function(d){ takeAddress(d && d.address); });
 }
 

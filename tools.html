@@ -316,6 +316,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">GDU Tracker</div>
 <div class="short">GDUs since planting</div>
 <div class="desc">Your growing degree units since planting for corn and soybeans, projected ahead at your spot&rsquo;s own 1991-2020 normal, with the typical first 28&deg;F freeze filled in.</div>
+<span class="fresh fixed">Weather read for your spot when you open it</span>
 <span class="tag">Growing Degrees</span>
       </a>
       <a href="/field-scout" class="tool-card" data-t="field land">
@@ -323,6 +324,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Field Scout</div>
 <div class="short">Soils, rotation, rent</div>
 <div class="desc">Tap any US field: soil types, 10-year crop rotation, county rent, basis, weather, hail history, and a printable field report.</div>
+<span class="fresh fixed">Map layers read for your spot when you open it</span>
 <span class="tag">Field Data</span>
       </a>
       <a href="/planting-date" class="tool-card" data-t="field">
@@ -403,6 +405,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Crop Yield Estimator</div>
 <div class="short">Bu/ac from field counts</div>
 <div class="desc">Count ears and kernels, enter 3 numbers, get estimated bu/acre. The yield component method, sized for a phone in the field.</div>
+<span class="fresh fixed">No data feed: works from your counts</span>
 <span class="tag">Corn · Soybeans</span>
       </a>
       <a href="/fast-facts" class="tool-card" data-t="inputs field">
@@ -410,6 +413,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Fast Facts Reference Tables</div>
 <div class="short">Rates, tables, conversions</div>
 <div class="desc">Corn N rates, P and K by soil test, manure value, crop removal, growth stages, pest thresholds, herbicide groups, lime and conversions, with quick calculators.</div>
+<span class="fresh fixed">Tables from UW A2809 and extension guides, each dated on the page</span>
 <span class="tag">Reference tables · Calculators</span>
       </a>
       <a href="/glossary" class="tool-card" data-t="sell field">
@@ -417,6 +421,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Farm Market Glossary</div>
 <div class="short">Market words, plain</div>
 <div class="desc">Basis, WASDE, settle, carry and more, each explained in a line or two with where the number comes from.</div>
+<span class="fresh fixed">No data feed: plain definitions</span>
 <span class="tag">Glossary</span>
       </a>
     </div>
@@ -429,6 +434,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Spray Timing Advisor</div>
 <div class="short">Wind and inversion by hour</div>
 <div class="desc">Wind, temperature, humidity and inversion risk for your location, hour by hour.</div>
+<span class="fresh fixed">Forecast read for your spot when you open it</span>
 <span class="tag">Weather + Conditions</span>
       </a>
       <a href="/fertilizer" class="tool-card" data-t="inputs">
@@ -443,6 +449,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Urea Volatilization Risk</div>
 <div class="short">N loss risk today</div>
 <div class="desc">Daily risk index for nitrogen loss from surface-applied urea. Based on temp, moisture, and soil conditions.</div>
+<span class="fresh fixed">Forecast read for your spot when you open it</span>
 <span class="tag">Nitrogen Management</span>
       </a>
       <a href="/manure-value" class="tool-card" data-t="inputs stock">
@@ -483,6 +490,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Grain Bin Calculator</div>
 <div class="short">Bushels in your bin</div>
 <div class="desc">Calculate bushel capacity, moisture shrink, and dollar value of your grain inventory. Round, hopper, and flat-floor bins.</div>
+<span class="fresh fixed">No data feed: works from your bin size</span>
 <span class="tag">Capacity + Shrink + Value</span>
       </a>
       <a href="/grain-emc" class="tool-card" data-t="harvest">
@@ -490,6 +498,7 @@ h1 .ticon{width:22px;height:22px;vertical-align:-4px;margin-right:.3rem}
 <div class="name">Grain EMC: Fans On or Off</div>
 <div class="short">When to run fans</div>
 <div class="desc">When to run aeration fans to dry, cool or hold corn, soybeans and wheat, hour by hour for the next 3 days where you are, plus EMC charts you can print.</div>
+<span class="fresh fixed">No data feed: ASABE D245 equations</span>
 <span class="tag">Drying · Cooling · Holding</span>
       </a>
       <a href="/grain-shrink" class="tool-card" data-t="harvest sell">
@@ -549,13 +558,14 @@ var h=(location.hash.match(/^#t=(\w+)$/)||[])[1];if(h&&d.querySelector('.tf-chip
 
 /* card dates: data/tools-fresh.json; no date, no line; file over 36 h old, no lines */
 var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function when(s){var m=/^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(s||'');if(!m)return '';
-  if(!m[4])return MO[+m[2]-1]+' '+(+m[3]);
+function when(s,now){var m=/^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d))?/.exec(s||'');if(!m)return '';
+  var yr=new Date(now>0?now:Date.now()).getFullYear();
+  if(!m[4])return MO[+m[2]-1]+' '+(+m[3])+(+m[1]!==yr?', '+m[1]:'');
   var t=new Date(s);if(isNaN(t))return '';var h=t.getHours(),mi=t.getMinutes();
-  return (h%12||12)+':'+(mi<10?'0':'')+mi+' '+(h<12?'am':'pm')+' '+MO[t.getMonth()]+' '+t.getDate();}
+  return (h%12||12)+':'+(mi<10?'0':'')+mi+' '+(h<12?'am':'pm')+' '+MO[t.getMonth()]+' '+t.getDate()+(t.getFullYear()!==yr?', '+t.getFullYear():'');}
 function freshLines(j,now){
   var g=Date.parse(j&&j.generated);if(!(g>0)||now-g>36*3600e3||now-g<-3600e3)return 0;var n=0;
-  items.forEach(function(a){var t=j.tools&&j.tools[a.getAttribute('href')];if(!t)return;var w=when(t.asof);if(!w)return;
+  items.forEach(function(a){var t=j.tools&&j.tools[a.getAttribute('href')];if(!t||a.querySelector('.fresh'))return;var w=when(t.asof,now);if(!w)return;
     var el=d.createElement('span');el.className='fresh';el.textContent=t.verb+' '+w+(t.src?' · '+t.src:'');
     var tag=a.querySelector('.tag');tag?a.insertBefore(el,tag):a.appendChild(el);n++;});
   return n;}

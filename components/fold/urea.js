@@ -397,7 +397,7 @@ function loadWeather(lat,lon,label){
     setRainFactor(rn);
     buildForecastStrip(d.daily,phMult(),tillMult());
     try{var _o={};try{_o=JSON.parse(localStorage.getItem('agsist-wx-loc')||'{}')||{};}catch(e){_o={};}_o.lat=lat;_o.lon=lon;_o.label=label||null;localStorage.setItem('agsist-wx-loc',JSON.stringify(_o));}catch(e){}
-    if(!label){fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lon+'&format=json').then(function(r){return r.json();}).then(function(geo){var city=geo.address.city||geo.address.town||geo.address.village||geo.address.county||'';var st=geo.address.state_code||(/^US-([A-Z]{2})$/.exec(geo.address['ISO3166-2-lvl4']||'')||[])[1]||stateCode(geo.address.state);if(city)document.getElementById('risk-location').innerHTML='<svg class="ic-sp" aria-hidden="true"><use href="#sp-map-pin"/></svg> '+city+(st?', '+st:'');}).catch(function(){});}
+    if(!label){fetch('https://nominatim.openstreetmap.org/reverse?lat='+geoRound(lat)+'&lon='+geoRound(lon)+'&format=json').then(function(r){return r.json();}).then(function(geo){var city=geo.address.city||geo.address.town||geo.address.village||geo.address.county||'';var st=geo.address.state_code||(/^US-([A-Z]{2})$/.exec(geo.address['ISO3166-2-lvl4']||'')||[])[1]||stateCode(geo.address.state);if(city)document.getElementById('risk-location').innerHTML='<svg class="ic-sp" aria-hidden="true"><use href="#sp-map-pin"/></svg> '+city+(st?', '+st:'');}).catch(function(){});}
   }).catch(function(){document.getElementById('risk-verdict').textContent='The weather didn’t load. Check your connection and refresh.';});
 }
 
@@ -435,3 +435,5 @@ setTimeout(function(){
   if(rb)rb.lastChild.textContent=' Set location';
 },600);
 })();
+/* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }

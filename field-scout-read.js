@@ -6,6 +6,8 @@
 window.__fsRead = function (FSX) {
   'use strict';
   var FS_WORKER=FSX.FS_WORKER, NOMINATIM_REV=FSX.NOMINATIM_REV, N2A=FSX.N2A, CDL_CROPS=FSX.CDL_CROPS, crop=FSX.crop, resetField=FSX.resetField, openSheetFor=FSX.openSheetFor, syncSheet=FSX.syncSheet, flashHint=FSX.flashHint, saveCurrentField=FSX.saveCurrentField, notesSectionHTML=FSX.notesSectionHTML, wireNotesSection=FSX.wireNotesSection, setMapHeadline=FSX.setMapHeadline, setFieldChrome=FSX.setFieldChrome, runFieldScan=FSX.runFieldScan, countUp=FSX.countUp, scheduleSettle=FSX.scheduleSettle, writeHash=FSX.writeHash, shareField=FSX.shareField, exportGeoJSON=FSX.exportGeoJSON, exportKML=FSX.exportKML, latlngs=FSX.latlngs, polyAcres=FSX.polyAcres, polyCentroid=FSX.polyCentroid, wktPolygon=FSX.wktPolygon, ICONS=FSX.ICONS, generateReport=FSX.generateReport, postJSON=FSX.postJSON, esc=FSX.esc, hexA=FSX.hexA, ga=FSX.ga;
+/* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
 
 
   // ── Season replay: one tappable chip per real clear satellite pass ──
@@ -1972,7 +1974,7 @@ window.__fsRead = function (FSX) {
     var k='z'+zoom;
     if(_rev.gen!==FSX.fieldGen) _rev={gen:FSX.fieldGen};   // a new field drops the last field's lookups
     if(_rev[k]) return _rev[k];
-    var p=fetchT(NOMINATIM_REV+'?format=jsonv2&zoom='+zoom+'&addressdetails=1&lat='+c.lat.toFixed(5)+'&lon='+c.lng.toFixed(5), 10000)
+    var p=fetchT(NOMINATIM_REV+'?format=jsonv2&zoom='+zoom+'&addressdetails=1&lat='+geoRound(c.lat)+'&lon='+geoRound(c.lng), 10000)
       .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
     _rev[k]=p;
     p.catch(function(){ if(_rev[k]===p) delete _rev[k]; });   // a later call can retry
