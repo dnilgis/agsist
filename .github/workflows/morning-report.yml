@@ -3,6 +3,8 @@ name: Morning report
 on:
   schedule:
     - cron: '40 11,12 * * *'
+    # evening run approved Dec 15: 5:47 pm Central is 22:47 UTC in CDT, 23:47 UTC in CST
+    - cron: '47 22,23 * * *'
   workflow_run:
     workflows: ["Fetch Grain Bids", "Tick 04"]
     types: [completed]
@@ -10,6 +12,10 @@ on:
     inputs:
       dry_run:
         description: "Print the email to the log (counts only); send nothing"
+        type: boolean
+        default: false
+      evening:
+        description: "The short evening report (dry unless the EVENING_REPORT_LIVE variable is 1)"
         type: boolean
         default: false
 
@@ -30,6 +36,7 @@ jobs:
       contents: read
     outputs:
       go: ${{ steps.g.outputs.go == '1' && steps.c.outputs.go == '1' && '1' || '0' }}
+      kind: ${{ steps.c.outputs.kind }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +60,11 @@ jobs:
           python3 scripts/cron_gate.py tick --workflow morning-report.yml --max-lag 180
           --cron "40 11 * * *"
           --cron "40 12 * * *"
+          --cron "47 22 * * *"
+          --cron "47 23 * * *"
       - id: c
+        env:
+          EVENING: ${{ inputs.evening }}
         run: python3 scripts/morning_report.py --gate
 
   report:
@@ -65,6 +76,7 @@ jobs:
       actions: read
       contents: read
       pages: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -73,6 +85,7 @@ jobs:
           sparse-checkout: |
             /scripts/
             /data/*.json
+            /usda-calendar.ics
             /test/fixtures/today-bids-index-*.json.gz
             /.github/actions/engine/
             /.github/engine-paths
@@ -136,9 +149,11 @@ jobs:
           TODO_EDIT_URL: ${{ vars.TODO_EDIT_URL }}
           SNAPSHOT: .morning-report/counts.json
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
+          KIND: ${{ needs.gate.outputs.kind }}
+          EVENING_REPORT_LIVE: ${{ vars.EVENING_REPORT_LIVE }}
         run: python3 scripts/morning_report.py
       - name: Reader counts by area to the private-data branch
-        if: ${{ !cancelled() && inputs.dry_run != true }}
+        if: ${{ !cancelled() && inputs.dry_run != true && needs.gate.outputs.kind != 'evening' }}
         continue-on-error: true
         env:
           LIST_URL: ${{ secrets.LIST_URL }}
@@ -152,7 +167,7 @@ jobs:
             bash scripts/push_raw.sh "reader counts by area" private/data/reader-area
           fi
       - name: Keep today's counts
-        if: always() && inputs.dry_run != true
+        if: always() && inputs.dry_run != true && needs.gate.outputs.kind != 'evening'
         uses: actions/cache/save@v4
         with:
           path: .morning-report
@@ -160,7 +175,7 @@ jobs:
 
   change-ledger:
     needs: gate
-    if: needs.gate.outputs.go == '1' && inputs.dry_run != true
+    if: needs.gate.outputs.go == '1' && inputs.dry_run != true && needs.gate.outputs.kind != 'evening'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     continue-on-error: true
@@ -200,7 +215,7 @@ jobs:
 
   insight-retest:
     needs: gate
-    if: needs.gate.outputs.go == '1' && inputs.dry_run != true
+    if: needs.gate.outputs.go == '1' && inputs.dry_run != true && needs.gate.outputs.kind != 'evening'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     continue-on-error: true
