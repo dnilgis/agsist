@@ -308,11 +308,6 @@
    "parent": "CHS Inc.",
    "pv": "chs-brand"
   },
-  "chsdrayton-drayton": {
-   "elevId": "egsv7kw65c",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
   "chsdrayton-glasston": {
    "elevId": "e8bh5jwyg0",
    "parent": "CHS Inc.",
@@ -580,6 +575,11 @@
   },
   "chsillinois-steward": {
    "elevId": "e5tdnjsnhz",
+   "parent": "CHS Inc.",
+   "pv": "chs-brand"
+  },
+  "chsprimeland-chsprimeland": {
+   "elevId": "ekj0yxn1y2",
    "parent": "CHS Inc.",
    "pv": "chs-brand"
   },
