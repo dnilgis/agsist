@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T02:28:09Z",
- "as_of": "2026-12-15",
+ "updated": "2026-12-16T14:51:10Z",
+ "as_of": "2026-12-16",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": {
   "breaker": "Breaker 75-80%",
@@ -18,16 +18,16 @@
   "class": "boner",
   "dressing": "Average",
   "window_days": 14,
-  "from": "2026-12-02",
-  "to": "2026-12-15",
-  "barns": 73,
+  "from": "2026-12-03",
+  "to": "2026-12-16",
+  "barns": 72,
   "min_barns": 3,
-  "median_cwt": 117.37,
+  "median_cwt": 117.28,
   "low_cwt": 103.23,
   "high_cwt": 134.03,
-  "median_per_head": 1500.87,
-  "median_wt": 1260,
-  "head": 1821,
+  "median_per_head": 1497.11,
+  "median_wt": 1259,
+  "head": 1796,
   "states": [
    "AR",
    "CO",
@@ -40,13 +40,12 @@
    "MT",
    "NM",
    "OK",
-   "TN",
    "TX",
    "UT",
    "WA",
    "WY"
   ],
-  "first_sale": "2026-12-02",
+  "first_sale": "2026-12-03",
   "last_sale": "2026-12-15",
   "barn_ids": [
    "ada-ok",
@@ -72,7 +71,6 @@
    "flemingsburg-ky",
    "giddings-tx",
    "glasgow-ky",
-   "green-city-mo",
    "guthrie-ky",
    "harned-ky",
    "jackson-mo",
@@ -82,9 +80,9 @@
    "kingsville-mo",
    "la-junta-co",
    "la-junta-lc-co",
-   "lafayette-tn",
    "ledbetter-ky",
    "lexington-ky",
+   "macon-mo",
    "mcalester-ok",
    "miles-city-mt",
    "mount-sterling-ky",
@@ -425,7 +423,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -436,6 +434,124 @@
    "lon": -91.74,
    "id": "searcy-ar",
    "sales": [
+    {
+     "date": "2026-12-15",
+     "receipts": 597,
+     "report": "2052",
+     "url": "https://mymarketnews.ams.usda.gov/viewReport/2052",
+     "pdf": "https://www.ams.usda.gov/mnreports/ams_2052.pdf",
+     "classes": {
+      "breaker": [
+       {
+        "dressing": "Average",
+        "head": 4,
+        "avg_wt": 1319,
+        "cwt": 118.8,
+        "per_head": 1566.97,
+        "lo": 114.0,
+        "hi": 124.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 1,
+        "avg_wt": 1510,
+        "cwt": 127.0,
+        "per_head": 1917.7,
+        "lo": 127.0,
+        "hi": 127.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 3,
+        "avg_wt": 1207,
+        "cwt": 119.13,
+        "per_head": 1437.9,
+        "lo": 116.0,
+        "hi": 124.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 1,
+        "avg_wt": 1255,
+        "cwt": 130.0,
+        "per_head": 1631.5,
+        "lo": 130.0,
+        "hi": 130.0,
+        "rows": 1
+       }
+      ],
+      "lean": [
+       {
+        "dressing": "Average",
+        "head": 10,
+        "avg_wt": 1023,
+        "cwt": 91.64,
+        "per_head": 937.48,
+        "lo": 86.0,
+        "hi": 96.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 1,
+        "avg_wt": 1245,
+        "cwt": 119.0,
+        "per_head": 1481.55,
+        "lo": 119.0,
+        "hi": 119.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 10,
+        "avg_wt": 1043,
+        "cwt": 79.83,
+        "per_head": 832.63,
+        "lo": 70.0,
+        "hi": 85.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 7,
+        "avg_wt": 950,
+        "cwt": 59.77,
+        "per_head": 567.82,
+        "lo": 50.0,
+        "hi": 65.0,
+        "rows": 1
+       }
+      ],
+      "bulls": [
+       {
+        "dressing": "Average",
+        "head": 2,
+        "avg_wt": 2093,
+        "cwt": 153.47,
+        "per_head": 3212.13,
+        "lo": 153.0,
+        "hi": 154.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 3,
+        "avg_wt": 1350,
+        "cwt": 126.24,
+        "per_head": 1704.24,
+        "lo": 125.0,
+        "hi": 130.0,
+        "rows": 1
+       }
+      ]
+     },
+     "refused": []
+    },
     {
      "date": "2026-12-08",
      "receipts": 770,
@@ -563,154 +679,6 @@
       ]
      },
      "refused": []
-    },
-    {
-     "date": "2026-12-01",
-     "receipts": 1176,
-     "report": "2052",
-     "url": "https://mymarketnews.ams.usda.gov/viewReport/2052",
-     "pdf": "https://www.ams.usda.gov/mnreports/ams_2052.pdf",
-     "classes": {
-      "breaker": [
-       {
-        "dressing": "Average",
-        "head": 8,
-        "avg_wt": 1515,
-        "cwt": 127.28,
-        "per_head": 1928.29,
-        "lo": 123.0,
-        "hi": 134.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 4,
-        "avg_wt": 1590,
-        "cwt": 146.5,
-        "per_head": 2329.35,
-        "lo": 145.0,
-        "hi": 149.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 5,
-        "avg_wt": 1525,
-        "cwt": 115.73,
-        "per_head": 1764.88,
-        "lo": 110.0,
-        "hi": 118.0,
-        "rows": 1
-       }
-      ],
-      "boner": [
-       {
-        "dressing": "Average",
-        "head": 6,
-        "avg_wt": 1279,
-        "cwt": 123.31,
-        "per_head": 1577.13,
-        "lo": 117.5,
-        "hi": 127.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 2,
-        "avg_wt": 1358,
-        "cwt": 128.55,
-        "per_head": 1745.71,
-        "lo": 128.0,
-        "hi": 129.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 3,
-        "avg_wt": 1257,
-        "cwt": 114.0,
-        "per_head": 1432.98,
-        "lo": 113.0,
-        "hi": 115.0,
-        "rows": 1
-       }
-      ],
-      "lean": [
-       {
-        "dressing": "Average",
-        "head": 9,
-        "avg_wt": 991,
-        "cwt": 103.54,
-        "per_head": 1026.08,
-        "lo": 100.0,
-        "hi": 108.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 1,
-        "avg_wt": 1125,
-        "cwt": 114.0,
-        "per_head": 1282.5,
-        "lo": 114.0,
-        "hi": 114.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 6,
-        "avg_wt": 995,
-        "cwt": 92.93,
-        "per_head": 924.65,
-        "lo": 88.0,
-        "hi": 99.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 5,
-        "avg_wt": 909,
-        "cwt": 79.44,
-        "per_head": 722.11,
-        "lo": 75.0,
-        "hi": 85.0,
-        "rows": 1
-       }
-      ],
-      "bulls": [
-       {
-        "dressing": "Average",
-        "head": 5,
-        "avg_wt": 1711,
-        "cwt": 164.88,
-        "per_head": 2821.1,
-        "lo": 163.0,
-        "hi": 169.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 2,
-        "avg_wt": 1843,
-        "cwt": 181.06,
-        "per_head": 3336.94,
-        "lo": 177.0,
-        "hi": 185.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 5,
-        "avg_wt": 1653,
-        "cwt": 149.08,
-        "per_head": 2464.29,
-        "lo": 143.0,
-        "hi": 155.0,
-        "rows": 1
-       }
-      ]
-     },
-     "refused": []
     }
    ],
    "slug": "2052",
@@ -718,7 +686,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -1178,7 +1146,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -1593,7 +1561,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -1966,7 +1934,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -2061,7 +2029,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -2208,7 +2176,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -2541,7 +2509,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -2554,7 +2522,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    },
    "sales": [
     {
@@ -3079,7 +3047,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -3358,7 +3326,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -3613,7 +3581,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -3866,7 +3834,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -3879,7 +3847,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -4142,7 +4110,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -4365,7 +4333,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -4448,7 +4416,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -4651,7 +4619,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -4934,7 +4902,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -5227,7 +5195,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -5513,7 +5481,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -5746,7 +5714,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -5841,7 +5809,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -5852,6 +5820,154 @@
    "lon": -88.47,
    "id": "ledbetter-ky",
    "sales": [
+    {
+     "date": "2026-12-15",
+     "receipts": 262,
+     "report": "2196",
+     "url": "https://mymarketnews.ams.usda.gov/viewReport/2196",
+     "pdf": "https://www.ams.usda.gov/mnreports/ams_2196.pdf",
+     "classes": {
+      "breaker": [
+       {
+        "dressing": "Average",
+        "head": 12,
+        "avg_wt": 1571,
+        "cwt": 127.62,
+        "per_head": 2004.91,
+        "lo": 121.0,
+        "hi": 130.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 4,
+        "avg_wt": 1576,
+        "cwt": 133.85,
+        "per_head": 2109.48,
+        "lo": 132.0,
+        "hi": 136.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 1,
+        "avg_wt": 1510,
+        "cwt": 116.0,
+        "per_head": 1751.6,
+        "lo": 116.0,
+        "hi": 116.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 6,
+        "avg_wt": 1251,
+        "cwt": 118.37,
+        "per_head": 1480.81,
+        "lo": 114.0,
+        "hi": 122.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 3,
+        "avg_wt": 1143,
+        "cwt": 142.73,
+        "per_head": 1631.4,
+        "lo": 135.0,
+        "hi": 147.5,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 8,
+        "avg_wt": 1244,
+        "cwt": 110.77,
+        "per_head": 1377.98,
+        "lo": 108.0,
+        "hi": 112.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 2,
+        "avg_wt": 1140,
+        "cwt": 95.0,
+        "per_head": 1083.0,
+        "lo": 95.0,
+        "hi": 95.0,
+        "rows": 1
+       }
+      ],
+      "lean": [
+       {
+        "dressing": "Average",
+        "head": 4,
+        "avg_wt": 1040,
+        "cwt": 109.36,
+        "per_head": 1137.34,
+        "lo": 105.0,
+        "hi": 112.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 3,
+        "avg_wt": 897,
+        "cwt": 137.6,
+        "per_head": 1234.27,
+        "lo": 121.0,
+        "hi": 155.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 4,
+        "avg_wt": 1031,
+        "cwt": 91.02,
+        "per_head": 938.42,
+        "lo": 88.0,
+        "hi": 94.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 2,
+        "avg_wt": 1000,
+        "cwt": 84.58,
+        "per_head": 845.8,
+        "lo": 84.0,
+        "hi": 85.0,
+        "rows": 1
+       }
+      ],
+      "bulls": [
+       {
+        "dressing": "Average",
+        "head": 5,
+        "avg_wt": 1967,
+        "cwt": 162.35,
+        "per_head": 3193.42,
+        "lo": 152.0,
+        "hi": 171.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 5,
+        "avg_wt": 1556,
+        "cwt": 137.71,
+        "per_head": 2142.77,
+        "lo": 130.0,
+        "hi": 145.0,
+        "rows": 1
+       }
+      ]
+     },
+     "refused": []
+    },
     {
      "date": "2026-12-08",
      "receipts": 435,
@@ -5989,124 +6105,6 @@
       ]
      },
      "refused": []
-    },
-    {
-     "date": "2026-12-01",
-     "receipts": 562,
-     "report": "2196",
-     "url": "https://mymarketnews.ams.usda.gov/viewReport/2196",
-     "pdf": "https://www.ams.usda.gov/mnreports/ams_2196.pdf",
-     "classes": {
-      "breaker": [
-       {
-        "dressing": "Average",
-        "head": 15,
-        "avg_wt": 1533,
-        "cwt": 126.89,
-        "per_head": 1945.22,
-        "lo": 117.0,
-        "hi": 132.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 2,
-        "avg_wt": 1673,
-        "cwt": 109.41,
-        "per_head": 1830.43,
-        "lo": 107.0,
-        "hi": 112.0,
-        "rows": 1
-       }
-      ],
-      "boner": [
-       {
-        "dressing": "Average",
-        "head": 31,
-        "avg_wt": 1276,
-        "cwt": 122.99,
-        "per_head": 1569.35,
-        "lo": 115.0,
-        "hi": 132.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 10,
-        "avg_wt": 1260,
-        "cwt": 141.62,
-        "per_head": 1784.41,
-        "lo": 134.0,
-        "hi": 159.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 14,
-        "avg_wt": 1257,
-        "cwt": 106.6,
-        "per_head": 1339.96,
-        "lo": 100.0,
-        "hi": 110.0,
-        "rows": 1
-       }
-      ],
-      "lean": [
-       {
-        "dressing": "Average",
-        "head": 3,
-        "avg_wt": 927,
-        "cwt": 112.4,
-        "per_head": 1041.95,
-        "lo": 110.0,
-        "hi": 116.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 12,
-        "avg_wt": 1026,
-        "cwt": 95.42,
-        "per_head": 979.01,
-        "lo": 90.0,
-        "hi": 105.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 9,
-        "avg_wt": 923,
-        "cwt": 75.71,
-        "per_head": 698.8,
-        "lo": 70.0,
-        "hi": 81.0,
-        "rows": 1
-       }
-      ],
-      "bulls": [
-       {
-        "dressing": "Average",
-        "head": 8,
-        "avg_wt": 1617,
-        "cwt": 156.49,
-        "per_head": 2530.44,
-        "lo": 150.0,
-        "hi": 170.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 9,
-        "avg_wt": 1573,
-        "cwt": 133.57,
-        "per_head": 2101.06,
-        "lo": 120.0,
-        "hi": 145.0,
-        "rows": 1
-       }
-      ]
-     },
-     "refused": []
     }
    ],
    "slug": "2196",
@@ -6114,7 +6112,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -6127,7 +6125,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    },
    "sales": [
     {
@@ -6650,7 +6648,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -6913,7 +6911,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -7246,7 +7244,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -7529,7 +7527,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -7782,7 +7780,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -8025,7 +8023,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -8036,6 +8034,154 @@
    "lon": -86.19,
    "id": "smiths-grove-ky",
    "sales": [
+    {
+     "date": "2026-12-15",
+     "receipts": 618,
+     "report": "2199",
+     "url": "https://mymarketnews.ams.usda.gov/viewReport/2199",
+     "pdf": "https://www.ams.usda.gov/mnreports/ams_2199.pdf",
+     "classes": {
+      "breaker": [
+       {
+        "dressing": "Average",
+        "head": 14,
+        "avg_wt": 1684,
+        "cwt": 124.68,
+        "per_head": 2099.61,
+        "lo": 115.0,
+        "hi": 130.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 13,
+        "avg_wt": 1609,
+        "cwt": 134.73,
+        "per_head": 2167.81,
+        "lo": 131.0,
+        "hi": 146.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 1,
+        "avg_wt": 1865,
+        "cwt": 110.0,
+        "per_head": 2051.5,
+        "lo": 110.0,
+        "hi": 110.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 63,
+        "avg_wt": 1387,
+        "cwt": 123.63,
+        "per_head": 1714.75,
+        "lo": 115.0,
+        "hi": 130.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 42,
+        "avg_wt": 1335,
+        "cwt": 135.73,
+        "per_head": 1812.0,
+        "lo": 131.0,
+        "hi": 146.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 10,
+        "avg_wt": 1369,
+        "cwt": 111.41,
+        "per_head": 1525.2,
+        "lo": 106.0,
+        "hi": 114.0,
+        "rows": 1
+       }
+      ],
+      "lean": [
+       {
+        "dressing": "Average",
+        "head": 77,
+        "avg_wt": 1175,
+        "cwt": 112.88,
+        "per_head": 1326.34,
+        "lo": 105.0,
+        "hi": 120.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 31,
+        "avg_wt": 1169,
+        "cwt": 126.62,
+        "per_head": 1480.19,
+        "lo": 121.0,
+        "hi": 138.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 34,
+        "avg_wt": 1036,
+        "cwt": 99.07,
+        "per_head": 1026.37,
+        "lo": 90.0,
+        "hi": 104.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 10,
+        "avg_wt": 1004,
+        "cwt": 76.93,
+        "per_head": 772.38,
+        "lo": 72.0,
+        "hi": 88.0,
+        "rows": 1
+       }
+      ],
+      "bulls": [
+       {
+        "dressing": "Average",
+        "head": 14,
+        "avg_wt": 1759,
+        "cwt": 170.8,
+        "per_head": 3004.37,
+        "lo": 163.0,
+        "hi": 180.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 5,
+        "avg_wt": 1624,
+        "cwt": 183.95,
+        "per_head": 2987.35,
+        "lo": 181.0,
+        "hi": 190.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 7,
+        "avg_wt": 1418,
+        "cwt": 146.56,
+        "per_head": 2078.22,
+        "lo": 138.0,
+        "hi": 156.0,
+        "rows": 1
+       }
+      ]
+     },
+     "refused": []
+    },
     {
      "date": "2026-12-08",
      "receipts": 576,
@@ -8183,144 +8329,6 @@
       ]
      },
      "refused": []
-    },
-    {
-     "date": "2026-12-01",
-     "receipts": 651,
-     "report": "2199",
-     "url": "https://mymarketnews.ams.usda.gov/viewReport/2199",
-     "pdf": "https://www.ams.usda.gov/mnreports/ams_2199.pdf",
-     "classes": {
-      "breaker": [
-       {
-        "dressing": "Average",
-        "head": 5,
-        "avg_wt": 1687,
-        "cwt": 125.23,
-        "per_head": 2112.63,
-        "lo": 115.0,
-        "hi": 130.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 12,
-        "avg_wt": 1713,
-        "cwt": 141.74,
-        "per_head": 2428.01,
-        "lo": 134.0,
-        "hi": 150.0,
-        "rows": 1
-       }
-      ],
-      "boner": [
-       {
-        "dressing": "Average",
-        "head": 43,
-        "avg_wt": 1450,
-        "cwt": 124.23,
-        "per_head": 1801.34,
-        "lo": 115.0,
-        "hi": 130.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 50,
-        "avg_wt": 1369,
-        "cwt": 139.03,
-        "per_head": 1903.32,
-        "lo": 131.0,
-        "hi": 155.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 4,
-        "avg_wt": 1545,
-        "cwt": 110.45,
-        "per_head": 1706.45,
-        "lo": 109.0,
-        "hi": 113.0,
-        "rows": 1
-       }
-      ],
-      "lean": [
-       {
-        "dressing": "Average",
-        "head": 70,
-        "avg_wt": 1250,
-        "cwt": 115.97,
-        "per_head": 1449.62,
-        "lo": 110.0,
-        "hi": 125.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 10,
-        "avg_wt": 1120,
-        "cwt": 129.77,
-        "per_head": 1453.42,
-        "lo": 126.0,
-        "hi": 140.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 36,
-        "avg_wt": 1117,
-        "cwt": 102.47,
-        "per_head": 1144.59,
-        "lo": 95.0,
-        "hi": 114.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 21,
-        "avg_wt": 959,
-        "cwt": 87.22,
-        "per_head": 836.44,
-        "lo": 82.0,
-        "hi": 94.0,
-        "rows": 1
-       }
-      ],
-      "bulls": [
-       {
-        "dressing": "Average",
-        "head": 13,
-        "avg_wt": 1663,
-        "cwt": 177.46,
-        "per_head": 2951.16,
-        "lo": 166.0,
-        "hi": 185.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 3,
-        "avg_wt": 1783,
-        "cwt": 193.26,
-        "per_head": 3445.83,
-        "lo": 192.0,
-        "hi": 195.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 7,
-        "avg_wt": 1277,
-        "cwt": 149.32,
-        "per_head": 1906.82,
-        "lo": 140.0,
-        "hi": 160.0,
-        "rows": 1
-       }
-      ]
-     },
-     "refused": []
     }
    ],
    "slug": "2199",
@@ -8328,7 +8336,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -8623,7 +8631,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -8886,7 +8894,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -9139,7 +9147,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -9340,7 +9348,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -9717,7 +9725,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -9950,7 +9958,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -10248,7 +10256,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -10501,7 +10509,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -10714,7 +10722,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -10957,7 +10965,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -11110,7 +11118,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -11373,7 +11381,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -11656,7 +11664,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -11667,6 +11675,104 @@
    "lon": -94.05,
    "id": "kingsville-mo",
    "sales": [
+    {
+     "date": "2026-12-15",
+     "receipts": 3270,
+     "report": "1815",
+     "url": "https://mymarketnews.ams.usda.gov/viewReport/1815",
+     "pdf": "https://www.ams.usda.gov/mnreports/ams_1815.pdf",
+     "classes": {
+      "breaker": [
+       {
+        "dressing": "Average",
+        "head": 5,
+        "avg_wt": 1372,
+        "cwt": 119.77,
+        "per_head": 1643.24,
+        "lo": 115.0,
+        "hi": 127.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 3,
+        "avg_wt": 1128,
+        "cwt": 111.83,
+        "per_head": 1261.44,
+        "lo": 108.0,
+        "hi": 116.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 1,
+        "avg_wt": 1130,
+        "cwt": 132.0,
+        "per_head": 1491.6,
+        "lo": 132.0,
+        "hi": 132.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 1,
+        "avg_wt": 1095,
+        "cwt": 105.0,
+        "per_head": 1149.75,
+        "lo": 105.0,
+        "hi": 105.0,
+        "rows": 1
+       }
+      ],
+      "lean": [
+       {
+        "dressing": "Average",
+        "head": 2,
+        "avg_wt": 1073,
+        "cwt": 97.87,
+        "per_head": 1050.15,
+        "lo": 96.0,
+        "hi": 100.0,
+        "rows": 1
+       }
+      ],
+      "bulls": [
+       {
+        "dressing": "Average",
+        "head": 6,
+        "avg_wt": 1866,
+        "cwt": 174.47,
+        "per_head": 3255.61,
+        "lo": 169.0,
+        "hi": 180.0,
+        "rows": 1
+       },
+       {
+        "dressing": "High",
+        "head": 2,
+        "avg_wt": 1913,
+        "cwt": 189.04,
+        "per_head": 3616.34,
+        "lo": 188.0,
+        "hi": 190.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 2,
+        "avg_wt": 1398,
+        "cwt": 157.99,
+        "per_head": 2208.7,
+        "lo": 157.0,
+        "hi": 159.0,
+        "rows": 1
+       }
+      ]
+     },
+     "refused": []
+    },
     {
      "date": "2026-12-08",
      "receipts": 4503,
@@ -11774,114 +11880,6 @@
       ]
      },
      "refused": []
-    },
-    {
-     "date": "2026-12-01",
-     "receipts": 2957,
-     "report": "1815",
-     "url": "https://mymarketnews.ams.usda.gov/viewReport/1815",
-     "pdf": "https://www.ams.usda.gov/mnreports/ams_1815.pdf",
-     "classes": {
-      "breaker": [
-       {
-        "dressing": "Average",
-        "head": 3,
-        "avg_wt": 1327,
-        "cwt": 124.67,
-        "per_head": 1654.37,
-        "lo": 124.0,
-        "hi": 126.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 2,
-        "avg_wt": 1715,
-        "cwt": 137.94,
-        "per_head": 2365.67,
-        "lo": 137.0,
-        "hi": 139.0,
-        "rows": 1
-       }
-      ],
-      "boner": [
-       {
-        "dressing": "Average",
-        "head": 17,
-        "avg_wt": 1177,
-        "cwt": 119.01,
-        "per_head": 1400.75,
-        "lo": 115.0,
-        "hi": 125.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 1,
-        "avg_wt": 1140,
-        "cwt": 129.0,
-        "per_head": 1470.6,
-        "lo": 129.0,
-        "hi": 129.0,
-        "rows": 1
-       }
-      ],
-      "lean": [
-       {
-        "dressing": "Average",
-        "head": 4,
-        "avg_wt": 1131,
-        "cwt": 110.94,
-        "per_head": 1254.73,
-        "lo": 109.0,
-        "hi": 113.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 2,
-        "avg_wt": 935,
-        "cwt": 85.94,
-        "per_head": 803.54,
-        "lo": 80.0,
-        "hi": 92.0,
-        "rows": 1
-       }
-      ],
-      "bulls": [
-       {
-        "dressing": "Average",
-        "head": 11,
-        "avg_wt": 1790,
-        "cwt": 173.76,
-        "per_head": 3110.3,
-        "lo": 167.0,
-        "hi": 180.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 3,
-        "avg_wt": 1817,
-        "cwt": 184.31,
-        "per_head": 3348.91,
-        "lo": 181.0,
-        "hi": 189.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 8,
-        "avg_wt": 1536,
-        "cwt": 157.01,
-        "per_head": 2411.67,
-        "lo": 142.0,
-        "hi": 165.0,
-        "rows": 1
-       }
-      ]
-     },
-     "refused": []
     }
    ],
    "slug": "1815",
@@ -11889,7 +11887,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -11900,6 +11898,126 @@
    "lon": -92.46,
    "id": "macon-mo",
    "sales": [
+    {
+     "date": "2026-12-15",
+     "receipts": 2406,
+     "report": "1813",
+     "url": "https://mymarketnews.ams.usda.gov/viewReport/1813",
+     "pdf": "https://www.ams.usda.gov/mnreports/ams_1813.pdf",
+     "classes": {
+      "breaker": [
+       {
+        "dressing": "High",
+        "head": 2,
+        "avg_wt": 1465,
+        "cwt": 133.0,
+        "per_head": 1948.45,
+        "lo": 133.0,
+        "hi": 133.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 1,
+        "avg_wt": 1665,
+        "cwt": 118.0,
+        "per_head": 1964.7,
+        "lo": 118.0,
+        "hi": 118.0,
+        "rows": 1
+       }
+      ],
+      "boner": [
+       {
+        "dressing": "Average",
+        "head": 5,
+        "avg_wt": 1232,
+        "cwt": 122.7,
+        "per_head": 1511.66,
+        "lo": 119.0,
+        "hi": 125.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 4,
+        "avg_wt": 1242,
+        "cwt": 110.14,
+        "per_head": 1367.94,
+        "lo": 108.0,
+        "hi": 117.0,
+        "rows": 1
+       }
+      ],
+      "lean": [
+       {
+        "dressing": "Average",
+        "head": 4,
+        "avg_wt": 1031,
+        "cwt": 114.2,
+        "per_head": 1177.4,
+        "lo": 112.0,
+        "hi": 117.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 5,
+        "avg_wt": 1022,
+        "cwt": 106.95,
+        "per_head": 1093.03,
+        "lo": 103.0,
+        "hi": 110.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Very Low",
+        "head": 1,
+        "avg_wt": 1045,
+        "cwt": 82.5,
+        "per_head": 862.12,
+        "lo": 82.5,
+        "hi": 82.5,
+        "rows": 1
+       }
+      ],
+      "premium-white": [
+       {
+        "dressing": "High",
+        "head": 1,
+        "avg_wt": 1775,
+        "cwt": 134.0,
+        "per_head": 2378.5,
+        "lo": 134.0,
+        "hi": 134.0,
+        "rows": 1
+       }
+      ],
+      "bulls": [
+       {
+        "dressing": "Average",
+        "head": 2,
+        "avg_wt": 1808,
+        "cwt": 173.09,
+        "per_head": 3129.47,
+        "lo": 172.0,
+        "hi": 174.0,
+        "rows": 1
+       },
+       {
+        "dressing": "Low",
+        "head": 2,
+        "avg_wt": 2115,
+        "cwt": 161.84,
+        "per_head": 3422.92,
+        "lo": 156.0,
+        "hi": 168.0,
+        "rows": 1
+       }
+      ]
+     },
+     "refused": []
+    },
     {
      "date": "2026-12-01",
      "receipts": 1647,
@@ -12049,176 +12167,6 @@
       ]
      },
      "refused": []
-    },
-    {
-     "date": "2026-11-24",
-     "receipts": 1375,
-     "report": "1813",
-     "url": "https://mymarketnews.ams.usda.gov/viewReport/1813",
-     "pdf": "https://www.ams.usda.gov/mnreports/ams_1813.pdf",
-     "classes": {
-      "breaker": [
-       {
-        "dressing": "Average",
-        "head": 19,
-        "avg_wt": 1500,
-        "cwt": 125.14,
-        "per_head": 1877.1,
-        "lo": 120.0,
-        "hi": 128.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 13,
-        "avg_wt": 1472,
-        "cwt": 131.22,
-        "per_head": 1931.56,
-        "lo": 129.0,
-        "hi": 133.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 5,
-        "avg_wt": 1472,
-        "cwt": 115.23,
-        "per_head": 1696.19,
-        "lo": 113.0,
-        "hi": 118.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 1,
-        "avg_wt": 1500,
-        "cwt": 105.0,
-        "per_head": 1575.0,
-        "lo": 105.0,
-        "hi": 105.0,
-        "rows": 1
-       }
-      ],
-      "boner": [
-       {
-        "dressing": "Average",
-        "head": 9,
-        "avg_wt": 1291,
-        "cwt": 124.76,
-        "per_head": 1610.65,
-        "lo": 121.0,
-        "hi": 128.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 5,
-        "avg_wt": 1306,
-        "cwt": 131.0,
-        "per_head": 1710.86,
-        "lo": 129.0,
-        "hi": 132.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 1,
-        "avg_wt": 1315,
-        "cwt": 119.0,
-        "per_head": 1564.85,
-        "lo": 119.0,
-        "hi": 119.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 7,
-        "avg_wt": 1306,
-        "cwt": 103.98,
-        "per_head": 1357.98,
-        "lo": 101.0,
-        "hi": 107.0,
-        "rows": 1
-       }
-      ],
-      "lean": [
-       {
-        "dressing": "Average",
-        "head": 3,
-        "avg_wt": 1108,
-        "cwt": 116.06,
-        "per_head": 1285.94,
-        "lo": 111.0,
-        "hi": 119.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 13,
-        "avg_wt": 1092,
-        "cwt": 104.56,
-        "per_head": 1141.8,
-        "lo": 102.5,
-        "hi": 108.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Very Low",
-        "head": 4,
-        "avg_wt": 1043,
-        "cwt": 92.52,
-        "per_head": 964.98,
-        "lo": 80.0,
-        "hi": 97.5,
-        "rows": 1
-       }
-      ],
-      "premium-white": [
-       {
-        "dressing": "Average",
-        "head": 1,
-        "avg_wt": 1935,
-        "cwt": 127.0,
-        "per_head": 2457.45,
-        "lo": 127.0,
-        "hi": 127.0,
-        "rows": 1
-       },
-       {
-        "dressing": "High",
-        "head": 1,
-        "avg_wt": 1680,
-        "cwt": 132.0,
-        "per_head": 2217.6,
-        "lo": 132.0,
-        "hi": 132.0,
-        "rows": 1
-       }
-      ],
-      "bulls": [
-       {
-        "dressing": "Average",
-        "head": 7,
-        "avg_wt": 1561,
-        "cwt": 173.03,
-        "per_head": 2701.0,
-        "lo": 171.0,
-        "hi": 177.0,
-        "rows": 1
-       },
-       {
-        "dressing": "Low",
-        "head": 4,
-        "avg_wt": 1721,
-        "cwt": 164.06,
-        "per_head": 2823.47,
-        "lo": 155.0,
-        "hi": 169.0,
-        "rows": 1
-       }
-      ]
-     },
-     "refused": []
     }
    ],
    "slug": "1813",
@@ -12226,7 +12174,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -12399,7 +12347,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -12662,7 +12610,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -12935,7 +12883,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -13248,7 +13196,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -13555,7 +13503,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -13778,7 +13726,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -14011,7 +13959,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -14324,7 +14272,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -14557,7 +14505,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -15060,7 +15008,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -15537,7 +15485,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -16020,7 +15968,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -16363,7 +16311,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -16574,7 +16522,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -16813,9 +16761,9 @@
    "slug": "1782",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1782",
    "status": {
-    "ok": true,
-    "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "ok": false,
+    "note": "no slaughter cow table in this run's reports",
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -17114,7 +17062,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -17467,7 +17415,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -17793,7 +17741,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -18169,7 +18117,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -18462,7 +18410,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -18865,7 +18813,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -19338,7 +19286,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -19694,7 +19642,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -19903,7 +19851,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -20194,7 +20142,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -20597,7 +20545,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -20853,7 +20801,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -21014,7 +20962,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -21347,7 +21295,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -21604,7 +21552,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -21901,7 +21849,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -21967,7 +21915,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   },
   {
@@ -22094,7 +22042,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T02:28:09Z"
+    "checked": "2026-12-16T14:51:10Z"
    }
   }
  ]
