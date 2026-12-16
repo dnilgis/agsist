@@ -2821,7 +2821,9 @@ shareBtn.addEventListener('click',function(){var url=window.location.href,text='
    the browser. Only the analytics event is ours. */
 document.querySelectorAll('.faq-item details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){var q=d.querySelector('.faq-q-text');gaEvent('faq_open',{q:q?q.textContent.slice(0,60):''});}});});
 
-function latLngToZip(lat,lng,cb){fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lng+'&format=json&zoom=10&addressdetails=1').then(function(r){if(!r.ok)throw new Error('reverse geocode '+r.status);return r.json();}).then(function(d){var zip=d&&d.address&&d.address.postcode?d.address.postcode.split('-')[0]:null;var label=d.address?(d.address.city||d.address.town||d.address.village||'')+(d.address.state?', '+d.address.state:''):'';cb(zip,label);}).catch(function(){cb(null,'');});}
+/* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
+function latLngToZip(lat,lng,cb){fetch('https://nominatim.openstreetmap.org/reverse?lat='+geoRound(lat)+'&lon='+geoRound(lng)+'&format=json&zoom=10&addressdetails=1').then(function(r){if(!r.ok)throw new Error('reverse geocode '+r.status);return r.json();}).then(function(d){var zip=d&&d.address&&d.address.postcode?d.address.postcode.split('-')[0]:null;var label=d.address?(d.address.city||d.address.town||d.address.village||'')+(d.address.state?', '+d.address.state:''):'';cb(zip,label);}).catch(function(){cb(null,'');});}
 
 function doGeo(){
   if(!navigator.geolocation){

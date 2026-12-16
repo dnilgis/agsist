@@ -725,7 +725,11 @@
         if (!r.ok) throw new Error(r.status); return r.json();
       }).then(function (data) {
         D = data;
-        var today = new Date().toISOString().slice(0, 10);
+        /* the farm calendar's day, Central time, as the date gates and the build read it (Dec 14, 2026: was UTC, which
+           turned the calculator to 2027 at 6 pm Central on Dec 18 while the 2026 signup was still open) */
+        var today;
+        try { today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+        catch (e) { today = new Date().toISOString().slice(0, 10); }
         year = parseInt(q.year, 10) || preYear || sget('ap2:year') || (today <= D.default_year.until ? D.default_year.before : D.default_year.then);
         if (!D.years[String(year)]) year = D.default_year.before;
         if (!D.years['2026'].crops[crop]) crop = 'corn';

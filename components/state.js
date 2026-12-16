@@ -35,9 +35,11 @@ window.AGSIST_STATE = (function () {
   }
 
   // Lat/lng → US state abbreviation via reverse geocode
+/* Dec 15: the map service gets the place to 3 decimals (about 110 m), never the exact spot (test/geo-round-dec14). */
+function geoRound(v) { return (Math.round(Number(v) * 1000) / 1000).toFixed(3); }
   function latLngToState(lat, lng, cb) {
     var nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?lat=' +
-                       lat + '&lon=' + lng + '&format=json&zoom=5&addressdetails=1';
+                       geoRound(lat) + '&lon=' + geoRound(lng) + '&format=json&zoom=5&addressdetails=1';
     fetch(nominatimUrl, { headers: { 'Accept-Language': 'en-US' } })
       .then(function (r) { return r.json(); })
       .then(function (d) {
