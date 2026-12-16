@@ -241,3 +241,6 @@ body:not(#_):not(#_) .ap-ask-d .sa-ask--page{margin:0;padding:0;background:none;
 body:not(#_):not(#_) .ap-ask-d > .sa-ask:not([hidden]) ~ .sa-ask:not([hidden]){margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
 .ap-ask-l{margin:0 0 10px;font-size:.9375rem;line-height:1.45;color:var(--text)}
 .ap-ask-d:has(> [hidden]){min-height:0}
+/* Dec 16, 2026: the hub's "Pick your county above for its own answer" goes once a county is already picked in the finder
+   (filled from the saved place or the address) or the saved-place line names one: the reader has already done it. */
+.ap-wrap:has(#af-co option:checked:not([value=""])) .ap-lead-go,.ap-wrap:has(#af-msg a[data-ap-mine]) .ap-lead-go{display:none}
