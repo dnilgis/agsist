@@ -1,1 +1,0 @@
-Privacy: weather, bids, planting date, spray, urea, GDU and Field Scout send the map service your place to about 110 m, not the exact spot; the elevator sign-up map loads its map code from this site (geo.js?v=43, cash-bids.js?v=29, planting-date.js?v=8, fold/urea.js?v=3, field-scout.js?v=53, field-scout-read.js?v=40)
