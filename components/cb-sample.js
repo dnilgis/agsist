@@ -172,7 +172,7 @@
     if (root.AgUSMap) return Promise.resolve(root.AgUSMap);
     return new Promise(function (ok) {
       var s = doc.createElement('script');
-      s.src = '/components/usmap.js?v=1';
+      s.src = '/components/usmap.js?v=3';
       s.onload = function () { ok(root.AgUSMap || null); };
       s.onerror = function () { ok(null); };
       doc.head.appendChild(s);

@@ -129,6 +129,16 @@ jobs:
           python3 scripts/my_elevator.py run --ref origin/raw --out-dir data/my-elevator \
             || echo "::warning::my elevator: not written (the pages are unaffected)"
 
+      - name: Weekly basis history for the town pages
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: |
+          python3 scripts/build_basis_weekly.py --selftest > /dev/null || { echo "::warning::basis history: selftest failed, files left as they are"; exit 0; }
+          git rev-parse -q --verify refs/remotes/origin/raw > /dev/null || bash scripts/fetch_private.sh raw || { echo "::warning::basis history: the snapshots were not read, files left as they are"; exit 0; }
+          python3 scripts/build_basis_weekly.py build --ref origin/raw || echo "::warning::basis history: not written (the pages are unaffected)"
+
       - name: Kept score of our state basis against USDA's (private)
         continue-on-error: true
         timeout-minutes: 6
@@ -163,6 +173,7 @@ jobs:
           if [ -f data/land/sources.json ]; then git add data/land/sources.json; fi
           if [ -f data/elevator-alerts.json ]; then git add data/elevator-alerts.json; fi
           if [ -d data/my-elevator ]; then git add -A data/my-elevator; fi
+          if [ -d data/basis-weekly ]; then git add -A data/basis-weekly; fi
           if git diff --staged --quiet; then echo "no change"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
           git diff --staged --shortstat
           SAVE=$RUNNER_TEMP/cbp-save; rm -rf "$SAVE"; mkdir -p "$SAVE"
@@ -190,6 +201,7 @@ jobs:
             if [ -f data/land/sources.json ]; then git add data/land/sources.json; fi
             if [ -f data/elevator-alerts.json ]; then git add data/elevator-alerts.json; fi
             if [ -d data/my-elevator ]; then git add -A data/my-elevator; fi
+            if [ -d data/basis-weekly ]; then git add -A data/basis-weekly; fi
             if git diff --staged --quiet; then echo "no change"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
             git commit -q -m "pages: rebuild /cash-bids town pages from the elevator network"
             if git push -q origin HEAD:main; then echo "changed=1" >> "$GITHUB_OUTPUT"; exit 0; fi

@@ -1,4 +1,5 @@
 name: Feed manifest — every published number is accounted for
+# Checks the feed manifest on pull requests and on main.
 
 on:
   push:
@@ -10,7 +11,7 @@ on:
       - '.github/workflows/**'
       - 'data/feeds.json'
   pull_request:
-    paths: ['**.html', 'scripts/**', 'components/bids-*.js', 'components/cash-bids.js', 'data/feeds.json']
+    paths: ['**.html', 'scripts/**', 'components/bids-*.js', 'components/cash-bids.js', '.github/workflows/**', 'data/feeds.json']
   schedule:
     - cron: '52 14 * * 2'
   workflow_dispatch:
