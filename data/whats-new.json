@@ -37,6 +37,13 @@
    "link": "/cattle-auction-prices"
   },
   {
+   "id": "2026-12-15-drought-rain-lately",
+   "date": "2026-12-15",
+   "title": "Drought tab: your county's rain lately",
+   "line": "The drought tab shows your county's drought share with its weekly change, and rain the last 30 and 60 days against normal. A saved ZIP opens your county.",
+   "link": "/rain#drought"
+  },
+  {
    "id": "2026-12-15-fert-al-pa",
    "date": "2026-12-15",
    "title": "USDA fertilizer prices for Alabama and Pennsylvania",
@@ -63,6 +70,13 @@
    "title": "Futures cards: the live contract",
    "line": "Futures cards show the next live contract after one expires, say Soybeans, and print cattle half cents as ½. Crop progress is dated by when its numbers last changed.",
    "link": "/markets"
+  },
+  {
+   "id": "2026-12-15-tools-dates",
+   "date": "2026-12-15",
+   "title": "Tool cards show their data date",
+   "line": "Cards on the tools page show when their data was last updated, or say they work from your own numbers.",
+   "link": "/tools"
   },
   {
    "id": "2026-12-14-acre-block",
