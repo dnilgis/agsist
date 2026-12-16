@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-16T18:58:22+00:00",
+  "fetched": "2026-12-16T19:21:33+00:00",
   "source": "api.weather.gov/alerts/active",
   "events_requested": [
     "Frost Advisory",
