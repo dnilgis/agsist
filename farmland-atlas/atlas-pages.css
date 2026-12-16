@@ -127,6 +127,7 @@
 .ap .lf-ul .ls-nm{font:inherit;font-size:.76rem;color:var(--gold);background:none;border:0;text-decoration:underline;text-underline-offset:2px;padding:.8rem .5rem;margin:-.8rem 0;cursor:pointer;white-space:nowrap}
 .ap .lf-r{display:grid;grid-template-columns:5em minmax(0,1fr);gap:0 .5rem;padding:.3rem 0;border-top:1px dotted var(--border);font-size:.84rem;line-height:1.4}
 .ap .lf-r .l{color:var(--text-dim)}.ap .lf-r .r b{font-family:var(--font-mono)}.ap .lf-r .lc{color:var(--text-dim)}
+.ap .acre h3{font-size:.95rem;margin:.8rem 0 .2rem}.ap .acre .r small,.ap .acre .lc{display:block}.ap .acre .lc{font-size:.76rem}
 .ap .lf .lv{min-height:5.6em}.ap .lf .lv[data-k="lf-rain"]{min-height:7em}@media(min-width:600px){.ap .lf .lv[data-k="lf-rain"]{min-height:5.6em}}.ap .lf .lv .ls{display:inline;margin:0 0 0 .35em}
 .ap .lf-btns{margin:.45rem 0 .3rem}
 .ap .lf-dis{margin:0;font-size:.82rem;font-weight:600;color:var(--text)}.ap .lf-fine{margin:.1rem 0 0;font-size:.74rem;color:var(--text-muted)}
