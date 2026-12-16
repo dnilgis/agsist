@@ -1,14 +1,14 @@
 {
  "hogs": {
-  "report_date": "2026-12-15",
+  "report_date": "2026-12-16",
   "slaughter_dates": [
-   "2026-12-14"
+   "2026-12-15"
   ],
   "total": {
-   "head": 238242,
-   "base": 60.13,
-   "net": 61.06,
-   "carcass_wt": 217.83
+   "head": 233711,
+   "base": 59.73,
+   "net": 60.8,
+   "carcass_wt": 217.82
   },
   "source": "USDA AMS, National Daily Direct Hog Prior Day Report - Slaughtered Swine (LM_HG201)"
  },
@@ -16,31 +16,31 @@
   "hogs": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-16T00:15:08Z"
+   "checked": "2026-12-16T21:55:36Z"
   },
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-16T00:15:08Z"
+   "checked": "2026-12-16T21:55:36Z"
   }
  },
  "cutout": {
-  "date": "2026-12-15",
-  "carcass": 68.36,
-  "loads": 263.83,
-  "change": -1.93,
+  "date": "2026-12-16",
+  "carcass": 66.76,
+  "loads": 267.87,
+  "change": -1.6,
   "primals": {
-   "loin": 60.35,
-   "butt": 94.72,
-   "picnic": 54.09,
-   "rib": 132.4,
-   "ham": 53.85,
-   "belly": 90.65
+   "loin": 60.54,
+   "butt": 90.54,
+   "picnic": 53.29,
+   "rib": 126.05,
+   "ham": 49.52,
+   "belly": 91.55
   },
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
- "daily_line": "National cash hogs, all purchase types, $60.13/cwt carcass base (killed Dec 14); pork cutout $68.36/cwt on Dec 15. USDA AMS.",
- "updated": "2026-12-16T00:15:08Z",
+ "daily_line": "National cash hogs, all purchase types, $59.73/cwt carcass base (killed Dec 15); pork cutout $66.76/cwt on Dec 16. USDA AMS.",
+ "updated": "2026-12-16T21:55:36Z",
  "history": {
   "hogs": [
    {
@@ -675,6 +675,10 @@
    {
     "d": "2026-12-15",
     "carcass": 68.36
+   },
+   {
+    "d": "2026-12-16",
+    "carcass": 66.76
    }
   ],
   "hogs_ly": [

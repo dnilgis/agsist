@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-16T00:22:12Z",
+  "updated": "2026-12-16T21:55:47Z",
   "corn": {
-    "pct": 35,
-    "cur": 4.4425,
+    "pct": 29,
+    "cur": 4.375,
     "lo": 3.6775,
     "hi": 8.1825,
     "median": 4.6325,
     "n": 262,
     "years": 5,
-    "read": "At the 35th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 29th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       5.9325,
       6.0575,
@@ -277,7 +277,7 @@
   },
   "soybean": {
     "pct": 53,
-    "cur": 12.425,
+    "cur": 12.4175,
     "lo": 9.3875,
     "hi": 17.455,
     "median": 12.075,
@@ -551,14 +551,14 @@
     "hist_to": "2026-12-14"
   },
   "wheat": {
-    "pct": 33,
-    "cur": 5.6275,
+    "pct": 26,
+    "cur": 5.4625,
     "lo": 4.985,
     "hi": 13.48,
     "median": 5.9988,
     "n": 262,
     "years": 5,
-    "read": "At the 33rd percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 26th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       7.75,
       8.1475,
@@ -826,14 +826,14 @@
     "hist_to": "2026-12-14"
   },
   "cattle": {
-    "pct": 72,
-    "cur": 216.65,
+    "pct": 70,
+    "cur": 215.0,
     "lo": 131.575,
     "hi": 257.45,
     "median": 184.65,
     "n": 262,
     "years": 5,
-    "read": "At the 72nd percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 70th percentile of the last 5 years \u2014 above the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       134.75,
       137.05,
@@ -1102,7 +1102,7 @@
   },
   "feeders": {
     "pct": 72,
-    "cur": 319.475,
+    "cur": 315.875,
     "lo": 153.125,
     "hi": 375.5,
     "median": 249.7,
