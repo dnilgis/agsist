@@ -36,8 +36,6 @@ jobs:
         id: find
         run: |
           set -e
-          # Fixed paths (Dec 16, 2026): a search picked the test copy under test/fixtures/bill-outcome/site/, whose
-          # commit is ignored, so every run since Dec 15 failed and the page missed the Dec 12 signature.
           SCRIPT=./scripts/build_farmbill.py
           JSON=./data/farm-bill.json
           HTML=./farm-bill.html

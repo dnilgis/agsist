@@ -9,7 +9,7 @@
   },
   {
    "cls": "live",
-   "html": "Senate voted <b>83&ndash;6</b> to take it up &middot; <b>no final vote yet</b> &middot; Dec 16, 2026"
+   "html": "Senate cleared a first vote <b>83&ndash;6</b> &middot; <b>no final vote yet</b> &middot; Dec 16, 2026"
   },
   {
    "cls": "live",
@@ -20,7 +20,7 @@
  "tldr": [
   {
    "k": "Status",
-   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, passed the House 376&ndash;43 on Dec 11. On Dec 14 the Senate voted 83&ndash;6 to take it up. That vote is not passage. <b>It is not law.</b> The older House bill, H.R.&nbsp;7567, and the Senate's S.&nbsp;5526 have not moved since."
+   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, passed the House 376&ndash;43 on Dec 11. On Dec 14 the Senate cleared a first vote on it, 83&ndash;6. That vote is not passage. <b>It is not law.</b> The older House bill, H.R.&nbsp;7567, and the Senate's S.&nbsp;5526 (Calendar No.&nbsp;683) have not moved since."
   },
   {
    "k": "The money",
@@ -37,7 +37,7 @@
   },
   {
    "k": "Next step",
-   "v": "A Senate vote to pass H.R.&nbsp;11270. The official record, last updated Dec 15, shows no date for it. If the Senate passes it unchanged, it goes to the President."
+   "v": "<b>None scheduled</b> for the vote to pass H.R.&nbsp;11270, or for S.&nbsp;5526. Being on the calendar does not schedule a vote. If the Senate passes H.R.&nbsp;11270 unchanged, it goes to the President."
   },
   {
    "k": "Not in either bill",
@@ -131,7 +131,7 @@
   },
   {
    "stage": "Senate floor (compromise bill)",
-   "desc": "<b>H.R.&nbsp;11270</b> passed the House 376&ndash;43 Dec 11. The Senate voted 83&ndash;6 on Dec 14 to take it up. No date is set for the vote to pass it",
+   "desc": "<b>H.R.&nbsp;11270</b> passed the House 376&ndash;43 Dec 11. The Senate cleared a first vote on it 83&ndash;6 on Dec 14. No date is set for the vote to pass it",
    "mk": "now",
    "label": "pending"
   },
@@ -173,15 +173,15 @@
  "next90_outcomes": [
   {
    "k": "A bill passes",
-   "v": "Five more years of rules. CRP reopens and the Jan 1 problem goes away (both bills extend the permanent-law suspension through 2031)."
+   "v": "Five more years of rules. Both bills extend the permanent-law suspension through 2031."
   },
   {
    "k": "A short extension",
-   "v": "Depends on what it carries. It fixes Jan 1 only if it extends the permanent-law suspension."
+   "v": "One was signed Dec 12. It runs the 2018 rules through at least Sep 30, 2027, and keeps milk off permanent law through 2027."
   },
   {
-   "k": "Nothing",
-   "v": "Insurance, ARC and PLC keep running. CRP stays shut to new acres. Dairy hits permanent law Jan 1, wheat Jun 1, corn Oct 1."
+   "k": "Nothing more",
+   "v": "Insurance, ARC and PLC keep running. The next deadline is Sep 30, 2027."
   }
  ],
  "byOperation": {
@@ -716,7 +716,7 @@
      "means": "H.R. 1520 became Public Law {law} on {date}, so the 1949 Act does not start with milk. Milk stays off it through 2027."
     },
     "inline": {
-     "o-faq": "On December 11 Congress sent the President H.R. 1520, and it became Public Law {law} on {date_long}. It extends the 2018 farm bill through at least <b>September 30, 2027</b>, and keeps milk off permanent law through December 31, 2027.",
+     "o-faq": "H.R. 1520 became Public Law {law} on {date_long}. It extends the 2018 farm bill through at least <b>September 30, 2027</b>, and keeps milk off permanent law through December 31, 2027.",
      "o-o1": "The extension ran out Sep 30 and was renewed {date_md}. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. H.R.&nbsp;1520 became Public Law {law} on {date}, extending it through at least Sep 30, 2027."
     },
     "answer": "It became Public Law {law} on {date_long}, extending the 2018 farm bill through at least September 30, 2027.",
