@@ -2,6 +2,6 @@
  "id": "2026-12-16-iowa-coverage",
  "date": "2026-12-16",
  "title": "Held prices on the coverage map",
- "line": "The elevator coverage map now marks a board whose last price is still posted, with the time we read it, apart from boards that are not answering.",
+ "line": "The coverage map now shows elevators whose last price is still posted apart from those that are not answering.",
  "link": "/list-your-elevator#coverage"
 }
