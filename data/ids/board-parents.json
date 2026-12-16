@@ -3,9 +3,9 @@
  "generated": "2026-12-16",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 2150,
+  "live_boards": 2138,
   "with_parent": 124,
-  "with_dest": 132,
+  "with_dest": 131,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4,
@@ -23,7 +23,7 @@
    "Marquis": 6,
    "POET": 9,
    "Valero": 3,
-   "Viserion": 5
+   "Viserion": 4
   },
   "board_pages_with_other_firms": 1
  },
@@ -1177,11 +1177,6 @@
    "elevId": "ef7wxjzrp7",
    "parent": "Stephenson Service Company",
    "pv": "change:oc01"
-  },
-  "premiercooperative-viserionmcgregor": {
-   "elevId": "e67nm42geg",
-   "dest": "Viserion",
-   "dv": "location"
   },
   "rivervalleycoop-admburlington": {
    "elevId": "et31eareze",
