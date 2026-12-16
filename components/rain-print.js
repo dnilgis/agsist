@@ -288,14 +288,14 @@
   }
   /* The Christmas line on a product, from its cutoff date in data/rain-print.json.
      October 1 through the cutoff: "Order by Dec 12 for Christmas, if you OK the proof the day it comes."
-     After it, through Dec 25: new orders ship after Christmas. Otherwise nothing.
+     After it, through Dec 25: new orders arrive after Christmas. Otherwise nothing.
      A plain date, never a countdown. */
   function cutoffNote(todayIso, cutoffIso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cutoffIso || ''));
     if (!m || !/^\d{4}-\d{2}-\d{2}$/.test(String(todayIso || ''))) return '';
     if (todayIso < m[1] + '-10-01' || todayIso > m[1] + '-12-25') return '';
     if (todayIso <= cutoffIso) return 'Order by ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]) + ' for Christmas, if you OK the proof the day it comes.';
-    return 'Orders placed now ship after Christmas.';
+    return 'Orders placed now arrive after Christmas.';
   }
   /* THE ONE TAP UNDER THE CHRISTMAS LINE (2026-11-23), from the two cutoffs in data/rain-print.json. While a
      cutoff is ahead and this year's print is drawn: 'last' (make it last year, it still arrives by Christmas).
@@ -3241,10 +3241,10 @@
        year's print and nobody said last year still comes by Christmas). While a cutoff is ahead the first screen
        names both; a drawn design of this year gets one tap to last year. After the cutoffs, the words as before. */
     var by = TODAY <= pc && TODAY <= fc ? 'framed by ' + shortDate(fc) + ', or as a print by ' + shortDate(pc)
-      : TODAY <= pc ? 'as a print by ' + shortDate(pc) + ' (framed now ships after Christmas)'
-      : 'framed by ' + shortDate(fc) + ' (a print now ships after Christmas)';
+      : TODAY <= pc ? 'as a print by ' + shortDate(pc) + ' (framed now arrives after Christmas)'
+      : 'framed by ' + shortDate(fc) + ' (a print now arrives after Christmas)';
     var thisYr = 'This year (' + CURRENT_YEAR + ') is a card to give now, the print in January.';
-    top.textContent = late ? (gift ? 'For Christmas: a card to give now, the print in January.' : 'For Christmas: past years ordered now ship after Christmas.' + lateMail)
+    top.textContent = late ? (gift ? 'For Christmas: a card to give now, the print in January.' : 'For Christmas: past years ordered now arrive after Christmas.' + lateMail)
       : gift ? 'For Christmas: ' + thisYr.charAt(0).toLowerCase() + thisYr.slice(1) + ' Last year (' + ly + ') comes by Christmas if you order it ' + by + '.'
       : 'For Christmas: last year (' + ly + '), or any past year, comes by Christmas if you order it ' + by + '. ' + thisYr;
     top.hidden = false;
