@@ -32,7 +32,7 @@
   },
   {
    "k": "Lapsed",
-   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. Congress passed H.R.&nbsp;1520 Dec 11 to renew it. The official record, last updated Dec 12, shows no signature yet.",
+   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. Congress passed H.R.&nbsp;1520 Dec 11 to renew it. The official record, last updated Dec 15, shows no signature yet.",
    "slot": "hr1520"
   },
   {
@@ -574,7 +574,7 @@
     "senate": "2026-12-11: cloture invoked 85-14 (Record Vote 303); budget waiver 70-25 (304); Senate agreed 82-14 (Record Vote 305) to the House amendment to the Senate amendment; motion to concur with SA 7051 tabled by voice vote",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
     "read": "2026-12-14",
-    "president": "presented to the President 2026-12-11; no signature and no public law number in the GPO record updated 2026-12-12T12:08Z, read 2026-12-14"
+    "president": "presented to the President 2026-12-11; no signature and no public law number in the GPO record updated 2026-12-15T06:23Z, read 2026-12-15"
    }
   },
   "congress_ends": {
@@ -615,8 +615,8 @@
   }
  },
  "inline": {
-  "o-o1": "The extension ran out Sep 30. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. Unless H.R.&nbsp;1520 becomes law, permanent law starts with dairy <b>January 1, 2027</b>. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. Congress passed H.R.&nbsp;1520 Dec 11; the official record, last updated Dec 12, shows no signature yet.",
-  "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated December 12, does not show a signature yet. Unless H.R. 1520 becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
+  "o-o1": "The extension ran out Sep 30. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. Unless H.R.&nbsp;1520 becomes law, permanent law starts with dairy <b>January 1, 2027</b>. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. Congress passed H.R.&nbsp;1520 Dec 11; the official record, last updated Dec 15, shows no signature yet.",
+  "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated December 15, does not show a signature yet. Unless H.R. 1520 becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
  },
  "outcome": {
   "_note": "H.R. 1520 watch (the bill outcome reader, hourly in the policy radar slot). The page says law or vetoed only from the official bill status record: a Public Law number with its dated action, or a 'Vetoed by President.' action. A pocket veto is never claimed; until then the page says only that the record, as of its own last update, shows no signature (never a date or a law number from news). texts[state] fill the elements tagged slot hr1520 (pills, tldr, tracker, next90, byOperation.dairy.lines), the inline slots (o-o1: the Oct 1 heading and lede; o-faq: the FAQ answer), status_facts.stopgap.cleared.president and one farm-bill-status answer line (its review_by is never moved). Edit the texts here; the reader writes state, law, date, as_of, seen and record_updated.",
@@ -629,9 +629,9 @@
   "state": "pending",
   "law": "",
   "date": "",
-  "as_of": "2026-12-14",
+  "as_of": "2026-12-15",
   "seen": "",
-  "record_updated": "2026-12-12T12:08:43Z",
+  "record_updated": "2026-12-15T06:23:22Z",
   "answer": {
    "id": "farm-bill-status",
    "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
