@@ -9,6 +9,13 @@
    "link": "/farm-bill"
   },
   {
+   "id": "2026-12-16-place-one",
+   "date": "2026-12-16",
+   "title": "One saved place",
+   "line": "Save a ZIP at the top or pick a county on ARC or PLC or rain, and home, ARC and PLC, rain and rent start there. Rain asks which state when a county name is in several.",
+   "link": "/arc-plc"
+  },
+  {
    "id": "2026-12-15-arc-county-count",
    "date": "2026-12-15",
    "title": "ARC/PLC state pages count counties, not FSA areas",

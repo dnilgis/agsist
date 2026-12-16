@@ -1,6 +1,6 @@
 {
  "schema": "agsist-audience/2",
- "built": "2026-12-16T12:21:45+00:00",
+ "built": "2026-12-16T20:45:19+00:00",
  "ranges": [
   {
    "id": "7d",
@@ -6376,9 +6376,9 @@
   }
  },
  "email": {
-  "subscribers": 412,
+  "subscribers": 415,
   "asOf": "2026-12-16",
-  "people": 542
+  "people": 548
  },
  "returns": {
   "through": "2026-12-14",
@@ -7297,41 +7297,41 @@
   "ga4": {
    "ok": true,
    "through": "2026-12-14",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "gsc": {
    "ok": true,
    "site": "sc-domain:agsist.com",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "email": {
    "ok": true,
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "returns": {
    "ok": true,
    "through": "2026-12-14",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "cotKit": {
    "ok": true,
    "through": "2026-12-14",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "aiVisits": {
    "ok": true,
    "through": "2026-12-14",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   },
   "fieldKit": {
    "ok": true,
    "through": "2026-12-14",
-   "fetched": "2026-12-16T12:21:45+00:00"
+   "fetched": "2026-12-16T20:45:19+00:00"
   }
  }
 }

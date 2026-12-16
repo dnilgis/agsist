@@ -44,7 +44,7 @@
 <p class="rc-answer">The middle Florida county has had <b>105% of normal</b> rain this year (48 counties with a NOAA normal).</p>
 <p class="rc-fine rc-lead2">60 counties have a station that reported nearly every day; 6 stop before Dec 15.</p>
 <p class="rc-now rc-mine" id="rc-mine" data-st="FL" data-name="Florida" data-unit="county" data-states='{"AL":["Alabama","alabama"],"AK":["Alaska","alaska"],"AZ":["Arizona","arizona"],"AR":["Arkansas","arkansas"],"CA":["California","california"],"CO":["Colorado","colorado"],"CT":["Connecticut","connecticut"],"DE":["Delaware","delaware"],"GA":["Georgia","georgia"],"HI":["Hawaii","hawaii"],"ID":["Idaho","idaho"],"IL":["Illinois","illinois"],"IN":["Indiana","indiana"],"IA":["Iowa","iowa"],"KS":["Kansas","kansas"],"KY":["Kentucky","kentucky"],"LA":["Louisiana","louisiana"],"ME":["Maine","maine"],"MD":["Maryland","maryland"],"MA":["Massachusetts","massachusetts"],"MI":["Michigan","michigan"],"MN":["Minnesota","minnesota"],"MS":["Mississippi","mississippi"],"MO":["Missouri","missouri"],"MT":["Montana","montana"],"NE":["Nebraska","nebraska"],"NV":["Nevada","nevada"],"NH":["New Hampshire","new-hampshire"],"NJ":["New Jersey","new-jersey"],"NM":["New Mexico","new-mexico"],"NY":["New York","new-york"],"NC":["North Carolina","north-carolina"],"ND":["North Dakota","north-dakota"],"OH":["Ohio","ohio"],"OK":["Oklahoma","oklahoma"],"OR":["Oregon","oregon"],"PA":["Pennsylvania","pennsylvania"],"RI":["Rhode Island","rhode-island"],"SC":["South Carolina","south-carolina"],"SD":["South Dakota","south-dakota"],"TN":["Tennessee","tennessee"],"TX":["Texas","texas"],"UT":["Utah","utah"],"VT":["Vermont","vermont"],"VA":["Virginia","virginia"],"WA":["Washington","washington"],"WV":["West Virginia","west-virginia"],"WI":["Wisconsin","wisconsin"],"WY":["Wyoming","wyoming"]}' hidden style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;min-height:1.6em"> </p><script>try{(function(e){var g=function(k){return localStorage.getItem(k)||''},z=g('agsist_zip')||g('agsist_user_zip'),o=JSON.parse(g('agsist-wx-loc')||'null');if(e&&(/^\d{5}$/.test(z)||(o&&(/^\d{5}$/.test(o.zip||'')||/^[A-Z]{2}$/.test(o.state||'')))))e.hidden=false;})(document.getElementById('rc-mine'))}catch(x){}</script>
-<form class="rc-pick rc-find" action="/rain" role="search" data-unit="county"><label for="rc-find-q">Find a county: name or ZIP</label><div class="rc-pr"><input id="rc-find-q" name="q" type="search" autocomplete="off" placeholder="County name or ZIP"><button type="submit">Go</button></div></form><script src="/components/rain-find.js?v=2" defer></script>
+<form class="rc-pick rc-find" action="/rain" role="search" data-unit="county"><label for="rc-find-q">Find a county: name or ZIP</label><div class="rc-pr"><input id="rc-find-q" name="q" type="search" autocomplete="off" placeholder="County name or ZIP"><button type="submit">Go</button></div></form><script src="/components/rain-find.js?v=3" defer></script>
 <h2 id="records">At or near a record</h2><p class="rc-rec-intro">Counties whose station is having one of its three wettest or driest years to date on record. Only years the station reported fully are counted.</p><ul class="rc-list"><li><a href="/rain/florida/indian-river-county">Indian River County</a>: the wettest by Dec 15 of 66 years on record (1924 on), 140% of normal.</ul>
 <div class="state-spot" data-state-spot="FL"></div>
 <div class="rc-scroll" tabindex="0" role="region" aria-label="Every county, scrolls sideways"><table class="rc-t rc-t-wide"><caption class="rc-sr">Rain so far in 2026 by county, Florida</caption>
@@ -62,7 +62,7 @@
 <p>Each row is one weather station’s gauge, named in the Station column (NOAA daily record), unless it says county-wide estimate. A county page also gives a county-wide estimate (PRISM grid average), which can differ from its station. Rain and normal are in inches, Jan 1 through each station’s last day.</p>
 <p>Normal is NOAA’s 1991 to 2020 daily average for this station, added up over the same days. A station with no NOAA normal shows none. Each county page has the month by month table.</p></details>
 </div>
-<script src="/components/saved-place.js?v=1" defer></script>
+<script src="/components/saved-place.js?v=2" defer></script>
 <script>
 (function(){function go(){var el=document.getElementById('rc-mine'),t=document.querySelector('.rc-t-wide');if(!el||!t||el.hidden)return;
 if(!window.AgSavedPlace){el.hidden=true;return;}
@@ -88,7 +88,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 </main>
 <div id="site-footer"></div>
-<script src="/components/loader.js?v=39" defer></script>
+<script src="/components/loader.js?v=40" defer></script>
 <script src="/components/rain-print-promo.js?v=14" defer></script>
 <script src="/components/rain-print-click.js?v=1" defer></script>
 </body>
