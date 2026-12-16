@@ -11,14 +11,14 @@
 /* finder: state, county, Use my location */
 .ap-find{background:var(--surface);border:1px solid var(--border);border-radius:var(--card-r);padding:.9rem 1rem .4rem;margin:.9rem 0 1rem}
 .ap-find-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .8rem;align-items:end}
-.ap-find .ap-f select{width:100%;box-sizing:border-box;font-size:16px;font-family:var(--font-body);background:var(--bg);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-sm);padding:.55rem .65rem;min-height:44px}
+.ap-find .ap-f select{width:40em;max-width:100%;box-sizing:border-box;font-size:16px;font-family:var(--font-body);background:var(--bg);color:var(--text);border:1px solid var(--border-2);border-radius:var(--r-sm);padding:.55rem .65rem;min-height:44px}
 .ap-find .ap-f select:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 .ap-loc{grid-column:1/-1;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;width:100%}
 .ap-loc svg{width:18px;height:18px;flex:none}
 .ap-loc[disabled]{opacity:.7;cursor:progress}
 .ap-find-msg{min-height:1.5em;margin:.45rem 0 .3rem!important;font-size:var(--fs-sm);color:var(--text-dim)}
 .ap-find-msg.is-on{background:var(--surface2);border-left:3px solid var(--brand-fill);border-radius:var(--r-sm);padding:.45rem .65rem}
-@media (min-width:620px){.ap-find-g{grid-template-columns:1fr 1fr auto}.ap-loc{grid-column:auto;width:auto;padding-left:1rem;padding-right:1rem}}
+@media (min-width:620px){.ap-find-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.ap-loc{grid-column:auto;width:auto;padding-left:1rem;padding-right:1rem}}
 
 /* Lower / About the same / Higher */
 .ap-seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border-2);border-radius:var(--card-r);overflow:hidden;background:var(--surface)}
