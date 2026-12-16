@@ -387,7 +387,7 @@
       if (touched || co.hasAttribute('data-fill') || !w.AgSavedPlace || !w.AgSavedPlace.full) return;
       var mine = function (p) {
         if (touched) return;
-        if (!p || !/^[A-Z]{2}$/.test(p.state || '') || !p.county) { if (msg.hasAttribute('data-ap-own')) { msg.removeAttribute('data-ap-own'); say(''); } return; }
+        if (!p || !/^[A-Z]{2}$/.test(p.state || '') || !p.county) { if (msg.hasAttribute('data-ap-own')) { msg.removeAttribute('data-ap-own'); msg.innerHTML = ''; } return; }
         nav().then(function (N) {
           var x = N.s[p.state], want = w.AgSavedPlace.county(p.county).toLowerCase(), c = null;
           if (!x || !x.slug || touched) return;
@@ -397,10 +397,12 @@
           co.innerHTML = '<option value="">Pick a county</option>' + x.c.map(function (r) {
             return '<option value="' + esc(r[0]) + '" data-s="' + esc(r[2]) + '"' + (r[0] === c[0] ? ' selected' : '') + '>' + esc(r[1]) + '</option>'; }).join('');
           co.disabled = false;
+          /* one plain line, no box, so the slot keeps its height; Change place has a 44 px tap area from inline padding */
           msg.setAttribute('data-ap-own', '');
-          say('Your county: <a href="/arc-plc/' + esc(x.slug) + '/' + esc(c[2]) + '" data-ap-mine>' + esc(c[1]) + ', ' + esc(p.state) + ': see its answer</a> <button type="button" class="ap-use" data-place-change>Change place</button>');
+          msg.classList.remove('is-on');
+          msg.innerHTML = '<a href="/arc-plc/' + esc(x.slug) + '/' + esc(c[2]) + '" data-ap-mine>' + esc(c[1]) + ', ' + esc(p.state) + ': see your pick</a> &middot; <a href="#" role="button" data-place-change aria-label="Change place" style="padding:13px 2px">Change</a>';
           var b = msg.querySelector('[data-place-change]');
-          if (b) b.addEventListener('click', function () { if (w.agsistOpenPlace) w.agsistOpenPlace(); });
+          if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); if (w.agsistOpenPlace) w.agsistOpenPlace(); });
         }).catch(function () {});
       };
       try { w.AgSavedPlace.full().then(mine, function () {}); } catch (e) {}
