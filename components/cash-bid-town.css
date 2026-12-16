@@ -50,6 +50,7 @@ h3{font-size:.98rem;margin:16px 0 4px;color:var(--text)}
 .cbt-nl li a:hover{color:var(--gold)}
 .cbt-nl .np{font-family:'JetBrains Mono',monospace;font-size:.86rem}
 .cbt-nl .cbt-mut{white-space:nowrap}
+.cbt-nl .cbt-mut b{color:var(--text)}
 .cbt-answer{font-size:1.05rem;line-height:1.5;color:var(--text);margin:6px 0 4px}
 .cbt-cmp{font-size:.88rem;line-height:1.55;color:var(--text-muted);margin:-4px 0 12px}
 .cbt-cmp a{color:var(--gold);white-space:nowrap}
