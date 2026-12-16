@@ -30,6 +30,13 @@
    "link": "/rain/wisconsin/price-county"
   },
   {
+   "id": "2026-12-16-state-share-cards",
+   "date": "2026-12-16",
+   "title": "Each state's own bid picture",
+   "line": "A state or town cash bid page now sends a link preview with that state's own top bid and basis, dated, redrawn each week.",
+   "link": "/cash-bids/iowa/"
+  },
+  {
    "id": "2026-12-15-arc-county-count",
    "date": "2026-12-15",
    "title": "ARC/PLC state pages count counties, not FSA areas",
