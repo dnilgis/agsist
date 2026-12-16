@@ -9,7 +9,7 @@
  *    nitrogen to corn price ratio on next December's corn. Co-op prices stay below, labelled as posted prices; nothing
  *    here is mixed into them. With two or more co-ops current, the section is hidden and the co-op cards lead.
  * 2. Every state survey (#fert-states): one table per product, one row per USDA report we read (newest report each, its
- *    date) and one row per state for current co-op posted prices. States are never averaged together.
+ *    date) and one row per state for current co-op posted prices. States are never mixed together.
  *
  * Figures are USDA's as printed (to the cent); a change compares the same survey, same product, same freight term.
  * The page bakes both sections from the files on disk (scripts/bake_fert_page.mjs) with this same code; the answer
@@ -170,8 +170,8 @@
     cr.rows.forEach(function (r) { if (sts.indexOf(r.st) < 0) sts.push(r.st); ds.push(r.date); });
     ds.sort();
     var names = sts.sort().map(function (s) { return NAMES[s] || s; });
-    return 'Only one ' + andList(names) + ' co-op has posted prices in the last ' + STALE_DAYS + ' days (newest ' + md(ds[ds.length - 1], true) +
-      '); they are below as it posted them.';
+    return 'Only one ' + andList(names) + ' co-op has a price from the last ' + STALE_DAYS + ' days (newest ' + md(ds[ds.length - 1], true) +
+      '). Its prices are below, as the co-op lists them.';
   }
 
   /* The answer for state st. o = {coops, idx, rep, st, today, quotes}. {lead, html}: lead true when the USDA survey
@@ -217,8 +217,8 @@
     var corn = o.quotes ? decCorn(o.quotes, today) : null;
     if (nr && corn) {
       var lbN = perLbN(nr.key, nr.p.avg), rt = lbN / corn.px;
-      ratio = '<p class="fa-r">Nitrogen to corn: ' + esc(inText(nr)) + ' at ' + esc(money(lbN)) + ' a pound of N, divided by ' +
-        esc(corn.label) + ' at ' + esc(money(corn.px)) + ' a bushel (' + esc(corn.kind) + ', ' + esc(md(corn.date, true)) + '): <b>' + rt.toFixed(3) +
+      ratio = '<p class="fa-r">Nitrogen to corn: ' + esc(inText(nr)) + ' at ' + esc(money(lbN)) + ' a pound of N. ' +
+        esc(corn.label) + ' at ' + esc(money(corn.px)) + ' a bushel (' + esc(corn.kind) + ', ' + esc(md(corn.date, true)) + '). Ratio: <b>' + rt.toFixed(3) +
         '</b>. A ton of ' + esc(inText(nr)) + ' costs about ' + Math.round(nr.p.avg / corn.px).toLocaleString('en-US') +
         ' bushels. The higher the ratio, the dearer nitrogen is against corn.</p>';
     }
@@ -227,9 +227,9 @@
       '<p class="fa-why">USDA dealer survey: asking prices dealers gave USDA for ' + esc(andList(states.length ? states : [rep.region])) +
       ', newest report ' + esc(md(rep.published, true)) + '. ' + esc(coopLine(cr, st)) + '</p>' +
       '<div class="usda-tw"><table class="usda-t fa-t"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' + ratio +
-      '<p class="fa-src">Source: ' + esc(rep.credit || rep.source || 'USDA AMS') + '. Changes compare the same survey, product and freight term. Per acre is ' +
-      'product only for ' + YIELD + '-bu corn at the fertility bill&rsquo;s starting rates below (' + Math.round(RATE.N) + ' lb N, ' + Math.round(RATE.P) +
-      ' lb P&#x2082;O&#x2085;, ' + Math.round(RATE.K) + ' lb K&#x2082;O an acre), each product on its main nutrient; not a rate recommendation.</p>' + picker;
+      '<p class="fa-src">Source: ' + esc(rep.credit || rep.source || 'USDA AMS') + '. Changes compare the same survey, product and freight term. Per acre is product only, for ' + YIELD +
+      ' bushel corn at the fertility bill&rsquo;s starting rates below. Those are ' + Math.round(RATE.N) + ' lb N, ' + Math.round(RATE.P) +
+      ' lb P&#x2082;O&#x2085; and ' + Math.round(RATE.K) + ' lb K&#x2082;O an acre. Each product is priced on its main nutrient. Not a rate recommendation.</p>' + picker;
     return { lead: true, st: st, html: html, id: pk.id };
   }
 
@@ -268,10 +268,10 @@
         var v = n % 2 ? ps[(n - 1) / 2] : r2((ps[n / 2 - 1] + ps[n / 2]) / 2), ds = rs.map(function (r) { return r.date; }).sort();
         var when = ds[0] === ds[n - 1] ? md(ds[0], true) : md(ds[0], false) + ' to ' + md(ds[n - 1], true);
         rows.push({ v: v, html: '<tr class="fs-coop"><th scope="row">' + esc(NAMES[s] || s) + '<span class="usda-r">' +
-          (n === 1 ? 'one co-op&rsquo;s posted cash price' : (n === 2 ? 'average' : 'middle') + ' of ' + n + ' co-ops&rsquo; posted cash prices') +
+          (n === 1 ? 'one co-op&rsquo;s cash price' : 'midpoint of ' + n + ' co-ops&rsquo; cash prices') +
           ', ' + esc(when) + '</span></th><td class="usda-v"><b>' + esc(money(v)) + '</b>' +
           (n > 1 ? '<span class="usda-r">' + esc(low(ps[0]) + ' to ' + low(ps[n - 1])) + '</span>' : '') + '</td>' +
-          '<td class="usda-c usda-na">posted price, no survey history</td></tr>' });
+          '<td class="usda-c usda-na">co-op price, no survey history</td></tr>' });
       });
       if (!rows.length) return;
       rows.sort(function (a, b) { return a.v - b.v; });
@@ -282,9 +282,9 @@
     });
     if (!out.length) return '';
     return '<h2 class="fert-related-title" id="fs-h">Every state survey, side by side</h2>' +
-      '<p class="usda-lede">The newest USDA dealer survey from each region we read, and each state&rsquo;s current co-op posted prices, one table per ' +
-      'product, lowest average first. Each row is one source with its own date; states are never averaged together. USDA figures are dealer asking ' +
-      'prices, F.O.B., as USDA printed them, shown to compare: the co-op prices above are posted cash prices. As of ' + esc(md(today, true)) + '.</p>' + out.join('');
+      '<p class="usda-lede">The newest USDA dealer survey from each region we read, and each state&rsquo;s current co-op cash prices. One table per ' +
+      'product, lowest first. Each row is one source with its own date; states are never mixed together. USDA figures are dealer asking ' +
+      'prices, F.O.B., as USDA printed them, shown to compare. As of ' + esc(md(today, true)) + '.</p>' + out.join('');
   }
 
   /* Browser: the baked answer is Iowa's; a saved state (or a pick) redraws it from the same files. */
