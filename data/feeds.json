@@ -1254,7 +1254,10 @@
    "pages": [
     "milk-prices.html"
    ],
-   "written_by": [],
+   "written_by": [
+    "Bake farm-bill page",
+    "Release watch"
+   ],
    "touched_by": [
     "ARC/PLC refresh",
     "cash-bid-pages",
@@ -1271,6 +1274,7 @@
     "Fetch Prices",
     "Monthly county rain email",
     "Rebuild Feed Manifest",
+    "Release watch",
     "Share images",
     "Build State Stats (USDA NASS)",
     "storage",
