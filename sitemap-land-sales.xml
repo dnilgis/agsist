@@ -2,7 +2,7 @@
 <!-- Farmland sales. Written by scripts/build_land_sales.py; lastmod is the day the state files were read. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://agsist.com/land-sales/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://agsist.com/land-sales/2026-10</loc><lastmod>2026-10-28</lastmod></url>
+  <url><loc>https://agsist.com/land-sales/2026-10</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://agsist.com/land-sales/2026-09</loc><lastmod>2026-09-28</lastmod></url>
   <url><loc>https://agsist.com/land-sales/illinois/adams-county</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://agsist.com/land-sales/illinois/alexander-county</loc><lastmod>2026-12-09</lastmod></url>
