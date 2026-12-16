@@ -1,0 +1,1 @@
+Search: a county named like a filler word keeps it, so Price County, WI and Maine (ME) county searches open the right county (search.js)

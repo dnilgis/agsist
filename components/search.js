@@ -149,6 +149,20 @@
   // A word whose page must come first, ahead of names that share its spelling
   // ("dairy" is one letter off "Daily", and a co-op called Burnett Dairy).
   var PIN = { dairy: '/milk-prices' };
+  // the filler words in qt that a place title spells out beside every kept word ("price county wi rain")
+  function placeWords(items, qt, kept) {
+    var fill = qt.filter(function (w) { return FILLER[w]; });
+    var need = kept.map(levels), has = fill.map(levels), keep = {};
+    for (var i = 0; i < items.length; i++) {
+      var e = items[i];
+      if (e.type !== 2 && e.type !== 3 && e.type !== 6 && e.type !== 7) continue;
+      var ok = true;
+      for (var k = 0; k < need.length && ok; k++) ok = Math.max(best(need[k], e.tt, false), best(need[k], e.kt, false), best(need[k], e.wt, false)) >= 2;
+      if (!ok) continue;
+      for (var f = 0; f < fill.length; f++) if (best(has[f], e.tt, false) === 3) keep[fill[f]] = 1;
+    }
+    return qt.filter(function (w) { return !FILLER[w] || keep[w]; });
+  }
   function zipHit(z) {
     return { e: { type: 0, title: 'Cash bids near ' + z, sub: 'Elevator bids by ZIP', url: '/cash-bids?zip=' + z, i: -1, tt: [], kt: [], wt: [] }, s: 1e6 };
   }
@@ -202,6 +216,9 @@
     }
     var kept = qt.filter(function (w) { return !FILLER[w]; });
     var filler = kept.length && kept.length < qt.length;
+    /* A filler word that is part of a place name stays (Dec 16, 2026): Price County, WI and the
+       state abbreviation ME. It stays when a place title holds it and that place matches every other kept word. */
+    if (filler) { kept = placeWords(items, qt, kept); filler = kept.length < qt.length; }
     if (filler) { qt = kept; qn = kept.join(' '); }
     var hits = [], levs = qt.map(levels);
     for (var i = 0; i < items.length; i++) {
