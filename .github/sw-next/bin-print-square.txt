@@ -1,0 +1,1 @@
+Bin Print: square corners and plain sentence-case labels, to match the plain look (bin-yard.css?v=3)
