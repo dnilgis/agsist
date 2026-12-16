@@ -41,19 +41,19 @@
    "kb":0.4
   },
   "IL":{
-   "rows":13475,
+   "rows":13478,
    "facilities":279,
-   "kb":607.7
+   "kb":607.9
   },
   "IN":{
-   "rows":1469,
+   "rows":1470,
    "facilities":83,
    "kb":66.8
   },
   "KS":{
-   "rows":9344,
+   "rows":9348,
    "facilities":265,
-   "kb":414.8
+   "kb":415.0
   },
   "KY":{
    "rows":196,
@@ -86,14 +86,14 @@
    "kb":7.7
   },
   "ND":{
-   "rows":9849,
+   "rows":9850,
    "facilities":71,
-   "kb":414.4
+   "kb":414.5
   },
   "NE":{
-   "rows":12347,
+   "rows":12345,
    "facilities":276,
-   "kb":562.6
+   "kb":562.5
   },
   "NY":{
    "rows":13,
@@ -101,7 +101,7 @@
    "kb":0.9
   },
   "OH":{
-   "rows":6280,
+   "rows":6281,
    "facilities":91,
    "kb":269.2
   },
