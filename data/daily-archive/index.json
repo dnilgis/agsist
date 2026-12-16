@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-16",
+      "date_display": "Wednesday, December 16, 2026",
+      "headline": "Ohio corn basis firms 5 cents in a week as futures slip",
+      "teaser": "Ohio corn basis firmed 5 cents in a week while March corn slipped overnight.",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 2,
+      "url": "/daily/2026-12-16",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-15",
       "date_display": "Tuesday, December 15, 2026",
       "headline": "2026 ARC/PLC signup deadline at FSA is Friday, Dec. 18",
@@ -3152,5 +3163,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-15T12:03:59.159554+00:00"
+  "updated": "2026-12-16T12:12:59.687807+00:00"
 }
