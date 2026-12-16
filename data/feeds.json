@@ -1303,19 +1303,20 @@
     "Disaster designations"
    ],
    "touched_by": [
-    "Disaster designations"
+    "Disaster designations",
+    "Rebuild Feed Manifest"
    ],
    "cadence": "1 launch on a fixed schedule at about 5am Central",
    "curated": false,
-   "planned": false,
+   "planned": true,
    "external": false,
    "url": null,
    "crons": [
     "47 10 * * 3"
    ],
    "max_gap_hours": 168.0,
-   "quiet": null,
-   "why_quiet": null
+   "quiet": "planned",
+   "why_quiet": "FSA's LFP eligible county list has not been read yet. Until it is, no page shows an LFP list line."
   },
   {
    "path": "data/fert-prices/2863.json",
