@@ -50,6 +50,7 @@ h3{font-size:.98rem;margin:16px 0 4px;color:var(--text)}
 .cbt-nl li a:hover{color:var(--gold)}
 .cbt-nl .np{font-family:'JetBrains Mono',monospace;font-size:.86rem}
 .cbt-nl .cbt-mut{white-space:nowrap}
+.cbt-nl .cbt-mut b{color:var(--text)}
 .cbt-answer{font-size:1.05rem;line-height:1.5;color:var(--text);margin:6px 0 4px}
 .cbt-cmp{font-size:.88rem;line-height:1.55;color:var(--text-muted);margin:-4px 0 12px}
 .cbt-cmp a{color:var(--gold);white-space:nowrap}
@@ -111,3 +112,14 @@ h3{font-size:.98rem;margin:16px 0 4px;color:var(--text)}
 .cbt-wrap .rp-promo{margin:1.2rem 0 .8rem;font-size:.9rem;line-height:1.5}
 .cbt-wrap .rp-promo[hidden]{display:block!important;visibility:hidden;min-height:1.35rem}   /* !important: over styles.css [hidden]{display:none!important}, which hid the slot */
 @media (max-width:640px){.cbt-wrap .rp-promo[hidden]{min-height:2.7rem}}
+/* "Save as my elevator" on each elevator card (components/my-elevator.js, Dec 14, 2026): the button is in the page, so
+   nothing moves when the script arrives; the record lines appear under it only once the reader has saved it */
+.mye-t{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--border)}
+.mye-sv{font:inherit;font-size:.88rem;font-weight:700;min-height:44px;padding:0 .85rem;border:1px solid var(--gold);border-radius:var(--r-md);background:transparent;color:var(--gold);cursor:pointer}
+.mye-sv[aria-pressed="true"]{background:var(--surface)}
+.mye-sv:hover,.mye-sv:focus-visible{background:var(--surface)}
+.mye-l{margin:8px 0 0;font-size:.92rem;line-height:1.45;max-width:70ch}
+.mye-l b{color:var(--text)}
+.mye-m{margin:6px 0 0;font-size:.85rem;color:var(--text-dim)}
+.mye-h{font:inherit;font-size:.88rem;min-height:36px;margin-left:4px}
+.mye-st{display:block;min-height:1.2em;font-size:.85rem;color:var(--text-dim)}
