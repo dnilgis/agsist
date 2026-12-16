@@ -1,0 +1,35 @@
+{
+ "kind": "eia-ethanol",
+ "note": "Pre-written report stories, written as each EIA report comes out: the newest story per report, the release ids published (never twice) and the weekly history the season and marketing-year lines are counted on.",
+ "published": {
+  "eia-ethanol": [
+   "eia-ethanol:2026-12-11"
+  ]
+ },
+ "stories": {
+  "eia-ethanol": {
+   "day": "2026-12-16",
+   "headline": "Ethanol output a record 1.21 million barrels a day",
+   "kind": "eia-ethanol",
+   "lines": [
+    "The most in any week since EIA's weekly count began in June 2010.",
+    "Up 7% from a year ago (1.13 million barrels a day).",
+    "Midwest plants made 1.14 million barrels a day."
+   ],
+   "made_at": "2026-12-16T19:30:56Z",
+   "outcome": {
+    "change_kbd": 35,
+    "record": true,
+    "since": null,
+    "vs_last_week": "up",
+    "vs_year_ago": "up",
+    "week": "2026-12-11"
+   },
+   "release_id": "eia-ethanol:2026-12-11",
+   "source": "U.S. Energy Information Administration, weekly ethanol production, week ending Dec 11",
+   "url": "/markets",
+   "v": 1
+  }
+ },
+ "v": 1
+}

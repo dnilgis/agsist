@@ -125,7 +125,7 @@
     var m = document.querySelector('meta[name="agsist-base"]');
     return m ? m.getAttribute('content').replace(/\/$/, '') : '';
   })();
-  var CV = '127';
+  var CV = '128';
   function cv(path) { return path + (path.indexOf('?') < 0 ? '?v=' : '&v=') + CV; }
   function loadComponent(id, path, onDone) {
     var el = document.getElementById(id);
@@ -440,30 +440,44 @@
   var ST_CODE = { alabama: 'AL', alaska: 'AK', arizona: 'AZ', arkansas: 'AR', california: 'CA', colorado: 'CO', connecticut: 'CT', delaware: 'DE', 'district of columbia': 'DC', florida: 'FL', georgia: 'GA', hawaii: 'HI', idaho: 'ID', illinois: 'IL', indiana: 'IN', iowa: 'IA', kansas: 'KS', kentucky: 'KY', louisiana: 'LA', maine: 'ME', maryland: 'MD', massachusetts: 'MA', michigan: 'MI', minnesota: 'MN', mississippi: 'MS', missouri: 'MO', montana: 'MT', nebraska: 'NE', nevada: 'NV', 'new hampshire': 'NH', 'new jersey': 'NJ', 'new mexico': 'NM', 'new york': 'NY', 'north carolina': 'NC', 'north dakota': 'ND', ohio: 'OH', oklahoma: 'OK', oregon: 'OR', pennsylvania: 'PA', 'rhode island': 'RI', 'south carolina': 'SC', 'south dakota': 'SD', tennessee: 'TN', texas: 'TX', utah: 'UT', vermont: 'VT', virginia: 'VA', washington: 'WA', 'west virginia': 'WV', wisconsin: 'WI', wyoming: 'WY' };
   var RENT_ST = {};
   for (var stName in ST_CODE) if (!/^(alaska|hawaii|rhode island|district of columbia)$/.test(stName)) RENT_ST[ST_CODE[stName]] = stName.replace(/ /g, '-');
+  /* the saved place, a small copy of components/saved-place.js: a ZIP names its town, a picked county the county */
   function readPlace() {
     var o = null;
     try { o = JSON.parse(lsGet('agsist-wx-loc') || 'null'); } catch (e) { o = null; }
+    var st = o && /^[A-Z]{2}$/.test(String(o.state || '')) ? o.state : '';
     if (o && /^\d{5}$/.test(String(o.zip || ''))) {
       var town = String(o.label || '').split(',')[0].trim();
       if (/\d/.test(town) || town.length > 28) town = '';
-      return { zip: String(o.zip), state: /^[A-Z]{2}$/.test(String(o.state || '')) ? o.state : '', town: town };
+      return { zip: String(o.zip), state: st, town: town, name: '' };
     }
     var z = String(lsGet('agsist_user_zip') || lsGet('agsist_zip') || '');
-    return /^\d{5}$/.test(z) ? { zip: z, state: '', town: '' } : null;
+    if (/^\d{5}$/.test(z)) return { zip: z, state: '', town: '', name: '' };
+    if (o && o.picked && st && o.county) {
+      var c = String(o.cname || '') || String(o.county).replace(/\s+(County|Parish)$/i, '') + (st === 'LA' ? ' Parish' : st === 'AK' ? '' : ' County');
+      return { zip: '', state: st, town: '', name: c.slice(0, 40) };
+    }
+    return null;
   }
+  function placeName(p) { return !p ? '' : p.town ? p.town + (p.state ? ', ' + p.state : '') : p.name ? p.name + ', ' + p.state : p.zip; }
   function paintPlace() {
-    var p = readPlace(), where = p ? (p.town || p.zip) : '';
+    var p = readPlace(), where = p ? (p.town || p.zip || p.name) : '', nm = placeName(p);
     var t = byId('zip-chip-t'), chip = byId('zip-chip');
-    if (t) t.textContent = p ? 'Bids near ' + where : 'Set your ZIP';
-    if (chip) chip.setAttribute('aria-label', p ? 'Bids near ' + (p.town ? p.town + ', ZIP ' + p.zip : 'ZIP ' + p.zip) + '. Change your ZIP' : 'Set your ZIP');
+    if (t) t.textContent = p ? nm : 'Set your ZIP';
+    if (chip) chip.setAttribute('aria-label', p ? 'Your place: ' + nm + (p.town ? ', ZIP ' + p.zip : '') + '. Change your place' : 'Set your ZIP');
     var bids = byId('dp-bids'), rent = byId('dp-rent'), dz = byId('dp-zip'), here = byId('dp-here');
-    if (here) here.setAttribute('href', p ? '/fast-facts?zip=' + p.zip : '/fast-facts#place');
-    if (bids) bids.setAttribute('href', p ? '/cash-bids?zip=' + p.zip : '/cash-bids');
+    if (here) here.setAttribute('href', p && p.zip ? '/fast-facts?zip=' + p.zip : '/fast-facts#place');
+    if (bids) bids.setAttribute('href', p && p.zip ? '/cash-bids?zip=' + p.zip : '/cash-bids');
     if (rent) rent.setAttribute('href', p && RENT_ST[p.state] ? '/rent/' + RENT_ST[p.state] + '#your-ground' : '/rent/');
-    if (dz) dz.textContent = p ? where + (p.town ? ' ' + p.zip : '') : 'no ZIP set';
+    if (dz) dz.textContent = p ? (p.zip ? where + (p.town ? ' ' + p.zip : '') : nm) : 'no ZIP set';
     var go = byId('zip-go'), links = byId('zip-links');
-    if (go) { go.setAttribute('href', p ? '/fast-facts?zip=' + p.zip : '/fast-facts'); go.textContent = p ? 'Everything near ' + where + ' →' : ''; }
-    if (links) links.hidden = !p;
+    if (go) { go.setAttribute('href', p && p.zip ? '/fast-facts?zip=' + p.zip : '/fast-facts'); go.textContent = p && p.zip ? 'Everything near ' + where + ' →' : ''; }
+    if (links) links.hidden = !(p && p.zip);
+  }
+  /* one event when the place changes, so the page the reader is on answers at once (home weather, ARC/PLC, rain) */
+  function tellPlace() {
+    var p = null;
+    try { p = window.AgSavedPlace && window.AgSavedPlace.read ? window.AgSavedPlace.read() : readPlace(); } catch (e) { p = readPlace(); }
+    try { window.dispatchEvent(new CustomEvent('agsist-place', { detail: p })); } catch (e) {}
   }
   function saveZip(z, done) {
     var prior = null;
@@ -480,6 +494,7 @@
         lsSet('agsist-wx-loc', JSON.stringify(rec));
         lsSet('agsist_zip', z); lsSet('agsist_user_zip', z);
         done(true);
+        tellPlace();
       })
       .catch(function () { done(false, 'net'); });
   }
@@ -490,7 +505,7 @@
     function open() {
       document.querySelectorAll('.nav-dd.open').forEach(function (d) { d.classList.remove('open'); var t = d.querySelector('.nav-btn'); if (t) t.setAttribute('aria-expanded', 'false'); });
       var p = readPlace();
-      inp.value = p ? p.zip : '';
+      inp.value = p && p.zip ? p.zip : '';
       if (m) m.textContent = '';
       pop.hidden = false; chip.setAttribute('aria-expanded', 'true');
       setTimeout(function () { inp.focus(); if (inp.select) inp.select(); }, 0);
@@ -522,8 +537,12 @@
     });
     if (clr) clr.addEventListener('click', function () {
       lsDel('agsist-wx-loc'); lsDel('agsist_zip'); lsDel('agsist_user_zip');
-      paintPlace(); inp.value = ''; if (m) m.textContent = 'Your ZIP is cleared from this browser.'; inp.focus();
+      paintPlace(); inp.value = ''; if (m) m.textContent = 'Your place is cleared from this browser.'; inp.focus();
+      tellPlace();
     });
+    /* "Change place" on a page that uses the place opens this box */
+    window.agsistOpenPlace = function () { try { chip.scrollIntoView({ block: 'nearest' }); } catch (e) {} setTimeout(open, 0); };
+    window.addEventListener('agsist-place', paintPlace);
     window.addEventListener('storage', paintPlace);
     window.addEventListener('focus', paintPlace);
   }
