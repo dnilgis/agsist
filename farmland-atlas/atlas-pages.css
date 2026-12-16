@@ -102,13 +102,13 @@
 .ap .card h2{font-family:var(--font-display);font-size:1.1rem;font-weight:800;letter-spacing:0;text-transform:none;color:var(--text);margin:.1rem 0 .4rem;padding:0;border:0;display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
 .ap .card h2 small{font-family:var(--font-body);font-size:.7rem;font-weight:600;color:var(--text-muted);text-transform:none;letter-spacing:0}
 .ap .card h3,.ap .card section.as h2{font-family:var(--font-body);font-size:.72rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text-muted);margin:1.1rem 0 .4rem;padding-bottom:.25rem;border-bottom:1px solid var(--border);display:block}
-.ap .lv .r{font-family:inherit;font-weight:400}
+.ap .lv .r,.ap .lfp .r{font-family:inherit;font-weight:400}.ap .fact.lfp[hidden]{display:none}
 .ap .lv .r:empty::before{content:"Reading the newest figure...";color:var(--text-muted);font-size:.8rem}
-.ap .lv .lvv{font-family:var(--font-mono);font-weight:700;font-size:.95rem;color:var(--text)}
+.ap .lfp .lvv,.ap .lv .lvv{font-family:var(--font-mono);font-weight:700;font-size:.95rem;color:var(--text)}
 .ap .lv .lvv.na{font-family:inherit;font-weight:600;color:var(--text-dim)}
-.ap .lv .lc{color:var(--text-dim);font-size:.82rem;line-height:1.5}
-.ap .lv .ls{display:block;color:var(--text-muted);font-size:.74rem;margin-top:.1rem}
-.ap .lv .ls a,.ap .note a,.ap .gaps a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.ap .lfp .lc,.ap .lv .lc{color:var(--text-dim);font-size:.82rem;line-height:1.5}
+.ap .lfp .ls,.ap .lv .ls{display:block;color:var(--text-muted);font-size:.74rem;margin-top:.1rem}
+.ap .lfp .ls a,.ap .lv .ls a,.ap .note a,.ap .gaps a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .ap .gaps{border:1px dashed var(--border-2,var(--border));border-radius:var(--r-lg);padding:.4rem 1rem .6rem;margin:1rem 0}
 .ap .gaps h2{margin-top:.6rem;border:0}
 .ap .gaps ul{margin:0;padding-left:1.1rem;font-size:.86rem;line-height:1.55;color:var(--text-dim)}.ap .gaps li{margin:.25rem 0}
@@ -127,6 +127,7 @@
 .ap .lf-ul .ls-nm{font:inherit;font-size:.76rem;color:var(--gold);background:none;border:0;text-decoration:underline;text-underline-offset:2px;padding:.8rem .5rem;margin:-.8rem 0;cursor:pointer;white-space:nowrap}
 .ap .lf-r{display:grid;grid-template-columns:5em minmax(0,1fr);gap:0 .5rem;padding:.3rem 0;border-top:1px dotted var(--border);font-size:.84rem;line-height:1.4}
 .ap .lf-r .l{color:var(--text-dim)}.ap .lf-r .r b{font-family:var(--font-mono)}.ap .lf-r .lc{color:var(--text-dim)}
+.ap .acre h3{font-size:.95rem;margin:.8rem 0 .2rem}.ap .acre .r small,.ap .acre .lc{display:block}.ap .acre .lc{font-size:.76rem}
 .ap .lf .lv{min-height:5.6em}.ap .lf .lv[data-k="lf-rain"]{min-height:7em}@media(min-width:600px){.ap .lf .lv[data-k="lf-rain"]{min-height:5.6em}}.ap .lf .lv .ls{display:inline;margin:0 0 0 .35em}
 .ap .lf-btns{margin:.45rem 0 .3rem}
 .ap .lf-dis{margin:0;font-size:.82rem;font-weight:600;color:var(--text)}.ap .lf-fine{margin:.1rem 0 0;font-size:.74rem;color:var(--text-muted)}
