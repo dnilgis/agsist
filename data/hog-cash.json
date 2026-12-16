@@ -1,53 +1,46 @@
 {
  "hogs": {
-  "report_date": "2026-11-20",
+  "report_date": "2026-12-15",
   "slaughter_dates": [
-   "2026-11-19"
+   "2026-12-14"
   ],
-  "negotiated": {
-   "head": 4760,
-   "base": 39.02,
-   "net": 38.79,
-   "carcass_wt": 217.28
-  },
   "total": {
-   "head": 240023,
-   "base": 59.23,
-   "net": 60.44,
-   "carcass_wt": 220.05
+   "head": 238242,
+   "base": 60.13,
+   "net": 61.06,
+   "carcass_wt": 217.83
   },
   "source": "USDA AMS, National Daily Direct Hog Prior Day Report - Slaughtered Swine (LM_HG201)"
  },
  "status": {
   "hogs": {
-   "ok": false,
-   "note": "base 33.59 is over 30% from nearby lean hog futures 60.38",
-   "checked": "2026-12-15T15:25:08Z",
-   "held": "2026-11-20"
+   "ok": true,
+   "note": "",
+   "checked": "2026-12-16T00:15:08Z"
   },
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-15T15:25:08Z"
+   "checked": "2026-12-16T00:15:08Z"
   }
  },
  "cutout": {
-  "date": "2026-12-14",
-  "carcass": 70.29,
-  "loads": 247.43,
-  "change": -0.82,
+  "date": "2026-12-15",
+  "carcass": 68.36,
+  "loads": 263.83,
+  "change": -1.93,
   "primals": {
-   "loin": 64.81,
-   "butt": 96.67,
-   "picnic": 52.96,
-   "rib": 131.22,
-   "ham": 58.61,
-   "belly": 88.3
+   "loin": 60.35,
+   "butt": 94.72,
+   "picnic": 54.09,
+   "rib": 132.4,
+   "ham": 53.85,
+   "belly": 90.65
   },
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
- "daily_line": "National cash hogs on hold since the Nov 20 report (the price since then did not pass our checks); pork cutout $70.29/cwt on Dec 14. USDA AMS.",
- "updated": "2026-12-15T15:25:08Z",
+ "daily_line": "National cash hogs, all purchase types, $60.13/cwt carcass base (killed Dec 14); pork cutout $68.36/cwt on Dec 15. USDA AMS.",
+ "updated": "2026-12-16T00:15:08Z",
  "history": {
   "hogs": [
    {
@@ -678,6 +671,10 @@
    {
     "d": "2026-12-14",
     "carcass": 70.29
+   },
+   {
+    "d": "2026-12-15",
+    "carcass": 68.36
    }
   ],
   "hogs_ly": [
