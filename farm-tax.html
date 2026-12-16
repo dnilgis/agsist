@@ -55,6 +55,9 @@
     .ft-in input,.ft-in select{width:8.5rem;min-height:44px;padding:0 .5rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:1rem;box-sizing:border-box}
     .ft-in select{width:auto;max-width:15rem;font-family:inherit;font-size:.92rem}
     .ft-in .ft-src{flex-basis:100%}
+    .ft-in label.ft-age{flex-direction:row;align-items:center;gap:.5rem;min-height:44px;max-width:none;font-size:.88rem;color:var(--text)}
+    .ft-in .ft-age input{width:1.2rem;height:1.2rem;min-height:0;padding:0}
+    .ft-in .ft-age input:disabled+span{color:var(--text-dim)}
     .ft-keep{display:flex;align-items:center;gap:.5rem;min-height:44px;font-size:.88rem;color:var(--text-dim)}
     .ft-keep input{width:1.2rem;height:1.2rem}
     .ft-src{font-size:.84rem!important;color:var(--text-muted)!important;margin:.25rem 0 .8rem!important}
@@ -158,6 +161,10 @@
           <label>W-2 wages, $<input id="ft-wages" type="number" inputmode="numeric" step="1000" min="0" value="0"></label>
           <label>Other income, $<input id="ft-other" type="number" inputmode="numeric" step="1000" value="10000"></label>
         </div>
+        <div class="ft-in">
+          <label class="ft-age"><input id="ft-old1" type="checkbox"> <span>You are 65 or over (born before Jan 2, 1962)</span></label>
+          <label class="ft-age"><input id="ft-old2" type="checkbox"> <span>Your spouse is 65 or over (joint return)</span></label>
+        </div>
         <fieldset class="ft-in">
           <legend>Grain still to sell</legend>
           <label>Crop<select id="ft-crop"><option value="corn">Corn</option><option value="soybeans">Soybeans</option><option value="wheat">Wheat</option></select></label>
@@ -216,6 +223,7 @@
       <p><b>Placed in service, not just bought.</b><span data-until="2026-12-31" data-after=" For 2026, a machine had to be on the farm and ready to work by Dec 31, and a grain bin built and usable."> A deduction for 2026 needs the machine on the farm and ready to work by Dec 31. A grain bin has to be built and usable by Dec 31.</span> Paying for it by then is not enough.</p>
       <p><b>Section 179</b> lets you deduct the cost the year you place the property in service, up to $2,560,000 for 2026. The limit shrinks dollar for dollar once property placed in service passes $4,090,000. It cannot make a loss: it is capped at your taxable income from active businesses, wages included. The rest carries to next year.</p>
       <p><b>Bonus depreciation</b> is 100% for property acquired and placed in service after Jan 19, 2025. It covers new or used property with a recovery period of 20 years or less. It has no income cap, so it can create a loss. A 2026 business loss over $512,000 on a joint return, $256,000 on others, is limited as an excess business loss.</p>
+      <p id="ft-ads"><b>Some farms get no bonus.</b> They must use the alternative depreciation system, ADS. A farm that elected out of the business interest limit uses it on property of 10 years or more, such as buildings and tile. A farm that elected out of the uniform capitalization rules uses it on everything it places in service. Property on ADS gets no bonus. It still depreciates, over a longer life: 25 years for a farm building, 20 for tile.</p>
       <p><b>Regular depreciation</b> spreads the cost over the recovery period. New farm machinery placed in service after 2017 is 5-year property; used machinery and grain bins are 7-year. Both may use the 200% declining balance method. Drainage tile is 15-year and farm buildings 20-year, both on 150% declining balance.</p>
       <p><b>No free lunch.</b> Writing it all off now leaves nothing to deduct later, and later years carry higher taxable income. A deduction also lowers self-employment tax now. Sell the machine later and the gain, up to what you deducted, is ordinary income.</p>
       <p><b>The December trap.</b> When more than 40% of the year's depreciable property went into service in October through December, regular depreciation uses the mid-quarter rule. A 5-year machine then gets 5% the first year, not 20%. Section 179 amounts do not count toward the 40%.</p>
@@ -285,7 +293,7 @@
         <p>Regular depreciation leaves $140,928.00 to deduct after 2030. Under the mid-quarter rule the first year is $1,876.</p>
         <p><b>Which kind of building.</b> A general-purpose farm building is 20-year property. A single-purpose agricultural structure is 10-year property. It is built and used only to house, raise and feed one kind of livestock, with the equipment for it, such as a hog confinement. A greenhouse built for growing plants counts too. A machine shed stores machinery, so it is a general farm building.</p>
         <p><b>Section 179.</b> Buildings are not 179 property. Single-purpose livestock and horticultural structures are the farm exception.</p>
-        <p><b>Bonus.</b> A 20-year building is inside the 20-year line, so bonus applies. A new rule for production buildings, qualified production property, is in Notice 2026-16. Whether a farm building fits it is a question for your preparer.</p>
+        <p><b>Bonus.</b> A 20-year building is inside the 20-year line, so bonus applies. A farm that must use ADS gets no bonus on the shed and spreads it over 25 years. A new rule for production buildings, qualified production property, is in Notice 2026-16. Whether a farm building fits it is a question for your preparer.</p>
         <p><b>Selling it.</b> Gain up to any bonus taken is ordinary income. Depreciation that is not recaptured that way is unrecaptured section 1250 gain, a long-term gain taxed at up to 25%.</p>
       </details>
 
@@ -296,11 +304,11 @@
       <h2 id="deadlines">Deadlines</h2>
       <ul class="ft-dl">
         <li data-until="2026-12-31"><b>Dec 31, 2026.</b> Machines and bins in service, grain paid for, inputs paid for.</li>
-        <li data-until="2026-12-31"><b>Dec 31, 2026.</b> Last day to set up a qualified retirement plan such as a 401(k) for 2026, with exceptions in Pub. 560.</li>
+        <li data-until="2026-12-31"><b>Dec 31, 2026.</b> Last day to set up a 401(k) that takes 2026 pay deferrals. A sole owner with no employees may adopt a solo 401(k) later and defer until the return due date, without extensions.</li>
         <li data-until="2027-01-15"><b>Jan 15, 2027.</b> Farmers can pay all 2026 estimated tax by this date, if at least two-thirds of gross income for 2025 or 2026 is from farming.</li>
         <li data-until="2027-02-01"><b>Feb 1, 2027.</b> Forms 1099-NEC for 2026 are due (Jan 31 falls on a Sunday).</li>
         <li data-until="2027-03-01"><b>Mar 1, 2027.</b> File your 2026 return and pay all the tax by this date, and no estimated payments are needed.</li>
-        <li><b>With your 2026 return.</b> A SEP set up and funded by the due date, extensions included. Form 4136 for the fuel tax credit.</li>
+        <li><b>With your 2026 return.</b> A SEP set up and funded by the due date, extensions included. A new profit-sharing or cash balance plan adopted by then can count for 2026 too (Code section 401(b)(2)). Form 4136 for the fuel tax credit.</li>
       </ul>
 
       <!-- checklist -->
@@ -365,7 +373,7 @@
           <p class="ck-s"><span class="ck-on">On this page: <a href="#lk-gift">Gifting grain</a>. </span>Source: Pub. 225 (2026), chapters 3 and 4; University of Illinois farmdoc, 2014.</p>
         </div>
         <div class="ck-i" id="ck-retire" data-for="all">
-          <p class="ck-t"><b>Retirement contributions.</b> For 2026, 401(k) deferrals go up to $24,500, and a defined contribution plan up to $72,000 in total. A SEP can be set up and funded by the return due date, extensions included. <span data-until="2026-12-31" data-after="A qualified plan such as a 401(k) had to be set up within 2026 to take 2026 deferrals, with exceptions in Pub. 560.">A qualified plan such as a 401(k) is set up by Dec 31, with exceptions in Pub. 560.</span></p>
+          <p class="ck-t"><b>Retirement contributions.</b> For 2026, 401(k) deferrals go up to $24,500, and a defined contribution plan up to $72,000 in total. A SEP can be set up and funded by the return due date, extensions included. <span data-until="2026-12-31" data-after="A 401(k) had to be set up within 2026 to take 2026 pay deferrals, unless you are a sole owner and its only participant.">A 401(k) has to be set up by Dec 31 to take 2026 pay deferrals, unless you are a sole owner and its only participant.</span> A new profit-sharing or cash balance plan can be adopted up to the return due date, extensions included, and count for 2026.</p>
           <p class="ck-q"><b>Ask your accountant:</b> Which plan fits my 2026 farm profit, and what is my limit?</p>
           <fieldset class="ck-a"><legend>Applies?</legend><label><input type="radio" name="ck-retire" value="yes"> Yes</label><label><input type="radio" name="ck-retire" value="no"> No</label><label><input type="radio" name="ck-retire" value="ask"> Ask</label></fieldset>
           <label class="ck-n">Notes<textarea rows="2" data-ck="ck-retire"></textarea></label>
@@ -666,7 +674,7 @@
       <details class="box mv" id="mv-costseg" data-verdict="conditions"><summary><span>Cost segregation studies</span> <span class="mv-v mv-conditions">Real with conditions</span></summary>
         <p class="mv-what"><b>What it is.</b> An engineering study splits a building&#x27;s cost into parts with shorter lives, such as equipment wiring or paving. Shorter lives mean bigger deductions sooner.</p>
         <p class="mv-works"><b>Works on a farm?</b> <b>Real with conditions.</b> A farm seldom needs one. A farm building is 20-year property, and 100% bonus depreciation already covers property with a life of 20 years or less. A study can pay on a rental house (27.5 years) or a nonfarm building (39 years), which bonus does not cover whole.</p>
-        <p class="mv-ex"><b>Example, 2026.</b> Put a $100,000 machine shed in service in 2026. With bonus, the whole cost is deducted in 2026, and the example farm&#x27;s tax drops by $23,778.01. The 20-year table alone would give $3,750 the first year. No study needed.</p>
+        <p class="mv-ex"><b>Example, 2026.</b> Put a $100,000 machine shed in service in 2026. With bonus, the whole cost is deducted in 2026, and the example farm&#x27;s tax drops by $23,778.01. The 20-year table alone would give $3,750 the first year. A study would not move more of the shed into 2026, since bonus already takes it all. A farm that must use ADS gets no bonus here and spreads the shed over 25 years.</p>
         <p class="mv-ask"><b>Ask your accountant:</b> Do any of my buildings have a life over 20 years, where a study could pay?</p>
         <p class="ft-src">Source: IRS Publication 225 (2026), chapter 7, Table 7-1 and the special depreciation allowance; Publication 946 (2025), chapter 4 and Table A-1. Read Dec 13, 2026.</p>
       </details>
@@ -792,8 +800,8 @@
 
       <details class="src-fold"><summary><h2>Sources</h2></summary>
       <ul class="srcs">
-        <li>IRS Revenue Procedure 2025-32 (2026 inflation adjustments, as amended by the One, Big, Beautiful Bill Act). 2026 tax brackets, standard deduction, Section 179 limit and phase-out, QBI thresholds, excess business loss limit, dependent standard deduction. Read Dec 13, 2026.</li>
-        <li>IRS Publication 225, Farmer&#x27;s Tax Guide, 2026 edition (for 2026 returns). Farm income timing, contracts, CCC loans, prepaid supplies and the 2026 wage base. Recovery periods, bonus depreciation and Section 179 property. The lesser-known rules. Read Dec 13, 2026.</li>
+        <li>IRS Revenue Procedure 2025-32 (2026 inflation adjustments, as amended by the One, Big, Beautiful Bill Act). 2026 tax brackets, standard deduction, Section 179 limit and phase-out, QBI thresholds, excess business loss limit, dependent standard deduction. The extra $1,650 ($2,050 unmarried) for a filer 65 or over. Read Dec 13 and 14, 2026.</li>
+        <li>IRS Publication 225, Farmer&#x27;s Tax Guide, 2026 edition (for 2026 returns). Farm income timing, contracts, CCC loans, prepaid supplies and the 2026 wage base. Recovery periods, bonus depreciation and Section 179 property. When a farm must use ADS, and the ADS lives. The lesser-known rules. Read Dec 13, 2026.</li>
         <li>IRS Publication 946, How To Depreciate Property, 2025 edition (the latest posted). MACRS tables A-1 and A-5, the mid-quarter rule, Table B-1 land improvements, bonus recapture. Read Dec 13, 2026.</li>
         <li>IRS Publication 544, Sales and Other Dispositions of Assets, 2025 edition (the latest posted). Deferred exchange time limits, unrecaptured section 1250 gain. Read Dec 13, 2026.</li>
         <li>IRS Schedule SE (Form 1040), 2026. Self-employment tax: 92.35%, 12.4%, 2.9%, the $184,500 wage base. Read Dec 13, 2026.</li>
@@ -808,6 +816,9 @@
         <li>farmdoc daily (University of Illinois): Donating Crops Can Mean Substantial 2014 Tax Savings for Farmers, Marc Lovell, Aug 22, 2014. Gifts of raised grain, as taught by ag tax educators. Read Dec 13, 2026.</li>
         <li>IRS Instructions for Forms 1099-MISC and 1099-NEC, Rev. December 2026. The $2,000 threshold for 2026 payments. The Jan 31 due date, moved to the next business day. Read Dec 13, 2026.</li>
         <li>IRS Publication 560, Retirement Plans for Small Business, 2025 edition (the latest posted, with 2026 limits). SEP and qualified plan deadlines, the $24,500 and $72,000 limits for 2026, and the $11,250 catch-up at ages 60 to 63. Read Dec 13, 2026.</li>
+        <li>Internal Revenue Code section 401(b)(2), Adoption of plan, as amended by the SECURE Act and SECURE 2.0. A plan adopted by the return due date counts for the year before; a sole owner&#x27;s first-year 401(k) deferrals. Read Dec 14, 2026.</li>
+        <li>IRS Schedule 1-A (Form 1040), Additional Deductions, 2026, Part V. The $6,000 deduction for each filer 65 or over and its 6% phase-out. Read Dec 14, 2026.</li>
+        <li>IRS Form 1040, 2026. The born before Jan 2, 1962 boxes and the order of the deductions. Read Dec 14, 2026.</li>
         <li>IRS Instructions for Form 8995, 2025 (the latest posted). Patrons of cooperatives and Form 1099-PATR. Read Dec 13, 2026.</li>
         <li>IRS Publication 15, Employer&#x27;s Tax Guide, 2026. Social Security and Medicare rates, commodity wages paid to farmworkers, family employees. Read Dec 13, 2026.</li>
         <li>IRS Publication 15-B, Employer&#x27;s Tax Guide to Fringe Benefits, 2026. Accident and health plans for employees. Read Dec 13, 2026.</li>
@@ -857,10 +868,10 @@
 <!-- /static-nav:footer -->
 </div>
     <script src="/components/loader.js?v=39" defer></script>
-  <script src="/components/farm-tax.js?v=2" defer></script>
+  <script src="/components/farm-tax.js?v=3" defer></script>
   <script src="/components/saved-place.js?v=1" defer></script>
   <script src="/components/grain-shrink.js?v=4" defer></script>
-  <script src="/components/farm-tax-ui.js?v=1" defer></script>
+  <script src="/components/farm-tax-ui.js?v=2" defer></script>
   <script src="/components/support.js?v=2" defer></script>
 </body>
 </html>

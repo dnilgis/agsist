@@ -389,9 +389,37 @@
   function centralDay() { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
   function arc() { getJSON('/data/arc-plc.json').then(function (f) { fill('arc', P.factArcPlc(f, centralDay(), D.arc || '/arc-plc')); }); }
 
+  /* LFP (Dec 14, 2026): whether FSA lists this county for the Livestock Forage Disaster Program, from FSA's own list
+     (data/farm-programs/lfp.json). No list, or a list for another year than its deadline: the row stays hidden. The
+     Drought Monitor is never shown here as eligibility. Exposed as window.AgLfpFact for the tests. */
+  function lfpFact(f, code, today) {
+    if (!f || !f.counties || !f.year || !f.as_of) return null;
+    if (f.deadline && today && today > f.deadline) return null;
+    var c = f.counties[code], y = f.year, src = ['USDA FSA LFP list', '/farm-programs' + (st ? '?st=' + encodeURIComponent(st) : '') + '#dated'];
+    var due = f.deadline ? ' Apply at the county FSA office by ' + mdy(f.deadline) + '.' : '';
+    var label = 'Livestock forage aid (LFP), ' + y;
+    if (!c) return { label: label, value: 'Not on FSA\u2019s list', ctx: 'FSA\u2019s ' + y + ' eligible county list does not name this county as of the date shown.', date: f.as_of, src: src };
+    var n = +c[0], types = (c[1] || []).map(function (t) { return String(t[0]).toLowerCase() + ' ' + t[1]; });
+    return { label: label, value: 'On FSA\u2019s list', date: f.as_of, src: src,
+      ctx: 'Up to ' + n + ' monthly payment' + (n === 1 ? '' : 's') + ' for grazing lost to drought' + (types.length > 1 ? ' (' + types.join(', ') + ')' : '') + '.' + due };
+  }
+  window.AgLfpFact = lfpFact;
+  function lfp() {
+    var el = document.getElementById('ch-lfp');
+    if (!el) return;
+    getJSON('/data/farm-programs/lfp.json').then(function (f) {
+      var r = lfpFact(f, fips, centralDay());
+      if (!r) return;
+      el.querySelector('.l').textContent = r.label;
+      el.querySelector('.r').innerHTML = html(r);
+      el.hidden = false;
+    });
+  }
+
   /* Nov 20, 2026: the one rule for a best bid (components/bid-filter.js) loads before place.js,
      so the county page's Best corn is never white corn, Plenish or a Harvest 2027 contract. */
   function start() {
+    lfp();
     loadScript('/components/bid-filter.js?v=3', function () { return !!(window.AG && window.AG.bidFilter && window.AG.bidFilter.windowKey); }).then(function () {
       return loadScript('/components/place.js?v=23', function () { return !!window.AgPlace; });
     }).then(function (ok) {
