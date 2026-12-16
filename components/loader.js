@@ -440,8 +440,7 @@
   var ST_CODE = { alabama: 'AL', alaska: 'AK', arizona: 'AZ', arkansas: 'AR', california: 'CA', colorado: 'CO', connecticut: 'CT', delaware: 'DE', 'district of columbia': 'DC', florida: 'FL', georgia: 'GA', hawaii: 'HI', idaho: 'ID', illinois: 'IL', indiana: 'IN', iowa: 'IA', kansas: 'KS', kentucky: 'KY', louisiana: 'LA', maine: 'ME', maryland: 'MD', massachusetts: 'MA', michigan: 'MI', minnesota: 'MN', mississippi: 'MS', missouri: 'MO', montana: 'MT', nebraska: 'NE', nevada: 'NV', 'new hampshire': 'NH', 'new jersey': 'NJ', 'new mexico': 'NM', 'new york': 'NY', 'north carolina': 'NC', 'north dakota': 'ND', ohio: 'OH', oklahoma: 'OK', oregon: 'OR', pennsylvania: 'PA', 'rhode island': 'RI', 'south carolina': 'SC', 'south dakota': 'SD', tennessee: 'TN', texas: 'TX', utah: 'UT', vermont: 'VT', virginia: 'VA', washington: 'WA', 'west virginia': 'WV', wisconsin: 'WI', wyoming: 'WY' };
   var RENT_ST = {};
   for (var stName in ST_CODE) if (!/^(alaska|hawaii|rhode island|district of columbia)$/.test(stName)) RENT_ST[ST_CODE[stName]] = stName.replace(/ /g, '-');
-  /* the place saved on this browser (components/saved-place.js holds the rules; this is the header's small copy):
-     a ZIP place names its town, a county picked on ARC/PLC or rain names the county (Dec 16, 2026) */
+  /* the saved place, a small copy of components/saved-place.js: a ZIP names its town, a picked county the county */
   function readPlace() {
     var o = null;
     try { o = JSON.parse(lsGet('agsist-wx-loc') || 'null'); } catch (e) { o = null; }
