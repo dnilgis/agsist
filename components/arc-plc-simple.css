@@ -224,3 +224,53 @@
 @media (min-width:640px){.ap-ask-hub{min-height:151px}}
 @media (min-width:900px){.ap-ask-hub{min-height:123px}}
 .ap-ask:has(> [hidden]){min-height:0;margin:0}
+/* Dec 16, 2026: the AGSIST Daily ask and the reminder ask in one plain box (build_arc_plc.py daily_box, hub_daily). The two
+   asks lose their own cards inside it and a rule splits them; the box draws from the start (it holds the asks' room) and stays while an ask in it shows. The heights hold the
+   box with both asks drawn (the plain look pads every .sa-ask as a card from styles.css; body:not(#_):not(#_) outranks it here) for a reader not yet on the Daily (measured at 320, 390, 640, 900 and 1280 px; ap-ask-d7 with the 2027 line from Dec 19); an ask hidden by signup-ask.js gives the room back. */
+.ap-ask-d{min-height:427px}
+@media (max-width:340px){.ap-ask-d{min-height:537px}}
+@media (min-width:640px){.ap-ask-d{min-height:360px}}
+@media (min-width:900px){.ap-ask-d{min-height:277px}}
+.ap-ask-d:not(:has(> [data-sa-ready])),.ap-ask-d:has(.sa-ask:not([hidden])){padding:12px 14px;background:var(--surface2,var(--surface));border:1px solid var(--border-2,var(--border));border-left:3px solid var(--gold);border-radius:var(--r-md);box-sizing:border-box}
+body:not(#_):not(#_) .ap-ask-d .sa-ask--page{margin:0;padding:0;background:none;border:0;border-radius:0}
+body:not(#_):not(#_) .ap-ask-d > .sa-ask:not([hidden]) ~ .sa-ask:not([hidden]){margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.ap-ask-l{margin:0 0 10px;font-size:.9375rem;line-height:1.45;color:var(--text)}
+.ap-ask-d:has(> [hidden]){min-height:0}
+/* the box holds the room itself: an ask not yet drawn takes none of its own (styles.css reserves some for a lone ask) */
+.ap-ask-d > [data-signup-ask]:not([data-sa-ready]):not([data-variant]){min-height:0;margin:0}
+/* the Daily ask sits in the box, so the reminder's own "Also send AGSIST Daily" box goes (one Daily offer per box) */
+.ap-ask-d:has(> .sa-ask:not([data-sa-topic]):not([hidden])) .sa-d{display:none}
+/* a Daily reader (html.ap-sub, set by components/arc-plc-form.js before the box is parsed; inline on the hub): the box
+   holds the reminder alone, so nothing moves when signup-ask.js hides the Daily ask */
+html.ap-sub .ap-ask-d{min-height:144px}
+@media (max-width:340px){html.ap-sub .ap-ask-d{min-height:165px}}
+@media (min-width:640px){html.ap-sub .ap-ask-d{min-height:122px}}
+@media (min-width:900px){html.ap-sub .ap-ask-d{min-height:91px}}
+/* the 2027 line from Dec 19: html.ap-d19 (arc-plc-form.js, Central time) on a page built before the close, whose
+   script puts the line in; ap-ask-d7 on a page built from Dec 19 (the projected price ask under the Daily ask) */
+html.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:560px}
+@media (max-width:340px){html.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:716px}}
+@media (min-width:640px){html.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:446px}}
+@media (min-width:900px){html.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:341px}}
+html.ap-sub.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:276px}
+@media (max-width:340px){html.ap-sub.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:344px}}
+@media (min-width:640px){html.ap-sub.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:208px}}
+@media (min-width:900px){html.ap-sub.ap-d19 .ap-ask-d:not(.ap-ask-d7){min-height:154px}}
+.ap-ask-d7{min-height:560px}
+@media (max-width:340px){.ap-ask-d7{min-height:716px}}
+@media (min-width:640px){.ap-ask-d7{min-height:446px}}
+@media (min-width:900px){.ap-ask-d7{min-height:341px}}
+@media (min-width:1200px){.ap-ask-d7{min-height:323px}}
+html.ap-sub .ap-ask-d7{min-height:276px}
+@media (max-width:340px){html.ap-sub .ap-ask-d7{min-height:344px}}
+@media (min-width:640px){html.ap-sub .ap-ask-d7{min-height:208px}}
+@media (min-width:900px){html.ap-sub .ap-ask-d7{min-height:154px}}
+@media (min-width:1200px){html.ap-sub .ap-ask-d7{min-height:136px}}
+/* the room goes back when an ask the reader already made hides (a reminder asked for, or both asks hidden) */
+html:not(.ap-sub) body .ap-ask-d.ap-ask-d:has(> [hidden]){min-height:0}
+html body .ap-ask-d.ap-ask-d.ap-ask-d:has(> [data-sa-ready]):not(:has(> .sa-ask:not([hidden]))){min-height:0}
+html.ap-sub body .ap-ask-d.ap-ask-d:has(> .sa-ask[data-sa-topic][hidden]){min-height:0}
+html.ap-sub body .ap-ask-d.ap-ask-d:has(> .sa-ask[data-sa-topic]:not([hidden])){margin:.8rem 0 .2rem}
+/* Dec 16, 2026: the hub's "Pick your county above for its own answer" goes once a county is already picked in the finder
+   (filled from the saved place or the address) or the saved-place line names one: the reader has already done it. */
+.ap-wrap:has(#af-co option:checked:not([value=""])) .ap-lead-go,.ap-wrap:has(#af-msg a[data-ap-mine]) .ap-lead-go{display:none}
