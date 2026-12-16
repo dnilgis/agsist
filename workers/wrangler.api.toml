@@ -30,3 +30,8 @@ id = "9024f0b7ca5948bf9ed98d6135d73357"
 [vars]
 RP_DESIGN_EMAIL_LIVE = "1"
 RP_BUYER_EMAIL_LIVE = "1"
+
+# The watchdog in subs-worker.js (Dec 14, 2026): every 30 minutes, outside GitHub's scheduler.
+# Only this Worker has the schedule; the old agsist-subs Worker (wrangler.subs.toml) never runs it.
+[triggers]
+crons = ["*/30 * * * *"]
