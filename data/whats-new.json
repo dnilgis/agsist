@@ -16,11 +16,32 @@
    "link": "/cash-bids"
   },
   {
+   "id": "2026-12-15-best-bid-session",
+   "date": "2026-12-15",
+   "title": "Best bid today means today",
+   "line": "State cash-bid pages now pick the best bid only from the last trading session, and say so when there is none yet.",
+   "link": "/cash-bids/iowa/"
+  },
+  {
    "id": "2026-12-15-breakeven-no-price",
    "date": "2026-12-15",
    "title": "Break-even price bar stays put",
    "line": "When the price file has no close for the picked contract, the break-even bar now says so and keeps its crop-year picker instead of vanishing.",
    "link": "/breakeven"
+  },
+  {
+   "id": "2026-12-15-cattle-fresh",
+   "date": "2026-12-15",
+   "title": "Quiet sale barns stay listed",
+   "line": "Quiet sale barns stay listed, marked with their last sale date, below barns with a USDA sale in the last 30 days.",
+   "link": "/cattle-auction-prices"
+  },
+  {
+   "id": "2026-12-15-fert-al-pa",
+   "date": "2026-12-15",
+   "title": "USDA fertilizer prices for Alabama and Pennsylvania",
+   "line": "The fertilizer page now shows USDA's dealer price survey for Alabama (weekly) and Pennsylvania (every two weeks), dated, beside the co-op prices.",
+   "link": "/fertilizer"
   },
   {
    "id": "2026-12-15-fert-kept",
@@ -35,6 +56,13 @@
    "title": "Fertilizer bill priced from one state",
    "line": "The per-acre fertility bill now uses one state's prices and names it. The N to corn ratio and the nitrogen card print the same cents.",
    "link": "/fertilizer"
+  },
+  {
+   "id": "2026-12-15-futures-live",
+   "date": "2026-12-15",
+   "title": "Futures cards: the live contract",
+   "line": "Futures cards show the next live contract after one expires, say Soybeans, and print cattle half cents as ½. Crop progress is dated by when its numbers last changed.",
+   "link": "/markets"
   },
   {
    "id": "2026-12-14-acre-block",
@@ -63,6 +91,13 @@
    "title": "USDA calendar runs through 2027",
    "line": "The USDA calendar now lists Export Sales through 2027 and moves it to Friday after a Monday holiday, as USDA does.",
    "link": "/usda-calendar"
+  },
+  {
+   "id": "2026-12-14-cashbids-polish",
+   "date": "2026-12-14",
+   "title": "More basis on town pages names its futures month",
+   "line": "When a board posts basis without a futures month, town pages now name the usual month for that delivery, marked inferred, when the price agrees.",
+   "link": "/cash-bids/wisconsin/"
   },
   {
    "id": "2026-12-14-daily-print-norepeat",
@@ -98,6 +133,13 @@
    "title": "Farm bill page follows the stopgap",
    "line": "The farm bill page now updates itself once the official record shows the stopgap renewing the 2018 farm bill became law or was vetoed.",
    "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-14-land-lead",
+   "date": "2026-12-14",
+   "title": "Farm sales: each state's words, every state counted",
+   "line": "The home page farm sale now says what each state's records show. The monthly count now takes in states whose files come in late.",
+   "link": "/land-sales/"
   },
   {
    "id": "2026-12-14-lfp-drought-weeks",
