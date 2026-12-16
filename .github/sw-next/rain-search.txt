@@ -1,0 +1,1 @@
+Search: a county named like a filler word keeps it, and a state code after County names the state, so Price County, WI, Maine (ME) and Indiana (IN) county searches open the right county (search.js)
