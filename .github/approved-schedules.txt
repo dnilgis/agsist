@@ -119,6 +119,9 @@ mesh.yml	25 8 * * *
 morning-report.yml	40 11 * * *
 morning-report.yml	40 11,12 * * *
 morning-report.yml	40 12 * * *
+morning-report.yml	47 22 * * *
+morning-report.yml	47 22,23 * * *
+morning-report.yml	47 23 * * *
 nass-series.yml	45 12 16 * *
 ncei.yml	47 8 15 1 *
 news.yml	12 22,23,0,11 * * *
