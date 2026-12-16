@@ -7,6 +7,10 @@ on:
         description: "Probe only: save the raw AMS text to data/fert-ams-raw/ on the raw branch"
         type: boolean
         default: false
+      prepay_backfill:
+        description: "One time: also read past Decembers and Aprils of the Iowa report"
+        type: boolean
+        default: false
   schedule:
     - cron: '23 20 * * 5'
     - cron: '23 1 * * 6'
@@ -99,6 +103,11 @@ jobs:
         env:
           MARS_API_KEY: ${{ secrets.MARS_API_KEY }}
         run: python scripts/fetch_fert_reports.py || echo "::warning title=Fertilizer reports::state report files not refreshed (the step failed); the last good files stay"
+      - name: Past Decembers and Aprils (one time, by hand)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.prepay_backfill && !inputs.probe }}
+        env:
+          MARS_API_KEY: ${{ secrets.MARS_API_KEY }}
+        run: python scripts/fetch_fert_reports.py --prepay-backfill || echo "::warning title=Fertilizer backfill::past seasons not read (the step failed); the record on file stays"
 
       - name: Commit if changed (race-tolerant)
         run: |
