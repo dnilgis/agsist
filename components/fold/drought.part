@@ -43,7 +43,7 @@
   </div>
   <section class="dm-card dm-county" aria-labelledby="dm-county-h" style="margin:0 0 1.1rem">
     <h2 id="dm-county-h" style="font-size:1rem;margin:0 0 .35rem">Is your county in drought this week?</h2>
-    <p style="margin:0 0 .55rem;font-size:.85rem;color:var(--text-dim)">This week&rsquo;s share in each category and its change, rain the last 30 and 60 days, how long it has run and the record since 2000. NDMC county numbers and the county&rsquo;s rain gauge.</p>
+    <p style="margin:0 0 .55rem;font-size:.85rem;color:var(--text-dim)">This week&rsquo;s share in each category and its change, and rain the last 30 and 60 days. Then how long it has run and the record since 2000. NDMC county numbers and the county&rsquo;s rain gauge.</p>
     <label for="dm-county-q" style="display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem">County</label>
     <input id="dm-county-q" type="search" autocomplete="off" placeholder="Type a county, like Story" style="width:100%;max-width:420px;box-sizing:border-box;padding:.55rem .7rem;min-height:44px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);color:var(--text);font:inherit">
     <div id="dm-county-list" style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem"></div>
