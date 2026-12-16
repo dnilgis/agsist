@@ -1,7 +1,7 @@
 {
  "v": 1,
  "crop_year": 2027,
- "built_from": "2026-12-02T11:28:45Z",
+ "built_from": "2026-12-16T11:36:54Z",
  "years": {
   "first": 1951,
   "last": 2025,
@@ -606,8 +606,8 @@
  },
  "open_year": {
   "year": 2026,
-  "through": 6,
-  "through_label": "Jul-Aug"
+  "through": 7,
+  "through_label": "Aug-Sep"
  },
  "example": {
   "grid": 30454,
