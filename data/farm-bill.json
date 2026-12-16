@@ -13,7 +13,8 @@
   },
   {
    "cls": "warn",
-   "html": "Extension <b>lapsed Sep 30, 2026</b>"
+   "html": "Renewal <b>sent to the President</b> &middot; Dec 11, 2026",
+   "slot": "hr1520"
   }
  ],
  "tldr": [
@@ -31,7 +32,8 @@
   },
   {
    "k": "Lapsed",
-   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. H.R.&nbsp;1520, sent to the President Dec 11, would renew it; not signed as of Dec 14."
+   "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. Congress passed H.R.&nbsp;1520 Dec 11 to renew it. The official record, last updated Dec 12, shows no signature yet.",
+   "slot": "hr1520"
   },
   {
    "k": "Next step",
@@ -123,13 +125,13 @@
   },
   {
    "stage": "Senate floor",
-   "desc": "Needs 60 votes. On the Senate calendar since Sep 24; <b>no vote is scheduled</b> as of Dec 14",
+   "desc": "Needs 60 votes. S.&nbsp;5526 has been on the Senate calendar since Sep 24; <b>no vote is scheduled</b> on it as of Dec 14",
    "mk": "now",
    "label": "not set"
   },
   {
-   "stage": "Conference",
-   "desc": "<b>H.R.&nbsp;11270</b> passed the House 376&ndash;43 Dec 11; Senate cloture motion filed",
+   "stage": "Senate floor (compromise bill)",
+   "desc": "<b>H.R.&nbsp;11270</b> passed the House 376&ndash;43 Dec 11. A cloture motion is filed; a cloture vote on H.R.&nbsp;11270 follows under Senate rules",
    "mk": "now",
    "label": "pending"
   },
@@ -141,17 +143,25 @@
   },
   {
    "stage": "Deadline",
-   "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520, sent to the President Dec 11, would renew it",
-   "mk": "miss",
-   "label": "lapsed"
+   "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520 would renew it; sent to the President Dec 11, no signature in the record yet",
+   "mk": "now",
+   "label": "unsigned",
+   "slot": "hr1520"
   }
  ],
  "next90": [
   {
+   "date": "Dec 18, 2026",
+   "iso": "2026-12-18",
+   "what": "ARC/PLC and DMC signup close",
+   "means": "Last day to elect ARC or PLC for 2026 and sign up for 2027 Dairy Margin Coverage at FSA."
+  },
+  {
    "date": "Jan 1, 2027",
    "iso": "2027-01-01",
    "what": "Permanent law, dairy first",
-   "means": "Unless H.R. 1520 becomes law, the 1949 Act starts with milk: USDA must support it at parity, 252% of the market price (CRS, July 2025)."
+   "means": "Unless H.R. 1520 becomes law, the 1949 Act sets milk's parity support at 252% of market price (CRS, July 2025).",
+   "slot": "hr1520"
   },
   {
    "date": "Jan 3, 2027",
@@ -284,9 +294,10 @@
      "src": "afbf"
     },
     {
-     "t": "<b>Jan 1, 2027 is your date.</b> Milk is first to fall back to permanent law if nothing passes. CRS put the parity support price at 252% of the market price in July 2025. Both bills fix it; neither is law.",
+     "t": "<b>Jan 1, 2027 is your date.</b> Unless H.R. 1520 becomes law, milk is first to fall back to permanent law. CRS put the parity support price at 252% of the market price in July 2025. H.R. 1520 would keep milk off it through Dec 31, 2027.",
      "src": "crs75",
-     "until": "2027-01-01"
+     "until": "2027-01-01",
+     "slot": "hr1520"
     }
    ],
    "tools": [
@@ -601,6 +612,119 @@
    "also_checked": [
     "GPO bill status XML, updated 2026-12-12T11:56Z, read 2026-12-14"
    ]
+  }
+ },
+ "inline": {
+  "o-o1": "The extension ran out Sep 30. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. Unless H.R.&nbsp;1520 becomes law, permanent law starts with dairy <b>January 1, 2027</b>. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. Congress passed H.R.&nbsp;1520 Dec 11; the official record, last updated Dec 12, shows no signature yet.",
+  "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated December 12, does not show a signature yet. Unless H.R. 1520 becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
+ },
+ "outcome": {
+  "_note": "H.R. 1520 watch (the bill outcome reader, hourly in the policy radar slot). The page says law or vetoed only from the official bill status record: a Public Law number with its dated action, or a 'Vetoed by President.' action. A pocket veto is never claimed; until then the page says only that the record, as of its own last update, shows no signature (never a date or a law number from news). texts[state] fill the elements tagged slot hr1520 (pills, tldr, tracker, next90, byOperation.dairy.lines), the inline slots (o-o1: the Oct 1 heading and lede; o-faq: the FAQ answer), status_facts.stopgap.cleared.president and one farm-bill-status answer line (its review_by is never moved). Edit the texts here; the reader writes state, law, date, as_of, seen and record_updated.",
+  "bill": {
+   "congress": 119,
+   "type": "hr",
+   "number": 1520,
+   "slot": "hr1520"
+  },
+  "state": "pending",
+  "law": "",
+  "date": "",
+  "as_of": "2026-12-14",
+  "seen": "",
+  "record_updated": "2026-12-12T12:08:43Z",
+  "answer": {
+   "id": "farm-bill-status",
+   "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
+   "source_name": "H.R. 1520 (GPO record, {record_md})"
+  },
+  "texts": {
+   "pending": {
+    "pills": {
+     "cls": "warn",
+     "html": "Renewal <b>sent to the President</b> &middot; Dec 11, 2026"
+    },
+    "tldr": {
+     "k": "Lapsed",
+     "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. Congress passed H.R.&nbsp;1520 Dec 11 to renew it. The official record, last updated {record_md}, shows no signature yet."
+    },
+    "tracker": {
+     "stage": "Deadline",
+     "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520 would renew it; sent to the President Dec 11, no signature in the record yet",
+     "mk": "now",
+     "label": "unsigned"
+    },
+    "next90": {
+     "what": "Permanent law, dairy first",
+     "means": "Unless H.R. 1520 becomes law, the 1949 Act sets milk's parity support at 252% of market price (CRS, July 2025)."
+    },
+    "inline": {
+     "o-o1": "The extension ran out Sep 30. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. Unless H.R.&nbsp;1520 becomes law, permanent law starts with dairy <b>January 1, 2027</b>. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. Congress passed H.R.&nbsp;1520 Dec 11; the official record, last updated {record_md}, shows no signature yet.",
+     "o-faq": "Congress passed H.R. 1520 on December 11 and sent it to the President; it would renew the farm bill through at least September 30, 2027. The official record, last updated {record_md_long}, does not show a signature yet. Unless H.R. 1520 becomes law, new CRP enrollment stays paused and permanent law begins to take effect <b>January 1, 2027</b>."
+    },
+    "answer": "It would extend the 2018 farm bill through at least September 30, 2027; the official record, last updated {record_md}, shows no signature yet.",
+    "fact": "presented to the President 2026-12-11; no signature and no public law number in the GPO record updated {record_stamp}, read {as_of_iso}",
+    "byOperation.dairy.lines": {
+     "t": "<b>Jan 1, 2027 is your date.</b> Unless H.R. 1520 becomes law, milk is first to fall back to permanent law. CRS put the parity support price at 252% of the market price in July 2025. H.R. 1520 would keep milk off it through Dec 31, 2027."
+    }
+   },
+   "law": {
+    "pills": {
+     "cls": "live",
+     "html": "Extension <b>renewed {date}</b>"
+    },
+    "tldr": {
+     "k": "Extended",
+     "v": "H.R.&nbsp;1520 <b>became Public Law {law}</b> on {date}. It runs the farm bill through at least <span class=\"num\">Sep 30, 2027</span>; milk stays off permanent law through 2027."
+    },
+    "tracker": {
+     "stage": "Deadline",
+     "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520 renewed it as Public Law {law}, {date}",
+     "mk": "done",
+     "label": "law"
+    },
+    "next90": {
+     "what": "Milk stays off permanent law",
+     "means": "H.R. 1520 became Public Law {law} on {date}, so the 1949 Act does not start with milk. Milk stays off it through 2027."
+    },
+    "inline": {
+     "o-faq": "On December 11 Congress sent the President H.R. 1520, and it became Public Law {law} on {date_long}. It extends the 2018 farm bill through at least <b>September 30, 2027</b>, and keeps milk off permanent law through December 31, 2027.",
+     "o-o1": "The extension ran out Sep 30 and was renewed {date_md}. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. H.R.&nbsp;1520 became Public Law {law} on {date}, extending it through at least Sep 30, 2027."
+    },
+    "answer": "It became Public Law {law} on {date_long}, extending the 2018 farm bill through at least September 30, 2027.",
+    "fact": "presented to the President 2026-12-11; became Public Law {law} on {date_iso} (GPO record updated {record_stamp}, read {seen_iso})",
+    "byOperation.dairy.lines": {
+     "t": "<b>Milk stays off permanent law through Dec 31, 2027.</b> H.R. 1520 became Public Law {law} on {date}. Without it, CRS put the parity support price at 252% of the market price (July 2025)."
+    }
+   },
+   "vetoed": {
+    "pills": {
+     "cls": "warn",
+     "html": "Renewal <b>vetoed {date}</b>"
+    },
+    "tldr": {
+     "k": "Lapsed",
+     "v": "The extension <b>expired</b> <span class=\"num\">Sep 30, 2026</span>. H.R.&nbsp;1520, which would have renewed it, was <b>vetoed</b> {date}."
+    },
+    "tracker": {
+     "stage": "Deadline",
+     "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520, the renewal, was vetoed {date}",
+     "mk": "miss",
+     "label": "vetoed"
+    },
+    "next90": {
+     "what": "Permanent law, dairy first",
+     "means": "With H.R. 1520 vetoed, the 1949 Act sets milk's parity support at 252% of market price (CRS, July 2025)."
+    },
+    "inline": {
+     "o-faq": "On December 11 Congress sent the President H.R. 1520, which would have renewed it; the President vetoed it on {date_long}. New CRP enrollment is paused, and without action permanent law begins to take effect <b>January 1, 2027</b>.",
+     "o-o1": "The extension ran out Sep 30 and was not renewed. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. The date that matters is <b>January 1, 2027</b>, when permanent law starts with dairy. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. H.R.&nbsp;1520, the renewal, was vetoed {date}."
+    },
+    "answer": "The President vetoed it on {date_long}, so the 2018 farm bill stays lapsed.",
+    "fact": "presented to the President 2026-12-11; vetoed {date_iso} (GPO record updated {record_stamp}, read {seen_iso})",
+    "byOperation.dairy.lines": {
+     "t": "<b>Jan 1, 2027 is your date.</b> H.R. 1520 was vetoed {date}, so milk is first to fall back to permanent law. CRS put the parity support price at 252% of the market price in July 2025."
+    }
+   }
   }
  }
 }

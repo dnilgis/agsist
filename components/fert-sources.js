@@ -84,7 +84,7 @@
         ? ((by[(p.coops || [])[0]] || {}).name || 'one co-op') + ', ' + reg + ', posted ' + span(lo, p.newest)
         : reg + ' co-ops, ' + (n === 2 ? 'average' : 'middle') + ' of ' + n + ', posted ' + span(lo, p.newest);
       out.push({ key: o[0], name: o[1], symbol: p.symbol, price: price, unit: '$/ton', as_of: p.newest, oldest: lo, src: 'coop', n: n,
-        low: p.low, high: p.high, region: reg, src_label: label });
+        low: p.low, high: p.high, region: reg, coops: (p.coops || []).slice(), src_label: label });
     });
     return { prices: out, generated: d.today || d.generated };
   }

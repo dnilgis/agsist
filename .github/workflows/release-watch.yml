@@ -1,6 +1,6 @@
 name: Release watch
 
-# USDA releases read at the minute they land, and a review list of new farm policy items.
+# USDA releases read as they land, a farm policy review list, and one bill's official status.
 
 on:
   workflow_run:
@@ -127,3 +127,32 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS || secrets.GMAIL_APP_PASS }}
           FROM_ADDR: ${{ secrets.FROM_ADDR }}
         run: python3 scripts/policy_radar.py run
+
+  outcome:
+    needs: gate
+    if: needs.gate.outputs.radar == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            data/farm-bill.json
+            data/answer-blocks.json
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - name: Test the reader this run is about to use
+        run: python3 scripts/bill_outcome.py --selftest
+      - name: Read the bill's official status; start the page bake when it moved
+        env:
+          DISPATCH_TOKEN: ${{ secrets.CLOCK_TOKEN }}
+        run: python3 scripts/bill_outcome.py check

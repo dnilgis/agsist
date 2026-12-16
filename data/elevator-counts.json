@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-15T02:31:43Z",
+ "generated": "2026-12-16T00:29:40Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 2181,
-  "towns": 1690
+  "elevators": 2119,
+  "towns": 1626
  },
  "states": {
   "AL": {
@@ -28,24 +28,24 @@
    "towns": 2
   },
   "IA": {
-   "elevators": 503,
-   "towns": 362
+   "elevators": 449,
+   "towns": 306
   },
   "ID": {
    "elevators": 1,
    "towns": 1
   },
   "IL": {
-   "elevators": 278,
-   "towns": 194
+   "elevators": 276,
+   "towns": 192
   },
   "IN": {
-   "elevators": 74,
-   "towns": 59
+   "elevators": 69,
+   "towns": 55
   },
   "KS": {
-   "elevators": 261,
-   "towns": 186
+   "elevators": 260,
+   "towns": 185
   },
   "KY": {
    "elevators": 10,
@@ -56,36 +56,36 @@
    "towns": 1
   },
   "MI": {
-   "elevators": 30,
-   "towns": 30
+   "elevators": 29,
+   "towns": 29
   },
   "MN": {
-   "elevators": 159,
-   "towns": 132
+   "elevators": 163,
+   "towns": 136
   },
   "MO": {
-   "elevators": 43,
-   "towns": 38
+   "elevators": 42,
+   "towns": 37
   },
   "MT": {
    "elevators": 9,
    "towns": 9
   },
   "ND": {
-   "elevators": 67,
-   "towns": 61
+   "elevators": 68,
+   "towns": 62
   },
   "NE": {
-   "elevators": 280,
-   "towns": 205
+   "elevators": 279,
+   "towns": 204
   },
   "NY": {
    "elevators": 1,
    "towns": 1
   },
   "OH": {
-   "elevators": 77,
-   "towns": 69
+   "elevators": 75,
+   "towns": 68
   },
   "OK": {
    "elevators": 83,
@@ -100,7 +100,7 @@
    "towns": 3
   },
   "SD": {
-   "elevators": 111,
+   "elevators": 112,
    "towns": 98
   },
   "TN": {
@@ -116,8 +116,8 @@
    "towns": 7
   },
   "WI": {
-   "elevators": 114,
-   "towns": 101
+   "elevators": 113,
+   "towns": 99
   },
   "WY": {
    "elevators": 3,
@@ -125,10 +125,10 @@
   }
  },
  "coverage": {
-  "generated": "2026-12-14T13:10:05.119Z",
-  "read": 2171,
-  "quiet": 249,
-  "known": 5849,
-  "elevators": 8269
+  "generated": "2026-12-15T13:13:05.436Z",
+  "read": 2143,
+  "quiet": 277,
+  "known": 5844,
+  "elevators": 8264
  }
 }

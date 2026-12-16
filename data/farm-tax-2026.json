@@ -42,6 +42,9 @@
     "irscrt": {"name": "IRS, Charitable remainder trusts, revised Jul 27, 2026", "read": "2026-12-13", "url": "https://www.irs.gov/charities-non-profits/charitable-remainder-trusts"},
     "pl11921": {"name": "Public Law 119-21, the One, Big, Beautiful Bill Act, Jul 4, 2025: section 70424 (Code 170(p)) and section 70425 (Code 170(b)(1)(I) and 170(d)(1)(C))", "read": "2026-12-14", "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf"},
     "n201517": {"name": "IRS Notice 2015-17, employer payment plans under the Affordable Care Act market reforms", "read": "2026-12-14", "url": "https://www.irs.gov/pub/irs-drop/n-15-17.pdf"},
+    "f1040s1a": {"name": "IRS Schedule 1-A (Form 1040), Additional Deductions, 2026: Part V, Enhanced Deduction for Seniors", "read": "2026-12-14", "url": "https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf"},
+    "f1040": {"name": "IRS Form 1040, 2026: lines 12d (born before January 2, 1962), 13a and 14", "read": "2026-12-14", "url": "https://www.irs.gov/pub/irs-pdf/f1040.pdf"},
+    "usc401": {"name": "Internal Revenue Code section 401(b)(2), Adoption of plan (as amended by the SECURE Act section 201 and SECURE 2.0 section 317), U.S. Code 2023 edition", "read": "2026-12-14", "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapD-partI-subpartA-sec401.htm"},
     "fr202316650": {"name": "Federal Register 2023-16650, Identification of Monetized Installment Sale Transactions as Listed Transactions, proposed rule, Aug 4, 2023; no final rule found in the Federal Register", "read": "2026-12-14", "url": "https://www.federalregister.gov/d/2023-16650"}
   },
   "brackets": {
@@ -55,7 +58,13 @@
   "standard_deduction": {
     "src": "rp2532", "where": "section 4.14(1), section 63(c)(2)", "read": "2026-12-13",
     "mfj": 32200, "hoh": 24150, "single": 16100, "mfs": 16100,
-    "dependent": {"min": 1350, "plus_earned": 450, "where": "section 4.14(2), section 63(c)(5)"}
+    "dependent": {"min": 1350, "plus_earned": 450, "where": "section 4.14(2), section 63(c)(5)"},
+    "aged": {"married": 1650, "unmarried": 2050, "born_before": "1962-01-02", "where": "section 4.14(3), section 63(f): the additional amount for each filer 65 or over, $2,050 if unmarried and not a surviving spouse; the birth date from Form 1040 (2026) line 12d", "read": "2026-12-14"}
+  },
+  "senior_deduction": {
+    "src": "f1040s1a", "where": "Part V, lines 37 to 43: $6,000 less 6% of modified AGI over $75,000 ($150,000 joint), entered for each filer born before January 2, 1962 with a valid social security number; married filers must file jointly. Goes on Form 1040 (2026) line 13a, so it lowers taxable income before the QBI deduction (Form 8995 instructions, line 11)", "read": "2026-12-14",
+    "amount": 6000, "phase_out_rate": 0.06, "magi_over": {"mfj": 150000, "single": 75000, "hoh": 75000, "mfs": null},
+    "note": "P.L. 119-21 sets it for 2025 through 2028. The IRS page on the act's deductions says the same: $6,000 for each eligible person, $12,000 for a couple who both qualify."
   },
   "se": {
     "src": "f1040sse", "where": "Schedule SE (2026) lines 4a, 7, 10, 11 and 13; wage base also in Pub. 225 (2026) What's New and the Schedule SE instructions", "read": "2026-12-13",
@@ -81,6 +90,10 @@
   "bonus": {
     "src": "p225", "where": "chapter 7, Claiming the Special Depreciation Allowance (100% for qualified property acquired and placed in service after Jan 19, 2025; MACRS recovery period of 20 years or less; new or certain used property)", "read": "2026-12-13",
     "rate": 1.0, "acquired_after": "2025-01-19", "max_recovery_years": 20
+  },
+  "ads": {
+    "src": "p225", "where": "chapter 7, Required use of ADS (the caution: no special depreciation allowance on property required to use ADS), ADS required for some farmers (section 163(j) and uniform capitalization elections) and Table 7-1, ADS column", "read": "2026-12-14",
+    "elect_out_163j_min_years": 10, "ads_years": {"farm_buildings": 25, "drainage": 20, "new_machinery": 10, "used_machinery": 10, "grain_bin": 10}
   },
   "excess_business_loss": {
     "src": "rp2532", "where": "section 4.31 (section 461(l)(3)(A)(ii)(II))", "read": "2026-12-13",
@@ -151,7 +164,8 @@
     "elective_deferral_2026": 24500, "defined_contribution_2026": 72000,
     "catch_up_2026": 8000, "catch_up_60_63_2026": 11250, "defined_benefit_2026": 290000,
     "self_employed_rate_at_25": 0.2, "self_employed_rate_where": "chapter 5, Rate Table for Self-Employed (a 25% plan rate is 0.200000 of net earnings less the deductible part of SE tax)",
-    "sep_deadline": "due date of the return, including extensions", "qualified_plan_setup": "last day of the tax year, with an exception for a new one-participant 401(k)"
+    "sep_deadline": "due date of the return, including extensions", "qualified_plan_setup": "last day of the tax year, with an exception for a new one-participant 401(k)",
+    "new_plan_after_year_end": {"src": "usc401", "where": "section 401(b)(2): a plan adopted after the close of the year but by the return due date, extensions included, may be treated as adopted on the last day of the year; elective deferrals to a new plan of a sole owner who is its only employee count for the first plan year when made by the return due date without extensions", "read": "2026-12-14", "note": "Pub. 560 (2025, the latest posted) still prints the last day of the year as the set-up deadline."}
   },
   "fuel_credit": {
     "src": "p225", "where": "chapter 14, Fuel Excise Tax Credits and Refunds, Farming purposes and Table 14-2 (Form 4136 with the return, or Form 8849 quarterly); chapter 3, Fuel tax credit and refund", "read": "2026-12-13",
