@@ -699,13 +699,20 @@
     pyUse.addEventListener('click', function () { $('ap-py').value = pyUse.getAttribute('data-v') || ''; render(); });
     stSel.addEventListener('change', function () {
       if (!D) return;
+      calcTouched = true;
       yTyped = false; sset('ap2:st', stSel.value); sset('ap2:co', '');
       $('ap-by').value = ''; $('ap-y').value = '';   /* a benchmark belongs to one county */
       stErr.hidden = true;
       if (!stSel.value) { fillCounties(); restore('keep'); render(); return; }
       pickState(stSel.value);
     });
-    coSel.addEventListener('change', function () { yTyped = false; sset('ap2:co', coSel.value); restore('keep'); render(); });
+    var calcTouched = false;   /* the reader picked a state or county here: a place saved elsewhere no longer moves it */
+    coSel.addEventListener('change', function () {
+      yTyped = false; calcTouched = true; sset('ap2:co', coSel.value); restore('keep'); render();
+      /* the county picked is the place other pages start at (components/saved-place.js pick(); Dec 16, 2026) */
+      var o = coSel.options[coSel.selectedIndex];
+      if (coSel.value && o && w.AgSavedPlace && w.AgSavedPlace.pick) { try { w.AgSavedPlace.pick({ state: stSel.value, county: o.text, name: o.text, fips: coSel.value }); } catch (e) {} }
+    });
     prSel.addEventListener('change', function () { yTyped = false; render(); });
     TYPED.forEach(function (k) {
       var el = $(ID[k]); if (!el) return;
@@ -767,6 +774,29 @@
             begin();
           }, begin);
         } else begin();
+        /* a place saved while this page is open (the header ZIP box, a county picked in the finder above) moves the hub's
+           calculator there, until the reader picks a state or county in it (Dec 16, 2026) */
+        if (!root.getAttribute('data-fips') && !root.getAttribute('data-state') && !q.st && !q.fips && w.AgSavedPlace) {
+          var pkey = function (p) { return !p ? '' : p.zip || (p.state + '|' + w.AgSavedPlace.county(p.county).toLowerCase()); };
+          var was = pkey(w.AgSavedPlace.read());   /* the place this page opened with: only a different one moves it */
+          w.addEventListener('agsist-place', function () {
+            if (calcTouched) return;
+            w.AgSavedPlace.full().then(function (p) {
+              if (calcTouched || pkey(p) === was) return;
+              was = pkey(p);
+              if (!p || !p.state || !p.county || !D.states[p.state]) return;
+              save();
+              own = p; fp = ''; st = p.state; stSel.value = st; yTyped = false;
+              coSel.disabled = true;
+              loadState(st).then(function () {
+                if (calcTouched || stSel.value !== st) return;
+                fp = ownFips(); fillCounties(fp);
+                if (fp) { sset('ap2:st', st); sset('ap2:co', fp); }
+                restore('keep'); render();
+              }).catch(function () { stateFailed(st, ''); });
+            }, function () {});
+          });
+        }
         fetch('/data/prices.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
           .then(function (j) { fut = j; futLine(); }).catch(function () { futLine(); });
       }).catch(function () {
