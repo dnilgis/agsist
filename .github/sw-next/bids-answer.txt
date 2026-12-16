@@ -1,1 +1,0 @@
-Cash bids: the map states show a ring when you tab to them (cb-sample.js?v=15, usmap.js?v=3)

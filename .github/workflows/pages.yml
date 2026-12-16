@@ -1,4 +1,5 @@
 name: Pages (site only)
+# Publishes the site; the deploy step gets a second try.
 
 on:
   push:
@@ -29,7 +30,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - name: Skip when this commit is deployed already
         id: moved
@@ -93,4 +94,13 @@ jobs:
           echo "artifact: $(wc -l < "$RUNNER_TEMP/members.txt") members"
       - id: deploy
         if: steps.moved.outputs.go == '1'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before the second try (the artifact list can lag the upload)
+        if: steps.moved.outputs.go == '1' && steps.deploy.outcome == 'failure'
+        run: |
+          echo "::warning::first deploy try failed; trying once more in 30 s"
+          sleep 30
+      - id: deploy2
+        if: steps.moved.outputs.go == '1' && steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
