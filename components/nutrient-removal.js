@@ -217,7 +217,19 @@
     return o;
   }
 
-  var api = { CROPS: CROPS, STOVER_SRC: STOVER_SRC, source: source, spread: spread, crop: crop, grade: grade, nutrientPrices: nutrientPrices, value: value, cropLine: cropLine,
+  /* Whose P and K prices these are, for the "at fertilizer prices ... posted" line: "Kansas co-ops", or, Dec 15, 2026,
+     "one Kansas co-op" when every priced row names its co-ops and they are the same one. A row with no co-op list keeps
+     the plural (the count cannot be shown); rows from more than one region, or none, say "co-ops". */
+  function regionWord(pr) {
+    var rows = ['p', 'k'].filter(function (x) { return pr && pr[x]; }).map(function (x) { return pr[x].row; });
+    var regs = rows.filter(function (r) { return r.region; }).map(function (r) { return r.region; });
+    if (!(regs.length && regs[0] === regs[regs.length - 1])) return 'co-ops';
+    var ids = {}, solo = true;
+    rows.forEach(function (r) { if (!r.coops || !r.coops.length) { solo = false; return; } r.coops.forEach(function (c) { ids[c] = 1; }); });
+    return solo && Object.keys(ids).length === 1 ? 'one ' + regs[0] + ' co-op' : regs[0] + ' co-ops';
+  }
+
+  var api = { regionWord: regionWord, CROPS: CROPS, STOVER_SRC: STOVER_SRC, source: source, spread: spread, crop: crop, grade: grade, nutrientPrices: nutrientPrices, value: value, cropLine: cropLine,
     derivation: derivation, money: money, day: day };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.NutrientRemoval = api;
@@ -240,8 +252,8 @@
     box.innerHTML = items;
     var dv = derivation(pr), math = $('#nr-math');
     if (math) math.innerHTML = ['n', 'p', 'k'].map(function (x) { return '<li>' + esc(dv[x]) + '</li>'; }).join('');
-    var regs = ['p', 'k'].filter(function (x) { return pr[x] && pr[x].row.region; }).map(function (x) { return pr[x].row.region; });
-    all('[data-nr="region"]').forEach(function (el) { el.textContent = regs.length && regs[0] === regs[regs.length - 1] ? regs[0] + ' co-ops' : 'co-ops'; });
+    var rw = regionWord(pr);
+    all('[data-nr="region"]').forEach(function (el) { el.textContent = rw; });
     all('[data-nr="asof"]').forEach(function (el) {
       var dates = ['p', 'k'].filter(function (x) { return pr[x]; }).map(function (x) { return pr[x].row.as_of; }).sort();
       el.textContent = dates.length ? day(dates[dates.length - 1]) : 'no date';

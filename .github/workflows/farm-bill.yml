@@ -52,6 +52,10 @@ jobs:
           echo "html=$HTML"     >> "$GITHUB_OUTPUT"
           echo "Found: script=$SCRIPT  json=$JSON  html=$HTML"
 
+      - name: Official bill status
+        continue-on-error: true
+        run: python3 scripts/bill_outcome.py run
+
       - name: Bake static HTML from JSON
         run: |
           python3 "${{ steps.find.outputs.script }}" \
@@ -67,10 +71,10 @@ jobs:
       - name: Commit if changed
         run: |
           HTML="${{ steps.find.outputs.html }}"
-          if [ -n "$(git status --porcelain "$HTML" img/og)" ]; then
+          if [ -n "$(git status --porcelain "$HTML" img/og data/farm-bill.json data/answer-blocks.json)" ]; then
             git config user.name  "agsist-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "$HTML" img/og
+            git add "$HTML" img/og data/farm-bill.json data/answer-blocks.json
             git commit -m "chore: bake farm-bill.html from farm-bill.json [skip ci]"
             pushed=0
             for n in 1 2 3 4 5; do

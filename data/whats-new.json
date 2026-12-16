@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-15-arc-county-count",
+   "date": "2026-12-15",
+   "title": "ARC/PLC state pages count counties, not FSA areas",
+   "line": "Iowa now reads 99 counties, with a note that FSA lists Pottawattamie as two areas. The county Key numbers table scrolls by keyboard too.",
+   "link": "/arc-plc/iowa"
+  },
+  {
+   "id": "2026-12-15-barn-near-keep",
+   "date": "2026-12-15",
+   "title": "Town pages keep quiet sale barns",
+   "line": "Cash bid town pages keep every sale barn nearby. One with no USDA sale in 30 days says its last sale date and lists last.",
+   "link": "/cash-bids"
+  },
+  {
    "id": "2026-12-15-breakeven-no-price",
    "date": "2026-12-15",
    "title": "Break-even price bar stays put",
@@ -13,6 +27,13 @@
    "date": "2026-12-15",
    "title": "Fertilizer page keeps a co-op's newest prices",
    "line": "When a co-op's page does not load, the fertilizer page keeps that co-op's newest posted prices instead of an older sheet.",
+   "link": "/fertilizer"
+  },
+  {
+   "id": "2026-12-15-fert-one-state",
+   "date": "2026-12-15",
+   "title": "Fertilizer bill priced from one state",
+   "line": "The per-acre fertility bill now uses one state's prices and names it. The N to corn ratio and the nitrogen card print the same cents.",
    "link": "/fertilizer"
   },
   {
@@ -51,11 +72,39 @@
    "link": "/farm-bill"
   },
   {
+   "id": "2026-12-14-farm-tax-65",
+   "date": "2026-12-14",
+   "title": "Farm tax planner counts 65 and over",
+   "line": "The farm tax planner now asks if you or your spouse are 65 or over. It counts the extra standard deduction and the $6,000 senior deduction.",
+   "link": "/farm-tax"
+  },
+  {
+   "id": "2026-12-14-hr1520-outcome",
+   "date": "2026-12-14",
+   "title": "Farm bill page follows the stopgap",
+   "line": "The farm bill page now updates itself once the official record shows the stopgap renewing the 2018 farm bill became law or was vetoed.",
+   "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-14-lfp-drought-weeks",
+   "date": "2026-12-14",
+   "title": "LFP for 2026 grazing losses: drought weeks by county",
+   "line": "The LFP row on USDA program deadlines lists each county's 2026 Drought Monitor weeks in D2 or worse, by state. It is not FSA's ruling; apply by Mar 1.",
+   "link": "/farm-programs"
+  },
+  {
    "id": "2026-12-14-livestock-story",
    "date": "2026-12-14",
    "title": "Cattle on Feed and Hogs and Pigs, minutes after NASS",
    "line": "On release day the cattle page shows NASS's Cattle on Feed and Hogs and Pigs numbers, against a year ago and the report before.",
    "link": "/cattle-futures-prices"
+  },
+  {
+   "id": "2026-12-14-my-elevator",
+   "date": "2026-12-14",
+   "title": "Is today a good bid at my elevator?",
+   "line": "Save your elevator on its town page to see today's basis against its own 6-month record, and the best bid within your haul.",
+   "link": "/cash-bids"
   },
   {
    "id": "2026-12-14-ne-storage",
@@ -70,6 +119,13 @@
    "title": "WASDE, Crop Production and Grain Stocks, minutes after USDA",
    "line": "On report day the USDA calendar shows the WASDE, the January crop summary and Grain Stocks, against USDA's last figures and the trade.",
    "link": "/usda-calendar"
+  },
+  {
+   "id": "2026-12-14-rain-print-arrive-after-christmas",
+   "date": "2026-12-14",
+   "title": "Rain Print Christmas lines say arrive",
+   "line": "Past the Christmas order dates, Rain Print now says a past year arrives after Christmas, and the home gift card opens this year's print.",
+   "link": "/rain-print"
   },
   {
    "id": "2026-12-14-story-pace",
