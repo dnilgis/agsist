@@ -30,7 +30,6 @@
   <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" />
   <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /></symbol></svg>
 <div class="dm-page">
-  <p class="dm-atlas" id="dm-atlas" style="margin:0 0 1rem;font-size:.95rem;line-height:1.5">Every county&rsquo;s drought level this week is on one map in the Farmland Atlas. <a href="/farmland-atlas#l=drought" style="font-weight:600">Open the drought map</a></p>
 
   <div id="dm-auto-banner" style="display:none" class="dm-state-banner">
     <span><svg class="ic-sp" aria-hidden="true"><use href="#sp-map-pin"/></svg> Location detected: <strong id="dm-auto-state-name"></strong></span>
@@ -41,6 +40,16 @@
     <div class="dm-eyebrow page-kicker"><svg class="ic-sp" aria-hidden="true"><use href="#sp-map"/></svg> NDMC map · Updated weekly</div>
     <h2 class="dm-h1">US Drought Monitor</h2>
     <p class="dm-answer" id="dm-answer" aria-live="polite">NDMC&rsquo;s share of the Lower 48 in drought shows here after each Thursday read. The map below is this week&rsquo;s.</p>
+  </div>
+  <section class="dm-card dm-county" aria-labelledby="dm-county-h" style="margin:0 0 1.1rem">
+    <h2 id="dm-county-h" style="font-size:1rem;margin:0 0 .35rem">Is your county in drought this week?</h2>
+    <p style="margin:0 0 .55rem;font-size:.85rem;color:var(--text-dim)">This week&rsquo;s share in each category and its change, rain the last 30 and 60 days, how long it has run and the record since 2000. NDMC county numbers and the county&rsquo;s rain gauge.</p>
+    <label for="dm-county-q" style="display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem">County</label>
+    <input id="dm-county-q" type="search" autocomplete="off" placeholder="Type a county, like Story" style="width:100%;max-width:420px;box-sizing:border-box;padding:.55rem .7rem;min-height:44px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);color:var(--text);font:inherit">
+    <div id="dm-county-list" style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem"></div>
+    <div id="dm-county-out" aria-live="polite" style="margin-top:.6rem;font-size:.88rem;line-height:1.55"></div>
+  </section>
+  <div class="dm-hero dm-hero-more">
     <p class="page-lede dm-lede">This week&rsquo;s map, your county&rsquo;s numbers, and what each category means for crops.</p>
     <p class="dm-by">The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Map and data courtesy of NDMC, via https://droughtmonitor.unl.edu.</p>
     <div class="dm-hero-meta">
@@ -48,16 +57,7 @@
       <div class="dm-next-update" id="dm-next-update">Next update: -</div>
     </div>
   </div>
-  
-
-  <section class="dm-card dm-county" aria-labelledby="dm-county-h" style="margin:0 0 1.1rem">
-    <h2 id="dm-county-h" style="font-size:1rem;margin:0 0 .35rem">Is your county in drought this week?</h2>
-    <p style="margin:0 0 .55rem;font-size:.85rem;color:var(--text-dim)">This week&rsquo;s share in each category, how long it has run, rain this year and the record since 2000. NDMC county numbers and the county&rsquo;s rain gauge.</p>
-    <label for="dm-county-q" style="display:block;font-size:.8rem;font-weight:700;margin-bottom:.25rem">County</label>
-    <input id="dm-county-q" type="search" autocomplete="off" placeholder="Type a county, like Story" style="width:100%;max-width:420px;box-sizing:border-box;padding:.55rem .7rem;min-height:44px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);color:var(--text);font:inherit">
-    <div id="dm-county-list" style="display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem"></div>
-    <div id="dm-county-out" aria-live="polite" style="margin-top:.6rem;font-size:.88rem;line-height:1.55"></div>
-  </section>
+  <p class="dm-atlas" id="dm-atlas" style="margin:0 0 1rem;font-size:.95rem;line-height:1.5">Every county&rsquo;s drought level this week is on one map in the Farmland Atlas. <a href="/farmland-atlas#l=drought" style="font-weight:600">Open the drought map</a></p>
   
 
 
