@@ -224,3 +224,15 @@
 @media (min-width:640px){.ap-ask-hub{min-height:151px}}
 @media (min-width:900px){.ap-ask-hub{min-height:123px}}
 .ap-ask:has(> [hidden]){min-height:0;margin:0}
+/* Dec 16, 2026: the AGSIST Daily ask and the reminder ask in one plain box (build_arc_plc.py daily_box, hub_daily). The two
+   asks lose their own cards inside it and a rule splits them; the box draws once an ask in it shows. The heights hold the
+   box with both asks drawn (the plain look pads every .sa-ask as a card from styles.css; body:not(#_):not(#_) outranks it here) for a reader not yet on the Daily (D_MIN below); an ask hidden by signup-ask.js gives the room back. */
+.ap-ask-d{min-height:D390px}
+@media (max-width:340px){.ap-ask-d{min-height:D320px}}
+@media (min-width:640px){.ap-ask-d{min-height:D640px}}
+@media (min-width:900px){.ap-ask-d{min-height:D900px}}
+.ap-ask-d:has(.sa-ask:not([hidden])){padding:12px 14px;background:var(--surface2,var(--surface));border:1px solid var(--border-2,var(--border));border-left:3px solid var(--gold);border-radius:var(--r-md);box-sizing:border-box}
+body:not(#_):not(#_) .ap-ask-d .sa-ask--page{margin:0;padding:0;background:none;border:0;border-radius:0}
+body:not(#_):not(#_) .ap-ask-d > .sa-ask:not([hidden]) ~ .sa-ask:not([hidden]){margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.ap-ask-l{margin:0 0 10px;font-size:.9375rem;line-height:1.45;color:var(--text)}
+.ap-ask-d:has(> [hidden]){min-height:0}
