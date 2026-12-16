@@ -13,8 +13,8 @@
   <link rel="preload" href="/components/styles.css?v=32" as="style">
   <link rel="stylesheet" href="/components/styles.css?v=32">
   <link rel="stylesheet" href="/components/asof.css?v=3">
-  <link rel="stylesheet" href="/components/arc-plc.css?v=32">
-  <link rel="stylesheet" href="/components/arc-plc-simple.css?v=32">
+  <link rel="stylesheet" href="/components/arc-plc.css?v=33">
+  <link rel="stylesheet" href="/components/arc-plc-simple.css?v=33">
   <link rel="icon" href="/img/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -69,7 +69,7 @@
   <nav class="ap-bc" aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/tools">All tools</a> &rsaquo; <span aria-current="page">ARC or PLC</span></nav>
   <h1>ARC or PLC for 2026 and 2027: decision calculator</h1>
   <p class="ap-byline"><time class="asof" data-asof="" data-asof-prefix="Data updated" datetime="2026-12-15">Data updated Dec 15, 2026</time></p>
-  <p class="ap-first">Elect ARC or PLC for 2026 at your county FSA office by December 18, 2026. Pick your county to see which pays more.</p>
+  <p class="ap-first" data-until="2026-12-18" data-after="The 2026 election ended December 18, 2026. Elect ARC or PLC for 2027 at your county FSA office by March 15, 2027.">Elect ARC or PLC for 2026 at your county FSA office by December 18, 2026. Pick your county to see which pays more.</p>
   <h2 class="ap-find-h sr-only">Find your county&rsquo;s short answer</h2>
   <div class="ap-find" data-arcfind data-nav="/data/arc-plc/nav.json" data-geo="/data/arc-plc/geo/">
     <div class="ap-find-g">
@@ -81,10 +81,11 @@
     
   </div>
   <div class="ap-quick" id="quick-answer">
-    <div class="ap-lead"><p><b>For 2026, county by county:</b></p><p><b>Corn:</b> ARC-CO in 2,953 of 2,966.</p><p><b>Soybeans:</b> neither expected to pay at USDA&rsquo;s $12.10, in all 2,478.</p><p><b>Wheat:</b> close, either one, in 1,236 of 1,869.</p><p class="ap-lead-go">Pick your county above for its own answer.</p></div><div class="ap-moved ap-small" data-until="2026-12-18"><p>USDA&rsquo;s Dec 10, 2026 report cut its 2026 wheat price from $6.20 to $6.10 a bushel. The report raised the expected wheat PLC payment by $1 or more per base acre on all 1,729 county pages that show one.</p><p>Prices for barley, oats, rice, seed cotton, dry peas, lentils and chickpeas moved too. County pages print no 2026 dollar estimate for these crops.</p></div>
+    <div class="ap-lead" data-y="2026" data-until="2026-12-18"><p><b>For 2026, county by county:</b></p><p><b>Corn:</b> ARC-CO in 2,953 of 2,966.</p><p><b>Soybeans:</b> neither expected to pay at USDA&rsquo;s $12.10, in all 2,478.</p><p><b>Wheat:</b> close, either one, in 1,236 of 1,869.</p><p class="ap-lead-go">Pick your county above for its own answer.</p></div><div class="ap-moved ap-small" data-until="2026-12-18"><p>USDA&rsquo;s Dec 10, 2026 report cut its 2026 wheat price from $6.20 to $6.10 a bushel. The report raised the expected wheat PLC payment by $1 or more per base acre on all 1,729 county pages that show one.</p><p>Prices for barley, oats, rice, seed cotton, dry peas, lentils and chickpeas moved too. County pages print no 2026 dollar estimate for these crops.</p></div><div class="ap-lead" data-y="2027" data-after="2026-12-18" hidden><p><b>For 2027, county by county:</b></p><p><b>Corn:</b> leans ARC-CO in 1,279 of 2,302.</p><p><b>Soybeans:</b> leans ARC-CO in 1,357 of 2,275.</p><p><b>Wheat:</b> no 2027 price we can check yet, so no call.</p><p class="ap-small ap-jan">January prices matter (farmdoc daily, Aug 5, 2026). Its simple guide: pick PLC if January&rsquo;s U.S. average cash price is under that year&rsquo;s effective reference price, else ARC-CO. For 2027, compare the January 2027 price with the 2027 reference price.</p><p class="ap-lead-go">Pick your county above for its own answer.</p></div>
     <div class="ap-share ap-noprint" id="share" data-url="https://agsist.com/arc-plc"><a class="btn" href="sms:?&amp;body=https://agsist.com/arc-plc" data-ap-sh="text">Text</a><a class="btn" href="mailto:?subject=ARC%20or%20PLC%20for%202026%2C%20by%20county&amp;body=https://agsist.com/arc-plc" data-ap-sh="email">Email</a><button type="button" class="btn" data-ap-sh="copy">Copy link</button></div>
   </div>
   <div class="ap-ask ap-ask-hub ap-noprint"><div data-signup-ask data-deadlines="2026-12-18 2027-03-15"></div></div>
+  <p class="ap-small ap-noprint"><a href="/crop-insurance">See how crop insurance stacks with ARC/PLC in your county</a></p>
   <p class="page-lede">Pick the year, crop and county, type your PLC yield, and set a price. The table shows which program pays more per base acre across
   a range of prices and county yields. It does not forecast the price. You set it.</p>
 
@@ -114,7 +115,7 @@
     $10.71, $6.35). PLC pays if the national season-average price ends below that.
     ARC-CO pays when county revenue falls below 90% of its benchmark. The 2026 signup closes Dec 18, 2026; the 2027 signup runs Nov 2, 2026 to Mar 15, 2027.</p>
     <p class="ap-small">FSA&rsquo;s official ARC-CO benchmark yields for program year 2026 cover 2,764 counties. <time class="asof" data-asof="" data-asof-prefix="Data updated" datetime="2026-12-15">Data updated Dec 15, 2026</time></p>
-    <div class="ap-dead"><ul><li><span class="d">Dec 18</span><span>2026 signup ends Dec 18, 2026.</span></li><li><span class="d">Nov 2 to Mar 15</span><span>2027 signup is open through Mar 15, 2027.</span></li><li><span class="d">Skip it</span><span>Do nothing for 2026 and that farm gets no 2026 payment.</span></li><li><span class="d">New base</span><span>A 2025 law added 30 million base acres nationwide. More acres qualified than that cap, so FSA cut every new allocation by 3.69%.</span></li><li><span class="d">Sign</span><span>Producers with a share in the crop sign. FSA says a landowner with no share interest, such as a cash-rent landlord, cannot enroll.</span></li><li><span class="d">Bring</span><span>Bring the farm&rsquo;s FSA-156EZ. It lists the base acres and PLC yields.</span></li></ul><p class="ap-dead-src" style="margin:.6rem 0 0;font-size:var(--fs-sm);color:var(--text-muted)">Dates: USDA Farm Service Agency ARC/PLC page (read Nov 12, 2026) and its Sep 15, 2026 release. USDA extended the 2026 signup to Dec 18 (USDA Farm Service Agency, Dec 2, 2026).</p></div>
+    <div class="ap-dead"><ul><li data-until="2026-12-18" data-after="Closed: 2026 signup closed Dec 18, 2026."><span class="d">Dec 18</span><span>2026 signup ends Dec 18, 2026.</span></li><li><span class="d">Nov 2 to Mar 15</span><span>2027 signup is open through Mar 15, 2027.</span></li><li data-until="2026-12-18"><span class="d">Skip it</span><span>Do nothing for 2026 and that farm gets no 2026 payment.</span></li><li><span class="d">New base</span><span>A 2025 law added 30 million base acres nationwide. More acres qualified than that cap, so FSA cut every new allocation by 3.69%.</span></li><li><span class="d">Sign</span><span>Producers with a share in the crop sign. FSA says a landowner with no share interest, such as a cash-rent landlord, cannot enroll.</span></li><li><span class="d">Bring</span><span>Bring the farm&rsquo;s FSA-156EZ. It lists the base acres and PLC yields.</span></li></ul><p class="ap-dead-src" style="margin:.6rem 0 0;font-size:var(--fs-sm);color:var(--text-muted)">Dates: USDA Farm Service Agency ARC/PLC page (read Nov 12, 2026) and its Sep 15, 2026 release. USDA extended the 2026 signup to Dec 18 (USDA Farm Service Agency, Dec 2, 2026).</p></div>
   </details>
 
   <div class="ap-faq-sections">
@@ -238,9 +239,9 @@
 </div>
 <script src="/components/asof.js?v=1" defer></script>
 <script src="/components/loader.js?v=39" defer></script>
-<script src="/components/arc-plc-simple.js?v=32" defer></script>
+<script src="/components/arc-plc-simple.js?v=33" defer></script>
 <script src="/components/saved-place.js?v=1" defer></script>
-<script src="/components/arc-plc.js?v=32" defer></script>
+<script src="/components/arc-plc.js?v=33" defer></script>
 <script src="/components/next-links.js?v=4" defer></script>
 <script src="/components/support.js?v=2" defer></script>
 </body>
