@@ -120,7 +120,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function wire(form, k) {
-    var input = form.querySelector('input'), lid = 'rc-find-l' + k, hits = [], act = -1, seq = 0, asking = false;
+    var input = form.querySelector('input'), lid = 'rc-find-l' + k, hits = [], act = -1, seq = 0, asking = false, askText = '';
     if (!input) return;
     var list = doc.createElement('ul');
     list.className = 'rc-find-l'; list.id = lid; list.setAttribute('role', 'listbox'); list.hidden = true;
@@ -152,7 +152,7 @@
       if (!hits.length) { close(); return; }
       var SHOW = show_n(), more = hits.length - SHOW, q = norm(input.value), sq = splitState(input.value);
       var anyNear = shown().some(function (x) { return x.near; }), h0 = hits[0], mineTip = hits.length === 1 && h0.via && h0.via.indexOf('Your county|') === 0;
-      var tip = mineTip ? 'Your saved place. Pick it to open its rain page, or <button type="button" class="rc-chg">change place</button>.' : (hits.length === 1 && h0.via) ? h0.via.split('|')[0] + ' is in ' + h0.name + '.</span><span class="rc-more">Pick it to open its rain page.' : 'Pick a ' + unit() + ' to open its rain page.';
+      var tip = asking && askText ? esc(askText) : mineTip ? 'Your saved place. Pick it to open its rain page, or <button type="button" class="rc-chg">change place</button>.' : (hits.length === 1 && h0.via) ? h0.via.split('|')[0] + ' is in ' + h0.name + '.</span><span class="rc-more">Pick it to open its rain page.' : 'Pick a ' + unit() + ' to open its rain page.';
       list.innerHTML = shown().map(function (h, i) {
         return '<li role="option" id="' + lid + '-' + i + '" aria-selected="' + (i === act) + '" data-i="' + i + '">' + esc(h.name) + ', ' + h.st
           + (h.via && h.via.indexOf('Your county|') === 0 ? '<small>Your county</small>' : h.via && h.via.split('|')[1] ? '<small>' + esc(h.via.split('|')[1]) + '</small>' : '')
@@ -175,8 +175,9 @@
       if (!c.ask) return;
       var names = c.ask.map(title), q = hits[0].name, b = hits[0].b;
       hits = hits.filter(function (h) { return h.b === b; });
+      askText = (b === 100 ? 'There is a ' + q + ' in ' : 'That name matches counties in ') + (names.length === 2 ? names.join(' and ') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]) + '. Pick one.';
       act = -1; asking = true; show();
-      say((b === 100 ? 'There is a ' + q + ' in ' : 'That name matches counties in ') + (names.length === 2 ? names.join(' and ') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]) + '. Pick one.');
+      say(askText);
     }
     /* an empty box: the saved county first */
     function offerMine() {
@@ -265,7 +266,8 @@
         var idx = a[0], st = localSt(), P = a[1];
         if (!idx || !st || !idx[st] || !P || !P.offer) return;
         var c = idx[st][2].filter(function (r) { return r[1] === pm[2]; })[0];
-        if (c) P.offer(msg, { state: st, county: c[0], name: c[0] });
+        /* the line wraps for this one sentence (it is one held line otherwise) */
+        if (c && P.offer(msg, { state: st, county: c[0], name: c[0] })) { msg.style.position = 'static'; msg.style.whiteSpace = 'normal'; msg.style.marginTop = '.4rem'; }
       });
     }
     var q = /[?&]q=([^&#]*)/.exec(location.search);

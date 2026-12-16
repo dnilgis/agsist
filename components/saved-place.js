@@ -176,6 +176,7 @@
       el.textContent = 'Your saved place is ' + label(p) + '. ';
       var b = d.createElement('button');
       b.type = 'button'; b.className = 'place-make';
+      b.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--brand,inherit);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer';
       b.textContent = 'Make ' + label(q) + ' your place';
       b.addEventListener('click', function () {
         pick(q, true);
