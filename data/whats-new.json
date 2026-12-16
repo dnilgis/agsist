@@ -128,6 +128,13 @@
    "link": "/farm-tax"
   },
   {
+   "id": "2026-12-14-fert-dec-apr",
+   "date": "2026-12-14",
+   "title": "Fertilizer: mid-December against mid-April, past years",
+   "line": "A new box on the fertilizer page pairs USDA's Iowa dealer price each mid-December with the next mid-April, shown once five years are on record.",
+   "link": "/fertilizer"
+  },
+  {
    "id": "2026-12-14-hr1520-outcome",
    "date": "2026-12-14",
    "title": "Farm bill page follows the stopgap",
@@ -182,6 +189,13 @@
    "title": "Rain Print Christmas lines say arrive",
    "line": "Past the Christmas order dates, Rain Print now says a past year arrives after Christmas, and the home gift card opens this year's print.",
    "link": "/rain-print"
+  },
+  {
+   "id": "2026-12-14-search-lead",
+   "date": "2026-12-14",
+   "title": "Cash bids lead with the typical bid",
+   "line": "Cash bids show each state's estimated typical bid first. Company pages lead with the typical bid in the home state. Towns with no bid open with the nearest one.",
+   "link": "/cash-bids"
   },
   {
    "id": "2026-12-14-story-pace",
