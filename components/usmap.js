@@ -34,6 +34,11 @@
     '.usm-s:hover:not(.usm-off) .usm-chip rect,.usm-s:focus-visible .usm-chip rect,.usm-s.usm-sel .usm-chip rect{stroke:var(--text,#e9edeb);stroke-width:3}' +
     '.usm-s:focus-visible .usm-ring{stroke:#d4a23f;stroke-width:3.4;fill:none}' +
     '.usm-ring{fill:none;stroke:none;pointer-events:none}' +
+    /* Dec 14, 2026: the focus ring is drawn over every state (a state's own stroke sits under its neighbours, and at
+       phone size it was about 1 px), two tones in screen pixels so it shows on a dark fill and a pale one */
+    '.usm-fr{pointer-events:none}.usm-fr path,.usm-fr rect{fill:none;stroke-linejoin:round;vector-effect:non-scaling-stroke}' +
+    '.usm-fr .usm-fo{stroke:var(--bg,#0a0c0d);stroke-width:7px}.usm-fr .usm-fi{stroke:var(--text,#e9edeb);stroke-width:3px}' +
+    '@media (forced-colors:active){.usm-fr .usm-fo{stroke:Canvas}.usm-fr .usm-fi{stroke:Highlight}}' +
     '.usm-read{min-height:1.4em;margin:8px 0 0;text-align:center;font-size:.86rem;color:var(--text,#e9edeb)}';
 
   function css() {
@@ -118,6 +123,21 @@
       });
       /* the lines go on top of every state, so each one can be followed to its chip */
       svg.appendChild(el('g', { 'aria-hidden': 'true' }, leads));
+      /* the focus ring, on top of every state and line: drawn on keyboard focus (:focus-visible), cleared on blur */
+      var ring = el('g', { 'class': 'usm-fr', 'aria-hidden': 'true' });
+      svg.appendChild(ring);
+      svg.addEventListener('focusin', function (e) {
+        var g1 = e.target.closest && e.target.closest('.usm-s'), n = g1 && nodes[g1.getAttribute('data-st')], kb = true;
+        ring.textContent = '';
+        if (!n) return;
+        try { kb = g1.matches(':focus-visible'); } catch (x) { kb = true; }
+        if (!kb) return;
+        ['usm-fo', 'usm-fi'].forEach(function (k) {
+          ring.appendChild(el('path', { d: n.path.getAttribute('d'), 'class': k }));
+          if (n.chip) ring.appendChild(el('rect', { x: n.chip.getAttribute('x'), y: n.chip.getAttribute('y'), width: 60, height: 61, rx: 8, 'class': k }));
+        });
+      });
+      svg.addEventListener('focusout', function () { ring.textContent = ''; });
       box.textContent = ''; box.appendChild(svg);
       /* a state with a link is a plain element that navigates on tap or Enter: one handler for both kinds */
       svg.addEventListener('click', function (e) {

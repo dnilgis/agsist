@@ -1,8 +1,12 @@
 name: Daily site check
 
+# The morning site check; it runs on its own schedule and on the chain, whichever comes first.
 on:
   schedule:
     - cron: '37 11 * * *'
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 15"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       dry:
@@ -15,13 +19,44 @@ permissions:
   issues: write
   actions: read
 
-concurrency:
-  group: daily-site-check
-  cancel-in-progress: false
-
 jobs:
-  check:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 15' || (contains(github.event.workflow_run.display_title, ' daily-site-check.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cron_gate.py
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 scripts/cron_gate.py tick --workflow daily-site-check.yml --max-lag 360
+          --cron "37 11 * * *"
+
+  check:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: daily-site-check
+      cancel-in-progress: false
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
