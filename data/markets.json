@@ -1,19 +1,57 @@
 {
-  "fetched": "2026-12-16T10:09:33Z",
+  "fetched": "2026-12-17T10:10:09Z",
   "version": 5,
-  "count": 0,
-  "total_found": 0,
+  "count": 1,
+  "total_found": 1,
   "tier_breakdown": {
     "direct_ag": 0,
-    "trade_energy": 0,
+    "trade_energy": 1,
     "macro_weather": 0
   },
   "published_tier_breakdown": {
     "direct_ag": 0,
-    "trade_energy": 0,
+    "trade_energy": 1,
     "macro_weather": 0
   },
-  "published_event_count": 0,
-  "categories": {},
-  "markets": []
+  "published_event_count": 1,
+  "categories": {
+    "Trade & Policy": [
+      {
+        "platform": "Polymarket",
+        "ticker": "4853272",
+        "title": "Will the U.S. tariff rate on China be less than 5% on December 31?",
+        "yes": 4,
+        "no": 96,
+        "volume_24h": 107.402699,
+        "close_time": "2026-12-31T00:00:00Z",
+        "time_left": "Closes in 13d",
+        "url": "https://polymarket.com/event/us-tariff-rate-on-china-on-december-31-2026",
+        "slug": "us-tariff-rate-on-china-on-december-31-2026",
+        "event_title": "",
+        "relevance": 70,
+        "tier": 2,
+        "category": "Trade & Policy",
+        "why_it_matters": "Tariffs directly impact export demand for US grains -- a driver of basis and futures."
+      }
+    ]
+  },
+  "markets": [
+    {
+      "platform": "Polymarket",
+      "ticker": "4853272",
+      "title": "Will the U.S. tariff rate on China be less than 5% on December 31?",
+      "yes": 4,
+      "no": 96,
+      "volume_24h": 107.402699,
+      "close_time": "2026-12-31T00:00:00Z",
+      "time_left": "Closes in 13d",
+      "url": "https://polymarket.com/event/us-tariff-rate-on-china-on-december-31-2026",
+      "slug": "us-tariff-rate-on-china-on-december-31-2026",
+      "event_title": "",
+      "relevance": 70,
+      "tier": 2,
+      "category": "Trade & Policy",
+      "why_it_matters": "Tariffs directly impact export demand for US grains -- a driver of basis and futures."
+    }
+  ]
 }
