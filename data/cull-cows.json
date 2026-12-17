@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:03:02Z",
+ "updated": "2026-12-17T14:41:33Z",
  "as_of": "2026-12-17",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": {
@@ -425,7 +425,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -688,7 +688,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -1148,7 +1148,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -1563,7 +1563,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -1918,7 +1918,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -2153,7 +2153,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -2258,7 +2258,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -2405,7 +2405,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -2738,7 +2738,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -2751,7 +2751,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    },
    "sales": [
     {
@@ -3256,7 +3256,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -3517,7 +3517,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -3786,7 +3786,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -4039,7 +4039,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -4052,7 +4052,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -4325,7 +4325,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -4548,7 +4548,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -4631,7 +4631,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -4844,7 +4844,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -5127,7 +5127,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -5420,7 +5420,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -5706,7 +5706,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -5939,7 +5939,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -6032,7 +6032,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -6335,7 +6335,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -6348,7 +6348,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    },
    "sales": [
     {
@@ -6861,7 +6861,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -7124,7 +7124,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -7405,7 +7405,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -7688,7 +7688,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -7941,7 +7941,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -8154,7 +8154,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -8467,7 +8467,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -8762,7 +8762,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -9025,7 +9025,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -9278,7 +9278,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -9479,7 +9479,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -9856,7 +9856,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -10089,7 +10089,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -10387,7 +10387,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -10640,7 +10640,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -10853,7 +10853,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -11086,7 +11086,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -11239,7 +11239,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -11502,7 +11502,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -11785,7 +11785,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -12008,7 +12008,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -12295,7 +12295,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -12468,7 +12468,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -12731,7 +12731,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -13004,7 +13004,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -13317,7 +13317,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -13624,7 +13624,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -13847,7 +13847,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -14090,7 +14090,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -14413,7 +14413,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -14636,7 +14636,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -15139,7 +15139,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -15616,7 +15616,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -16099,7 +16099,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -16442,7 +16442,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -16653,7 +16653,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -16894,7 +16894,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -17193,7 +17193,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -17546,7 +17546,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -17872,7 +17872,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -18248,7 +18248,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -18541,7 +18541,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -18944,7 +18944,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -19417,7 +19417,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -19773,7 +19773,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -19992,7 +19992,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -20283,7 +20283,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -20686,7 +20686,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -20942,7 +20942,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -21103,7 +21103,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -21436,7 +21436,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -21693,7 +21693,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -21990,7 +21990,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -22056,7 +22056,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   },
   {
@@ -22183,7 +22183,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-17T14:03:02Z"
+    "checked": "2026-12-17T14:41:33Z"
    }
   }
  ]
