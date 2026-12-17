@@ -268,7 +268,8 @@
     return mm > 0 ? mm + ' m' : 'under 1 m';
   }
   /* The day the loaded report came out: cot.json release_date, else the analysis for the
-     same week, else the Friday of the as-of week (the base rule). */
+     same week, else the Friday of the as-of week (the once-a-week rule; cot.json carries
+     release_date for every twice-a-week report). */
   function loadedRelease(cot, cx) {
     if (cot && /^\d{4}-\d{2}-\d{2}$/.test(cot.release_date || '')) return cot.release_date;
     var rd = iso(cot && cot.report_date);
@@ -288,9 +289,15 @@
   function release(cot, cx, now) {
     var nr = cot && cot.next_release, hm = (cot && cot.next_release_time_et) || '15:30';
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nr || '')) return { state: 'none', text: '', next: '' };
-    var due = etInstant(nr, hm), nd = day(nr), moved = nd.getDay() !== 5;
+    /* Twice a week from Dec 16, 2026 (Monday data out Wednesday, Wednesday data out Friday): "moved" is against
+       the day CFTC would publish with no holiday in the way (cot.json upcoming, scripts/fetch_cot.py), and the
+       email is the Friday report's (Funds this week stays weekly), so the inbox day is that report's day. */
+    var up = (cot && Array.isArray(cot.upcoming)) ? cot.upcoming : [], nd = day(nr), due = etInstant(nr, hm);
+    var hit = up.filter(function (u) { return u && u.release === nr; })[0];
+    var moved = hit ? !!(hit.ordinary && hit.ordinary !== nr) : (nd.getDay() !== 5 && nd.getDay() !== 3);
     var w = when(nr, hm, now), mv = moved ? ' (holiday week)' : '';
-    var inbox = 'Get it in your inbox ' + DAY[nd.getDay()];
+    var mail = up.filter(function (u) { return u && u.release && day(u.as_of) && day(u.as_of).getDay() === 3; })[0];
+    var inbox = 'Get it in your inbox ' + (mail ? DAY[day(mail.release).getDay()] : (up.length ? 'Friday' : DAY[nd.getDay()]));
     var rel = loadedRelease(cot, cx), rd = day(cot.report_date);
     if (now >= due) {
       if (now < due + 3 * 3600000)

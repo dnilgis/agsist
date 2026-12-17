@@ -549,17 +549,29 @@
   /* 2026-09-25 audit: when the vintage guard hid these panels it logged to the console and said nothing on the
      page, while the intro above still said the result was "published below". A weekly page that loses half its
      content should say so. Shown only when the guard fires, not when the file is simply absent. */
-  function holdNote(show){
+  var HOLD_TEXT = 'The statistics panels are being updated for the newest report and will reappear when they are ready. The position cards above are current.';
+  /* Twice a week from Dec 16, 2026: the statistics read one report a week, the Wednesday one (out Friday), so a
+     week is a week (scripts/cot_analysis.py, cot_calendar.weekly_view). While the cards show a Monday report the
+     panels wait for Friday's, and say so. */
+  var HOLD_MONDAY = 'The statistics panels read one report a week, the one with Wednesday\u2019s positions, out Friday. They come back with that report. The position cards above show Monday\u2019s positions.';
+  function holdNote(show, text){
     var n = $('cx-hold-note');
     if (!n && show) {
       var first = $(SECTIONS[0]);
       if (first && first.parentNode) {
         n = document.createElement('p'); n.id = 'cx-hold-note'; n.className = 'cot-page-sub'; n.setAttribute('role', 'status');
-        n.textContent = 'The statistics panels are being updated for the newest report and will reappear when they are ready. The position cards above are current.';
         first.parentNode.insertBefore(n, first);
       }
     }
+    if (n && show) n.textContent = text || HOLD_TEXT;
     if (n) n.style.display = show ? 'block' : 'none';
+  }
+  /* The cards are on a twice-a-week Monday report and the analysis on an earlier one: by design, not a fault. */
+  function mondayWait(shown, rd){
+    var a = Date.parse(shown + ' 12:00:00 GMT'), b = Date.parse(rd + 'T12:00:00Z');
+    if (isNaN(a) || isNaN(b) || b >= a) return false;
+    var d = new Date(a);
+    return d.getUTCDay() === 1 && a >= Date.parse('2026-12-14T00:00:00Z') && a - b <= 6 * 86400000;
   }
 
   function load(isPoll){
@@ -598,6 +610,7 @@
            "2026-09-01". Parse both to a day rather than trusting Date() with
            two formats and a timezone. */
         var a = Date.parse(shown + ' 12:00:00 GMT'), b = Date.parse(j.report_date + 'T12:00:00Z');   /* same noon-GMT form the countdown uses; a non-ISO string with a bare Z is not reliable in Safari */
+        if (mondayWait(shown, j.report_date)) { CX = null; hideAll(); holdNote(true, HOLD_MONDAY); return; }
         /* The dates agreeing is not the same as the files agreeing. Two data
            files can carry the same report date and different positions, and
            nothing on screen would say which one was wrong. Compare the nets. */

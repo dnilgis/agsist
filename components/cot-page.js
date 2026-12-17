@@ -408,7 +408,15 @@ function renderVerdict(summary) {
   /* Benchmark review, Oct 29, 2026: the positions' Tuesday and the day CFTC released them, plainly at
      the top, so the count never reads as a live one. The release day is cot_analysis's own
      (cot_calendar.release_date), shown only when that file is for this same report. */
-  if (date && summary.report_date) date.textContent = 'Positions held Tuesday, ' + summary.report_date + cotReleased() + ' · CFTC Disaggregated, futures only';
+  if (date && summary.report_date) date.textContent = 'Positions held ' + cotWeekday(summary.report_date) + summary.report_date + cotReleased() + ' · CFTC Disaggregated, futures only';
+}
+/* 'Monday, ' for "December 14, 2026": the report's own weekday (Tuesday until Dec 8, 2026, then Monday or
+   Wednesday), never a fixed one. '' when the date will not read. */
+function cotWeekday(s){
+  var m = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/.exec(String(s || '').trim());
+  var mi = m ? ['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m[1]) : -1;
+  if (mi < 0) return '';
+  return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(+m[3], mi, +m[2])).getUTCDay()] + ', ';
 }
 /* ' · released Fri Oct 23' from cot-analysis.json's release_date, or '' */
 function cotReleased(){
