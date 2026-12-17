@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c0d">
+  <script>/* agsist-theme-early: saved theme, else the device's, set before first paint so pages do not flash the wrong color. loader.js applies the same rule. */try{var _t=localStorage.getItem('agsist-theme');if(_t!=='light'&&_t!=='dark')_t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',_t);}catch(e){}</script><script>/* agsist-ga-guard 2026-10-20b: rules in /components/ga-gate.js */(function(w,d,n){var off=false,i,s,u;w.dataLayer=w.dataLayer||[];if(typeof w.gtag!=='function'){w.gtag=function(){w.dataLayer.push(arguments);};}try{off=w.localStorage.getItem('agsist-ga-off')==='1';}catch(e){}if(n.globalPrivacyControl===true){off=true;}u=n.userAgent||'';if(n.webdriver===true||(/HeadlessChrome|PhantomJS|Lighthouse|bot|crawler|spider/i.test(u)&&!/cubot/i.test(u))){off=true;}w.agsistGaOff=off;w.gtag('set','allow_google_signals',false);w.gtag('set','allow_ad_personalization_signals',false);if(off){return;}i=function(){if(s||d.prerendering){return;}s=d.createElement('script');s.src='/components/ga-gate.js?v=1';(d.head||d.documentElement).appendChild(s);};['scroll','pointerdown','keydown','touchstart'].forEach(function(t){w.addEventListener(t,i,{capture:true,passive:true});});})(window,document,navigator);</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6KXCTD5Z9H');function gaEvent(n,p){try{gtag('event',n,p||{});}catch(e){}}</script>
+  <!-- static-nav:fonts -->
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- /static-nav:fonts -->
+  <link rel="preload" href="/components/styles.css?v=32" as="style">
+  <link rel="stylesheet" href="/components/styles.css?v=32">
+  <link rel="stylesheet" href="/infographic/infographic.css?v=4">
+  <style>.dr-lede{color:var(--text);font-size:1rem;line-height:1.6;margin:8px 0}
+.ig-wrap .ig-big{border-radius:3px}
+.ig-wrap .ig-big b{font-family:Inter,system-ui,sans-serif;font-weight:800;font-variant-numeric:tabular-nums}
+.dr-pic{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:1080/1350;border:1px solid var(--border);border-radius:3px;margin:14px 0;background:#0a0c0d}
+.dr-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.dr-tools a,.dr-tools button{font:inherit;font-size:.88rem;padding:8px 14px;border-radius:3px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.dr-tools a:hover,.dr-tools button:hover{border-color:var(--gold)}
+.dr-tools .ig-main{border-color:var(--gold);color:var(--gold);font-weight:700}
+.dr-fig{margin:12px 0;max-width:720px}
+.dr-svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+.dr-svg text{fill:var(--text);font-size:14px}
+.dr-svg .dr-s{font-size:16px;font-weight:700;fill:var(--text-muted)}
+.dr-svg .dr-on{fill:var(--text);font-weight:800}
+.dr-svg .dr-k{font-size:12px;fill:var(--text-muted)}
+.dr-svg .dr-v{font-weight:700;font-variant-numeric:tabular-nums}
+.dr-svg .dr-m{fill:var(--text-muted);font-weight:400}
+.dr-trk{fill:var(--surface2)}
+.dr-d3{fill:#964638}
+.dr-d4{fill:#f06850}
+[data-theme="light"] .dr-d3{fill:#f0b4a6}
+[data-theme="light"] .dr-d4{fill:#a8321f}
+.dr-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--text);margin:0 0 8px}
+.dr-sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.dr-cap{caption-side:top;text-align:left;color:var(--text-muted);font-size:.8rem;padding:2px 0 6px}
+.dr-t th{text-transform:none;letter-spacing:0;font-size:.8rem}
+.dr-po{display:none}
+@media print{
+  @page{size:letter portrait;margin:.45in}
+  html,body{background:#fff!important;color:#000!important}
+  body>:not(#main),#site-header,#site-footer,.dr-pic,.dr-tools,.ig-st,.ig-links,.dr-recent,.dr-crumb,details,.ig-facts small{display:none!important}
+  .dr-po{display:block}
+  .ig-wrap{max-width:none;padding:0}
+  .ig-wrap,.ig-wrap *{color:#000!important;border-color:#000!important;background:transparent!important}
+  .ig-wrap h1{font-size:21pt;margin:4pt 0}
+  .ig-wrap h2{font-size:11pt;margin:8pt 0 3pt}
+  .dr-po-top{display:flex;justify-content:space-between;font:700 9.5pt/1.2 Inter,Arial,sans-serif;border-bottom:2pt solid #000;padding-bottom:3pt}
+  .ig-big{border:0;border-left:4pt solid #000!important;padding:2pt 8pt;margin:6pt 0;border-radius:0}
+  .ig-big b{font-size:24pt}
+  .dr-lede{font-size:9.5pt;margin:2pt 0}
+  .ig-facts{font-size:9pt;line-height:1.35;margin:4pt 0}
+  .ig-facts small{font-size:7.5pt}
+  .dr-cols{display:grid;grid-template-columns:1.2fr 1fr;grid-template-areas:"a c";column-gap:.25in;align-items:start}
+  .dr-b{display:none!important}
+  .dr-a{grid-area:a}.dr-b{grid-area:b}.dr-c{grid-area:c}
+  .dr-src{display:none}
+  .ig-big b{font-family:Inter,Arial,sans-serif;font-weight:800}
+  .dr-t th{font-size:8pt}
+  .dr-fig{margin:4pt 0 2pt;max-width:5.4in}
+  .dr-key{font-size:9pt;margin:0 0 3pt}
+  .dr-svg text{fill:#000!important}
+  .dr-svg .dr-m,.dr-svg .dr-k,.dr-svg .dr-s{fill:#333!important}
+  .dr-trk{fill:#fff!important;stroke:#000;stroke-width:.6}
+  .ig-wrap .dr-d3{fill:#bdbdbd!important;stroke:#000;stroke-width:.6}
+  .ig-wrap .dr-d4{fill:#000!important}
+  .dr-sw,.dr-svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table.ig-t{font-size:8pt;line-height:1.15;margin:1pt 0}
+  .ig-t td,.ig-t th{padding:1pt 4pt}
+  .dr-cap{font-size:7.5pt;padding:0 0 2pt;line-height:1.2}
+  .ig-t tr.hi td{font-weight:700}
+  .ig-scroll{overflow:visible}
+  .dr-po-foot{margin-top:6pt;border-top:1pt solid #000;padding-top:4pt;font-size:8pt;line-height:1.35}
+  .dr-po-foot b{font-size:10pt}
+}
+.db-new{fill:#d4a23f}
+.db-old{fill:var(--bg,#0a0c0d);stroke:#969e9b;stroke-width:2}
+.db-bar{stroke:#8a7444;stroke-width:3}
+.db-grid{stroke:var(--border);stroke-width:1}
+[data-theme="light"] .db-new{fill:#8a6414}
+[data-theme="light"] .db-old{fill:#fff;stroke:#5c6360}
+[data-theme="light"] .db-bar{stroke:#c9a75e}
+.dr-svg .db-how{font-size:11px}
+.db-t td,.db-t th{white-space:nowrap}
+@media print{
+  .ig-wrap .db-new{fill:#000!important}
+  .ig-wrap .db-old{fill:#fff!important;stroke:#000!important;stroke-width:1.5}
+  .ig-wrap .db-bar{stroke:#000!important;stroke-width:2}
+  .ig-wrap .db-grid{stroke:#bbb!important}
+  .dr-cols{grid-template-columns:1fr;grid-template-areas:"a"}
+}</style>
+  <link rel="icon" href="/img/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/img/icon.svg">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <title>Lower 48 drought shrank from 42% to 32.7% in four weeks | AGSIST</title>
+  <meta name="description" content="Lower 48 drought shrank from 42% to 32.7% in four weeks, Dec 18, 2026. 32.7% of the Lower 48&#x27;s land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17. A year earlier, on the Dec 16, 2025 map, it was 40.5%.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://agsist.com/infographic/2026-12-18">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AGSIST">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Lower 48 drought shrank from 42% to 32.7% in four weeks | AGSIST">
+  <meta property="og:description" content="Lower 48 drought shrank from 42% to 32.7% in four weeks, Dec 18, 2026. 32.7% of the Lower 48&#x27;s land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17. A year earlier, on the Dec 16, 2025 map, it was 40.5%.">
+  <meta property="og:url" content="https://agsist.com/infographic/2026-12-18">
+  <meta property="og:image" content="https://agsist.com/infographic/og/2026-12-18.jpg?v=757fb446">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lower 48 drought shrank from 42% to 32.7% in four weeks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@agsist">
+  <meta name="twitter:title" content="Lower 48 drought shrank from 42% to 32.7% in four weeks | AGSIST">
+  <meta name="twitter:description" content="Lower 48 drought shrank from 42% to 32.7% in four weeks, Dec 18, 2026. 32.7% of the Lower 48&#x27;s land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17. A year earlier, on the Dec 16, 2025 map, it was 40.5%.">
+  <meta name="twitter:image" content="https://agsist.com/infographic/og/2026-12-18.jpg?v=757fb446">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ImageObject", "contentUrl": "https://agsist.com/infographic/pic/2026-12-18.png", "url": "https://agsist.com/infographic/2026-12-18", "width": 1080, "height": 1350, "caption": "Lower 48 drought shrank from 42% to 32.7% in four weeks", "datePublished": "2026-12-18", "creditText": "AGSIST, from U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA)", "creator": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Lower 48 drought shrank from 42% to 32.7% in four weeks", "description": "32.7% of the Lower 48's land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17. A year earlier, on the Dec 16, 2025 map, it was 40.5%. 38 of 50 states had less land in drought than four weeks earlier; 5 had more and 7 had no change. The largest drops, in percentage points: Tennessee 53.5, Virginia 41.1, Maryland 37.4, Nevada 34.6, Indiana 33.1. More land in drought: Vermont up 23.7 points, Michigan 6.2, Wisconsin 5, Hawaii 2.2, Idaho 2.2. Arkansas is still 99.8% in drought; 44.7% is in exceptional drought (D4), down from 55.8% on Nov 17.", "url": "https://agsist.com/infographic/2026-12-18", "datePublished": "2026-12-18", "temporalCoverage": "2026-12-15", "creator": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}, "isBasedOn": [{"@type": "CreativeWork", "name": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA) (Maps valid Nov 17 and Dec 15, 2026 (Tuesdays), the newest released Dec 17, 2026)"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "Friday Chart", "item": "https://agsist.com/infographic/"}, {"@type": "ListItem", "position": 3, "name": "Lower 48 drought shrank from 42% to 32.7% in four weeks", "item": "https://agsist.com/infographic/2026-12-18"}]}</script>
+</head>
+<body>
+<div id="site-header">
+<!-- static-nav:header -->
+  <!-- Static header for crawlers and no-JS (loader.js swaps in the live nav). Edit here, then run scripts/inject_static_nav.py. -->
+  <header class="snav" style="border-bottom:1px solid var(--border);background:var(--surface)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <div style="max-width:1100px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem">
+      <a href="/" aria-label="AGSIST Home" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;letter-spacing:.04em;color:var(--text)">AGSIST</a>
+      <nav aria-label="AGSIST main navigation" style="font-family:'JetBrains Mono',monospace;font-size:0.775rem;line-height:2;color:var(--text-muted)">
+        <b>Prices:</b> Near you: <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · Futures: <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/ag-stocks">Ag stocks</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · Reports: <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a><br>
+        <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/feeder-cattle-weight-slide">Feeder weight slide</a> · <a href="/cattle-profit-calculator">Cattle profit calculator</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a><br>
+        <b>Field:</b> Weather: <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-print">Rain Print</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · Crop: <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · Harvest and bins: <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a><br>
+        <b>Money &amp; Land:</b> Land: <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · Programs: <a href="/arc-plc">ARC or PLC</a> · <a href="/prf">PRF</a> · <a href="/farm-bill">Farm bill</a> · Selling: <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+        <b>Daily:</b> <a href="/daily">Today&rsquo;s AGSIST Daily</a> · <a href="/daily#past">Past issues of the Daily</a><br>
+        <b>My place:</b> <a href="/fast-facts#place">Everything near me</a><br>
+        <b>More:</b> <a href="/about">About</a> · <a href="/sponsor">Advertise with AGSIST</a> · <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<!-- /static-nav:header -->
+</div>
+<main class="ig-wrap" id="main">
+  <nav class="ig-sub dr-crumb" aria-label="Breadcrumb" style="margin-top:14px"><a href="/" style="color:var(--text-muted)">Home</a> &rsaquo; <span>Daily</span> &rsaquo; <a href="/infographic/" style="color:var(--text-muted)">Friday Chart</a> &rsaquo; <b style="color:var(--text)">Dec 18, 2026</b></nav>
+  <div class="dr-po dr-po-top"><span>AGSIST Friday Chart</span><span>Dec 18, 2026</span></div>
+  <h1>Lower 48 drought shrank from 42% to 32.7% in four weeks</h1>
+  <div class="ig-big"><b>32.7%</b><span>of the Lower 48&#x27;s land area in drought (D1 or worse), map valid Dec 15, 2026, down from 42% on Nov 17</span></div>
+  <p class="dr-lede">Drought here is D1 or worse on the U.S. Drought Monitor; percents are of land area, not cropland. It is not over: Arkansas is still 99.8% in drought and 44.7% in exceptional drought (D4).</p>
+  <img class="dr-pic" src="/infographic/pic/2026-12-18.png?v=a336bcd3" width="1080" height="1350" alt="Lower 48 drought shrank from 42% to 32.7% in four weeks. 32.7% of the Lower 48&#x27;s land area in drought (D1 or worse), map valid Dec 15, 2026, down from 42% on Nov 17. Land area in drought, Nov 17 map to Dec 15 map: Lower 48 42% to 32.7%; Tennessee 71.5% to 18%; Virginia 64.1% to 23%; Maryland 52% to 14.6%; Indiana 33.2% to 0.1%; Illinois 57.9% to 25.3%; Missouri 59.9% to 32.6%; Arkansas 100% to 99.8%, 44.7% in D4. Source: U.S. Drought Monitor, maps valid Nov 17 and Dec 15, 2026, released Dec 17, 2026. Percent of land area, not cropland.">
+  <div class="dr-tools" id="dr-tools">
+    <a class="ig-main" href="/infographic/pic/2026-12-18.png?v=a336bcd3" download="agsist-friday-chart-2026-12-18.png">Save the phone picture</a>
+    <button type="button" id="dr-print">Print the one-page sheet</button>
+  </div>
+  <div class="dr-cols">
+    <div class="dr-a">
+      <h2>The facts</h2>
+      <ul class="ig-facts"><li>32.7% of the Lower 48&#x27;s land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17.</li><li>A year earlier, on the Dec 16, 2025 map, it was 40.5%.</li><li>38 of 50 states had less land in drought than four weeks earlier; 5 had more and 7 had no change.</li><li>The largest drops, in percentage points: Tennessee 53.5, Virginia 41.1, Maryland 37.4, Nevada 34.6, Indiana 33.1.</li><li>More land in drought: Vermont up 23.7 points, Michigan 6.2, Wisconsin 5, Hawaii 2.2, Idaho 2.2.</li><li>Arkansas is still 99.8% in drought; 44.7% is in exceptional drought (D4), down from 55.8% on Nov 17.</li></ul>
+      <p class="ig-sub dr-src">Source: U.S. Drought Monitor, maps valid Nov 17 and Dec 15, 2026, released Dec 17, 2026. Percent of land area, not cropland.</p>
+    </div>
+  </div>
+  <div class="dr-po"><figure class="dr-fig"><p class="dr-key"><span><svg class="dr-sw" viewBox="0 0 14 14" aria-hidden="true"><circle class="db-old" cx="7" cy="7" r="5"/></svg>Nov 17 map</span> <span><svg class="dr-sw" viewBox="0 0 14 14" aria-hidden="true"><circle class="db-new" cx="7" cy="7" r="6"/></svg>Dec 15 map</span></p><svg class="dr-svg" viewBox="0 0 720 286" role="img" aria-label="Land area in drought (D1 or worse), Nov 17 and Dec 15 maps. Lower 48: 42% to 32.7%; Tennessee: 71.5% to 18%; Virginia: 64.1% to 23%; Maryland: 52% to 14.6%; Indiana: 33.2% to 0.1%; Illinois: 57.9% to 25.3%; Missouri: 59.9% to 32.6%; Arkansas: 100% to 99.8%, 44.7% in D4"><text class="dr-k" x="660" y="12" text-anchor="end">Nov 17 to Dec 15</text><text class="dr-k" x="720" y="12" text-anchor="end">Points</text><line class="db-grid" x1="100.0" x2="100.0" y1="18" y2="262"/><line class="db-grid" x1="208.5" x2="208.5" y1="18" y2="262"/><line class="db-grid" x1="317.0" x2="317.0" y1="18" y2="262"/><line class="db-grid" x1="425.5" x2="425.5" y1="18" y2="262"/><line class="db-grid" x1="534.0" x2="534.0" y1="18" y2="262"/><text class="dr-s dr-on" x="0" y="46.0">Lower 48</text><line class="db-bar" x1="282.3" x2="241.9" y1="41.0" y2="41.0"/><circle class="db-old" cx="282.3" cy="41.0" r="6"/><circle class="db-new" cx="241.9" cy="41.0" r="7"/><text class="dr-v" x="660" y="46.0" text-anchor="end">42% to 32.7%</text><text class="dr-v" x="720" y="46.0" text-anchor="end">-9.3</text><text class="dr-s" x="0" y="76.0">Tennessee</text><line class="db-bar" x1="410.3" x2="178.1" y1="71.0" y2="71.0"/><circle class="db-old" cx="410.3" cy="71.0" r="6"/><circle class="db-new" cx="178.1" cy="71.0" r="7"/><text class="dr-v" x="660" y="76.0" text-anchor="end">71.5% to 18%</text><text class="dr-v dr-m" x="720" y="76.0" text-anchor="end">-53.5</text><text class="dr-s" x="0" y="106.0">Virginia</text><line class="db-bar" x1="378.2" x2="199.8" y1="101.0" y2="101.0"/><circle class="db-old" cx="378.2" cy="101.0" r="6"/><circle class="db-new" cx="199.8" cy="101.0" r="7"/><text class="dr-v" x="660" y="106.0" text-anchor="end">64.1% to 23%</text><text class="dr-v dr-m" x="720" y="106.0" text-anchor="end">-41.1</text><text class="dr-s" x="0" y="136.0">Maryland</text><line class="db-bar" x1="325.7" x2="163.4" y1="131.0" y2="131.0"/><circle class="db-old" cx="325.7" cy="131.0" r="6"/><circle class="db-new" cx="163.4" cy="131.0" r="7"/><text class="dr-v" x="660" y="136.0" text-anchor="end">52% to 14.6%</text><text class="dr-v dr-m" x="720" y="136.0" text-anchor="end">-37.4</text><text class="dr-s" x="0" y="166.0">Indiana</text><line class="db-bar" x1="244.1" x2="100.4" y1="161.0" y2="161.0"/><circle class="db-old" cx="244.1" cy="161.0" r="6"/><circle class="db-new" cx="100.4" cy="161.0" r="7"/><text class="dr-v" x="660" y="166.0" text-anchor="end">33.2% to 0.1%</text><text class="dr-v dr-m" x="720" y="166.0" text-anchor="end">-33.1</text><text class="dr-s" x="0" y="196.0">Illinois</text><line class="db-bar" x1="351.3" x2="209.8" y1="191.0" y2="191.0"/><circle class="db-old" cx="351.3" cy="191.0" r="6"/><circle class="db-new" cx="209.8" cy="191.0" r="7"/><text class="dr-v" x="660" y="196.0" text-anchor="end">57.9% to 25.3%</text><text class="dr-v dr-m" x="720" y="196.0" text-anchor="end">-32.6</text><text class="dr-s" x="0" y="226.0">Missouri</text><line class="db-bar" x1="360.0" x2="241.5" y1="221.0" y2="221.0"/><circle class="db-old" cx="360.0" cy="221.0" r="6"/><circle class="db-new" cx="241.5" cy="221.0" r="7"/><text class="dr-v" x="660" y="226.0" text-anchor="end">59.9% to 32.6%</text><text class="dr-v dr-m" x="720" y="226.0" text-anchor="end">-27.3</text><text class="dr-s dr-on" x="0" y="256.0">Arkansas</text><line class="db-bar" x1="534.0" x2="533.1" y1="251.0" y2="251.0"/><circle class="db-old" cx="534.0" cy="251.0" r="6"/><circle class="db-new" cx="533.1" cy="251.0" r="7"/><text class="dr-l dr-m db-how" x="521.1" y="255.0" text-anchor="end">44.7% in D4</text><text class="dr-v" x="660" y="256.0" text-anchor="end">100% to 99.8%</text><text class="dr-v" x="720" y="256.0" text-anchor="end">-0.2</text><text class="dr-l dr-m" x="100.0" y="278.0" text-anchor="start">0%</text><text class="dr-l dr-m" x="208.5" y="278.0" text-anchor="middle">25%</text><text class="dr-l dr-m" x="317.0" y="278.0" text-anchor="middle">50%</text><text class="dr-l dr-m" x="425.5" y="278.0" text-anchor="middle">75%</text><text class="dr-l dr-m" x="534.0" y="278.0" text-anchor="end">100%</text></svg></figure></div>
+  <div class="dr-b">
+    <h2>Land area in drought (D1 or worse), Nov 17 and Dec 15 maps</h2><p class="dr-cap">Percent of land area in drought (D1 or worse). Change in percentage points. The Lower 48 a year earlier (Dec 16, 2025 map): 40.5%.</p><div class="ig-scroll"><table class="ig-t dr-t db-t"><thead><tr><th>Area</th><th class="n">Nov 17</th><th class="n">Dec 15</th><th class="n">Change</th><th class="n">D4, Dec 15</th></tr></thead><tbody><tr class="hi"><td>Lower 48</td><td class="n">42%</td><td class="n">32.7%</td><td class="n">-9.3</td><td class="n">1.6%</td></tr><tr><td>Tennessee</td><td class="n">71.5%</td><td class="n">18%</td><td class="n">-53.5</td><td class="n">0%</td></tr><tr><td>Virginia</td><td class="n">64.1%</td><td class="n">23%</td><td class="n">-41.1</td><td class="n">0%</td></tr><tr><td>Maryland</td><td class="n">52%</td><td class="n">14.6%</td><td class="n">-37.4</td><td class="n">0%</td></tr><tr><td>Indiana</td><td class="n">33.2%</td><td class="n">0.1%</td><td class="n">-33.1</td><td class="n">0%</td></tr><tr><td>Illinois</td><td class="n">57.9%</td><td class="n">25.3%</td><td class="n">-32.6</td><td class="n">0%</td></tr><tr><td>Missouri</td><td class="n">59.9%</td><td class="n">32.6%</td><td class="n">-27.3</td><td class="n">0.7%</td></tr><tr class="hi"><td>Arkansas</td><td class="n">100%</td><td class="n">99.8%</td><td class="n">-0.2</td><td class="n">44.7%</td></tr></tbody></table></div>
+  </div>
+  <div class="dr-po dr-po-foot">Source: U.S. Drought Monitor, maps valid Nov 17 and Dec 15, 2026, released Dec 17, 2026. Percent of land area, not cropland.<br><b>agsist.com/infographic/2026-12-18</b></div>
+  <details><summary>Sources and terms</summary><ul><li>U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA): Maps valid Nov 17 and Dec 15, 2026 (Tuesdays), the newest released Dec 17, 2026. The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Map and data courtesy of NDMC, via https://droughtmonitor.unl.edu.</li></ul><p>Drought here is D1 (moderate drought) or worse on the U.S. Drought Monitor; D0, abnormally dry, is not counted. D4 is exceptional drought, the worst level. Percents are of land area, as the Drought Monitor publishes them, not of cropland. The Lower 48 is the contiguous United States. A change is in percentage points. Facts from the source and plain arithmetic on it, not advice.</p></details>
+  <p class="ig-links ig-sub">Related: <a href="/rain">Rain and drought</a> &middot; <a href="/infographic/">Every Friday Chart</a></p>
+  <div class="dr-recent"><h2>Recent Friday Charts</h2><ul class="ig-list"><li><a href="/infographic/2026-12-11">Soybean ARC/PLC reference price rises $2.31 to $10.71</a><time datetime="2026-12-11">Dec 11, 2026</time></li><li><a href="/infographic/2026-12-04">A 500 to 599 lb steer brought $335 more than a heifer</a><time datetime="2026-12-04">Dec 4, 2026</time></li><li><a href="/infographic/2026-11-27">63.4% of Arkansas is in exceptional drought</a><time datetime="2026-11-27">Nov 27, 2026</time></li><li><a href="/infographic/2026-11-20">Corn funds&#x27; net position fell 9 weeks in a row</a><time datetime="2026-11-20">Nov 20, 2026</time></li></ul></div>
+</main>
+<div id="site-footer">
+<!-- static-nav:footer -->
+  <!-- Static footer for crawlers and no-JS (loader.js swaps in the live footer). Edit here, then run scripts/inject_static_nav.py. -->
+  <nav class="snav" aria-label="AGSIST site links" style="max-width:1100px;margin:0 auto;padding:1.4rem 1rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:2.1;color:var(--text-muted);text-align:center;border-top:1px solid var(--border)">
+    <style>.snav a{color:var(--text-muted);text-decoration:none}.snav b{color:var(--text-dim)}</style>
+    <b>Daily:</b> <a href="/daily">Today&rsquo;s AGSIST Daily</a> · <a href="/daily#past">Past issues of the Daily</a> · <a href="/rain-print">Rain Print: your farm’s year of rain, framed</a><br>
+    <b>Prices:</b> <a href="/cash-bids">Cash bids near me</a> · <a href="/basis">Bids and basis by state</a> · <a href="/grain-transport">Grain on the move</a> · <a href="/fertilizer">Fertilizer prices</a> · <a href="/corn-futures-prices">Corn</a> · <a href="/soybean-futures-prices">Soybeans</a> · <a href="/wheat-futures-prices">Wheat</a> · <a href="/harvest-price-tracker">Harvest price tracker</a> · <a href="/markets">All markets</a> · <a href="/usda-calendar">USDA calendar and what&rsquo;s priced in</a> · <a href="/conditions">Crop progress, size and yield</a> · <a href="/crop-tour">Crop tour</a> · <a href="/cot">Fund positions (COT)</a> · <a href="/tariffs">Tariffs and trade</a> · <a href="/usda-quick-stats">USDA crop data by state</a><br>
+    <b>Livestock:</b> <a href="/cattle-auction-prices">Sale barn prices</a> · <a href="/feeder-cattle-weight-slide">Feeder weight slide</a> · <a href="/cattle-profit-calculator">Cattle profit calculator</a> · <a href="/cattle-futures-prices">Cattle futures</a> · <a href="/milk-prices">Milk</a> · <a href="/hay-prices">Hay</a> · <a href="/haymow">The Haymow</a> · <a href="/lrp">LRP</a><br>
+    <b>Field:</b> <a href="/rain">Rain and drought</a> · <a href="/hail-map">Hail map</a> · <a href="/spray">Spray, urea and soil temp</a> · <a href="/rain-gauge">Rain gauge waitlist</a> · <a href="/gdu-calculator">GDU</a> · <a href="/planting-date">Planting date</a> · <a href="/nutrient-removal">Nutrient removal</a> · <a href="/manure-value">Manure value</a> · <a href="/field-scout">Field Scout</a> · <a href="/yield-estimator">Yield estimator</a> · <a href="/tar-spot">Tar spot</a> · <a href="/harvest-or-wait">Harvest now or wait</a> · <a href="/grain-emc">Grain drying (EMC)</a> · <a href="/grain-shrink">Grain shrink</a> · <a href="/grain-bin-calculator">Bin calculator</a> · <a href="/combine-loss">Combine loss</a> · <a href="/tools">All tools</a> · <a href="/fast-facts">Fast Facts</a><br>
+    <b>Money &amp; Land:</b> <a href="/land-sales/">Farmland sales</a> · <a href="/rent/">Cash rent</a> · <a href="/farmland-atlas">Farmland Atlas</a> · <a href="/custom-rates">Custom rates</a> · <a href="/cash-lease">Lease form</a> · <a href="/arc-plc">ARC or PLC</a> · <a href="/prf">PRF</a> · <a href="/farm-bill">Farm bill</a> · <a href="/store-or-sell">Sell or store</a> · <a href="/breakeven">Break-even</a> · <a href="/commodity-loan">CCC loan</a><br>
+    <b>Work with us:</b> <a href="/sponsor">Advertise</a> · <a href="/rain-print-business">Rain Print for business</a> · <a href="/prf-sponsor">PRF sponsor</a> · <a href="/list-your-elevator">List your elevator, free</a><br>
+    <b>About:</b> <a href="/about">About</a> · <a href="/editorial-standards">Editorial standards</a> · <a href="/contact">Contact</a> · <a href="/changelog">What&rsquo;s new</a><br>
+    <a href="/privacy">Privacy</a> · <a href="/accessibility">Accessibility</a> · <a href="/terms">Terms</a> · Sister site: <a href="https://usdronemap.com/">US Drone Map</a>
+  </nav>
+<!-- /static-nav:footer -->
+</div>
+<script>(function(){var b=document.getElementById('dr-print');if(b)b.addEventListener('click',function(){window.print();});})();</script>
+<script src="/components/loader.js?v=40" defer></script>
+</body>
+</html>

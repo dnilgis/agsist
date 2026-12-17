@@ -1,0 +1,164 @@
+{
+ "date": "2026-12-18",
+ "slug": "2026-12-18",
+ "kind": "drought-change",
+ "topic": "weather",
+ "related_page": "/rain",
+ "title": "Lower 48 drought shrank from 42% to 32.7% in four weeks",
+ "lede": [
+  "Drought here is D1 or worse on the U.S. Drought Monitor; percents are of land area, not cropland.",
+  "It is not over: Arkansas is still 99.8% in drought and 44.7% in exceptional drought (D4)."
+ ],
+ "big": {
+  "value": 32.7,
+  "unit": "%",
+  "label": "of the Lower 48's land area in drought (D1 or worse), map valid Dec 15, 2026, down from 42% on Nov 17"
+ },
+ "chart": {
+  "type": "shift",
+  "title": "Land area in drought (D1 or worse), Nov 17 and Dec 15 maps",
+  "unit": "%",
+  "axis": {
+   "x": "Percent of land area",
+   "y": "Area"
+  },
+  "series": [
+   "Nov 17 map",
+   "Dec 15 map"
+  ],
+  "dates": [
+   "2026-11-17",
+   "2026-12-15"
+  ],
+  "rows": [
+   {
+    "key": "US",
+    "label": "Lower 48",
+    "old": 42,
+    "new": 32.7,
+    "diff": -9.3,
+    "d4": 1.6,
+    "d4_old": 2.4
+   },
+   {
+    "key": "TN",
+    "label": "Tennessee",
+    "old": 71.5,
+    "new": 18,
+    "diff": -53.5,
+    "d4": 0,
+    "d4_old": 0.1
+   },
+   {
+    "key": "VA",
+    "label": "Virginia",
+    "old": 64.1,
+    "new": 23,
+    "diff": -41.1,
+    "d4": 0,
+    "d4_old": 0
+   },
+   {
+    "key": "MD",
+    "label": "Maryland",
+    "old": 52,
+    "new": 14.6,
+    "diff": -37.4,
+    "d4": 0,
+    "d4_old": 0
+   },
+   {
+    "key": "IN",
+    "label": "Indiana",
+    "old": 33.2,
+    "new": 0.1,
+    "diff": -33.1,
+    "d4": 0,
+    "d4_old": 0
+   },
+   {
+    "key": "IL",
+    "label": "Illinois",
+    "old": 57.9,
+    "new": 25.3,
+    "diff": -32.6,
+    "d4": 0,
+    "d4_old": 0
+   },
+   {
+    "key": "MO",
+    "label": "Missouri",
+    "old": 59.9,
+    "new": 32.6,
+    "diff": -27.3,
+    "d4": 0.7,
+    "d4_old": 4.2
+   },
+   {
+    "key": "AR",
+    "label": "Arkansas",
+    "old": 100,
+    "new": 99.8,
+    "diff": -0.2,
+    "d4": 44.7,
+    "d4_old": 55.8,
+    "still": true
+   }
+  ],
+  "highlight": [
+   "US"
+  ],
+  "year_ago": {
+   "date": "2025-12-16",
+   "value": 40.5
+  },
+  "counts": {
+   "less": 38,
+   "more": 5,
+   "same": 7,
+   "total": 50
+  }
+ },
+ "facts": [
+  {
+   "text": "32.7% of the Lower 48's land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17.",
+   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
+   "date": "2026-12-15"
+  },
+  {
+   "text": "A year earlier, on the Dec 16, 2025 map, it was 40.5%.",
+   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
+   "date": "2026-12-15"
+  },
+  {
+   "text": "38 of 50 states had less land in drought than four weeks earlier; 5 had more and 7 had no change.",
+   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
+   "date": "2026-12-15"
+  },
+  {
+   "text": "The largest drops, in percentage points: Tennessee 53.5, Virginia 41.1, Maryland 37.4, Nevada 34.6, Indiana 33.1.",
+   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
+   "date": "2026-12-15"
+  },
+  {
+   "text": "More land in drought: Vermont up 23.7 points, Michigan 6.2, Wisconsin 5, Hawaii 2.2, Idaho 2.2.",
+   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
+   "date": "2026-12-15"
+  },
+  {
+   "text": "Arkansas is still 99.8% in drought; 44.7% is in exceptional drought (D4), down from 55.8% on Nov 17.",
+   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
+   "date": "2026-12-15"
+  }
+ ],
+ "sources": [
+  {
+   "name": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA)",
+   "url": "https://droughtmonitor.unl.edu",
+   "credit": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Map and data courtesy of NDMC, via https://droughtmonitor.unl.edu.",
+   "released": "2026-12-17",
+   "period": "Maps valid Nov 17 and Dec 15, 2026 (Tuesdays), the newest released Dec 17, 2026"
+  }
+ ],
+ "data_date": "2026-12-15"
+}

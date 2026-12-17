@@ -26,7 +26,7 @@
 }
 @media (min-width: 482px){#p-drought .dm-answer{min-height: 9.6em;}
 }
-@media (min-width: 642px){#p-drought .dm-answer{min-height: 8em;}
+@media (min-width: 642px){#p-drought .dm-answer{min-height: 9.6em;}
 }
 #p-drought .dm-answer strong{color: var(--gold); font-weight: 800;}
 #p-drought .dm-up{color: #e0703a;}
