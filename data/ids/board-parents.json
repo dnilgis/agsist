@@ -3,7 +3,7 @@
  "generated": "2026-12-17",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 2059,
+  "live_boards": 2072,
   "with_parent": 131,
   "with_dest": 130,
   "parent_by_rule": {
@@ -12,8 +12,8 @@
    "chs-brand": 126
   },
   "dest_by_brand": {
-   "ADM": 31,
-   "AGP": 28,
+   "ADM": 32,
+   "AGP": 26,
    "Big River": 6,
    "Bunge": 5,
    "CGB": 11,
@@ -23,7 +23,7 @@
    "Marquis": 6,
    "POET": 9,
    "Valero": 3,
-   "Viserion": 4
+   "Viserion": 5
   },
   "board_pages_with_other_firms": 1
  },
@@ -723,16 +723,6 @@
    "parent": "CHS Inc.",
    "pv": "chs-brand"
   },
-  "countrypartnerscooperative-agpdavidcity": {
-   "elevId": "ex2c36pry4",
-   "dest": "AGP",
-   "dv": "location"
-  },
-  "countrypartnerscooperative-agphastings": {
-   "elevId": "eex5kgz70p",
-   "dest": "AGP",
-   "dv": "location"
-  },
   "cpicoop-agpdavidcity": {
    "elevId": "ebarcb3fgx",
    "dest": "AGP",
@@ -925,6 +915,11 @@
   },
   "frontiercooperative-admfremont": {
    "elevId": "e6a8918gh7",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "frontiercooperative-admlincoln": {
+   "elevId": "eax7835qvz",
    "dest": "ADM",
    "dv": "location"
   },
@@ -1207,6 +1202,11 @@
    "elevId": "ef7wxjzrp7",
    "parent": "Stephenson Service Company",
    "pv": "change:oc01"
+  },
+  "premiercooperative-viserionmcgregor": {
+   "elevId": "e67nm42geg",
+   "dest": "Viserion",
+   "dv": "location"
   },
   "rivervalleycoop-admburlington": {
    "elevId": "et31eareze",
