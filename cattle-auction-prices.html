@@ -73,6 +73,19 @@
     @media(max-width:520px){.sb-glance{font-size:.85rem;padding:.5rem .7rem}.sb-glance li:nth-child(3){display:none}}
     .sb-wait #sb-empty{display:none}.sb-wait #sb-controls[hidden]{display:block!important}.sb-gwait .sb-glance[hidden]{display:block!important}
     .sb-ghold .sb-glance{min-height:150px}.sb-zhold #sb-results{min-height:100vh}
+    .sb-answer{border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--r-md);background:var(--surface);padding:.6rem .85rem;margin:.6rem 0 .8rem;line-height:1.45}
+    .sb-answer p{margin:.15rem 0}.sb-answer .sb-ah{color:var(--text-dim);font-size:.92rem}.sb-answer select{font:inherit;font-weight:700;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:.3rem .4rem;min-height:44px}
+    .sb-answer .sb-ap{font-size:1rem}.sb-answer .sb-ap b{font-family:'JetBrains Mono',monospace;font-size:1.3rem;color:var(--text)}.sb-answer .sb-dot{color:var(--text-muted);margin:0 .2rem}
+    .sb-answer .sb-aw{font-size:.92rem}.sb-answer .sb-ac{font-size:.92rem;color:var(--text-dim)}.sb-answer .sb-src{margin-top:.3rem;font-size:.8rem;color:var(--text-muted)}
+    .sb-answer{min-height:265px}.sb-zhold #sb-answer[hidden]{display:block!important;visibility:hidden}
+    @media(max-width:767px){.sb-answer{min-height:280px}}
+    @media(max-width:440px){.sb-answer{min-height:315px}}
+    @media(max-width:375px){.sb-answer{min-height:340px}}
+    @media(max-width:359px){.sb-answer{min-height:390px}}
+    .sb-t tr.sb-pick th,.sb-t tr.sb-pick td{background:var(--surface-2,var(--surface2))}
+    .sb-t tr.sb-pick>:first-child{border-left:3px solid var(--gold)}
+    .sb-moved ul{margin:.3rem 0 .5rem;padding-left:1.1rem}.sb-moved li{margin:.3rem 0;font-size:.92rem}.sb-moved li.sb-mall{list-style:none;margin-left:-1.1rem}.sb-moved summary{cursor:pointer;padding:.7rem 0;font-weight:600}
+    .sb-card .sb-more{font-size:.88rem;color:var(--text-dim);margin:.5rem 0;line-height:1.5}.sb-card .sb-more b{color:var(--text)}
     @media(max-width:899px){.sb-ghold .sb-glance{min-height:170px}}
     @media(max-width:767px){.sb-ghold .sb-glance{min-height:224px}}
     @media(max-width:520px){.sb-ghold .sb-glance{min-height:192px}}
@@ -154,6 +167,7 @@
       <h1>Feeder cattle sale barn prices near you</h1>
       <p class="by"><!--BAKE:auction-week-->USDA auction reports through Dec 16, 21 states.<!--/BAKE--></p>
       <div id="sb-glance" class="sb-glance" aria-live="polite"><!--BAKE:auction-glance--><p class="sb-gh"><b>Latest state auction reports</b>, Medium and Large 1 steers, $/cwt</p><ul><li><b>Missouri</b>, report of Dec 13 (41,784 head): 500-599 lb <b>$414.97</b> &middot; 700-799 lb <b>$338.79</b></li><li><b>Oklahoma</b>, report of Dec 11 (35,327 head): 500-599 lb <b>$430.05</b> &middot; 700-799 lb <b>$341.75</b></li><li><b>South Dakota</b>, report of Dec 13 (25,044 head): 500-599 lb <b>$442.54</b> &middot; 700-799 lb <b>$358.64</b></li></ul><!--/BAKE--></div>
+      <div id="sb-answer" class="sb-answer" aria-live="polite" hidden></div>
       <script>/* sb-wait (Nov 10 CLS sweep): with scripts on, the controls and the price glance hold their room from the first paint, and the failure box shows only if the file does not load. The glance (baked from the data file, so a crawler sees prices) shows when no place is saved; with one, the barn list holds a screen of room (sb-zhold) until its cards are drawn. A place counts when it is saved this page's own (agsist-salebarn) or one saved anywhere on the site (saved-place.js, Dec 6). If cattle-auction.js has not let go after 8 s (blocked or failed), the page lets go itself: the failure box and the baked glance show and the held controls go. */(function(a){var s=null,p=null,g=document.getElementById('sb-glance');try{s=JSON.parse(localStorage.getItem('agsist-salebarn')||'null');}catch(e){}try{p=window.AgSavedPlace&&AgSavedPlace.read();}catch(e){}a.classList.add('sb-wait');if(s&&(/^\d{5}$/.test(s.zip||'')||/^[A-Z]{2}$/.test(s.state||''))||p&&(/^\d{5}$/.test(p.zip||'')||p.lat!=null&&p.lon!=null||/^[A-Z]{2}$/.test(p.state||''))){if(g)g.hidden=true;a.classList.add('sb-zhold');}else a.classList.add('sb-gwait','sb-ghold');setTimeout(function(){if(!a.classList.contains('sb-wait'))return;var h=document.getElementById('sb-head'),e=document.getElementById('sb-empty');if(h)h.textContent='';if(e)e.hidden=false;if(g&&g.querySelector('li'))g.hidden=false;a.classList.remove('sb-zhold');a.classList.remove('sb-wait','sb-gwait');},8000);})(document.currentScript.parentNode);</script>
       <p class="sb-lede">Each barn&#x27;s latest USDA-reported sale, 300 to 899 lb, in $/cwt and $/head.</p>
 
@@ -202,6 +216,12 @@
 
       <section class="fx" data-feeder="rma" data-compact="1" hidden aria-label="RMA feeder steer value"></section>
 
+      <section id="sb-moved" class="sb-box sb-moved" aria-labelledby="sb-moved-h" hidden>
+        <h2 id="sb-moved-h">What moved, by state</h2>
+        <p class="src">USDA state auction summaries, most head first: the latest report against the one before, <span id="sb-moved-k">Medium and Large 1 steers</span>. Each weight class has 5 head or more on both. $/cwt.</p>
+        <ul id="sb-moved-l"></ul>
+      </section>
+
       <h2>How to read it</h2>
       <ul>
         <li><b>Weekly lag.</b> Most barns sell once a week, so the newest price can be up to a week old, and older after a holiday or a sale that was called off. Each barn shows its own sale date.</li>
@@ -218,7 +238,7 @@
       <!--BAKE:barn-states--><ul class="sb-states" style="list-style:none;margin:.4rem 0 1rem;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem"><li><a href="/cattle-auction/alabama/">Alabama</a></li><li><a href="/cattle-auction/arkansas/">Arkansas</a></li><li><a href="/cattle-auction/colorado/">Colorado</a></li><li><a href="/cattle-auction/florida/">Florida</a></li><li><a href="/cattle-auction/georgia/">Georgia</a></li><li><a href="/cattle-auction/illinois/">Illinois</a></li><li><a href="/cattle-auction/indiana/">Indiana</a></li><li><a href="/cattle-auction/iowa/">Iowa</a></li><li><a href="/cattle-auction/kansas/">Kansas</a></li><li><a href="/cattle-auction/kentucky/">Kentucky</a></li><li><a href="/cattle-auction/md/">Maryland</a></li><li><a href="/cattle-auction/mississippi/">Mississippi</a></li><li><a href="/cattle-auction/missouri/">Missouri</a></li><li><a href="/cattle-auction/montana/">Montana</a></li><li><a href="/cattle-auction/nebraska/">Nebraska</a></li><li><a href="/cattle-auction/new-mexico/">New Mexico</a></li><li><a href="/cattle-auction/ny/">New York</a></li><li><a href="/cattle-auction/north-carolina/">North Carolina</a></li><li><a href="/cattle-auction/north-dakota/">North Dakota</a></li><li><a href="/cattle-auction/oklahoma/">Oklahoma</a></li><li><a href="/cattle-auction/pennsylvania/">Pennsylvania</a></li><li><a href="/cattle-auction/south-carolina/">South Carolina</a></li><li><a href="/cattle-auction/south-dakota/">South Dakota</a></li><li><a href="/cattle-auction/tennessee/">Tennessee</a></li><li><a href="/cattle-auction/texas/">Texas</a></li><li><a href="/cattle-auction/utah/">Utah</a></li><li><a href="/cattle-auction/virginia/">Virginia</a></li><li><a href="/cattle-auction/washington/">Washington</a></li><li><a href="/cattle-auction/west-virginia/">West Virginia</a></li><li><a href="/cattle-auction/wyoming/">Wyoming</a></li></ul><!--/BAKE-->
 
       <h2>Barns this page reads</h2>
-      <p>Weekly feeder auctions USDA reports on, across the cow-calf states, plus USDA's state auction summaries. A barn shows up above once its report has been read and checked.</p>
+      <p>Weekly feeder auctions USDA reports on, across the cow-calf states, plus USDA's state auction summaries. A barn shows up above once its report has been read and checked. Every other barn with its own USDA report, listed by state under Barns by state, shows up above too. Its grades 1 and 1-2 are shown together, as USDA&#x27;s market news service gives them.</p>
       <ul class="sb-barns">
         <li><b>AR</b> I-40 Livestock, Ozark; Arkansas Cattle Auction, Searcy</li>
         <li><b>CO</b> Livestock Exchange, Brush; La Junta Livestock Commission, La Junta; Winter Livestock, La Junta; Sterling Livestock Commission, Sterling</li>
@@ -314,7 +334,7 @@
 <!-- /static-nav:footer -->
 </div>
   <script src="/components/loader.js?v=40" defer></script>
-  <script src="/components/cattle-auction.js?v=13" defer></script>
+  <script src="/components/cattle-auction.js?v=14" defer></script>
   <script src="/components/feeder-index.js?v=8" defer></script>
   <script src="/components/cull-cows.js?v=3" defer></script>
   <script src="/components/next-links.js?v=4" defer></script>
