@@ -3235,7 +3235,11 @@
     // a gift card holder reads the card's banner, not the buying lines (2026-10-20)
     if (typeof GIFT !== 'undefined' && GIFT && (GIFT.usable || GIFT.prepaid)) { top.hidden = true; why.hidden = true; return; }
     // one product past its date and the other not: say which (2026-10-14, panel 3)
-    var lateMail = ' Too late for the mail? The digital file comes by email in 1 business day, or give a card now and the ' + CURRENT_YEAR + ' print in January.';
+    /* Dec 17, 2026 (owner): past the cutoffs the line leads with what still works today, this year's card by email now and
+       the print in January (every this-year order is a gift: its card goes out by email within the half hour it is paid for,
+       scripts/rp_buyer_email.py), then what is too late; a past year's digital file still comes in 1 business day. */
+    var lateNow = 'Give it today: a card by email now, the ' + CURRENT_YEAR + ' print in January.';
+    var lateMail = ' Past years ordered now arrive after Christmas; their digital file comes by email in 1 business day.';
     var gift = giftYear(), ly = CURRENT_YEAR - 1;
     /* "Last year, by Christmas" beside "This year, in January" (2026-10-19, board B: a county link opened this
        year's print and nobody said last year still comes by Christmas). While a cutoff is ahead the first screen
@@ -3244,7 +3248,7 @@
       : TODAY <= pc ? 'as a print by ' + shortDate(pc) + ' (framed now arrives after Christmas)'
       : 'framed by ' + shortDate(fc) + ' (a print now arrives after Christmas)';
     var thisYr = 'This year (' + CURRENT_YEAR + ') is a card to give now, the print in January.';
-    top.textContent = late ? (gift ? 'For Christmas: a card to give now, the print in January.' : 'For Christmas: past years ordered now arrive after Christmas.' + lateMail)
+    top.textContent = late ? (gift ? 'Give it today: a card by email now, the print in January.' : lateNow + lateMail)
       : gift ? 'For Christmas: ' + thisYr.charAt(0).toLowerCase() + thisYr.slice(1) + ' Last year (' + ly + ') comes by Christmas if you order it ' + by + '.'
       : 'For Christmas: last year (' + ly + '), or any past year, comes by Christmas if you order it ' + by + '. ' + thisYr;
     top.hidden = false;

@@ -172,7 +172,7 @@
     if (cut && today > cut && today <= dec24 && typeof cfg.gift_card_title === 'string' && cfg.gift_card_title) {
       // this year's print, like the late line (Dec 14, 2026: plain /rain-print opened on last year, which no longer comes by Christmas)
       return { angle: 'gift', title: 'Still need a gift?', href: lateHref(zip, today), cta: 'Make yours',
-        text: 'Give this year’s Rain Print. Print a card to give now, for under the tree; the print ships in January, once the year is in.', price: price };
+        text: 'Give it today: a card by email now, the print in January. Past years ordered now arrive after Christmas.', price: price };
     }
     return { angle: 'evergreen', title: 'A year of rain, printed for the wall', href: '/rain-print', cta: 'Make yours',
       text: 'Type your town and see every rain of the year at the nearest weather station, printed on 13 x 19 paper. Free to make.', price: price };
@@ -187,7 +187,8 @@
     if (today <= pc && today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + ', a print by ' + shortDate(pc) + '.';
     if (today <= pc) return 'For Christmas delivery, order a print by ' + shortDate(pc) + '. A framed print ordered now arrives after Christmas.';
     if (today <= fc) return 'For Christmas delivery, order a framed print by ' + shortDate(fc) + '. A print ordered now arrives after Christmas.';
-    return 'A past year ordered now arrives after Christmas. The digital file still comes by email in 1 business day, or give this year\u2019s print: a card to give now, the print in January.';
+    // Dec 17, 2026 (owner): what still works today leads, then what is too late
+    return 'Give it today: a card by email now, the ' + y + ' print in January. A past year ordered now arrives after Christmas; its digital file comes by email in 1 business day.';
   }
   // Where "see" points: the saved ZIP and last year when known, else the plain page.
   function seeHref(zip, today) {
