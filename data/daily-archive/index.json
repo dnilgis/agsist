@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-17",
+      "date_display": "Thursday, December 17, 2026",
+      "headline": "March wheat fell 16½ cents Wednesday to $5.46¼",
+      "teaser": "March corn is at $4.39¾ overnight, up 2¢ from Wednesday's $4.37¾ settle.",
+      "market_mood": "mixed",
+      "surprise_count": 2,
+      "sections": 2,
+      "url": "/daily/2026-12-17",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-16",
       "date_display": "Wednesday, December 16, 2026",
       "headline": "Ohio corn basis firms 5 cents in a week as futures slip",
@@ -3163,5 +3174,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-16T12:12:59.687807+00:00"
+  "updated": "2026-12-17T12:03:56.409587+00:00"
 }
