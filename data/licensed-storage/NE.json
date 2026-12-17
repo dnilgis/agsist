@@ -24,15 +24,15 @@
 }
 },
 "join":{
-"joined":108,
+"joined":107,
 "of":191,
-"rate":0.5654,
+"rate":0.5602,
 "by_rule":{
-"name+town":72,
+"name+town":71,
 "alias+town":36
 },
-"with_bids_key":108,
-"unjoined":77,
+"with_bids_key":107,
+"unjoined":78,
 "ambiguous":6
 },
 "locations":[
@@ -538,11 +538,9 @@
 "st":"NE",
 "fips":"31023",
 "bu":611881,
-"id":"e6tjbprrv3",
-"src":[
-"frontiercooperative-davidcityelevator"
-],
-"how":"name+town"
+"id":null,
+"src":[],
+"how":null
 },
 {
 "lic":"153",
@@ -2617,6 +2615,12 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"91",
 "city":"Johnson"
+},
+{
+"i":37,
+"why":"no facility of this operator in this town in our list",
+"lic":"153",
+"city":"David City"
 },
 {
 "i":45,
