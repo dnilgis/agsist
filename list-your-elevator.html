@@ -132,6 +132,7 @@
 .el-key b{color:var(--text,#e8ede9);font-variant-numeric:tabular-nums}
 .el-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
 .el-key-read .el-dot,.el-dot-read{background:#3a8b3c}
+.el-key-held .el-dot,.el-dot-held{background:#3f7fbf}
 .el-key-quiet .el-dot,.el-dot-quiet{background:#d4a23f}
 .el-key-known .el-dot,.el-dot-known{background:#6b7280}
 .el-map-panel{margin-top:.7rem;border:1px solid var(--border,#2a3230);border-radius:var(--r-lg);padding:.8rem .9rem;
@@ -460,7 +461,8 @@
 
   <div class="el-map-key" id="cov-key">
     <button type="button" class="el-key el-key-read"  data-c="read"  aria-pressed="true"><span class="el-dot"></span>read direct</button>
-    <button type="button" class="el-key el-key-quiet" data-c="quiet" aria-pressed="true" title="We have a reader for these. It did not answer the pass this map was built from, or the board is refusing."><span class="el-dot"></span>checking</button>
+    <button type="button" class="el-key el-key-held"  data-c="held"  aria-pressed="true" title="We read this board earlier. Its last price is still on the site, dated when it was read; the latest pass did not reach it."><span class="el-dot"></span>price held</button>
+    <button type="button" class="el-key el-key-quiet" data-c="quiet" aria-pressed="true" title="We have a reader for these. The board is not answering or is refusing, and none of its prices is on the site right now."><span class="el-dot"></span>checking</button>
     <button type="button" class="el-key el-key-known" data-c="known" aria-pressed="true"><span class="el-dot"></span>in the queue</button>
   </div>
 
@@ -482,7 +484,7 @@
 --><!--SEED:elev:net-->On the map, <b>read direct</b> is a board AGSIST reads itself. <b>Checking</b> is one whose reader did not answer the last pass. <b>In the queue</b> has no reader yet. <a href="#coverage-map">See the map</a>.<!--/SEED--><!--
 --></p>
     <p class="cl-net" id="cl-bids"><!--
---><!--SEED:elev:bids-->On Dec 16, 2026, <span class="num">2,128</span> network elevators had a current bid on our cash bids pages, across <span class="num">1,660</span> towns.<!--/SEED--><!--
+--><!--SEED:elev:bids-->On Dec 17, 2026, <span class="num">2,111</span> network elevators had a current bid on our cash bids pages, across <span class="num">1,620</span> towns.<!--/SEED--><!--
 --></p>
     <ul class="cl-pts">
       <li class="cl-pt">
@@ -659,13 +661,13 @@
     function css(h){ var l=document.createElement('link'); l.rel='stylesheet'; l.href=h; document.head.appendChild(l); }
     function js(s,cb){ var e=document.createElement('script'); e.src=s; e.onload=cb; e.onerror=function(){ var f=document.getElementById('cov-fallback'); if(f) f.hidden=false; }; document.body.appendChild(e); }
     function load(){ if(go) return; go=true; css('/vendor/leaflet-1.9.4/leaflet.css');
-      js('/vendor/leaflet-1.9.4/leaflet.js',function(){ js('/components/coverage-map.js?v=3'); }); }
+      js('/vendor/leaflet-1.9.4/leaflet.js',function(){ js('/components/coverage-map.js?v=4'); }); }
     if(/^#(coverage|coverage-map|cov-)/.test(location.hash)) return load();
     if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ io.disconnect(); load(); } },{rootMargin:'600px 0px'}); io.observe(sec); }
     else load();
   })();
   </script>
-  <script src="/components/loader.js?v=39" defer></script>
+  <script src="/components/loader.js?v=40" defer></script>
   <script src="/components/next-links.js?v=4" defer></script>
 </body>
 </html>

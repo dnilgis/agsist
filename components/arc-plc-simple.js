@@ -367,31 +367,57 @@
         say('The county list did not load. Check the connection and pick the state again.');
       });
     });
+    /* a county the reader picks is the place every page starts at (components/saved-place.js pick(); Dec 16, 2026) */
+    function keep(stc, name, fips, full) { try { if (w.AgSavedPlace && w.AgSavedPlace.pick) w.AgSavedPlace.pick({ state: stc, county: name, name: full, fips: fips }); } catch (e) {} }
+    var touched = false;
     co.addEventListener('change', function () {
       var o = co.options[co.selectedIndex];
       if (!co.value || !o) return;
+      touched = true;
       var slug = o.getAttribute('data-s');
+      keep(st.value, o.text, co.value, o.text);
       var go2 = function (N) { var x = N.s[st.value]; if (x && slug) { say('Going to ' + esc(o.text) + '.'); w.location.href = '/arc-plc/' + x.slug + '/' + slug; } };
       nav().then(go2).catch(function () { say('That county page did not load. Check the connection and try again.'); });
     });
-    /* the hub with a saved place (Dec 6, 2026): one line in the message slot (it holds its height, so nothing moves):
-       "<County>, <ST>: see your pick", a link to that county's page. No redirect; gone once the reader picks or locates. */
+    st.addEventListener('change', function () { touched = true; });
+    /* the hub with a saved place: the state and county lists open on it, and the message slot (it holds its height, so
+       nothing moves) links that county's answer, with Change place beside it. No redirect. A place saved while the
+       page is open (the header ZIP box) moves it too, until the reader picks here. Dec 6, 2026; Dec 16, 2026. */
     function savedLine() {
-      if (st.value || co.hasAttribute('data-fill') || !w.AgSavedPlace || !w.AgSavedPlace.full) return;
+      if (touched || co.hasAttribute('data-fill') || !w.AgSavedPlace || !w.AgSavedPlace.full) return;
       var mine = function (p) {
-        if (!p || !/^[A-Z]{2}$/.test(p.state || '') || !p.county) return;
+        if (touched) return;
+        if (!p || !/^[A-Z]{2}$/.test(p.state || '') || !p.county) { if (msg.hasAttribute('data-ap-own')) { msg.removeAttribute('data-ap-own'); msg.innerHTML = ''; } return; }
         nav().then(function (N) {
           var x = N.s[p.state], want = w.AgSavedPlace.county(p.county).toLowerCase(), c = null;
-          if (!x || !x.slug) return;
-          for (var i = 0; i < x.c.length; i++) if (x.c[i][2] && w.AgSavedPlace.county(x.c[i][1]).toLowerCase() === want) { c = x.c[i]; break; }
-          if (!c || st.value || msg.textContent) return;
-          msg.innerHTML = '<a href="/arc-plc/' + esc(x.slug) + '/' + esc(c[2]) + '" data-ap-mine>' + esc(c[1]) + ', ' + esc(p.state) + ': see your pick</a>';
+          if (!x || !x.slug || touched) return;
+          for (var i = 0; i < x.c.length; i++) if (x.c[i][2] && ((p.fips && x.c[i][0] === p.fips) || w.AgSavedPlace.county(x.c[i][1]).toLowerCase() === want)) { c = x.c[i]; break; }
+          if (!c || (msg.textContent && !msg.hasAttribute('data-ap-own'))) return;
+          st.value = p.state;
+          co.innerHTML = '<option value="">Pick a county</option>' + x.c.map(function (r) {
+            return '<option value="' + esc(r[0]) + '" data-s="' + esc(r[2]) + '"' + (r[0] === c[0] ? ' selected' : '') + '>' + esc(r[1]) + '</option>'; }).join('');
+          co.disabled = false;
+          /* one plain line, no box, so the slot keeps its height; Change place has a 44 px tap area from inline padding */
+          msg.setAttribute('data-ap-own', '');
+          msg.classList.remove('is-on');
+          msg.innerHTML = '<a href="/arc-plc/' + esc(x.slug) + '/' + esc(c[2]) + '" data-ap-mine>' + esc(c[1]) + ', ' + esc(p.state) + ': see your pick</a> &middot; <a href="#" role="button" data-place-change aria-label="Change place" style="padding:13px 2px">Change</a>';
+          var b = msg.querySelector('[data-place-change]');
+          if (b) b.addEventListener('click', function (ev) { ev.preventDefault(); if (w.agsistOpenPlace) w.agsistOpenPlace(); });
         }).catch(function () {});
       };
       try { w.AgSavedPlace.full().then(mine, function () {}); } catch (e) {}
     }
+    /* a county page reached by a pick while a more precise place stayed saved: offer to make it the place */
+    function offerLine() {
+      if (!co.hasAttribute('data-fill') || !w.AgSavedPlace || !w.AgSavedPlace.offer) return;
+      var o = co.options[co.selectedIndex];
+      if (!o || !co.value) return;
+      if (w.AgSavedPlace.offer(msg, { state: st.value, county: o.text, name: o.text, fips: co.value })) msg.classList.add('is-on');
+    }
+    function placeLines() { savedLine(); offerLine(); }
     /* saved-place.js comes after this script: its reader is there once the page has parsed */
-    if (w.AgSavedPlace || d.readyState === 'complete') savedLine(); else d.addEventListener('DOMContentLoaded', savedLine);
+    if (w.AgSavedPlace || d.readyState === 'complete') placeLines(); else d.addEventListener('DOMContentLoaded', placeLines);
+    w.addEventListener('agsist-place', function (e) { if (!touched && !co.hasAttribute('data-fill')) savedLine(); });
     if (!loc) return;
     loc.addEventListener('click', function () {
       if (!navigator.geolocation) { say('This browser cannot share a location. Pick your state and county above.'); return; }
@@ -407,6 +433,8 @@
           loc.disabled = false;
           if (!hit) { say('That spot is outside the US counties FSA lists. Pick your state and county above.'); return; }
           var rec = hit.rec, x = NAV.s[hit.st], nm = rec[1] + ', ' + (x ? x.n : hit.st);
+          touched = true;
+          keep(hit.st, rec[1], rec[0], '');
           if (rec[2] && x && x.slug) { go(hit.st, rec[2], nm); return; }
           say('You look to be in ' + esc(nm) + '. FSA&rsquo;s 2026 file has no ARC-CO benchmark there, so there is no county page.' + hub(hit.st));
         }).catch(function () {

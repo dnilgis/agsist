@@ -76,13 +76,17 @@
   /* These sit on dark_all or on voyager, so they carry a thin dark halo
      rather than relying on the basemap being pale. A green dot that vanishes
      over a green field is not a map. */
-  var COLOUR = { read: '#4ade80', quiet: '#fbbf24', known: '#9ca3af' };
+  var COLOUR = { read: '#4ade80', held: '#60a5fa', quiet: '#fbbf24', known: '#9ca3af' };
   var EDGE = 'rgba(6,10,9,.85)';
-  var RADIUS = { read: 4.2, quiet: 4.2, known: 2.6 };
+  var RADIUS = { read: 4.2, held: 4.2, quiet: 4.2, known: 2.6 };
   /* Grey is drawn smaller and underneath on purpose: it is the larger number
      by far, and at full weight it buries the green the page exists to show.
      Smaller, not hidden, the whole argument is that it is visible. */
-  var ORDER = ['known', 'quiet', 'read'];
+  var ORDER = ['known', 'quiet', 'held', 'read'];
+  /* held (Dec 16, 2026): a board whose last price is still published but did
+     not come from the latest pass. A bucket this file does not know is drawn
+     as quiet rather than dropping the map. */
+  function bucketOf(c) { return COLOUR[c] ? c : 'quiet'; }
 
   covData
     .then(function (d) {
@@ -245,7 +249,7 @@
         county: 'Located to the county only.',
         unknown: ''
       };
-      var LABEL = { read: 'read direct', quiet: 'checking', known: 'in the queue' };
+      var LABEL = { read: 'read direct', held: 'price held', quiet: 'checking', known: 'in the queue' };
 
       /* A grey elevator can ask to post its own bids: the form on
          /list-your-elevator, filled in from this pin (name, town, state). */
@@ -257,9 +261,10 @@
       function show(p) {
         if (!panel) return;
         var rows = p.a.map(function (a) {
-          return '<li><span class="el-dot el-dot-' + a[2] + '"></span>' +
+          var b = bucketOf(a[2]);
+          return '<li><span class="el-dot el-dot-' + b + '"></span>' +
                  '<b>' + esc(a[0]) + '</b>' + (a[1] ? ', ' + esc(a[1]) : '') +
-                 ' <em>' + LABEL[a[2]] + '</em>' + (a[2] === 'known' ? claimLink(a, p.s) : '') + '</li>';
+                 ' <em>' + LABEL[b] + '</em>' + (a[2] === 'known' ? claimLink(a, p.s) : '') + '</li>';
         }).join('');
         var more = p.n > p.a.length ? '<li class="el-more">and ' + (p.n - p.a.length) + ' more at this point</li>' : '';
         panel.innerHTML = '<div class="el-panel-head">' + p.n + ' elevator' + (p.n === 1 ? '' : 's') +
@@ -270,16 +275,17 @@
       
 
       d.places.forEach(function (p) {
+        var c = bucketOf(p.c);
         var m = L.circleMarker([p.y, p.x], {
-          radius: RADIUS[p.c] || 3,
-          color: EDGE, weight: p.c === 'known' ? 0.5 : 1,
-          fillColor: COLOUR[p.c], fillOpacity: p.c === 'known' ? 0.6 : 0.95
+          radius: RADIUS[c] || 3,
+          color: EDGE, weight: c === 'known' ? 0.5 : 1,
+          fillColor: COLOUR[c], fillOpacity: c === 'known' ? 0.6 : 0.95
         });
         m.on('click', function () { show(p); });
-        m.addTo(layers[p.c]);
+        m.addTo(layers[c]);
       });
 
-      /* The key doubles as a filter. Three buttons, and turning the grey off
+      /* The key doubles as a filter. Four buttons, and turning the grey off
          is the fastest way to see what we actually cover. */
       var keys = document.getElementById('cov-key');
       if (keys) keys.addEventListener('click', function (ev) {
