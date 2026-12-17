@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   if (window.AgsistSupport) return;
-  var API = window.AgsistSupport = { _v: 2 };
+  var API = window.AgsistSupport = { _v: 3 };
 
   var doc = document;
   var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
@@ -98,10 +98,16 @@
     var box = doc.createElement('aside');
     box.className = 'ag-support'; box.id = 'support'; box.setAttribute('aria-label', 'Support AGSIST');
     box.style.visibility = 'hidden';                       /* holds its room while the sponsor code draws */
-    var amts = live.map(function (x) { return link(x, 'tool'); });
-    var list = amts.length > 1 ? amts.slice(0, -1).join(', ') + ' or ' + amts[amts.length - 1] : amts[0];
+    /* the yearly amounts, then the one-time gift named as what it is: any amount */
+    var yrs = [], once = '';
+    live.forEach(function (x) {
+      if (x[0] === 'once') once = link(['once', 'give once, any amount', x[2]], 'tool');
+      else yrs.push(link(x, 'tool'));
+    });
+    var list = once && yrs.length ? yrs.join(', ') + ', or ' + once
+      : once || (yrs.length > 1 ? yrs.slice(0, -1).join(', ') + ' or ' + yrs[yrs.length - 1] : yrs[0]);
     box.innerHTML = 'AGSIST is free, with no ad networks. If this page saved you a phone call, you can help keep it that way: ' + list +
-      '. AGSIST is a business, not a charity, so a gift is not tax deductible.';
+      '. It pays for price feeds, weather data and servers. AGSIST is a business, not a charity, so a gift is not tax deductible.';
     main.appendChild(box);
     wire(box, 'tool');
     var done = false, quiet = null, stop = null, mo = null;
@@ -132,11 +138,16 @@
     s.id = 'support'; s.className = 'ag-support ag-support-about'; s.setAttribute('aria-labelledby', 'support-h');
     s.innerHTML = '<h2 id="support-h" style="margin-top:0">Support AGSIST</h2>' +
       (thanks ? '<p><b>Thank you for supporting AGSIST.</b></p>' : '') +
-      '<p>AGSIST is free, with no ad networks. If AGSIST saved you a phone call, you can help keep it that way, once or every year. Supporters get the same site as everyone else.</p>' +
+      '<p>AGSIST is free, with no ad networks. If AGSIST saved you a phone call, you can help keep it that way, once or every year. It pays for price feeds, weather data and servers. Supporters get the same site as everyone else.</p>' +
       '<div class="ag-support-row">' + live.map(function (x) { return link(x, 'about', 'ag-support-btn' + (x[0] === main ? ' ag-support-main' : '')); }).join('') + '</div>' +
       '<small>AGSIST is a business, not a charity, so a gift is not tax deductible. A yearly gift renews once a year. Stripe takes the payment, and AGSIST never sees your card.</small>';
     at.parentNode.insertBefore(s, at);
     wire(s, 'about');
+    /* the "Support AGSIST directly" item in Who pays for it points here: it shows only once the box is drawn */
+    var ask = doc.getElementById('support-ask');
+    if (ask) ask.hidden = false;
+    /* a visit to /about#support (the Daily's footer, the item above) lands on the box, which draws after the page */
+    if (location.hash === '#support' && s.scrollIntoView) s.scrollIntoView();
   }
 
   function go(cfg) {
