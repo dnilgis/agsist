@@ -4,15 +4,15 @@
    are now chosen at view time, by the Chicago date, from the Christmas order-by days in data/rain-print.json:
      - Oct 1 of the cutoffs' year through the later cutoff: last year's print comes by Christmas if ordered by the dates
        still ahead, with two buttons (Last year, by Christmas; This year, in January);
-     - the day after, through Dec 25: past years ordered now arrive after Christmas (the words /rain-print uses), this
-       year's a card to give now, one button;
+     - the day after, through Dec 25: what still works leads (Dec 17, 2026, owner: "Give it today: a card by email now, the
+       print in January."), then past years ordered now arrive after Christmas (as /rain-print says), one button;
      - any other day, or dates for another year: the normal words, one button.
    The page bakes words that are true after the cutoff (scripts/build_county_rain.py, never the Christmas promise) and the
    two dates as data-framed-until and data-print-until on .rc-sell, written from data/rain-print.json when it was built.
 
    WIRING: one plain (not deferred) script tag right after the .rc-sell block, so the words are set while the page is
    still being read, before the first paint (nothing moves):
-     <script src="/components/rain-county-xmas.js?v=3"></script>
+     <script src="/components/rain-county-xmas.js?v=4"></script>
    It then reads data/rain-print.json itself and sets the words again only when the file's dates differ from the page's
    (a page built before the dates changed); a cutoff the file no longer holds counts as none, so the normal words show.
    A failed read keeps the page's dates.
@@ -39,7 +39,7 @@
   function words(st, t, year, f, p) {
     var y = +year, card = 'This year' + Q + 's (' + y + ') is a card to give now, the print in January.';
     if (st === 'xmas') return 'Last year' + Q + 's print (' + (y - 1) + ') comes by Christmas if you order it ' + by(t, f, p) + '. ' + card;
-    if (st === 'late') return 'For Christmas: past years ordered now arrive after Christmas. ' + card;
+    if (st === 'late') return 'Give it today: a card by email now, the print in January. Past years ordered now arrive after Christmas.';
     return 'Prints of ' + y + ' ship in January, once the full year is in.';
   }
   function chicagoToday() {
