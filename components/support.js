@@ -48,6 +48,7 @@
 
   var CSS = '.ag-support{box-sizing:border-box;max-width:1100px;margin:1.6rem auto 1rem;padding:0 12px;color:var(--text-muted,inherit);font-size:.9rem;line-height:1.6}' +
     '.ag-support a{color:var(--link,var(--gold,#8a5a0a));text-decoration:underline;text-underline-offset:2px}' +
+    '.ag-support a[data-amount]{white-space:nowrap}' +
     '.ag-support a:focus-visible,.ag-support-btn:focus-visible{outline:2px solid var(--gold,#b8791b);outline-offset:2px}' +
     '.ag-support-about{max-width:none;margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#d8d3c4);border-radius:4px;color:var(--text,inherit);font-size:.95rem}' +
     '.ag-support p{margin:0 0 .7rem}.ag-support p:last-child{margin-bottom:0}' +
