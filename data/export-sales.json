@@ -39,7 +39,8 @@
       }
     ],
     "unknown_outstanding_mt": 3395519,
-    "released_at": "2026-12-10T13:30:00Z"
+    "released_at": "2026-12-10T13:30:00Z",
+    "updated": "2026-12-17"
   },
   "soybeans": {
     "weekly_net_mt": 2268869,
@@ -136,7 +137,7 @@
         "label": "SRW",
         "weekly_net_mt": 7100,
         "cumulative_mt": 1899763,
-        "prev_year_cumulative_mt": 2750437
+        "prev_year_cumulative_mt": null
       },
       "hrs": {
         "label": "HRS",
@@ -249,7 +250,7 @@
     ]
   },
   "report_date": "2026-12-03",
-  "fetched": "2026-12-17T13:58:03Z",
+  "fetched": "2026-12-17T14:02:08Z",
   "released_at": "2026-12-10T13:30:00Z",
   "released_basis": "schedule",
   "released_rule": "week ending Thursday, released the next Thursday 8:30 am ET (Friday when that Monday or Thursday is a holiday)",
