@@ -2,6 +2,48 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-16-arcplc-ask",
+   "date": "2026-12-16",
+   "title": "AGSIST Daily on every ARC/PLC county page",
+   "line": "County ARC/PLC pages offer the free AGSIST Daily beside the Mar 15 reminder. From Dec 19 they lead with what to watch before the 2027 signup.",
+   "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-16-farm-bill-1216",
+   "date": "2026-12-16",
+   "title": "Farm bill status for Dec 16",
+   "line": "The 2018 farm bill extension was signed Dec 12, and the new farm bill cleared a first Senate vote, 83 to 6. It has not voted to pass it yet.",
+   "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-16-iowa-coverage",
+   "date": "2026-12-16",
+   "title": "Held prices on the coverage map",
+   "line": "The coverage map now shows elevators whose last price is still posted apart from those that are not answering.",
+   "link": "/list-your-elevator#coverage"
+  },
+  {
+   "id": "2026-12-16-place-one",
+   "date": "2026-12-16",
+   "title": "One saved place",
+   "line": "Save a ZIP at the top or pick a county on ARC or PLC or rain, and home, ARC and PLC, rain and rent start there. Rain asks which state when a county name is in several.",
+   "link": "/arc-plc"
+  },
+  {
+   "id": "2026-12-16-rain-search",
+   "date": "2026-12-16",
+   "title": "Search finds Price County",
+   "line": "Search for Price County, WI or a county with its state, like Adams County IN, and that county comes first, its rain page too.",
+   "link": "/rain/wisconsin/price-county"
+  },
+  {
+   "id": "2026-12-16-state-share-cards",
+   "date": "2026-12-16",
+   "title": "Each state's own bid picture",
+   "line": "A state or town cash bid page now sends a link preview with that state's own top bid and basis, dated, redrawn each week.",
+   "link": "/cash-bids/iowa/"
+  },
+  {
    "id": "2026-12-15-arc-county-count",
    "date": "2026-12-15",
    "title": "ARC/PLC state pages count counties, not FSA areas",

@@ -1,12 +1,189 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-16T00:42:10Z",
+ "updated": "2026-12-16T22:40:34Z",
  "as_of": "2026-12-16",
  "crop_year": 2026,
  "crop_years": [
   2026,
   2027
  ],
- "open": [],
+ "open": [
+  {
+   "year": 2027,
+   "crop": "Corn",
+   "type": "All (Non-High Amylose)",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 4.59,
+   "hi": 4.59,
+   "exch": [
+    "CBOT"
+   ],
+   "contract": [
+    "September"
+   ],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Cotton",
+   "type": "All",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 0.8,
+   "hi": 0.8,
+   "exch": [
+    "ICE"
+   ],
+   "contract": [
+    "December"
+   ],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Grain Sorghum",
+   "type": "All",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 4.59,
+   "hi": 4.59,
+   "exch": [
+    "CBOT"
+   ],
+   "contract": [
+    "September"
+   ],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Peanuts",
+   "type": "Runners",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 0.2511,
+   "hi": 0.2511,
+   "exch": [],
+   "contract": [],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Peanuts",
+   "type": "Spanish",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 0.3264,
+   "hi": 0.3264,
+   "exch": [],
+   "contract": [],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Soybeans",
+   "type": "All",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 11.86,
+   "hi": 11.86,
+   "exch": [
+    "CBOT"
+   ],
+   "contract": [
+    "November"
+   ],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Sunflowers",
+   "type": "Confectionery",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 0.007,
+   "hi": 0.007,
+   "exch": [
+    "CBOT"
+   ],
+   "contract": [
+    "July"
+   ],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  },
+  {
+   "year": 2027,
+   "crop": "Sunflowers",
+   "type": "Oil",
+   "leg": "projected",
+   "start": "2026-12-15",
+   "end": "2027-01-14",
+   "states": [
+    "Texas"
+   ],
+   "n_states": 1,
+   "lo": 0.289,
+   "hi": 0.289,
+   "exch": [
+    "CBOT"
+   ],
+   "contract": [
+    "July"
+   ],
+   "day": 2,
+   "span": 31,
+   "in_days": null
+  }
+ ],
  "next": []
 }

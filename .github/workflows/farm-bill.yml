@@ -36,15 +36,14 @@ jobs:
         id: find
         run: |
           set -e
-          SCRIPT=$(find . -name build_farmbill.py -not -path './.git/*' -not -path '*/node_modules/*' | head -1)
-          JSON=$(find .   -name farm-bill.json   -not -path './.git/*' -not -path '*/node_modules/*' | head -1)
-          HTML=$(find .   -name farm-bill.html   -not -path './.git/*' -not -path '*/node_modules/*' | head -1)
-          if [ -z "$SCRIPT" ] || [ -z "$JSON" ] || [ -z "$HTML" ]; then
+          SCRIPT=./scripts/build_farmbill.py
+          JSON=./data/farm-bill.json
+          HTML=./farm-bill.html
+          if [ ! -f "$SCRIPT" ] || [ ! -f "$JSON" ] || [ ! -f "$HTML" ]; then
             echo "::error::Could not find all required files."
             echo "  build_farmbill.py = '$SCRIPT'"
             echo "  farm-bill.json    = '$JSON'"
             echo "  farm-bill.html    = '$HTML'"
-            echo "Commit build_farmbill.py and farm-bill.json into the repo (any folder is fine)."
             exit 1
           fi
           echo "script=$SCRIPT" >> "$GITHUB_OUTPUT"

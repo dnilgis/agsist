@@ -1,0 +1,619 @@
+{
+  "headline": "March wheat fell 16½ cents Wednesday to $5.46¼",
+  "lead": "March wheat settled at $5.46¼ on Wednesday, down 16½¢. March wheat is at $5.48½ overnight, up 2¼¢ from Wednesday's $5.46¼ settle. Corn and soybeans are both up a little overnight.",
+  "sections": [
+    {
+      "title": "Wheat leads the grains lower",
+      "body": "- March wheat settled at $5.46¼ on Wednesday, down 16½¢.\n- March corn settled at $4.37¾ on Wednesday, down 6¢. March corn is at $4.39¾ overnight, up 2¢ from Wednesday's $4.37¾ settle.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Hogs and feeders slip",
+      "body": "- February lean hogs settled at $58.20 on Wednesday, down 2.5% from Tuesday's $59.70 settle. January feeder cattle settled at $315.95 on Wednesday, down 1.3% from Tuesday's $319.975 settle.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "USDA's $8 billion diesel aid due in February",
+      "body": "The farm chief told Reuters the payments come in February, which would help farm fuel costs this winter.",
+      "tag": "INPUTS",
+      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQV0pKczl5M05vcVU5UmRuYXFQNVdfeVZoNENWS2tlS3NuYkhmcjlUOTV2cThucnBCN3FNT3FRVVpSSUlJV0lEUlhzTG9uTjV2aUV4QldERUJ2ZFdRc0pGYWc4T0h0ZXk2MXNqTVMwMGNKUFhJOHNFY0lNWllHRkloeXNXQm1VVi1oZUpqS3RPVWl6X0d3Y2NyMi1IU25NTHdYNm1lMWF4bU13cFZ1ZGNKbDIxdWFpZWlV?oc=5",
+      "source": "Reuters",
+      "news_id": "N16"
+    },
+    {
+      "title": "Feedlot losses deepen to $451.62 a head",
+      "body": "Drovers' Profit Tracker shows feeding losses widening, which matters for feeder cattle demand.",
+      "tag": "LIVESTOCK",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRGJEeGROTXFEUldfVTE3N0oyQVl6OGRtY3hfeGRtSDZJM01aN05Vb0pwNEtjcmpJRmpKZFV1RDBNUm9YTDJsTjNsdzZJVGsyaEl0bl9rMWN6bk9MN1R6MGF6dkdJUmF2eGNaWlprdFM2Q0YtZEpfczAtbzZBdEpYQ2Y3ZVItWjBZM3c0MzBMN0d2elVQNGNZQnNVdw?oc=5",
+      "source": "Drovers Magazine",
+      "news_id": "N8"
+    },
+    {
+      "title": "Oil rises on tanker attacks in the Persian Gulf",
+      "body": "Crude is higher overnight on daily reports of tanker attacks, which can feed into diesel costs.",
+      "tag": "MACRO",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Rise-as-Tanker-Attacks-Overshadow-Glut-Fears.html",
+      "source": "oilprice.com",
+      "news_id": "N13"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Thursday, Dec 17, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
+    },
+    {
+      "time": "Friday, Dec 18, 2:00 p.m. CT",
+      "desc": "USDA Cattle on Feed. FSA ARC/PLC signup also closes Friday."
+    }
+  ],
+  "source_summary": "CME Group, USDA, USDA AMS, Reuters, Drovers",
+  "date": "Thursday, December 17, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 2,
+    "word_count": 190,
+    "news_coverage": {
+      "ok": 18,
+      "total": 26,
+      "items": 93,
+      "dark": [
+        "nass.usda.gov",
+        "eia.gov",
+        "brownfieldagnews.com",
+        "porkbusiness.com",
+        "extension.iastate.edu",
+        "extension.umn.edu",
+        "extension.purdue.edu",
+        "cpc.ncep.noaa.gov"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "lead": [
+        "$5.46¼",
+        "16½¢",
+        "$5.48½",
+        "2¼¢",
+        "$5.46¼"
+      ],
+      "sections": [
+        "$5.46¼",
+        "16½¢",
+        "$4.37¾",
+        "6¢",
+        "$4.39¾",
+        "2¢",
+        "$4.37¾",
+        "$12.47",
+        "5¢",
+        "$12.42",
+        "$58.20",
+        "2.5%",
+        "$59.70",
+        "$315.95",
+        "1.3%",
+        "$319.975"
+      ],
+      "teaser": [
+        "$4.39¾",
+        "2¢",
+        "$4.37¾"
+      ],
+      "headline": [
+        "16½ cents",
+        "$5.46¼"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.39
+      ],
+      "beans": [
+        12.47
+      ],
+      "wheat": [
+        5.48
+      ],
+      "oats": [
+        3.52
+      ],
+      "cattle": [
+        215.275
+      ],
+      "feeders": [
+        315.95
+      ],
+      "hogs": [
+        58.2
+      ],
+      "milk": [
+        17.15
+      ],
+      "meal": [
+        334.3
+      ],
+      "soyoil": [
+        57.0
+      ],
+      "crude": [
+        80.05
+      ],
+      "natgas": [
+        3.87
+      ],
+      "gold": [
+        3700.0
+      ],
+      "silver": [
+        43.44
+      ],
+      "dollar": [
+        106.27
+      ],
+      "sp500": [
+        6974.08
+      ]
+    },
+    "teaser_from": "code"
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "teaser": "March corn is at $4.39¾ overnight, up 2¢ from Wednesday's $4.37¾ settle.",
+  "locked_prices": {
+    "corn": 4.3975,
+    "corn-dec": 4.715,
+    "beans": 12.47,
+    "beans-nov": 11.925,
+    "wheat": 5.485,
+    "oats": 3.5275,
+    "cattle": 215.27499,
+    "feeders": 315.95001,
+    "hogs": 58.2,
+    "milk": 17.15,
+    "meal": 334.29999,
+    "soyoil": 57.0,
+    "crude": 80.05,
+    "natgas": 3.866,
+    "gold": 3700.0,
+    "silver": 43.435,
+    "dollar": 106.268,
+    "sp500": 6974.08008,
+    "bitcoin": 45680.62891
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.3775,
+      "pct": 0.4569,
+      "kind": "last",
+      "at": "2026-12-17T12:01:13Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "contract": "Mar '27",
+      "prev_net": -0.06
+    },
+    "corn-dec": {
+      "prev": 4.695,
+      "pct": 0.426,
+      "kind": "last",
+      "at": "2026-12-17T12:01:10Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": -0.045
+    },
+    "beans": {
+      "prev": 12.42,
+      "pct": 0.4026,
+      "kind": "last",
+      "at": "2026-12-17T12:01:14Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "contract": "Jan '27",
+      "prev_net": 0.015
+    },
+    "beans-nov": {
+      "prev": 11.865,
+      "pct": 0.5057,
+      "kind": "last",
+      "at": "2026-12-17T12:01:11Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": 0.01
+    },
+    "wheat": {
+      "prev": 5.4625,
+      "pct": 0.4119,
+      "kind": "last",
+      "at": "2026-12-17T12:01:16Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "contract": "Mar '27",
+      "prev_net": -0.165
+    },
+    "oats": {
+      "prev": 3.5975,
+      "pct": -1.9458,
+      "kind": "last",
+      "at": "2026-12-16T19:20:00Z",
+      "date": "2026-12-16",
+      "prev_date": "2026-12-15",
+      "prev_net": 0.095
+    },
+    "cattle": {
+      "prev": 216.675,
+      "pct": -0.6461,
+      "kind": "settle",
+      "date": "2026-12-16",
+      "prev_date": "2026-12-15",
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 319.975,
+      "pct": -1.2579,
+      "kind": "settle",
+      "date": "2026-12-16",
+      "prev_date": "2026-12-15",
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 59.7,
+      "pct": -2.5126,
+      "kind": "settle",
+      "date": "2026-12-16",
+      "prev_date": "2026-12-15",
+      "contract": "Feb '27"
+    },
+    "milk": {
+      "prev": 17.17,
+      "pct": -0.1165,
+      "kind": "last",
+      "at": "2026-12-17T12:01:21Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "contract": "Dec '26",
+      "prev_net": -0.05
+    },
+    "meal": {
+      "prev": 334.2,
+      "pct": 0.0299,
+      "kind": "last",
+      "at": "2026-12-17T12:01:20Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": -7.09998
+    },
+    "soyoil": {
+      "prev": 55.98,
+      "pct": 1.8221,
+      "kind": "last",
+      "at": "2026-12-17T12:01:20Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": 1.61
+    },
+    "crude": {
+      "prev": 78.34,
+      "pct": 2.1828,
+      "kind": "last",
+      "at": "2026-12-17T12:01:22Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": 2.25999
+    },
+    "natgas": {
+      "prev": 3.897,
+      "pct": -0.7955,
+      "kind": "last",
+      "at": "2026-12-17T12:01:22Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": 0.045
+    },
+    "gold": {
+      "prev": 3638.8,
+      "pct": 1.6819,
+      "kind": "last",
+      "at": "2026-12-17T12:01:22Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": -99.30005
+    },
+    "silver": {
+      "prev": 41.381,
+      "pct": 4.9636,
+      "kind": "last",
+      "at": "2026-12-17T12:01:23Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16",
+      "prev_net": -1.557
+    },
+    "dollar": {
+      "prev": 106.62,
+      "pct": -0.3301,
+      "kind": "last",
+      "at": "2026-12-17T12:01:24Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16"
+    },
+    "sp500": {
+      "prev": 6893.46,
+      "pct": 1.1695,
+      "kind": "settle",
+      "date": "2026-12-16",
+      "prev_date": "2026-12-15"
+    },
+    "bitcoin": {
+      "prev": 43988.5391,
+      "pct": 3.8467,
+      "kind": "last",
+      "at": "2026-12-17T12:01:24Z",
+      "date": "2026-12-17",
+      "prev_date": "2026-12-16"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-17T12:01:24Z",
+    "quote_session": "2026-12-17",
+    "prev_close_session": "2026-12-16"
+  },
+  "basis_wow": {
+    "print": false,
+    "rows": [
+      {
+        "st": "OH",
+        "name": "Ohio",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 55,
+        "moved": 38,
+        "companies": 20
+      }
+    ],
+    "why": "the same states within 5 cents of the last print",
+    "snapshot": "2026-12-17T11:06:40Z"
+  },
+  "chart_series": {
+    "corn": [
+      4.65,
+      4.6025,
+      4.5825,
+      4.535,
+      4.555,
+      4.465,
+      4.44,
+      4.45,
+      4.4375,
+      4.3775
+    ],
+    "soybeans": [
+      12.62,
+      12.58,
+      12.5475,
+      12.645,
+      12.695,
+      12.72,
+      12.6425,
+      12.54,
+      12.405,
+      12.42
+    ]
+  },
+  "chart_dates": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16"
+    ],
+    "soybeans": [
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16"
+    ]
+  },
+  "chart_window": "Dec 3 - Dec 16",
+  "quote_strip": {
+    "asof": "2026-12-17T12:01:24Z",
+    "session": "2026-12-17",
+    "vs_session": "2026-12-16",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.3975,
+        "prev": 4.3775,
+        "pct": 0.4569,
+        "kind": "last",
+        "at": "2026-12-17T12:01:13Z"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.47,
+        "prev": 12.42,
+        "pct": 0.4026,
+        "kind": "last",
+        "at": "2026-12-17T12:01:14Z"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.485,
+        "prev": 5.4625,
+        "pct": 0.4119,
+        "kind": "last",
+        "at": "2026-12-17T12:01:16Z"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far, through Wed's settle",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−6 1/4¢ (−1.41%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "−22 1/4¢ (−1.76%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−14¢ (−2.50%)"
+        }
+      ]
+    },
+    {
+      "label": "Month to date",
+      "window": "month",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−19¢ (−4.16%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "−19¢ (−1.51%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−42 3/4¢ (−7.26%)"
+        }
+      ]
+    }
+  ],
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-17T12:03:56.397844+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 2,
+  "surprises": [
+    {
+      "commodity": "Silver",
+      "key": "silver",
+      "price": "$43.44",
+      "pct_change": 4.9636,
+      "direction": "up",
+      "surprise_magnitude": 2.0
+    },
+    {
+      "commodity": "Gold",
+      "key": "gold",
+      "price": "$3,700",
+      "pct_change": 1.6819,
+      "direction": "up",
+      "surprise_magnitude": 1.1
+    }
+  ],
+  "price_validation_clean": true,
+  "market_closed": false,
+  "market_status_reason": "open",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "market_move",
+    "tier": 3,
+    "key": "wheat",
+    "value": "2026-12-16:5.4625",
+    "headline": "March wheat fell 16½ cents Wednesday to $5.46¼",
+    "lead": [
+      "March wheat settled down 16½ cents Wednesday at $5.46¼, a 2.9% drop.",
+      "On 1,000 bushels that is $165.00."
+    ],
+    "figure": "$5.46¼",
+    "date": "2026-12-17",
+    "move_date": "2026-12-16",
+    "ledger": [
+      {
+        "id": "settle:wheat",
+        "value": 5.4625,
+        "unit": "bushel",
+        "file": "daily-archive",
+        "key": "locked_changes.wheat",
+        "as_of": "2026-12-16",
+        "sample": "14 settles",
+        "comparable": "wheat Mar '27",
+        "subject": "wheat",
+        "kind": "settle",
+        "change": -0.16500000000000004,
+        "pct": -2.9320302087960908
+      },
+      {
+        "id": "settle:wheat:prev",
+        "value": 5.6275,
+        "unit": "bushel",
+        "file": "daily-archive",
+        "key": "locked_changes.wheat",
+        "as_of": "2026-12-15",
+        "sample": "",
+        "comparable": "wheat Mar '27",
+        "kind": "history"
+      },
+      {
+        "id": "unit:1000bu",
+        "value": 1000,
+        "unit": "bushels",
+        "file": "",
+        "key": "",
+        "as_of": "2026-12-16",
+        "sample": "",
+        "comparable": "unit:1000bu",
+        "kind": "history"
+      }
+    ],
+    "withheld": []
+  },
+  "chart_dropped": {
+    "template": "T2",
+    "key": "wheat",
+    "reason": "too few settles of one contract (14)"
+  },
+  "first_published_at": "2026-12-17T12:03:56.397844+00:00"
+}

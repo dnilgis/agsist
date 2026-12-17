@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T00:46:50Z",
+ "updated": "2026-12-16T23:24:46Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, state hay reports",
  "note": "Confirmed trades as AMS reports them, $ per ton, by grade and bale type. Each report has its own date. Not blended with the NASS monthly prices in hay-prices.json.",
  "reports": [
@@ -161,7 +161,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -170,7 +170,7 @@
    "state_name": "Alabama",
    "title": "Alabama Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
-   "date": "2026-12-10",
+   "date": "2026-12-16",
    "week_ending": "2026-12-11",
    "last_reported": "2026-11-09",
    "tons": {
@@ -185,7 +185,7 @@
      "year": 15.0
     }
    },
-   "comment": "Hay prices steady. Trade moderate, with moderate supply and moderate demand.",
+   "comment": "Hay prices steady. Trade moderate, with moderate supply and moderate demand. Special Note: **This report will not be published on 12/24/26 due to Christmas Holidays, the report will resume week of 1/4/27**",
    "rows": [
     {
      "kind": "hay",
@@ -382,7 +382,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -392,7 +392,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -613,7 +613,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1529,7 +1529,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1539,7 +1539,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    },
    "title": "Iowa Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/18/2026",
@@ -1600,7 +1600,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1610,7 +1610,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1696,7 +1696,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1706,7 +1706,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1797,7 +1797,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1928,7 +1928,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -1938,7 +1938,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    },
    "title": "Montana Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -2210,7 +2210,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -2431,7 +2431,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -2712,7 +2712,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -2888,7 +2888,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -2898,7 +2898,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    },
    "title": "Utah Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
@@ -3104,7 +3104,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    },
    "title": "Nevada Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -3175,7 +3175,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3185,7 +3185,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3195,7 +3195,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3205,7 +3205,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3215,7 +3215,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3225,7 +3225,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3235,7 +3235,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3245,7 +3245,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3255,7 +3255,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3391,7 +3391,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3401,7 +3401,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 10 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -3822,7 +3822,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -4138,7 +4138,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -4289,7 +4289,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   },
   {
@@ -4299,7 +4299,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 5 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-16T00:46:50Z"
+    "checked": "2026-12-16T23:24:46Z"
    }
   }
  ]
