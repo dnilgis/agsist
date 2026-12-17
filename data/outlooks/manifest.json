@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-17T13:43:20+00:00",
+  "fetched_at": "2026-12-17T19:16:32+00:00",
   "files": {
     "noaa_prcp_30day.gif": {
       "bytes": 321489,
-      "changed": true,
+      "changed": false,
       "last_modified": "2026-12-17T13:31:56+00:00",
       "sha256": "d7262adf59b4546231b6bf9844b844c27b806ecc9761fb93ddb3a5d5a5b6cffa",
       "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead14/off14_prcp.gif",
@@ -12,7 +12,7 @@
     },
     "noaa_prcp_90day.gif": {
       "bytes": 345191,
-      "changed": true,
+      "changed": false,
       "last_modified": "2026-12-17T13:31:55+00:00",
       "sha256": "7bf9a57831df758d949f27b7f5cb170babe1e63298aca9d3d013dc1cc916f7bb",
       "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead01/off01_prcp.gif",
@@ -20,7 +20,7 @@
     },
     "noaa_temp_30day.gif": {
       "bytes": 280989,
-      "changed": true,
+      "changed": false,
       "last_modified": "2026-12-17T13:31:56+00:00",
       "sha256": "af10ba98be4b087953bd4beac5ecddfcb4ca205fd5fff4e8ee5db5ff38b1d13e",
       "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead14/off14_temp.gif",
@@ -29,18 +29,18 @@
     },
     "noaa_temp_90day.gif": {
       "bytes": 304027,
-      "changed": true,
+      "changed": false,
       "last_modified": "2026-12-17T13:31:55+00:00",
       "sha256": "d4ed1b558c8250858acb02648f3d4b3793ff29b98b020924e12be313d76410a6",
       "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead01/off01_temp.gif",
       "status": "ok"
     },
     "usdm_latest.png": {
-      "bytes": 385674,
-      "changed": false,
-      "data_valid": "2026-12-08",
-      "sha256": "265107a28043f6e6280932347507fecbb8ab0f2ba2a55573725317c300d60bac",
-      "source": "https://droughtmonitor.unl.edu/data/png/20261208/20261208_usdm.png",
+      "bytes": 390237,
+      "changed": true,
+      "data_valid": "2026-12-15",
+      "sha256": "e056de3e2ee1a68f5489921a19ee1daeebae0d3b860fe2ec8d2d4c97d27cdda2",
+      "source": "https://droughtmonitor.unl.edu/data/png/20261215/20261215_usdm.png",
       "status": "ok"
     }
   }
