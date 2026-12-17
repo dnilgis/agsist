@@ -217,17 +217,25 @@
   function asOfShort(cot, cx) {
     var rd = day(cot && cot.report_date);
     if (!rd) return '';
-    var rel = cx && iso(cx.report_date) === iso(cot.report_date) ? day(cx.release_date) : null;
+    var rel = shownRelease(cot, cx);
     return 'As of ' + DAY[rd.getDay()].slice(0, 3) + ', ' + short(rd) + (rel ? ', released ' + DAY[rel.getDay()].slice(0, 3) + ', ' + short(rel) : '');
   }
 
+  /* The release day printed beside a report: cot.json's release_date (fetch_cot.py, from
+     cot_calendar at fetch time), else the analysis file's for the same report, else none.
+     cot.json first since Dec 17, 2026: twice a week the analysis stays on the Wednesday
+     reports, and an analysis file written before the schedule changed named the old Friday. */
+  function shownRelease(cot, cx) {
+    if (cot && /^\d{4}-\d{2}-\d{2}$/.test(cot.release_date || '')) return day(cot.release_date);
+    return cx && iso(cx.report_date) === iso(cot && cot.report_date) ? day(cx.release_date) : null;
+  }
+
   /* "Positions as of Tuesday, Oct 27, released Friday, Oct 30." The release day
-     comes from the analysis file (cot_calendar.release_date) when it is the same
-     week; without it the line names the Tuesday alone. */
+     from shownRelease(); without it the line names the as-of day alone. */
   function asOf(cot, cx) {
     var rd = day(cot && cot.report_date);
     if (!rd) return '';
-    var rel = cx && iso(cx.report_date) === iso(cot.report_date) ? day(cx.release_date) : null;
+    var rel = shownRelease(cot, cx);
     return 'Positions as of ' + DAY[rd.getDay()] + ', ' + short(rd) + (rel ? ', released ' + DAY[rel.getDay()] + ', ' + short(rel) : '') + '.';
   }
 
@@ -316,12 +324,11 @@
   }
 
   /* "Week to Tue, Nov 3, 2026. Released Fri, Nov 6, 2026." Absolute dates with the year on every asset (kit v2);
-     the release day from the analysis for the same week, else cot.json's release_date, else left out. */
+     the release day from shownRelease() (cot.json's release_date, else the analysis for the same report). */
   function weekLine(cot, cx) {
     var rd = day(cot && cot.report_date);
     if (!rd) return '';
-    var r = cx && iso(cx.report_date) === iso(cot.report_date) && cx.release_date ? cx.release_date : cot.release_date;
-    var rl = /^\d{4}-\d{2}-\d{2}$/.test(r || '') ? day(r) : null;
+    var rl = shownRelease(cot, cx);
     function full(d) { return DAY[d.getDay()].slice(0, 3) + ', ' + short(d) + ', ' + d.getFullYear(); }
     return 'Week to ' + full(rd) + '.' + (rl ? ' Released ' + full(rl) + '.' : '');
   }

@@ -408,6 +408,7 @@ function renderVerdict(summary) {
   /* Benchmark review, Oct 29, 2026: the positions' Tuesday and the day CFTC released them, plainly at
      the top, so the count never reads as a live one. The release day is cot_analysis's own
      (cot_calendar.release_date), shown only when that file is for this same report. */
+  COT_REL = summary.release_date || null;
   if (date && summary.report_date) date.textContent = 'Positions held ' + cotWeekday(summary.report_date) + summary.report_date + cotReleased() + ' · CFTC Disaggregated, futures only';
 }
 /* 'Monday, ' for "December 14, 2026": the report's own weekday (Tuesday until Dec 8, 2026, then Monday or
@@ -418,9 +419,12 @@ function cotWeekday(s){
   if (mi < 0) return '';
   return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(+m[3], mi, +m[2])).getUTCDay()] + ', ';
 }
-/* ' · released Fri Oct 23' from cot-analysis.json's release_date, or '' */
+/* ' · released Fri Oct 23': cot.json's own release_date (COT_REL, fetch_cot.py from cot_calendar), else
+   cot-analysis.json's for this same report, else ''. cot.json first since Dec 17, 2026: twice a week the
+   analysis stays on the Wednesday reports, and one written before the change named the old Friday. */
+var COT_REL = null;
 function cotReleased(){
-  var r = cxAligned() && CX_A.release_date;
+  var r = (typeof COT_REL === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(COT_REL)) ? COT_REL : (cxAligned() && CX_A.release_date);
   var m = r && /^(\d{4})-(\d{2})-(\d{2})$/.exec(r);
   if (!m) return '';
   var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
