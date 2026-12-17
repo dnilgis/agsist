@@ -16,7 +16,8 @@
      "2026-11-12": 1588116.0,
      "2026-11-19": 1927879.0,
      "2026-11-26": 1325053.0,
-     "2026-12-03": 950817.0
+     "2026-12-03": 950817.0,
+     "2026-12-10": 1020499.0
     },
     "_first": {
      "2026/27": "2026-09-03"
@@ -37,7 +38,8 @@
      "2026-11-12": 1500958.0,
      "2026-11-19": 755816.0,
      "2026-11-26": 1427074.0,
-     "2026-12-03": 2268869.0
+     "2026-12-03": 2268869.0,
+     "2026-12-10": 1026532.0
     },
     "_first": {
      "2026/27": "2026-09-03"
@@ -58,13 +60,55 @@
      "2026-11-12": 344799.0,
      "2026-11-19": 564683.0,
      "2026-11-26": 836161.0,
-     "2026-12-03": 399883.0
+     "2026-12-03": 399883.0,
+     "2026-12-10": 493945.0
     }
    }
   }
  },
  "kind": "export-sales",
  "note": "Pre-written report stories, written as each USDA report comes out: the newest story per report, the release ids published (never twice) and the weekly history the season and marketing-year lines are counted on.",
+ "published": {
+  "export-sales": [
+   "export-sales:2026-12-10"
+  ]
+ },
  "seeded": "2026-12-13: weekly net sales of the 2026/27 marketing year, weeks ending Sep 3 to Dec 3, as each week was first committed to data/export-sales.json",
+ "stories": {
+  "export-sales": {
+   "day": "2026-12-17",
+   "headline": "Corn export sales 40.2 million bu, close to last week",
+   "kind": "export-sales",
+   "lines": [
+    "Corn sold so far: 43% of USDA's export estimate, behind the 5-year average of 52%.",
+    "Soybean net sales for 2026/27: 37.7 million bu (1.03 million t), down 55% from last week; the smallest soybean week since Nov 19.",
+    "Wheat net sales for 2026/27: 18.1 million bu (494,000 t), up 24% from last week."
+   ],
+   "made_at": "2026-12-17T14:44:31Z",
+   "outcome": {
+    "corn": {
+     "marketing_year": null,
+     "pct": 7.3,
+     "vs_last_week": "same"
+    },
+    "pace": "behind",
+    "soybeans": {
+     "marketing_year": "low-since",
+     "pct": -54.8,
+     "vs_last_week": "down"
+    },
+    "week": "2026-12-10",
+    "wheat": {
+     "marketing_year": null,
+     "pct": 23.5,
+     "vs_last_week": "up"
+    }
+   },
+   "release_id": "export-sales:2026-12-10",
+   "source": "USDA FAS Weekly Export Sales, week ending Dec 10",
+   "url": "/markets",
+   "v": 1
+  }
+ },
  "v": 1
 }
