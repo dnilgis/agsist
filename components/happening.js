@@ -77,6 +77,10 @@
   function nextBiz(s) { do { s = add(s, 1); } while (!bizDay(s)); return s; }
 
   /* scripts/cot_calendar.py release_date(as_of), ported */
+  /* the first twice-a-week as-of date (CFTC, Dec 14, 2026): reports from it on are Monday and Wednesday ones */
+  var SEMIWEEKLY_FROM = '2026-12-14';
+  /* the weekly record (scripts/cot_calendar.py weekly_record): every report before it, then the Wednesday ones */
+  function weeklyRecord(iso) { return iso < SEMIWEEKLY_FROM || wd(iso) === 3; }
   function cotRelease(asOf) {
     if (COT_OVERRIDE[asOf]) return COT_OVERRIDE[asOf];
     var mon = add(asOf, -((wd(asOf) + 6) % 7)), delay = 0;
@@ -113,10 +117,35 @@
     if (!a0) return out;
     var nr = cot.next_release && /^\d{4}-\d{2}-\d{2}$/.test(cot.next_release) ? cot.next_release : null;
     var tm = /^(\d{1,2}):(\d{2})$/.exec(cot.next_release_time_et || '15:30') || [0, 15, 30];
-    for (var k = 0; k <= 3; k++) {
-      var asOf = add(a0, 7 * k), day = k === 1 && nr ? nr : cotRelease(asOf), normal = add(asOf, 4 - ((wd(asOf) + 6) % 7));
+    function row(day, normal) {
       out.push({ key: 'cot', name: COT_NAME, href: '/cot', day: day, h: +tm[1], mi: +tm[2], at: etMs(day, +tm[1], +tm[2]),
-        moved: day > normal ? normal : null });
+        moved: normal && day > normal ? normal : null });
+    }
+    /* Twice a week from Dec 16, 2026 (Monday data out Wednesday, Wednesday data out Friday): the release days are
+       CFTC's own list, written into cot.json by scripts/fetch_cot.py (upcoming: as_of, release, ordinary); a
+       release CFTC has not set (null) is left out, never guessed. Without that list on a twice-a-week report, only
+       this report's day and next_release are shown. */
+    if (a0 >= SEMIWEEKLY_FROM) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(cot.release_date || '')) row(cot.release_date, null);
+      var up = Array.isArray(cot.upcoming) ? cot.upcoming : [];
+      if (!up.length && nr) row(nr, null);
+      up.forEach(function (u) {
+        if (u && /^\d{4}-\d{2}-\d{2}$/.test(u.release || '')) row(u.release, /^\d{4}-\d{2}-\d{2}$/.test(u.ordinary || '') ? u.ordinary : null);
+      });
+      return out;
+    }
+    for (var k = 0; k <= 3; k++) {
+      var asOf = add(a0, 7 * k);
+      if (asOf >= SEMIWEEKLY_FROM) break;          /* the once-a-week rule ends with the Dec 8, 2026 report */
+      var day = k === 1 && nr ? nr : cotRelease(asOf), normal = add(asOf, 4 - ((wd(asOf) + 6) % 7));
+      row(day, normal);
+    }
+    if (!Array.isArray(cot.upcoming) && nr && !out.some(function (o) { return o.day === nr; })) row(nr, null);
+    if (out.length < 4 && Array.isArray(cot.upcoming)) {
+      cot.upcoming.forEach(function (u) {
+        if (u && u.as_of >= SEMIWEEKLY_FROM && /^\d{4}-\d{2}-\d{2}$/.test(u.release || '') && !out.some(function (o) { return o.day === u.release; }))
+          row(u.release, /^\d{4}-\d{2}-\d{2}$/.test(u.ordinary || '') ? u.ordinary : null);
+      });
     }
     return out;
   }
@@ -184,11 +213,13 @@
     var h = (hist && hist.history && hist.history.corn) || [], rows = [];
     h.forEach(function (x) { if (x && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && typeof x.net === 'number') rows.push(x); });
     rows.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    /* twice a week: weeks are the weekly record, so "N weeks in a row" never counts a Monday report */
+    rows = rows.filter(function (x) { return weeklyRecord(x.date); });
     var a0 = cot && reportIso(cot.report_date), c = cot && cot.corn;
     /* cot.json is the report on /cot: history runs to its week, no further; history that has not caught up to it
        gets its week (and the week before) from cot.json's own net and prev, never invented */
     if (a0) rows = rows.filter(function (x) { return x.date <= a0; });
-    if (a0 && c && typeof c.net === 'number' && (!rows.length || rows[rows.length - 1].date < a0)) {
+    if (a0 && weeklyRecord(a0) && c && typeof c.net === 'number' && (!rows.length || rows[rows.length - 1].date < a0)) {
       if (typeof c.prev === 'number' && (!rows.length || rows[rows.length - 1].date < add(a0, -7))) rows.push({ date: add(a0, -7), net: c.prev });
       rows.push({ date: a0, net: c.net });
     }
@@ -294,7 +325,7 @@
   }
 
   /* ---- the page ---- */
-  var api = { cotRelease: cotRelease, cotEvents: cotEvents, icsEvents: icsEvents, cpEvents: cpEvents, pick: pick, words: words,
+  var api = { cotRelease: cotRelease, weeklyRecord: weeklyRecord, cotEvents: cotEvents, icsEvents: icsEvents, cpEvents: cpEvents, pick: pick, words: words,
     streak: streak, cotRows: cotRows, listHtml: listHtml, etMs: etMs, holiday: holiday };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;

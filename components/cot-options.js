@@ -195,8 +195,12 @@
 
   function sub(d, cotDate) {
     if (!d) return '';
-    var s = 'Held Tuesday, ' + day(d.report_date) + ', released ' + day(d.released) + '.';
-    if (cotDate && cotDate > d.report_date) s += ' The week of ' + day(cotDate) + ' is not in yet.';
+    /* No weekday is named: Tuesday until Dec 8, 2026, then the Wednesday report. Twice a week this table reads
+       the Wednesday reports only (scripts/cot_options.py), so a newer Monday report on the cards is said, not hidden. */
+    var s = 'Held ' + day(d.report_date) + ', released ' + day(d.released) + '.';
+    var mon = cotDate && cotDate >= '2026-12-14' && new Date(cotDate + 'T12:00:00Z').getUTCDay() === 1;
+    if (cotDate && cotDate > d.report_date) s += mon ? ' This table reads the Wednesday report once a week; the Monday report of ' + day(cotDate) + ' is not in it.'
+      : ' The week of ' + day(cotDate) + ' is not in yet.';
     return s;
   }
 

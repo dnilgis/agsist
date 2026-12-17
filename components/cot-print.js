@@ -66,7 +66,7 @@
   function nextLine(cot, cx, now) {
     var nr = cot && cot.next_release, hm = (cot && cot.next_release_time_et) || '15:30';
     if (!/^\d{4}-\d{2}-\d{2}$/.test(nr || '')) return '';
-    var r = G.release(cot, cx, now), w = G.when(nr, hm), mv = r.moved ? ' (moved from Friday for a holiday)' : '';
+    var r = G.release(cot, cx, now), w = G.when(nr, hm), mv = r.moved ? ' (moved for a holiday)' : '';
     if (r.state === 'due' || r.state === 'late') return 'A newer report was due ' + w + '. This sheet shows the one before it.';
     return 'Next report: ' + w + mv + '.';
   }
@@ -101,7 +101,7 @@
     var note = 'Funds: managed money, CFTC’s name for hedge funds and commodity trading advisers. Net: their long contracts minus short. '
       + 'Rank: the net as a share of open interest, against every week since ' + since + '.';
     var src = 'Source: CFTC Commitments of Traders, managed money, futures only. '
-      + (chart && chart.price ? G.SHORT[key] + ' price: front-month close each report Tuesday (Yahoo Finance), adjusted for contract rolls. ' : '')
+      + (chart && chart.price ? G.SHORT[key] + ' price: front-month close on each report day (Yahoo Finance), adjusted for contract rolls. ' : '')
       + K.SPEC_SRC + ' Not a price forecast.';
     var top = G.brief(key, cot, cxA);
     return { key: key, name: G.SHORT[key], title: 'Funds, week to ' + K.mdy(rd), asOf: G.weekLine(cot, cxA), top: top ? top.text : '',

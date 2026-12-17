@@ -68,6 +68,11 @@
      week (weekly reports only; a gap of more than 8 days ends it). rows: [{date, net}] sorted.
      -> {dir: 'bought'|'sold', weeks, total, start (the row the run starts from), text} for 3 weeks or more, else null */
   function run(rows) {
+    /* twice a week from Dec 14, 2026: weeks are the weekly record (scripts/cot_calendar.py weekly_record), every
+       report before it and then the Wednesday ones; a Monday report is never counted as a week */
+    var all = rows || [];
+    rows = all.filter(function (r) { return r.date < '2026-12-14' || dt(r.date).getDay() === 3; });
+    if (rows.length && all.length && rows[rows.length - 1] !== all[all.length - 1]) return null;   /* the latest is a Monday report */
     var sign = 0, weeks = 0, total = 0;
     for (var i = rows.length - 1; i > 0; i--) {
       if ((dt(rows[i].date) - dt(rows[i - 1].date)) / 86400000 > 8) break;
@@ -77,7 +82,7 @@
     }
     if (weeks < 3) return null;
     var dir = sign > 0 ? 'bought' : 'sold';
-    return { dir: dir, weeks: weeks, total: total, start: rows.length - 1 - weeks,
+    return { dir: dir, weeks: weeks, total: total, start: all.indexOf(rows[rows.length - 1 - weeks]),
       text: (dir === 'bought' ? 'Bought' : 'Sold') + ' in each of the last ' + weeks + ' weeks, ' + commas(total) + ' contracts in all.',
       tag: (dir === 'bought' ? 'Bought ' : 'Sold ') + weeks + ' weeks: ' + commas(total) };
   }
