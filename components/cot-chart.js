@@ -64,7 +64,7 @@
     var rel = cxA && cxA.release_date ? cxA.release_date : (cot && rep === last.date && /^\d{4}-\d{2}-\d{2}$/.test(cot.release_date || '') ? cot.release_date : null);
     var when = 'Week to ' + full(last.date) + '.' + (rel ? ' Released ' + full(rel) + '.' : '');
     var src = 'CFTC Commitments of Traders, managed money, futures only, week to ' + full(last.date) + (rel ? ', released ' + full(rel) : '') + '.'
-      + (price ? ' Price: front-month futures close each report Tuesday (Yahoo Finance), adjusted for contract rolls.' : '');
+      + (price ? ' Price: front-month futures close on each report day (Yahoo Finance), adjusted for contract rolls.' : '');
     var h = aligned && G.brief(key, cot, cx), an = aligned && G.answer(key, cot, cx);
     return { key: key, name: CHIP[key] || key, rows: rows, last: last, hi: hi, lo: lo, price: price, priceWhy: priceWhy,
       pLast: price ? pLast : null, headline: h ? h.text : null, headlineHtml: h ? h.html : null, head: h ? h.head : null, stand: h ? h.stand : '',
@@ -547,7 +547,7 @@
     var w = Math.max(280, Math.round(plot.clientWidth || 340)), h = Math.round(plot.clientHeight || 300);
     geo = layout(M, w, h, { fs: 12 });
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    svg.setAttribute('aria-label', M.name + ', managed money net position over the last ' + M.rows.length + ' weekly reports: ' + netWords(M.last.net)
+    svg.setAttribute('aria-label', M.name + ', managed money net position over the last ' + M.rows.length + ' reports: ' + netWords(M.last.net)
       + ' contracts on ' + mdy(M.last.date) + '; 52-week high ' + netWords(M.hi.net) + ' (' + md(M.hi.date) + '), low ' + netWords(M.lo.net) + ' (' + md(M.lo.date) + ').');
     svg.innerHTML = toSvg(geo) + '<line id="cc-rule" x1="0" x2="0" y1="' + geo.T + '" y2="' + geo.pB + '" stroke="var(--text-muted)" stroke-width="1" visibility="hidden"/>'
       + '<circle id="cc-hot" r="5" fill="var(--chart-1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>';
