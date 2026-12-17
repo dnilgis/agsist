@@ -382,7 +382,7 @@ window.cotMarket = function (api) {
       + row('The net position in ' + esc(c.unit), num(Math.abs(c.net) * c.contract_size)
             + ' ' + esc(c.unit) + ' net ' + (c.net > 0 ? 'long' : 'short'))
       + row('Producer / merchant net', num(c.commercial.net) + ' (' + pct(c.commercial.net_oi, 2) + ' of open interest)')
-      + row('Price on the as-of Tuesday', c.price === null ? 'not available' : num(c.price))
+      + row('Price on the as-of day', c.price === null ? 'not available' : num(c.price))
       + '</tbody></table></div></details>');
 
     host.innerHTML = o.join('');
