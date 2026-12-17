@@ -31,7 +31,7 @@
      /here draws the nearest county station's year with it). It resolves true once the
      print is drawn, false when it is not (the enhanced chart stays). The county page's own
      #rc-print mounts itself, as before. */
-  root.AgRainCountyPrint = { unpack: unpack, daysOf: daysOf, usualOf: usualOf, mount: mount, fitDays: fitDays, withStyle: withStyle, clauseState: clauseState };   // for test/rain-county-print.test.mjs
+  root.AgRainCountyPrint = { unpack: unpack, daysOf: daysOf, usualOf: usualOf, mount: mount, fitDays: fitDays, withStyle: withStyle };   // for test/rain-county-print.test.mjs
   var ART = '/components/rain-print-art.js?v=25', ENGINE = '/components/rain-print.js?v=109';
   // "Watch it draw" (2026-10-20): loaded only when a reader taps it
   var DRAW = '/components/rain-print-draw.js?v=5';
@@ -151,7 +151,7 @@
     return base + (base.indexOf('?') < 0 ? '?' : '&') + 'view=' + style + hash;
   }
   function styleLinks(style) {
-    doc.querySelectorAll('.rc-buy a, .rc-sell a, .h-rp-buy a').forEach(function (a) {
+    doc.querySelectorAll('.rc-sell a, .h-rp-buy a').forEach(function (a) {
       // only the links that name this print carry a view (the builder writes it); the bare "any year" link stays bare
       var h = a.getAttribute('href') || '';
       if (!/[?&]view=/.test(h)) return;
@@ -285,55 +285,23 @@
     });
   }
 
-  /* Clicks on the county page's two Rain Print offers (the line under the print, .rc-buy, and the block under the month table,
-     .rc-sell) are counted as rain_print_promo_click with a placement and the source tag (2026-11-26; the block's links were not
-     counted before). No ZIP, name or place beyond the page's own path. Beacon transport: the click leaves the page. */
+  /* Clicks on the county page's Rain Print offer (the block right under the print, .rc-sell; Dec 17, 2026: the one offer, the small
+     line inside the figure is gone) are counted as rain_print_promo_click with a placement and the source tag (2026-11-26). No ZIP,
+     name or place beyond the page's own path. Beacon transport: the click leaves the page. */
   function track() {
     var go = function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('.rc-buy a, .rc-sell a') : null;
+      var a = e.target && e.target.closest ? e.target.closest('.rc-sell a') : null;
       if (!a || !/^\/rain-print(?:[?#]|$)/.test(a.getAttribute('href') || '')) return;
       try {
         if (typeof root.gtag === 'function') root.gtag('event', 'rain_print_promo_click', {
-          placement: a.classList.contains('rc-ly') ? 'county-preview-lastyear' : a.closest('.rc-buy') ? 'county-preview' : 'county-sell', src: 'rain-county', page: root.location.pathname, transport_type: 'beacon' });
+          placement: 'county-sell', src: 'rain-county', page: root.location.pathname, transport_type: 'beacon' });
       } catch (x) {}
     };
     doc.addEventListener('click', go, true);
     doc.addEventListener('auxclick', go, true);
   }
 
-  /* Last year's dated clause in the line under the print (2026-11-26): the page was built with it through the framed cutoff
-     (data-framed-until, from data/rain-print.json; never data-until, the site's date gate in loader.js, which would hide the
-     whole line the day after); once the Chicago date is past that day, the plain text shows in its place and the clause
-     and its button go unseen, in place (rain-county.css .rc-buy-late), so nothing moves. window.AGSIST_TODAY ("YYYY-MM-DD") is
-     set only by tests. */
-  /* '' (through the framed cutoff), 'last' (the print cutoff's own day, when it falls after the framed one, on a page that
-     carries the last-day text: "Last day" is true that day alone) or 'late' (any other day past the framed cutoff).
-     Dates are YYYY-MM-DD, compared as text. */
-  function clauseState(t, until, printUntil, hasLast) {
-    var iso = /^\d{4}-\d{2}-\d{2}$/;
-    if (!(iso.test(t || '') && iso.test(until || '')) || t <= until) return '';
-    return hasLast && iso.test(printUntil || '') && printUntil > until && t === printUntil ? 'last' : 'late';
-  }
-  function dateClause() {
-    var b = doc.querySelector('.rc-buy[data-framed-until]');
-    if (!b) return;
-    var t = typeof root.AGSIST_TODAY === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(root.AGSIST_TODAY) ? root.AGSIST_TODAY : '';
-    if (!t) {
-      try { t = new root.Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { t = ''; }
-    }
-    var st = clauseState(t, b.getAttribute('data-framed-until'), b.getAttribute('data-print-until'), !!b.querySelector('.rc-b-c'));
-    if (!st) return;
-    /* Dec 6, 2026: the day after the framed cutoff is still the print's last day (print_christmas_cutoff, data-print-until):
-       that day alone the line says so and last year's button stays first and gold; the day after, the late line below. */
-    if (st === 'last') { b.classList.add('rc-buy-last'); return; }
-    b.classList.add('rc-buy-late');
-    /* Dec 4, 2026: through the cutoff last year's button leads (first, gold); past it that button leaves the row and this
-       year's becomes the gold one. The line is still held unseen when this runs (before the print draws), so nothing moves. */
-    var ly = b.querySelector('.rc-ly'), mk = b.querySelector('.rc-mk');
-    if (ly) ly.style.display = 'none';
-    if (mk) { mk.classList.remove('btn-secondary'); mk.classList.add('btn-primary'); }
-  }
-  if (doc && doc.getElementById('rc-print')) { track(); dateClause(); }
+  if (doc && doc.getElementById('rc-print')) track();
   var own = doc && doc.getElementById('rc-print');
   if (own) mount(own);
 })(typeof window !== 'undefined' ? window : this);
