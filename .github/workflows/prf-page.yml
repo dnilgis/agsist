@@ -42,6 +42,8 @@ jobs:
           python-version: "3.12"
       - name: Arithmetic, wiring, helpers
         run: |
+          # the PRF grid files are on agsist-data (scripts/prf_grid_hosted.py); the outlook selftest reads them
+          python scripts/prf_grid_hosted.py restore
           node --test test/prf-math.test.mjs test/prf-check.test.mjs test/prf-page.test.mjs test/prf-outlook.test.mjs test/prf-sponsor.test.mjs
           python scripts/fetch_prf_outlook.py --selftest
       - name: The page is what the stamper writes
