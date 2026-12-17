@@ -13,7 +13,7 @@
   },
   {
    "cls": "live",
-   "html": "Extension <b>signed Dec 12, 2026</b>",
+   "html": "Extension <b>renewed Dec 12, 2026</b>",
    "slot": "hr1520"
   }
  ],
@@ -32,7 +32,7 @@
   },
   {
    "k": "Extended",
-   "v": "The President signed H.R.&nbsp;1520 on Dec 12, 2026. It runs the farm bill through at least <span class=\"num\">Sep 30, 2027</span>. Milk stays off permanent law through 2027. The record, last updated Dec 15, has no law number yet.",
+   "v": "H.R.&nbsp;1520 <b>became Public Law 119-163</b> on Dec 12, 2026. It runs the farm bill through at least <span class=\"num\">Sep 30, 2027</span>; milk stays off permanent law through 2027.",
    "slot": "hr1520"
   },
   {
@@ -143,9 +143,9 @@
   },
   {
    "stage": "Deadline",
-   "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520 renewed it, signed Dec 12, 2026",
+   "desc": "Extension lapsed &middot; Sep 30, 2026. H.R.&nbsp;1520 renewed it as Public Law 119-163, Dec 12, 2026",
    "mk": "done",
-   "label": "signed",
+   "label": "law",
    "slot": "hr1520"
   }
  ],
@@ -160,7 +160,7 @@
    "date": "Jan 1, 2027",
    "iso": "2027-01-01",
    "what": "Milk stays off permanent law",
-   "means": "H.R. 1520 was signed Dec 12, 2026, so the 1949 Act does not start with milk. Milk stays off it through 2027.",
+   "means": "H.R. 1520 became Public Law 119-163 on Dec 12, 2026, so the 1949 Act does not start with milk. Milk stays off it through 2027.",
    "slot": "hr1520"
   },
   {
@@ -294,7 +294,7 @@
      "src": "afbf"
     },
     {
-     "t": "<b>Milk stays off permanent law through Dec 31, 2027.</b> H.R. 1520 was signed Dec 12, 2026. Without it, CRS put the parity support price at 252% of the market price (July 2025).",
+     "t": "<b>Milk stays off permanent law through Dec 31, 2027.</b> H.R. 1520 became Public Law 119-163 on Dec 12, 2026. Without it, CRS put the parity support price at 252% of the market price (July 2025).",
      "src": "crs75",
      "until": "2027-01-01",
      "slot": "hr1520"
@@ -574,7 +574,7 @@
     "senate": "2026-12-11: cloture invoked 85-14 (Record Vote 303); budget waiver 70-25 (304); Senate agreed 82-14 (Record Vote 305) to the House amendment to the Senate amendment; motion to concur with SA 7051 tabled by voice vote",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
     "read": "2026-12-14",
-    "president": "presented to the President 2026-12-11; signed 2026-12-12, no public law number yet (GPO record updated 2026-12-15T06:23Z, read 2026-12-16)"
+    "president": "presented to the President 2026-12-11; became Public Law 119-163 on 2026-12-12 (GPO record updated 2026-12-16T18:36Z, read 2026-12-16)"
    }
   },
   "congress_ends": {
@@ -615,8 +615,8 @@
   }
  },
  "inline": {
-  "o-o1": "The extension ran out Sep 30 and was renewed Dec 12. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. H.R.&nbsp;1520 was signed Dec 12, 2026, extending it through at least Sep 30, 2027.",
-  "o-faq": "On December 11 Congress sent the President H.R. 1520, and it was signed on December 12, 2026. It extends the 2018 farm bill through at least <b>September 30, 2027</b>, and keeps milk off permanent law through December 31, 2027."
+  "o-o1": "The extension ran out Sep 30 and was renewed Dec 12. Most of what you depend on kept running.</h3><p class=\"o1-lede\">Crop insurance, ARC and PLC and SNAP kept running. New CRP enrollment, six programs with no budget baseline and two small dairy programs stopped. The extension (P.L.&nbsp;119&ndash;37, Div.&nbsp;E &sect;5002) ran through FY2026 and crop year 2026. H.R.&nbsp;1520 became Public Law 119-163 on Dec 12, 2026, extending it through at least Sep 30, 2027.",
+  "o-faq": "H.R. 1520 became Public Law 119-163 on December 12, 2026. It extends the 2018 farm bill through at least <b>September 30, 2027</b>, and keeps milk off permanent law through December 31, 2027."
  },
  "outcome": {
   "_note": "H.R. 1520 watch (the bill outcome reader, hourly in the policy radar slot). The page says law or vetoed only from the official bill status record: a Public Law number with its dated action, or a 'Vetoed by President.' action. A pocket veto is never claimed; until then the page says only that the record, as of its own last update, shows no signature (never a date or a law number from news). texts[state] fill the elements tagged slot hr1520 (pills, tldr, tracker, next90, byOperation.dairy.lines), the inline slots (o-o1: the Oct 1 heading and lede; o-faq: the FAQ answer), status_facts.stopgap.cleared.president and one farm-bill-status answer line (its review_by is never moved). Edit the texts here; the reader writes state, law, date, as_of, seen and record_updated.",
@@ -626,12 +626,12 @@
    "number": 1520,
    "slot": "hr1520"
   },
-  "state": "signed",
-  "law": "",
+  "state": "law",
+  "law": "119-163",
   "date": "2026-12-12",
   "as_of": "2026-12-14",
   "seen": "2026-12-16",
-  "record_updated": "2026-12-15T06:23:22Z",
+  "record_updated": "2026-12-16T18:36:20Z",
   "answer": {
    "id": "farm-bill-status",
    "source_url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
