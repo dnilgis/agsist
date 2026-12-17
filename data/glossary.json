@@ -445,7 +445,7 @@
    ],
    "flags": "",
    "short": "Commodity Futures Trading Commission: the federal agency that oversees futures markets and publishes the weekly Commitments of Traders report.",
-   "long": "The Commitments of Traders report shows who holds futures positions as of Tuesday, released Friday afternoon. AGSIST's fund positioning page reads it.",
+   "long": "The Commitments of Traders report shows who holds futures positions. CFTC publishes it twice a week: positions as of Monday come out Wednesday afternoon, positions as of Wednesday come out Friday afternoon. AGSIST's fund positioning page reads it.",
    "see": [
     {
      "href": "/cot",
