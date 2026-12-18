@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<script src="/components/desk-frame.js?v=1"></script>
+<title>Ship prints | AGSIST</title>
+<!-- The owner's desk for shipping Rain Prints (subs worker v5.85, Dec 18, 2026). A tab of /desk; not linked from
+     anywhere else and noindex. Every call needs LIST_TOKEN, sent only in the Authorization header, never in an
+     address; the box starts filled with the desk's token when this browser keeps one (agsist-elev-admin-token) and
+     this page never stores it. It lists the paid prints and framed prints by serial, product, town and year, never
+     the buyer's name, address or email. Mark shipped writes the carrier and tracking number on the order and starts
+     the buyer email job: the buyer gets one "Your Rain Print is on its way" email with the carrier's tracking link.
+     No analytics on this page. -->
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--text:#1E2125;--dim:#5E6475;--line:#d6d9d2;--accent:#2B5C8A;--warn:#A8321E;--ok:#2f6b3a;--r-md:4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1c1a;--panel:#252623;--text:#e9edeb;--dim:#b4b8b1;--line:#3a3c37;--accent:#8db6d8;--warn:#e08a78;--ok:#8fc79a}}
+:root[data-theme="dark"]{--bg:#1b1c1a;--panel:#252623;--text:#e9edeb;--dim:#b4b8b1;--line:#3a3c37;--accent:#8db6d8;--warn:#e08a78;--ok:#8fc79a}
+html,body{background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:16px 12px 60px}
+h1{font-size:1.35rem;margin:0 0 .3rem}
+h2{font-size:1.05rem;margin:1.2rem 0 .4rem}
+p{margin:.3rem 0;color:var(--dim)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin:12px 0}
+label{display:block;font-size:.85rem;font-weight:600;margin:.2rem 0 .15rem}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:.35rem .5rem;border:1px solid var(--line);border-radius:var(--r-md);background:var(--bg);color:var(--text)}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 1rem;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.quiet{background:transparent;color:var(--accent)}
+button[disabled]{opacity:.55;cursor:default}
+:root[data-theme="dark"] button:not(.quiet){color:#10151a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button:not(.quiet){color:#10151a}}
+.ord{border-top:1px solid var(--line);padding:12px 0}
+.ord:first-of-type{border-top:0;padding-top:0}
+.ord h3{font-size:1rem;margin:0 0 .15rem}
+.who{font-size:.9rem;color:var(--dim);margin:.15rem 0}
+.warn{color:var(--warn);font-weight:600}
+.good{color:var(--ok);font-weight:600}
+.f{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;margin-top:.5rem}
+.acts{display:flex;gap:10px;margin-top:.5rem;flex-wrap:wrap}
+.sure{margin-top:.5rem;padding:8px 10px;border:1px solid var(--accent);border-radius:var(--r-md)}
+.sure p{color:var(--text);margin:0 0 .4rem}
+.out{font-size:.9rem;margin-top:.3rem}
+.out:empty{display:none}
+.out.bad{color:var(--warn)}.out.good{color:var(--ok)}
+.empty{color:var(--dim)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ship prints</h1>
+  <p>Paid prints and framed prints from the last 120 days. When a box goes out, pick the carrier, type the tracking number and tap Mark shipped. The customer gets one email with the tracking link a few minutes later. You can fix a wrong number here until that email goes.</p>
+
+  <section data-desk-tok>
+    <label for="tok">Token (LIST_TOKEN)</label>
+    <input id="tok" type="password" autocomplete="off" spellcheck="false">
+    <p>This page never stores it. Never put it in a link.</p>
+  </section>
+
+  <div id="state" class="out" role="status">Reading...</div>
+  <h2>To ship</h2>
+  <section id="todo"><p class="empty">Reading...</p></section>
+  <h2>Shipped</h2>
+  <section id="done"><p class="empty">Reading...</p></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://agsist-api.dnilgis.workers.dev/desk/rp-shipped';
+  var $ = function (id) { return document.getElementById(id); };
+  try { $('tok').value = localStorage.getItem('agsist-elev-admin-token') || ''; } catch (e) {}
+  /* the carriers and the shape of each tracking number: the worker's own (RPO_CARRIERS), checked again there */
+  var CARRIERS = {
+    ups: { name: 'UPS', re: /^1Z[0-9A-Z]{16}$/, url: 'https://www.ups.com/track?tracknum=', hint: '1Z and 16 letters or digits' },
+    usps: { name: 'USPS', re: /^(\d{20,22}|\d{26}|\d{30}|\d{34}|[A-Z]{2}\d{9}US)$/, url: 'https://tools.usps.com/go/TrackConfirmAction?tLabels=', hint: '20 to 22 digits, or like EC123456789US' },
+    fedex: { name: 'FedEx', re: /^(\d{12}|\d{15}|\d{20}|\d{22}|\d{34})$/, url: 'https://www.fedex.com/fedextrack/?trknbr=', hint: '12 or 15 digits' }
+  };
+  var PRODUCT = { print12x18: 'Print', framed12x18: 'Framed' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[c]; }); }
+  function day(t) {
+    var d = new Date(t);
+    return isNaN(d) ? '' : d.toLocaleDateString('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric' });
+  }
+  function tidy(t) { return String(t || '').toUpperCase().replace(/[\s-]+/g, ''); }
+  function serial(r) { return r.serial ? 'No. ' + String(r.serial).padStart(4, '0') : 'No serial yet'; }
+  function what(r) { return (PRODUCT[r.product] || 'Print') + (r.product === 'framed12x18' && r.frame_color ? ' (' + r.frame_color + ' frame)' : ''); }
+  function call(body) {
+    var tok = $('tok').value.trim();
+    if (!tok) return Promise.resolve({ ok: false, error: 'Paste the token to see this.' });
+    return fetch(API, { method: body ? 'POST' : 'GET', body: body ? JSON.stringify(body) : undefined, cache: 'no-store', referrerPolicy: 'no-referrer',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok } })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.status === 403) return { ok: false, error: 'The token was not accepted.' };
+          if (r.status === 404 && !j.error) return { ok: false, error: 'The worker cannot mark shipping yet (v5.85 not deployed).' };
+          return j;
+        });
+      }, function () { return { ok: false, error: 'Could not reach the worker.' }; });
+  }
+  function form(r, fix) {
+    var c = r.shipped && CARRIERS[r.shipped.carrier] ? r.shipped.carrier : 'ups';
+    var id = 'n' + String(r.key).replace(/[^0-9a-f]/g, '').slice(-12);
+    return '<div class="f"><div><label for="c-' + id + '">Carrier</label><select id="c-' + id + '" data-carrier>' +
+      Object.keys(CARRIERS).map(function (k) { return '<option value="' + k + '"' + (k === c ? ' selected' : '') + '>' + CARRIERS[k].name + '</option>'; }).join('') +
+      '</select></div><div><label for="t-' + id + '">Tracking number</label><input id="t-' + id + '" data-tracking autocomplete="off" spellcheck="false" inputmode="text" value="' +
+      esc(fix && r.shipped ? r.shipped.tracking : '') + '"></div></div>' +
+      '<div class="acts"><button type="button" data-act="ask">' + (fix ? 'Fix the number' : 'Mark shipped') + '</button></div>' +
+      '<div class="sure" hidden><p></p><div class="acts"><button type="button" data-act="send">Yes, mark it and email the buyer</button><button type="button" class="quiet" data-act="cancel">Cancel</button></div></div>' +
+      '<div class="out" role="status"></div>';
+  }
+  function card(r) {
+    var d = document.createElement('div');
+    d.className = 'ord';
+    d.setAttribute('data-key', r.key);
+    d.setAttribute('data-serial', serial(r));
+    var h = '<h3>' + esc(serial(r)) + ': ' + esc(what(r)) + ', ' + esc(r.place || 'no town') + (r.year ? ', ' + esc(r.year) : '') + '</h3>';
+    h += '<p class="who">Paid ' + esc(day(r.paid_at)) + '. ' + (r.approved_at ? 'Proof approved ' + esc(day(r.approved_at)) + '.' : '<span class="warn">Proof not approved yet.</span>') +
+      (r.gift ? ' A gift.' : '') + '</p>';
+    if (r.ship_mailed) {
+      var s = r.shipped || {}, C = CARRIERS[s.carrier];
+      h += '<p class="who"><span class="good">Shipped ' + esc(day(s.at)) + ' with ' + esc(C ? C.name : s.carrier) + '</span>, ' + esc(s.tracking) +
+        (C ? ' (<a href="' + esc(C.url + encodeURIComponent(s.tracking)) + '" target="_blank" rel="noopener noreferrer">track it</a>)' : '') +
+        '. The buyer was told ' + esc(day(r.ship_mailed.at)) + '.</p>';
+    } else if (r.shipped) {
+      var s2 = r.shipped, C2 = CARRIERS[s2.carrier];
+      h += '<p class="who">Marked shipped ' + esc(day(s2.at)) + ' with ' + esc(C2 ? C2.name : s2.carrier) + ', ' + esc(s2.tracking) +
+        '. <span class="warn">The buyer email has not gone yet</span>' + (r.dispatch && r.dispatch.job !== 'started' ? ' (the email job did not start: ' + esc(r.dispatch.job) + '; the half-hourly run sends it)' : '') + '.</p>';
+      h += form(r, true);
+    } else {
+      h += form(r, false);
+    }
+    d.innerHTML = h;
+    return d;
+  }
+  function fill(id, rows, none) {
+    var box = $(id);
+    box.innerHTML = '';
+    if (!rows.length) { box.innerHTML = '<p class="empty">' + esc(none) + '</p>'; return; }
+    rows.forEach(function (r) { box.appendChild(card(r)); });
+  }
+  function bySerial(a, b) { return (a.serial || 1e9) - (b.serial || 1e9) || (a.key < b.key ? -1 : 1); }
+  function load() {
+    $('state').textContent = 'Reading...';
+    $('state').className = 'out';
+    call().then(function (j) {
+      if (!j || j.ok !== true || !Array.isArray(j.rows)) {
+        $('state').textContent = (j && j.error) || 'The worker sent something unexpected.';
+        $('state').className = 'out bad';
+        ['todo', 'done'].forEach(function (id) { $(id).innerHTML = '<p class="empty">Nothing read.</p>'; });
+        return;
+      }
+      var todo = j.rows.filter(function (r) { return !r.ship_mailed; }).sort(bySerial);
+      var done = j.rows.filter(function (r) { return r.ship_mailed; }).sort(bySerial);
+      $('state').textContent = todo.filter(function (r) { return !r.shipped; }).length + ' to ship, ' + done.length + ' shipped and told.' +
+        (j.stripe !== 'ok' ? ' Payments not checked against Stripe (' + j.stripe + ').' : '');
+      fill('todo', todo, 'Nothing waiting to ship.');
+      fill('done', done, 'None shipped in the last 120 days.');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-act]');
+    if (!b) return;
+    var ord = b.closest('.ord'), out = ord.querySelector('.out'), sure = ord.querySelector('.sure');
+    var c = ord.querySelector('[data-carrier]').value, t = tidy(ord.querySelector('[data-tracking]').value), C = CARRIERS[c];
+    var act = b.getAttribute('data-act');
+    if (act === 'cancel') { sure.hidden = true; out.textContent = ''; return; }
+    if (act === 'ask') {
+      if (!C || !C.re.test(t)) { out.textContent = 'That is not a ' + (C ? C.name : '') + ' tracking number (' + (C ? C.hint : 'pick a carrier') + ').'; out.className = 'out bad'; sure.hidden = true; return; }
+      out.textContent = '';
+      sure.querySelector('p').textContent = 'Email the buyer that ' + ord.getAttribute('data-serial') + ' shipped with ' + C.name + ', tracking ' + t + '?';
+      sure.hidden = false;
+      return;
+    }
+    if (act !== 'send') return;
+    [].forEach.call(ord.querySelectorAll('button'), function (x) { x.disabled = true; });
+    out.textContent = 'Saving...';
+    out.className = 'out';
+    call({ key: ord.getAttribute('data-key'), carrier: c, tracking: t }).then(function (j) {
+      if (j && j.ok) {
+        out.textContent = (j.corrected ? 'Fixed. ' : 'Marked shipped. ') + (j.job === 'started' ? 'The buyer email goes out in a few minutes.' : 'The buyer email goes out with the next half-hourly run.');
+        out.className = 'out good';
+        sure.hidden = true;
+        setTimeout(load, 2500);
+        return;
+      }
+      out.textContent = 'Not saved: ' + ((j && j.error) || 'no answer');
+      out.className = 'out bad';
+      sure.hidden = true;
+      [].forEach.call(ord.querySelectorAll('button'), function (x) { x.disabled = false; });
+    });
+  });
+  $('tok').addEventListener('change', load);
+  load();
+})();
+</script>
+</body>
+</html>
