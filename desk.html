@@ -101,6 +101,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
     <a href="#gifts" data-tab="gifts">Gift cards</a>
     <a href="#bidreports" data-tab="bidreports">Bid reports</a>
     <a href="#barnlistings" data-tab="barnlistings">Barn listings</a>
+    <a href="#ship" data-tab="ship">Ship prints</a>
   </nav>
 
   <div id="desk"><p id="loading">Reading...</p></div>
@@ -163,7 +164,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
      the page that holds it; Overview is this page's own cards. ---------- */
   var TABS = [['overview', 'Overview', null], ['today', 'Today list', '/desk/today.html'], ['elevators', 'Elevators', '/desk/elevators.html'],
     ['haymow', 'Haymow', '/desk/haymow.html'], ['gifts', 'Gift cards', '/desk/gifts.html'], ['bidreports', 'Bid reports', '/desk/bid-reports.html'],
-    ['barnlistings', 'Barn listings', '/desk/barn-listings.html']];
+    ['barnlistings', 'Barn listings', '/desk/barn-listings.html'], ['ship', 'Ship prints', '/desk/ship.html']];
   var PAGE = {};
   TABS.forEach(function (t) { PAGE[t[0]] = t[2]; });
   var FRAMES = {};
@@ -660,6 +661,7 @@ summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:32px}
       var bp = Object.keys(o.by_product || {});
       if (bp.length) t += '<p>' + bp.map(function (k) { return esc(PRODUCT[k] || k) + ' ' + num(o.by_product[k]); }).join(', ') + (o.gifts_paid ? '; ' + num(o.gifts_paid) + ' bought as gifts' : '') + '.</p>';
       t += '<p>Waiting on the buyer’s proof answer: ' + num(o.waiting_approval) + (o.overdue ? ', <span class="red">' + num(o.overdue) + ' over 3 business days</span>' : '') + '.</p>';
+      if (typeof o.to_ship === 'number') t += '<p>Prints to ship: ' + num(o.to_ship) + (o.ship_unmailed ? ', <span class="red">' + num(o.ship_unmailed) + ' shipped with the buyer email not gone yet</span>' : '') + '. <a href="#ship">Ship prints tab</a></p>';
       if (o.stripe !== 'ok') t += '<p class="red">Payments are not checked against Stripe (' + esc(o.stripe) + '): the amounts are only what the worker recorded.</p>';
       return t;
     });
