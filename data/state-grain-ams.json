@@ -1,15 +1,15 @@
 {
  "schema": "agsist-state-grain-ams/1",
- "generated": "2026-12-17T23:25:12Z",
+ "generated": "2026-12-18T23:25:11Z",
  "method": "USDA AMS state daily grain reports through My Market News. Country elevator bids only. Basis is USDA's reported figure, withheld where USDA's rows disagree or too few regions report.",
  "states": {
   "IA": {
    "name": "Iowa",
    "report_id": 2850,
    "report": "Iowa Daily Cash Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 14:40:56",
-   "source": "USDA AMS, Iowa Daily Cash Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 14:25:05",
+   "source": "USDA AMS, Iowa Daily Cash Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -17,21 +17,21 @@
      "crop": "corn",
      "current": {
       "regions": 6,
-      "price_lo": 3.905,
-      "price_hi": 4.295,
-      "avg_price": 4.0924,
+      "price_lo": 3.9125,
+      "price_hi": 4.2925,
+      "avg_price": 4.1007,
       "avg_n": 6,
       "basis": {
        "H": {
         "label": "Mar",
-        "lo": -51,
+        "lo": -50,
         "hi": -12,
         "regions": 6
        }
       },
       "month": "H",
       "avg_basis": {
-       "H": -32
+       "H": -31
       }
      }
     },
@@ -39,15 +39,15 @@
      "crop": "soybeans",
      "current": {
       "regions": 6,
-      "price_lo": 11.715,
-      "price_hi": 12.105,
-      "avg_price": 11.9192,
+      "price_lo": 11.8125,
+      "price_hi": 12.2125,
+      "avg_price": 12.0365,
       "avg_n": 6,
       "basis": {
        "F": {
         "label": "Jan",
-        "lo": -88,
-        "hi": -49,
+        "lo": -90,
+        "hi": -50,
         "regions": 6
        }
       },
@@ -65,25 +65,25 @@
    },
    "usda_state_avg": {
     "corn": {
-     "price": 4.09,
-     "basis": -33,
+     "price": 4.1,
+     "basis": -32,
      "month": "H"
     },
     "soybeans": {
-     "price": 11.93,
+     "price": 12.04,
      "basis": -67,
      "month": "F"
     }
    },
-   "daily_line": "USDA's Iowa average cash bids: corn $4.09 (32 under Mar), soybeans $11.92 (68 under Jan). USDA AMS, Iowa Daily Cash Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Iowa average cash bids: corn $4.10 (31 under Mar), soybeans $12.04 (68 under Jan). USDA AMS, Iowa Daily Cash Grain Bids, Dec 18, 2026."
   },
   "IL": {
    "name": "Illinois",
    "report_id": 3192,
    "report": "Illinois Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 12:58:33",
-   "source": "USDA AMS, Illinois Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 12:51:30",
+   "source": "USDA AMS, Illinois Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -91,14 +91,14 @@
      "crop": "corn",
      "current": {
       "regions": 7,
-      "price_lo": 3.945,
-      "price_hi": 4.585,
-      "avg_price": 4.1928,
+      "price_lo": 3.9325,
+      "price_hi": 4.5825,
+      "avg_price": 4.1902,
       "avg_n": 7,
       "basis": {
        "H": {
         "label": "Mar",
-        "lo": -47,
+        "lo": -48,
         "hi": 17,
         "regions": 7
        }
@@ -113,9 +113,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 7,
-      "price_lo": 12.025,
-      "price_hi": 13.065,
-      "avg_price": 12.437,
+      "price_lo": 12.1425,
+      "price_hi": 13.1825,
+      "avg_price": 12.5533,
       "avg_n": 7,
       "basis": {
        "F": {
@@ -135,9 +135,9 @@
      "crop": "wheat_srw",
      "new_crop": {
       "regions": 2,
-      "price_lo": 5.0625,
-      "price_hi": 5.3625,
-      "avg_price": 5.1875,
+      "price_lo": 5.065,
+      "price_hi": 5.365,
+      "avg_price": 5.19,
       "avg_n": 2,
       "basis": {
        "N": {
@@ -149,7 +149,7 @@
       },
       "month": "N",
       "avg_basis": {
-       "N": -47
+       "N": -48
       },
       "delivery": "Jun to Jul 2027"
      }
@@ -160,15 +160,15 @@
     "not_plain": 0,
     "other_points": 20
    },
-   "daily_line": "USDA's Illinois average cash bids: corn $4.19 (22 under Mar), soybeans $12.44 (16 under Jan). USDA AMS, Illinois Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Illinois average cash bids: corn $4.19 (22 under Mar), soybeans $12.55 (16 under Jan). USDA AMS, Illinois Grain Bids, Dec 18, 2026."
   },
   "NE": {
    "name": "Nebraska",
    "report_id": 3225,
    "report": "Nebraska Daily Elevator Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 13:05:54",
-   "source": "USDA AMS, Nebraska Daily Elevator Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 13:06:31",
+   "source": "USDA AMS, Nebraska Daily Elevator Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -176,9 +176,9 @@
      "crop": "corn",
      "current": {
       "regions": 7,
-      "price_lo": 3.945,
-      "price_hi": 4.665,
-      "avg_price": 4.1761,
+      "price_lo": 3.9425,
+      "price_hi": 4.6625,
+      "avg_price": 4.1745,
       "avg_n": 7,
       "basis": {
        "H": {
@@ -198,9 +198,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 6,
-      "price_lo": 11.095,
-      "price_hi": 11.995,
-      "avg_price": 11.7607,
+      "price_lo": 11.2125,
+      "price_hi": 12.1125,
+      "avg_price": 11.8782,
       "avg_n": 6,
       "basis": {
        "F": {
@@ -227,9 +227,9 @@
      "crop": "wheat_hrw",
      "current": {
       "regions": 6,
-      "price_lo": 4.935,
-      "price_hi": 5.315,
-      "avg_price": 5.1757,
+      "price_lo": 4.9475,
+      "price_hi": 5.3275,
+      "avg_price": 5.1882,
       "avg_n": 6,
       "basis": {
        "H": {
@@ -251,15 +251,15 @@
     "not_plain": 6,
     "other_points": 0
    },
-   "daily_line": "USDA's Nebraska average cash bids: corn $4.18 (24 under Mar), soybeans $11.76 (83 under Jan). USDA AMS, Nebraska Daily Elevator Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Nebraska average cash bids: corn $4.17 (24 under Mar), soybeans $11.88 (83 under Jan). USDA AMS, Nebraska Daily Elevator Grain Bids, Dec 18, 2026."
   },
   "KS": {
    "name": "Kansas",
    "report_id": 2886,
    "report": "Kansas Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 14:08:03",
-   "source": "USDA AMS, Kansas Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 13:14:10",
+   "source": "USDA AMS, Kansas Daily Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -267,9 +267,9 @@
      "crop": "corn",
      "current": {
       "regions": 5,
-      "price_lo": 4.065,
-      "price_hi": 4.665,
-      "avg_price": 4.3433,
+      "price_lo": 4.0625,
+      "price_hi": 4.6625,
+      "avg_price": 4.3408,
       "avg_n": 5,
       "basis": {
        "H": {
@@ -289,9 +289,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 4,
-      "price_lo": 11.495,
-      "price_hi": 11.895,
-      "avg_price": 11.7325,
+      "price_lo": 11.6125,
+      "price_hi": 12.0125,
+      "avg_price": 11.85,
       "avg_n": 4,
       "basis": {
        "F": {
@@ -311,9 +311,9 @@
      "crop": "wheat_hrw",
      "current": {
       "regions": 5,
-      "price_lo": 5.165,
-      "price_hi": 5.315,
-      "avg_price": 5.2333,
+      "price_lo": 5.1775,
+      "price_hi": 5.3275,
+      "avg_price": 5.2345,
       "avg_n": 5,
       "basis": {
        "H": {
@@ -325,7 +325,7 @@
       },
       "month": "H",
       "avg_basis": {
-       "H": -73
+       "H": -74
       }
      }
     },
@@ -333,9 +333,9 @@
      "crop": "wheat_hw",
      "current": {
       "regions": 2,
-      "price_lo": 4.965,
-      "price_hi": 5.315,
-      "avg_price": 5.1025,
+      "price_lo": 4.9775,
+      "price_hi": 5.3275,
+      "avg_price": 5.115,
       "avg_n": 2,
       "basis": {
        "H": {
@@ -357,15 +357,15 @@
     "not_plain": 6,
     "other_points": 27
    },
-   "daily_line": "USDA's Kansas average cash bids: corn $4.34 (7 under Mar), soybeans $11.73 (86 under Jan). USDA AMS, Kansas Daily Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Kansas average cash bids: corn $4.34 (7 under Mar), soybeans $11.85 (86 under Jan). USDA AMS, Kansas Daily Grain Bids, Dec 18, 2026."
   },
   "MN": {
    "name": "Southern Minnesota",
    "report_id": 3049,
    "report": "Southern Minnesota Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 13:03:35",
-   "source": "USDA AMS, Southern Minnesota Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 12:50:26",
+   "source": "USDA AMS, Southern Minnesota Daily Grain Bids, Dec 18, 2026",
    "single_area": true,
    "stale": false,
    "crops": {
@@ -373,9 +373,9 @@
      "crop": "corn",
      "current": {
       "regions": 1,
-      "price_lo": 3.815,
-      "price_hi": 4.115,
-      "avg_price": 4.0067,
+      "price_lo": 3.8125,
+      "price_hi": 4.1125,
+      "avg_price": 4.0042,
       "avg_n": 1,
       "basis": {
        "H": {
@@ -395,9 +395,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 1,
-      "price_lo": 11.8925,
-      "price_hi": 12.0225,
-      "avg_price": 11.9663,
+      "price_lo": 12.01,
+      "price_hi": 12.14,
+      "avg_price": 12.0838,
       "avg_n": 1,
       "basis": {
        "H": {
@@ -419,15 +419,15 @@
     "not_plain": 0,
     "other_points": 0
    },
-   "daily_line": "USDA's Southern Minnesota average cash bids: corn $4.01 (41 under Mar), soybeans $11.97 (61 under Mar). USDA AMS, Southern Minnesota Daily Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Southern Minnesota average cash bids: corn $4.00 (41 under Mar), soybeans $12.08 (61 under Mar). USDA AMS, Southern Minnesota Daily Grain Bids, Dec 18, 2026."
   },
   "SD": {
    "name": "South Dakota",
    "report_id": 3186,
    "report": "South Dakota Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 13:25:09",
-   "source": "USDA AMS, South Dakota Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 13:32:21",
+   "source": "USDA AMS, South Dakota Daily Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -435,9 +435,9 @@
      "crop": "corn",
      "current": {
       "regions": 5,
-      "price_lo": 3.495,
-      "price_hi": 4.035,
-      "avg_price": 3.7048,
+      "price_lo": 3.4925,
+      "price_hi": 4.0325,
+      "avg_price": 3.7023,
       "avg_n": 5,
       "basis": {
        "H": {
@@ -457,9 +457,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 5,
-      "price_lo": 11.6725,
-      "price_hi": 12.2725,
-      "avg_price": 11.9109,
+      "price_lo": 11.79,
+      "price_hi": 12.39,
+      "avg_price": 12.0284,
       "avg_n": 5,
       "basis": {
        "F": {
@@ -487,9 +487,9 @@
      "protein": "14.0%",
      "current": {
       "regions": 4,
-      "price_lo": 5.065,
-      "price_hi": 5.585,
-      "avg_price": 5.4722,
+      "price_lo": 5.0875,
+      "price_hi": 5.6075,
+      "avg_price": 5.4947,
       "avg_n": 4,
       "basis": {
        "H": {
@@ -509,9 +509,9 @@
      "crop": "wheat_hrw",
      "current": {
       "regions": 4,
-      "price_lo": 4.465,
-      "price_hi": 5.065,
-      "avg_price": 4.9175,
+      "price_lo": 4.4775,
+      "price_hi": 5.0775,
+      "avg_price": 4.93,
       "avg_n": 4,
       "basis": {
        "H": {
@@ -533,15 +533,15 @@
     "not_plain": 2,
     "other_points": 0
    },
-   "daily_line": "USDA's South Dakota average cash bids: corn $3.70 (71 under Mar), soybeans $11.91 (66 under Mar). USDA AMS, South Dakota Daily Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's South Dakota average cash bids: corn $3.70 (71 under Mar), soybeans $12.03 (66 under Mar). USDA AMS, South Dakota Daily Grain Bids, Dec 18, 2026."
   },
   "ND": {
    "name": "North Dakota",
    "report_id": 3878,
    "report": "North Dakota Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 13:17:52",
-   "source": "USDA AMS, North Dakota Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 13:00:35",
+   "source": "USDA AMS, North Dakota Daily Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -549,21 +549,21 @@
      "crop": "corn",
      "current": {
       "regions": 5,
-      "price_lo": 3.465,
-      "price_hi": 3.865,
-      "avg_price": 3.6713,
+      "price_lo": 3.6125,
+      "price_hi": 3.8125,
+      "avg_price": 3.7208,
       "avg_n": 5,
       "basis": {
        "H": {
         "label": "Mar",
-        "lo": -95,
-        "hi": -55,
+        "lo": -80,
+        "hi": -60,
         "regions": 5
        }
       },
       "month": "H",
       "avg_basis": {
-       "H": -74
+       "H": -69
       }
      }
     },
@@ -571,9 +571,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 5,
-      "price_lo": 11.7725,
-      "price_hi": 12.1725,
-      "avg_price": 11.999,
+      "price_lo": 12.04,
+      "price_hi": 12.29,
+      "avg_price": 12.114,
       "avg_n": 5,
       "basis": {
        "F": {
@@ -584,7 +584,7 @@
        },
        "H": {
         "label": "Mar",
-        "lo": -80,
+        "lo": -65,
         "hi": -40,
         "regions": 5
        }
@@ -592,7 +592,7 @@
       "month": "H",
       "avg_basis": {
        "F": -60,
-       "H": -57
+       "H": -58
       }
      }
     },
@@ -601,9 +601,9 @@
      "protein": "14.0%",
      "current": {
       "regions": 5,
-      "price_lo": 5.535,
-      "price_hi": 5.785,
-      "avg_price": 5.6604,
+      "price_lo": 5.5575,
+      "price_hi": 5.8075,
+      "avg_price": 5.6954,
       "avg_n": 5,
       "basis": {
        "H": {
@@ -615,7 +615,7 @@
       },
       "month": "H",
       "avg_basis": {
-       "H": -47
+       "H": -46
       }
      }
     }
@@ -625,15 +625,15 @@
     "not_plain": 0,
     "other_points": 0
    },
-   "daily_line": "USDA's North Dakota average cash bids: corn $3.67 (74 under Mar), soybeans $12.00 (57 under Mar). USDA AMS, North Dakota Daily Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's North Dakota average cash bids: corn $3.72 (69 under Mar), soybeans $12.11 (58 under Mar). USDA AMS, North Dakota Daily Grain Bids, Dec 18, 2026."
   },
   "IN": {
    "name": "Indiana",
    "report_id": 3463,
    "report": "Indiana Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 14:30:17",
-   "source": "USDA AMS, Indiana Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 13:02:20",
+   "source": "USDA AMS, Indiana Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -641,14 +641,14 @@
      "crop": "corn",
      "current": {
       "regions": 7,
-      "price_lo": 4.085,
-      "price_hi": 4.615,
-      "avg_price": 4.4076,
+      "price_lo": 4.1025,
+      "price_hi": 4.6125,
+      "avg_price": 4.4068,
       "avg_n": 7,
       "basis": {
        "H": {
         "label": "Mar",
-        "lo": -33,
+        "lo": -31,
         "hi": 20,
         "regions": 7
        }
@@ -660,9 +660,9 @@
      },
      "new_crop": {
       "regions": 5,
-      "price_lo": 4.195,
-      "price_hi": 4.7275,
-      "avg_price": 4.4481,
+      "price_lo": 4.215,
+      "price_hi": 4.7525,
+      "avg_price": 4.4729,
       "avg_n": 5,
       "basis": {
        "U": {
@@ -680,7 +680,7 @@
       },
       "month": "Z",
       "avg_basis": {
-       "U": -15,
+       "U": -14,
        "Z": -29
       },
       "delivery": "Sep to Nov 2027"
@@ -690,9 +690,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 7,
-      "price_lo": 12.325,
-      "price_hi": 12.565,
-      "avg_price": 12.4823,
+      "price_lo": 12.4425,
+      "price_hi": 12.6825,
+      "avg_price": 12.5941,
       "avg_n": 7,
       "basis": {
        "F": {
@@ -704,7 +704,7 @@
       },
       "month": "F",
       "avg_basis": {
-       "F": -11
+       "F": -12
       }
      }
     },
@@ -712,9 +712,9 @@
      "crop": "wheat_srw",
      "current": {
       "regions": 5,
-      "price_lo": 5.125,
-      "price_hi": 5.475,
-      "avg_price": 5.246,
+      "price_lo": 5.105,
+      "price_hi": 5.455,
+      "avg_price": 5.226,
       "avg_n": 5,
       "basis": {
        "H": {
@@ -731,9 +731,9 @@
      },
      "new_crop": {
       "regions": 6,
-      "price_lo": 5.0625,
-      "price_hi": 5.6625,
-      "avg_price": 5.2831,
+      "price_lo": 5.065,
+      "price_hi": 5.665,
+      "avg_price": 5.2855,
       "avg_n": 6,
       "basis": {
        "N": {
@@ -756,15 +756,15 @@
     "not_plain": 1,
     "other_points": 17
    },
-   "daily_line": "USDA's Indiana average cash bids: corn $4.41 (1 under Mar), soybeans $12.48 (11 under Jan). USDA AMS, Indiana Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Indiana average cash bids: corn $4.41 (1 under Mar), soybeans $12.59 (12 under Jan). USDA AMS, Indiana Grain Bids, Dec 18, 2026."
   },
   "OH": {
    "name": "Ohio",
    "report_id": 2851,
    "report": "Ohio Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 14:21:18",
-   "source": "USDA AMS, Ohio Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 12:59:13",
+   "source": "USDA AMS, Ohio Daily Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -772,8 +772,8 @@
      "crop": "corn",
      "current": {
       "regions": 1,
-      "price_lo": 3.965,
-      "price_hi": 4.165,
+      "price_lo": 3.9625,
+      "price_hi": 4.1625,
       "avg_price": null,
       "avg_n": 1,
       "basis": {
@@ -788,8 +788,8 @@
      },
      "new_crop": {
       "regions": 1,
-      "price_lo": 3.865,
-      "price_hi": 4.1875,
+      "price_lo": 3.8625,
+      "price_hi": 4.2125,
       "avg_price": null,
       "avg_n": 1,
       "basis": {
@@ -814,9 +814,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 2,
-      "price_lo": 11.995,
-      "price_hi": 12.595,
-      "avg_price": 12.3575,
+      "price_lo": 12.1125,
+      "price_hi": 12.7125,
+      "avg_price": 12.475,
       "avg_n": 2,
       "basis": {
        "F": {
@@ -836,8 +836,8 @@
      "crop": "wheat_srw",
      "current": {
       "regions": 1,
-      "price_lo": 4.625,
-      "price_hi": 4.625,
+      "price_lo": 4.605,
+      "price_hi": 4.605,
       "avg_price": null,
       "avg_n": 1,
       "basis": {
@@ -852,9 +852,9 @@
      },
      "new_crop": {
       "regions": 2,
-      "price_lo": 4.625,
-      "price_hi": 4.9625,
-      "avg_price": 4.914,
+      "price_lo": 4.605,
+      "price_hi": 4.965,
+      "avg_price": 4.9138,
       "avg_n": 2,
       "basis": {
        "H": {
@@ -872,7 +872,7 @@
       },
       "month": "N",
       "avg_basis": {
-       "H": -61,
+       "H": -59,
        "N": -75
       },
       "delivery": "Jun to Jul 2027"
@@ -884,15 +884,15 @@
     "not_plain": 0,
     "other_points": 20
    },
-   "daily_line": "USDA's Ohio average cash bids: soybeans $12.36 (24 under Jan). USDA AMS, Ohio Daily Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Ohio average cash bids: soybeans $12.47 (24 under Jan). USDA AMS, Ohio Daily Grain Bids, Dec 18, 2026."
   },
   "MO": {
    "name": "Missouri",
    "report_id": 2932,
    "report": "Missouri Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "published": "12/17/2026 13:15:32",
-   "source": "USDA AMS, Missouri Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "published": "12/18/2026 13:02:00",
+   "source": "USDA AMS, Missouri Daily Grain Bids, Dec 18, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -900,9 +900,9 @@
      "crop": "corn",
      "current": {
       "regions": 5,
-      "price_lo": 3.915,
-      "price_hi": 4.465,
-      "avg_price": 4.2217,
+      "price_lo": 3.9125,
+      "price_hi": 4.4625,
+      "avg_price": 4.2192,
       "avg_n": 5,
       "basis": {
        "H": {
@@ -922,9 +922,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 6,
-      "price_lo": 11.895,
-      "price_hi": 12.345,
-      "avg_price": 12.2317,
+      "price_lo": 12.0125,
+      "price_hi": 12.4625,
+      "avg_price": 12.3492,
       "avg_n": 6,
       "basis": {
        "F": {
@@ -944,21 +944,21 @@
      "crop": "wheat_srw",
      "current": {
       "regions": 5,
-      "price_lo": 4.225,
-      "price_hi": 5.225,
-      "avg_price": 4.885,
+      "price_lo": 4.405,
+      "price_hi": 5.205,
+      "avg_price": 4.895,
       "avg_n": 5,
       "basis": {
        "H": {
         "label": "Mar",
-        "lo": -130,
+        "lo": -110,
         "hi": -30,
         "regions": 5
        }
       },
       "month": "H",
       "avg_basis": {
-       "H": -64
+       "H": -61
       }
      }
     }
@@ -968,7 +968,7 @@
     "not_plain": 0,
     "other_points": 17
    },
-   "daily_line": "USDA's Missouri average cash bids: corn $4.22 (19 under Mar), soybeans $12.23 (36 under Jan). USDA AMS, Missouri Daily Grain Bids, Dec 17, 2026."
+   "daily_line": "USDA's Missouri average cash bids: corn $4.22 (19 under Mar), soybeans $12.35 (36 under Jan). USDA AMS, Missouri Daily Grain Bids, Dec 18, 2026."
   }
  },
  "terminals": {
@@ -976,8 +976,8 @@
    "name": "Minneapolis",
    "report_id": 3046,
    "report": "Minneapolis Daily Grain Report",
-   "report_date": "2026-12-17",
-   "source": "USDA AMS, Minneapolis Daily Grain Report, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "source": "USDA AMS, Minneapolis Daily Grain Report, Dec 18, 2026",
    "stale": false,
    "bids": [
     {
@@ -986,8 +986,8 @@
      "period": "2027-05",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 4.155,
-     "price_hi": 4.195,
+     "price_lo": 4.1625,
+     "price_hi": 4.2025,
      "basis_month": "May",
      "basis_lo": -35,
      "basis_hi": -31
@@ -998,8 +998,8 @@
      "period": "2027-06",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 4.2325,
-     "price_hi": 4.2625,
+     "price_lo": 4.2475,
+     "price_hi": 4.2775,
      "basis_month": "Jul",
      "basis_lo": -35,
      "basis_hi": -32
@@ -1010,8 +1010,8 @@
      "period": "current",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 11.895,
-     "price_hi": 12.195,
+     "price_lo": 12.0125,
+     "price_hi": 12.3125,
      "basis_month": "Jan",
      "basis_lo": -70,
      "basis_hi": -40
@@ -1022,8 +1022,8 @@
      "period": "2027-05",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 12.265,
-     "price_hi": 12.265,
+     "price_lo": 12.3925,
+     "price_hi": 12.3925,
      "basis_month": "May",
      "basis_lo": -35,
      "basis_hi": -35
@@ -1034,8 +1034,8 @@
      "period": "2027-06",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 12.295,
-     "price_hi": 12.305,
+     "price_lo": 12.4275,
+     "price_hi": 12.4375,
      "basis_month": "Jul",
      "basis_lo": -36,
      "basis_hi": -35
@@ -1047,8 +1047,8 @@
      "protein": "11.0%",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 6.135,
-     "price_hi": 6.135,
+     "price_lo": 6.1575,
+     "price_hi": 6.1575,
      "basis_month": "Mar",
      "basis_lo": 0,
      "basis_hi": 0
@@ -1060,8 +1060,8 @@
      "protein": "12.0%",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 6.135,
-     "price_hi": 6.135,
+     "price_lo": 6.1575,
+     "price_hi": 6.1575,
      "basis_month": "Mar",
      "basis_lo": 0,
      "basis_hi": 0
@@ -1073,8 +1073,8 @@
      "protein": "13.0%",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 6.135,
-     "price_hi": 6.135,
+     "price_lo": 6.1575,
+     "price_hi": 6.1575,
      "basis_month": "Mar",
      "basis_lo": 0,
      "basis_hi": 0
@@ -1085,8 +1085,8 @@
    "name": "Kansas City wheat",
    "report_id": 3223,
    "report": "Kansas City Board of Trade Daily Wheat Bids",
-   "report_date": "2026-12-17",
-   "source": "USDA AMS, Kansas City Board of Trade Daily Wheat Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "source": "USDA AMS, Kansas City Board of Trade Daily Wheat Bids, Dec 18, 2026",
    "stale": false,
    "bids": [
     {
@@ -1095,11 +1095,11 @@
      "period": "current",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.865,
-     "price_hi": 6.965,
+     "price_lo": 6.9275,
+     "price_hi": 7.0275,
      "basis_month": "Mar",
-     "basis_lo": 90,
-     "basis_hi": 100
+     "basis_lo": 95,
+     "basis_hi": 105
     },
     {
      "crop": "wheat_hrw",
@@ -1108,11 +1108,11 @@
      "protein": "11.0%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.885,
-     "price_hi": 6.985,
+     "price_lo": 6.9275,
+     "price_hi": 7.0275,
      "basis_month": "Mar",
-     "basis_lo": 92,
-     "basis_hi": 102
+     "basis_lo": 95,
+     "basis_hi": 105
     },
     {
      "crop": "wheat_hrw",
@@ -1121,11 +1121,11 @@
      "protein": "11.2%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.895,
-     "price_hi": 6.995,
+     "price_lo": 6.9275,
+     "price_hi": 7.0275,
      "basis_month": "Mar",
-     "basis_lo": 93,
-     "basis_hi": 103
+     "basis_lo": 95,
+     "basis_hi": 105
     },
     {
      "crop": "wheat_hrw",
@@ -1134,11 +1134,11 @@
      "protein": "11.4%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.895,
-     "price_hi": 6.995,
+     "price_lo": 6.9275,
+     "price_hi": 7.0275,
      "basis_month": "Mar",
-     "basis_lo": 93,
-     "basis_hi": 103
+     "basis_lo": 95,
+     "basis_hi": 105
     },
     {
      "crop": "wheat_hrw",
@@ -1147,8 +1147,8 @@
      "protein": "11.6%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1160,8 +1160,8 @@
      "protein": "11.8%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1173,8 +1173,8 @@
      "protein": "12.0%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 7.055,
-     "price_hi": 7.155,
+     "price_lo": 7.0675,
+     "price_hi": 7.1675,
      "basis_month": "Mar",
      "basis_lo": 109,
      "basis_hi": 119
@@ -1186,8 +1186,8 @@
      "protein": "12.2%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 7.055,
-     "price_hi": 7.155,
+     "price_lo": 7.0675,
+     "price_hi": 7.1675,
      "basis_month": "Mar",
      "basis_lo": 109,
      "basis_hi": 119
@@ -1199,8 +1199,8 @@
      "protein": "12.4%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.985,
-     "price_hi": 7.085,
+     "price_lo": 6.9975,
+     "price_hi": 7.0975,
      "basis_month": "Mar",
      "basis_lo": 102,
      "basis_hi": 112
@@ -1212,8 +1212,8 @@
      "protein": "12.6%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1225,8 +1225,8 @@
      "protein": "12.8%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1238,8 +1238,8 @@
      "protein": "13.0%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1251,8 +1251,8 @@
      "protein": "13.2%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1264,8 +1264,8 @@
      "protein": "13.4%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 6.965,
-     "price_hi": 7.065,
+     "price_lo": 6.9775,
+     "price_hi": 7.0775,
      "basis_month": "Mar",
      "basis_lo": 100,
      "basis_hi": 110
@@ -1277,8 +1277,8 @@
      "protein": "13.6%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 7.095,
-     "price_hi": 7.195,
+     "price_lo": 7.1075,
+     "price_hi": 7.2075,
      "basis_month": "Mar",
      "basis_lo": 113,
      "basis_hi": 123
@@ -1290,8 +1290,8 @@
      "protein": "13.8%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 7.145,
-     "price_hi": 7.245,
+     "price_lo": 7.1575,
+     "price_hi": 7.2575,
      "basis_month": "Mar",
      "basis_lo": 118,
      "basis_hi": 128
@@ -1303,8 +1303,8 @@
      "protein": "14.0%",
      "mode": "Rail",
      "freight": "F.O.B.",
-     "price_lo": 7.365,
-     "price_hi": 7.465,
+     "price_lo": 7.3775,
+     "price_hi": 7.4775,
      "basis_month": "Mar",
      "basis_lo": 140,
      "basis_hi": 150
@@ -1315,8 +1315,8 @@
    "name": "Iowa-Southern Minnesota barge terminals",
    "report_id": 3043,
    "report": "Iowa-Southern Minnesota Barge Terminal Grain Bids",
-   "report_date": "2026-12-17",
-   "source": "USDA AMS, Iowa-Southern Minnesota Barge Terminal Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "source": "USDA AMS, Iowa-Southern Minnesota Barge Terminal Grain Bids, Dec 18, 2026",
    "stale": false,
    "bids": [
     {
@@ -1326,8 +1326,8 @@
      "location": "North Iowa MS River",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 3.855,
-     "price_hi": 4.165,
+     "price_lo": 3.8525,
+     "price_hi": 4.1625,
      "basis_month": "Mar",
      "basis_lo": -56,
      "basis_hi": -25
@@ -1339,8 +1339,8 @@
      "location": "South Iowa MS River",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 4.165,
-     "price_hi": 4.165,
+     "price_lo": 4.1625,
+     "price_hi": 4.1625,
      "basis_month": "Mar",
      "basis_lo": -25,
      "basis_hi": -25
@@ -1352,8 +1352,8 @@
      "location": "North Iowa MS River",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 11.995,
-     "price_hi": 12.275,
+     "price_lo": 12.1125,
+     "price_hi": 12.3925,
      "basis_month": "Jan",
      "basis_lo": -60,
      "basis_hi": -32
@@ -1365,8 +1365,8 @@
      "location": "South Iowa MS River",
      "mode": "Truck",
      "freight": "Delivered",
-     "price_lo": 12.2525,
-     "price_hi": 12.2525,
+     "price_lo": 12.37,
+     "price_hi": 12.37,
      "basis_month": "Mar",
      "basis_lo": -32,
      "basis_hi": -32
@@ -1379,8 +1379,8 @@
    "name": "Louisiana and Texas Gulf",
    "report_id": 3147,
    "report": "Louisiana and Texas Export Bids",
-   "report_date": "2026-12-17",
-   "source": "USDA AMS, Louisiana and Texas Export Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "source": "USDA AMS, Louisiana and Texas Export Bids, Dec 18, 2026",
    "stale": false,
    "bids": [
     {
@@ -1390,8 +1390,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 5.165,
-     "price_hi": 5.235,
+     "price_lo": 5.1625,
+     "price_hi": 5.2325,
      "basis_month": "Mar",
      "basis_lo": 75,
      "basis_hi": 82
@@ -1403,8 +1403,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 5.305,
-     "price_hi": 5.315,
+     "price_lo": 5.3025,
+     "price_hi": 5.3125,
      "basis_month": "Mar",
      "basis_lo": 89,
      "basis_hi": 90
@@ -1416,8 +1416,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 5.305,
-     "price_hi": 5.335,
+     "price_lo": 5.3025,
+     "price_hi": 5.3325,
      "basis_month": "Mar",
      "basis_lo": 89,
      "basis_hi": 92
@@ -1429,8 +1429,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 5.355,
-     "price_hi": 5.355,
+     "price_lo": 5.3525,
+     "price_hi": 5.3525,
      "basis_month": "Mar",
      "basis_lo": 94,
      "basis_hi": 94
@@ -1442,8 +1442,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 13.735,
-     "price_hi": 13.745,
+     "price_lo": 13.8525,
+     "price_hi": 13.8625,
      "basis_month": "Jan",
      "basis_lo": 114,
      "basis_hi": 115
@@ -1455,8 +1455,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 13.755,
-     "price_hi": 13.785,
+     "price_lo": 13.8725,
+     "price_hi": 13.9025,
      "basis_month": "Jan",
      "basis_lo": 116,
      "basis_hi": 119
@@ -1468,8 +1468,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 13.7325,
-     "price_hi": 13.7525,
+     "price_lo": 13.85,
+     "price_hi": 13.87,
      "basis_month": "Mar",
      "basis_lo": 116,
      "basis_hi": 118
@@ -1481,8 +1481,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 13.6725,
-     "price_hi": 13.6825,
+     "price_lo": 13.79,
+     "price_hi": 13.8,
      "basis_month": "Mar",
      "basis_lo": 110,
      "basis_hi": 111
@@ -1494,8 +1494,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 6.075,
-     "price_hi": 6.125,
+     "price_lo": 6.055,
+     "price_hi": 6.105,
      "basis_month": "Mar",
      "basis_lo": 55,
      "basis_hi": 60
@@ -1507,8 +1507,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 6.275,
-     "price_hi": 6.325,
+     "price_lo": 6.255,
+     "price_hi": 6.305,
      "basis_month": "Mar",
      "basis_lo": 75,
      "basis_hi": 80
@@ -1520,8 +1520,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 6.375,
-     "price_hi": 6.375,
+     "price_lo": 6.355,
+     "price_hi": 6.355,
      "basis_month": "Mar",
      "basis_lo": 85,
      "basis_hi": 85
@@ -1533,8 +1533,8 @@
      "location": "Gulf Coast Ports - LA",
      "mode": "Barge",
      "freight": "C.I.F.",
-     "price_lo": 6.325,
-     "price_hi": 6.375,
+     "price_lo": 6.305,
+     "price_hi": 6.355,
      "basis_month": "Mar",
      "basis_lo": 80,
      "basis_hi": 85
@@ -1545,8 +1545,8 @@
    "name": "Portland (Pacific Northwest)",
    "report_id": 3148,
    "report": "Portland Daily Grain Bids",
-   "report_date": "2026-12-17",
-   "source": "USDA AMS, Portland Daily Grain Bids, Dec 17, 2026",
+   "report_date": "2026-12-18",
+   "source": "USDA AMS, Portland Daily Grain Bids, Dec 18, 2026",
    "stale": false,
    "bids": [
     {
@@ -1568,8 +1568,8 @@
      "protein": "13.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.405,
-     "price_hi": 6.605,
+     "price_lo": 6.4275,
+     "price_hi": 6.6275,
      "basis_month": "Mar",
      "basis_lo": 27,
      "basis_hi": 47
@@ -1582,8 +1582,8 @@
      "protein": "14.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.685,
-     "price_hi": 6.835,
+     "price_lo": 6.7075,
+     "price_hi": 6.8575,
      "basis_month": "Mar",
      "basis_lo": 55,
      "basis_hi": 70
@@ -1596,8 +1596,8 @@
      "protein": "14.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.685,
-     "price_hi": 6.835,
+     "price_lo": 6.7075,
+     "price_hi": 6.8575,
      "basis_month": "Mar",
      "basis_lo": 55,
      "basis_hi": 70
@@ -1610,8 +1610,8 @@
      "protein": "14.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.685,
-     "price_hi": 6.835,
+     "price_lo": 6.7075,
+     "price_hi": 6.8575,
      "basis_month": "Mar",
      "basis_lo": 55,
      "basis_hi": 70
@@ -1624,8 +1624,8 @@
      "protein": "14.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.685,
-     "price_hi": 6.835,
+     "price_lo": 6.7075,
+     "price_hi": 6.8575,
      "basis_month": "Mar",
      "basis_lo": 55,
      "basis_hi": 70
@@ -1638,8 +1638,8 @@
      "protein": "15.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.805,
-     "price_hi": 6.955,
+     "price_lo": 6.8275,
+     "price_hi": 6.9775,
      "basis_month": "Mar",
      "basis_lo": 67,
      "basis_hi": 82
@@ -1652,8 +1652,8 @@
      "protein": "16.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.925,
-     "price_hi": 7.075,
+     "price_lo": 6.9475,
+     "price_hi": 7.0975,
      "basis_month": "Mar",
      "basis_lo": 79,
      "basis_hi": 94
@@ -1665,8 +1665,8 @@
      "location": "Pacific Ports",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 5.965,
-     "price_hi": 6.165,
+     "price_lo": 5.9775,
+     "price_hi": 6.1775,
      "basis_month": "Mar",
      "basis_lo": 0,
      "basis_hi": 20
@@ -1679,8 +1679,8 @@
      "protein": "11.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.265,
-     "price_hi": 6.465,
+     "price_lo": 6.2775,
+     "price_hi": 6.4775,
      "basis_month": "Mar",
      "basis_lo": 30,
      "basis_hi": 50
@@ -1693,8 +1693,8 @@
      "protein": "11.5%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.415,
-     "price_hi": 6.565,
+     "price_lo": 6.4275,
+     "price_hi": 6.5775,
      "basis_month": "Mar",
      "basis_lo": 45,
      "basis_hi": 60
@@ -1707,8 +1707,8 @@
      "protein": "11.5%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.415,
-     "price_hi": 6.565,
+     "price_lo": 6.4275,
+     "price_hi": 6.5775,
      "basis_month": "Mar",
      "basis_lo": 45,
      "basis_hi": 60
@@ -1721,8 +1721,8 @@
      "protein": "11.5%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.415,
-     "price_hi": 6.565,
+     "price_lo": 6.4275,
+     "price_hi": 6.5775,
      "basis_month": "Mar",
      "basis_lo": 45,
      "basis_hi": 60
@@ -1735,8 +1735,8 @@
      "protein": "11.5%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.415,
-     "price_hi": 6.565,
+     "price_lo": 6.4275,
+     "price_hi": 6.5775,
      "basis_month": "Mar",
      "basis_lo": 45,
      "basis_hi": 60
@@ -1749,8 +1749,8 @@
      "protein": "12.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.465,
-     "price_hi": 6.615,
+     "price_lo": 6.4775,
+     "price_hi": 6.6275,
      "basis_month": "Mar",
      "basis_lo": 50,
      "basis_hi": 65
@@ -1763,8 +1763,8 @@
      "protein": "13.0%",
      "mode": "Rail/Barge",
      "freight": "Delivered",
-     "price_lo": 6.565,
-     "price_hi": 6.715,
+     "price_lo": 6.5775,
+     "price_hi": 6.7275,
      "basis_month": "Mar",
      "basis_lo": 60,
      "basis_hi": 75
@@ -1817,21 +1817,21 @@
   }
  },
  "status": {
-  "2850": "ok 2026-12-17",
-  "3192": "ok 2026-12-17",
-  "3225": "ok 2026-12-17",
-  "2886": "ok 2026-12-17",
-  "3049": "ok 2026-12-17",
-  "3186": "ok 2026-12-17",
-  "3878": "ok 2026-12-17",
-  "3463": "ok 2026-12-17",
-  "2851": "ok 2026-12-17",
-  "2932": "ok 2026-12-17",
-  "3046": "ok 2026-12-17",
-  "3223": "ok 2026-12-17",
-  "3043": "ok 2026-12-17",
-  "3147": "ok 2026-12-17",
-  "3148": "ok 2026-12-17"
+  "2850": "ok 2026-12-18",
+  "3192": "ok 2026-12-18",
+  "3225": "ok 2026-12-18",
+  "2886": "ok 2026-12-18",
+  "3049": "ok 2026-12-18",
+  "3186": "ok 2026-12-18",
+  "3878": "ok 2026-12-18",
+  "3463": "ok 2026-12-18",
+  "2851": "ok 2026-12-18",
+  "2932": "ok 2026-12-18",
+  "3046": "ok 2026-12-18",
+  "3223": "ok 2026-12-18",
+  "3043": "ok 2026-12-18",
+  "3147": "ok 2026-12-18",
+  "3148": "ok 2026-12-18"
  },
- "daily_line": "Gulf export bids, barge CIF: corn 75 to 82 over Mar; soybeans 114 to 115 over Jan. USDA AMS, Louisiana and Texas Export Bids, Dec 17, 2026."
+ "daily_line": "Gulf export bids, barge CIF: corn 75 to 82 over Mar; soybeans 114 to 115 over Jan. USDA AMS, Louisiana and Texas Export Bids, Dec 18, 2026."
 }
