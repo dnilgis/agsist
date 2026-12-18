@@ -69,13 +69,13 @@
    "to": "/rain/iowa",
    "since": "2026-12-16"
   },
+  "rain/kansas/jewell-county.html": {
+   "to": "/rain/kansas",
+   "since": "2026-12-18"
+  },
   "rain/kentucky/garrard-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-11-12"
-  },
-  "rain/kentucky/knox-county.html": {
-   "to": "/rain/kentucky",
-   "since": "2026-12-17"
   },
   "rain/kentucky/wayne-county.html": {
    "to": "/rain/kentucky",
@@ -152,6 +152,10 @@
   "rain/missouri/ripley-county.html": {
    "to": "/rain/missouri",
    "since": "2026-10-14"
+  },
+  "rain/montana/wheatland-county.html": {
+   "to": "/rain/montana",
+   "since": "2026-12-18"
   },
   "rain/nebraska/blaine-county.html": {
    "to": "/rain/nebraska",
@@ -236,6 +240,10 @@
   "rain/texas/delta-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
+  },
+  "rain/texas/donley-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-18"
   },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
