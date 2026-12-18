@@ -5,8 +5,32 @@
     <link>https://agsist.com/daily</link>
     <description>Dated grain and livestock market events the moment they are measurable: USDA report surprises, one-year positioning extremes, 52-week highs and lows, crop rating swings. Measured, not aggregated.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 17 Dec 2026 12:10:20 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 20:45:51 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/news.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Managed money pushed its corn net short to another one-year high</title>
+      <link>https://agsist.com/cot</link>
+      <description>Net -186,190 contracts as of December 16, 2026, from -113,738 the week before.</description>
+      <guid isPermaLink="false">agsist-news-cot:December 16, 2026:corn:min</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <source url="https://agsist.com/news.xml">CFTC Commitments of Traders</source>
+    </item>
+    <item>
+      <title>Managed money pushed its kc wheat net short to another one-year high</title>
+      <link>https://agsist.com/cot</link>
+      <description>Net -40,820 contracts as of December 16, 2026, from -36,177 the week before.</description>
+      <guid isPermaLink="false">agsist-news-cot:December 16, 2026:kcwheat:min</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <source url="https://agsist.com/news.xml">CFTC Commitments of Traders</source>
+    </item>
+    <item>
+      <title>Managed money flipped net short in soybean oil</title>
+      <link>https://agsist.com/cot</link>
+      <description>Net +2,150 to -3,133 contracts in a week, as of December 16, 2026.</description>
+      <guid isPermaLink="false">agsist-news-cot:December 16, 2026:soyoil:flip</guid>
+      <pubDate>Fri, 18 Dec 2026 12:00:00 +0000</pubDate>
+      <source url="https://agsist.com/news.xml">CFTC Commitments of Traders</source>
+    </item>
     <item>
       <title>Managed money pushed its corn net short to another one-year high</title>
       <link>https://agsist.com/cot</link>

@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17T12:10:20+00:00",
- "count": 30,
- "added": 1,
+ "updated": "2026-12-18T20:45:51+00:00",
+ "count": 33,
+ "added": 3,
  "state": {
   "px": {
    "corn": {
@@ -16,7 +16,7 @@
   "cot": {
    "corn": {
     "side": "min",
-    "rd": "December 14, 2026"
+    "rd": "December 16, 2026"
    },
    "beans": {
     "side": "max",
@@ -28,11 +28,44 @@
    },
    "kcwheat": {
     "side": "min",
-    "rd": "December 08, 2026"
+    "rd": "December 16, 2026"
    }
   }
  },
  "items": [
+  {
+   "id": "cot:December 16, 2026:corn:min",
+   "kind": "positioning",
+   "headline": "Managed money pushed its corn net short to another one-year high",
+   "detail": "Net -186,190 contracts as of December 16, 2026, from -113,738 the week before.",
+   "significance": "high",
+   "url": "/cot",
+   "source": "CFTC Commitments of Traders",
+   "day_only": true,
+   "ts": "2026-12-18T12:00:00+00:00"
+  },
+  {
+   "id": "cot:December 16, 2026:kcwheat:min",
+   "kind": "positioning",
+   "headline": "Managed money pushed its kc wheat net short to another one-year high",
+   "detail": "Net -40,820 contracts as of December 16, 2026, from -36,177 the week before.",
+   "significance": "high",
+   "url": "/cot",
+   "source": "CFTC Commitments of Traders",
+   "day_only": true,
+   "ts": "2026-12-18T12:00:00+00:00"
+  },
+  {
+   "id": "cot:December 16, 2026:soyoil:flip",
+   "kind": "positioning",
+   "headline": "Managed money flipped net short in soybean oil",
+   "detail": "Net +2,150 to -3,133 contracts in a week, as of December 16, 2026.",
+   "significance": "notable",
+   "url": "/cot",
+   "source": "CFTC Commitments of Traders",
+   "day_only": true,
+   "ts": "2026-12-18T12:00:00+00:00"
+  },
   {
    "id": "cot:December 14, 2026:corn:min",
    "kind": "positioning",
