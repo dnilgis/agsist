@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T19:55:58Z",
+ "updated": "2026-12-18T20:56:18Z",
  "rules": {
   "version": "bot-v1.1",
   "registered": "2026-10-03",
@@ -1448,14 +1448,14 @@
   }
  ],
  "next_entry": {
-  "report": "2026-12-21",
-  "day": "2026-12-24",
+  "report": "2026-12-16",
+  "day": "2026-12-21",
   "after_holiday": null
  },
  "backtest": {
-  "computed": "2026-12-18T19:55:58Z",
+  "computed": "2026-12-18T20:56:18Z",
   "source": "data/cot-deep.json (CFTC disaggregated COT; Yahoo continuous front-month, roll-repaired by cot_calendar.roll_adjust)",
-  "source_built": "append 2026-12-14",
+  "source_built": "append 2026-12-16",
   "cutoff": "2026-10-02",
   "rules_version": "bot-v1.1",
   "rules_tested": 1,
@@ -1829,7 +1829,7 @@
    "report held back by a federal shutdown (release date unknown)": 116,
    "exit after the backtest cutoff": 40,
    "exit close missing or not yet known": 16,
-   "entry close missing": 8
+   "entry close missing": 12
   },
   "calls_file": "data/predictions-backtest.json"
  }
