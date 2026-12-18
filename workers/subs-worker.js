@@ -5,6 +5,25 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.85 (2026-12-18): RAIN PRINT SHIPPED (owner, Dec 18: "yes build it"). The owner marks a paid print or framed print
+ *   shipped on the desk (desk/ship.html, the Ship prints tab) and the buyer gets one "Your Rain Print is on its way"
+ *   email with the carrier's tracking link (scripts/rp_buyer_email.py, the same job as the proof).
+ *     GET  /desk/rp-shipped   the paid prints and framed prints of the last 120 days: key, serial, product, frame
+ *                             color, place, year, paid and approved times, shipped, ship_mailed. No name, dedication,
+ *                             design link or buyer detail.
+ *     POST /desk/rp-shipped   {key, carrier, tracking}: carrier ups, usps or fedex; tracking checked for that carrier
+ *                             (spaces and dashes dropped, upper case): UPS 1Z and 16 letters or digits; USPS 20 to 22,
+ *                             26, 30 or 34 digits, or two letters, 9 digits and US; FedEx 12, 15, 20, 22 or 34 digits.
+ *                             Writes shipped {at, carrier, tracking} on the order record and starts rp-buyer-email.yml
+ *                             the way /rp-order/approve does (dispatch {at, job} kept). 400 for a bad key, carrier or
+ *                             number; 404 for no such order; 409 for an unpaid order, a digital file, a support
+ *                             payment, the same number again, or once the buyer's email has gone. A different carrier
+ *                             or number before the email goes is a correction (corrected: true).
+ *     POST /rp-order/ship-mailed {key, tracking}  the sender marks the email BEFORE it sends, once; 409 when the order
+ *                             is not shipped or its number is not the one the sender holds (the owner corrected it:
+ *                             the next run sends the new one).
+ *   Bearer LIST_TOKEN only; a ?token= in the address is refused on /desk/rp-shipped. /rp-order/list adds shipped and
+ *   ship_mailed; GET /desk adds orders.to_ship and orders.ship_unmailed (counts only). No new binding or secret.
  * v5.84 (2026-12-14): PROJECTED PRICE NOTICE. /notice takes one more topic, projprice:<YYYY>: one email when
  *   February sets that crop year's crop insurance projected prices, before the Mar 15 sales closing (the one ask
  *   on the ARC/PLC pages once the 2026 signup closed Dec 18). scripts/send_notice.py mails it on Mar 1 from the
@@ -2980,7 +2999,7 @@ async function deskBundle(env) {
   });
   const orders = await deskPart(async () => {
     const d = await rpoList(env, 120), o = { days: 120, stripe: d.stripe, pressed: 0, paid: 0, paid_7d: 0, gifts_paid: 0,
-      revenue: 0, revenue_7d: 0, by_product: {}, waiting_approval: 0, overdue: 0 };
+      revenue: 0, revenue_7d: 0, by_product: {}, waiting_approval: 0, overdue: 0, to_ship: 0, ship_unmailed: 0 };
     for (const r of d.orders || []) {
       o.pressed++;
       if (r.status !== "paid") continue;
@@ -2991,6 +3010,8 @@ async function deskBundle(env) {
       const p = String(r.product || "other");
       o.by_product[p] = (o.by_product[p] || 0) + 1;
       if (!r.approved) { if (r.approval_overdue) o.overdue++; else o.waiting_approval++; }
+      // v5.85: prints and framed prints not yet marked shipped, and shipped ones whose buyer email has not gone
+      if (RPO_PRINTS.includes(r.product)) { if (!r.shipped) o.to_ship++; else if (!r.ship_mailed) o.ship_unmailed++; }
     }
     o.revenue = Math.round(o.revenue * 100) / 100; o.revenue_7d = Math.round(o.revenue_7d * 100) / 100;
     return o;
@@ -4001,6 +4022,8 @@ async function rpoList(env, days) {
       delivered: r.delivered || null,   // v5.38: the digital files went out (rp_buyer_email.py)
       // v5.40: the gift card issued for this order (never the code here) and the buyer's card email
       gift_card: r.gift_card ? { no: r.gift_card.no, last4: r.gift_card.last4, at: r.gift_card.at } : null, gift_mailed: r.gift_mailed || null,
+      shipped: r.shipped || null,         // v5.85: {at, carrier, tracking}, marked on the desk (POST /desk/rp-shipped)
+      ship_mailed: r.ship_mailed || null, // v5.85: the buyer's "on its way" email went (POST /rp-order/ship-mailed)
       // the proof went out 3 business days ago and no answer: the owner's Today page flags it (never approved for the buyer)
       approval_overdue: !!(r.paid && r.mailed && !r.approved && rpoBizDaysSince(r.mailed.at, now) >= RPO_APPROVE_WAIT_BIZ),
       serial: r.serial || null, serial_next: serialNext, fulfill_url: rpoFulfill(r, r.serial || serialNext),
@@ -4410,6 +4433,27 @@ async function rpoKeepDispatch(env, k, job) {
     r.dispatch = { at: new Date().toISOString(), job: String(job || "failed").slice(0, 40) };
     await rpoPut(env, k, r);
   } catch (e) { /* the order stands; the hourly check still sees it unmailed */ }
+}
+// v5.85: the carriers the owner ships with, and the shape of each one's tracking number (after spaces and dashes go)
+const RPO_CARRIERS = {
+  ups: /^1Z[0-9A-Z]{16}$/,
+  usps: /^(\d{20,22}|\d{26}|\d{30}|\d{34}|[A-Z]{2}\d{9}US)$/,
+  fedex: /^(\d{12}|\d{15}|\d{20}|\d{22}|\d{34})$/,
+};
+function rpoShipCheck(carrier, tracking) {
+  const c = String(carrier || "").trim().toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(RPO_CARRIERS, c)) return { error: "carrier: ups, usps or fedex" };
+  const raw = String(tracking == null ? "" : tracking);
+  if (raw.length > 60) return { error: "tracking number too long" };
+  const t = raw.toUpperCase().replace(/[\s-]+/g, "");
+  if (!RPO_CARRIERS[c].test(t)) return { error: "not a " + { ups: "UPS", usps: "USPS", fedex: "FedEx" }[c] + " tracking number" };
+  return { carrier: c, tracking: t };
+}
+// one row of the desk's ship list: what the owner needs to find the box, never the buyer or the words on the print
+function rpoShipRow(o) {
+  return { key: o.key, serial: o.serial || null, product: o.product, frame_color: o.frame_color, place: o.place || "", year: o.year || null,
+    gift: !!o.gift, paid_at: (o.paid && o.paid.at) || null, approved_at: (o.approved && o.approved.at) || null,
+    shipped: o.shipped || null, ship_mailed: o.ship_mailed || null, dispatch: o.dispatch || null };
 }
 
 // ---------- v5.43: Email me this design ----------
@@ -6392,6 +6436,38 @@ async function handle(req, env) {
       await brPut(env, key, r, now);
       return json({ ok: true, key, status: r.status }, 200, ns);
     }
+    // v5.85: the owner marks a paid print or framed print shipped; the buyer email job starts at once.
+    // Bearer only; a ?token= in the address is refused outright.
+    if (path === "/desk/rp-shipped") {
+      const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
+      if (!sig || url.searchParams.has("token")) return json({ ok: false }, 403, ns);
+      if (req.method === "GET") {
+        const d = await rpoList(env, 120);
+        const rows = (d.orders || []).filter(o => o.status === "paid" && RPO_PRINTS.includes(o.product)).map(rpoShipRow);
+        return json({ ok: true, days: 120, stripe: d.stripe, rows }, 200, ns);
+      }
+      if (req.method !== "POST") return json({ ok: false, error: "GET or POST" }, 405, ns);
+      let b = null;
+      try { b = await req.json(); } catch (e) { b = null; }
+      if (!b || typeof b !== "object" || Array.isArray(b)) return json({ ok: false, error: "bad json" }, 400, ns);
+      const key = typeof b.key === "string" ? b.key : "";
+      if (!RPO_KEY_RE.test(key)) return json({ ok: false, error: "invalid key" }, 400, ns);
+      const v = rpoShipCheck(b.carrier, b.tracking);
+      if (v.error) return json({ ok: false, error: v.error }, 400, ns);
+      let r = null;
+      try { r = JSON.parse(await env.SUBS.get(key)); } catch (e) { r = null; }
+      if (!r || typeof r !== "object" || Array.isArray(r)) return json({ ok: false, error: "not found" }, 404, ns);
+      if (!r.paid) return json({ ok: false, error: "not paid" }, 409, ns);
+      if (r.kind || !RPO_PRINTS.includes(r.product)) return json({ ok: false, error: r.product === "digital" ? "a digital file does not ship" : "not a print" }, 409, ns);
+      if (r.ship_mailed) return json({ ok: false, error: "already shipped, and the buyer was told", shipped: r.shipped || null, ship_mailed: r.ship_mailed }, 409, ns);
+      const was = r.shipped || null;
+      if (was && was.carrier === v.carrier && was.tracking === v.tracking) return json({ ok: false, error: "already marked shipped", shipped: was }, 409, ns);
+      r.shipped = { at: new Date().toISOString(), carrier: v.carrier, tracking: v.tracking };
+      await rpoPut(env, key, r);
+      const job = await rpoDispatch(env);   // the buyer email goes from the same job as the proof
+      await rpoKeepDispatch(env, key, job);
+      return json({ ok: true, key, shipped: r.shipped, corrected: !!was, job: job === "started" ? "started" : "later" }, 200, ns);
+    }
     // v5.79: sale barn listings. The desk lists and decides them; the cattle auction job reads the live ones.
     // Bearer only; a ?token= in the address is refused outright.
     if (path === "/desk/barn-listings" || path === "/barn-listings/live") {
@@ -6718,8 +6794,9 @@ async function handle(req, env) {
     // v5.37: /rp-order/approved-alerted, the same for his "approved, make it" alert.
     // v5.40: /rp-order/gift-mailed, the buyer's gift card email (only once the card is on the record).
     // v5.66: /rp-order/guarded, the hourly paid-unmailed guard acted on this order (scripts/rp_design_email.py), once.
-    if ((path === "/rp-order/mailed" || path === "/rp-order/alerted" || path === "/rp-order/approved-alerted" || path === "/rp-order/gift-mailed" || path === "/rp-order/guarded") && req.method === "POST") {
-      const what = { "/rp-order/mailed": "mailed", "/rp-order/alerted": "alerted", "/rp-order/approved-alerted": "approved_alerted", "/rp-order/gift-mailed": "gift_mailed", "/rp-order/guarded": "guarded" }[path];
+    // v5.85: /rp-order/ship-mailed, the buyer's "on its way" email, only for the tracking number the sender holds.
+    if ((path === "/rp-order/mailed" || path === "/rp-order/alerted" || path === "/rp-order/approved-alerted" || path === "/rp-order/gift-mailed" || path === "/rp-order/guarded" || path === "/rp-order/ship-mailed") && req.method === "POST") {
+      const what = { "/rp-order/mailed": "mailed", "/rp-order/alerted": "alerted", "/rp-order/approved-alerted": "approved_alerted", "/rp-order/gift-mailed": "gift_mailed", "/rp-order/guarded": "guarded", "/rp-order/ship-mailed": "ship_mailed" }[path];
       if (!sig) return json({ ok: false }, 403, ac);
       let b = null;
       try { b = await req.json(); } catch (e) { b = null; }
@@ -6731,8 +6808,11 @@ async function handle(req, env) {
       if (!r.paid) return json({ ok: false, error: "not paid" }, 409, ac);
       if (what === "approved_alerted" && !r.approved) return json({ ok: false, error: "not approved" }, 409, ac);
       if (what === "gift_mailed" && !(r.gift_card && r.gift_card.code)) return json({ ok: false, error: "no gift card yet" }, 409, ac);
+      if (what === "ship_mailed" && !(r.shipped && r.shipped.tracking)) return json({ ok: false, error: "not shipped" }, 409, ac);
       if (r[what]) return json({ ok: true, already: true, [what]: r[what] }, 200, ac);
+      if (what === "ship_mailed" && String(b.tracking || "") !== r.shipped.tracking) return json({ ok: false, error: "tracking changed" }, 409, ac);
       r[what] = { at: new Date().toISOString(), session: String(r.paid.session || "") };
+      if (what === "ship_mailed") r[what].tracking = r.shipped.tracking;
       await rpoPut(env, k, r);
       return json({ ok: true, already: false, [what]: r[what] }, 200, ac);
     }
