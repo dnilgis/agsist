@@ -8,8 +8,8 @@
  ],
  "cadence": "biweekly",
  "source": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly)",
- "credit": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly), Dec 11, 2026",
- "published": "2026-12-11",
+ "credit": "USDA AMS, Pacific Northwest Production Cost Report (Bi-Weekly), Dec 15, 2026",
+ "published": "2026-12-15",
  "week_begin": "2026-12-07",
  "terms": "Dealer asking prices, low, high and average, as USDA printed them.",
  "products": [
@@ -19,20 +19,20 @@
    "name": "Urea (46-0-0)",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 857.0,
+   "low": 850.0,
    "high": 1350.0,
-   "avg": 1094.25,
+   "avg": 1088.0,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 1094.25,
-    "change": 0.0
+    "change": -6.25
    },
    "why_prev": null,
    "year": {
     "published": "2025-12-12",
     "avg": 864.51,
-    "change": 229.74
+    "change": 223.49
    },
    "why_year": null
   },
@@ -47,7 +47,7 @@
    "avg": 822.05,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 822.05,
     "change": 0.0
    },
@@ -65,20 +65,20 @@
    "name": "MAP (Monoammonium Phosphate 11-52-0)",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 1020.0,
+   "low": 1060.0,
    "high": 1544.0,
-   "avg": 1284.34,
+   "avg": 1294.34,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 1284.34,
-    "change": 0.0
+    "change": 10.0
    },
    "why_prev": null,
    "year": {
     "published": "2025-12-12",
     "avg": 1225.13,
-    "change": 59.21
+    "change": 69.21
    },
    "why_year": null
   },
@@ -88,20 +88,20 @@
    "name": "Potash (Red 0-0-60)",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 565.0,
+   "low": 580.0,
    "high": 830.0,
-   "avg": 690.0,
+   "avg": 695.0,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 690.0,
-    "change": 0.0
+    "change": 5.0
    },
    "why_prev": null,
    "year": {
     "published": "2025-12-12",
     "avg": 670.0,
-    "change": 20.0
+    "change": 25.0
    },
    "why_year": null
   },
@@ -111,20 +111,20 @@
    "name": "Ammonium Sulfate",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 630.0,
+   "low": 610.0,
    "high": 1110.0,
-   "avg": 812.75,
+   "avg": 807.75,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 812.75,
-    "change": 0.0
+    "change": -5.0
    },
    "why_prev": null,
    "year": {
     "published": "2025-12-12",
     "avg": 608.6,
-    "change": 204.15
+    "change": 199.15
    },
    "why_year": null
   },
@@ -139,7 +139,7 @@
    "avg": 1211.43,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 1211.43,
     "change": 0.0
    },
@@ -162,7 +162,7 @@
    "avg": 1232.1,
    "thin": false,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 1232.1,
     "change": 0.0
    },
@@ -185,7 +185,7 @@
    "avg": 851.33,
    "thin": true,
    "prev": {
-    "published": "2026-11-30",
+    "published": "2026-12-11",
     "avg": 851.33,
     "change": 0.0
    },
@@ -367,6 +367,12 @@
     630.0,
     1110.0,
     812.75
+   ],
+   [
+    "2026-12-15",
+    610.0,
+    1110.0,
+    807.75
    ]
   ],
   "blend-16-16-16": [
@@ -534,6 +540,12 @@
    ],
    [
     "2026-12-11",
+    1210.0,
+    1212.85,
+    1211.43
+   ],
+   [
+    "2026-12-15",
     1210.0,
     1212.85,
     1211.43
@@ -707,6 +719,12 @@
     1164.2,
     1300.0,
     1232.1
+   ],
+   [
+    "2026-12-15",
+    1164.2,
+    1300.0,
+    1232.1
    ]
   ],
   "map": [
@@ -877,6 +895,12 @@
     1020.0,
     1544.0,
     1284.34
+   ],
+   [
+    "2026-12-15",
+    1060.0,
+    1544.0,
+    1294.34
    ]
   ],
   "potash": [
@@ -1047,6 +1071,12 @@
     565.0,
     830.0,
     690.0
+   ],
+   [
+    "2026-12-15",
+    580.0,
+    830.0,
+    695.0
    ]
   ],
   "potash-white-0-0-62": [
@@ -1214,6 +1244,12 @@
    ],
    [
     "2026-12-11",
+    851.33,
+    851.33,
+    851.33
+   ],
+   [
+    "2026-12-15",
     851.33,
     851.33,
     851.33
@@ -1387,6 +1423,12 @@
     687.0,
     957.09,
     822.05
+   ],
+   [
+    "2026-12-15",
+    687.0,
+    957.09,
+    822.05
    ]
   ],
   "urea": [
@@ -1557,6 +1599,12 @@
     857.0,
     1350.0,
     1094.25
+   ],
+   [
+    "2026-12-15",
+    850.0,
+    1350.0,
+    1088.0
    ]
   ]
  },
@@ -3879,14 +3927,90 @@
      "change": 0.0
     }
    }
+  },
+  {
+   "published": "2026-12-15",
+   "week_begin": "2026-12-07",
+   "items": {
+    "ams": {
+     "name": "Ammonium Sulfate",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 610.0,
+     "high": 1110.0,
+     "avg": 807.75,
+     "change": -5.0
+    },
+    "blend-16-16-16": {
+     "name": "Blend (16-16-16)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 1210.0,
+     "high": 1212.85,
+     "avg": 1211.43,
+     "change": 0.0
+    },
+    "blend-18-18-18": {
+     "name": "Blend (18-18-18)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 1164.2,
+     "high": 1300.0,
+     "avg": 1232.1,
+     "change": 0.0
+    },
+    "map": {
+     "name": "MAP (Monoammonium Phosphate 11-52-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 1060.0,
+     "high": 1544.0,
+     "avg": 1294.34,
+     "change": 10.0
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 580.0,
+     "high": 830.0,
+     "avg": 695.0,
+     "change": 5.0
+    },
+    "potash-white-0-0-62": {
+     "name": "Potash (White 0-0-62)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 851.33,
+     "high": 851.33,
+     "avg": 851.33,
+     "change": 0.0
+    },
+    "uan32": {
+     "name": "Liquid Nitrogen (32-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 687.0,
+     "high": 957.09,
+     "avg": 822.05,
+     "change": 0.0
+    },
+    "urea": {
+     "name": "Urea (46-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 850.0,
+     "high": 1350.0,
+     "avg": 1088.0,
+     "change": -6.25
+    }
+   }
   }
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-14T15:25:23Z",
+  "checked": "2026-12-18T20:25:32Z",
   "notes": [
-   "week of 2025-11-10: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
-   "week of 2025-11-10: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "week of 2025-11-24: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
    "week of 2025-11-24: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "week of 2025-12-08: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
@@ -3904,7 +4028,9 @@
    "week of 2026-02-16: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
    "week of 2026-02-16: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "week of 2026-03-02: Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out",
-   "week of 2026-03-02: Compost: 96.0-96.0 outside the sane band (100, 3000), left out"
+   "week of 2026-03-02: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
+   "week of 2026-03-02: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
+   "week of 2026-03-16: Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out"
   ]
  }
 }

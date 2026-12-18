@@ -1,0 +1,89 @@
+{
+ "note": "Each past year's mid-December dealer price against the next mid-April price, from one USDA report. The record only. A product with fewer than 5 paired years is withheld.",
+ "id": "2863",
+ "title": "Iowa Production Cost Report (Bi-Weekly)",
+ "region": "Iowa",
+ "source": "USDA AMS, Iowa Production Cost Report (Bi-Weekly)",
+ "published": "2026-12-11",
+ "window_days": 10,
+ "min_years": 5,
+ "products": [
+  {
+   "key": "anhydrous",
+   "label": "Anhydrous ammonia",
+   "n": 1,
+   "withheld": true
+  },
+  {
+   "key": "urea",
+   "label": "Urea",
+   "n": 0,
+   "withheld": true
+  },
+  {
+   "key": "dap",
+   "label": "DAP",
+   "n": 0,
+   "withheld": true
+  },
+  {
+   "key": "potash",
+   "label": "Potash",
+   "n": 1,
+   "withheld": true
+  }
+ ],
+ "rows": [
+  {
+   "published": "2025-12-12",
+   "items": {
+    "anhydrous": {
+     "name": "Anhydrous Ammonia",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "avg": 855.0
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "avg": 488.88
+    }
+   }
+  },
+  {
+   "published": "2026-04-17",
+   "items": {
+    "anhydrous": {
+     "name": "Anhydrous Ammonia",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "avg": 1073.5
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "avg": 494.2
+    }
+   }
+  },
+  {
+   "published": "2026-12-11",
+   "items": {
+    "anhydrous": {
+     "name": "Anhydrous Ammonia",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "avg": 963.4
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "avg": 511.67
+    }
+   }
+  }
+ ]
+}
