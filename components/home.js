@@ -126,13 +126,17 @@ try {
        sentence to a screen reader. Every cell wraps inside its column: nothing is cut off at 320 px. */
     var SW={flat:'about even'},M=G.MINUS||'\u2212';
     function n0(v){return Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+    var chgHd='';
     ul.innerHTML=rs.map(function(r){var sd=cotSide(r.key,data[r.key]),f=G.facts?G.facts(r.key,data,COT_CX):null;if(!f)return '';
       var net=f.net,side=net>0?'Long':net<0?'Short':'Even',w=sd==='flat'?SW.flat:f.flip?'flipped':f.weight||'';
       var pv=net===0?'Even':side+' '+n0(net),ps=w;
       var c=f.chg,cv=c==null?'':c===0?'0':(c>0?'+':M)+n0(c),cs=c==null?'':c===0?'no change':c>0?'bought':'sold';
-      var say=r.name+': funds net '+(net===0?'even':(net>0?'long ':'short ')+n0(net)+' contracts')+(w&&w!=='flipped'?', '+w:w==='flipped'?', flipped':'')+(c==null?'':c===0?'; no change in the week':'; '+cs+' a net '+n0(c)+' in the week');
+      /* Dec 18, 2026: by the real day gap (AgCotGlance.step), "in the week" only for 7 days, else "since Dec 8" */
+      var wk=f.step&&!f.step.week?f.step.short:'in the week';if(f.step&&!f.step.week)chgHd=f.step.short;
+      var say=r.name+': funds net '+(net===0?'even':(net>0?'long ':'short ')+n0(net)+' contracts')+(w&&w!=='flipped'?', '+w:w==='flipped'?', flipped':'')+(c==null?'':c===0?'; no change '+wk:'; '+cs+' a net '+n0(c)+' '+wk);
       return '<li class="cot-gl-line"><a class="cot-gl-a" href="'+G.href(r.key)+'" aria-label="'+say+'"><b class="cot-gl-n">'+r.name+'</b><span class="cot-gl-p"><span class="cot-gl-v">'+pv+'</span><small>'+ps+'</small></span><span class="cot-gl-r"><span class="cot-gl-v">'+cv+'</span><small>'+cs+'</small></span></a></li>';}).join('');
     ul.removeAttribute('aria-busy');
+    var hd=document.getElementById('cot-gl-chg-h');if(hd)hd.textContent=chgHd?'Change '+chgHd:'Change in the week';
     var a=document.getElementById('cot-gl-asof');if(a){var t=G.asOf(data,COT_CX);if(t)a.textContent=t;}
   }
   /* 2026-10-10 ONE MEASURE OF CROWDED. The badge averaged each row's place in

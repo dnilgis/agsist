@@ -925,6 +925,13 @@ details.fold[hidden]{display:none}
   function $(i){return document.getElementById(i);}
   function fmtK(n){if(n==null)return '-';var s=n>=0?'+':'−';var a=Math.abs(n);return s+(a>=1000?(a/1000).toFixed(1)+'k':a);}
   function ord(n){var s=['th','st','nd','rd'],v=n%100;return s[(v-20)%10]||s[v]||s[0];}
+  /* Dec 18, 2026: the change by its real day gap: "Week" for 7 days, else "Since Dec 8" (Tue Dec 8 to Wed Dec 16 is 8 days) */
+  function since(rd,d){
+    var a=d&&d.prev_date,b=new Date(String(rd||''));if(!a||isNaN(b))return '';
+    var n=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate(),12)-new Date(a+'T12:00:00'))/864e5);if(n===7||isNaN(n))return '';
+    return 'Since '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+a.slice(5,7)-1]+' '+(+a.slice(8,10));
+  }
+  var RD='';
   function one(pre,d){
     if(!d||d.net==null)return null;
     var net=$(pre+'-cot-net');net.textContent=fmtK(d.net);net.className='ctcot-net '+(d.net>=0?'long':'short');
@@ -940,7 +947,7 @@ details.fold[hidden]{display:none}
       if(dl>0&&d.net>=0)dir='added longs';else if(dl>0)dir='covered shorts';
       else if(dl<0&&d.net>0)dir='trimmed longs';else if(dl<0)dir='added shorts';else dir='unchanged';
       /* 2026-10-20: a zero week is not green beside "unchanged" */
-      $(pre+'-cot-chg').innerHTML='Week: <span class="d '+(dl>0?'up':dl<0?'dn':'nc')+'">'+fmtK(dl)+'</span> ('+dir+')';}
+      $(pre+'-cot-chg').innerHTML=(since(RD,d)||'Week')+': <span class="d '+(dl>0?'up':dl<0?'dn':'nc')+'">'+fmtK(dl)+'</span> ('+dir+')';}
     return pct;
   }
   fetch('/data/cot.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
@@ -948,6 +955,7 @@ details.fold[hidden]{display:none}
     if((!le||le.net==null)&&(!gf||gf.net==null))return;
     var card=$('cot-cattle');if(card)card.style.display='block';
     if(d.report_date&&$('cot-asof')){$('cot-asof').textContent='As of '+d.report_date;if(window.AgAsOf&&d.updated)$('cot-asof').innerHTML='Positions as of '+d.report_date+' \u00b7 '+AgAsOf.html(d.updated,'usda');}
+    RD=d.report_date||'';
     var lp=one('le',le),fp=one('gf',gf),parts=[];
     if(le&&le.net!=null&&lp!=null)parts.push('Funds are <strong>net '+(le.net>=0?'long':'short')+' live cattle</strong> at '+lp+'% of the way up the 52-week range');
     if(gf&&gf.net!=null&&fp!=null)parts.push((parts.length?'and ':'Funds are ')+'<strong>'+(fp<=20?'near the 52-week low':fp>=80?'near the 52-week high':'mid-range')+'</strong> on feeders ('+fp+'% of the range)');

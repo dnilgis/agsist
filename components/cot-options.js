@@ -87,6 +87,16 @@
   }
 
   /* ---------------------------------------------------------------- the tapped cell */
+  /* The change's words by the real day gap (Dec 18, 2026: the Wed Dec 16 report against Tue Dec 8 is 8 days):
+     {week, cap: 'Week change' | 'Change since Dec 8', low: 'week change' | 'change since Dec 8', col: 'Week' | 'Since Dec 8'}.
+     From the market's prev_date when the file has one, else cot.json's (AgCotGlance.stepOf) for the same report. */
+  function chgWords(k, date, m) {
+    var G = root.AgCotGlance, S = root.AgCotSummary, st = null;
+    if (G && G.step && m && m.prev_date) st = G.step(m.prev_date, date);
+    else if (G && G.stepOf && S && G.iso(S.report_date) === G.iso(date)) st = G.stepOf(k, S, null);
+    if (!st || st.week) return { week: true, cap: 'Week change', low: 'week change', col: 'Week' };
+    return { week: false, cap: 'Change ' + st.short, low: 'change ' + st.short, col: 'S' + st.short.slice(1) };
+  }
   function detail(d, k, side, g) {
     var c = cell(d, k, side, g);
     if (!c) return '';
@@ -97,7 +107,7 @@
     if (r.pct != null) bits.push(cap(where(r.pct, m.weeks)) + '.');
     else if (side === 'opt' && m.withheld === 'small') bits.push('Options are ' + pc(m.opt_share) + ' of open interest here, too few to rank.');
     else bits.push('Not ranked: under ' + m.weeks + ' weeks of history.');
-    if (r.chg != null) bits.push('Week change ' + signed(r.chg) + (r.chg_pct != null ? ', bigger than ' + Math.min(r.chg_pct, 99) + '% of weekly changes.' : '.'));
+    if (r.chg != null) bits.push(chgWords(k, m.date, m).cap + ' ' + signed(r.chg) + (r.chg_pct != null ? ', bigger than ' + Math.min(r.chg_pct, 99) + '% of weekly changes.' : '.'));
     h += '<p class="cd-txt">' + esc(bits.join(' ')) + '</p>';
     h += '<div class="cd-sp" data-k="' + k + '" data-s="' + side + '" data-g="' + g + '"></div>';
     return h;
@@ -146,7 +156,7 @@
     if (c.c) return 'Largest ' + CONC[c.c][0] + ' traders hold this share of all ' + CONC[c.c][1] + ', the ' + (c.hi ? 'most' : 'least') + ' in ' + c.weeks + ' weeks.';
     var s = c.level != null ? cap(where(c.level, c.weeks)) : '';
     if (c.change != null) {
-      var ch = 'week change of ' + signed(c.chg) + ' bigger than ' + Math.min(c.change, 99) + '% of weekly changes';
+      var ch = chgWords(c.m, c.date, null).low + ' of ' + signed(c.chg) + ' bigger than ' + Math.min(c.change, 99) + '% of weekly changes';
       s = s ? s + ', after a ' + ch : cap(ch);
     }
     return s + '.';
@@ -178,7 +188,7 @@
     if (m.withheld === 'small') h += '<p class="co-note">Too few options here to rank the positions.</p>';
     else if (m.withheld === 'history') h += '<p class="co-note">Under ' + m.weeks + ' weeks of history: not ranked.</p>';
     h += '<div class="co-tw"><table class="co-t"><caption class="sr-only">Net options position by trader group, ' + esc(NAMES[k]) +
-      ', week of ' + esc(day(m.date)) + '</caption><thead><tr><th scope="col">Group</th><th scope="col">Net options</th><th scope="col">Week</th><th scope="col">Rank, last 3 years, contracts</th></tr></thead><tbody>';
+      ', week of ' + esc(day(m.date)) + '</caption><thead><tr><th scope="col">Group</th><th scope="col">Net options</th><th scope="col">' + chgWords(k, m.date, m).col + '</th><th scope="col">Rank, last 3 years, contracts</th></tr></thead><tbody>';
     GROUPS.forEach(function (g) {
       var r = m.groups && m.groups[g];
       if (!r) return;

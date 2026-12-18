@@ -380,7 +380,11 @@
     var s = C && C.beans, c = C && C.corn;
     if (!s || !num(s.net) || !num(s.prev)) return null;
     var w = function (x) { var ch = x.net - x.prev; return (ch < 0 ? 'sold ' : 'bought ') + comma(Math.abs(ch)); };
-    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + ' contracts.';
+    /* Dec 18, 2026: a change over a step that is not 7 days names its start ("since Dec 8"); the week stays unsaid */
+    var rdIso = (function (m) { return m ? m[3] + '-' + ('0' + (['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1].slice(0, 3)) + 1)).slice(-2) + '-' + ('0' + m[2]).slice(-2) : ''; })(/^([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(String(C.report_date || '')));
+    var gap = s.prev_date && rdIso ? dayNum(rdIso) - dayNum(s.prev_date) : 7;
+    var since = gap === 7 || isNaN(gap) ? '' : ' since ' + md(s.prev_date);
+    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + ' contracts' + since + '.';
     if (c && num(c.net) && num(c.prev)) {
       var cw = sideWord(c);
       t += ' Corn: ' + w(c) + (cw === 'flat' ? ', now flat.' : ', now ' + comma(Math.abs(c.net)) + ' ' + cw + '.');

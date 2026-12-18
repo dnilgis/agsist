@@ -227,14 +227,23 @@
   }
   /* weeks in a row managed money's corn net moved the same way, newest first; consecutive weeks only */
   function streak(rows) {
-    var n = 0, sign = 0;
+    var n = 0, sign = 0, odd = 0;
     for (var i = rows.length - 1; i > 0; i--) {
       var gap = (dt(rows[i].date) - dt(rows[i - 1].date)) / DAY, ch = rows[i].net - rows[i - 1].net, s = ch > 0 ? 1 : ch < 0 ? -1 : 0;
       if (gap > 8 || !s || (sign && s !== sign)) break;
       sign = s; n++;
+      if (Math.round(gap) !== 7) odd++;
     }
-    return { n: n, sign: sign, last: rows.length > 1 ? rows[rows.length - 1].net - rows[rows.length - 2].net : null, date: rows.length ? rows[rows.length - 1].date : null };
+    /* Dec 18, 2026: a step is a week only when it is 7 days (Tue Dec 8 to Wed Dec 16 is 8): the last step's days
+       (lastGap, from), and odd > 0 when the run has a step that is not a week (counted in reports then) */
+    var L = rows.length;
+    return { n: n, sign: sign, odd: odd, last: L > 1 ? rows[L - 1].net - rows[L - 2].net : null, date: L ? rows[L - 1].date : null,
+      lastGap: L > 1 ? Math.round((dt(rows[L - 1].date) - dt(rows[L - 2].date)) / DAY) : 7, from: L > 1 ? rows[L - 2].date : null };
   }
+  /* "in the week to Dec 8", or "in the 8 days to Dec 16" over a step that is not a week */
+  function weekTo(s, to) { return s.lastGap === 7 ? 'in the week to ' + md(to) : 'in the ' + s.lastGap + ' days to ' + md(to); }
+  /* "13 weeks in a row", or "13 reports in a row" when a step of the run is not a week, the last one's days said */
+  function runWords(s, tail) { return s.n + (s.odd ? ' reports' : ' weeks') + tail + (s.odd && s.lastGap !== 7 ? ', the last over ' + s.lastGap + ' days' : ''); }
   /* the question file, only when it is for the report cot.json carries */
   function qs(D) { var q = D.q, a0 = D.cot && reportIso(D.cot.report_date); return q && a0 && q.report_date === a0 ? q : null; }
   function teaser(r, D) {
@@ -243,8 +252,8 @@
       var q = qs(D);
       if (q && q.this_week && q.this_week.question) return 'This week\u2019s question: ' + q.this_week.question;
       var s = streak(cotRows(D.hist, cot));
-      if (s.n >= 2) return 'Funds ' + (s.sign < 0 ? 'sold' : 'bought') + ' corn ' + s.n + ' weeks straight. Did they keep ' + (s.sign < 0 ? 'selling' : 'buying') + '?';
-      if (s.last) return 'Funds ' + (s.last < 0 ? 'sold ' : 'bought ') + commas(s.last) + ' corn contracts net in the week to ' + md(s.date) + '.';
+      if (s.n >= 2) return 'Funds ' + (s.sign < 0 ? 'sold' : 'bought') + ' corn ' + runWords(s, ' straight') + '. Did they keep ' + (s.sign < 0 ? 'selling' : 'buying') + '?';
+      if (s.last) return 'Funds ' + (s.last < 0 ? 'sold ' : 'bought ') + commas(s.last) + ' corn contracts net ' + weekTo(s, s.date) + '.';
       return '';
     }
     if (r.parts.some(function (x) { return x.key === 'wasde'; })) {
@@ -272,9 +281,11 @@
         var ch = c.net - c.prev, q = qs(D), lw = q && q.last_week, t = 'Read this week\u2019s funds report';
         if (lw && lw.answered === a0 && lw.answer) return { state: 'out', t: t, x: lw.answer.replace(/^(Yes|No)\. /, '') };
         var s = streak(cotRows(D.hist, D.cot));
-        if (s.n >= 2 && s.date === a0) return { state: 'out', t: t, x: 'Funds ' + (s.sign < 0 ? 'sold' : 'bought') + ' corn for ' + s.n + ' weeks in a row.' };
-        return { state: 'out', t: t, x: ch === 0 ? 'Funds left their corn net unchanged in the week to ' + md(a0) + '.'
-          : 'Funds ' + (ch < 0 ? 'sold ' : 'bought ') + commas(ch) + ' corn contracts net in the week to ' + md(a0) + '.' };
+        if (s.n >= 2 && s.date === a0) return { state: 'out', t: t, x: 'Funds ' + (s.sign < 0 ? 'sold' : 'bought') + ' corn for ' + runWords(s, ' in a row') + '.' };
+        /* the change is cot.json's own pair (prev_date to the report), worded by its days */
+        var g = c.prev_date ? Math.round((dt(a0) - dt(c.prev_date)) / DAY) : 7, ww = g === 7 ? 'in the week to ' + md(a0) : 'in the ' + g + ' days to ' + md(a0);
+        return { state: 'out', t: t, x: ch === 0 ? 'Funds left their corn net unchanged ' + ww + '.'
+          : 'Funds ' + (ch < 0 ? 'sold ' : 'bought ') + commas(ch) + ' corn contracts net ' + ww + '.' };
       }
       return { state: 'wait' };
     }
@@ -326,7 +337,7 @@
 
   /* ---- the page ---- */
   var api = { cotRelease: cotRelease, weeklyRecord: weeklyRecord, cotEvents: cotEvents, icsEvents: icsEvents, cpEvents: cpEvents, pick: pick, words: words,
-    streak: streak, cotRows: cotRows, listHtml: listHtml, etMs: etMs, holiday: holiday };
+    streak: streak, cotRows: cotRows, listHtml: listHtml, etMs: etMs, holiday: holiday, teaser: teaser, outLine: outLine };
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (!root || !root.document) return;
   root.AgHappening = api;

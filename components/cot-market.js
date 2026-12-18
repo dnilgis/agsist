@@ -139,6 +139,11 @@ window.cotMarket = function (api) {
     var CX = api.cx(), CX_KEY = api.key(), CX_H = api.h();
     var host = $('cx-deep'); if (!host || !CX) return;
     var c = CX.commodities[CX_KEY];
+    /* Dec 18, 2026: the change's time words by the real day gap (AgCotGlance.step): "on the week" for 7 days, else
+       "since Dec 8"; from the analysis entry's prev_date, else cot.json's for the same report */
+    var G = window.AgCotGlance, CS = window.AgCotSummary, wk = { week: true, on: 'on the week' };
+    var st = !G || !G.step ? wk : c && c.prev_date ? G.step(c.prev_date, c.date)
+      : CS && c && G.iso(CS.report_date) === G.iso(c.date) ? G.stepOf(CX_KEY, CS, null) : wk;
     if (!c) { host.innerHTML = '<p class="cx-dim">No analysis for this market.</p>'; return; }
     var h = CX_H, S = (c.studies && c.studies[h]) || {}, base = c.base && c.base[h];
     var o = [];
@@ -176,7 +181,7 @@ window.cotMarket = function (api) {
     o.push(stat('How crowded', crowdHead, crowdNote));
     o.push(stat('Which way, and by how much', num(c.net),
       'contracts net ' + (c.net > 0 ? 'long' : 'short') + ', ' + pct(c.net_oi) + ' of all open contracts. '
-      + (c.chg >= 0 ? 'Up ' : 'Down ') + num(Math.abs(c.chg)) + ' on the week'
+      + (c.chg >= 0 ? 'Up ' : 'Down ') + num(Math.abs(c.chg)) + ' ' + st.on
       + (c.chg4 === null ? '' : ', ' + (c.chg4 >= 0 ? 'up ' : 'down ') + num(Math.abs(c.chg4)) + ' over four') + '.'
       + (c.mm_spread ? ' A further ' + num(c.mm_spread) + ' contracts are spread between months and are not in the net.' : '')));
     /* "If it unwound" printed the distance to the record on the OTHER side --
@@ -212,7 +217,7 @@ window.cotMarket = function (api) {
       o.push('<p class="cx-sub">Every contract has two sides, so the five categories net to zero. '
         + 'This is the part of the report that says where a fund position actually came from. '
         + 'In grain markets the swap dealer line is where index money sits.</p>');
-      var t = ['<thead><tr><th>Category</th><th>Net</th><th>% of open</th><th>Week</th></tr></thead><tbody>'];
+      var t = ['<thead><tr><th>Category</th><th>Net</th><th>% of open</th><th>' + (st.week ? 'Week' : 'S' + st.on.slice(1)) + '</th></tr></thead><tbody>'];
       c.decomposition.forEach(function(r){
         t.push('<tr' + (r.key === 'mm' ? ' class="cx-row-hi"' : '') + '><td>' + esc(r.label) + '</td><td>'
           + num(r.net) + '</td><td>' + pct(r.oi) + '</td><td>' + (r.chg >= 0 ? '+' : '−')
