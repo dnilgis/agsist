@@ -1,7 +1,7 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-17T22:42:11Z",
- "as_of": "2026-12-17",
+ "updated": "2026-12-18T22:50:54Z",
+ "as_of": "2026-12-18",
  "crop_year": 2026,
  "crop_years": [
   2026,
@@ -19,15 +19,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.57,
-   "hi": 4.57,
+   "lo": 4.58,
+   "hi": 4.58,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -42,15 +42,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.8,
-   "hi": 0.8,
+   "lo": 0.79,
+   "hi": 0.79,
    "exch": [
     "ICE"
    ],
    "contract": [
     "December"
    ],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -65,15 +65,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.57,
-   "hi": 4.57,
+   "lo": 4.58,
+   "hi": 4.58,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -88,11 +88,11 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.252,
-   "hi": 0.252,
+   "lo": 0.2526,
+   "hi": 0.2526,
    "exch": [],
    "contract": [],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -107,11 +107,11 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.3276,
-   "hi": 0.3276,
+   "lo": 0.3283,
+   "hi": 0.3283,
    "exch": [],
    "contract": [],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -126,15 +126,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 11.86,
-   "hi": 11.86,
+   "lo": 11.93,
+   "hi": 11.93,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "November"
    ],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -149,15 +149,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.31,
-   "hi": 0.31,
+   "lo": 0.312,
+   "hi": 0.312,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   },
@@ -172,15 +172,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.293,
-   "hi": 0.293,
+   "lo": 0.298,
+   "hi": 0.298,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 3,
+   "day": 4,
    "span": 31,
    "in_days": null
   }
