@@ -1,0 +1,1 @@
+Field Scout: on a phone the answer holds room for one more line, so a long gauge name moves nothing (field-scout.css?v=12)
