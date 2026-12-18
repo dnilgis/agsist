@@ -384,7 +384,7 @@
     var rdIso = (function (m) { return m ? m[3] + '-' + ('0' + (['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[1].slice(0, 3)) + 1)).slice(-2) + '-' + ('0' + m[2]).slice(-2) : ''; })(/^([A-Za-z]+) (\d{1,2}), (\d{4})$/.exec(String(C.report_date || '')));
     var gap = s.prev_date && rdIso ? dayNum(rdIso) - dayNum(s.prev_date) : 7;
     var since = gap === 7 || isNaN(gap) ? '' : ' since ' + md(s.prev_date);
-    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + ' contracts' + since + '.';
+    var sw = sideWord(s), t = (sw === 'flat' ? 'Flat' : 'Net ' + sw) + '; ' + w(s) + (since ? ' contracts' + since + '.' : ' contracts.');
     if (c && num(c.net) && num(c.prev)) {
       var cw = sideWord(c);
       t += ' Corn: ' + w(c) + (cw === 'flat' ? ', now flat.' : ', now ' + comma(Math.abs(c.net)) + ' ' + cw + '.');
