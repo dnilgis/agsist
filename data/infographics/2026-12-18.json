@@ -1,164 +1,400 @@
 {
  "date": "2026-12-18",
  "slug": "2026-12-18",
- "kind": "drought-change",
- "topic": "weather",
- "related_page": "/rain",
- "title": "Lower 48 drought shrank from 42% to 32.7% in four weeks",
- "lede": [
-  "Drought here is D1 or worse on the U.S. Drought Monitor; percents are of land area, not cropland.",
-  "It is not over: Arkansas is still 99.8% in drought and 44.7% in exceptional drought (D4)."
- ],
+ "kind": "funds-corn",
+ "topic": "grain",
+ "related_page": "/cot",
+ "title": "Corn funds' net position fell 13 weeks in a row",
  "big": {
-  "value": 32.7,
-  "unit": "%",
-  "label": "of the Lower 48's land area in drought (D1 or worse), map valid Dec 15, 2026, down from 42% on Nov 17"
+  "value": -186190,
+  "unit": "contracts net short",
+  "label": "Managed money in corn futures, positions Dec 16, 2026"
  },
  "chart": {
-  "type": "shift",
-  "title": "Land area in drought (D1 or worse), Nov 17 and Dec 15 maps",
-  "unit": "%",
+  "type": "line",
+  "title": "Managed money net position in corn, Sep 15 to Dec 16, 2026",
+  "unit": "contracts",
   "axis": {
-   "x": "Percent of land area",
-   "y": "Area"
+   "x": "Report week (positions on Tuesday)",
+   "y": "Net contracts (long minus short)"
   },
   "series": [
-   "Nov 17 map",
-   "Dec 15 map"
+   "Managed money net"
   ],
-  "dates": [
-   "2026-11-17",
-   "2026-12-15"
-  ],
-  "rows": [
+  "points": [
    {
-    "key": "US",
-    "label": "Lower 48",
-    "old": 42,
-    "new": 32.7,
-    "diff": -9.3,
-    "d4": 1.6,
-    "d4_old": 2.4
+    "x": "2026-09-15",
+    "label": "Sep 15",
+    "y": 414460,
+    "words": "414,460 net long"
    },
    {
-    "key": "TN",
-    "label": "Tennessee",
-    "old": 71.5,
-    "new": 18,
-    "diff": -53.5,
-    "d4": 0,
-    "d4_old": 0.1
+    "x": "2026-09-22",
+    "label": "Sep 22",
+    "y": 404097,
+    "words": "404,097 net long"
    },
    {
-    "key": "VA",
-    "label": "Virginia",
-    "old": 64.1,
-    "new": 23,
-    "diff": -41.1,
-    "d4": 0,
-    "d4_old": 0
+    "x": "2026-09-29",
+    "label": "Sep 29",
+    "y": 381220,
+    "words": "381,220 net long"
    },
    {
-    "key": "MD",
-    "label": "Maryland",
-    "old": 52,
-    "new": 14.6,
-    "diff": -37.4,
-    "d4": 0,
-    "d4_old": 0
+    "x": "2026-10-06",
+    "label": "Oct 6",
+    "y": 329839,
+    "words": "329,839 net long"
    },
    {
-    "key": "IN",
-    "label": "Indiana",
-    "old": 33.2,
-    "new": 0.1,
-    "diff": -33.1,
-    "d4": 0,
-    "d4_old": 0
+    "x": "2026-10-13",
+    "label": "Oct 13",
+    "y": 246425,
+    "words": "246,425 net long"
    },
    {
-    "key": "IL",
-    "label": "Illinois",
-    "old": 57.9,
-    "new": 25.3,
-    "diff": -32.6,
-    "d4": 0,
-    "d4_old": 0
+    "x": "2026-10-20",
+    "label": "Oct 20",
+    "y": 164423,
+    "words": "164,423 net long"
    },
    {
-    "key": "MO",
-    "label": "Missouri",
-    "old": 59.9,
-    "new": 32.6,
-    "diff": -27.3,
-    "d4": 0.7,
-    "d4_old": 4.2
+    "x": "2026-10-27",
+    "label": "Oct 27",
+    "y": 81113,
+    "words": "81,113 net long"
    },
    {
-    "key": "AR",
-    "label": "Arkansas",
-    "old": 100,
-    "new": 99.8,
-    "diff": -0.2,
-    "d4": 44.7,
-    "d4_old": 55.8,
-    "still": true
+    "x": "2026-11-03",
+    "label": "Nov 3",
+    "y": 8795,
+    "words": "8,795 net long"
+   },
+   {
+    "x": "2026-11-10",
+    "label": "Nov 10",
+    "y": -22628,
+    "words": "22,628 net short"
+   },
+   {
+    "x": "2026-11-17",
+    "label": "Nov 17",
+    "y": -33862,
+    "words": "33,862 net short"
+   },
+   {
+    "x": "2026-11-24",
+    "label": "Nov 24",
+    "y": -72837,
+    "words": "72,837 net short"
+   },
+   {
+    "x": "2026-12-01",
+    "label": "Dec 1",
+    "y": -85425,
+    "words": "85,425 net short"
+   },
+   {
+    "x": "2026-12-08",
+    "label": "Dec 8",
+    "y": -113738,
+    "words": "113,738 net short"
+   },
+   {
+    "x": "2026-12-16",
+    "label": "Dec 16",
+    "y": -186190,
+    "words": "186,190 net short"
    }
   ],
   "highlight": [
-   "US"
+   0,
+   13
   ],
-  "year_ago": {
-   "date": "2025-12-16",
-   "value": 40.5
+  "split": {
+   "long_change": -7630,
+   "short_change": 64822,
+   "label": "mostly new short selling"
   },
-  "counts": {
-   "less": 38,
-   "more": 5,
-   "same": 7,
-   "total": 50
+  "moves": {
+   "heading": "How much the net position fell each week",
+   "col": "Drop in contracts",
+   "rows": [
+    {
+     "x": "2026-09-22",
+     "label": "Sep 22",
+     "chg": -10363,
+     "shown": "10,363"
+    },
+    {
+     "x": "2026-09-29",
+     "label": "Sep 29",
+     "chg": -22877,
+     "shown": "22,877"
+    },
+    {
+     "x": "2026-10-06",
+     "label": "Oct 6",
+     "chg": -51381,
+     "shown": "51,381"
+    },
+    {
+     "x": "2026-10-13",
+     "label": "Oct 13",
+     "chg": -83414,
+     "shown": "83,414"
+    },
+    {
+     "x": "2026-10-20",
+     "label": "Oct 20",
+     "chg": -82002,
+     "shown": "82,002"
+    },
+    {
+     "x": "2026-10-27",
+     "label": "Oct 27",
+     "chg": -83310,
+     "shown": "83,310"
+    },
+    {
+     "x": "2026-11-03",
+     "label": "Nov 3",
+     "chg": -72318,
+     "shown": "72,318"
+    },
+    {
+     "x": "2026-11-10",
+     "label": "Nov 10",
+     "chg": -31423,
+     "shown": "31,423"
+    },
+    {
+     "x": "2026-11-17",
+     "label": "Nov 17",
+     "chg": -11234,
+     "shown": "11,234"
+    },
+    {
+     "x": "2026-11-24",
+     "label": "Nov 24",
+     "chg": -38975,
+     "shown": "38,975"
+    },
+    {
+     "x": "2026-12-01",
+     "label": "Dec 1",
+     "chg": -12588,
+     "shown": "12,588"
+    },
+    {
+     "x": "2026-12-08",
+     "label": "Dec 8",
+     "chg": -28313,
+     "shown": "28,313"
+    },
+    {
+     "x": "2026-12-16",
+     "label": "Dec 16",
+     "chg": -72452,
+     "shown": "72,452"
+    }
+   ]
+  },
+  "alt": "Line chart: managed money's net position in corn futures, from 414,460 net long on Sep 15 to 186,190 net short on Dec 16, 2026, falling every week. Source: CFTC Commitments of Traders.",
+  "card": {
+   "caption": "13 straight weekly declines. What changed in longs and shorts?",
+   "meta": "CFTC · Positions Dec 16, 2026 · AGSIST",
+   "start": "414,460 net long",
+   "end": "186,190 net short",
+   "zero": "Longs = shorts"
   }
  },
  "facts": [
   {
-   "text": "32.7% of the Lower 48's land area was in drought (D1 or worse) on the Dec 15 map, down from 42% on Nov 17.",
-   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
-   "date": "2026-12-15"
+   "text": "In the week to Dec 16, funds' net corn position fell 72,452 contracts, to 186,190 net short.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   },
   {
-   "text": "A year earlier, on the Dec 16, 2025 map, it was 40.5%.",
-   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
-   "date": "2026-12-15"
+   "text": "From Dec 8 to Dec 16, shorts rose by 64,822 contracts. Longs fell by 7,630.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   },
   {
-   "text": "38 of 50 states had less land in drought than four weeks earlier; 5 had more and 7 had no change.",
-   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
-   "date": "2026-12-15"
+   "text": "Over 13 weeks, funds cut longs by 283,897 contracts and added 316,753 shorts.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   },
   {
-   "text": "The largest drops, in percentage points: Tennessee 53.5, Virginia 41.1, Maryland 37.4, Nevada 34.6, Indiana 33.1.",
-   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
-   "date": "2026-12-15"
-  },
-  {
-   "text": "More land in drought: Vermont up 23.7 points, Michigan 6.2, Wisconsin 5, Hawaii 2.2, Idaho 2.2.",
-   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
-   "date": "2026-12-15"
-  },
-  {
-   "text": "Arkansas is still 99.8% in drought; 44.7% is in exceptional drought (D4), down from 55.8% on Nov 17.",
-   "source": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA), maps valid Nov 17 and Dec 15, 2026",
-   "date": "2026-12-15"
+   "text": "Record high: 414,460 net long on Sep 15, 2026, the largest net long since our series began in 2010, in contracts.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   }
  ],
  "sources": [
   {
-   "name": "U.S. Drought Monitor (National Drought Mitigation Center, USDA, NOAA)",
-   "url": "https://droughtmonitor.unl.edu",
-   "credit": "The U.S. Drought Monitor is jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, the U.S. Department of Agriculture, the National Oceanic and Atmospheric Administration and NASA. Map and data courtesy of NDMC, via https://droughtmonitor.unl.edu.",
-   "released": "2026-12-17",
-   "period": "Maps valid Nov 17 and Dec 15, 2026 (Tuesdays), the newest released Dec 17, 2026"
+   "name": "CFTC Commitments of Traders, Disaggregated Futures-Only",
+   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+   "period": "Positions Dec 16, 2026, released Dec 18, 2026"
   }
  ],
- "data_date": "2026-12-15"
+ "data_date": "2026-12-16",
+ "poster": {
+  "kicker": "Funds",
+  "headline": {
+   "lead": "Corn funds' net position fell ",
+   "em": "13 weeks",
+   "tail": " in a row"
+  },
+  "lede": [
+   {
+    "s": "Funds' net corn position fell 13 weeks in a row from a record high. "
+   },
+   {
+    "s": "On Dec 16, they held 186,190 more short contracts than long ones."
+   }
+  ],
+  "record_note": "Record high: 414,460 net long on Sep 15, 2026, the largest net long since our series began in 2010, in contracts.",
+  "panels": [
+   {
+    "id": "line",
+    "title": "Funds' net position in corn, week by week",
+    "date": "2026-12-16",
+    "source": "Positions as of Wed, Dec 16, 2026. CFTC released this report Fri, Dec 18.",
+    "points": [
+     {
+      "x": "2026-09-15",
+      "label": "Sep 15",
+      "y": 414460
+     },
+     {
+      "x": "2026-09-22",
+      "label": "Sep 22",
+      "y": 404097
+     },
+     {
+      "x": "2026-09-29",
+      "label": "Sep 29",
+      "y": 381220
+     },
+     {
+      "x": "2026-10-06",
+      "label": "Oct 6",
+      "y": 329839
+     },
+     {
+      "x": "2026-10-13",
+      "label": "Oct 13",
+      "y": 246425
+     },
+     {
+      "x": "2026-10-20",
+      "label": "Oct 20",
+      "y": 164423
+     },
+     {
+      "x": "2026-10-27",
+      "label": "Oct 27",
+      "y": 81113
+     },
+     {
+      "x": "2026-11-03",
+      "label": "Nov 3",
+      "y": 8795
+     },
+     {
+      "x": "2026-11-10",
+      "label": "Nov 10",
+      "y": -22628
+     },
+     {
+      "x": "2026-11-17",
+      "label": "Nov 17",
+      "y": -33862
+     },
+     {
+      "x": "2026-11-24",
+      "label": "Nov 24",
+      "y": -72837
+     },
+     {
+      "x": "2026-12-01",
+      "label": "Dec 1",
+      "y": -85425
+     },
+     {
+      "x": "2026-12-08",
+      "label": "Dec 8",
+      "y": -113738
+     },
+     {
+      "x": "2026-12-16",
+      "label": "Dec 16",
+      "y": -186190
+     }
+    ],
+    "start": "414,460 net long",
+    "end": "186,190 net short",
+    "zero": "Longs = shorts",
+    "futures": {
+     "text": "Same weeks in March 2027 corn futures: $4.63 on Nov 27 to $4.37¾ on Dec 16, down 25¼ cents. Our settle files start on Nov 27.",
+     "source": "CME settles, Nov 27 to Dec 16",
+     "from": "2026-11-27",
+     "to": "2026-12-16",
+     "start": 463.0,
+     "end": 437.75,
+     "contract": "Mar '27"
+    }
+   },
+   {
+    "id": "split",
+    "title": "Longs and shorts",
+    "date": "2026-12-16",
+    "source": "CFTC, positions Dec 16",
+    "lead": "From Dec 8 to Dec 16, shorts rose by 64,822 contracts. Longs fell by 7,630.",
+    "run": "Over 13 weeks, funds cut longs by 283,897 contracts and added 316,753 shorts.",
+    "weeks": [
+     {
+      "x": "2026-09-15",
+      "label": "Sep 15",
+      "long": 483738,
+      "short": 69278
+     },
+     {
+      "x": "2026-12-16",
+      "label": "Dec 16",
+      "long": 199841,
+      "short": 386031
+     }
+    ]
+   },
+   {
+    "id": "rank",
+    "title": "Against every week since 2010",
+    "date": "2026-12-16",
+    "source": "CFTC, positions Dec 16",
+    "pctl": 14.9,
+    "weeks": 885,
+    "since": "2010-01-05",
+    "net_oi": -10.062,
+    "line": "Measured against all open corn futures contracts, funds were this net short or more net short in 15% of the 885 weeks since 2010.",
+    "sub": "Size of the net short: 10.1% of all open corn futures contracts.",
+    "ends": [
+     "Most net short",
+     "Most net long"
+    ]
+   },
+   {
+    "id": "read",
+    "title": "How to read the chart",
+    "date": "2026-12-16",
+    "source": "Definitions: CFTC",
+    "lines": [
+     "Net is long contracts minus short contracts. Below zero, funds hold more shorts than longs."
+    ],
+    "small": "Funds here are managed money: the CFTC's name for professional money managers."
+   }
+  ],
+  "data_line": "Data: CFTC Commitments of Traders, Disaggregated Futures-Only, managed money in corn futures, positions Dec 16, 2026, released Dec 18, 2026. Futures: CME settles, Mar '27. Facts only, not a price forecast."
+ }
 }
