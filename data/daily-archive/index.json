@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-18",
+      "date_display": "Friday, December 18, 2026",
+      "headline": "2026 ARC/PLC signup deadline at FSA is today",
+      "teaser": "ARC/PLC signup ends today; the Senate takes up the farm bill; Cattle on Feed prints at 2:00 PM CT.",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 2,
+      "url": "/daily/2026-12-18",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-17",
       "date_display": "Thursday, December 17, 2026",
       "headline": "March wheat fell 16½ cents Wednesday to $5.46¼",
@@ -3174,5 +3185,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-17T12:03:56.409587+00:00"
+  "updated": "2026-12-18T12:04:31.360432+00:00"
 }
