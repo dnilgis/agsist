@@ -88,9 +88,11 @@
        keeps its count, said in reports, and that step is said once: "the last over 8 days to Dec 16". */
     var unit = odd.length ? 'reports' : 'weeks';
     var note = odd.map(function (o) { return ', ' + (o.last ? 'the last' : 'one') + ' over ' + o.days + ' days to ' + md(o.to); }).join('');
-    return { dir: dir, weeks: weeks, total: total, unit: unit, odd: odd, note: note, start: all.indexOf(rows[rows.length - 1 - weeks]),
+    var r = { dir: dir, weeks: weeks, total: total, start: all.indexOf(rows[rows.length - 1 - weeks]),
       text: (dir === 'bought' ? 'Bought' : 'Sold') + ' in each of the last ' + weeks + ' ' + unit + note + ', ' + commas(total) + ' contracts in all.',
       tag: (dir === 'bought' ? 'Bought ' : 'Sold ') + weeks + ' ' + unit + ': ' + commas(total) };
+    if (odd.length) { r.unit = unit; r.odd = odd; r.note = note; }   /* only then: an all-week run is the same record as before */
+    return r;
   }
 
   /* The time axis under a chart placed by date: a 1 px tick at the first report of each month, a month name every
