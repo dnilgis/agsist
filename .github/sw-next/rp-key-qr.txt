@@ -1,0 +1,1 @@
+Rain Print: the temperature key ends left of the QR when the QR comes up to its line, so warmer is never cut (rain-print-art.js?v=26)
