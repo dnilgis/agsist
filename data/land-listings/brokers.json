@@ -23,6 +23,25 @@
     "listings_allowed": true,
     "note": "everything allowed except /admin/"
    }
+  },
+  {
+   "id": "schrader",
+   "name": "Schrader Real Estate and Auction Co.",
+   "short": "Schrader",
+   "website": "https://www.schraderauction.com",
+   "home": "Columbia City, Indiana",
+   "kind": "auction",
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-19",
+    "how": "owner approval of public listings and upcoming auctions from land auction firms",
+    "scope": "upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: date, county, acres, tracts and a link back; no photos, descriptions, contacts or buyers"
+   },
+   "robots": {
+    "checked": "2026-12-19",
+    "listings_allowed": true,
+    "note": "everything allowed except /buyers/profile/"
+   }
   }
  ]
 }
