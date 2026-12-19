@@ -1571,6 +1571,8 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
       kpi(num(T.users), 'US readers', live ? 'server towns removed' : 'includes some server traffic') +
       kpi(num(T.engaged), 'Engaged visits', T.engagementRate != null ? pct(T.engagementRate) + ' of visits' : '') +
       kpi(esc(secs(T.avgSeconds)), 'Time per reader', 'average engagement') + fourth + '</div>';
+    /* Only an ad that runs in the email is told it does (Root Lot's does not: Oct 28); no list count beside it. */
+    if ((d.placements || []).indexOf('daily_email') >= 0) h += '<p class="cp-note">The AGSIST Daily, the morning email, is the briefing your ad runs in.</p>';
 
     /* trends */
     var days = (a.series && a.series.days || []).filter(function (x) { return x.d >= R.start && x.d <= R.end; });
