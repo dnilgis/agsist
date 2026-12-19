@@ -271,6 +271,19 @@ html:not(.ap-sub) body .ap-ask-d.ap-ask-d:has(> [hidden]){min-height:0}
 html body .ap-ask-d.ap-ask-d.ap-ask-d:has(> [data-sa-ready]):not(:has(> .sa-ask:not([hidden]))){min-height:0}
 html.ap-sub body .ap-ask-d.ap-ask-d:has(> .sa-ask[data-sa-topic][hidden]){min-height:0}
 html.ap-sub body .ap-ask-d.ap-ask-d:has(> .sa-ask[data-sa-topic]:not([hidden])){margin:.8rem 0 .2rem}
+/* Dec 19, 2026 (owner: shrink the daily box): a county page built from Dec 19 has the compact box (build_arc_plc.py
+   compact_line), one line and a button, in the same place after the answer; the button opens the full box in place, which
+   then holds the heights above. Closed, the box is the line's own height, whatever the asks in it. */
+html body .ap-ask-c.ap-ask-c.ap-ask-c:not([open]){min-height:0;margin:.8rem 0 .2rem;padding:6px 6px 6px 14px;background:var(--surface2,var(--surface));border:1px solid var(--border-2,var(--border));border-left:3px solid var(--gold);border-radius:var(--r-md);box-sizing:border-box}
+.ap-ask-s{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:.9375rem;line-height:1.35;color:var(--text)}
+.ap-ask-s::-webkit-details-marker{display:none}
+.ap-ask-s::marker{content:""}
+.ap-ask-t{min-width:0}
+.ap-ask-o{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;font-weight:700;color:#0a0c0d;background:#d4a23f;border-radius:var(--r-md);white-space:nowrap}
+.ap-ask-s:hover .ap-ask-o{filter:brightness(.94)}
+.ap-ask-s:focus,.ap-ask-c:focus{outline:none}
+.ap-ask-s:focus-visible .ap-ask-o{outline:2px solid var(--text);outline-offset:2px}
+.ap-ask-c[open]>.ap-ask-s{display:none}
 /* Dec 16, 2026: the hub's "Pick your county above for its own answer" goes once a county is already picked in the finder
    (filled from the saved place or the address) or the saved-place line names one: the reader has already done it. */
 .ap-wrap:has(#af-co option:checked:not([value=""])) .ap-lead-go,.ap-wrap:has(#af-msg a[data-ap-mine]) .ap-lead-go{display:none}
