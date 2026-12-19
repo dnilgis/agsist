@@ -1,0 +1,21 @@
+{
+ "broker": "martins",
+ "read_utc": "2026-12-19T05:31:17Z",
+ "robots": {
+  "checked": "2026-12-19",
+  "listings_allowed": true
+ },
+ "counts": {
+  "listings": 0,
+  "active": 0,
+  "under_contract": 0,
+  "sold": 0,
+  "removed": 0,
+  "current_priced": 0,
+  "current_call_for_price": 0,
+  "current_unplaced": 0,
+  "current_states": [],
+  "current_counties": 0
+ },
+ "listings": []
+}

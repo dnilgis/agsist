@@ -1,0 +1,2233 @@
+{
+ "broker": "hertz",
+ "read_utc": "2026-12-19T05:31:17Z",
+ "robots": {
+  "checked": "2026-12-19",
+  "listings_allowed": true
+ },
+ "counts": {
+  "listings": 88,
+  "active": 33,
+  "under_contract": 52,
+  "sold": 0,
+  "removed": 0,
+  "current_priced": 32,
+  "current_call_for_price": 53,
+  "current_unplaced": 0,
+  "current_states": [
+   "IA",
+   "IL",
+   "MN",
+   "NE"
+  ],
+  "current_counties": 37
+ },
+ "listings": [
+  {
+   "id": "hertz:bw175524",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/auction/bw175524",
+   "name": "Land auction in Bremer County",
+   "state": "IA",
+   "counties": [
+    "Bremer"
+   ],
+   "fips": [
+    "19017"
+   ],
+   "acres": 134.21,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-06",
+   "tracts": 2
+  },
+  {
+   "id": "hertz:bw175181",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/auction/bw175181",
+   "name": "Land auction in Iroquois County",
+   "state": "IL",
+   "counties": [
+    "Iroquois"
+   ],
+   "fips": [
+    "17075"
+   ],
+   "acres": 270.19,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-07",
+   "tracts": 5
+  },
+  {
+   "id": "hertz:bw175459",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/auction/bw175459",
+   "name": "Land auction in Montgomery County",
+   "state": "IA",
+   "counties": [
+    "Montgomery"
+   ],
+   "fips": [
+    "19137"
+   ],
+   "acres": 773.14,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-14",
+   "tracts": 7
+  },
+  {
+   "id": "hertz:bw19792850",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw19792850",
+   "name": "Farmland for sale in Polk County",
+   "state": "IA",
+   "counties": [
+    "Polk"
+   ],
+   "fips": [
+    "19153"
+   ],
+   "acres": 106.15,
+   "acres_approx": true,
+   "price": 6899750,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 65000,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw20373222",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw20373222",
+   "name": "Farmland for sale in Hancock County",
+   "state": "IA",
+   "counties": [
+    "Hancock"
+   ],
+   "fips": [
+    "19081"
+   ],
+   "acres": 150.42,
+   "acres_approx": false,
+   "price": 897210,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 5965,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw20373250",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw20373250",
+   "name": "Farmland for sale in Hancock County",
+   "state": "IA",
+   "counties": [
+    "Hancock"
+   ],
+   "fips": [
+    "19081"
+   ],
+   "acres": 80,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw21177991",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw21177991",
+   "name": "Farmland for sale in Blue Earth County",
+   "state": "MN",
+   "counties": [
+    "Blue Earth"
+   ],
+   "fips": [
+    "27013"
+   ],
+   "acres": 149.35,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw21325922",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw21325922",
+   "name": "Farmland for sale in Benton County",
+   "state": "IA",
+   "counties": [
+    "Benton"
+   ],
+   "fips": [
+    "19011"
+   ],
+   "acres": 60,
+   "acres_approx": false,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw21925569",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw21925569",
+   "name": "Farmland for sale in Dallas County",
+   "state": "IA",
+   "counties": [
+    "Dallas"
+   ],
+   "fips": [
+    "19049"
+   ],
+   "acres": 117.72,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw22386480",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw22386480",
+   "name": "Farmland for sale in Scott County",
+   "state": "IA",
+   "counties": [
+    "Scott"
+   ],
+   "fips": [
+    "19163"
+   ],
+   "acres": 55.18,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw22497845",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw22497845",
+   "name": "Farmland for sale in Linn County",
+   "state": "IA",
+   "counties": [
+    "Linn"
+   ],
+   "fips": [
+    "19113"
+   ],
+   "acres": 41,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": true,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw22586322",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw22586322",
+   "name": "Farmland for sale in Polk County",
+   "state": "IA",
+   "counties": [
+    "Polk"
+   ],
+   "fips": [
+    "19153"
+   ],
+   "acres": 44.8,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw23105278",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw23105278",
+   "name": "Farmland for sale in Clarke County",
+   "state": "IA",
+   "counties": [
+    "Clarke"
+   ],
+   "fips": [
+    "19039"
+   ],
+   "acres": 65.93,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw24318981",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw24318981",
+   "name": "Farmland for sale in DeKalb County",
+   "state": "IL",
+   "counties": [
+    "DeKalb"
+   ],
+   "fips": [
+    "17037"
+   ],
+   "acres": 162.59,
+   "acres_approx": true,
+   "price": 1942950,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 11950,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw24452553",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw24452553",
+   "name": "Farmland for sale in Cerro Gordo County",
+   "state": "IA",
+   "counties": [
+    "Cerro Gordo"
+   ],
+   "fips": [
+    "19033"
+   ],
+   "acres": 85.25,
+   "acres_approx": true,
+   "price": 649000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 7613,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw24542029",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw24542029",
+   "name": "Farmland for sale in Waseca County",
+   "state": "MN",
+   "counties": [
+    "Waseca"
+   ],
+   "fips": [
+    "27161"
+   ],
+   "acres": 120,
+   "acres_approx": true,
+   "price": 895000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 7458,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw24555902",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw24555902",
+   "name": "Farmland for sale in Jefferson County",
+   "state": "IA",
+   "counties": [
+    "Jefferson"
+   ],
+   "fips": [
+    "19101"
+   ],
+   "acres": 83.68,
+   "acres_approx": true,
+   "price": 539000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 6441,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25051477",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25051477",
+   "name": "Farmland for sale in Cedar County",
+   "state": "IA",
+   "counties": [
+    "Cedar"
+   ],
+   "fips": [
+    "19031"
+   ],
+   "acres": 55.15,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25346857",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25346857",
+   "name": "Farmland for sale in Boone County",
+   "state": "IA",
+   "counties": [
+    "Boone"
+   ],
+   "fips": [
+    "19015"
+   ],
+   "acres": 130.98,
+   "acres_approx": true,
+   "price": 1139526,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 8700,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25508223",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25508223",
+   "name": "Farmland for sale in Winnebago County",
+   "state": "IL",
+   "counties": [
+    "Winnebago"
+   ],
+   "fips": [
+    "17201"
+   ],
+   "acres": 213,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25519930",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25519930",
+   "name": "Farmland for sale in Iroquois County",
+   "state": "IL",
+   "counties": [
+    "Iroquois"
+   ],
+   "fips": [
+    "17075"
+   ],
+   "acres": 319.929,
+   "acres_approx": true,
+   "price": 2399468,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 7500,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25582803",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25582803",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 90.9,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25583041",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25583041",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 66.95,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25583310",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25583310",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 22.6,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25747293",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25747293",
+   "name": "Farmland for sale in Cedar County",
+   "state": "IA",
+   "counties": [
+    "Cedar"
+   ],
+   "fips": [
+    "19031"
+   ],
+   "acres": 59.49,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25767361",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25767361",
+   "name": "Farmland for sale in Clarke County",
+   "state": "IA",
+   "counties": [
+    "Clarke"
+   ],
+   "fips": [
+    "19039"
+   ],
+   "acres": 180,
+   "acres_approx": true,
+   "price": 1206000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 6700,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25815975",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25815975",
+   "name": "Farmland for sale in Watonwan County",
+   "state": "MN",
+   "counties": [
+    "Watonwan"
+   ],
+   "fips": [
+    "27165"
+   ],
+   "acres": 80,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25823598",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25823598",
+   "name": "Farmland for sale in Clarke County",
+   "state": "IA",
+   "counties": [
+    "Clarke"
+   ],
+   "fips": [
+    "19039"
+   ],
+   "acres": 120.81,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25978880",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25978880",
+   "name": "Farmland for sale in Adair County",
+   "state": "IA",
+   "counties": [
+    "Adair"
+   ],
+   "fips": [
+    "19001"
+   ],
+   "acres": 118.04,
+   "acres_approx": true,
+   "price": 914810,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 7750,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw25998054",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw25998054",
+   "name": "Farmland for sale in Polk County",
+   "state": "IA",
+   "counties": [
+    "Polk"
+   ],
+   "fips": [
+    "19153"
+   ],
+   "acres": 103.62,
+   "acres_approx": true,
+   "price": 11398200,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 110000,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26020745",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26020745",
+   "name": "Farmland for sale in Seward County",
+   "state": "NE",
+   "counties": [
+    "Seward"
+   ],
+   "fips": [
+    "31159"
+   ],
+   "acres": 80,
+   "acres_approx": false,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26077778",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26077778",
+   "name": "Farmland for sale in Story County",
+   "state": "IA",
+   "counties": [
+    "Story"
+   ],
+   "fips": [
+    "19169"
+   ],
+   "acres": 80,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26092236",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26092236",
+   "name": "Farmland for sale in Watonwan County",
+   "state": "MN",
+   "counties": [
+    "Watonwan"
+   ],
+   "fips": [
+    "27165"
+   ],
+   "acres": 145.38,
+   "acres_approx": true,
+   "price": 1599180,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 11000,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26092268",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26092268",
+   "name": "Farmland for sale in Dallas County",
+   "state": "IA",
+   "counties": [
+    "Dallas"
+   ],
+   "fips": [
+    "19049"
+   ],
+   "acres": 160.52,
+   "acres_approx": true,
+   "price": 3611700,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 22500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26140045",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26140045",
+   "name": "Farmland for sale in Madison County",
+   "state": "IA",
+   "counties": [
+    "Madison"
+   ],
+   "fips": [
+    "19121"
+   ],
+   "acres": 49.92,
+   "acres_approx": true,
+   "price": 539136,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 10800,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26140591",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26140591",
+   "name": "Farmland for sale in Madison County",
+   "state": "IA",
+   "counties": [
+    "Madison"
+   ],
+   "fips": [
+    "19121"
+   ],
+   "acres": 226.72,
+   "acres_approx": true,
+   "price": 2063152,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 9100,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26141408",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26141408",
+   "name": "Farmland for sale in Tama County",
+   "state": "IA",
+   "counties": [
+    "Tama"
+   ],
+   "fips": [
+    "19171"
+   ],
+   "acres": 154.09,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26141577",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26141577",
+   "name": "Farmland for sale in Tama County",
+   "state": "IA",
+   "counties": [
+    "Tama"
+   ],
+   "fips": [
+    "19171"
+   ],
+   "acres": 71.06,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26143103",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26143103",
+   "name": "Farmland for sale in Tama County",
+   "state": "IA",
+   "counties": [
+    "Tama"
+   ],
+   "fips": [
+    "19171"
+   ],
+   "acres": 152.98,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26193959",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26193959",
+   "name": "Farmland for sale in Boone County",
+   "state": "IA",
+   "counties": [
+    "Boone"
+   ],
+   "fips": [
+    "19015"
+   ],
+   "acres": 50.99,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26196042",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26196042",
+   "name": "Farmland for sale in Sac County",
+   "state": "IA",
+   "counties": [
+    "Sac"
+   ],
+   "fips": [
+    "19161"
+   ],
+   "acres": 137.47,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26209311",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26209311",
+   "name": "Farmland for sale in Benton County",
+   "state": "IA",
+   "counties": [
+    "Benton"
+   ],
+   "fips": [
+    "19011"
+   ],
+   "acres": 127.44,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26213643",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26213643",
+   "name": "Farmland for sale in Linn County",
+   "state": "IA",
+   "counties": [
+    "Linn"
+   ],
+   "fips": [
+    "19113"
+   ],
+   "acres": 76.5,
+   "acres_approx": true,
+   "price": 1721250,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 22500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26213844",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26213844",
+   "name": "Farmland for sale in Linn County",
+   "state": "IA",
+   "counties": [
+    "Linn"
+   ],
+   "fips": [
+    "19113"
+   ],
+   "acres": 160,
+   "acres_approx": true,
+   "price": 3280000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 20500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26279913",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26279913",
+   "name": "Farmland for sale in Benton County",
+   "state": "IA",
+   "counties": [
+    "Benton"
+   ],
+   "fips": [
+    "19011"
+   ],
+   "acres": 72.22,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26319296",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26319296",
+   "name": "Farmland for sale in Cedar County",
+   "state": "IA",
+   "counties": [
+    "Cedar"
+   ],
+   "fips": [
+    "19031"
+   ],
+   "acres": 80,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26334899",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26334899",
+   "name": "Farmland for sale in Des Moines County",
+   "state": "IA",
+   "counties": [
+    "Des Moines"
+   ],
+   "fips": [
+    "19057"
+   ],
+   "acres": 145.51,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26335881",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26335881",
+   "name": "Farmland for sale in Des Moines County",
+   "state": "IA",
+   "counties": [
+    "Des Moines"
+   ],
+   "fips": [
+    "19057"
+   ],
+   "acres": 20.71,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26342857",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26342857",
+   "name": "Farmland for sale in Buchanan County",
+   "state": "IA",
+   "counties": [
+    "Buchanan"
+   ],
+   "fips": [
+    "19019"
+   ],
+   "acres": 37.25,
+   "acres_approx": true,
+   "price": 407888,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 10950,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26499453",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26499453",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 74.64,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26499954",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26499954",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 99.97,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26500102",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26500102",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 49.06,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26679331",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26679331",
+   "name": "Farmland for sale in Delaware County",
+   "state": "IA",
+   "counties": [
+    "Delaware"
+   ],
+   "fips": [
+    "19055"
+   ],
+   "acres": 61,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26679363",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26679363",
+   "name": "Farmland for sale in Delaware County",
+   "state": "IA",
+   "counties": [
+    "Delaware"
+   ],
+   "fips": [
+    "19055"
+   ],
+   "acres": 97.95,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26679414",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26679414",
+   "name": "Farmland for sale in Delaware County",
+   "state": "IA",
+   "counties": [
+    "Delaware"
+   ],
+   "fips": [
+    "19055"
+   ],
+   "acres": 300.66,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26723849",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26723849",
+   "name": "Farmland for sale in Carver County",
+   "state": "MN",
+   "counties": [
+    "Carver"
+   ],
+   "fips": [
+    "27019"
+   ],
+   "acres": 84.95,
+   "acres_approx": true,
+   "price": 850000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 10006,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26724110",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26724110",
+   "name": "Farmland for sale in Emmet County",
+   "state": "IA",
+   "counties": [
+    "Emmet"
+   ],
+   "fips": [
+    "19063"
+   ],
+   "acres": 108.17,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26747129",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26747129",
+   "name": "Farmland for sale in Redwood County",
+   "state": "MN",
+   "counties": [
+    "Redwood"
+   ],
+   "fips": [
+    "27127"
+   ],
+   "acres": 80,
+   "acres_approx": true,
+   "price": 1000000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26768117",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26768117",
+   "name": "Farmland for sale in Humboldt County",
+   "state": "IA",
+   "counties": [
+    "Humboldt"
+   ],
+   "fips": [
+    "19091"
+   ],
+   "acres": 124.25,
+   "acres_approx": true,
+   "price": 1708438,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 13750,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26838952",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26838952",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 196.19,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26847842",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26847842",
+   "name": "Farmland for sale in Stanton County",
+   "state": "NE",
+   "counties": [
+    "Stanton"
+   ],
+   "fips": [
+    "31167"
+   ],
+   "acres": 240,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26871904",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26871904",
+   "name": "Farmland for sale in Linn County",
+   "state": "IA",
+   "counties": [
+    "Linn"
+   ],
+   "fips": [
+    "19113"
+   ],
+   "acres": 35.24,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26888464",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26888464",
+   "name": "Farmland for sale in Cedar County",
+   "state": "IA",
+   "counties": [
+    "Cedar"
+   ],
+   "fips": [
+    "19031"
+   ],
+   "acres": 66,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26892430",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26892430",
+   "name": "Farmland for sale in Keokuk County",
+   "state": "IA",
+   "counties": [
+    "Keokuk"
+   ],
+   "fips": [
+    "19107"
+   ],
+   "acres": 81.22,
+   "acres_approx": true,
+   "price": 845000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 10404,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26894067",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26894067",
+   "name": "Farmland for sale in Keokuk County",
+   "state": "IA",
+   "counties": [
+    "Keokuk"
+   ],
+   "fips": [
+    "19107"
+   ],
+   "acres": 108.79,
+   "acres_approx": true,
+   "price": 920000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 8457,
+   "per_acre_from": "listed",
+   "price_reduced": true,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26895106",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26895106",
+   "name": "Farmland for sale in Buchanan County",
+   "state": "IA",
+   "counties": [
+    "Buchanan"
+   ],
+   "fips": [
+    "19019"
+   ],
+   "acres": 105.44,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26943452",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26943452",
+   "name": "Farmland for sale in Buena Vista County",
+   "state": "IA",
+   "counties": [
+    "Buena Vista"
+   ],
+   "fips": [
+    "19021"
+   ],
+   "acres": 144.4,
+   "acres_approx": false,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw26944092",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw26944092",
+   "name": "Farmland for sale in Buena Vista County",
+   "state": "IA",
+   "counties": [
+    "Buena Vista"
+   ],
+   "fips": [
+    "19021"
+   ],
+   "acres": 152.32,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27002872",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27002872",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 72.9,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27003026",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27003026",
+   "name": "Farmland for sale in Jones County",
+   "state": "IA",
+   "counties": [
+    "Jones"
+   ],
+   "fips": [
+    "19105"
+   ],
+   "acres": 162.47,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27100454",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27100454",
+   "name": "Farmland for sale in DeKalb County",
+   "state": "IL",
+   "counties": [
+    "DeKalb"
+   ],
+   "fips": [
+    "17037"
+   ],
+   "acres": 218.2,
+   "acres_approx": true,
+   "price": 3382100,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 15500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27130525",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27130525",
+   "name": "Farmland for sale in Kossuth County",
+   "state": "IA",
+   "counties": [
+    "Kossuth"
+   ],
+   "fips": [
+    "19109"
+   ],
+   "acres": 197.49,
+   "acres_approx": true,
+   "price": 2547621,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12900,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27130889",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27130889",
+   "name": "Farmland for sale in Tama County",
+   "state": "IA",
+   "counties": [
+    "Tama"
+   ],
+   "fips": [
+    "19171"
+   ],
+   "acres": 156.57,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27132059",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27132059",
+   "name": "Farmland for sale in Tama County",
+   "state": "IA",
+   "counties": [
+    "Tama"
+   ],
+   "fips": [
+    "19171"
+   ],
+   "acres": 40,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27132892",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27132892",
+   "name": "Farmland for sale in Boone County",
+   "state": "IA",
+   "counties": [
+    "Boone"
+   ],
+   "fips": [
+    "19015"
+   ],
+   "acres": 40,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27161999",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27161999",
+   "name": "Farmland for sale in Benton County",
+   "state": "IA",
+   "counties": [
+    "Benton"
+   ],
+   "fips": [
+    "19011"
+   ],
+   "acres": 152.41,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27162408",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27162408",
+   "name": "Farmland for sale in Benton County",
+   "state": "IA",
+   "counties": [
+    "Benton"
+   ],
+   "fips": [
+    "19011"
+   ],
+   "acres": 148.03,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27165968",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27165968",
+   "name": "Farmland for sale in Buena Vista County",
+   "state": "IA",
+   "counties": [
+    "Buena Vista"
+   ],
+   "fips": [
+    "19021"
+   ],
+   "acres": 99.38,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27169699",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27169699",
+   "name": "Farmland for sale in Buena Vista County",
+   "state": "IA",
+   "counties": [
+    "Buena Vista"
+   ],
+   "fips": [
+    "19021"
+   ],
+   "acres": 120,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27169752",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27169752",
+   "name": "Farmland for sale in Buena Vista County",
+   "state": "IA",
+   "counties": [
+    "Buena Vista"
+   ],
+   "fips": [
+    "19021"
+   ],
+   "acres": 74.5,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27170088",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27170088",
+   "name": "Farmland for sale in Buena Vista County",
+   "state": "IA",
+   "counties": [
+    "Buena Vista"
+   ],
+   "fips": [
+    "19021"
+   ],
+   "acres": 93.6,
+   "acres_approx": true,
+   "price": 1141920,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12200,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27251339",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27251339",
+   "name": "Farmland for sale in Cedar County",
+   "state": "IA",
+   "counties": [
+    "Cedar"
+   ],
+   "fips": [
+    "19031"
+   ],
+   "acres": 70,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27479179",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27479179",
+   "name": "Farmland for sale in Webster County",
+   "state": "IA",
+   "counties": [
+    "Webster"
+   ],
+   "fips": [
+    "19187"
+   ],
+   "acres": 149.56,
+   "acres_approx": true,
+   "price": 1383430,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 9250,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27553335",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27553335",
+   "name": "Farmland for sale in Pocahontas County",
+   "state": "IA",
+   "counties": [
+    "Pocahontas"
+   ],
+   "fips": [
+    "19151"
+   ],
+   "acres": 160,
+   "acres_approx": true,
+   "price": 2048000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12800,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27553753",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27553753",
+   "name": "Farmland for sale in Pocahontas County",
+   "state": "IA",
+   "counties": [
+    "Pocahontas"
+   ],
+   "fips": [
+    "19151"
+   ],
+   "acres": 154.29,
+   "acres_approx": true,
+   "price": 1928625,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27553896",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27553896",
+   "name": "Farmland for sale in Pocahontas County",
+   "state": "IA",
+   "counties": [
+    "Pocahontas"
+   ],
+   "fips": [
+    "19151"
+   ],
+   "acres": 105.03,
+   "acres_approx": true,
+   "price": 1312875,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12500,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27554068",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27554068",
+   "name": "Farmland for sale in Pocahontas County",
+   "state": "IA",
+   "counties": [
+    "Pocahontas"
+   ],
+   "fips": [
+    "19151"
+   ],
+   "acres": 160,
+   "acres_approx": true,
+   "price": 2112000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 13200,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "hertz:bw27554138",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/item/bw27554138",
+   "name": "Farmland for sale in Pocahontas County",
+   "state": "IA",
+   "counties": [
+    "Pocahontas"
+   ],
+   "fips": [
+    "19151"
+   ],
+   "acres": 59.95,
+   "acres_approx": true,
+   "price": 788343,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 13150,
+   "per_acre_from": "listed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,518 @@
+{
+ "broker": "schrader",
+ "read_utc": "2026-12-19T05:31:17Z",
+ "robots": {
+  "checked": "2026-12-19",
+  "listings_allowed": true
+ },
+ "counts": {
+  "listings": 19,
+  "active": 8,
+  "under_contract": 4,
+  "sold": 0,
+  "removed": 0,
+  "current_priced": 0,
+  "current_call_for_price": 12,
+  "current_unplaced": 0,
+  "current_states": [
+   "CO",
+   "IN",
+   "KY",
+   "WI"
+  ],
+  "current_counties": 12
+ },
+ "listings": [
+  {
+   "id": "schrader:morgan-county-indiana-land-auction-december-2026",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/morgan-county-indiana-land-auction-december-2026",
+   "name": "Land auction in Morgan County",
+   "state": "IN",
+   "counties": [
+    "Morgan"
+   ],
+   "fips": [
+    "18109"
+   ],
+   "acres": 219,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2026-12-28",
+   "tracts": 5
+  },
+  {
+   "id": "schrader:henry-county-ohio-land-auction-january-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/henry-county-ohio-land-auction-january-2027",
+   "name": "Land auction in Henry County",
+   "state": "OH",
+   "counties": [
+    "Henry"
+   ],
+   "fips": [
+    "39069"
+   ],
+   "acres": 191,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-12",
+   "tracts": 6
+  },
+  {
+   "id": "schrader:wayne-county-indiana-land-auction-271-acres-january-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/wayne-county-indiana-land-auction-271-acres-january-2027",
+   "name": "Land auction in Wayne County",
+   "state": "IN",
+   "counties": [
+    "Wayne"
+   ],
+   "fips": [
+    "18177"
+   ],
+   "acres": 271,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-12",
+   "tracts": 7
+  },
+  {
+   "id": "schrader:iroquois-county-illinois-land-auction-195-acres-january-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/iroquois-county-illinois-land-auction-195-acres-january-2027",
+   "name": "Land auction in Iroquois County",
+   "state": "IL",
+   "counties": [
+    "Iroquois"
+   ],
+   "fips": [
+    "17075"
+   ],
+   "acres": 194.6,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-19",
+   "tracts": 3
+  },
+  {
+   "id": "schrader:white-county-indiana-land-auction-188-acres-january-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/white-county-indiana-land-auction-188-acres-january-2027",
+   "name": "Land auction in White County",
+   "state": "IN",
+   "counties": [
+    "White"
+   ],
+   "fips": [
+    "18181"
+   ],
+   "acres": 188.3,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-20",
+   "tracts": 2
+  },
+  {
+   "id": "schrader:grant-county-indiana-land-auction-86-acres-january-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/grant-county-indiana-land-auction-86-acres-january-2027",
+   "name": "Land auction in Grant County",
+   "state": "IN",
+   "counties": [
+    "Grant"
+   ],
+   "fips": [
+    "18053"
+   ],
+   "acres": 86,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-21",
+   "tracts": 4
+  },
+  {
+   "id": "schrader:fulton-county-indiana-land-auction-165-acres-january-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/fulton-county-indiana-land-auction-165-acres-january-2027",
+   "name": "Land auction in Fulton County",
+   "state": "IN",
+   "counties": [
+    "Fulton"
+   ],
+   "fips": [
+    "18049"
+   ],
+   "acres": 165,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-27",
+   "tracts": 4
+  },
+  {
+   "id": "schrader:farm:cass-county-indiana-land-for-sale-228-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/cass-county-indiana-land-for-sale-228-acres",
+   "name": "Farmland for sale in Cass County",
+   "state": "IN",
+   "counties": [
+    "Cass"
+   ],
+   "fips": [
+    "18017"
+   ],
+   "acres": 228,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:dekalb-county-indiana-land-for-sale-53-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/dekalb-county-indiana-land-for-sale-53-acres",
+   "name": "Farmland for sale in DeKalb County",
+   "state": "IN",
+   "counties": [
+    "DeKalb"
+   ],
+   "fips": [
+    "18033"
+   ],
+   "acres": 53.2,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:fleming-county-kentucky-land-for-sale-1083-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/fleming-county-kentucky-land-for-sale-1083-acres",
+   "name": "Farmland for sale in Fleming and Bath counties",
+   "state": "KY",
+   "counties": [
+    "Fleming",
+    "Bath"
+   ],
+   "fips": [
+    "21069",
+    "21011"
+   ],
+   "acres": 1083,
+   "acres_approx": false,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:fond-du-lac-county-wisconsin-land-for-sale-120-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/fond-du-lac-county-wisconsin-land-for-sale-120-acres",
+   "name": "Farmland for sale in Fond du Lac County",
+   "state": "WI",
+   "counties": [
+    "Fond du Lac"
+   ],
+   "fips": [
+    "55039"
+   ],
+   "acres": 120,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:fulton-county-indiana-land-for-sale-52-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/fulton-county-indiana-land-for-sale-52-acres",
+   "name": "Farmland for sale in Fulton County",
+   "state": "IN",
+   "counties": [
+    "Fulton"
+   ],
+   "fips": [
+    "18049"
+   ],
+   "acres": 52,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:grant-county-indiana-land-for-sale-480-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/grant-county-indiana-land-for-sale-480-acres",
+   "name": "Farmland for sale in Grant County",
+   "state": "IN",
+   "counties": [
+    "Grant"
+   ],
+   "fips": [
+    "18053"
+   ],
+   "acres": 480,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:newton-county-indiana-land-for-sale-129-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/newton-county-indiana-land-for-sale-129-acres",
+   "name": "Farmland for sale in Newton County",
+   "state": "IN",
+   "counties": [
+    "Newton"
+   ],
+   "fips": [
+    "18111"
+   ],
+   "acres": 129.9,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:newton-county-indiana-land-for-sale-308-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/newton-county-indiana-land-for-sale-308-acres",
+   "name": "Farmland for sale in Newton County",
+   "state": "IN",
+   "counties": [
+    "Newton"
+   ],
+   "fips": [
+    "18111"
+   ],
+   "acres": 308.23,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:noble-county-indiana-land-for-sale-35-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/noble-county-indiana-land-for-sale-35-acres",
+   "name": "Farmland for sale in Noble County",
+   "state": "IN",
+   "counties": [
+    "Noble"
+   ],
+   "fips": [
+    "18113"
+   ],
+   "acres": 35,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:putnam-county-indiana-land-for-sale-196-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/putnam-county-indiana-land-for-sale-196-acres",
+   "name": "Farmland for sale in Putnam County",
+   "state": "IN",
+   "counties": [
+    "Putnam"
+   ],
+   "fips": [
+    "18133"
+   ],
+   "acres": 196,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:wayne-county-indiana-land-for-sale-151-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/wayne-county-indiana-land-for-sale-151-acres",
+   "name": "Farmland for sale in Wayne County",
+   "state": "IN",
+   "counties": [
+    "Wayne"
+   ],
+   "fips": [
+    "18177"
+   ],
+   "acres": 151.93,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "under contract",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "schrader:farm:weld-county-colorado-land-for-sale-280-acres",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/listings/weld-county-colorado-land-for-sale-280-acres",
+   "name": "Farmland for sale in Weld County",
+   "state": "CO",
+   "counties": [
+    "Weld"
+   ],
+   "fips": [
+    "08123"
+   ],
+   "acres": 280,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  }
+ ]
+}
