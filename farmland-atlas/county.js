@@ -33,7 +33,7 @@ if(cp)cp.addEventListener('click',function(){
   try{gaEvent('atlas_county_share',{fips:rec.fips});}catch(e){}
 });
 var cs=document.getElementById('c-sale');
-if(cs&&rec.fips){var go=function(){var s=document.createElement('script');s.src='/components/atlas-listings.js?v=3';
+if(cs&&rec.fips){var go=function(){var s=document.createElement('script');s.src='/components/atlas-listings.js?v=4';
   s.onload=function(){window.AtlasListings.county(cs,rec.fips);};document.head.appendChild(s);};
   if(document.readyState==='complete')setTimeout(go,0);else window.addEventListener('load',go);}
 var fo=[].slice.call(document.querySelectorAll('details.fold'));
