@@ -3,7 +3,9 @@
    /data/land-listings/index.json only when a reader asks: the map's "Farms for sale" button, or an Atlas county page's
    own list (farmland-atlas/county.js loads this file when the page has its #c-sale card).
    Facts only: name, acres, asking price or "Call for pricing", the price an acre, status, the broker, the day AGSIST
-   saw it, and a link to the listing on the broker's own site. The place is the county only: every dot sits at the
+   saw it, and a link to the listing on the broker's own site. An upcoming auction (status "upcoming", Dec 19, 2026:
+   Schrader) shows its acres, tracts and auction day instead of a price, labelled "Upcoming auction reported by <firm>",
+   and leaves the list once its day has passed. The place is the county only: every dot sits at the
    middle of its county (or of its counties), never at the farm, and says so.
    AtlasListings.toggle(button)  the map layer on or off
    AtlasListings.county(card, fips)  fill and show one county page's card (it stays hidden when the county has none) */
@@ -26,14 +28,23 @@ function perAcre(r){
   if(r.pa==null)return '';
   return r.paf==='l'?money(r.pa)+' an acre, as listed':money(r.pa)+' an acre (asking price over acres)';
 }
-function status(r){return r.s==='under contract'?'Under contract':'For sale';}
+function status(r,b){
+  if(r.s==='upcoming')return 'Upcoming auction reported by '+(b.short||b.name)+', '+day(r.d);
+  return r.s==='under contract'?'Under contract':'For sale';
+}
+function auctionLine(r){return acres(r)+(r.t?' · '+r.t+' tract'+(r.t===1?'':'s'):'');}
+// the reader's own date, to drop an auction whose day has passed even when the index was not rebuilt
+function todayIso(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function place(r){return r.c.join(' and ')+(r.c.length>1?' counties, ':' County, ')+r.st;}
 // a listing not seen for 21 days or more is left out (scripts/land_listings.py STALE_DAYS), by this device's clock, so
 // an index that stopped being rebuilt never keeps showing an old listing as for sale
 var STALE_DAYS=21;
 function fresh(rows){
   var now=Date.now();
-  return rows.filter(function(r){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(r.seen||'');return m&&(now-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5<STALE_DAYS;});
+  var t=todayIso();
+  return rows.filter(function(r){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(r.seen||'');
+    if(r.s==='upcoming'&&!(r.d&&r.d>=t))return false;
+    return m&&(now-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5<STALE_DAYS;});
 }
 function load(){
   if(IDX)return Promise.resolve(IDX);
@@ -45,9 +56,14 @@ function load(){
 }
 function item(r,brokers){
   var b=brokers[r.b]||{name:r.b,short:r.b}, pa=perAcre(r);
+  if(r.s==='upcoming')return '<li class="fs-li"><b class="fs-n">'+esc(r.n)+'</b>'
+    +'<span class="fs-f">'+esc(auctionLine(r))+'</span>'
+    +'<span class="fs-f">'+esc(status(r,b))+' · '+esc(place(r))+'</span>'
+    +'<span class="fs-f">Seen '+esc(day(r.seen))+'</span>'
+    +'<a class="fs-a" href="'+esc(r.u)+'" target="_blank" rel="noopener">See the auction at '+esc(b.short||b.name)+'</a></li>';
   return '<li class="fs-li"><b class="fs-n">'+esc(r.n)+'</b>'
     +'<span class="fs-f">'+esc(acres(r))+' · '+esc(price(r))+(pa?' · '+esc(pa):'')+'</span>'
-    +'<span class="fs-f">'+esc(status(r))+' · '+esc(place(r))+'</span>'
+    +'<span class="fs-f">'+esc(status(r,b))+' · '+esc(place(r))+'</span>'
     +'<span class="fs-f">Broker: '+esc(b.name)+' · Seen '+esc(day(r.seen))+'</span>'
     +'<a class="fs-a" href="'+esc(r.u)+'" target="_blank" rel="noopener">See the listing at '+esc(b.short||b.name)+'</a></li>';
 }
