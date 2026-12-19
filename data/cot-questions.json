@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-19T00:40:02Z",
+ "updated": "2026-12-19T00:48:50Z",
  "report_date": "2026-12-16",
  "note": "Questions about fund positions only (runs, flips across zero, 52-week highs), picked and answered from the CFTC data by fixed rules. Not about prices.",
  "this_week": {
   "asked": "2026-12-16",
   "market": "corn",
   "kind": "run",
-  "question": "Will corn's selling run reach 14 weeks?",
-  "fact": "Funds sold corn in each of the 13 weeks to Wed, Dec 16, 2026, 600,650 contracts in all."
+  "question": "Will corn's selling run reach 14 reports?",
+  "fact": "Funds sold corn 13 reports in a row, the last over 8 days to Wed, Dec 16, 2026: 600,650 contracts in all."
  },
  "last_week": {
   "asked": "2026-12-08",
@@ -17,7 +17,7 @@
   "fact": "Funds sold corn in each of the 12 weeks to Tue, Dec 8, 2026, 528,198 contracts in all.",
   "answered": "2026-12-16",
   "result": "yes",
-  "answer": "Yes. Funds sold 72,452 corn contracts in the week to Wed, Dec 16, 2026: 13 weeks in a row."
+  "answer": "Yes. Funds sold 72,452 corn contracts in the 8 days to Wed, Dec 16, 2026 (from Tue, Dec 8): 13 reports in a row."
  },
  "archive": [
   {
@@ -28,7 +28,7 @@
    "fact": "Funds sold corn in each of the 12 weeks to Tue, Dec 8, 2026, 528,198 contracts in all.",
    "answered": "2026-12-16",
    "result": "yes",
-   "answer": "Yes. Funds sold 72,452 corn contracts in the week to Wed, Dec 16, 2026: 13 weeks in a row."
+   "answer": "Yes. Funds sold 72,452 corn contracts in the 8 days to Wed, Dec 16, 2026 (from Tue, Dec 8): 13 reports in a row."
   },
   {
    "asked": "2026-12-01",
