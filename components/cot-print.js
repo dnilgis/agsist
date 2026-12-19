@@ -46,11 +46,12 @@
   function lead(cot, cx, keys) {
     var rd = cot && G.iso(cot.report_date);
     if (!rd) return '';
-    var sold = [], bought = [], held = [];
+    var sold = [], bought = [], held = [], st = null;
     (keys || KEYS).forEach(function (k) {
       var f = G.facts(k, cot, cx);
       if (!f || f.chg == null) return;
       (f.chg > 0 ? bought : f.chg < 0 ? sold : held).push(G.NAMES[k]);
+      st = st || f.step;
     });
     var parts = [];
     if (sold.length) parts.push('sold ' + and(sold));
@@ -58,6 +59,8 @@
     if (held.length) parts.push('held ' + and(held) + ' steady');
     if (!parts.length) return '';
     var d = dt(rd);
+    /* Dec 18, 2026: "in the week to" only over 7 days; else "in the 8 days to Wednesday, Dec 16, 2026, since Tue, Dec 8" */
+    if (st && !st.week) return 'Funds ' + and(parts) + ' in the ' + st.days + ' days to ' + DAY[d.getDay()] + ', ' + K.mdy(rd) + ', ' + st.short + '.';
     return 'Funds ' + and(parts) + ' in the week to ' + DAY[d.getDay()] + ', ' + K.mdy(rd) + '.';
   }
 
@@ -89,7 +92,7 @@
       if (!f || !b) return;
       var rn = run(k, hist, cot);
       /* one context line: a measured record, else the run, else the rank (explained once in the note) */
-      var ctx = b.record ? '' : rn ? (rn.dir === 'bought' ? 'Bought ' : 'Sold ') + rn.weeks + ' weeks in a row: ' + num(rn.total)
+      var ctx = b.record ? '' : rn ? (rn.dir === 'bought' ? 'Bought ' : 'Sold ') + rn.weeks + ' ' + (rn.unit || 'weeks') + ' in a row' + (rn.note || '') + ': ' + num(rn.total)
         : f.words ? 'Rank: ' + f.words.replace(/ since \d{4}$/, '') : '';
       markets.push({ key: k, name: G.SHORT[k], net: f.net, side: f.side, chg: f.chg, record: b.record, run: rn, context: ctx,
         qty: K.qty(k, f.net) });

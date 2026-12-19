@@ -11,7 +11,7 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=42"></script>
+     <script src="/components/futures.js?v=43"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
@@ -636,6 +636,14 @@ function cotCrowd(){
           since:(cr&&cr.since)||String(c.first_week||'').slice(0,4)||'2010',weeks:(cr&&cr.weeks)||c.weeks_of_history||null,
           tested:cr?cr.tested:null};
 }
+/* Dec 18, 2026: a change between two reports by its real day gap (scripts/cot_calendar.py step_label, the same rule):
+   '' for 7 days, else 'since Dec 8' (the Wed Dec 16 report against Tue Dec 8 is 8 days, not a week). */
+function cotSince(data,c){
+  var a=c&&c.prev_date,b=cotIsoDay(data&&data.report_date);if(!a||!b)return '';
+  var n=Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);if(n===7||isNaN(n))return '';
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return 'since '+M[+a.slice(5,7)-1]+' '+(+a.slice(8,10));
+}
 function buildCOTPhrases(cotData){
   if(!cotData||!cotData[CROP_KEY])return [];
   var d=cotData[CROP_KEY],k=cotCrowd();
@@ -658,7 +666,8 @@ function cotStrip(data){
     var chg='';
     if(c.prev!=null){
       var dl=c.net-c.prev;
-      chg=' · wk chg <span class="delta '+(dl>=0?'up':'dn')+'" style="font-family:JetBrains Mono,monospace;font-weight:700">'+fmtKContracts(dl)+'</span>';
+      var sn=cotSince(data,c);
+      chg=' · '+(sn?'chg '+sn:'wk chg')+' <span class="delta '+(dl>=0?'up':'dn')+'" style="font-family:JetBrains Mono,monospace;font-weight:700">'+fmtKContracts(dl)+'</span>';
     }
     html+='<div class="cot-cls-row"><span class="cot-cls-name">'+r[1]+'</span><span><span class="cot-cls-net '+(c.net>=0?'long':'short')+'">'+fmtKContracts(c.net)+'</span> <span class="cot-cls-chg">'+side+chg+'</span></span></div>';
   });
@@ -700,7 +709,8 @@ function renderCOT(data){
       else if(delta<0&&d.net>0)dir='trimmed longs';
       else if(delta<0&&d.net<0)dir='added shorts';
       else dir='unchanged';
-      chgEl.innerHTML='Week-over-week: <span class="delta '+(delta>=0?'up':'dn')+'">'+fmtKContracts(delta)+'</span> contracts ('+dir+')';
+      var sn=cotSince(data,d);
+      chgEl.innerHTML=(sn?'Change '+sn:'Week-over-week')+': <span class="delta '+(delta>=0?'up':'dn')+'">'+fmtKContracts(delta)+'</span> contracts ('+dir+')';
     }else{chgEl.style.display='none';}
   }
 

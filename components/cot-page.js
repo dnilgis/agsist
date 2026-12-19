@@ -210,7 +210,7 @@ function renderGlance() {
   var since = rs.map(function (r) { return r.since; }).filter(Boolean);
   var key = document.getElementById('cg-key');
   if (key && since.length && since.every(function (x) { return x === since[0]; }))
-    key.textContent = 'Rank: the net as a share of open interest, against every week since ' + since[0] + '. \u201cAbove 48%\u201d means higher than 48% of those weeks; for a short, \u201cbelow 67%\u201d means a bigger net short than 67% of them. Change: contracts bought (+) or sold this week.';
+    key.textContent = 'Rank: the net as a share of open interest, against every week since ' + since[0] + '. \u201cAbove 48%\u201d means higher than 48% of those weeks; for a short, \u201cbelow 67%\u201d means a bigger net short than 67% of them. Change: contracts bought (+) or sold ' + ((rs[0] && rs[0].step && !rs[0].step.week) ? rs[0].step.long : 'this week') + '.';
 }
 /* a market in the table picks it on the chart */
 (function () {
@@ -243,6 +243,12 @@ function cotRenderDerived() {
   renderTheRead();
 }
 
+/* The change's time words for one market (AgCotGlance.stepOf over cot.json's prev_date): 'this week' for a
+   7-day step, else 'since Dec 8' (Dec 18, 2026: Tue Dec 8 to Wed Dec 16 is 8 days). */
+function cotStep(key){
+  var G=window.AgCotGlance;
+  return (G&&G.stepOf)?G.stepOf(key,COT_SUMMARY,CX_A):{week:true,short:'this week',long:'on the week',on:'on the week'};
+}
 function renderInsight(key){
   var c = cxCommodity(key), k = c && c.card;
   var pill=document.getElementById('pctl-'+key);
@@ -269,17 +275,20 @@ function renderInsight(key){
      had just grown by 8k read as the opposite of what happened. */
   var dirWord=k.chg<0?'<span class="dn">fell</span>':k.chg>0?'<span class="up">rose</span>':'was unchanged';
   var sharp='';
+  /* Dec 18, 2026: the change by its real day gap (AgCotGlance.step): "this week" for 7 days, else "since Dec 8",
+     and an 8-day change is never called "weekly" */
+  var st=cotStep(key);
   /* A move smaller than this market's typical week (the median absolute weekly
      change over the same window) gets no adjective. */
   if(k.significant_move){
-    if(k.largest_in_window) sharp=', the largest weekly '+(k.chg<0?'fall':'rise')+' in net in the last '+k.weeks+' weeks';
+    if(k.largest_in_window) sharp=', the largest '+(st.week?'weekly ':'')+(k.chg<0?'fall':'rise')+' in net in the last '+k.weeks+' weeks';
     else if(k.weeks_since_larger>=4) sharp=', sharpest '+(k.chg<0?'fall':'rise')+' in net in '+k.weeks_since_larger+' weeks';
   }
   var f=(k.flips&&k.flips[0])||null, flipTxt='';
-  if(f&&f.weeks_ago<=6){ flipTxt=' Funds flipped <b class="'+(f.to==='long'?'up':'dn')+'">net '+f.to+'</b> '+(f.weeks_ago===0?'this week':f.weeks_ago+' week'+(f.weeks_ago>1?'s':'')+' ago')+'.'; }
+  if(f&&f.weeks_ago<=6){ flipTxt=' Funds flipped <b class="'+(f.to==='long'?'up':'dn')+'">net '+f.to+'</b> '+(f.weeks_ago===0?st.short:f.weeks_ago+' week'+(f.weeks_ago>1?'s':'')+' ago')+'.'; }
   /* longs and shorts (Nov 7): the analysis card's own line (AgCotGlance.how), never figured here */
   var hw=window.AgCotGlance&&window.AgCotGlance.how?window.AgCotGlance.how(key,COT_SUMMARY,CX_A):'';
-  var html='Net '+dirWord+(k.chg?' <b>'+fmtMagK(k.chg)+'</b> contract'+(Math.abs(k.chg)===1?'':'s'):'')+' this week'+sharp
+  var html='Net '+dirWord+(k.chg?' <b>'+fmtMagK(k.chg)+'</b> contract'+(Math.abs(k.chg)===1?'':'s'):'')+' '+st.short+sharp
     +'.'+(hw?' '+esc(hw):'')+flipTxt;
   if(k.divergence){
     var dvCls=(k.divergence==='bearish'||k.divergence==='confirmed-down')?'dn':'up';
@@ -329,7 +338,7 @@ function renderCard(key, d) {
   if (netEl) { netEl.textContent = fmtK(net); netEl.className = 'cot-card-net ' + cls; }
   // v2: accessible name carries the data once it exists (was action-only)
   var cardEl = document.getElementById('card-' + key);
-  if (cardEl) cardEl.setAttribute('aria-label', (LABELS[key]||key)+': net '+(net>=0?'long ':'short ')+fmtMag(net)+(isFinite(chg)?', '+(chg>=0?'up ':'down ')+fmtMag(chg)+' this week':'')+'. Activate to focus in chart.');
+  if (cardEl) cardEl.setAttribute('aria-label', (LABELS[key]||key)+': net '+(net>=0?'long ':'short ')+fmtMag(net)+(isFinite(chg)?', '+(chg>=0?'up ':'down ')+fmtMag(chg)+' '+cotStep(key).short:'')+'. Activate to focus in chart.');
 
   var vEl = document.getElementById('verdict-' + key);
   if (vEl) {
@@ -343,7 +352,7 @@ function renderCard(key, d) {
 
   var chgEl = document.getElementById('chg-' + key);
   if (chgEl && isFinite(chg)) {
-    chgEl.textContent = (chg >= 0 ? '▲' : '▼') + ' ' + fmtMag(chg) + ' this week';
+    chgEl.textContent = (chg >= 0 ? '▲' : '▼') + ' ' + fmtMag(chg) + ' ' + cotStep(key).short;
     chgEl.className = 'cot-card-chg ' + (chg > 0 ? 'up' : chg < 0 ? 'dn' : 'nc');
   }
 
@@ -462,6 +471,7 @@ function cotApply(data, isPoll) {
      commodity survived. A renamed exchange -- the fetcher's own docstring
      names MGEX -> MIAX as the live risk to spring wheat -- lands here. */
   COT_SUMMARY = data;
+  window.AgCotSummary = data;   /* the report on screen, for the analysis panel's change words (cot-market.js) */
   /* Decide the report on screen BEFORE painting, so cxAligned() compares the
      analysis with the report these cards are about to show, not the last one. */
   var fresh = data.report_date || null;

@@ -73,18 +73,26 @@
     var all = rows || [];
     rows = all.filter(function (r) { return r.date < '2026-12-14' || dt(r.date).getDay() === 3; });
     if (rows.length && all.length && rows[rows.length - 1] !== all[all.length - 1]) return null;   /* the latest is a Monday report */
-    var sign = 0, weeks = 0, total = 0;
+    var sign = 0, weeks = 0, total = 0, odd = [];
     for (var i = rows.length - 1; i > 0; i--) {
-      if ((dt(rows[i].date) - dt(rows[i - 1].date)) / 86400000 > 8) break;
+      var gap = Math.round((dt(rows[i].date) - dt(rows[i - 1].date)) / 86400000);
+      if (gap > 8) break;
       var d = rows[i].net - rows[i - 1].net, s = d > 0 ? 1 : d < 0 ? -1 : 0;
       if (!s || (sign && s !== sign)) break;
       sign = s; weeks++; total += d;
+      if (gap !== 7) odd.push({ to: rows[i].date, days: gap, last: i === rows.length - 1 });
     }
     if (weeks < 3) return null;
     var dir = sign > 0 ? 'bought' : 'sold';
-    return { dir: dir, weeks: weeks, total: total, start: all.indexOf(rows[rows.length - 1 - weeks]),
-      text: (dir === 'bought' ? 'Bought' : 'Sold') + ' in each of the last ' + weeks + ' weeks, ' + commas(total) + ' contracts in all.',
-      tag: (dir === 'bought' ? 'Bought ' : 'Sold ') + weeks + ' weeks: ' + commas(total) };
+    /* Dec 18, 2026: a step is a week only when it is 7 days (Tue Dec 8 to Wed Dec 16 is 8). A run with another step
+       keeps its count, said in reports, and that step is said once: "the last over 8 days to Dec 16". */
+    var unit = odd.length ? 'reports' : 'weeks';
+    var note = odd.map(function (o) { return ', ' + (o.last ? 'the last' : 'one') + ' over ' + o.days + ' days to ' + md(o.to); }).join('');
+    var r = { dir: dir, weeks: weeks, total: total, start: all.indexOf(rows[rows.length - 1 - weeks]),
+      text: (dir === 'bought' ? 'Bought' : 'Sold') + ' in each of the last ' + weeks + ' ' + unit + note + ', ' + commas(total) + ' contracts in all.',
+      tag: (dir === 'bought' ? 'Bought ' : 'Sold ') + weeks + ' ' + unit + ': ' + commas(total) };
+    if (odd.length) { r.unit = unit; r.odd = odd; r.note = note; }   /* only then: an all-week run is the same record as before */
+    return r;
   }
 
   /* The time axis under a chart placed by date: a 1 px tick at the first report of each month, a month name every

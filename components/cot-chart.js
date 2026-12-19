@@ -18,6 +18,10 @@
   var ORDER = G.ORDER;
   var CHIP = G.SHORT;
   var K = root.AgCotKit || (typeof require === 'function' ? require('./cot-kit.js') : null);
+  /* the change's time words (G.stepOf) when cot.json is the report drawn last */
+  function h0(key, cot, cx, last) {
+    return G && G.stepOf && cot && last && G.iso(cot.report_date) === last.date ? G.stepOf(key, cot, cx) : null;
+  }
   /* the share kit core, read only when a picture is drawn: without it the chart and the page work as ever */
   function kit() { return root.AgShareKit || (typeof require === 'function' ? require('./share-kit.js') : null); }
   var SITE = 'https://agsist.com';
@@ -63,6 +67,9 @@
         : 'No price line: our futures feed does not carry this contract.';
     var rel = cxA && cxA.release_date ? cxA.release_date : (cot && rep === last.date && /^\d{4}-\d{2}-\d{2}$/.test(cot.release_date || '') ? cot.release_date : null);
     var when = 'Week to ' + full(last.date) + '.' + (rel ? ' Released ' + full(rel) + '.' : '');
+    /* Dec 18, 2026: a change over a step that is not 7 days says so once */
+    var stp = h0(key, cot, cx, last);
+    if (stp && !stp.week) when += ' Change ' + stp.long + '.';
     var src = 'CFTC Commitments of Traders, managed money, futures only, week to ' + full(last.date) + (rel ? ', released ' + full(rel) : '') + '.'
       + (price ? ' Price: front-month futures close on each report day (Yahoo Finance), adjusted for contract rolls.' : '');
     var h = aligned && G.brief(key, cot, cx), an = aligned && G.answer(key, cot, cx);

@@ -137,7 +137,12 @@
        market's own history of weekly changes. */
     var mv = (b && b.moves) || [];
     if (mv.length && $('cx-moved')) {
-      var mr = ['<thead><tr><th>Market</th><th>Week change</th><th>% of open</th>'
+      /* Dec 18, 2026: by the real day gap (AgCotGlance.stepOf over cot.json for the same report): "Change since Dec 8" */
+      var G = window.AgCotGlance, S = window.AgCotSummary;
+      var c0 = CX.commodities && (CX.commodities.corn || CX.commodities[Object.keys(CX.commodities)[0]]);
+      var st = !G || !G.step ? null : c0 && c0.prev_date ? G.step(c0.prev_date, c0.date)
+        : S && G.iso(S.report_date) === G.iso(CX.report_date) ? G.stepOf('corn', S, null) : null;
+      var mr = ['<thead><tr><th>Market</th><th>' + (st && !st.week ? 'Change ' + st.short : 'Week change') + '</th><th>% of open</th>'
         + '<th>vs its own weeks</th><th>Crowding</th></tr></thead><tbody>'];
       mv.slice(0, 6).forEach(function(m){
         /* No Greek letters. The reader who needs this column most is the one
@@ -394,7 +399,7 @@
     if (MARKET_STATE === 'loading') return;
     MARKET_STATE = 'loading';
     var s = document.createElement('script');
-    s.src = '/components/cot-market.js?v=6';
+    s.src = '/components/cot-market.js?v=7';
     s.onload = function(){
       MARKET = (window.cotMarket && window.cotMarket(MARKET_API)) || null;
       MARKET_STATE = MARKET ? 'ready' : 'idle';

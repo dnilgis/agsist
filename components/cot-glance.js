@@ -71,6 +71,28 @@
   function iso(s) { var d = day(s); return d ? d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) : ''; }
   function short(d) { return MON[d.getMonth()] + ' ' + d.getDate(); }
 
+  /* A change between two reports, worded by the real day gap (Dec 18, 2026: the Wed Dec 16 report against the
+     old Tuesday one, Dec 8, is 8 days and was printed "on the week"; scripts/cot_calendar.py step_label is the
+     same rule). (prevIso, iso) -> {days, week, on, long, short}:
+       7 days       {week: true, on: 'on the week', long: 'on the week', short: 'this week'}
+       other gaps   {week: false, on: 'since Dec 8', long: 'since Tue, Dec 8 (8 days)', short: 'since Dec 8'}
+     Without both dates (a file from before prev_date) it is the week, the files' rule then. */
+  function step(prev, cur) {
+    var a = day(prev), b = day(cur), wk = { days: 7, week: true, on: 'on the week', long: 'on the week', short: 'this week', from: '' };
+    if (!a || !b) return wk;
+    var n = Math.round((b - a) / 86400000);
+    if (n === 7) return wk;
+    return { days: n, week: false, on: 'since ' + short(a), long: 'since ' + DAY[a.getDay()].slice(0, 3) + ', ' + short(a) + ' (' + n + ' days)',
+      short: 'since ' + short(a), from: iso(prev) };
+  }
+  /* step() for one market of cot.json (its prev_date to the file's report_date), else the analysis entry's own
+     prev_date when it is for the same report */
+  function stepOf(key, cot, cx) {
+    var c = cot && cot[key], a = cxFor(key, cot, cx);
+    var p = (c && c.prev_date) || (a && a.prev_date);
+    return step(p, cot && cot.report_date);
+  }
+
   /* The rank in words (never an ordinal): the pipeline's crowd.words when it is there,
      else the same rule from the printed whole number. */
   function rankWords(c) {
@@ -95,7 +117,8 @@
      or a cot.json entry (net, prev, side). withPct: false drops the percentile.
      bare: true keeps the "how heavy" word but leaves out the bracketed percentile.
      -> {key, html, text} or null when there is no net. */
-  function line(key, c, withPct, bare) {
+  function line(key, c, withPct, bare, st) {
+    var wk = (st || step()).short;   /* 'this week', or 'since Dec 8' over a step that is not 7 days */
     if (!c || typeof c.net !== 'number') return null;
     var name = NAMES[key] || key, net = c.net;
     var chg = typeof c.chg === 'number' ? c.chg : (typeof c.prev === 'number' ? net - c.prev : null);
@@ -108,8 +131,8 @@
     if (side === 'flat') head = 'Funds are about even in ';
     else { var dg = pct ? degree(side, p, c.crowded) : ''; head = 'Funds are ' + (dg ? dg + ' ' : '') + side + ' '; }
     if (chg == null) tail = '';
-    else if (chg === 0) tail = ' and held steady this week';
-    else tail = ' and ' + (chg > 0 ? 'bought' : 'sold') + ' a net ' + num(chg) + ' contracts this week';
+    else if (chg === 0) tail = ' and held steady ' + wk;
+    else tail = ' and ' + (chg > 0 ? 'bought' : 'sold') + ' a net ' + num(chg) + ' contracts ' + wk;
     var prev = chg == null ? null : net - chg;
     if (side !== 'flat' && prev != null && prev !== 0 && (prev > 0) !== (net > 0)) tail += ', flipping to ' + side;
     var mid = pct && !bare ? ' (' + pct + ')' : '';
@@ -130,7 +153,7 @@
     var out = [];
     (keys || ORDER).forEach(function (k) {
       var a = cxFor(k, cot, cx), b = cot && cot[k];
-      var l = a ? line(k, a, true) : (b ? line(k, b, false) : null);
+      var st = stepOf(k, cot, cx), l = a ? line(k, a, true, false, st) : (b ? line(k, b, false, false, st) : null);
       if (l) out.push(l);
     });
     return out;
@@ -140,7 +163,8 @@
      it only when it is for the same week as cot.json (as lines() does). */
   function headline(key, cot, cx) {
     var a = cxFor(key, cot, cx), b = cot && cot[key];
-    return a ? line(key, a, true, true) : (b ? line(key, b, false) : null);
+    var st = stepOf(key, cot, cx);
+    return a ? line(key, a, true, true, st) : (b ? line(key, b, false, false, st) : null);
   }
 
   /* The facts for one market, from the analysis when it is for the same week as
@@ -160,6 +184,7 @@
          sentence's "a bigger net short than 67% of weeks") */
       rank: p == null ? '' : (net < 0 ? 'below ' + (100 - p) : 'above ' + p) + '%', words: p == null ? '' : rankWords(a),
       record: (a && a.crowd && a.crowd.record) || '', since: since, crowded: a ? a.crowded || null : null, chg: chg,
+      step: stepOf(key, cot, cx),   /* the change's time words: step() */
       flip: side !== 'flat' && prev != null && prev !== 0 && (prev > 0) !== (net > 0) };
   }
 
@@ -196,7 +221,7 @@
     if (!f) return null;
     var pos = f.side === 'flat' ? 'About even' : (f.side === 'long' ? 'Long' : 'Short') + (f.flip ? ', flipped' : f.crowded ? ', crowded' : f.weight ? ', ' + f.weight : '');
     var chg = f.chg == null ? '' : f.chg === 0 ? '0' : (f.chg > 0 ? '+' : MINUS) + num(f.chg);
-    return { key: key, name: f.name, pos: pos, rank: f.rank, chg: chg, side: f.side, since: f.since };
+    return { key: key, name: f.name, pos: pos, rank: f.rank, chg: chg, side: f.side, since: f.since, step: f.step };
   }
   function rows(cot, cx, keys) { var out = []; (keys || ORDER).forEach(function (k) { var r = row(k, cot, cx); if (r) out.push(r); }); return out; }
 
@@ -342,7 +367,9 @@
     if (!f || !when) return null;
     var b = brief(key, cot, cx), rec = b.record ? b.record + '.' : '';
     var rank = f.words ? 'Rank: ' + f.words + ' (share of open interest).' : '';
-    var did = [when, rec, rank].filter(Boolean).join(' ');
+    /* a change over a step that is not 7 days says so once: "Change since Tue, Dec 8 (8 days)." */
+    var gap = f.chg != null && !f.step.week ? 'Change ' + f.step.long + '.' : '';
+    var did = [when, gap, rec, rank].filter(Boolean).join(' ');
     var r = now != null ? release(cot, cx, now) : null, next = r && r.next ? r.next + '.' : '';
     return { did: did, when: when, rank: [rec, rank].filter(Boolean).join(' '), next: next, text: did + (next ? ' ' + next : '') };
   }
@@ -382,7 +409,7 @@
   }
 
   var api = { NAMES: NAMES, ORDER: ORDER, SLUG: SLUG, SHORT: SHORT, keyOf: keyOf, href: href, headline: headline, iso: iso,
-    facts: facts, brief: brief, answer: answer, weekLine: weekLine, release: release, rankWords: rankWords, etInstant: etInstant, etDay: etDay, when: when, left: left, row: row, rows: rows, verdict: verdict, asOfShort: asOfShort, degree: degree, line: line, lines: lines, asOf: asOf, cxFor: cxFor, ord: ord, crowdedLine: crowdedLine, how: how, MINUS: MINUS };
+    facts: facts, brief: brief, step: step, stepOf: stepOf, answer: answer, weekLine: weekLine, release: release, rankWords: rankWords, etInstant: etInstant, etDay: etDay, when: when, left: left, row: row, rows: rows, verdict: verdict, asOfShort: asOfShort, degree: degree, line: line, lines: lines, asOf: asOf, cxFor: cxFor, ord: ord, crowdedLine: crowdedLine, how: how, MINUS: MINUS };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.AgCotGlance = api;
 })(typeof window !== 'undefined' ? window : this);
