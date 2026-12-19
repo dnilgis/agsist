@@ -1,1 +1,0 @@
-COT: a change across the 8 days from the last Tuesday report to the first Wednesday one says since Dec 8, not on the week (cot-page.js?v=17, cot-glance.js?v=8, cot-chart.js?v=15, home.js?v=38, futures.js?v=43)
