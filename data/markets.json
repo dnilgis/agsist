@@ -1,127 +1,19 @@
 {
-  "fetched": "2026-12-18T10:10:30Z",
+  "fetched": "2026-12-19T10:09:59Z",
   "version": 5,
-  "count": 3,
-  "total_found": 3,
+  "count": 0,
+  "total_found": 0,
   "tier_breakdown": {
     "direct_ag": 0,
-    "trade_energy": 1,
-    "macro_weather": 2
+    "trade_energy": 0,
+    "macro_weather": 0
   },
   "published_tier_breakdown": {
     "direct_ag": 0,
-    "trade_energy": 1,
-    "macro_weather": 2
+    "trade_energy": 0,
+    "macro_weather": 0
   },
-  "published_event_count": 3,
-  "categories": {
-    "Trade & Policy": [
-      {
-        "platform": "Polymarket",
-        "ticker": "4853272",
-        "title": "Will the U.S. tariff rate on China be less than 5% on December 31?",
-        "yes": 1,
-        "no": 99,
-        "volume_24h": 5.0,
-        "close_time": "2026-12-31T00:00:00Z",
-        "time_left": "Closes in 12d",
-        "url": "https://polymarket.com/event/us-tariff-rate-on-china-on-december-31-2026",
-        "slug": "us-tariff-rate-on-china-on-december-31-2026",
-        "event_title": "",
-        "relevance": 70,
-        "tier": 2,
-        "category": "Trade & Policy",
-        "why_it_matters": "Tariffs directly impact export demand for US grains -- a driver of basis and futures."
-      }
-    ],
-    "Economy & Markets": [
-      {
-        "platform": "Polymarket",
-        "ticker": "7540693",
-        "title": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the January meeting?",
-        "yes": 48,
-        "no": 52,
-        "volume_24h": 1226.762201,
-        "close_time": "2027-01-29T00:00:00Z",
-        "time_left": "Closes in ~1mo",
-        "url": "https://polymarket.com/event/central-bank-of-colombia-decision-in-january-2027",
-        "slug": "central-bank-of-colombia-decision-in-january-2027",
-        "event_title": "",
-        "relevance": 40,
-        "tier": 3,
-        "category": "Economy & Markets",
-        "why_it_matters": "Rate changes affect land values, operating loans, and the cost of carrying stored grain."
-      },
-      {
-        "platform": "Polymarket",
-        "ticker": "7737768",
-        "title": "Will 1 Fed rate cut happen in 2027?",
-        "yes": 18,
-        "no": 82,
-        "volume_24h": 25.81,
-        "close_time": "2028-01-01T04:59:00Z",
-        "time_left": "Closes in ~12mo",
-        "url": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2027",
-        "slug": "how-many-fed-rate-cuts-in-2027",
-        "event_title": "",
-        "relevance": 40,
-        "tier": 3,
-        "category": "Economy & Markets",
-        "why_it_matters": "18% odds of exactly 1 rate cut over the contract window. Lower rates reduce operating loan and land interest carrying cost -- historically supportive of commodity prices via weaker dollar."
-      }
-    ]
-  },
-  "markets": [
-    {
-      "platform": "Polymarket",
-      "ticker": "4853272",
-      "title": "Will the U.S. tariff rate on China be less than 5% on December 31?",
-      "yes": 1,
-      "no": 99,
-      "volume_24h": 5.0,
-      "close_time": "2026-12-31T00:00:00Z",
-      "time_left": "Closes in 12d",
-      "url": "https://polymarket.com/event/us-tariff-rate-on-china-on-december-31-2026",
-      "slug": "us-tariff-rate-on-china-on-december-31-2026",
-      "event_title": "",
-      "relevance": 70,
-      "tier": 2,
-      "category": "Trade & Policy",
-      "why_it_matters": "Tariffs directly impact export demand for US grains -- a driver of basis and futures."
-    },
-    {
-      "platform": "Polymarket",
-      "ticker": "7540693",
-      "title": "Will the Central Bank of Colombia make no change to the monetary policy interest rate at the January meeting?",
-      "yes": 48,
-      "no": 52,
-      "volume_24h": 1226.762201,
-      "close_time": "2027-01-29T00:00:00Z",
-      "time_left": "Closes in ~1mo",
-      "url": "https://polymarket.com/event/central-bank-of-colombia-decision-in-january-2027",
-      "slug": "central-bank-of-colombia-decision-in-january-2027",
-      "event_title": "",
-      "relevance": 40,
-      "tier": 3,
-      "category": "Economy & Markets",
-      "why_it_matters": "Rate changes affect land values, operating loans, and the cost of carrying stored grain."
-    },
-    {
-      "platform": "Polymarket",
-      "ticker": "7737768",
-      "title": "Will 1 Fed rate cut happen in 2027?",
-      "yes": 18,
-      "no": 82,
-      "volume_24h": 25.81,
-      "close_time": "2028-01-01T04:59:00Z",
-      "time_left": "Closes in ~12mo",
-      "url": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2027",
-      "slug": "how-many-fed-rate-cuts-in-2027",
-      "event_title": "",
-      "relevance": 40,
-      "tier": 3,
-      "category": "Economy & Markets",
-      "why_it_matters": "18% odds of exactly 1 rate cut over the contract window. Lower rates reduce operating loan and land interest carrying cost -- historically supportive of commodity prices via weaker dollar."
-    }
-  ]
+  "published_event_count": 0,
+  "categories": {},
+  "markets": []
 }
