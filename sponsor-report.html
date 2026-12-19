@@ -1532,7 +1532,7 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     var ids = (a.ranges || []).map(function (x) { return x.id; });
     AUD.d = d; AUD.a = a; AUD.r = ids.indexOf('28d') >= 0 ? '28d' : ids[0];
     var R = rangeOf('7d'), T = R && (a.totals || {})['7d'];
-    var sum = T && T.users != null ? num(T.users) + ' US readers, ' + esc(span(R.start, R.end)) + (a.email ? ' &middot; ' + num(a.email.subscribers) + ' on the morning email' : '') : 'Readers, where they are, what they read';
+    var sum = T && T.users != null ? num(T.users) + ' US readers, ' + esc(span(R.start, R.end)) : 'Readers, where they are, what they read';
     var lag = lagLine(d, a);
     return fold('audience', 'Who reads AGSIST', sum, (lag ? '<p class="cp-note" id="cp-aud-lag">' + esc(lag) + '</p>' : '') + '<div id="cp-aud-body">' + audBody() + '</div>', ' cp-aud');
   }
@@ -1565,10 +1565,8 @@ table.cp-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:.9rem 0 0
     h += '<div class="cp-asof">US readers &middot; ' + esc(span(R.start, R.end)) + (live ? ' &middot; updated every morning' : '') + '</div></div>';
 
     /* KPIs */
-    var fourth = a.email
-      /* Only an ad that runs in the email is told it does (Root Lot's does not: Oct 28). */
-      ? kpi(num(a.email.subscribers), 'Morning email subscribers', ((d.placements || []).indexOf('daily_email') >= 0 ? 'the briefing your ad runs in' : 'AGSIST Daily') + ' &middot; ' + esc(fmt(a.email.asOf, true)))
-      : kpi(num(rows.filter(function (r) { return r.users > 0; }).length), 'States with readers', rows.length === 51 ? 'all 50 and DC' : 'of 50 and DC');
+    /* No list count here (Dec 19, 2026): the email list's size is private, so the fourth tile is the states. */
+    var fourth = kpi(num(rows.filter(function (r) { return r.users > 0; }).length), 'States with readers', rows.length === 51 ? 'all 50 and DC' : 'of 50 and DC');
     h += '<div class="cp-kpis">' +
       kpi(num(T.users), 'US readers', live ? 'server towns removed' : 'includes some server traffic') +
       kpi(num(T.engaged), 'Engaged visits', T.engagementRate != null ? pct(T.engagementRate) + ' of visits' : '') +
