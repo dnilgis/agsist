@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-19",
+      "date_display": "Saturday, December 19, 2026",
+      "headline": "Funds sold corn for a 13th straight report",
+      "teaser": "The Senate passed the farm bill 88 to 9; funds are still net short 186,190 corn contracts.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-12-19",
+      "market_closed": true
+    },
+    {
       "date": "2026-12-18",
       "date_display": "Friday, December 18, 2026",
       "headline": "2026 ARC/PLC signup deadline at FSA is today",
@@ -3185,5 +3196,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-18T12:04:31.360432+00:00"
+  "updated": "2026-12-19T12:11:53.502844+00:00"
 }

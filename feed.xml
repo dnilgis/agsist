@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 12:05:31 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:12:43 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Funds sold corn for a 13th straight report</title>
+      <link>https://agsist.com/daily/2026-12-19</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-19</guid>
+      <pubDate>Sat, 19 Dec 2026 12:11:49 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Funds sold another 72,452 corn contracts this week and are now 186,190 net short, with March corn still at $4.41¼. Corn did not move on a 13th straight week of selling, so the funds are not what is holding it down.
+• Grains and oilseeds
+• Cattle and hogs
+Read more: https://agsist.com/daily/2026-12-19</description>
+    </item>
     <item>
       <title>2026 ARC/PLC signup deadline at FSA is today</title>
       <link>https://agsist.com/daily/2026-12-18</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-21</description>
 • Hogs lower in cash, higher in futures
 • Grains mixed overnight
 Read more: https://agsist.com/daily/2026-11-20</description>
-    </item>
-    <item>
-      <title>Corn sits at $4.36½ after Wednesday's 2.5% drop; export sales due</title>
-      <link>https://agsist.com/daily/2026-11-19</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-19</guid>
-      <pubDate>Thu, 19 Nov 2026 14:35:39 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Corn gave back 11¼ cents Wednesday and wheat gave back 25¼, the worst day for both in weeks.
-• Grains edge up after drop
-• Hogs lag, cattle firm
-Read more: https://agsist.com/daily/2026-11-19</description>
     </item>
   </channel>
 </rss>
