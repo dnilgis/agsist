@@ -1,0 +1,49 @@
+{
+ "broker": "wieman",
+ "read_utc": "2026-12-19T05:56:07Z",
+ "robots": {
+  "checked": "2026-12-19",
+  "listings_allowed": true
+ },
+ "counts": {
+  "listings": 1,
+  "active": 0,
+  "under_contract": 0,
+  "sold": 0,
+  "removed": 0,
+  "current_priced": 0,
+  "current_call_for_price": 0,
+  "current_unplaced": 0,
+  "current_states": [],
+  "current_counties": 0
+ },
+ "listings": [
+  {
+   "id": "wieman:1192",
+   "broker": "wieman",
+   "url": "https://www.wiemanauction.com/auction-info.php?id=1192",
+   "name": "Land auction in Hutchinson County",
+   "state": "SD",
+   "counties": [
+    "Hutchinson"
+   ],
+   "fips": [
+    "46067"
+   ],
+   "acres": 240,
+   "acres_approx": false,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-13",
+   "tracts": null
+  }
+ ]
+}

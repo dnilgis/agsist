@@ -1,21 +1,441 @@
 {
  "broker": "halderman",
- "read_utc": "2026-12-19T05:31:17Z",
+ "read_utc": "2026-12-19T05:56:07Z",
  "robots": {
   "checked": "2026-12-19",
   "listings_allowed": true
  },
  "counts": {
-  "listings": 0,
-  "active": 0,
+  "listings": 16,
+  "active": 10,
   "under_contract": 0,
   "sold": 0,
   "removed": 0,
-  "current_priced": 0,
-  "current_call_for_price": 0,
+  "current_priced": 4,
+  "current_call_for_price": 6,
   "current_unplaced": 0,
-  "current_states": [],
-  "current_counties": 0
+  "current_states": [
+   "IL",
+   "IN",
+   "MI",
+   "OH"
+  ],
+  "current_counties": 9
  },
- "listings": []
+ "listings": [
+  {
+   "id": "halderman:68b43c8c-94e8-4ade-9d29-24c26d19234b",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=68b43c8c-94e8-4ade-9d29-24c26d19234b",
+   "name": "Land auction in Hamilton County",
+   "state": "IN",
+   "counties": [
+    "Hamilton"
+   ],
+   "fips": [
+    "18057"
+   ],
+   "acres": 69.5,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-12",
+   "tracts": null
+  },
+  {
+   "id": "halderman:2ad5bb0c-543c-4d0d-bc08-fdf4863bb216",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=2ad5bb0c-543c-4d0d-bc08-fdf4863bb216",
+   "name": "Land auction in Hendricks County",
+   "state": "IN",
+   "counties": [
+    "Hendricks"
+   ],
+   "fips": [
+    "18063"
+   ],
+   "acres": 110.13,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-14",
+   "tracts": null
+  },
+  {
+   "id": "halderman:49729129-5ea1-4185-aa38-1d645011de5f",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=49729129-5ea1-4185-aa38-1d645011de5f",
+   "name": "Land auction in Clinton County",
+   "state": "IN",
+   "counties": [
+    "Clinton"
+   ],
+   "fips": [
+    "18023"
+   ],
+   "acres": 29.34,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-19",
+   "tracts": null
+  },
+  {
+   "id": "halderman:fc86b714-cc85-476c-b1c4-3eb0bfb80521",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=fc86b714-cc85-476c-b1c4-3eb0bfb80521",
+   "name": "Land auction in LaPorte and Porter counties",
+   "state": "IN",
+   "counties": [
+    "LaPorte",
+    "Porter"
+   ],
+   "fips": [
+    "18091",
+    "18127"
+   ],
+   "acres": 80.44,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-19",
+   "tracts": null
+  },
+  {
+   "id": "halderman:53a07bf6-bbf2-4296-b0b1-d9120f371327",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=53a07bf6-bbf2-4296-b0b1-d9120f371327",
+   "name": "Land auction in Wabash County",
+   "state": "IN",
+   "counties": [
+    "Wabash"
+   ],
+   "fips": [
+    "18169"
+   ],
+   "acres": 108,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-20",
+   "tracts": null
+  },
+  {
+   "id": "halderman:2896ba1c-165e-4bba-80a9-bd8a4a4b91c8",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=2896ba1c-165e-4bba-80a9-bd8a4a4b91c8",
+   "name": "Land auction in Huntington County",
+   "state": "IN",
+   "counties": [
+    "Huntington"
+   ],
+   "fips": [
+    "18069"
+   ],
+   "acres": 295.12,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18",
+   "auction_date": "2027-01-28",
+   "tracts": null
+  },
+  {
+   "id": "halderman:14180b1f-ff86-46e7-b197-eaaf7aab35fc",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=14180b1f-ff86-46e7-b197-eaaf7aab35fc",
+   "name": "Farmland for sale in Huntington County",
+   "state": "IN",
+   "counties": [
+    "Huntington"
+   ],
+   "fips": [
+    "18069"
+   ],
+   "acres": 80.97,
+   "acres_approx": true,
+   "price": 750000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 9263,
+   "per_acre_from": "computed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:197ede4b-633c-4e19-8788-51532f172cf9",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=197ede4b-633c-4e19-8788-51532f172cf9",
+   "name": "Farmland for sale in Newton County",
+   "state": "IN",
+   "counties": [
+    "Newton"
+   ],
+   "fips": [
+    "18111"
+   ],
+   "acres": 44.71,
+   "acres_approx": true,
+   "price": 576780,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 12900,
+   "per_acre_from": "computed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:27d75082-9d36-210f-6eaa-6903e0ecb33c",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=27d75082-9d36-210f-6eaa-6903e0ecb33c",
+   "name": "Farmland for sale in Hancock County",
+   "state": "OH",
+   "counties": [
+    "Hancock"
+   ],
+   "fips": [
+    "39063"
+   ],
+   "acres": 42.87,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:599f2b51-bb25-48d5-9c83-459bb485a7be",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=599f2b51-bb25-48d5-9c83-459bb485a7be",
+   "name": "Farmland for sale in Sanilac County",
+   "state": "MI",
+   "counties": [
+    "Sanilac"
+   ],
+   "fips": [
+    "26151"
+   ],
+   "acres": 63.26,
+   "acres_approx": true,
+   "price": 700000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 11065,
+   "per_acre_from": "computed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:775d05b7-a775-48ec-bac3-df9e30be6b32",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=775d05b7-a775-48ec-bac3-df9e30be6b32",
+   "name": "Farmland for sale in Edgar County",
+   "state": "IL",
+   "counties": [
+    "Edgar"
+   ],
+   "fips": [
+    "17045"
+   ],
+   "acres": 120,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:9065f563-dfc8-0878-bc39-69092725de37",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=9065f563-dfc8-0878-bc39-69092725de37",
+   "name": "Farmland for sale in Hancock County",
+   "state": "OH",
+   "counties": [
+    "Hancock"
+   ],
+   "fips": [
+    "39063"
+   ],
+   "acres": 189,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:95a68aa3-6564-e3d8-c7ad-69e24fd744a6",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=95a68aa3-6564-e3d8-c7ad-69e24fd744a6",
+   "name": "Farmland for sale in Tippecanoe County",
+   "state": "IN",
+   "counties": [
+    "Tippecanoe"
+   ],
+   "fips": [
+    "18157"
+   ],
+   "acres": 22.69,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:b2e00c8a-3609-48f4-4a2b-6a70db4a2acc",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=b2e00c8a-3609-48f4-4a2b-6a70db4a2acc",
+   "name": "Farmland for sale in Fayette County",
+   "state": "IN",
+   "counties": [
+    "Fayette"
+   ],
+   "fips": [
+    "18041"
+   ],
+   "acres": 356.8,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:d7b39506-7db0-d253-3a71-6a3157ca361f",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=d7b39506-7db0-d253-3a71-6a3157ca361f",
+   "name": "Farmland for sale in LaPorte County",
+   "state": "IN",
+   "counties": [
+    "LaPorte"
+   ],
+   "fips": [
+    "18091"
+   ],
+   "acres": 144.63,
+   "acres_approx": true,
+   "price": 2875000,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": 19878,
+   "per_acre_from": "computed",
+   "price_reduced": false,
+   "price_note": null,
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  },
+  {
+   "id": "halderman:f74807f7-ffea-4db3-92b5-44221891d1d4",
+   "broker": "halderman",
+   "url": "https://www.halderman.com/real-estate-listing/?id=f74807f7-ffea-4db3-92b5-44221891d1d4",
+   "name": "Farmland for sale in Putnam County",
+   "state": "IN",
+   "counties": [
+    "Putnam"
+   ],
+   "fips": [
+    "18133"
+   ],
+   "acres": 222.5,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": "price not listed",
+   "status": "active",
+   "first_seen": "2026-12-18",
+   "last_seen": "2026-12-18"
+  }
+ ]
 }
