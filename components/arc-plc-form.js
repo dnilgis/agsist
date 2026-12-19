@@ -5,7 +5,8 @@ window.AgArcForm = "\n  <h2 id=\"ap-calc-h\" class=\"ap-h2\">Run your farm&rsquo
 try{if(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())>'2026-12-18')document.documentElement.classList.add('ap-d19');}catch(e){}
 (function(){var K={"c": "2026-12-18", "l": "<p class=\"ap-ask-l\"><b>What to watch before the Mar 15, 2027 signup:<\/b> January&rsquo;s U.S. average cash price against the 2027 effective reference price. Under it, farmdoc&rsquo;s simple guide points to PLC (farmdoc daily, Aug 5, 2026).<\/p>", "t": "Get AGSIST Daily for {p}: the grain markets and the top cash bid near you, every morning.", "n": "Free, one email a day. A ZIP in the county adds Monday lines on it. Unsubscribe any time."};
 function day(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}catch(e){return '';}}
-function go(){var b=document.querySelector('[data-ap-daily]');if(!b||b.hasAttribute('data-signup-ask'))return;
+function op(){var c=document.querySelector('details.ap-ask-c');if(c)c.addEventListener('toggle',function(){if(!c.open)return;c.setAttribute('tabindex','-1');try{c.focus({preventScroll:true});}catch(e){}});}
+function go(){op();var b=document.querySelector('[data-ap-daily]');if(!b||b.hasAttribute('data-signup-ask'))return;
  var r=b.parentNode.querySelector('[data-place]'),p=(r&&r.getAttribute('data-place'))||'';if(!p)return;
  var x=b.parentNode;if(day()>K.c&&!x.querySelector('.ap-ask-l')){var w=document.createElement('div');w.innerHTML=K.l;x.insertBefore(w.firstChild,b);x.classList.add('ap-ask-d7');}
  if(document.documentElement.classList.contains('ap-sub'))return;
