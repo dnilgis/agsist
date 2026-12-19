@@ -5,7 +5,9 @@
    Facts only: name, acres, asking price or "Call for pricing", the price an acre, status, the broker, the day AGSIST
    saw it, and a link to the listing on the broker's own site. An upcoming auction (status "upcoming", Dec 19, 2026:
    Schrader) shows its acres, tracts and auction day instead of a price, labelled "Upcoming auction reported by <firm>",
-   and leaves the list once its day has passed. The place is the county only: every dot sits at the
+   and leaves the list once its day has passed. Dec 19, 2026: more land firms (Hertz, Halderman, Wieman, Martin's,
+   Younger, Schrader's farms for sale); a for-sale row reads "Listed by <firm>", and a firm that prints no price on
+   its list reads "Price not listed" (index "np"), never "Call for pricing". The place is the county only: every dot sits at the
    middle of its county (or of its counties), never at the farm, and says so.
    AtlasListings.toggle(button)  the map layer on or off
    AtlasListings.county(card, fips)  fill and show one county page's card (it stays hidden when the county has none) */
@@ -22,7 +24,7 @@ function price(r){
   if(r.p!=null)return money(r.p);
   if(r.pl!=null)return money(r.pl)+' to '+money(r.ph);
   if(r.pa!=null&&r.paf==='l')return money(r.pa)+' an acre';
-  return 'Call for pricing';
+  return r.np?'Price not listed':'Call for pricing';
 }
 function perAcre(r){
   if(r.pa==null)return '';
@@ -64,7 +66,7 @@ function item(r,brokers){
   return '<li class="fs-li"><b class="fs-n">'+esc(r.n)+'</b>'
     +'<span class="fs-f">'+esc(acres(r))+' · '+esc(price(r))+(pa?' · '+esc(pa):'')+'</span>'
     +'<span class="fs-f">'+esc(status(r,b))+' · '+esc(place(r))+'</span>'
-    +'<span class="fs-f">Broker: '+esc(b.name)+' · Seen '+esc(day(r.seen))+'</span>'
+    +'<span class="fs-f">Listed by '+esc(b.name)+' · Seen '+esc(day(r.seen))+'</span>'
     +'<a class="fs-a" href="'+esc(r.u)+'" target="_blank" rel="noopener">See the listing at '+esc(b.short||b.name)+'</a></li>';
 }
 function credit(j){

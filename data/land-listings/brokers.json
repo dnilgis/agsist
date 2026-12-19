@@ -1,5 +1,5 @@
 {
- "about": "Land brokers whose listings AGSIST shows, with the permission each gave. Each new broker gives its own permission first. Facts only (place, acres, price, price an acre, status, the dates AGSIST saw them) with a link back to every listing; no photos or descriptions. Not for sale or licensing.",
+ "about": "Land brokers and land auction firms whose listings AGSIST shows, with the permission each rests on. Facts only (place, acres, price, price an acre, status, auction day, the dates AGSIST saw them) with a link back to every listing; no photos or descriptions. A firm's rows come down the same day it asks. Not for sale or licensing.",
  "brokers": [
   {
    "id": "llp",
@@ -35,12 +35,103 @@
     "by": "AGSIST's owner",
     "date": "2026-12-19",
     "how": "owner approval of public listings and upcoming auctions from land auction firms",
-    "scope": "upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: date, county, acres, tracts and a link back; no photos, descriptions, contacts or buyers"
+    "scope": "upcoming farmland auctions and farms listed for sale as rows of the Farms for sale layer on the Farmland Atlas: date, county, acres, tracts, status and a link back; no photos, descriptions, contacts or buyers"
    },
    "robots": {
     "checked": "2026-12-19",
     "listings_allowed": true,
-    "note": "everything allowed except /buyers/profile/"
+    "note": "everything allowed except /buyers/profile/; read: /auctions/farm_ranch, its auction pages and /listings/farms"
+   }
+  },
+  {
+   "id": "hertz",
+   "name": "Hertz Farm Management",
+   "short": "Hertz",
+   "website": "https://www.hertz.ag",
+   "kind": "broker",
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-19",
+    "how": "owner approval of public listings and upcoming auctions from land auction firms",
+    "scope": "farms listed for sale and upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: county, acres, price and price an acre as printed, auction day, status and a link back; no photos, descriptions, seller, agent or owner names"
+   },
+   "robots": {
+    "checked": "2026-12-19",
+    "listings_allowed": true,
+    "note": "Crawl-delay 10 kept; /ajax is disallowed and never read; read: /real-estate/auctions and /real-estate/listings with its pager pages"
+   }
+  },
+  {
+   "id": "halderman",
+   "name": "Halderman Farm Management & Real Estate Services",
+   "short": "Halderman",
+   "website": "https://www.halderman.com",
+   "kind": "broker",
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-19",
+    "how": "owner approval of public listings and upcoming auctions from land auction firms",
+    "scope": "farms listed for sale and upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: county, acres, price and price an acre as printed, auction day, status and a link back; no photos, descriptions, seller, agent or owner names"
+   },
+   "robots": {
+    "checked": "2026-12-19",
+    "listings_allowed": true,
+    "note": "/wp-admin/ disallowed except /wp-admin/admin-ajax.php, which robots.txt allows; read: the auction and private listing lists its own pages load"
+   }
+  },
+  {
+   "id": "wieman",
+   "name": "Wieman Land & Auction Co.",
+   "short": "Wieman",
+   "website": "https://www.wiemanauction.com",
+   "home": "Marion, South Dakota",
+   "kind": "auction",
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-19",
+    "how": "owner approval of public listings and upcoming auctions from land auction firms",
+    "scope": "upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: auction day, county, acres and a link back; no photos, descriptions, seller, agent or owner names"
+   },
+   "robots": {
+    "checked": "2026-12-19",
+    "listings_allowed": true,
+    "note": "no robots.txt (404); read: /upcoming-auctions.php, land auctions only"
+   }
+  },
+  {
+   "id": "martins",
+   "name": "Martin's Auction Service",
+   "short": "Martin's",
+   "website": "https://martinsauctionservice.com",
+   "kind": "auction",
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-19",
+    "how": "owner approval of public listings and upcoming auctions from land auction firms",
+    "scope": "upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: auction day, county, acres and a link back; no photos, descriptions, seller, agent or owner names"
+   },
+   "robots": {
+    "checked": "2026-12-19",
+    "listings_allowed": true,
+    "note": "Crawl-delay 10 kept; read: /upcoming-auctions/, land auctions only; the county comes from the town named"
+   }
+  },
+  {
+   "id": "younger",
+   "name": "Younger Auction Company",
+   "short": "Younger",
+   "website": "https://www.youngerauction.com",
+   "kind": "auction",
+   "permission": {
+    "by": "AGSIST's owner",
+    "date": "2026-12-19",
+    "how": "owner approval of public listings and upcoming auctions from land auction firms",
+    "scope": "upcoming farmland auctions as rows of the Farms for sale layer on the Farmland Atlas: auction day, county, acres and a link back; no photos, descriptions, seller, agent or owner names"
+   },
+   "robots": {
+    "checked": "2026-12-19",
+    "listings_allowed": true,
+    "note": "/auction-listings.html and the month pages are disallowed and never read; read: the single auction pages its menu links, 10 s apart"
    }
   }
  ]
