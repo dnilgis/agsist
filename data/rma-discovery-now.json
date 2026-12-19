@@ -1,7 +1,7 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-18T22:50:54Z",
- "as_of": "2026-12-18",
+ "updated": "2026-12-19T22:36:29Z",
+ "as_of": "2026-12-19",
  "crop_year": 2026,
  "crop_years": [
   2026,
@@ -19,15 +19,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.58,
-   "hi": 4.58,
+   "lo": 4.59,
+   "hi": 4.59,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -50,7 +50,7 @@
    "contract": [
     "December"
    ],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -65,15 +65,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.58,
-   "hi": 4.58,
+   "lo": 4.59,
+   "hi": 4.59,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -88,11 +88,11 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.2526,
-   "hi": 0.2526,
+   "lo": 0.253,
+   "hi": 0.253,
    "exch": [],
    "contract": [],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -107,11 +107,11 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.3283,
-   "hi": 0.3283,
+   "lo": 0.3288,
+   "hi": 0.3288,
    "exch": [],
    "contract": [],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -126,15 +126,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 11.93,
-   "hi": 11.93,
+   "lo": 11.99,
+   "hi": 11.99,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "November"
    ],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -149,15 +149,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.312,
-   "hi": 0.312,
+   "lo": 0.314,
+   "hi": 0.314,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   },
@@ -172,15 +172,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.298,
-   "hi": 0.298,
+   "lo": 0.301,
+   "hi": 0.301,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 4,
+   "day": 5,
    "span": 31,
    "in_days": null
   }
