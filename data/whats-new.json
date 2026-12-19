@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-19-schrader-upcoming-auctions",
+   "date": "2026-12-19",
+   "title": "Farms for sale: upcoming auctions",
+   "line": "The Farmland Atlas Farms for sale layer adds upcoming farmland auctions reported by Schrader, with the day, acres, tracts and county.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-18-cot-bridge-label",
    "date": "2026-12-18",
    "title": "Funds report: the 8-day change",
