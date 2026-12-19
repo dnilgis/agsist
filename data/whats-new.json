@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-19-land-firms-listings",
+   "date": "2026-12-19",
+   "title": "Farms for sale: more land firms",
+   "line": "Farms for sale on the Farmland Atlas adds listings and upcoming auctions from Hertz, Halderman, Wieman, Younger and Schrader, linked to each firm's page.",
+   "link": "/farmland-atlas"
+  },
+  {
    "id": "2026-12-19-schrader-upcoming-auctions",
    "date": "2026-12-19",
    "title": "Farms for sale: upcoming auctions",
