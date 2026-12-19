@@ -1,0 +1,1 @@
+Rain gauge: the estimated ship date, by the end of March 2027, on the gauge page and the waitlist ask on the rain pages (gauge-ask.js?v=5, gauge-ask.css?v=5)
