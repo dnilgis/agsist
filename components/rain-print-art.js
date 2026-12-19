@@ -1079,6 +1079,13 @@
   function stripeInk(dv) { return STRIPE_INK[stripeStep(dv) + 3]; }
   function stripesOn(I) { var r = I.temp && I.temp.ribbon; return !!(r && r.dev && r.dev.length); }
   function degF(v) { var r = Math.round(v); return (r < 0 ? '−' + -r : r) + '°F'; }
+  /* The key's right end (Dec 19, 2026): the strip's end, unless the QR's quiet square comes up to the key's line;
+     then the key ends 10 units left of that square, so no word or swatch sits under the QR's white ground. */
+  function keyRight(b, ky) {
+    var q = b.avoid;
+    if (q && ky + 4 > q.y && ky - 12 < q.y + q.h && b.x1 > q.x) return q.x - 10;
+    return b.x1;
+  }
   function ribbon(I, b) {
     var r = I.temp && I.temp.ribbon;
     if (!stripesOn(I)) return '';
@@ -1095,7 +1102,7 @@
     var frame = line(b.x0, y0 - 0.5, b.x1, y0 - 0.5, C.guide, 0.7) + line(b.x0, y0 + sh + 0.5, b.x1, y0 + sh + 0.5, C.guide, 0.7);
     var out = G0('ribbon') + frame + o.join('') + G1;
     // the key at the right end, under the strip: colder, seven swatches, warmer
-    var kS = { size: 12, fill: X.fact }, sw = 14, ky = y0 + sh + 14, kx1 = b.x1, words = [LOC.fr ? 'plus chaud' : 'warmer', LOC.fr ? 'plus froid' : 'colder'];
+    var kS = { size: 12, fill: X.fact }, sw = 14, ky = y0 + sh + 14, kx1 = keyRight(b, ky), words = [LOC.fr ? 'plus chaud' : 'warmer', LOC.fr ? 'plus froid' : 'colder'];
     var wWarm = W(words[0], kS), wCold = W(words[1], kS), kx0 = kx1 - wWarm - 6 - 7 * sw - 6 - wCold, key = [];
     key.push(T(kx0, ky, words[1], kS));
     STRIPE_INK.forEach(function (c, k) { key.push('<rect x="' + n2(kx0 + wCold + 6 + k * sw) + '" y="' + n2(ky - 8.5) + '" width="' + (sw - 1) + '" height="9" fill="' + c + '"/>'); });
@@ -1489,7 +1496,7 @@
     o.push(G0('axis') + line(X0, PB, X1, PB, X.ink, 0.9 * PT));
     E.starts.concat([isLeap(E.year) ? 366 : 365]).forEach(function (b) { if (b <= N) o.push(line(xs(b), PB, xs(b), PB + 7, X.ink, 0.75 * PT)); });
     o.push(G1);
-    if (hasRib) o.push(ribbon(I, { x0: X0, x1: X1, w: w, n: N, y0: PB + 12, h: RIBBON_H, side: 'right' }));
+    if (hasRib) o.push(ribbon(I, { x0: X0, x1: X1, w: w, n: N, y0: PB + 12, h: RIBBON_H, side: 'right', avoid: qb }));
     if (E.preview && E.n < N) { o.push(G0('data') + line(xs(E.n), pvTop, xs(E.n), PB, C.mute, 1, ' stroke-dasharray="3 4"') + G1); E.laterBox = { x0: xs(E.n), x1: X1, y0: pvTop, y1: PB }; }
     // the year, snow steps in ice blue on the line (above the line only)
     o.push(G0('data'));
@@ -1900,7 +1907,7 @@
     traces.forEach(function (t) { o.push(traceMark(t[0], t[1])); });
     o.push('<g fill="' + C.bar + '">' + bars + '</g>' + G1);
     o.push(crop.back);
-    if (hasRib) o.push(ribbon(I, { x0: X0, x1: X1, w: w, n: N, y0: RIB_Y, h: RIBBON_H, side: 'right' }));
+    if (hasRib) o.push(ribbon(I, { x0: X0, x1: X1, w: w, n: N, y0: RIB_Y, h: RIBBON_H, side: 'right', avoid: qb }));
     o.push(G0('axis'));
     ground.forEach(function (g) { o.push(line(g[0], G, g[1], G, C.ink, 1.1 * PT)); });
     mticks.forEach(function (x) { o.push(line(x, G - 7, x, G + 7, C.ink, 0.75 * PT)); });
