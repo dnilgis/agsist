@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-19-gauge-ship-date",
+   "date": "2026-12-19",
+   "title": "Rain gauge: estimated ship date",
+   "line": "The rain gauge is estimated to ship by the end of March 2027. The gauge page and its waitlist ask on the rain pages now say so.",
+   "link": "/rain-gauge"
+  },
+  {
    "id": "2026-12-19-land-firms-listings",
    "date": "2026-12-19",
    "title": "Farms for sale: more land firms",
