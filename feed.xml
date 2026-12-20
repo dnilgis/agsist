@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2026 12:12:43 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:13:20 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Farm bill requires origin labels on some beef</title>
+      <link>https://agsist.com/daily/2026-12-20</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 12:12:27 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>The Senate passed the farm bill and sent it to Trump, Reuters reported, and Friday's grain trade ended mixed. Soybeans and meal led, while corn and wheat barely moved.
+• Beans and meal lead Friday
+• Cattle firm
+Read more: https://agsist.com/daily/2026-12-20</description>
+    </item>
     <item>
       <title>Funds sold corn for a 13th straight report</title>
       <link>https://agsist.com/daily/2026-12-19</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-22</description>
 • Corn and wheat slip, beans gain
 • Hogs fall on the week
 Read more: https://agsist.com/daily/2026-11-21</description>
-    </item>
-    <item>
-      <title>Cash hogs fell to $36.70 in the Nov. 19 report</title>
-      <link>https://agsist.com/daily/2026-11-20</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-20</guid>
-      <pubDate>Fri, 20 Nov 2026 13:04:39 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Cash hogs fell $2.05 to $36.70 in Thursday's USDA report, the lowest in 71 reports. December futures still rose 2.1%, so the two prices are moving apart.
-• Hogs lower in cash, higher in futures
-• Grains mixed overnight
-Read more: https://agsist.com/daily/2026-11-20</description>
     </item>
   </channel>
 </rss>

@@ -1,60 +1,69 @@
 {
-  "headline": "Funds sold corn for a 13th straight report",
-  "lead": "Funds sold another 72,452 corn contracts this week and are now 186,190 net short, with March corn still at $4.41¼. Corn did not move on a 13th straight week of selling, so the funds are not what is holding it down.",
-  "teaser": "The Senate passed the farm bill 88 to 9; funds are still net short 186,190 corn contracts.",
+  "headline": "Farm bill requires origin labels on some beef",
+  "lead": "The Senate passed the farm bill and sent it to Trump, Reuters reported, and Friday's grain trade ended mixed. Soybeans and meal led, while corn and wheat barely moved.",
+  "teaser": "Reuters reports US retailers must identify where some beef comes from under the bill now headed to Trump.",
   "one_number": {
-    "value": "88 to 9",
-    "unit": "Senate vote passing the farm bill",
-    "context": "The bill now goes to the president's desk. Reuters says it carries year-round E15 for the biofuels industry."
+    "value": "800,000",
+    "unit": "head of tighter first-quarter cattle supply",
+    "context": "Drovers says the Cattle on Feed report points to a supply hole of that size in the first quarter."
   },
   "sections": [
     {
-      "title": "Grains and oilseeds",
-      "body": "- January soybeans settled at $12.71¼ on Friday, up 11¾¢ from Thursday's $12.59½ settle. Soybean meal settled at $337.30 on Friday, up 1.4% from Thursday's $332.80 settle.\n- March corn settled at $4.41¼ on Friday, down ¼¢ from Thursday's $4.41½ settle.",
+      "title": "Beans and meal lead Friday",
+      "body": "- Soybean oil settled at $58.44 on Friday, up 0.9% from Thursday's $57.92 settle.",
       "conviction_level": "low",
       "overnight_surprise": false
     },
     {
-      "title": "Cattle and hogs",
-      "body": "- December live cattle settled at $217.95 on Friday, up 0.9% from Thursday's $215.95 settle.\n- February lean hogs settled at $58.375 on Friday, up 0.9% from Thursday's $57.85 settle.",
+      "title": "Cattle firm",
+      "body": "- January feeder cattle settled at $317.575 on Friday, up 0.1% from Thursday's $317.275 settle.\n- Drovers says the Cattle on Feed report points to a smaller first-quarter cattle supply.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "Senate passes farm bill 88 to 9, sending it to Trump",
-      "body": "The bipartisan bill now needs the president's signature to become law.",
+      "title": "Farm bill requires origin labels on some beef",
+      "body": "Reuters reports US retailers must identify where some beef comes from under the bill now headed to Trump.",
       "tag": "POLICY",
-      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPeEpxejRqaC1lRVRHOXNCd1ZRdGNjMmxKTDRyYi1fSHRPQzZrSHBuSnRCUlFDV2hrWjNzaERWMWR4V2swNnJZLWR3VjRIN0ZWT0NlRzR4NS1rYVJ4ODR4eG5aOU5HeUxrbU11bWdyUHBDNkowVmhfMFBDZWhyWXBjN0ozSzNxdGxNQld1VDBBYWdXWjFweHBrNmdfTGVuYkRjMk80ZVczbVFZTnVpdjJOSW1XTFVWbGZxaF9LYUUtYw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNN0hqRGQ2OTJtYVNxaXpKZGFDN0YwLTVSYy03ckd2NllHdWhMTUtDRjR1M0pPeGhUN0ZneUlMdUthX21rakJtTGlGZmQteWRWYlJ1VGJCTDIwMlJsT28tRmkxT3pIU3J5eTB3MWZqUHE5c3dDcVZEeWVJWGZuVGh0cTFZYkU0R0FCcFhLSXRIWHlPUjZVVXJYMVJPeEx2dGt0QTl0RC1SQUk?oc=5",
       "source": "Reuters",
-      "news_id": "N18"
+      "news_id": "N11"
     },
     {
-      "title": "Farm bill carries year-round E15, Reuters reports",
-      "body": "The biofuels industry won year-round E15, which supports ethanol corn demand.",
+      "title": "Houthis claim strikes on two Saudi refineries",
+      "body": "Saudi Arabia confirmed an attack on a power station in Jazan. Oil prices matter for farm diesel costs.",
       "tag": "INPUTS",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQUFhvYnR5SFBtR2VjQkItSTVQd3VWbW02UlE3dEVEd0dJZ3U4MjkxekFrQUQ2akxwWXNqbnIxSm53Z2JGSlZwQmtFeVF5MGlEdm5UZGRLZG5tZ0g4U2stTmFmOFh5NTFXU04yVElIel9fMDNBOVRNQ1Vhd1lsWUxmN0xDbk8yY0pMSjFyT3RVVEVVYnRvdWFSYlRERnlUTHBPQ3NaczdhWlZfeC1hQW9fMlZlTFUxVmdGcmxUaFpQSEVyS0RTd0htVw?oc=5",
-      "source": "Reuters",
-      "news_id": "N14"
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Houthis-Claim-Attacks-on-Two-Saudi-Oil-Refineries.html",
+      "source": "oilprice.com",
+      "news_id": "N13"
     },
     {
-      "title": "Cattle on Feed report points to tighter supply in first quarter",
-      "body": "Drovers says the report shows an 800,000-head supply hole.",
+      "title": "Nebraska virtual fence cost-share applications open",
+      "body": "Cattle producers in Nebraska and Missouri can apply for cost-share on virtual fence through the Heartland project.",
       "tag": "LIVESTOCK",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbW5FQW1PYWpod09GY1dCMkgzOXFwZXIzbnZpSXQ0dWVaYmp2N2Y5S182UmpVMVc5YnlFUjlYdFVEbkx2aEVmV0JZaG1VU2NvRndYaWRqUkFnVnRDUC1IbDVHNHFMd0tuSVlUYW1LZEtCNUcwR2pXQjZCLUI3SUtXSzFyV2kwemRvYW1FMWpwcHdwMlA5aExMTkc5UVFDdjE5U2h6TzJrVFV5eHBzNmxQUmRPcw?oc=5",
-      "source": "Drovers Magazine",
-      "news_id": "N8"
+      "link": "https://www.thefencepost.com/news/cost-share-for-virtual-fence-applications-are-now-open-for-nebraska-producers/",
+      "source": "thefencepost.com",
+      "news_id": "N9"
     }
   ],
-  "watch_list": [],
-  "source_summary": "CME Group settlements, CFTC, USDA AMS, Reuters, Drovers, Farm Progress",
-  "date": "Saturday, December 19, 2026",
+  "watch_list": [
+    {
+      "time": "Monday, Dec 21, 10:00 a.m. CT",
+      "desc": "USDA Export Inspections."
+    },
+    {
+      "time": "Thursday, Dec 24, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
+    }
+  ],
+  "source_summary": "CME settlements, Reuters, Drovers, AgWeb, USDA calendar",
+  "date": "Sunday, December 20, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
     "overnight_surprises_count": 0,
-    "word_count": 199,
+    "word_count": 187,
     "news_coverage": {
       "ok": 19,
       "total": 26,
@@ -75,10 +84,7 @@
       "lead": [
         "$12.71¼",
         "11¾¢",
-        "$12.59½",
-        "$4.41¼",
-        "¼¢",
-        "$4.41½"
+        "$12.59½"
       ],
       "sections": [
         "$12.71¼",
@@ -87,17 +93,22 @@
         "$337.30",
         "1.4%",
         "$332.80",
+        "$58.44",
+        "0.9%",
+        "$57.92",
         "$4.41¼",
         "¼¢",
         "$4.41½",
         "$217.95",
         "0.9%",
         "$215.95",
+        "$317.575",
+        "0.1%",
+        "$317.275",
         "$58.375",
         "0.9%",
         "$57.85"
-      ],
-      "headline": []
+      ]
     },
     "board": {
       "corn": [
@@ -152,7 +163,7 @@
   },
   "freshness": {
     "window": 7,
-    "tries": 1,
+    "tries": 2,
     "hits": []
   },
   "locked_prices": {
@@ -348,7 +359,7 @@
       }
     ],
     "why": "the same states within 5 cents of the last print",
-    "snapshot": "2026-12-19T11:06:42Z"
+    "snapshot": "2026-12-20T11:06:36Z"
   },
   "chart_series": {
     "corn": [
@@ -490,145 +501,30 @@
       ]
     }
   ],
-  "week_review": {
-    "title": "The week in review",
-    "head": "Friday vs last Friday",
-    "stamp": "settle each Friday",
-    "friday": "2026-12-18",
-    "prior": "2026-12-11",
-    "rows": [
+  "week_ahead": {
+    "title": "The week ahead",
+    "head": "Reports this week",
+    "monday": "2026-12-21",
+    "items": [
       {
-        "key": "corn-mar27",
-        "name": "Corn (Mar)",
-        "now": 441.25,
-        "prev": 444.0,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$4.41 1/4",
-        "change": "down 2 3/4 cents",
-        "pct": "−0.6%",
-        "line": "Corn (Mar) $4.41 1/4, down 2 3/4 cents (−0.6%)"
+        "date": "2026-12-24",
+        "day": "Thu Dec 24",
+        "text": "Export Sales, 7:30 AM CT"
       },
       {
-        "key": "beans-jan27",
-        "name": "Soybeans (Jan)",
-        "now": 1271.25,
-        "prev": 1264.25,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$12.71 1/4",
-        "change": "up 7 cents",
-        "pct": "+0.6%",
-        "line": "Soybeans (Jan) $12.71 1/4, up 7 cents (+0.6%)"
-      },
-      {
-        "key": "wheat-mar27",
-        "name": "Chicago wheat (Mar)",
-        "now": 550.5,
-        "prev": 560.25,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$5.50 1/2",
-        "change": "down 9 3/4 cents",
-        "pct": "−1.7%",
-        "line": "Chicago wheat (Mar) $5.50 1/2, down 9 3/4 cents (−1.7%)"
-      },
-      {
-        "key": "cattle-dec26",
-        "name": "Live cattle (Dec)",
-        "now": 217.95,
-        "prev": 216.275,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$217.95",
-        "change": "up $1.68",
-        "pct": "+0.8%",
-        "line": "Live cattle (Dec) $217.95, up $1.68 (+0.8%)"
-      },
-      {
-        "key": "feeders-jan27",
-        "name": "Feeder cattle (Jan)",
-        "now": 317.575,
-        "prev": 320.975,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$317.58",
-        "change": "down $3.40",
-        "pct": "−1.1%",
-        "line": "Feeder cattle (Jan) $317.58, down $3.40 (−1.1%)"
+        "date": "2026-12-25",
+        "day": "Fri Dec 25",
+        "text": "Christmas Day (federal offices closed)"
       }
     ],
     "lines": [
-      "Corn (Mar) $4.41 1/4, down 2 3/4 cents (−0.6%)",
-      "Soybeans (Jan) $12.71 1/4, up 7 cents (+0.6%)",
-      "Chicago wheat (Mar) $5.50 1/2, down 9 3/4 cents (−1.7%)",
-      "Live cattle (Dec) $217.95, up $1.68 (+0.8%)",
-      "Feeder cattle (Jan) $317.58, down $3.40 (−1.1%)"
+      "Thu Dec 24: Export Sales, 7:30 AM CT",
+      "Fri Dec 25: Christmas Day (federal offices closed)"
     ],
-    "notes": [],
-    "source": "CME futures via Yahoo Finance, delayed",
-    "closes": {
-      "corn-mar27": {
-        "root": "corn",
-        "name": "Corn",
-        "contract": "Mar '27",
-        "date": "2026-12-18",
-        "px": 441.25,
-        "kind": "settle",
-        "wk52_hi": 564.0,
-        "wk52_lo": 435.0
-      },
-      "beans-jan27": {
-        "root": "beans",
-        "name": "Soybeans",
-        "contract": "Jan '27",
-        "date": "2026-12-18",
-        "px": 1271.25,
-        "kind": "settle",
-        "wk52_hi": 1350.25,
-        "wk52_lo": 1067.25
-      },
-      "wheat-mar27": {
-        "root": "wheat",
-        "name": "Chicago wheat",
-        "contract": "Mar '27",
-        "date": "2026-12-18",
-        "px": 550.5,
-        "kind": "settle",
-        "wk52_hi": 810.5,
-        "wk52_lo": 540.75
-      },
-      "cattle-dec26": {
-        "root": "cattle",
-        "name": "Live cattle",
-        "contract": "Dec '26",
-        "date": "2026-12-18",
-        "px": 217.95,
-        "kind": "settle",
-        "wk52_hi": 245.9,
-        "wk52_lo": 210.85
-      },
-      "feeders-jan27": {
-        "root": "feeders",
-        "name": "Feeder cattle",
-        "contract": "Jan '27",
-        "date": "2026-12-18",
-        "px": 317.575,
-        "kind": "settle",
-        "wk52_hi": 366.425,
-        "wk52_lo": 296.7
-      },
-      "hogs-feb27": {
-        "root": "hogs",
-        "name": "Lean hogs",
-        "contract": "Feb '27",
-        "date": "2026-12-18",
-        "px": 58.375,
-        "kind": "settle",
-        "wk52_hi": 87.425,
-        "wk52_lo": 54.925
-      }
-    }
+    "notes": [
+      "The COT report for Dec 22 moves to Wed Dec 30, 2:30 PM CT, because of Christmas Day."
+    ],
+    "source": "USDA and CFTC release calendars"
   },
   "sponsor": {
     "active": false,
@@ -641,7 +537,7 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-19T12:11:49.081022+00:00",
+  "generated_at": "2026-12-20T12:12:27.674462+00:00",
   "generator_version": "5.5.0",
   "surprise_count": 0,
   "surprises": [],
@@ -650,74 +546,16 @@
   "market_status_reason": "weekend",
   "otp_week_ahead": false,
   "theme": {
-    "kind": "report_result",
-    "tier": 1,
-    "key": "COT corn",
-    "value": "-186190",
-    "headline": "Funds sold corn for a 13th straight report",
-    "lead": [
-      "Money managers sold 72,452 contracts of corn in the 8 days to Wednesday, Dec. 16, since the report of Tuesday, Dec. 8, CFTC data show.",
-      "That leaves them 186,190 contracts net short.",
-      "Over 13 reports they sold 600,650 contracts."
-    ],
-    "figure": "72,452",
-    "date": "2026-12-19",
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2026-12-20",
     "move_date": null,
-    "ledger": [
-      {
-        "id": "cot:corn:net",
-        "value": -186190,
-        "unit": "contracts",
-        "file": "cot-history.json",
-        "key": "corn.net",
-        "as_of": "2026-12-16",
-        "sample": "CFTC managed money",
-        "comparable": "cot:corn",
-        "subject": "corn",
-        "kind": "weekly"
-      },
-      {
-        "id": "cot:corn:chg",
-        "value": 72452,
-        "unit": "contracts",
-        "file": "cot-history.json",
-        "key": "corn.net change",
-        "as_of": "2026-12-16",
-        "sample": "CFTC managed money",
-        "comparable": "cot:corn",
-        "subject": "corn",
-        "kind": "weekly",
-        "change": -72452
-      },
-      {
-        "id": "cot:corn:total",
-        "value": 600650,
-        "unit": "contracts",
-        "file": "cot-history.json",
-        "key": "corn.net, 13 weeks",
-        "as_of": "2026-12-16",
-        "sample": "CFTC managed money",
-        "comparable": "cot:corn",
-        "subject": "corn",
-        "kind": "weekly",
-        "change": -600650
-      },
-      {
-        "id": "scope:cot:corn:streak",
-        "value": 13,
-        "unit": "weeks",
-        "file": "cot-history.json",
-        "key": "corn.net",
-        "as_of": "2026-12-16",
-        "sample": "CFTC managed money",
-        "comparable": "cot:corn",
-        "scope": "streak",
-        "subject": "corn",
-        "kind": "history"
-      }
-    ],
+    "ledger": [],
     "withheld": []
-  },
-  "writer_headline": "Farm bill passes Senate, 88 to 9, and heads to Trump's desk",
-  "writer_lead": "The Senate passed the farm bill 88 to 9 on Friday, sending it to the president. Reuters reported it includes year-round E15. January soybeans settled at $12.71¼ on Friday, up 11¾¢ from Thursday's $12.59½ settle."
+  }
 }
