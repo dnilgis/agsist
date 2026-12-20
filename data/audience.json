@@ -6402,11 +6402,6 @@
    "country": "worldwide"
   }
  },
- "email": {
-  "subscribers": 429,
-  "asOf": "2026-12-19",
-  "people": 566
- },
  "returns": {
   "through": "2026-12-17",
   "newVsReturning": {
@@ -6549,7 +6544,6 @@
      "qr_visit": 0
     },
     "arrivals": {},
-    "signups": {},
     "week": "2026-11-23"
    },
    {
@@ -6561,7 +6555,6 @@
      "qr_visit": 0
     },
     "arrivals": {},
-    "signups": {},
     "week": "2026-11-30"
    },
    {
@@ -6576,7 +6569,6 @@
      "share-link": 1,
      "email-email": 1
     },
-    "signups": {},
     "week": "2026-12-07"
    },
    {
@@ -6588,7 +6580,6 @@
      "qr_visit": 0
     },
     "arrivals": {},
-    "signups": {},
     "week": "2026-12-14"
    }
   ]
@@ -7334,10 +7325,6 @@
   "bing": {
    "ok": true,
    "site": "https://agsist.com/",
-   "fetched": "2026-12-19T12:11:35+00:00"
-  },
-  "email": {
-   "ok": true,
    "fetched": "2026-12-19T12:11:35+00:00"
   },
   "returns": {
