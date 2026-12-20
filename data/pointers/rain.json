@@ -101,6 +101,10 @@
    "to": "/rain/michigan",
    "since": "2026-12-11"
   },
+  "rain/michigan/wexford-county.html": {
+   "to": "/rain/michigan",
+   "since": "2026-12-20"
+  },
   "rain/minnesota/watonwan-county.html": {
    "to": "/rain/minnesota",
    "since": "2026-12-13"
@@ -193,9 +197,9 @@
    "to": "/rain/north-dakota",
    "since": "2026-11-24"
   },
-  "rain/north-dakota/nelson-county.html": {
+  "rain/north-dakota/sheridan-county.html": {
    "to": "/rain/north-dakota",
-   "since": "2026-12-17"
+   "since": "2026-12-20"
   },
   "rain/oklahoma/harper-county.html": {
    "to": "/rain/oklahoma",
@@ -260,6 +264,10 @@
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
+  },
+  "rain/virginia/richmond-county.html": {
+   "to": "/rain/virginia",
+   "since": "2026-12-20"
   },
   "rain/west-virginia/clay-county.html": {
    "to": "/rain/west-virginia",
