@@ -14,6 +14,14 @@
   var PHOTO = '/img/rain-gauge/gauge-t-post.webp';
   var ALT = '3D render of the prototype rain gauge held to a green steel T-post by two metal clips, with fence wire and a field behind it';
   var KINDS = ['rain-county', 'rain-hub', 'rain-print'];
+  // The estimated ship date, word for word from data/rain-print.json gauge_ship (test/gauge-ship.test.mjs keeps the two the
+  // same). Shown through until in Central time, the day counted in; from the next day the line is left out.
+  var SHIP = { line: 'Estimated to ship by the end of March 2027.', until: '2027-03-31' };
+  function shipLine() {
+    var today = '';
+    try { today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) { return ''; }
+    return /^\d{4}-\d{2}-\d{2}$/.test(today) && today <= SHIP.until ? SHIP.line + ' ' : '';
+  }
   function fill(box, kind, fips) {
     var lead = kind === 'rain-county' ? 'This page is one station. For your own field: ' : '';
     var q = '?src=' + kind + (fips ? '&fips=' + fips : '');
@@ -26,7 +34,7 @@
       '<input class="gk-h" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="btn btn-primary" type="submit">Get on the waitlist</button></form>' +
       '<p class="gk-m" role="status" hidden></p></div>' +
-      '<p class="gk-s">Free to join. The waitlist hears first and gets the first-batch price. No price is set yet. ' +
+      '<p class="gk-s">' + shipLine() + 'Free to join. The waitlist hears first and gets the first-batch price. No price is set yet. ' +
       '<a href="/rain-gauge' + q + '#waitlist">See the gauge</a>.</p>';
   }
   [].forEach.call(document.querySelectorAll('.gk'), function (box) {
