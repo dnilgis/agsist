@@ -5,7 +5,7 @@
  "counts": {
   "live_boards": 2123,
   "with_parent": 130,
-  "with_dest": 127,
+  "with_dest": 126,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4,
@@ -13,7 +13,7 @@
   },
   "dest_by_brand": {
    "ADM": 29,
-   "AGP": 29,
+   "AGP": 28,
    "Big River": 6,
    "Bunge": 4,
    "CGB": 11,
@@ -951,11 +951,6 @@
   "fsgrain-viserionsavanna": {
    "elevId": "eq4pgrxk46",
    "dest": "Viserion",
-   "dv": "location"
-  },
-  "fullcircleag-agpaberdeen": {
-   "elevId": "ebn7vhdmrb",
-   "dest": "AGP",
    "dv": "location"
   },
   "hovenequity-agpdirectship": {
