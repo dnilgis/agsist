@@ -9,6 +9,13 @@
    "link": "/farmland-atlas"
   },
   {
+   "id": "2026-12-19-no-list-counts",
+   "date": "2026-12-19",
+   "title": "No email list counts in public",
+   "line": "The sponsor page and sponsor reports no longer show how many people get the Daily or are on our email lists. Those counts stay private.",
+   "link": "/sponsor"
+  },
+  {
    "id": "2026-12-19-schrader-upcoming-auctions",
    "date": "2026-12-19",
    "title": "Farms for sale: upcoming auctions",
