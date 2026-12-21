@@ -3,9 +3,9 @@
  "generated": "2026-12-21",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 2123,
+  "live_boards": 2102,
   "with_parent": 131,
-  "with_dest": 126,
+  "with_dest": 125,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4,
@@ -13,7 +13,7 @@
   },
   "dest_by_brand": {
    "ADM": 29,
-   "AGP": 29,
+   "AGP": 28,
    "Big River": 6,
    "Bunge": 4,
    "CGB": 11,
@@ -906,11 +906,6 @@
   "farmerscooperative-greenplainsyork": {
    "elevId": "e3ma049fmc",
    "dest": "Green Plains",
-   "dv": "location"
-  },
-  "fivestar-agpmasoncity": {
-   "elevId": "ec5vrhm1je",
-   "dest": "AGP",
    "dv": "location"
   },
   "fsgrain-admclintoncorn": {

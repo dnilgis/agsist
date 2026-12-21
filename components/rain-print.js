@@ -297,6 +297,35 @@
     if (todayIso <= cutoffIso) return 'Order by ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]) + ' for Christmas, if you OK the proof the day it comes.';
     return 'Orders placed now arrive after Christmas.';
   }
+  /* YEAR-END WORDS (2026-12-21, audit): "under the tree" only while cutoffNote's window is open (October 1
+     through December 25 of the cutoff's year), from the print cutoff in data/rain-print.json (else the framed
+     one); with no cutoff in the file, the same window on the calendar. Pure: the tests run it for every day. */
+  function treeWindow(todayIso, j) {
+    var t = String(todayIso || ''), c = j && (j.print_christmas_cutoff || j.framed_christmas_cutoff);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return false;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(c || ''))) return !!cutoffNote(t, c);
+    return t.slice(5) >= '10-01' && t.slice(5) <= '12-25';
+  }
+  /* This year's print, bought before the year is out: the line right above Pay names the January it ships
+     in and the year it waits for, so it still reads true on January 5 ("Arrives in January 2028, once 2027
+     is done."). The card line says "under the tree" only in treeWindow. */
+  function giftWhen(year, todayIso, j) {
+    var y = parseInt(year, 10);
+    if (!y) return '';
+    return 'Arrives in January ' + (y + 1) + ', once ' + y + ' is done. ' +
+      (treeWindow(todayIso, j) ? 'A card for under the tree comes by email within minutes.' : 'A card to give comes by email within minutes.');
+  }
+  /* The Year box's order (2026-12-21): this year first (a gift, delivered next January), then every finished
+     year. In January the year just finished comes first instead, ready to order now, and this year follows it. */
+  function yearOrder(todayIso, low) {
+    var t = String(todayIso || ''), cy = parseInt(t.slice(0, 4), 10), out = [];
+    if (!cy) return out;
+    var jan = t.slice(5, 7) === '01';
+    if (jan) out.push(cy - 1);
+    out.push(cy);
+    for (var y = cy - (jan ? 2 : 1); y >= (low || 1890); y--) out.push(y);
+    return out;
+  }
   /* THE ONE TAP UNDER THE CHRISTMAS LINE (2026-11-23), from the two cutoffs in data/rain-print.json. While a
      cutoff is ahead and this year's print is drawn: 'last' (make it last year, it still arrives by Christmas).
      Once both cutoffs have passed, through Dec 24, and a past year is drawn: 'card' (nothing in the mail makes
@@ -2026,7 +2055,7 @@
 
   var api = { buyLine: buyLine, xmasShort: xmasShort, promiseLine: promiseLine, GUARANTEE: GUARANTEE, familyMessage: familyMessage, countyFips: countyFips, encodeCode: encodeCode, decodeCode: decodeCode, toParams: toParams, fromParams: fromParams,
     designUrl: designUrl, shortUrl: shortUrl, STANDARD_LINK: STANDARD_LINK, SHEET: SHEET, sheetBoxes: sheetBoxes, safeInArt: safeInArt, standardMatrix: standardMatrix, normalize: normalize, defaults: defaults, dayIndex: dayIndex, LIMITS: LIMITS, STYLES: Object.keys(STYLE),
-    chicagoToday: chicagoToday, yearMode: yearMode, lastRecorded: lastRecorded, cutoffNote: cutoffNote, xmasTap: xmasTap, GIFT_PREFIX: GIFT_PREFIX,
+    chicagoToday: chicagoToday, yearMode: yearMode, lastRecorded: lastRecorded, cutoffNote: cutoffNote, treeWindow: treeWindow, giftWhen: giftWhen, yearOrder: yearOrder, xmasTap: xmasTap, GIFT_PREFIX: GIFT_PREFIX,
     bizCutoffNote: bizCutoffNote, bizChristmasLine: bizChristmasLine, bizTownCheck: bizTownCheck, uspsHolidays: uspsHolidays, holidaysFor: holidaysFor, christmasCutoff: christmasCutoff, arriveBy: arriveBy, arriveText: arriveText, addBizDays: addBizDays, shortDate: shortDate, bizRows: bizRows, bizRowFor: bizRowFor, bizRange: bizRange, bizQuote: bizQuote, bizQuoteMax: function (j) { return bizQuoteMax(j, bizTiers(j && j.business_tiers)); }, BIZ_MIN: BIZ_MIN, BIZ_MAX: BIZ_MAX,
     printable: printable, hasUnprintable: hasUnprintable, dateProblems: dateProblems, dayProblem: dayProblem, LABEL_PRESETS: LABEL_PRESETS, checkoutRef: checkoutRef, hashRef: hashRef, orderRecord: orderRecord, frameColor: frameColor, frameOf: frameOf, shortRefOf: shortRefOf, cutLabels: cutLabels, linkProblem: linkProblem, sidPlain: sidPlain, stationName: stationName, stationParts: stationParts, stationLabel: stationLabel, milesText: milesText, geoPick: geoPick, geocodeQuery: geocodeQuery, shorterPlaces: shorterPlaces, placeLabel: placeLabel,
     parsePcpn: parsePcpn, snowTraceRaw: snowTraceRaw, derive: derive, previewArt: previewArt, paidText: paidText, paidFromUrl: paidFromUrl, dayWords: dayWords, markersOn: markersOn, placeLongOf: placeLongOf, cmpNoteFor: cmpNoteFor, closeOpenS: closeOpenS, notTwice: notTwice, thinWords: thinWords, againWords: againWords, priceDateFor: priceDateFor, ldPriceDates: ldPriceDates, suggestWords: suggestWords, stKey: stKey, pngWithDpi: pngWithDpi, jpegWithDpi: jpegWithDpi, showDry: showDry, DRY_MIN: DRY_MIN, stuckRun: stuckRun, STUCK_DAYS: STUCK_DAYS, STUCK_USUAL: STUCK_USUAL, stationNormal: stationNormal, stationExtremes: stationExtremes, pickStation: pickStation, placeShown: placeShown, placeTidy: placeTidy, townCase: townCase, missRank: missRank, snowStateOf: snowStateOf, snowCount: snowCount, snowCountry: snowCountry, snowLimitKm: snowLimitKm, pickWhy: pickWhy, snowWord: snowWord, SNOW_SLACK_MI: SNOW_SLACK_MI, overlayDaily: overlayDaily, stairPath: stairPath, riserSpan: riserSpan, locOf: locOf, isCanada: isCanada, orderPrices: orderPrices, daily: daily, stations: stations, geoFind: geoFind,
@@ -2856,11 +2885,12 @@
       // units and language: the reader's own switch (a Canadian design only; a US town drops them)
       units: isCanada($('rp-place').value) || isCanada(ST.station) ? ST.units : '', lang: isCanada($('rp-place').value) || isCanada(ST.station) ? ST.lang : '' });
   }
-  // The year list: this year first (a gift, delivered in January), then every finished year.
+  // The year list: this year first (a gift, delivered in January), then every finished year; in January the
+  // year just finished leads (yearOrder).
   function giftYearLabel() { return fill((PRICES && PRICES.gift_year_label) || '{year} (ships January {next})'); }
   function buildYears() {
-    var h = '<option value="' + CURRENT_YEAR + '">' + esc(giftYearLabel()) + '</option>';
-    for (var y = CURRENT_YEAR - 1; y >= 1890; y--) h += '<option value="' + y + '">' + y + '</option>';
+    var h = '';
+    yearOrder(TODAY).forEach(function (y) { h += '<option value="' + y + '">' + (y === CURRENT_YEAR ? esc(giftYearLabel()) : y) + '</option>'; });
     $('rp-year').innerHTML = h;
   }
   function writeInputs(s) {
@@ -3107,7 +3137,7 @@
   function syncYearNote() {
     var y = parseInt($('rp-year').value, 10), el = $('rp-year-note');
     if (!el) return;
-    el.textContent = y === CURRENT_YEAR ? CURRENT_YEAR + ' isn\u2019t over yet. Order it now and a card to print comes by email within minutes; the print ships in January.' : '';
+    el.textContent = y === CURRENT_YEAR ? CURRENT_YEAR + ' isn\u2019t over yet. Order it now and a card to print comes by email within minutes; the print ships in January ' + (CURRENT_YEAR + 1) + '.' : '';
     el.hidden = !el.textContent;
   }
   var KEEP_URL = false;   // a ?d=RPS- link that didn't open stays in the address bar until the reader draws
@@ -3189,7 +3219,10 @@
        With a checkout link they come onto the review sheet's gift box
        (#rp-pgift) and go to the owner as a rain-print-order post before checkout. */
     $('rp-gift-fields').hidden = false;
-    $('rp-gift-cardnote').textContent = 'Want a card to give for under the tree? Fill in the boxes above, then order. Within minutes of paying, a card to print comes by email, with a code they use to see their print.';
+    // "under the tree" October 1 through December 25 only (treeWindow); the heading says Christmas only then too
+    var tree = treeWindow(TODAY, PRICES), gh = $('rp-gift').querySelector('h3');
+    $('rp-gift-cardnote').textContent = (tree ? 'Want a card to give for under the tree?' : 'Want a card to give now?') + ' Fill in the boxes above, then order. Within minutes of paying, a card to print comes by email, with a code they use to see their print.';
+    if (gh) gh.innerHTML = 'A <span class="rp-cy">' + CURRENT_YEAR + '</span> print ' + (tree ? 'for Christmas' : 'as a gift');
     // the digital file's card (2026-10-14, no proof step for the file; he redoes it free on request)
     $('rp-dig-when').textContent = giftYear() ? 'A proof by email in January, once the full year is in, the full file once you approve it'
       : SETTLE && canOrder() ? 'A proof by email once the full year is in, the full file once you approve it' : 'A proof by email within 1 business day of paying, the full file once you approve it';
@@ -3213,9 +3246,9 @@
       var el = $('rp-sub-' + id);
       if (!el) return;
       el.textContent = id === 'digital'
-        ? (gift ? 'A card to print by email within minutes. The file comes in January, once the full year is in.'
+        ? (gift ? 'A card to print by email within minutes. The file comes in January ' + (CURRENT_YEAR + 1) + ', once the full year is in.'
           : settle ? 'A PDF, a PNG and a JPG by email once the full year is in.' : 'A PDF, a PNG and a JPG by email within minutes of your OK on the proof.')
-        : (SUB_BASE[id] + ' ' + (gift ? 'A card to print by email within minutes; the ' + (id === 'framed12x18' ? 'framed print' : 'print') + ' ships in January.'
+        : (SUB_BASE[id] + ' ' + (gift ? 'A card to print by email within minutes; the ' + (id === 'framed12x18' ? 'framed print' : 'print') + ' ships in January ' + (CURRENT_YEAR + 1) + '.'
           : settle ? 'Made once NOAA has all of ' + ST.year + ' in, with a proof first.' : cutoffNote(TODAY, OJ().j && OJ().j[CUTOFF_KEY[id]]))).trim();
       if (blockedPick(id)) el.textContent = L('Shipping to Canada starts soon.', 'Envoi au Canada bientôt.');
     });
@@ -4074,6 +4107,7 @@
     return fetch('/data/rain-print.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || typeof j.digital !== 'number') return;
       PRICES = j;
+      syncOccChip();
       if (/^\d{2}-\d{2}$/.test(j.full_year_from || '')) FULL_YEAR_FROM = j.full_year_from;
       PRODUCTS.forEach(function (id) {
         var el = doc.querySelector('[data-price="' + id + '"]');
@@ -5105,7 +5139,7 @@
      Christmas date on each card holds only if the proof is OK'd the day it
      comes; this says what happens when it isn't. */
   function payWhen(id, today) {
-    if (giftYear()) return 'Arrives in January, once the year is done. A card for under the tree comes by email within minutes.';
+    if (giftYear()) return giftWhen(pickedYear(), today, PRICES);
     var J = OJ().j || {}, hol = holidaysFor(J, today), next = addBizDays(today, 1, hol);
     var by = next === isoMinusDays(today, -1) ? 'tomorrow' : 'by ' + ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date(next + 'T12:00:00Z').getUTCDay()];
     if (id === 'digital') return 'Watch for an email from Sig with your proof. Approve it there and the full file follows. Check spam if it\u2019s not there ' + (by === 'tomorrow' ? 'by tomorrow' : by) + '.';
@@ -6070,6 +6104,22 @@
       say: 'A retirement or a last crop. Type the town nearest the farm, then the year. The words under the name are yours to write.' }
   };
   var FROM_OCC = { christmas: 'christmas', birthyear: 'born', weddingyear: 'married', anniversary: 'farm', retirement: 'retired' };
+  /* The Christmas choice says Christmas only October 1 through December 25 (treeWindow, the cutoffNote window,
+     2026-12-21); on other days it is "A gift for a farmer", the button and its two lines alike. The page's own HTML
+     keeps the Christmas words (test/rp-sell.test.mjs); this runs at once and again when the prices file is in. */
+  var OCC_XMAS = { arrive: OCCASIONS.christmas.arrive, say: OCCASIONS.christmas.say };
+  function syncOccChip() {
+    if (!OCC_XMAS) return;
+    var w = treeWindow(TODAY, PRICES) ? 'Christmas for a farmer' : 'A gift for a farmer', o = OCCASIONS.christmas;
+    var was = [o.arrive, o.say];
+    o.arrive = OCC_XMAS.arrive.replace(/^Christmas for a farmer\./, w + '.');
+    o.say = OCC_XMAS.say.replace(/^Christmas for a farmer\./, w + '.');
+    var b = doc.querySelector('#rp-occ .rp-occ-b[data-occ="christmas"]');
+    if (b) b.textContent = w;
+    var sy = $('rp-occ-say');
+    if (sy && OCC_NOW === 'christmas') sy.textContent = sy.textContent === was[0] ? o.arrive : sy.textContent === was[1] ? o.say : sy.textContent;
+  }
+  syncOccChip();
   var OCC_NOW = '', OCC_LINE = '', OCC_DAY = '';
   function occDay(word) {
     var i, row;
