@@ -76,14 +76,24 @@
     return m ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]) : '';
   }
   /* The ENSO row: CPC's status as data/prf/outlook.json holds it ({status,
-     issued}), and what the published test said about weighting by it. */
-  function ensoLine(ensoInfo, opt) {
+     issued}), and what the published test said about weighting by it. Held back past the
+     outlook card's own age limit (components/prf-outlook.js MAX_DAYS.enso, 38 days), so the two
+     never disagree (Dec 21, 2026: the picker printed a Nov 12 status the card withheld).
+     today: YYYY-MM-DD; the tests pass it (ctx.today or the section's data-today), else the reader's date. */
+  var ENSO_MAX_DAYS = 38;
+  function dayNum(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : null; }
+  function localToday() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function ensoLine(ensoInfo, opt, today) {
     var p = opt && opt.predictors && opt.predictors.enso;
     var verdict = p && p.tested && !p.kept ? 'Our test across grids found no edge from El Niño or La Niña, so it does not move the pick.'
       : 'It does not move the pick.';
     var st = ensoInfo && ensoInfo.status ? String(ensoInfo.status) : '';
     if (!st) return 'NOAA’s El Niño status did not load. ' + verdict;
     var day = shortDay(ensoInfo.issued);
+    var O2 = root.AgPrfOutlook, max = O2 && O2.MAX_DAYS && O2.MAX_DAYS.enso || ENSO_MAX_DAYS;
+    var a = dayNum(ensoInfo.issued), b = dayNum(today || localToday());
+    if (a == null) return 'NOAA’s El Niño status here gives no date, so it is not shown. ' + verdict;
+    if (b != null && b - a > max) return 'NOAA’s El Niño status here was issued ' + day + ', ' + (b - a) + ' days ago, so it is not shown until a newer one loads. ' + verdict;
     return 'NOAA’s Climate Prediction Center: ' + st + (day ? ', ' + day : '') + '. ' + verdict;
   }
   /* The steadier option beside the pick shown on the card (the forecast pick
@@ -376,7 +386,8 @@
 
     /* the outlook */
     var om = res.outlookMeta || {};
-    var ensoTxt = ensoLine(om.ensoInfo, state.opt);
+    var sec0 = section();
+    var ensoTxt = ensoLine(om.ensoInfo, state.opt, ctx.today || (sec0 && sec0.getAttribute('data-today')) || null);
     var ensoIn = '<p class="po-fine">' + esc(ensoTxt) + ' '
       + (res.forecast ? esc(res.forecast.notes.join(' ')) : 'The pick uses the record and the rates alone.' + (res.tiltNotes && res.tiltNotes.length ? ' ' + esc(res.tiltNotes.join(' ')) : ''))
       + (om.outlook ? ' NOAA’s seasonal precipitation outlook' + (om.issued ? ' issued ' + esc(om.issued) : '') + ' tilts the pick above; it could not be tested, because past outlooks are not in the data.</p>'
