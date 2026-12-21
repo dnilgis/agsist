@@ -1,13 +1,13 @@
 {
  "schema": "agsist-ethanol-bids/1",
- "generated": "2026-12-18T21:56:57Z",
+ "generated": "2026-12-21T15:33:15Z",
  "source": "USDA AMS",
  "credit": "USDA AMS, National Daily Ethanol Report and National Weekly Grain Co-Products Report",
  "corn": {
   "report": "National Daily Ethanol Report",
   "slug": "3617",
-  "report_date": "2026-12-18",
-  "published": "2026-12-18 05:53:53",
+  "report_date": "2026-12-21",
+  "published": "2026-12-21 06:51:03",
   "unit": "$/bu",
   "basis_unit": "cents/bu",
   "terms": "#2 yellow corn, delivered to the plant by truck, current delivery",
@@ -18,125 +18,125 @@
     "state_name": "Illinois",
     "region": null,
     "label": "Illinois",
-    "bid_lo": 4.235,
-    "bid_hi": 4.635,
+    "bid_lo": 4.2325,
+    "bid_hi": 4.6925,
     "basis_lo": -18.0,
-    "basis_hi": 22.0,
+    "basis_hi": 28.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.4521,
-    "avg_year_ago": 4.4121
+    "avg": 4.4611,
+    "avg_year_ago": 4.4161
    },
    {
     "state": "IN",
     "state_name": "Indiana",
     "region": null,
     "label": "Indiana",
-    "bid_lo": 4.515,
-    "bid_hi": 4.665,
+    "bid_lo": 4.5125,
+    "bid_hi": 4.6625,
     "basis_lo": 10.0,
     "basis_hi": 25.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.5925,
-    "avg_year_ago": 4.505
+    "avg": 4.5963,
+    "avg_year_ago": 4.4975
    },
    {
     "state": "IA",
     "state_name": "Iowa",
     "region": "East",
     "label": "Iowa East",
-    "bid_lo": 4.065,
-    "bid_hi": 4.375,
+    "bid_lo": 4.0625,
+    "bid_hi": 4.4125,
     "basis_lo": -35.0,
-    "basis_hi": -4.0,
+    "basis_hi": 0.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.2742,
-    "avg_year_ago": 4.3142
+    "avg": 4.2756,
+    "avg_year_ago": 4.3006
    },
    {
     "state": "IA",
     "state_name": "Iowa",
     "region": "West",
     "label": "Iowa West",
-    "bid_lo": 3.995,
-    "bid_hi": 4.395,
+    "bid_lo": 3.9925,
+    "bid_hi": 4.4125,
     "basis_lo": -42.0,
-    "basis_hi": -2.0,
+    "basis_hi": 0.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.2432,
-    "avg_year_ago": 4.1934
+    "avg": 4.2443,
+    "avg_year_ago": 4.1859
    },
    {
     "state": "KS",
     "state_name": "Kansas",
     "region": null,
     "label": "Kansas",
-    "bid_lo": 4.315,
-    "bid_hi": 4.815,
+    "bid_lo": 4.3125,
+    "bid_hi": 4.8125,
     "basis_lo": -10.0,
     "basis_hi": 40.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.555,
-    "avg_year_ago": 4.1825
+    "avg": 4.5525,
+    "avg_year_ago": 4.175
    },
    {
     "state": "MI",
     "state_name": "Michigan",
     "region": null,
     "label": "Michigan",
-    "bid_lo": 4.165,
-    "bid_hi": 4.515,
+    "bid_lo": 4.1625,
+    "bid_hi": 4.5125,
     "basis_lo": -25.0,
     "basis_hi": 10.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.345,
-    "avg_year_ago": 4.285
+    "avg": 4.3525,
+    "avg_year_ago": 4.2775
    },
    {
     "state": "MN",
     "state_name": "Minnesota",
     "region": null,
     "label": "Minnesota",
-    "bid_lo": 3.865,
-    "bid_hi": 4.115,
+    "bid_lo": 3.8625,
+    "bid_hi": 4.1125,
     "basis_lo": -55.0,
     "basis_hi": -30.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.0233,
-    "avg_year_ago": 4.1017
+    "avg": 4.0292,
+    "avg_year_ago": 4.0942
    },
    {
     "state": "MO",
     "state_name": "Missouri",
     "region": null,
     "label": "Missouri",
-    "bid_lo": 4.175,
-    "bid_hi": 4.415,
+    "bid_lo": 4.1725,
+    "bid_hi": 4.4125,
     "basis_lo": -24.0,
     "basis_hi": 0.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.295,
-    "avg_year_ago": 4.215
+    "avg": 4.305,
+    "avg_year_ago": 4.2075
    },
    {
     "state": "NE",
     "state_name": "Nebraska",
     "region": null,
     "label": "Nebraska",
-    "bid_lo": 4.065,
-    "bid_hi": 4.615,
+    "bid_lo": 4.0625,
+    "bid_hi": 4.6125,
     "basis_lo": -35.0,
     "basis_hi": 20.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.3556,
+    "avg": 4.3649,
     "avg_year_ago": 4.155
    },
    {
@@ -144,60 +144,60 @@
     "state_name": "Ohio",
     "region": null,
     "label": "Ohio",
-    "bid_lo": 4.465,
-    "bid_hi": 4.665,
+    "bid_lo": 4.4625,
+    "bid_hi": 4.6625,
     "basis_lo": 5.0,
     "basis_hi": 25.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 4.59,
-    "avg_year_ago": 4.6033
+    "avg": 4.5958,
+    "avg_year_ago": 4.5908
    },
    {
     "state": "SD",
     "state_name": "South Dakota",
     "region": null,
     "label": "South Dakota",
-    "bid_lo": 3.665,
-    "bid_hi": 4.155,
+    "bid_lo": 3.6625,
+    "bid_hi": 4.1525,
     "basis_lo": -75.0,
     "basis_hi": -26.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 3.88,
-    "avg_year_ago": 3.8425
+    "avg": 3.8733,
+    "avg_year_ago": 3.8375
    },
    {
     "state": "WI",
     "state_name": "Wisconsin",
     "region": null,
     "label": "Wisconsin",
-    "bid_lo": 3.815,
-    "bid_hi": 4.215,
+    "bid_lo": 3.8125,
+    "bid_hi": 4.2125,
     "basis_lo": -60.0,
     "basis_hi": -20.0,
     "futures": "March",
     "futures_code": "H",
-    "avg": 3.995,
-    "avg_year_ago": 4.055
+    "avg": 4.0005,
+    "avg_year_ago": 4.0475
    }
   ]
  },
  "coproducts": {
   "report": "National Weekly Grain Co-Products Report",
   "slug": "3618",
-  "week_of": "2026-12-07",
-  "week_end": "2026-12-11",
-  "published": "2026-12-14 10:11:09",
-  "year_ago_week_of": "2025-12-08",
+  "week_of": "2026-12-14",
+  "week_end": "2026-12-18",
+  "published": "2026-12-21 06:44:53",
+  "year_ago_week_of": "2025-12-15",
   "rows": [
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Illinois",
     "unit": "$/ton",
-    "price": 208.5,
-    "year_ago": 170.0
+    "price": 187.5,
+    "year_ago": 173.5
    },
    {
     "product": "ddgs",
@@ -205,15 +205,15 @@
     "area": "Indiana",
     "unit": "$/ton",
     "price": 179.88,
-    "year_ago": 152.88
+    "year_ago": 154.38
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "Iowa",
     "unit": "$/ton",
-    "price": 161.54,
-    "year_ago": 142.81
+    "price": 161.43,
+    "year_ago": 145.15
    },
    {
     "product": "ddgs",
@@ -221,7 +221,7 @@
     "area": "Kansas",
     "unit": "$/ton",
     "price": 240.0,
-    "year_ago": 175.0
+    "year_ago": 180.0
    },
    {
     "product": "ddgs",
@@ -229,7 +229,7 @@
     "area": "Michigan",
     "unit": "$/ton",
     "price": 179.25,
-    "year_ago": 150.5
+    "year_ago": 150.63
    },
    {
     "product": "ddgs",
@@ -237,7 +237,7 @@
     "area": "Minnesota",
     "unit": "$/ton",
     "price": 167.0,
-    "year_ago": 153.75
+    "year_ago": 156.25
    },
    {
     "product": "ddgs",
@@ -252,8 +252,8 @@
     "name": "Dried distillers grains (10% moisture)",
     "area": "Nebraska",
     "unit": "$/ton",
-    "price": 190.33,
-    "year_ago": 167.71
+    "price": 192.75,
+    "year_ago": 173.43
    },
    {
     "product": "ddgs",
@@ -261,15 +261,15 @@
     "area": "Ohio",
     "unit": "$/ton",
     "price": 183.88,
-    "year_ago": 158.13
+    "year_ago": 158.75
    },
    {
     "product": "ddgs",
     "name": "Dried distillers grains (10% moisture)",
     "area": "South Dakota",
     "unit": "$/ton",
-    "price": 178.33,
-    "year_ago": 152.5
+    "price": 175.0,
+    "year_ago": 157.0
    },
    {
     "product": "ddgs",
@@ -277,7 +277,7 @@
     "area": "Wisconsin",
     "unit": "$/ton",
     "price": 168.5,
-    "year_ago": 141.0
+    "year_ago": 142.5
    },
    {
     "product": "wdg",
@@ -292,8 +292,8 @@
     "name": "Wet distillers grains (65-70%)",
     "area": "Kansas",
     "unit": "$/ton",
-    "price": 68.33,
-    "year_ago": 63.0
+    "price": 66.0,
+    "year_ago": 61.33
    },
    {
     "product": "wdg",
@@ -316,7 +316,7 @@
     "name": "Wet distillers grains (65-70%)",
     "area": "Nebraska",
     "unit": "$/ton",
-    "price": 59.67,
+    "price": 62.25,
     "year_ago": 58.33
    },
    {
@@ -332,16 +332,16 @@
     "name": "Distillers corn oil",
     "area": "Eastern Cornbelt",
     "unit": "cents/lb",
-    "price": 62.94,
-    "year_ago": 54.02
+    "price": 62.56,
+    "year_ago": 53.83
    },
    {
     "product": "corn_oil",
     "name": "Distillers corn oil",
     "area": "Iowa",
     "unit": "cents/lb",
-    "price": 62.0,
-    "year_ago": 53.0
+    "price": 61.92,
+    "year_ago": 52.63
    },
    {
     "product": "corn_oil",
@@ -357,7 +357,7 @@
     "area": "Minnesota",
     "unit": "cents/lb",
     "price": 63.0,
-    "year_ago": 53.75
+    "year_ago": 53.5
    },
    {
     "product": "corn_oil",
@@ -372,7 +372,7 @@
     "name": "Distillers corn oil",
     "area": "Nebraska",
     "unit": "cents/lb",
-    "price": 62.0,
+    "price": 61.83,
     "year_ago": 54.57
    },
    {
@@ -380,8 +380,8 @@
     "name": "Distillers corn oil",
     "area": "South Dakota",
     "unit": "cents/lb",
-    "price": 63.75,
-    "year_ago": 53.6
+    "price": 62.25,
+    "year_ago": 53.47
    },
    {
     "product": "corn_oil",
@@ -389,9 +389,9 @@
     "area": "Wisconsin",
     "unit": "cents/lb",
     "price": 63.0,
-    "year_ago": 52.0
+    "year_ago": 50.0
    }
   ]
  },
- "daily_line": "Ethanol plants bid $3.66 to $4.82 for corn in 11 states, basis -75 to +40 cents against March futures (USDA AMS, National Daily Ethanol Report, Dec 18, 2026)."
+ "daily_line": "Ethanol plants bid $3.66 to $4.82 for corn in 11 states, basis -75 to +40 cents against March futures (USDA AMS, National Daily Ethanol Report, Dec 21, 2026)."
 }

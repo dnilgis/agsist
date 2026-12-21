@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-21-adm-poet-estimates",
+   "date": "2026-12-21",
+   "title": "Cash bids: ADM and POET locations",
+   "line": "Every ADM and POET Grain location stays listed, with a labelled price from nearby bids and a button to report a bid.",
+   "link": "/cash-bids/company/adm"
+  },
+  {
    "id": "2026-12-21-custom-rates-fixes",
    "date": "2026-12-21",
    "title": "Custom rates: your state first, fuller quote ranges",
