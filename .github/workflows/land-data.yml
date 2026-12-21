@@ -90,8 +90,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Farm sale buyer and seller names are private since Dec 21, 2026 (git ignores them): the whole copy before any
-      # builder, or the run stops; a copy older than the county files stops it too (scripts/land_names_private.py).
       - name: Farm sale names from the private store
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
@@ -404,8 +402,6 @@ jobs:
             sleep $((RANDOM % 4 + 2))
           done
           echo "Failed to push after 5 attempts."; exit 1
-      # Only after the county files went to main (or nothing changed): the names files that match them go to the private
-      # store, then each changed one to the worker the pages read on a tap. A branch run saves and posts nothing.
       - name: Farm sale names to the private store and the worker
         if: ${{ github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && startsWith(inputs.task, 'soil')) }}
         env:

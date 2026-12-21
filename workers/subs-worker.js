@@ -1256,53 +1256,6 @@ function json(obj, status, extra) {
   });
 }
 
-// v5.70 GA burst damping (Nov 13), a backstop: the main cuts are the cloud check below and the
-// gate's reading bar. A network and place (cf.asn plus cf.city, else cf.region, else cf.country;
-// no address is read) that sends more than GA_BURST_MAX fresh /ga-ok calls in one minute is answered
-// false for an hour. Per isolate, in memory: approximate by design (isolates share nothing, a
-// restart forgets), and a fixed one-minute window can let up to twice the limit through across
-// its edge. Calls already refused as a cloud network are not counted. At most GA_BURST_KEYS buckets
-// are kept; expired ones go first, then the oldest. One log line per trip, when the hold ends (on
-// the bucket's next call or when it is pruned): fixed words and the number of calls refused.
-const GA_BURST_MAX = 20;
-const GA_BURST_WINDOW_MS = 60 * 1000;
-const GA_BURST_HOLD_MS = 60 * 60 * 1000;
-const GA_BURST_KEYS = 5000;
-const gaBursts = new Map();
-function gaBurstKey(cf) {
-  const place = (cf && (cf.city || cf.region || cf.country)) || "";
-  return String(Number(cf && cf.asn) || 0) + "|" + String(place).slice(0, 80).toLowerCase();
-}
-function gaBurstEnd(b) {
-  // fixed words and one count; no network, place or address
-  if (b.hold) console.log("subs worker: ga-ok burst hold ended; calls refused in the hold:", b.refused);
-}
-function gaBurstPrune(now) {
-  for (const [k, b] of gaBursts) {
-    if (b.hold <= now && now - b.start >= GA_BURST_WINDOW_MS) { gaBurstEnd(b); gaBursts.delete(k); }
-  }
-  while (gaBursts.size >= GA_BURST_KEYS) gaBursts.delete(gaBursts.keys().next().value);
-}
-function gaBurstOk(cf, now) {
-  const key = gaBurstKey(cf);
-  let b = gaBursts.get(key);
-  if (b && b.hold > now) { b.refused++; return false; }
-  if (!b || now - b.start >= GA_BURST_WINDOW_MS) {
-    if (b) gaBurstEnd(b);
-    else if (gaBursts.size >= GA_BURST_KEYS) gaBurstPrune(now);
-    gaBursts.delete(key);
-    b = { start: now, n: 0, hold: 0, refused: 0 };
-    gaBursts.set(key, b);
-  }
-  b.n++;
-  if (b.n > GA_BURST_MAX) {
-    b.hold = now + GA_BURST_HOLD_MS;
-    b.refused = 1;
-    return false;
-  }
-  return true;
-}
-
 // ---------- v5.86: farm sale names, one file on a reader's tap ----------
 // The path is the one the pages already name; the key drops the /data/land/ in front.
 const LN_REL_RE = /^(?:[a-z]{2}\/names\/\d{5}|names\/(?:[a-z]{2}\/\d{5}|\d{4}-\d{2}))\.json$/;
@@ -1366,6 +1319,53 @@ async function lnPut(env, b) {
     out[x.f] = h;
   }
   return { ok: true, put: list.length, files: out };
+}
+
+// v5.70 GA burst damping (Nov 13), a backstop: the main cuts are the cloud check below and the
+// gate's reading bar. A network and place (cf.asn plus cf.city, else cf.region, else cf.country;
+// no address is read) that sends more than GA_BURST_MAX fresh /ga-ok calls in one minute is answered
+// false for an hour. Per isolate, in memory: approximate by design (isolates share nothing, a
+// restart forgets), and a fixed one-minute window can let up to twice the limit through across
+// its edge. Calls already refused as a cloud network are not counted. At most GA_BURST_KEYS buckets
+// are kept; expired ones go first, then the oldest. One log line per trip, when the hold ends (on
+// the bucket's next call or when it is pruned): fixed words and the number of calls refused.
+const GA_BURST_MAX = 20;
+const GA_BURST_WINDOW_MS = 60 * 1000;
+const GA_BURST_HOLD_MS = 60 * 60 * 1000;
+const GA_BURST_KEYS = 5000;
+const gaBursts = new Map();
+function gaBurstKey(cf) {
+  const place = (cf && (cf.city || cf.region || cf.country)) || "";
+  return String(Number(cf && cf.asn) || 0) + "|" + String(place).slice(0, 80).toLowerCase();
+}
+function gaBurstEnd(b) {
+  // fixed words and one count; no network, place or address
+  if (b.hold) console.log("subs worker: ga-ok burst hold ended; calls refused in the hold:", b.refused);
+}
+function gaBurstPrune(now) {
+  for (const [k, b] of gaBursts) {
+    if (b.hold <= now && now - b.start >= GA_BURST_WINDOW_MS) { gaBurstEnd(b); gaBursts.delete(k); }
+  }
+  while (gaBursts.size >= GA_BURST_KEYS) gaBursts.delete(gaBursts.keys().next().value);
+}
+function gaBurstOk(cf, now) {
+  const key = gaBurstKey(cf);
+  let b = gaBursts.get(key);
+  if (b && b.hold > now) { b.refused++; return false; }
+  if (!b || now - b.start >= GA_BURST_WINDOW_MS) {
+    if (b) gaBurstEnd(b);
+    else if (gaBursts.size >= GA_BURST_KEYS) gaBurstPrune(now);
+    gaBursts.delete(key);
+    b = { start: now, n: 0, hold: 0, refused: 0 };
+    gaBursts.set(key, b);
+  }
+  b.n++;
+  if (b.n > GA_BURST_MAX) {
+    b.hold = now + GA_BURST_HOLD_MS;
+    b.refused = 1;
+    return false;
+  }
+  return true;
 }
 
 // v5.33 GA gate. Cloud, hosting and data center networks by ASN, checked

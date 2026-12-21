@@ -219,9 +219,7 @@ jobs:
       - name: FSA files and the Atlas drought pull from raw
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: |
-          bash scripts/pull_raw.sh data/fsa data/atlas/raw/drought.json data/cot-deep.json data/rain/stories
-          python3 scripts/land_names_private.py restore
+        run: bash scripts/pull_raw.sh data/fsa data/atlas/raw/drought.json data/cot-deep.json data/land/names data/land/il/names data/land/in/names data/land/vt/names data/land/wi/names data/rain/stories
       - name: origin/main and the references branch
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
@@ -336,9 +334,7 @@ jobs:
       - name: FSA files from raw
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: |
-          bash scripts/pull_raw.sh data/fsa data/rain/stories
-          python3 scripts/land_names_private.py restore
+        run: bash scripts/pull_raw.sh data/fsa data/land/names data/land/il/names data/land/in/names data/land/vt/names data/land/wi/names data/rain/stories
       - name: origin/main
         run: git fetch -q --no-tags --depth=100 origin +refs/heads/main:refs/remotes/origin/main
       - name: stop here when the guard already failed
