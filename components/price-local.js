@@ -102,6 +102,17 @@
     return null;
   }
   function isTradingDay(iso) { var w = wdOf(tOf(iso)); return w >= 1 && w <= 5 && !holidayName(iso); }
+  /* EARLY CLOSES (Dec 21 2026). CBOT grains end the day session at 12:05 pm CT on these days instead of
+     1:20 pm (the day after Thanksgiving and Christmas Eve when it is a weekday that is not the observed
+     holiday). Dec 24 2027 is the observed Christmas holiday (HOL above), so it is not here. */
+  var EARLY = { '2026-11-27': '12:05', '2026-12-24': '12:05', '2027-11-26': '12:05' };
+  function earlyClose(iso) { return EARLY[iso] || null; }
+  function shiftIso(iso, n) { return isoOf(tOf(iso) + n * DAY); }
+  /* Does the overnight session open at 7 pm CT on this Central calendar day? Only when the next day is a
+     trading day: no session the evening before a holiday (Dec 24, Dec 31) or a weekend. Sunday opens
+     before a trading Monday, and a holiday's evening opens before a trading day (bid-age.js ovnLive reads
+     the Friday after Thanksgiving's morning as that session's overnight). */
+  function eveningSession(iso) { return isTradingDay(shiftIso(iso, 1)); }
   function ctIso(now) { var p = ct(now || new Date()); return p ? p.y + '-' + (p.m < 10 ? '0' : '') + p.m + '-' + (p.d < 10 ? '0' : '') + p.d : ''; }
 
   /* HOW OLD A SETTLE IS (2026-10-17, chaos-1). lag: the trading sessions
@@ -257,9 +268,11 @@
   function ovnWindow(now) {
     var p = ct(now == null ? new Date() : now);
     if (!p) return false;
-    var wd = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(), m = p.hh * 60 + p.mm;
-    if (m >= 19 * 60) return wd <= 4;
-    return m < 8 * 60 + 30 && wd >= 1 && wd <= 5;
+    var iso = isoOf(Date.UTC(p.y, p.m - 1, p.d)), m = p.hh * 60 + p.mm;
+    /* the same next-day rule as the futures pages' session badge (eveningSession, Dec 21 2026): no
+       evening session before a holiday (Dec 24, Dec 31), and no overnight morning after one */
+    if (m >= 19 * 60) return eveningSession(iso);
+    return m < 8 * 60 + 30 && isTradingDay(iso) && eveningSession(shiftIso(iso, -1));
   }
   /* One line for under a price. fmt(px) and move(net) are the page's own
      formatters (plain text; this escapes them). With the overnight trade as
@@ -527,7 +540,7 @@
     return { key: key, q: d, label: label(d.ticker) || null };
   }
 
-  var api = { headline: headline, harvest: harvest, stamp: stamp, stampParts: stampParts, change: change, pairGuard: pairGuard, shortStamp: shortStamp, DELAY: DELAY, overnight: overnight, overnightHtml: overnightHtml, ovnWindow: ovnWindow, board: board, boardAge: boardAge, settleAge: settleAge, OLD_SESSIONS: OLD_SESSIONS, isTradingDay: isTradingDay, holidayName: holidayName,
+  var api = { headline: headline, harvest: harvest, stamp: stamp, stampParts: stampParts, change: change, pairGuard: pairGuard, shortStamp: shortStamp, DELAY: DELAY, overnight: overnight, overnightHtml: overnightHtml, ovnWindow: ovnWindow, board: board, boardAge: boardAge, settleAge: settleAge, OLD_SESSIONS: OLD_SESSIONS, isTradingDay: isTradingDay, holidayName: holidayName, earlyClose: earlyClose, EARLY: EARLY, eveningSession: eveningSession,
     deadFrom: deadFrom, expired: expired, roll: roll, html: html, clock: clock, readState: readState, zipState: zipState, label: label, cell: cell, lines: lines, build: build, nearLine: nearLine, placeholder: placeholder, NAMES: NAMES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgPxStamp = api;
