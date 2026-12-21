@@ -1,7 +1,7 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-20T23:27:00Z",
- "as_of": "2026-12-20",
+ "updated": "2026-12-21T22:39:29Z",
+ "as_of": "2026-12-21",
  "crop_year": 2026,
  "crop_years": [
   2026,
@@ -27,7 +27,7 @@
    "contract": [
     "September"
    ],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -50,7 +50,7 @@
    "contract": [
     "December"
    ],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -73,7 +73,7 @@
    "contract": [
     "September"
    ],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -92,7 +92,7 @@
    "hi": 0.253,
    "exch": [],
    "contract": [],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -111,7 +111,7 @@
    "hi": 0.3288,
    "exch": [],
    "contract": [],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -134,7 +134,7 @@
    "contract": [
     "November"
    ],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -157,7 +157,7 @@
    "contract": [
     "July"
    ],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   },
@@ -180,7 +180,7 @@
    "contract": [
     "July"
    ],
-   "day": 6,
+   "day": 7,
    "span": 31,
    "in_days": null
   }
