@@ -3,7 +3,7 @@
 
    1. AgPxStamp: what the price stamp says. A quote the price file marks a
       settle (close_kind "settle") reads "Oct 16 settle"; a trade reads
-      "Read 1:46 pm CT; quotes delayed 10 to 25 min" (when the site read it),
+      "Read 1:46 pm CT; an hourly snapshot" (when the site read it),
       or "Last trade at the 1:20 pm CT bell, change from the Nov 10 settle;
       settle not posted yet" after the close (change(): the one pair rule). A quote with no close_kind says "Updated <time> CT". Always
       Central time, always named.
@@ -302,7 +302,7 @@
      15 minutes, so a grain or livestock quote is 10 to 25 minutes old in
      session (editorial-standards, terms). Energy, metals and the dollar can
      lag longer: those say "delayed" with no minutes. */
-  var DELAY = 'quotes delayed 10 to 25 min';
+  var DELAY = 'an hourly snapshot';
   /* CME DS-45 (owner option a, Dec 21, 2026): the one label for a futures snapshot (scripts/ds45.py LABEL) */
   var SNAP = 'CME futures, hourly snapshot at ';
   var DELAY_ROOTS = /^(ZC|ZS|ZW|KE|MW|ZO|ZM|ZL|ZR|LE|GF|HE)/;
@@ -332,8 +332,8 @@
     var u = fetched ? clock(fetched, now) : '';
     return u ? { kind: 'updated', at: u } : null;
   }
-  /* The stamp for one quote: "Oct 16 settle" | "Read 1:05 pm CT; quotes delayed 10 to 25 min" |
-     "Overnight trade read 11:45 pm CT; quotes delayed 10 to 25 min" (overnight() hero) |
+  /* The stamp for one quote: "Oct 16 settle" | "Read 1:05 pm CT; an hourly snapshot" |
+     "Overnight trade read 11:45 pm CT; an hourly snapshot" (overnight() hero) |
      "Last trade at the 1:20 pm CT bell, change from the Nov 10 settle; settle not posted yet" |
      "Updated 1:46 am CT" */
   /* withChange: the stamp sits beside a printed change (html()), so after the bell it names the settle that change is from */

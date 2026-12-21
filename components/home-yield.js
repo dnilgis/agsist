@@ -500,7 +500,7 @@
             if(day||night){
               /* CME DS-45 (Dec 21, 2026): the hourly HH:05 CT snapshot names its own time */
               if(cq.close_kind==='last'&&cq.snapshot_at&&window.AgPxStamp&&AgPxStamp.shortStamp){var _ss=AgPxStamp.shortStamp(cq,null);if(_ss)return{t:_ss,live:true,title:AgPxStamp.stamp(cq,null)+'. '+read};}
-              if(age<=45&&cq.close_kind==='last'&&!cq.settled)return{t:'Delayed 10 to 25 min',live:true,title:'Futures prices about 10 to 25 minutes old: a 10-minute exchange delay, fetched about every 15 minutes. '+read};
+              if(age<=90&&cq.close_kind==='last'&&!cq.settled)return{t:'Hourly snapshot',live:true,title:'Futures prices are one snapshot an hour, taken at five minutes past the hour (Central time). '+read};
               /* 2026-10-20: an evening file holding the day's last trades
                  (settled:true) is not a 7:18 PM price: the quotes are the
                  1:20 PM grain and 1:05 PM livestock last trades. Name their
