@@ -575,7 +575,7 @@ if(window.fetch)setTimeout(function(){fetch('/data/tools-fresh.json',{cache:'no-
 /* Which states have a page in each section, from the folders on disk. */
 var N={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
 var S=[
- ['Cash bids','/cash-bids/%/','-AKAZCACTDEHILAMEMDMAMSNVNHNJNMNCRIUTVTVAWV'],
+ ['Cash bids','/cash-bids/%/','-AKAZCACTDEHIMEMDMAMSNVNHNJNMRIUTVTVAWV'],
  ['ARC-CO benchmarks','/arc-plc/%','-CTHI',1],
  ['PRF rates','/prf/%','-AKHI',1],
  ['Rain this year','/rain/%','-',1],
@@ -590,15 +590,20 @@ var sel=d.getElementById('ms-st'),box=d.getElementById('ms-links'),loc={};
 Object.keys(N).forEach(function(c){var o=d.createElement('option');o.value=c;o.textContent=N[c];sel.appendChild(o);});
 try{loc=JSON.parse(localStorage.getItem('agsist-wx-loc')||'{}')||{};}catch(e){}
 function link(href,text,cls){var a=d.createElement('a');a.href=href;a.textContent=text;if(cls)a.className=cls;return a;}
+/* the cash-bids row: the states the cash-bids job wrote with its pages (read_states), else the list above */
+var CB=null;
+function on(r,c){return r[0]==='Cash bids'&&CB?CB.indexOf(c)>=0:has(r[2],c);}
 function show(c){box.textContent='';if(!N[c])return;var sl=slug(N[c]);
-  S.forEach(function(r){if(has(r[2],c))box.appendChild(link(r[1].replace('%',sl),r[0]));});
+  S.forEach(function(r){if(on(r,c))box.appendChild(link(r[1].replace('%',sl),r[0]));});
   var cty=(loc.state===c&&loc.county)?slug(loc.county):'';
-  if(cty&&window.fetch)S.forEach(function(r){if(!r[3]||!has(r[2],c))return;var u=r[1].replace('%',sl).replace(/\/$/,'')+'/'+cty;
+  if(cty&&window.fetch)S.forEach(function(r){if(!r[3]||!on(r,c))return;var u=r[1].replace('%',sl).replace(/\/$/,'')+'/'+cty;
     fetch(u+'.html',{method:'HEAD'}).then(function(x){if(x.ok&&sel.value===c)box.appendChild(link(u,r[0]+': '+loc.county,'cty'));}).catch(function(){});});
 }
 var start='';try{start=localStorage.getItem('agsist-tools-st')||'';}catch(e){}
 if(!N[start]&&N[loc.state])start=loc.state;
 if(N[start]){sel.value=start;show(start);}
+if(window.fetch)fetch('/data/elevator-counts.json').then(function(r){return r.ok?r.json():null;}).then(function(j){
+  var l=j&&j.read_states;if(l&&l.join){CB=l;if(N[sel.value])show(sel.value);}}).catch(function(){});
 sel.addEventListener('change',function(){show(sel.value);try{localStorage.setItem('agsist-tools-st',sel.value);}catch(e){}});
 })();</script>
 
