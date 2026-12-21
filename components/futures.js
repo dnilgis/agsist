@@ -11,7 +11,7 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=45"></script>
+     <script src="/components/futures.js?v=46"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
@@ -2059,18 +2059,19 @@ function setEl(id,txt,cls){var el=document.getElementById(id);if(!el)return;el.t
 // The hero and the lead tile use the nearest dated contract (<crop>-nearby)
 // when the pipeline publishes it with a price, else the continuous most-active
 // series, labeled "Most-active (ZC)" and never "Front Month".
-/* "the Oct 16 settle" | "the delayed quote read 9:15 am CT" | "the last trade at the 1:20 pm CT bell" |
+/* "the Oct 16 settle" | "the hourly snapshot at 9:05 am CT" (CME DS-45, Dec 21, 2026) | "the last trade at the 1:20 pm CT bell" |
    "the overnight trade read 11:45 pm CT" | "today's quote (Oct 17, 1:46 am)" (AgPxStamp.stampParts) */
 function pxWhat(q,fetched,ctf){
   var p=window.AgPxStamp&&AgPxStamp.stampParts&&q?AgPxStamp.stampParts(q,fetched):null;
   if(p&&p.kind==='settle')return 'the '+p.at+' settle';
-  if(p&&p.kind==='read')return 'the delayed quote read '+p.at;
+  if(p&&p.kind==='snapshot')return 'the hourly snapshot at '+p.at;
+  if(p&&p.kind==='read')return 'the quote read '+p.at;
   if(p&&p.kind==='bell')return 'the last trade at the '+p.at+' bell';
   if(p&&p.kind==='overnight')return 'the overnight trade read '+p.at;
   return 'today\u2019s quote'+(fetched&&ctf?' ('+ctf(fetched)+')':'');
 }
 /* The hero line's moment, in the baked seed's words (seed_static.py quote_when,
-   state_words): "Settle Oct 16" | "Read 10:42 am CT, delayed" | "Last trade, 1:20 pm CT bell" | "Last quote".
+   state_words): "Settle Oct 16" | "Snapshot 9:05 am CT" (the hourly HH:05 snapshot, CME DS-45) | "Last trade, 1:20 pm CT bell" | "Last quote".
    (The settle a change is from is named in the sentence under the hero, below, kept short here: one line at 390 px.)
    Night audit Oct 19, 2026: it called a Friday settle "refreshed" in session
    on a Sunday, and an answer engine can quote that as a live price. */
@@ -2078,7 +2079,8 @@ function exchWhen(q,fetched){
   /* short: the hero line held one line with "Last trade Oct 19, 10:42 a.m. CT"; the delay is under the price (heroFresh) */
   var p=window.AgPxStamp&&AgPxStamp.stampParts&&q?AgPxStamp.stampParts(q,fetched):null,k=p&&p.kind;
   if(k==='settle')return 'Settle '+p.at;
-  if(k==='read')return 'Read '+p.at+', delayed';
+  if(k==='snapshot')return 'Snapshot '+p.at;
+  if(k==='read')return 'Read '+p.at;
   if(k==='bell')return 'Last trade, '+p.at+' bell';
   if(k==='overnight')return 'Overnight trade read '+p.at;
   return 'Last quote';
