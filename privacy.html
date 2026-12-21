@@ -197,7 +197,7 @@
       <ul>
         <li><strong>GitHub</strong>: GitHub Pages hosts the site itself, and the cash-bid files the bid pages load from dnilgis.github.io. GitHub also runs the scheduled jobs that send the emails. Those jobs read the list from AGSIST&rsquo;s worker. Once a day one of them copies everything the worker stores to a private GitHub repository that only I can open. That backup holds signups and what they watch, form entries, orders, gift cards and Haymow posts.</li>
         <li><strong>Google Analytics</strong>: the visit counts described above, when analytics is on.</li>
-        <li><strong>Brevo</strong>: sends every AGSIST email: the AGSIST Daily, the alert and watch emails, their confirmation emails, and the copies of forms the worker sends me. Brevo gets your address and the message to deliver it, and keeps its own sending records under its own privacy policy.</li>
+        <li><strong>Brevo</strong>: sends every AGSIST email: the AGSIST Daily, the alert and watch emails, their confirmation emails, and the copies of forms sent to me. Brevo gets your address and the message to deliver it, and keeps its own sending records under its own privacy policy.</li>
         <li><strong>Cloudflare</strong>: runs AGSIST&rsquo;s small server programs (Workers). They take signups and store your email with what you watch (Cloudflare KV), take the forms above, answer Field Scout requests, keep Rain Print design links, logos and gift cards, and keep posts on <a href="/haymow">the Haymow</a>. The worker also holds the buyer and seller names of recorded farm sales (see Farm sale names below). Cloudflare&rsquo;s cdnjs also hosts some code the pages load.</li>
         <li><strong>Stripe</strong>: takes payment for Rain Print orders. Checkout runs on Stripe&rsquo;s own pages, under Stripe&rsquo;s privacy policy.</li>
         <li><strong>NOAA&rsquo;s Regional Climate Centers (RCC-ACIS, data.rcc-acis.org)</strong>: the Rain Print page and the gift card ask it for the weather stations around a place and their daily rain records. Your browser sends the place&rsquo;s coordinates and the station, nothing about you.</li>
@@ -249,7 +249,7 @@
       </ul>
 
       <h2 id="land-names">Farm sale names</h2>
-      <p>The farm sale pages list recorded sales from public state records. Buyer and seller names are not in those pages or in any file on this site. They load from AGSIST&rsquo;s worker, one county at a time, only when you tap Show buyer and seller. The worker keeps nothing about who asked. To spot bursts, it counts taps from each network for a few minutes, in memory only. A Remove my name link sits beside each name.</p>
+      <p>The farm sale pages list recorded sales from public state records. Buyer and seller names are not in those pages or in any file on this site. They load from AGSIST&rsquo;s worker, one county at a time, only when you tap Show buyer and seller. The worker keeps nothing about who asked. To spot bursts, it counts taps from each network for 10 minutes, in memory only. A Remove my name link sits beside each name.</p>
 
       <h2 id="sponsors">Sponsor impression counting</h2>
       <p>Sponsors pay to be seen, so the site counts when a sponsor slot is seen: at least half of it on screen for one continuous second. When that happens, the page sends one event to Google Analytics with the slot name, the page, and how long the slot was in view. A click on a sponsor link sends a click event the same way.</p>
