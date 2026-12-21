@@ -303,6 +303,8 @@
      session (editorial-standards, terms). Energy, metals and the dollar can
      lag longer: those say "delayed" with no minutes. */
   var DELAY = 'quotes delayed 10 to 25 min';
+  /* CME DS-45 (owner option a, Dec 21, 2026): the one label for a futures snapshot (scripts/ds45.py LABEL) */
+  var SNAP = 'CME futures, hourly snapshot at ';
   var DELAY_ROOTS = /^(ZC|ZS|ZW|KE|MW|ZO|ZM|ZL|ZR|LE|GF|HE)/;
   function delayWords(q) { return DELAY_ROOTS.test(String((q && q.ticker) || '')) ? DELAY : 'delayed quote'; }
   /* When a trade price is from (stampParts): the time the site READ it, never
@@ -315,6 +317,8 @@
   function stampParts(q, fetched, now) {
     var k = q && q.close_kind;
     if (k === 'settle') { var d = isoDay(q.settle_date || q.close_date, now); if (d) return { kind: 'settle', at: d }; }
+    /* CME DS-45 (Dec 21, 2026): a futures price is the hourly snapshot taken at HH:05 CT (fetch_prices snapshot_at) */
+    if (k === 'last' && q.snapshot_at) { var sa = clock(q.snapshot_at, now); if (sa) return { kind: 'snapshot', at: sa }; }
     if (k === 'last') {
       var ov = overnight(q), rd = fetched || q.close_time, ctm = q.close_time ? Date.parse(q.close_time) : NaN, ftm = fetched ? Date.parse(fetched) : NaN;
       if (ov && ov.hero) { var o = clock(rd, now); if (o) return { kind: 'overnight', at: o }; }
@@ -338,6 +342,7 @@
     if (!s) return '';
     if (!withChange) s.vs = '';
     if (s.kind === 'settle') return s.at + ' settle';
+    if (s.kind === 'snapshot') return SNAP + s.at;
     if (s.kind === 'read') return 'Read ' + s.at + '; ' + delayWords(q);
     if (s.kind === 'overnight') return 'Overnight trade read ' + s.at + '; ' + delayWords(q);
     if (s.kind === 'bell') return (DELAY_ROOTS.test(String(q.ticker || '')) ? 'Last trade at the ' + s.at + ' bell' : 'Last trade ' + s.at) +
@@ -349,19 +354,20 @@
      Oct 19 settles"), never the newest alone (a card one session behind read
      as current). Twin: seed_static.py mk_board. */
   function board(quotes, keys, fetched, now) {
-    var st = '', lo = '', last = 0, n = 0;
+    var st = '', lo = '', last = 0, n = 0, snap = '';
     (keys || Object.keys(quotes || {})).forEach(function (k) {
       var q = quotes && quotes[k];
       if (!q || q.close == null) return;
       n++;
-      if (q.close_kind === 'settle') { var d = q.settle_date || q.close_date || ''; if (d > st) st = d; if (d && (!lo || d < lo)) lo = d; } else last++;
+      if (q.close_kind === 'settle') { var d = q.settle_date || q.close_date || ''; if (d > st) st = d; if (d && (!lo || d < lo)) lo = d; } else { last++; if (q.snapshot_at && q.snapshot_at > snap) snap = q.snapshot_at; }
     });
     var read = fetched ? clock(fetched, now) : '', out;
     if (!n) return read ? 'Read ' + read : '';
     var sw = st ? (lo && lo !== st ? isoDay(lo, now) + ' to ' + isoDay(st, now) + ' settles' : isoDay(st, now) + ' settle') : '';
+    var sn = snap ? clock(snap, now) : '';
     if (st && !last) out = sw;
-    else if (st) out = sw + ' where posted, latest delayed trade otherwise';
-    else out = 'Latest delayed trades';
+    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest delayed trade') + ' otherwise';
+    else out = sn ? SNAP + sn : 'Latest delayed trades';
     return out + (read ? '. Read ' + read : '');
   }
   /* The same moment in the few words a small box holds (a card, the hero, a status line): the
@@ -371,6 +377,7 @@
     var s = stampParts(q, fetched, now);
     if (!s) return '';
     if (s.kind === 'settle') return s.at + ' settle';
+    if (s.kind === 'snapshot') return 'Snapshot ' + s.at;
     if (s.kind === 'read') return 'Read ' + s.at + ', delayed';
     if (s.kind === 'overnight') return 'Overnight, read ' + s.at;
     /* the settle the change is from is in the title (stamp withChange): a longer line wrapped and moved the page at 390 px */
@@ -381,7 +388,7 @@
   function html(q, fetched, now) {
     var s = shortStamp(q, fetched, now), full = stamp(q, fetched, now, true);
     if (!s) return '';
-    var sp = stampParts(q, fetched, now), t = sp && sp.kind === 'bell' ? q.close_time : (fetched || (q && q.close_time) || '');
+    var sp = stampParts(q, fetched, now), t = sp && sp.kind === 'bell' ? q.close_time : sp && sp.kind === 'snapshot' ? q.snapshot_at : (fetched || (q && q.close_time) || '');
     var dt = (q && q.close_kind === 'settle' && (q.settle_date || q.close_date)) || t;
     /* a settle the file should have moved past says how old it is; past
        OLD_SESSIONS it is greyed like any stale stamp (asof.css is-stale) */

@@ -2115,6 +2115,8 @@ function heroFresh(q,data,failed){
   }else if(q&&data&&data.fetched&&window.AgAsOf){
     var st=AgAsOf.staleness(data.fetched,'prices');
     if(st.stale){t='Stale: prices '+st.note;stale=true;}else t='Delayed 10 to 25 min';
+    /* CME DS-45 (Dec 21, 2026): the price is the hourly HH:05 CT snapshot; say which one */
+    if(!stale&&q.snapshot_at&&window.AgPxStamp&&AgPxStamp.stamp)t=AgPxStamp.stamp(q,data.fetched)||t;
   }
   el.textContent=t;el.classList.toggle('is-stale',stale);
 }
