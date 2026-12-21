@@ -20,7 +20,6 @@ jobs:
           mode: ${{ vars.ENGINE_MODE }}
       - name: Download
         run: |
-          # AGSIST/1.0 (B16; no browser label since Dec 21, 2026). A file it is refused is skipped; the files on hand stay.
           UA="AGSIST/1.0 (+https://agsist.com)"
           : > /tmp/got.tsv
           while read -r u; do

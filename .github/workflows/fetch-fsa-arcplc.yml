@@ -56,8 +56,6 @@ jobs:
         run: |
           set -u
           mkdir -p data/fsa
-          # AGSIST/1.0 (B16; no browser label since Dec 21, 2026). A refusal is a no: nothing is asked again another
-          # way, and the last manifest and files stay as they are.
           UA="AGSIST/1.0 (+https://agsist.com)"
           PAGE="https://www.fsa.usda.gov/resources/programs/arc-plc/program-data"
           code=$(curl -sSL --retry 4 --retry-delay 30 -m 60 -A "$UA" -w '%{http_code}' "$PAGE" -o /tmp/pd.html || echo 000)
