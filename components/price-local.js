@@ -109,14 +109,10 @@
   function earlyClose(iso) { return EARLY[iso] || null; }
   function shiftIso(iso, n) { return isoOf(tOf(iso) + n * DAY); }
   /* Does the overnight session open at 7 pm CT on this Central calendar day? Only when the next day is a
-     trading day. A holiday's evening (a Monday holiday) opens only before a full day: the night before
-     the day after Thanksgiving has no session, and that day opens at 8:30 am. Sunday opens before any
-     trading Monday. Friday and Saturday never open. */
-  function eveningSession(iso) {
-    var next = shiftIso(iso, 1);
-    if (!isTradingDay(next)) return false;
-    return wdOf(tOf(iso)) === 0 || isTradingDay(iso) || !EARLY[next];
-  }
+     trading day: no session the evening before a holiday (Dec 24, Dec 31) or a weekend. Sunday opens
+     before a trading Monday, and a holiday's evening opens before a trading day (bid-age.js ovnLive reads
+     the Friday after Thanksgiving's morning as that session's overnight). */
+  function eveningSession(iso) { return isTradingDay(shiftIso(iso, 1)); }
   function ctIso(now) { var p = ct(now || new Date()); return p ? p.y + '-' + (p.m < 10 ? '0' : '') + p.m + '-' + (p.d < 10 ? '0' : '') + p.d : ''; }
 
   /* HOW OLD A SETTLE IS (2026-10-17, chaos-1). lag: the trading sessions

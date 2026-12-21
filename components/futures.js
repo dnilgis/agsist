@@ -982,14 +982,14 @@ function computeMarketSession(now){
     // Sunday >= 7pm: overnight session running into Monday 7:45am
     return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
   }
-  // A weekday holiday: closed and named; a Monday holiday's evening opens at 7pm before a full day
+  // A weekday holiday: closed and named; its evening opens at 7pm when the next day trades (a Monday holiday)
   if(!trading(0)){
     var hol=P&&P.holidayName?P.holidayName(iso):null;
     if(tod>=OVN_OPEN&&evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
     return closedOff(hol?'Closed for '+hol:'Market Closed');
   }
   // Mon-Fri logic
-  // Pre-7:45 AM: still in overnight from last session (none after a holiday's evening without one)
+  // Pre-7:45 AM: still in overnight from last session (none when last evening had no session)
   if(tod<OVN_CLOSE){
     if(!evening(-1))return {state:'closed',label:'Market Closed',sub:'day session opens '+untilToday(DAY_OPEN)};
     return {state:'overnight',label:'Overnight Session',sub:'day session opens '+untilToday(DAY_OPEN)};
