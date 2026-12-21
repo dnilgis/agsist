@@ -68,6 +68,7 @@ jobs:
 
       - name: Offline first
         run: |
+          node -e "import('./scripts/prf_grid_ensure.mjs').then(m => m.ensureGrid())"
           python scripts/fetch_prf_outlook.py --selftest
           node --test test/prf-outlook.test.mjs
 

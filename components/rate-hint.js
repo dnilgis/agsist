@@ -40,17 +40,19 @@
     if (!s) { try { s = (JSON.parse(localStorage.getItem('agsist-wx-loc') || 'null') || {}).state || ''; } catch (e) {} }
     return /^[A-Z]{2}$/.test(s) ? s : '';
   }
+  /* rounded half up the way the hub prints it (custom-rates.js halfUp, the builder's half_up): 12.655 is $12.66, where
+     toFixed read the float 12.65499... and printed $12.65 (Dec 21) */
+  function halfUp(v, p) { var f = Math.pow(10, p); return Math.round(Number((Math.abs(v) * f).toFixed(6))) / f * (v < 0 ? -1 : 1); }
   function fmt(el, v) {
     var scale = parseFloat(el.getAttribute('data-scale') || '1'), x = v * scale;
-    if (el.getAttribute('data-fmt') === 'cents') return (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, '') + '¢';
-    if (x < 1) return '$' + x.toFixed(3).replace(/0$/, '');
-    return '$' + x.toFixed(2);
+    if (el.getAttribute('data-fmt') === 'cents') return halfUp(x, 1).toFixed(1).replace(/\.0$/, '') + '¢';
+    if (x < 1) return '$' + halfUp(x, 3).toFixed(3).replace(/0$/, '');
+    return '$' + halfUp(x, 2).toFixed(2);
   }
   function fillValue(el, v) {
     var scale = parseFloat(el.getAttribute('data-scale') || '1');
     var dec = el.hasAttribute('data-round') ? parseInt(el.getAttribute('data-round'), 10) : el.getAttribute('data-fmt') === 'cents' ? 1 : 2;
-    var x = v * scale, m = Math.pow(10, dec);
-    return String(Math.round(x * m) / m);
+    return String(halfUp(v * scale, dec));
   }
   function key(el) {
     var r = el.getAttribute('data-cr-job') || '';

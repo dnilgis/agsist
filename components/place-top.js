@@ -11,7 +11,9 @@
   'use strict';
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  function md(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? MON3[+m[2] - 1] + ' ' + (+m[3]) : ''; }
+  /* 'Nov 10': a timestamp is dated in Central time by place.js isoDay (Dec 21: 2026-11-11T03:23:04Z is Nov 10 at
+     9:23 pm CT, and printed Nov 11) */
+  function md(iso) { var day = P && P.isoDay ? P.isoDay(iso) : iso, m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(day || '')); return m ? MON3[+m[2] - 1] + ' ' + (+m[3]) : ''; }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function one(x) { var r = Math.round(x * 10) / 10; return r % 1 ? r.toFixed(1) : String(r); }
 
