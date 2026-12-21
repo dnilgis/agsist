@@ -587,7 +587,7 @@
     var clock = centralClock(f.snap || F.toISOString()).replace(/^[A-Z][a-z]{2} \d+, /, '');
     if (m < 785) {
       var age = ((now || new Date()).getTime() - F.getTime()) / 60000;
-      /* CME DS-45 (Dec 21, 2026): one snapshot an hour, taken at five past and posted about 25 minutes later */
+      /* CME DS-45 (Dec 21, 2026): one snapshot an hour, taken at five past and posted about half an hour later */
       if (age <= 90) return { kind: 'delayed', text: 'were at <b>' + price + '</b> at ' + clock + ' (the hourly snapshot, trading still open)' };
       return { kind: 'intraday', text: 'were at <b>' + price + '</b> at ' + clock + ' on ' + ymdLong(day).replace(/, \d{4}$/, '') + ', mid-session, before the close' };
     }
