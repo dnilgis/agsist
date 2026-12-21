@@ -83,7 +83,10 @@
     for (var i = 0; i < 5; i++) if (typeof row[i] === 'number' && row[i] >= 50) c = i;
     return c;
   }
-  function catWords(c) { return c < 0 ? 'no category over half the county' : 'D' + c + ' ' + DNAME[c]; }
+  function catWords(c) { return c < 0 ? 'under half the county is dry or in drought' : 'D' + c + ' ' + DNAME[c]; }
+  /* A move between none and D0 only: abnormally dry is not drought (the Friday Chart's rule), so the words say so.
+     dir and the worse, eased and held counts stay as they are. */
+  function dryOnly(d) { return d.dir !== 'held' && d.now <= 0 && d.was <= 0; }
   function rowsFor(file, code) {
     var r = file.c && file.c[code];
     if (!r && file.zero && file.zero.indexOf(code) >= 0) r = [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]];
@@ -117,8 +120,13 @@
   function droughtLine(d) {
     if (d.status !== 'ok') return d;
     var span = 'maps of ' + md(d.prev) + ' and ' + md(d.valid);
-    if (d.dir === 'held') return { status: 'held', label: 'Drought', short: 'drought at ' + (d.now < 0 ? 'no category over half the county' : 'D' + d.now), date: md(d.valid) + ' map', src: d.source, d: d };
+    if (d.dir === 'held') return { status: 'held', label: 'Drought', short: d.now < 0 ? catWords(d.now) : 'drought at D' + d.now, date: md(d.valid) + ' map', src: d.source, d: d };
     var up = d.dir === 'worse';
+    if (dryOnly(d)) return { status: 'changed', label: 'Drought', d: d,
+      lead: (up ? 'drier' : 'less dry') + ': abnormally dry (D0), not drought',
+      text: up ? 'Drier this week: abnormally dry (D0) covers at least half the county, from under half a week earlier. D0 is not drought.'
+        : 'Less dry this week: abnormally dry (D0) covers under half the county, from at least half a week earlier. D0 is not drought.',
+      date: span, src: d.source };
     return { status: 'changed', label: 'Drought', d: d,
       lead: 'drought ' + (up ? 'worse' : 'eased') + ' (' + (d.was < 0 ? 'none' : 'D' + d.was) + ' to ' + (d.now < 0 ? 'none' : 'D' + d.now) + ')',
       text: (up ? 'Worse this week: ' : 'Eased this week: ') + catWords(d.now) + ', from ' + catWords(d.was) + ' a week earlier. Category = the worst one covering at least half the county.',
@@ -369,7 +377,7 @@
 
   return {
     MON: MON, md: md, miles: miles, money: money, centWords: centWords, esc: esc, cap: cap,
-    droughtCat: droughtCat, catWords: catWords, droughtChange: droughtChange, droughtLine: droughtLine, droughtFills: droughtFills,
+    droughtCat: droughtCat, catWords: catWords, dryOnly: dryOnly, droughtChange: droughtChange, droughtLine: droughtLine, droughtFills: droughtFills,
     nearCorn: nearCorn, topBid: topBid, bidLine: bidLine, periodWords: periodWords, fnv: fnv,
     contractKey: contractKey, countyBasis: countyBasis, basisLine: basisLine,
     newSales: newSales, salesLine: salesLine, summary: summary, linesHtml: linesHtml,
