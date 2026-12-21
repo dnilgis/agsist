@@ -176,7 +176,7 @@ jobs:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
         run: |
           need=""
-          for f in wieman horning martins; do
+          for f in wieman martins; do
             if out=$(GH_TOKEN="$PRIVATE_REPO_TOKEN" gh api -X GET "repos/dnilgis/feedbag/contents/land/$f/archive-complete.json?ref=raw" --silent 2>&1); then continue; fi
             case "$out" in
               *"HTTP 404"*) need="$need${need:+,}$f" ;;
@@ -244,7 +244,7 @@ jobs:
       - name: Save to the raw branch
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: bash scripts/push_raw.sh "land firms capture" land/wieman land/younger land/horning land/martins land/hertz
+        run: bash scripts/push_raw.sh "land firms capture" land/wieman land/younger land/martins land/hertz
 
   firms-read:
     needs: [gate, firms-save]
@@ -267,7 +267,7 @@ jobs:
       - name: Pull the saved pages from the raw branch
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
-        run: bash scripts/pull_raw.sh land/wieman land/younger land/horning land/martins land/hertz
+        run: bash scripts/pull_raw.sh land/wieman land/younger land/martins land/hertz
       - name: Read the results into facts-only files
         timeout-minutes: 6
         run: python3 scripts/read_land_firms.py --all --out-dir results/firms
