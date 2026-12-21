@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
  "credit_url": "https://www.schraderauction.com/auctions/recent_auctions",
  "last_run": {
-  "captured": "2026-12-14",
+  "captured": "2026-12-21",
   "dropped_future_date": 0,
   "dropped_no_county": 0,
-  "dropped_not_farmland": 0,
-  "kept": 4,
+  "dropped_not_farmland": 2,
+  "kept": 2,
   "no_result": 0,
   "pages": 4
  },
@@ -8656,6 +8656,51 @@
     }
    ],
    "url": "https://www.schraderauction.com/auctions/9690"
+  },
+  {
+   "auction_id": "9669",
+   "county": "Sullivan",
+   "county_fips": "18153",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-15",
+   "headline_acres": 245.7,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 4550000,
+   "tracts": [
+    {
+     "per_acre": 18519,
+     "sold": 4550000,
+     "tracts": "1-4"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9669"
+  },
+  {
+   "auction_id": "9688",
+   "county": "DeKalb",
+   "county_fips": "18033",
+   "credit": "Sold/auction results reported by Schrader Real Estate and Auction Co.",
+   "date": "2026-12-17",
+   "headline_acres": 151.2,
+   "kind": "auction",
+   "source": "schrader",
+   "state": "IN",
+   "total_sold": 2463300,
+   "tracts": [
+    {
+     "per_acre": 2823,
+     "sold": 285600,
+     "tracts": "2+3"
+    },
+    {
+     "per_acre": 16726,
+     "sold": 2177700,
+     "tracts": "4-9"
+    }
+   ],
+   "url": "https://www.schraderauction.com/auctions/9688"
   }
  ],
  "source": "schrader"
