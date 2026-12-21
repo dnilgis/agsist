@@ -4107,6 +4107,7 @@
     return fetch('/data/rain-print.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || typeof j.digital !== 'number') return;
       PRICES = j;
+      syncOccChip();
       if (/^\d{2}-\d{2}$/.test(j.full_year_from || '')) FULL_YEAR_FROM = j.full_year_from;
       PRODUCTS.forEach(function (id) {
         var el = doc.querySelector('[data-price="' + id + '"]');
@@ -6103,6 +6104,22 @@
       say: 'A retirement or a last crop. Type the town nearest the farm, then the year. The words under the name are yours to write.' }
   };
   var FROM_OCC = { christmas: 'christmas', birthyear: 'born', weddingyear: 'married', anniversary: 'farm', retirement: 'retired' };
+  /* The Christmas choice says Christmas only October 1 through December 25 (treeWindow, the cutoffNote window,
+     2026-12-21); on other days it is "A gift for a farmer", the button and its two lines alike. The page's own HTML
+     keeps the Christmas words (test/rp-sell.test.mjs); this runs at once and again when the prices file is in. */
+  var OCC_XMAS = { arrive: OCCASIONS.christmas.arrive, say: OCCASIONS.christmas.say };
+  function syncOccChip() {
+    if (!OCC_XMAS) return;
+    var w = treeWindow(TODAY, PRICES) ? 'Christmas for a farmer' : 'A gift for a farmer', o = OCCASIONS.christmas;
+    var was = [o.arrive, o.say];
+    o.arrive = OCC_XMAS.arrive.replace(/^Christmas for a farmer\./, w + '.');
+    o.say = OCC_XMAS.say.replace(/^Christmas for a farmer\./, w + '.');
+    var b = doc.querySelector('#rp-occ .rp-occ-b[data-occ="christmas"]');
+    if (b) b.textContent = w;
+    var sy = $('rp-occ-say');
+    if (sy && OCC_NOW === 'christmas') sy.textContent = sy.textContent === was[0] ? o.arrive : sy.textContent === was[1] ? o.say : sy.textContent;
+  }
+  syncOccChip();
   var OCC_NOW = '', OCC_LINE = '', OCC_DAY = '';
   function occDay(word) {
     var i, row;
