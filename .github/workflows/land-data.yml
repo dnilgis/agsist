@@ -96,7 +96,7 @@ jobs:
         env:
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           LAND_NAMES_BEFORE: ${{ runner.temp }}/land-names-before
-        run: python3 scripts/dev/quiet.py land-names-restore -- python3 scripts/land_names_private.py restore --strict --snapshot "$LAND_NAMES_BEFORE"
+        run: python3 scripts/dev/quiet.py land-names-restore -- python3 scripts/land_names_private.py restore --strict --snapshot "$LAND_NAMES_BEFORE" --fresh
       - name: Install openpyxl (xlsx transfer files)
         run: pip install openpyxl==3.1.5 numpy==2.5.4 pyarrow==26.0.0
       - name: Selftests
