@@ -422,8 +422,10 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none }
 .footer-bottom { display: flex; justify-content: center; align-items: center; padding: .5rem 0 }
 .footer-legal { display: flex; align-items: center; gap: .4rem; font-size:0.78rem; color: var(--text-muted); flex-wrap: wrap; }
 .footer-legal a { color: var(--text-muted); transition: color .15s } .footer-legal a:hover { color: var(--text-dim) }
-/* Footer legal taps: the links are 22 px tall; a clear overlay makes each 44 px to a finger, as the header's do */
-.footer-legal a { position: relative } .footer-legal a::before { content: ""; position: absolute; inset: -11px -4px }
+/* Footer legal taps: the links are 16 to 22 px tall; a clear overlay makes each 44 px to a finger, as the header's do,
+   and wrapped rows sit 46 px apart so no overlay reaches a link on the next row */
+.footer-legal a { position: relative } .footer-legal a::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; margin-top: -22px }
+footer.footer div.footer-legal { row-gap: 24px }
 .footer-sep { opacity: .3 } .footer-disc { font-size:0.8rem; color: var(--text-muted) }
 .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1) }
 .fade-up.vis { opacity: 1; transform: translateY(0) }

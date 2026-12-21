@@ -1,0 +1,1 @@
+Drought: a move between none and D0 says abnormally dry, not drought; the county box late note waits for the release; this week shows when the Atlas file fails (change-lines.js?v=7, changemap.js?v=5, here.js?v=85, drought-county.js?v=6, styles.css?v=33)
