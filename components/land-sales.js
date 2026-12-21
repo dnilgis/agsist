@@ -109,7 +109,7 @@
     var det = c && fips && s.ri !== undefined ? attrs(s, st, fips, c.name, c.usual, c.w24, c.rec) : '';
     return '<li' + det + '><span class="ls-d">' + esc(when(s.when, st)) + (s.recorded || MONTH[st] ? '' : ' (deed date)') + '</span> '
       + '<b>' + esc(acres(s.acres)) + '</b> at ' + esc(s.ppa != null ? money(s.ppa) + ' an acre' : 'a price per acre not figured')
-      + ' (' + esc(money(s.price)) + ')' + (s.place || county ? ', ' : '') + esc((s.place || '') + (county ? (s.place ? ', ' : '') + county + ' County, ' + st : ''))
+      + (s.price != null ? ' (' + esc(money(s.price)) + ')' : '') + (s.place || county ? ', ' : '') + esc((s.place || '') + (county ? (s.place ? ', ' : '') + county + ' County, ' + st : ''))
       + (far != null ? ', ' + (far < 1 ? 'under a mile' : Math.round(far) + ' mi') : '')
       + (note.length ? ' <span class="ls-note">' + note.join('; ') + '</span>' : '')
       + (namesFile && s.kind !== 'a' ? ' <button type="button" class="ls-nm" data-ls-id="' + esc(s.id) + '" data-ls-f="' + esc(namesFile) + '">Show buyer and seller</button>' : '')
@@ -731,7 +731,7 @@
     toggle(b);
     try { b.focus(); } catch (e) {}
   });
-  window.AgLandSales = { scan: scan, namesHtml: namesHtml, removeHref: removeHref, miles: miles, latestLine: latestLine, listRow: listRow, listRows: listRows,
+  window.AgLandSales = { scan: scan, saleLi: saleLi, namesHtml: namesHtml, removeHref: removeHref, miles: miles, latestLine: latestLine, listRow: listRow, listRows: listRows,
     sha1: sha1, saleKey: saleKey, panelHtml: panelHtml, auctionPanel: auctionPanel, tractWords: tractWords, DCOLS: DCOLS };
   function ready() { scan(); watchNear(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
