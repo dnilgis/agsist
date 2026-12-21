@@ -984,6 +984,19 @@
     }
     return m[0];
   }
+  /* CME DS-45 (owner option a, Dec 21, 2026): a trade price is the hourly snapshot taken at HH:05 CT
+     (prices.json snapshot_at): "hourly snapshot at 1:05 pm CT"; '' without one. */
+  function snapAt(q) {
+    var t = q && q.close_kind === 'last' && q.snapshot_at ? new Date(q.snapshot_at) : null;
+    if (!t || isNaN(t)) return '';
+    try {
+      var o = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(t).forEach(function (x) { o[x.type] = x.value; });
+      var h = +o.hour % 24;
+      return 'hourly snapshot at ' + ((h % 12) || 12) + ':' + o.minute + (h < 12 ? ' am' : ' pm') + ' CT';
+    } catch (e) { return ''; }
+  }
   function monDay(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? MON3[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; }
   function cents(c) { var a = Math.round(Math.abs(c) * 2) / 2; return (a % 1 ? a.toFixed(1) : String(a)) + '¢'; }
   /* "October delivery" from the bid's own delivery start (or "10/01/2026" or "Oct 01, 2026");
@@ -1036,7 +1049,8 @@
     var range = q.wk52_lo != null && q.wk52_hi != null ? ' 52-week range ' + px(q.wk52_lo, 'down') + ' to ' + px(q.wk52_hi, 'up') + '.' : '';
     var ch = typeof q.netChange === 'number' && isFinite(q.netChange) && q.prev_date ? ' ' + (Math.abs(q.netChange) < 0.0625 ? 'Unchanged from' : (q.netChange > 0 ? 'Up ' : 'Down ') + centsFrac(q.netChange) + ' from') + ' the ' + monDay(q.prev_date).replace(/, \d{4}$/, '') + ' settle.' : '';
     return { label: label, value: px(q.close), date: isoDay(settle ? q.settle_date || q.close_date : q.close_date),
-      ctx: (contract ? contract + ', ' : '') + (settle ? 'settle' : 'last trade, delayed') + '.' + ch + range, src: ['CBOT', href], paper: 'CBOT futures, delayed' };
+      ctx: (contract ? contract + ', ' : '') + (settle ? 'settle' : snapAt(q) || 'last trade') + '.' + ch + range, src: ['CBOT', href],
+      paper: 'CBOT futures, ' + (settle ? 'settle' : snapAt(q) ? 'hourly snapshot' : 'last trade') };
   }
   /* Basis: the middle of the posted bids within BID_MILES of the reader when at least three post one
      (local: { median, n } from bestBids, dollars a bushel), else the state's middle; the state's middle
