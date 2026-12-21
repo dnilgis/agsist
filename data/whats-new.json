@@ -9,6 +9,20 @@
    "link": "/custom-rates"
   },
   {
+   "id": "2026-12-21-daily-holidays",
+   "date": "2026-12-21",
+   "title": "Daily after a market holiday",
+   "line": "After a Friday market holiday, the weekend Daily now names the last day that traded, and the holiday issue is no longer rewritten that afternoon.",
+   "link": "/daily"
+  },
+  {
+   "id": "2026-12-21-futures-holiday-hours",
+   "date": "2026-12-21",
+   "title": "Futures pages know the holiday hours",
+   "line": "The corn, soybean and wheat futures pages now show the Christmas Eve early close and read closed on Christmas and New Year's Day.",
+   "link": "/corn-futures-prices"
+  },
+  {
    "id": "2026-12-21-prf-interval-card",
    "date": "2026-12-21",
    "title": "PRF: interval card fixes",
