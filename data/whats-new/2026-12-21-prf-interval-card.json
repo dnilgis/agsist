@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-21-prf-interval-card",
+ "date": "2026-12-21",
+ "title": "PRF: interval card fixes",
+ "line": "The PRF interval card counts days left from today, shows how far behind the rain data runs, and no longer says a 2026 interval won't pay.",
+ "link": "/prf"
+}
