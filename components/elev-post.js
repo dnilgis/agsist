@@ -7,7 +7,7 @@
    is only redrawn from the server after a save that worked, and every change
    is also kept on this phone (localStorage) until it is saved.
 
-   Cash prices on this page are an estimate: the newest delayed futures price
+   Cash prices on this page are an estimate: the newest futures price (the hourly snapshot or the settle, CME DS-45)
    in /data/prices.json plus the basis typed here. A contract that file has
    no clean price for (missing, stale, held back or retired) shows no estimate.
 
@@ -311,7 +311,7 @@
       '<p class="ep-nochange-note" id="ep-nochange-note">Same prices as last time? One tap tells farmers they are current.</p>' +
       '<section class="ep-card"><h2>Bids</h2><p class="hint">Basis in dollars a bushel: -0.35 is 35 under. The cash price is worked out for you.</p>' +
         '<div id="ep-rows"></div><button type="button" class="ep-add" id="ep-add">+ Add a row</button>' +
-        '<p class="ep-foot-note">Cash here is an estimate: the latest delayed futures price on AGSIST plus your basis. Farmers see your basis added to the futures price when they look.</p></section>' +
+        '<p class="ep-foot-note">Cash here is an estimate: the latest hourly futures snapshot on AGSIST plus your basis. Farmers see your basis added to the futures price when they look.</p></section>' +
       '<section class="ep-card"><h2>Hours</h2>' +
         '<label class="ep-switch"><input type="checkbox" id="ep-closed"' + (form.closed ? ' checked' : '') + '> Closed today</label>' +
         '<p class="hint">Shows farmers you are closed until midnight tonight, Central time. It turns off on its own.</p>' +

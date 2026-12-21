@@ -437,8 +437,8 @@ details.fold[hidden]{display:none}
     function fwdKind(pts){
       var st=pts.filter(function(p){return p.kind==='settle';}),sd=st.length&&st[0].sd,same=st.every(function(p){return p.sd===sd;});
       if(pts.length&&st.length===pts.length&&same&&sd){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(sd);return m?'the '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+' settle':'the settle';}
-      if(!st.length)return 'the latest delayed trade';
-      return 'the settle where it is posted, the latest delayed trade otherwise';
+      if(!st.length)return 'the hourly snapshot';   /* CME DS-45 (Dec 21, 2026): a trade price is the hourly HH:05 CT snapshot */
+      return 'the settle where it is posted, the hourly snapshot otherwise';
     }
     function fwdCount(n){return ['no contracts','one contract','two contracts','three contracts','four contracts','five contracts'][n]||n+' contracts';}
     var card=document.getElementById('fwd-card');
@@ -637,7 +637,7 @@ details.fold[hidden]{display:none}
       @media(max-width:560px){.cog-grid{grid-template-columns:1fr 1fr}.cog-rows{grid-template-columns:1fr}}
       </style>
       <h2 class="cog-h" id="cog-h"> Cattle feeding cost-of-gain calculator</h2>
-      <p class="cog-sub">What sale price do you need to break even? Enter your feeder cost, finished weight, and cost of gain. Feeder and fed-cattle prices are pre-filled from today's delayed board quotes. The feeder price is the front feeder futures, which settles to the CME Feeder Cattle Index for 700–899 lb steers (default weight 800 lb); lighter calves usually bring more per cwt, so adjust for yours. The sale price comes from the live cattle contract nearest the month your cattle would finish, assuming 3.5 lb/day average gain. Cost of gain typically runs $0.90–$1.30/lb (feed, yardage, interest, death loss).</p>
+      <p class="cog-sub">What sale price do you need to break even? Enter your feeder cost, finished weight, and cost of gain. Feeder and fed-cattle prices are pre-filled from the hourly futures snapshot. The feeder price is the front feeder futures, which settles to the CME Feeder Cattle Index for 700–899 lb steers (default weight 800 lb); lighter calves usually bring more per cwt, so adjust for yours. The sale price comes from the live cattle contract nearest the month your cattle would finish, assuming 3.5 lb/day average gain. Cost of gain typically runs $0.90–$1.30/lb (feed, yardage, interest, death loss).</p>
       <div class="cog-grid">
         <div class="cog-f"><label for="cog-wtin">Feeder weight <span class="h">(lb)</span></label><input type="number" id="cog-wtin" inputmode="decimal" value="800" min="1" step="10"></div>
         <div class="cog-f"><label for="cog-pin">Feeder price <span class="h">($/cwt)</span></label><input type="number" id="cog-pin" inputmode="decimal" value="" placeholder="-" min="0" step="1"></div>
@@ -704,8 +704,8 @@ details.fold[hidden]{display:none}
   <p class="rp-promo" data-rain-print-promo hidden></p><script src="/components/rain-print-promo.js?v=15" defer></script>
 
   <details class="hp-terms" style="max-width:1100px;margin:1.2rem auto;padding:0 12px;font-size:.78rem;line-height:1.6;color:var(--text-muted)"><summary style="cursor:pointer;color:var(--text-dim);min-height:44px;display:flex;align-items:center">Sources and terms</summary>
-<p style="margin:.4rem 0 0"><b>Futures:</b> CME Group live cattle (LE) and feeder cattle (GF) futures via Yahoo Finance, shown as an hourly snapshot in session: the exchange settle after the close, the latest delayed trade in session, each card named by its contract month. Quoted in $/cwt. 5-year percentiles from Yahoo weekly closes of the continuous front-month series (not roll-adjusted).</p>
-<p style="margin:.4rem 0 0"><b>Forward curve:</b> CME live cattle futures via Yahoo Finance, <span id="fwd-kind">the settle after the close, the latest delayed trade in session</span>, in $/cwt, <span id="fwd-n">the nearest contracts</span>, nearest first. A futures curve, not a cash forecast.</p>
+<p style="margin:.4rem 0 0"><b>Futures:</b> CME Group live cattle (LE) and feeder cattle (GF) futures via Yahoo Finance, each price named for what it is: the hourly snapshot taken at five past the hour in session, or the exchange settle from 7 am CT the next morning, each card named by its contract month. Quoted in $/cwt. 5-year percentiles from Yahoo weekly closes of the continuous front-month series (not roll-adjusted).</p>
+<p style="margin:.4rem 0 0"><b>Forward curve:</b> CME live cattle futures via Yahoo Finance, <span id="fwd-kind">the hourly snapshot in session, the settle from 7 am CT the next morning</span>, in $/cwt, <span id="fwd-n">the nearest contracts</span>, nearest first. A futures curve, not a cash forecast.</p>
 <p style="margin:.4rem 0 0"><b>Cash side:</b> USDA AMS cash prices (5-area weekly fed steers, boxed beef cutout), each dated by its own report. The cutout is per cwt of carcass, not live weight. Not futures.</p>
 <p style="margin:.4rem 0 0"><b>Feeder steer index:</b> AGSIST&rsquo;s own figure from USDA AMS sale barn reports, not the CME Feeder Cattle Index. <b>RMA value:</b> USDA RMA Livestock Risk Protection actual ending values, shown in its own section.</p>
 <p style="margin:.4rem 0 0"><b>Fund positioning:</b> CFTC Disaggregated Commitments of Traders, futures only, released Wednesdays and Fridays 3:30 pm ET. <b>Herd and supply:</b> USDA NASS cattle reports, USDA WASDE and USDA FAS, as each answer above names them.</p>
@@ -782,7 +782,7 @@ details.fold[hidden]{display:none}
     var lea=le&&le.close_kind==='settle'&&window.AgPxStamp&&AgPxStamp.settleAge?AgPxStamp.settleAge(le.settle_date||le.close_date):null;
     var ctg=document.querySelector('.ct-grid');if(ctg)ctg.classList.toggle('px-old',!!(lea&&lea.old));
     var st=$('status');var dot='<span class="ps-dot" aria-hidden="true"></span>';
-    if(d.fetched){var t=new Date(d.fetched);if(st)st.innerHTML=window.AgPxStamp&&le?dot+AgPxStamp.html(le,d.fetched):window.AgAsOf?dot+'CME futures, delayed \u00b7 '+AgAsOf.html(d.fetched,'prices'):dot+'CME futures, an hourly snapshot · read '+t.toLocaleString('en-US',{hour:'numeric',minute:'2-digit',month:'short',day:'numeric',timeZone:'America/Chicago'})+' CT';}
+    if(d.fetched){var t=new Date(d.fetched);if(st)st.innerHTML=window.AgPxStamp&&le?dot+AgPxStamp.html(le,d.fetched):window.AgAsOf?dot+'CME futures, hourly snapshot \u00b7 '+AgAsOf.html(d.fetched,'prices'):dot+'CME futures, an hourly snapshot · read '+t.toLocaleString('en-US',{hour:'numeric',minute:'2-digit',month:'short',day:'numeric',timeZone:'America/Chicago'})+' CT';}
     else if(st)st.innerHTML=dot+'CME futures, an hourly snapshot';
     // hero prices: feeder cattle and live cattle, same size, each with its own stamp
     function heroQ(q,px,ch,stp,ct){
@@ -855,7 +855,7 @@ details.fold[hidden]{display:none}
     var cur=gfc/lec,k=1,nn=f.hist.length+1,i;
     for(i=0;i<f.hist.length;i++)if(c.hist[i]>0&&f.hist[i]/c.hist[i]<=cur)k++;
     var pct=Math.round(100*k/nn);
-    return {pct:pct,n:nn,text:'5-year: the ratio is at the '+pct+ordn(pct)+' percentile of '+nn+' weekly readings (continuous front-month feeder over live, Yahoo Finance, delayed).'};
+    return {pct:pct,n:nn,text:'5-year: the ratio is at the '+pct+ordn(pct)+' percentile of '+nn+' weekly readings (continuous front-month feeder over live, Yahoo Finance weekly closes).'};
   }
   Promise.all([statsP,pricesP]).then(function(a){
     var d=a[0],pr=a[1];
@@ -864,9 +864,9 @@ details.fold[hidden]{display:none}
     [['le','cattle'],['gf','feeders']].forEach(function(p){
       var s=d&&d[p[1]];if(!s||s.pct==null)return;
       var lq=pr&&pr.q&&pr.q[p[1]],live=(lq&&lq.close!=null)?Number(lq.close):null,h=s.hist,pct,nn,note;
-      if(h&&h.length>=29&&live!=null){var c=1;for(var i=0;i<h.length;i++)if(h[i]<=live)c++;nn=h.length+1;pct=Math.round(100*c/nn);var pp=window.AgPxStamp&&AgPxStamp.stampParts?AgPxStamp.stampParts(lq,pr.fetched):null,pw=pp&&pp.kind==='settle'?'the '+pp.at+' settle':pp&&pp.kind==='read'?'the delayed quote read '+pp.at:pp&&pp.kind==='bell'?'the last trade at the '+pp.at+' bell':'today\u2019s quote'+(pr.fetched?' ('+ctT(pr.fetched)+')':'');note='Ranks '+pw+' ('+cwt(live)+') against the prior '+h.length+' weekly closes.';}
+      if(h&&h.length>=29&&live!=null){var c=1;for(var i=0;i<h.length;i++)if(h[i]<=live)c++;nn=h.length+1;pct=Math.round(100*c/nn);var pp=window.AgPxStamp&&AgPxStamp.stampParts?AgPxStamp.stampParts(lq,pr.fetched):null,pw=pp&&pp.kind==='settle'?'the '+pp.at+' settle':pp&&pp.kind==='snapshot'?'the hourly snapshot at '+pp.at:pp&&pp.kind==='read'?'the quote read '+pp.at:pp&&pp.kind==='bell'?'the last trade at the '+pp.at+' bell':'today\u2019s quote'+(pr.fetched?' ('+ctT(pr.fetched)+')':'');note='Ranks '+pw+' ('+cwt(live)+') against the prior '+h.length+' weekly closes.';}
       else{pct=s.pct;nn=s.n;note='Position of '+cwt(s.cur)+' as of the '+(d.updated?ctT(d.updated):'last')+' update, not today\u2019s quote.';}
-      var el=$(p[0]+'-read');if(el)el.textContent='5-year: at the '+pct+ordn(pct)+' percentile: '+band(pct)+'. n = '+nn+' weekly closes, continuous front-month (Yahoo Finance, delayed, not CME settlements). '+note;
+      var el=$(p[0]+'-read');if(el)el.textContent='5-year: at the '+pct+ordn(pct)+' percentile: '+band(pct)+'. n = '+nn+' weekly closes, continuous front-month (Yahoo Finance, not CME settlements). '+note;
     });
   });
 
