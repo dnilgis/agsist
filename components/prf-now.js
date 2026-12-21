@@ -62,12 +62,16 @@
     var age = ymd(today) - ymd(doc.through);
     if (!(age >= 0) && age !== 0) age = 0;
     var out = { state: 'ok', grid: grid, through: doc.through, age: age, acc: doc.acc || null, ivs: [] };
+    var t = ymd(today);
     if (age > MAX_AGE) { out.state = 'stale'; return out; }
     for (var k = 0; k < doc.iv.length; k++) {
       var m = doc.iv[k], cell = row[k];
-      var left = ymd(m.to) - ymd(doc.through);
+      /* ended and counted go by the data's newest day; the days left go by today (Dec 21, 2026: the card said
+         "20 days left" on Dec 21 for an interval ending Dec 31, counting from NCEI's Dec 11) */
+      var notIn = ymd(m.to) - ymd(doc.through), left = t == null ? notIn : ymd(m.to) - t;
+      var counted = Math.min(m.days, Math.max(0, ymd(doc.through) - ymd(m.from) + 1));
       var iv = { name: m.name, long: LONG[m.i], y: m.y, from: m.from, to: m.to, days: m.days, have: m.have,
-        left: left > 0 ? left : 0, ended: left <= 0, withheld: m.withheld || null, how: m.how || [] };
+        left: left > 0 ? left : 0, counted: counted, ended: notIn <= 0, withheld: m.withheld || null, how: m.how || [] };
       iv.allFinal = iv.ended && iv.how.length === 2 && iv.how[0][1] === 'final' && iv.how[1][1] === 'final';
       if (!iv.withheld) {
         var p = cell && cell[0] != null ? cell[0] / 10 : null, a = cell && cell[1] != null ? cell[1] / 10 : null;
@@ -116,28 +120,33 @@
      rule, (coverage - index) / coverage, whole percent. Only for an interval whose months are both
      NCEI final (Oct 20): "a 90% policy pays 28% of protection" at 65.0, computed, never typed. */
   function payShare(index, cov) { return index == null || !(index < cov) ? 0 : Math.round((cov - index) / cov * 100); }
+  /* Every interval up to 2026 is paid on RMA's 2026 index (NOAA CPC), not on this record (Dec 21, 2026: the card said
+     "won't pay" and "no coverage level pays" of 2026 intervals no 2027 policy covers). */
+  function oldYear(iv) { return iv.y <= 2026; }
+  function ownIndex(iv) { return ' That is on RMA&rsquo;s 2027 record; a ' + iv.y + ' policy is paid on its own year&rsquo;s index (see below).'; }
   function payLine(iv) {
     var parts = [];
     for (var k = COV.length - 1; k >= 0; k--) { var c = COV[k], s = payShare(iv.index, c); if (s > 0) parts.push(c + '% pays ' + s + '%'); }
-    if (!parts.length) return '<p class="pn-pay">At ' + iv.index.toFixed(1) + ', no coverage level pays for ' + esc(iv.name) + '.</p>';
+    if (!parts.length) return '<p class="pn-pay">At ' + iv.index.toFixed(1) + ', no coverage level pays for ' + esc(iv.name) + '.' + (oldYear(iv) ? ownIndex(iv) : '') + '</p>';
     return '<p class="pn-pay">At ' + iv.index.toFixed(1) + ', a ' + parts[0].replace(' pays ', ' policy pays ') + ' of its protection for ' + esc(iv.name) +
       (parts.length > 1 ? '; ' + parts.slice(1).join(', ') : '') + (parts.length < COV.length ? '; the lower levels pay nothing' : '') + '.' +
-      (iv.y <= 2026 ? ' That is on RMA&rsquo;s 2027 record; a ' + iv.y + ' policy is paid on its own year&rsquo;s index (see below).' : '') + '</p>';
+      (oldYear(iv) ? ownIndex(iv) : '') + '</p>';
   }
 
   function needTable(iv) {
     var h = '<table class="pn-need"><caption>More rain by ' + fmtDate(iv.to) + ' that would lift the index to each coverage level</caption>' +
       '<thead><tr><th scope="col">Coverage</th><th scope="col">Rain still to fall</th></tr></thead><tbody>';
     iv.need.forEach(function (n) {
-      h += '<tr><th scope="row">' + n.cov + '%</th><td>' + (n.mm > 0 ? fmtIn(n.inches) + ' more' : 'Already above: won’t pay') + '</td></tr>';
+      h += '<tr><th scope="row">' + n.cov + '%</th><td>' + (n.mm > 0 ? fmtIn(n.inches) + ' more' : oldYear(iv) ? 'Already above' : 'Already above: won’t pay') + '</td></tr>';
     });
-    return h + '</tbody></table><p class="pn-fine">A policy at a coverage level pays only when the final index ends under it. Past that much more rain, that level would not pay for ' + esc(iv.name) + '.</p>';
+    return h + '</tbody></table><p class="pn-fine">A policy at a coverage level pays only when the final index ends under it. Past that much more rain, that level would not pay for ' + esc(iv.name) + (oldYear(iv) ? ' on RMA&rsquo;s 2027 record; a ' + iv.y + ' policy is paid on its own year&rsquo;s index (see below)' : '') + '.</p>';
   }
 
   function ivHtml(iv, through) {
     var h = '<div class="pn-iv"><h3 class="pn-iv-h">' + esc(iv.long) + ' ' + iv.y + '</h3>';
-    if (iv.ended) h += '<p class="pn-when">Ended ' + fmtDate(iv.to) + '. ' + (iv.allFinal ? 'Both months are NCEI&rsquo;s final data, the same data RMA&rsquo;s index uses.' : 'Not all final yet, so this is still an estimate.') + '</p>';
-    else h += '<p class="pn-when">Day ' + (iv.days - iv.left) + ' of ' + iv.days + ', ' + iv.left + (iv.left === 1 ? ' day' : ' days') + ' left (to ' + fmtDate(iv.to) + ').</p>';
+    if (iv.ended) h += '<p class="pn-when">Ended ' + fmtDate(iv.to) + '. ' + (iv.allFinal ? 'Both months are NCEI&rsquo;s final data, ' + (oldYear(iv) ? 'the data of RMA&rsquo;s 2027 record.' : 'the same data RMA&rsquo;s index uses.') : 'Not all final yet, so this is still an estimate.') + '</p>';
+    else h += '<p class="pn-when">Rain counted through ' + fmtDate(through) + ' (' + iv.counted + ' of ' + iv.days + ' days), ' +
+      (iv.left > 0 ? iv.left + (iv.left === 1 ? ' day' : ' days') + ' left (to ' + fmtDate(iv.to) + ').' : 'the interval ended ' + fmtDate(iv.to) + ' and the rest is still to be counted.') + '</p>';
     if (iv.withheld) return h + '<p class="pn-held">' + esc(iv.withheld) + '</p></div>';
     /* an open interval leads with the rain still needed (Oct 20) */
     if (!iv.ended) h += needTable(iv);
@@ -155,6 +164,9 @@
     return h + '</div>';
   }
 
+  /* how far NCEI's newest day is behind today: the real gap, never a typed one (it read "3 days behind" at 10) */
+  function lagWords(age) { return !age ? 'today' : age + (age === 1 ? ' day' : ' days') + ' before today'; }
+
   function render(m) {
     if (m.state === 'nodata') return '<p class="pn-held">The interval so far shows here after the first read of NOAA&rsquo;s rain data.</p>';
     if (m.state === 'nogrid') return '<p class="pn-held">No interval-so-far numbers for grid ' + esc(m.grid) + ' in this file.</p>';
@@ -162,12 +174,12 @@
     if (m.state === 'stale') return '<p class="pn-held">NOAA&rsquo;s newest day here is ' + fmtDateY(m.through) + ', more than ' + MAX_AGE + ' days ago, so the numbers are held back until it updates.</p>';
     m.ivs.forEach(function (iv) { h += ivHtml(iv, m.through); });
     h += '<p class="pn-fine pn-src"><b>An estimate, not RMA&rsquo;s index.</b> Rain from NOAA NCEI&rsquo;s nClimGrid on RMA&rsquo;s grid, the data RMA builds the index from, with daily grids through ' + fmtDateY(m.through) +
-      ' (NCEI runs 3 days behind). Until both months are final, the index RMA publishes can differ. It is not a forecast. ' +
+      ' (' + lagWords(m.age) + '). Until both months are final, the index RMA publishes can differ. It is not a forecast. ' +
       accLine(m.acc) + cpcLine(m.acc, m.ivs) + ' NCEI data</p>';
     return h;
   }
 
-  var api = { model: model, render: render, payShare: payShare, payLine: payLine, indexSoFar: indexSoFar, rainToReach: rainToReach, accLine: accLine, cpcLine: cpcLine, howLine: howLine, MAX_AGE: MAX_AGE, MIN_AVG_MM: MIN_AVG_MM };
+  var api = { model: model, render: render, payShare: payShare, payLine: payLine, indexSoFar: indexSoFar, rainToReach: rainToReach, accLine: accLine, cpcLine: cpcLine, howLine: howLine, lagWords: lagWords, MAX_AGE: MAX_AGE, MIN_AVG_MM: MIN_AVG_MM };
   root.AgPrfNow = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof document === 'undefined') return;

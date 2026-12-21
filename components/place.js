@@ -964,7 +964,26 @@
   var MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var CROP_WORD = { corn: 'Corn', soybeans: 'Soybeans', wheat: 'Wheat' }, CROP_ADJ = { corn: 'Corn', soybeans: 'Soybean', wheat: 'Wheat' };
   function na(label, why, src) { return { label: label, value: null, why: why, src: src || null }; }
-  function isoDay(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? m[0] : null; }
+  /* the day a date or timestamp names. A timestamp with a time and a zone is dated in Central time, the way
+     AgPxStamp's ctIso does (Dec 21: bids fetched 2026-12-21T04:08:10Z, Dec 20 at 10:08 pm CT, printed Dec 21); a date
+     alone, or a time with no zone, is read as written */
+  function isoDay(s) {
+    s = String(s || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if (!m) return null;
+    if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+      var d = new Date(s.replace(' ', 'T'));
+      if (isFinite(d.getTime())) {
+        try {
+          var p = {};
+          new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' })
+            .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+          if (p.year && p.month && p.day) return p.year + '-' + p.month + '-' + p.day;
+        } catch (e) { /* no time zone data: the day as written */ }
+      }
+    }
+    return m[0];
+  }
   function monDay(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? MON3[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; }
   function cents(c) { var a = Math.round(Math.abs(c) * 2) / 2; return (a % 1 ? a.toFixed(1) : String(a)) + '¢'; }
   /* "October delivery" from the bid's own delivery start (or "10/01/2026" or "Oct 01, 2026");
@@ -1236,11 +1255,13 @@
     var s = st && b.states && b.states[st];
     if (s && s.same_as) { st = s.same_as; s = b.states[st]; }  // Delaware reads the Maryland and Delaware survey
     var v = s && op.by[st];
+    /* a survey that printed no answer count says so, as the hub does (ans(), Dec 21: Maryland read "null answers");
+       after "; " the middle stays lowercase */
     var yrs = op.y[0] === op.y[1] ? op.y[0] + ' rates' : op.y[0] + ' to ' + op.y[1] + ' rates';
     var mid = 'the middle of ' + op.n + ' state surveys (' + yrs + ') is $' + fixed(op.md, 2);
-    if (v) return { label: label, value: '$' + fixed(v[0], 2) + ' an acre', ctx: s.name + '\u2019s ' + (s.ry !== s.year ? s.ry + ' rates' : s.year) + ' survey, ' + v[3] + ' answers; ' + mid + '.',
+    if (v) return { label: label, value: '$' + fixed(v[0], 2) + ' an acre', ctx: s.name + '\u2019s ' + (s.ry !== s.year ? s.ry + ' rates' : s.year) + ' survey, ' + (v[3] == null ? 'answers not printed' : v[3] + ' answers') + '; ' + mid + '.',
       src: ['Custom rates by job', href], paper: s.name + ' custom rate survey' };
-    return { label: label, value: '$' + fixed(op.md, 2) + ' an acre', ctx: (st ? 'No ' + ((b.names && b.names[st]) || st) + ' survey of its own; ' : '') + mid.charAt(0).toUpperCase() + mid.slice(1) + '.',
+    return { label: label, value: '$' + fixed(op.md, 2) + ' an acre', ctx: (st ? 'No ' + ((b.names && b.names[st]) || st) + ' survey of its own; ' + mid : mid.charAt(0).toUpperCase() + mid.slice(1)) + '.',
       src: ['Custom rates by job', href], paper: 'State custom rate surveys' };
   }
   /* The Daily: this morning's teaser, with no price of its own (the futures rows carry the price,
@@ -1279,7 +1300,7 @@
     rainFigure: rainFigure, rainChart: rainChart, rainChartBox: rainChartBox, wkOf: wkOf, rankSoFar: rankSoFar, rankWordsRain: rankWordsRain, windowTotals: windowTotals, RANK_MIN: RANK_MIN,
     ownPast: ownPast, unusualHere: unusualHere, ownWords: ownWords, OWN_MIN: OWN_MIN, OWN_MAX: OWN_MAX,
     basisNeighbors: basisNeighbors, basisHistMap: basisHistMap, basisHistory: basisHistory, basisMonth: basisMonth, basisStitch: basisStitch, basisSeries: basisSeries, median: median, EL: { NEAR: EL_NEAR, NB: EL_NB, NB_MIN: EL_NB_MIN, EACH: EL_EACH, HIST_DAYS: HIST_DAYS },
-    milesFrom: milesFrom,
+    milesFrom: milesFrom, isoDay: isoDay,
     SECTIONS: SECTIONS, PRINT_PARTS: PRINT_PARTS, STATES: STATES, FIPS_ST: FIPS_ST, MIN_RANK_N: MIN_RANK_N,
     deeper: deeper, fieldSoil: fieldSoil, FIELD_MILES: FIELD_MILES, parsePrint: parsePrint, printParam: printParam, printCode: printCode, printFromCode: printFromCode, qrLink: qrLink, parseQuery: parseQuery, parsePoint: parsePoint, classify: classify,
     splitState: splitState, normName: normName, stateFromName: stateFromName, findCounty: findCounty,
