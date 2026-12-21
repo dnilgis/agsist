@@ -197,7 +197,18 @@ function setNForm(pct,price){
    next December's futures (this December's before August). The reader can
    add the median corn basis of AGSIST elevators in a state this week
    (data/basis-states.json), or type a price. */
-var CORN={fut:null,label:'',date:'',nearby:null};
+var CORN={fut:null,label:'',date:'',nearby:null,q:null,fetched:''};
+/* What a futures number on this page is, in the site's words (CME DS-45, Dec 21, 2026: one
+   snapshot an hour, settles from 7 am CT the next day): "hourly snapshot at 9:05 am CT" or
+   "Dec 18 settle" (components/price-local.js stampParts). Anything else (an old file, a quote
+   with neither) says nothing rather than "delayed" or "close". */
+function futWhat(q,fetched){
+  var p=q&&window.AgPxStamp&&AgPxStamp.stampParts?AgPxStamp.stampParts(q,fetched):null;
+  if(!p||!p.at)return '';
+  if(p.kind==='settle')return p.at+' settle';
+  if(p.kind==='snapshot')return 'hourly snapshot at '+p.at;
+  return '';
+}
 var BASIS={};          /* state code -> {name, median, n, label} */
 var cornTyped=false, nTyped=false;
 /* The December the box wants is next year's from August on (Central time), this
@@ -235,11 +246,13 @@ function loadGrainPrices(){
     if(hc){
       if(ecp)ecp.textContent=fmtGrain(hc.q.close);unit('eco-corn-price',hc);
       CORN.nearby=parseFloat(hc.q.close)/100;
-      var elb=document.getElementById('eco-live-badge');if(elb)elb.style.display='inline-flex';
+      var elb=document.getElementById('eco-live-badge'),elw=document.getElementById('eco-live-what'),hw0=futWhat(hc.q,data.fetched);
+      if(elw)elw.textContent=hw0?hw0.charAt(0).toUpperCase()+hw0.slice(1):'CBOT futures';if(elb)elb.style.display='inline-flex';
     }
     var nc=newCropKey(new Date(),q), row=q[nc.key];
-    if(row&&row.close){CORN.fut=parseFloat(row.close)/100;CORN.label=nc.label;CORN.date=row.close_date||'';}
-    else if(hc){CORN.fut=CORN.nearby;CORN.label='nearby';CORN.date=hc.q.close_date||'';}
+    CORN.fetched=data.fetched||'';
+    if(row&&row.close){CORN.fut=parseFloat(row.close)/100;CORN.label=nc.label;CORN.date=row.close_date||'';CORN.q=row;}
+    else if(hc){CORN.fut=CORN.nearby;CORN.label='nearby';CORN.date=hc.q.close_date||'';CORN.q=hc.q;}
     fillCorn();
     var ebp=document.getElementById('eco-bean-price');if(hb&&ebp){ebp.textContent=fmtGrain(hb.q.close);unit('eco-bean-price',hb);} /* key is 'beans' in prices.json: 'soybeans' never existed, tile sat at "-" (fixed 2026-07-20) */
     var hw=hd('wheat'),ewp=document.getElementById('eco-wheat-price');if(hw&&ewp){ewp.textContent=fmtGrain(hw.q.close);unit('eco-wheat-price',hw);} /* the nearby month, named, not ZW=F */
@@ -327,7 +340,7 @@ function fillCorn(){
        Jan '27 close beside the Nov '26 settle past first notice. */
     var PS=window.AgPxStamp,near=function(c){var h=PS&&PS.headline?PS.headline(pj,c):null;if(h&&h.q&&h.q.close&&h.label)return h;var n=q[c+'-nearby'],lab=n&&n.ticker&&PS&&PS.label?PS.label(n.ticker):'';return n&&n.close&&lab?{q:n,label:lab}:null;};
     var hc=near('corn'),hb=near('beans'),hw=near('wheat');
-    function tile(id,h){var e=g(id);if(!e||!h)return false;e.textContent=dollarsBu(h.q.close);var n=e.parentNode&&e.parentNode.querySelector('.n');if(n)n.textContent='CBOT '+h.label+', delayed';return true;}
+    function tile(id,h){var e=g(id);if(!e||!h)return false;e.textContent=dollarsBu(h.q.close);var n=e.parentNode&&e.parentNode.querySelector('.n');if(n){var w=futWhat(h.q,pj&&pj.fetched);n.textContent='CBOT '+h.label+(w?', '+w:'');}return true;}
     var any=[tile('fft-corn',hc),tile('fft-beans',hb),tile('fft-wheat',hw)].some(Boolean);
     if(any) g('ff-strip').hidden=false;
     // week card: what most of the Corn Belt is doing, hedged
@@ -452,13 +465,12 @@ function calcNC(){
   var st=g('ans-state'), b=st&&BASIS[st.value];
   if(cornTyped)src.push('corn price: yours');
   else if(CORN.fut!=null){
-    var cl=(CORN.label==='nearby'?'nearby':CORN.label)+' corn futures $'+CORN.fut.toFixed(2)+(CORN.date?', CBOT close '+fmtDay(CORN.date):'')+', delayed';
+    var cl=(CORN.label==='nearby'?'nearby':CORN.label)+' corn futures $'+CORN.fut.toFixed(2)+(function(){var w=futWhat(CORN.q,CORN.fetched);return w?', CBOT '+w:', CBOT';})();
     if(b)cl+=(b.median<0?' less ':' plus ')+'$'+Math.abs(b.median).toFixed(2)+', the '+b.name+' corn basis this week ('+medOf(b.n,b.companies)+', against '+b.label+')';
     src.push(cl);
   }
   t('ans-src',src.join(' · '));
 }
-function fmtDay(iso){var d=new Date(iso+'T12:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 ['nc-fertprice','nc-custom-pct'].forEach(function(id){
   var el=document.getElementById(id);if(el)el.addEventListener('input',function(){if(id==='nc-fertprice')nTyped=true;calcNC();});
 });
