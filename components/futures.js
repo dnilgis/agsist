@@ -958,7 +958,7 @@ function computeMarketSession(now){
   function reopens(){
     var n=nextOpen();
     if(!n)return 'reopens later';
-    var d=new Date(base+n.k*DAYMS),t=n.min===OVN_OPEN?'7pm CT':'8:30am CT';
+    var d=new Date(base+n.k*DAYMS),t=n.min===OVN_OPEN?'7pm CT':'8:30am CT';
     if(n.k===0)return 'reopens '+t;
     return 'reopens '+DN[d.getUTCDay()]+' '+MN[d.getUTCMonth()]+' '+d.getUTCDate()+', '+t;
   }
@@ -980,12 +980,12 @@ function computeMarketSession(now){
       return {state:'closed',label:'Weekend',sub:'reopens '+untilToday(OVN_OPEN)};
     }
     // Sunday >= 7pm: overnight session running into Monday 7:45am
-    return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
+    return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
   }
   // A weekday holiday: closed and named; its evening opens at 7pm when the next day trades (a Monday holiday)
   if(!trading(0)){
     var hol=P&&P.holidayName?P.holidayName(iso):null;
-    if(tod>=OVN_OPEN&&evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
+    if(tod>=OVN_OPEN&&evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
     return closedOff(hol?'Closed for '+hol:'Market Closed');
   }
   // Mon-Fri logic
@@ -1012,7 +1012,7 @@ function computeMarketSession(now){
     return closedOff('Market Closed');
   }
   // 7 PM onwards: overnight session, unless tomorrow does not trade
-  if(evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
+  if(evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
   if(dow===5&&plainWeekend){ // Friday evening: there's no Friday overnight; market closed until Sunday
     var minsToSun2=2*24*60-tod+OVN_OPEN;
     return {state:'closed',label:'Weekend',sub:'reopens Sun '+fmtUntil(minsToSun2)};
