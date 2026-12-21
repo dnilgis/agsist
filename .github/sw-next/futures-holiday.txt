@@ -1,1 +1,0 @@
-Futures pages: the session badge and the overnight box follow exchange holidays and early closes, closed and named on Christmas and New Year's Day (futures.js?v=44, price-local.js?v=17, cb-sample.js?v=16)
