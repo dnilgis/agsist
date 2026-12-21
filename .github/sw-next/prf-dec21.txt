@@ -1,1 +1,0 @@
-PRF: interval card counts days left from today and names the real data lag, no payment words on 2026 intervals, picker holds an old El Nino status, payouts table scrolls on phones (prf-now.js?v=7, prf-optimize-ui.js?v=12)
