@@ -5,6 +5,10 @@
    "to": "/cash-bids/arkansas/",
    "since": "2026-12-14"
   },
+  "cash-bids/company/adm.html": {
+   "to": "/cash-bids/company/",
+   "since": "2026-12-21"
+  },
   "cash-bids/company/ag-partners.html": {
    "to": "/cash-bids/company/",
    "since": "2026-11-19"
@@ -261,8 +265,12 @@
    "to": "/cash-bids/company/pearl-city-elevator",
    "since": "2026-11-19"
   },
+  "cash-bids/company/poet-grain.html": {
+   "to": "/cash-bids/company/",
+   "since": "2026-12-21"
+  },
   "cash-bids/company/poet.html": {
-   "to": "/cash-bids/company/poet-grain",
+   "to": "/cash-bids/company/",
    "since": "2026-11-19"
   },
   "cash-bids/company/premier.html": {
@@ -361,6 +369,10 @@
    "to": "/cash-bids/illinois/",
    "since": "2026-12-11"
   },
+  "cash-bids/illinois/carman.html": {
+   "to": "/cash-bids/illinois/",
+   "since": "2026-12-21"
+  },
   "cash-bids/indiana/hamilton.html": {
    "to": "/cash-bids/indiana/",
    "since": "2026-12-11"
@@ -368,6 +380,14 @@
   "cash-bids/indiana/holland.html": {
    "to": "/cash-bids/indiana/",
    "since": "2026-12-11"
+  },
+  "cash-bids/indiana/north-manchester.html": {
+   "to": "/cash-bids/indiana/",
+   "since": "2026-12-21"
+  },
+  "cash-bids/iowa/arthur.html": {
+   "to": "/cash-bids/iowa/",
+   "since": "2026-12-21"
   },
   "cash-bids/iowa/granger.html": {
    "to": "/cash-bids/iowa/cresco",
@@ -401,6 +421,18 @@
    "to": "/cash-bids/iowa/",
    "since": "2026-11-18"
   },
+  "cash-bids/kentucky/melbourne.html": {
+   "to": "/cash-bids/kentucky/",
+   "since": "2026-12-21"
+  },
+  "cash-bids/michigan/caro.html": {
+   "to": "/cash-bids/michigan/",
+   "since": "2026-12-21"
+  },
+  "cash-bids/michigan/snover.html": {
+   "to": "/cash-bids/michigan/",
+   "since": "2026-12-21"
+  },
   "cash-bids/minnesota/cobden.html": {
    "to": "/cash-bids/minnesota/",
    "since": "2026-12-09"
@@ -408,6 +440,22 @@
   "cash-bids/minnesota/klossner.html": {
    "to": "/cash-bids/minnesota/",
    "since": "2026-12-09"
+  },
+  "cash-bids/new-york/buffalo.html": {
+   "to": "/cash-bids/new-york/",
+   "since": "2026-12-21"
+  },
+  "cash-bids/north-dakota/center.html": {
+   "to": "/cash-bids/north-dakota/",
+   "since": "2026-12-21"
+  },
+  "cash-bids/south-dakota/big-stone-city.html": {
+   "to": "/cash-bids/south-dakota/",
+   "since": "2026-12-21"
+  },
+  "cash-bids/tennessee/finley.html": {
+   "to": "/cash-bids/tennessee/",
+   "since": "2026-12-21"
   },
   "cash-bids/texas/morton.html": {
    "to": "/cash-bids/texas/dumas",
