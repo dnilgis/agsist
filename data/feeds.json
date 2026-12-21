@@ -1078,7 +1078,8 @@
   {
    "path": "data/elevator-counts.json",
    "pages": [
-    "index.html"
+    "index.html",
+    "tools.html"
    ],
    "written_by": [
     "cash-bid-pages"
