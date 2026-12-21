@@ -421,7 +421,7 @@
   function start() {
     lfp();
     loadScript('/components/bid-filter.js?v=3', function () { return !!(window.AG && window.AG.bidFilter && window.AG.bidFilter.windowKey); }).then(function () {
-      return loadScript('/components/place.js?v=23', function () { return !!window.AgPlace; });
+      return loadScript('/components/place.js?v=24', function () { return !!window.AgPlace; });
     }).then(function (ok) {
       if (!ok) { fail(ALL, 'this part did not load; try again in a minute'); return; }
       P = window.AgPlace;
