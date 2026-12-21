@@ -103,8 +103,6 @@ jobs:
           GA4_PROPERTY_ID:     ${{ secrets.GA4_PROPERTY_ID }}
           GA4_SERVICE_ACCOUNT: ${{ secrets.GA4_SERVICE_ACCOUNT }}
           BING_API_KEY:        ${{ secrets.BING_API_KEY }}
-          LIST_URL:            ${{ secrets.LIST_URL }}
-          LIST_TOKEN:          ${{ secrets.LIST_TOKEN }}
         run: python3 scripts/dev/quiet.py audience -- python3 scripts/build_audience.py
 
       - name: Write the audience figures into the sponsor pages
