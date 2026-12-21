@@ -68,7 +68,7 @@ jobs:
         timeout-minutes: 5
         run: |
           f="$RUNNER_TEMP/wi.xls"
-          curl -fsSL --max-time 120 --retry 2 -A "Mozilla/5.0 (compatible; AGSIST)" \
+          curl -fsSL --max-time 120 --retry 2 -A "AGSIST/1.0 (+https://agsist.com)" \
             -o "$f" "https://datcp.wi.gov/Documents/LicensedGrainDealersAndWarehouseKeepers.xls"
           head -c 8 "$f" | od -An -tx1 | grep -q "d0 cf 11 e0" \
             || { echo "::error::the download is not an .xls file (a block page?)"; exit 1; }
