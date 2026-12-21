@@ -378,7 +378,9 @@
     return { from: fa, to: fb, spot: a.close / 100, carry: (b.close - a.close) / 100,
              months: monthsApart(start, fb.key), carryMonths: carryMonths,
              start: start, startLabel: shortMon(start), fromToday: fromToday,
-             date: a.close_date || '' };
+             date: a.close_date || '',
+             /* what the near price is (CME DS-45, Dec 21, 2026): a settle, or the hourly HH:05 CT snapshot */
+             kind: a.close_kind || '', snap: a.close_kind === 'last' && a.snapshot_at ? a.snapshot_at : '' };
   }
 
   /* How the carry can be locked today, when it nets above zero. Plain
