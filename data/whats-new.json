@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-21-custom-rates-fixes",
+   "date": "2026-12-21",
+   "title": "Custom rates: your state first, fuller quote ranges",
+   "line": "Custom rates compare the do-it-yourself cost with your state's own average, and the quote range counts a job with no printed range at its average.",
+   "link": "/custom-rates"
+  },
+  {
+   "id": "2026-12-21-prf-interval-card",
+   "date": "2026-12-21",
+   "title": "PRF: interval card fixes",
+   "line": "The PRF interval card counts days left from today, says how old the rain data is, and no longer says won't pay on 2026 intervals.",
+   "link": "/prf"
+  },
+  {
    "id": "2026-12-19-gauge-ship-date",
    "date": "2026-12-19",
    "title": "Rain gauge: estimated ship date",
