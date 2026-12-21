@@ -7018,10 +7018,10 @@
   "2027_ADMLivestockLrp_Daily_20261216.zip": 1465946,
   "2027_ADMLivestockLrp_Daily_20261217.zip": 1461223,
   "2027_ADMLivestockLrp_Daily_20261218.zip": 40879,
-  "2027_ADMLivestockLrp_Daily_20261219.zip": 10133
+  "2027_ADMLivestockLrp_Daily_20261219.zip": 10133,
+  "2027_ADMLivestockLrp_Daily_20261221.zip": 1454460
  },
  "listed": {
-  "2026_ADMLivestockLrp_Daily_20251230.zip": "2025-12-30T14:18",
   "2026_ADMLivestockLrp_Daily_20251231.zip": "2025-12-31T14:18",
   "2026_ADMLivestockLrp_Daily_20260101.zip": "2026-01-01T08:36",
   "2026_ADMLivestockLrp_Daily_20260102.zip": "2026-01-02T14:18",
@@ -7420,7 +7420,8 @@
   "2027_ADMLivestockLrp_Daily_20261216.zip": "2026-12-16T18:16",
   "2027_ADMLivestockLrp_Daily_20261217.zip": "2026-12-17T14:39",
   "2027_ADMLivestockLrp_Daily_20261218.zip": "2026-12-18T14:52",
-  "2027_ADMLivestockLrp_Daily_20261219.zip": "2026-12-20T13:11"
+  "2027_ADMLivestockLrp_Daily_20261219.zip": "2026-12-20T13:11",
+  "2027_ADMLivestockLrp_Daily_20261221.zip": "2026-12-21T14:17"
  },
  "sob": {
   "lrp_2003.zip": {
@@ -7531,19 +7532,19 @@
   "last_run": {
    "failed": 0,
    "left": 0,
-   "read": 2,
-   "seconds": 6,
+   "read": 1,
+   "seconds": 3,
    "stopped_for_time": false,
    "unreadable": 0
   },
-  "offer_days_written": 3353,
+  "offer_days_written": 3354,
   "offers_restated": 1,
   "rate_blank": 0,
   "rate_blank_examples": [],
   "rate_cost_off": 37,
   "rate_deleted": 0,
   "rate_price_off": 425998,
-  "rate_rows": 2396680
+  "rate_rows": 2398684
  },
  "unreadable": {
   "2025_ADMLivestockLrp_Daily_20260325.zip": {
@@ -7555,5 +7556,5 @@
    "tries": 3
   }
  },
- "updated": "2026-12-21T19:10:51Z"
+ "updated": "2026-12-21T20:26:24Z"
 }
