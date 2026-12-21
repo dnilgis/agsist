@@ -499,7 +499,7 @@
             }
             if(day||night){
               /* CME DS-45 (Dec 21, 2026): the hourly HH:05 CT snapshot names its own time */
-              if(cq.close_kind==='last'&&cq.snapshot_at&&window.AgPxStamp&&AgPxStamp.shortStamp){var _ss=AgPxStamp.shortStamp(cq,null);if(_ss)return{t:_ss,live:true,title:AgPxStamp.stamp(cq,null)+'. '+read};}
+              if(cq.close_kind==='last'&&cq.snapshot_at&&(Date.now()-Date.parse(cq.snapshot_at))/6e4<=100&&window.AgPxStamp&&AgPxStamp.shortStamp){/* live only while it is the newest snapshot: published about :35, the next one an hour later (100 min) */var _ss=AgPxStamp.shortStamp(cq,null);if(_ss)return{t:_ss,live:true,title:AgPxStamp.stamp(cq,null)+'. '+read};}
               if(age<=90&&cq.close_kind==='last'&&!cq.settled)return{t:'Hourly snapshot',live:true,title:'Futures prices are one snapshot an hour, taken at five minutes past the hour (Central time). '+read};
               /* 2026-10-20: an evening file holding the day's last trades
                  (settled:true) is not a 7:18 PM price: the quotes are the
