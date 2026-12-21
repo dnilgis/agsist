@@ -709,7 +709,7 @@ c.addEventListener('input',function(){run(true);});l.addEventListener('input',fu
           <tbody id="dp-fut-body"></tbody>
         </table>
       </div>
-      <p class="dp-note-src" id="dp-fut-cap">Cash-settled CME Class III futures, each at its last finished session (<span id="dp-fut-kind">Yahoo Finance, delayed; a close can sit a tick off the CME settle</span>). Each contract settles to the Class III price USDA announces for its month. This is the market&rsquo;s price, not a forecast the site is making. <span id="dp-fut-asof"></span></p>
+      <p class="dp-note-src" id="dp-fut-cap">Cash-settled CME Class III futures, each at its last finished session (<span id="dp-fut-kind">Yahoo Finance; a close can sit a tick off the CME settle</span>). Each contract settles to the Class III price USDA announces for its month. This is the market&rsquo;s price, not a forecast the site is making. <span id="dp-fut-asof"></span></p>
     </div>
 
     <h3 class="dp-sub dp-sub-tight" id="dp-h-comp">Component prices</h3>
@@ -1649,7 +1649,7 @@ c.addEventListener('input',function(){run(true);});l.addEventListener('input',fu
       var dates={}; rows.forEach(function(r){dates[r.date]=1;});
       var dl=Object.keys(dates).sort(), asof='';
       var allSettle=rows.length&&rows.every(function(r){return r.kind==='settle';});
-      txt('dp-fut-kind',allSettle?'CME settles, read from Yahoo Finance':'Yahoo Finance, delayed; a close can sit a tick off the CME settle');
+      txt('dp-fut-kind',allSettle?'CME settles, read from Yahoo Finance':'Yahoo Finance; a close can sit a tick off the CME settle');
       if(dl.length===1) asof=(allSettle?'Settles from ':'Closes from ')+dayLabel(dl[0])+'.';
       else if(dl.length>1){ rows.forEach(function(r){r.label+=' ('+dayLabel(r.date)+')';}); asof='Contracts closed on different days; each row shows its own.'; }
       futRows=rows;

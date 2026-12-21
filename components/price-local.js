@@ -454,7 +454,9 @@
     var q = quoteFor(prices, r.contract), cash = null, on = '';
     if (q && q.close_date && (now - Date.parse(q.close_date + 'T18:00:00Z')) / DAY <= 5) {
       var v = Math.round(Math.round((q.close + r.median * 100) * 1e6) / 1e6) / 100;
-      if (v > 0) { cash = v; on = q.close_kind === 'settle' ? 'the ' + isoDay(q.settle_date || q.close_date, now) + ' settle' : 'the latest delayed trade'; }
+      /* CME DS-45 (Dec 21, 2026): a trade price is the hourly HH:05 CT snapshot, named with its time */
+      var sa = q.close_kind === 'last' && q.snapshot_at ? clock(q.snapshot_at, now) : '';
+      if (v > 0) { cash = v; on = q.close_kind === 'settle' ? 'the ' + isoDay(q.settle_date || q.close_date, now) + ' settle' : sa ? 'the hourly snapshot at ' + sa : 'the latest trade'; }
     }
     return { crop: ok[1], name: s.name, fut: fut, label: r.label || r.contract, contract: r.contract, median: r.median,
       basis: basisWords(r.median), n: r.n, companies: r.companies, cash: cash, on: on, asOf: asOf ? MON[asOf.m - 1] + ' ' + asOf.d : '' };
@@ -480,12 +482,12 @@
      figures, for a reader with a saved state, so the page holds the space
      the line will take (2026-10-19 phone audit: the homepage moved down
      70 to 170px when it arrived). The page shows it hidden (.pl-wait). The longest
-     common shape: "the latest delayed trade" and the company count (Nov 10 2026). */
+     common shape: "the hourly snapshot at 10:05 am CT" (DS-45, Dec 21 2026) and the company count (Nov 10 2026). */
   function placeholder(st, crops) {
     var l = [];
     (crops || []).forEach(function (crop) {
       var c = (CROPS[crop] || [])[0];
-      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + c[1] + ':</b> basis <b>00¢ under</b> ' + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$0.00</b> cash on the latest delayed trade. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
+      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + c[1] + ':</b> basis <b>00¢ under</b> ' + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$0.00</b> cash on the hourly snapshot at 10:05 am CT. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
     });
     return l.length ? l.join('<br>') + ' <a href="/cash-bids" tabindex="-1">Bids near you &rarr;</a>' : '';
   }
