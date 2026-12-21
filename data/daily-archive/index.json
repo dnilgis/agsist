@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-21",
+      "date_display": "Monday, December 21, 2026",
+      "headline": "January soybeans gain 24¼¢ to $12.95½",
+      "teaser": "Soybeans and meal lead the grains higher overnight; corn and wheat move too.",
+      "market_mood": "mixed",
+      "surprise_count": 3,
+      "sections": 2,
+      "url": "/daily/2026-12-21",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-20",
       "date_display": "Sunday, December 20, 2026",
       "headline": "Farm bill requires origin labels on some beef",
@@ -3207,5 +3218,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-20T12:12:27.686154+00:00"
+  "updated": "2026-12-21T12:05:46.931710+00:00"
 }

@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 20 Dec 2026 12:13:20 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:06:33 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>January soybeans gain 24¼¢ to $12.95½</title>
+      <link>https://agsist.com/daily/2026-12-21</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 12:05:46 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>January soybeans are at $12.95½ overnight, up 24¼¢ from Friday's $12.71¼ settle. Soybean meal is at $346.00 overnight, up 2.6% from Friday's $337.30 settle. Beans and meal are leading the grains again as South American weather comes back into view.
+• Beans and meal lead
+• Cattle and hogs firm
+Read more: https://agsist.com/daily/2026-12-21</description>
+    </item>
     <item>
       <title>Farm bill requires origin labels on some beef</title>
       <link>https://agsist.com/daily/2026-12-20</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-23</description>
 • Grains settle mixed Friday
 • Livestock mixed into the holiday
 Read more: https://agsist.com/daily/2026-11-22</description>
-    </item>
-    <item>
-      <title>Funds sold corn for a ninth straight week</title>
-      <link>https://agsist.com/daily/2026-11-21</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-21</guid>
-      <pubDate>Sat, 21 Nov 2026 12:11:44 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Funds have now sold corn nine weeks running, about 448,000 contracts in all. They are still only 33,862 contracts net short, so the selling has mostly cleared out earlier buying. December corn closed the week at $4.34½.
-• Corn and wheat slip, beans gain
-• Hogs fall on the week
-Read more: https://agsist.com/daily/2026-11-21</description>
     </item>
   </channel>
 </rss>
