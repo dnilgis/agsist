@@ -90,13 +90,16 @@
     return nums && nums.every(function (n) { return words.indexOf(n) >= 0; }) ? '' : t;
   }
   function ans(n) { return n == null ? 'answers not printed' : n + ' answers'; }
-  /* what owning and running the machine costs (machinery cost estimates), beside the going rate; never in the middle */
+  /* what owning and running the machine costs (machinery cost estimates), beside the going rate; never in the middle.
+     With a state picked whose survey prices the job in the same unit, the state's own average is the one beside it
+     (state first, Nov 3; Dec 21: Iowa read the cross-state middle here while its own number led the page) */
   function diy(k, op) {
-    var out = [];
+    var out = [], me = stateVal(op), st = sv(S.st);
     (S.b.diy || []).forEach(function (d) {
       var v = d.ops[k]; if (!v) return;
       var mon = d.published.split('-'), when = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+mon[1] - 1] + ' ' + mon[0];
-      var cmp = op.md != null ? ' ' + overUnder(op.md, v[0], op.u, 'The going rate is', 'it') + '.' : '';
+      var cmp = me && me[1] === v[1] && me[0][0] != null ? ' ' + overUnder(me[0][0], v[0], v[1], stName(st) + '\'s average is', 'it') + '.' :
+        op.md != null ? ' ' + overUnder(op.md, v[0], op.u, 'The going rate is', 'it') + '.' : '';
       out.push('Doing it yourself: ' + money(v[0], v[1]) + ' ' + shortUnit(v[1]) + ' (' + d.name + ', ' + when + ', ' + v[2].toLowerCase() + '). That is the cost to own and run the machine, not a rate anyone charged.' + cmp);
     });
     return out;
@@ -269,7 +272,10 @@
       var v = me[0], rw = rangeWords(v[1], v[2], u, S.b.states[st].spread), basis = basisOf(op, st, v[4]) ? ' (' + basisOf(op, st, v[4]) + ')' : '';
       $('cr-av').textContent = money(v[0], u);
       $('cr-au').textContent = shortUnit(u);
-      $('cr-as').textContent = whose() + ', “' + v[4] + '”' + basis + ': ' + (v[3] == null ? 'Answers not printed' : ans(v[3])) + '. ' + rw.charAt(0).toUpperCase() + rw.slice(1) + '.' +
+      /* no answer count: say who left it out, and the range in plain words (Dec 21: "Answers not printed. Answers ran ...") */
+      var said = v[3] == null ? 'The survey did not print how many answered. ' + (v[1] != null && (S.b.states[st].spread || 'minmax') === 'minmax' ? 'Its range: ' + money(v[1], u) + ' to ' + money(v[2], u) : rw.charAt(0).toUpperCase() + rw.slice(1)) :
+        ans(v[3]) + '. ' + rw.charAt(0).toUpperCase() + rw.slice(1);
+      $('cr-as').textContent = whose() + ', “' + v[4] + '”' + basis + ': ' + said + '.' +
         (me[2] === 'old' ? ' Too old for the middle, so shown on its own.' : me[2] === 'apart' ? ' Not in the middle: ' + v[5] + '.' : me[2] === 'other' ? ' A different unit, so it is not in the middle.' : '');
       $('cr-me').innerHTML = esc(middleLine(op, me)) + links;
     } else {
@@ -581,10 +587,10 @@
       var sp = S.b.states[st].spread;
       /* an old survey or a line kept out of the middle says so; hauling says how far the survey's rate carries */
       var why = me[2] === 'old' ? ' (too old for the middle)' : me[2] === 'apart' ? ' (not in the middle: ' + me[0][5] + ')' : '';
-      return { v: me[0][0], lo: me[0][1], hi: me[0][2], who: stName(st) + '\'s ' + svy(st) + ' average' + why, tag: SPTAG[sp] || '', basis: op.basis && op.basis[st] || '' };
+      return { v: me[0][0], lo: me[0][1], hi: me[0][2], who: stName(st) + '\'s ' + svy(st) + ' average' + why, at: stName(st) + '\'s average', tag: SPTAG[sp] || '', basis: op.basis && op.basis[st] || '' };
     }
-    if (op.md != null) return { v: op.md, lo: op.lo, hi: op.hi, who: 'the middle of ' + op.n + ' state surveys', tag: 'across the states' };
-    if (op.n === 1) { var s1 = Object.keys(op.by)[0]; var v1 = op.by[s1]; return { v: v1[0], lo: v1[1], hi: v1[2], who: stName(s1) + '\'s survey average', tag: SPTAG[S.b.states[s1].spread] || '' }; }
+    if (op.md != null) return { v: op.md, lo: op.lo, hi: op.hi, who: 'the middle of ' + op.n + ' state surveys', at: 'the middle', tag: 'across the states' };
+    if (op.n === 1) { var s1 = Object.keys(op.by)[0]; var v1 = op.by[s1]; return { v: v1[0], lo: v1[1], hi: v1[2], who: stName(s1) + '\'s survey average', at: stName(s1) + '\'s average', tag: SPTAG[S.b.states[s1].spread] || '' }; }
     if (op.n === 2) return { v: null, lo: op.lo, hi: op.hi, who: '2 surveys, too few for a middle', tag: 'across the states' };
     return null;
   }
@@ -597,15 +603,27 @@
       return { k: j.k, op: op, q: j.q, r: r, total: at(r.v), lo: at(r.lo), hi: at(r.hi) };
     }).filter(Boolean);
   }
-  /* totals: the sum at the averages, and the low-high sum only over lines whose survey printed a range */
+  /* totals: the sum at the averages, and the low-high sum. A line whose survey printed no range counts at its average
+     at both ends, and the words name it (Dec 21: the range left a Kansas hauling line out, so $9,000 to $29,000 sat
+     beside a $42,445 total); flat holds those lines */
   function quoteTotals(lines) {
-    var t = { sum: 0, priced: 0, lo: 0, hi: 0, ranged: 0, n: lines.length };
+    var t = { sum: 0, priced: 0, lo: 0, hi: 0, ranged: 0, flat: [], n: lines.length };
     lines.forEach(function (l) {
       if (l.total != null) { t.sum += l.total; t.priced++; }
       if (l.lo != null && l.hi != null) { t.lo += l.lo; t.hi += l.hi; t.ranged++; }
+      else if (l.total != null) t.flat.push(l);
     });
+    if (t.ranged) t.flat.forEach(function (l) { t.lo += l.total; t.hi += l.total; });
     return t;
   }
+  /* 'with haul grain by truck at Kansas's average (no range printed)' */
+  function flatWords(t) {
+    if (!t.ranged || !t.flat.length) return '';
+    var lab = function (x) { return /^[A-Z][a-z]/.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; };
+    return ', with ' + t.flat.map(function (l) { return lab(l.op.label) + ' at ' + l.r.at; }).join(' and ') + ' (no range printed)';
+  }
+  /* the jobs the low-high sum covers, when a line has neither an average nor a range */
+  function rangeShort(t) { var c = t.ranged + t.flat.length; return c < t.n ? c : 0; }
   function quoteSave() {
     lsSet(QJKEY, quoteStr());
     url();
@@ -641,7 +659,7 @@
         '<button type="button" class="cr-btn crq-x" data-qx="' + i + '" aria-label="Take ' + esc(l.op.label) + ' off the quote">Remove</button></li>';
     }).join('') + '</ul>' +
       '<p class="crq-t"><b>' + dollars(t.sum) + '</b> at the survey averages' + (t.priced < t.n ? ' (' + t.priced + ' of ' + t.n + ' jobs have an average to use)' : '') + '.' +
-      (t.ranged ? ' If each job ran from the low to the high end of its range: ' + dollars(t.lo) + ' to ' + dollars(t.hi) + (t.ranged < t.n ? ', for the ' + t.ranged + ' of ' + t.n + ' jobs whose survey printed a range' : '') + '.' : '') + '</p>' +
+      (t.ranged ? ' If each job ran from the low to the high end of its range: ' + dollars(t.lo) + ' to ' + dollars(t.hi) + flatWords(t) + (rangeShort(t) ? ', for ' + rangeShort(t) + ' of ' + t.n + ' jobs' : '') + '.' : '') + '</p>' +
       '<p class="fine">Survey average x your numbers. Not a price from anyone; your local custom operator may charge more or less.</p>';
     $('cr-quote-print').disabled = false;
   }
@@ -652,7 +670,7 @@
       return [l.op.label, l.q.toLocaleString('en-US') + ' ' + u, l.r.v != null ? money(l.r.v, l.op.u) + ' ' + shortUnit(l.op.u) + (l.r.basis ? ' (' + l.r.basis + ')' : '') + ', ' + l.r.who : l.r.who,
         l.total != null ? dollars(l.total) : '', l.lo != null ? dollars(l.lo) + ' to ' + dollars(l.hi) : 'no range printed'];
     });
-    rows.push(['Total', '', '', dollars(t.sum), t.ranged ? dollars(t.lo) + ' to ' + dollars(t.hi) + (t.ranged < t.n ? ' (' + t.ranged + ' of ' + t.n + ' jobs)' : '') : '']);
+    rows.push(['Total', '', '', dollars(t.sum), t.ranged ? dollars(t.lo) + ' to ' + dollars(t.hi) + flatWords(t) + (rangeShort(t) ? ' (' + rangeShort(t) + ' of ' + t.n + ' jobs)' : '') : '']);
     var used = {};
     lines.forEach(function (l) { if (st && S.b.states[st] && l.r.who.indexOf(stName(st)) === 0) used[st] = 1; else Object.keys(l.op.by).forEach(function (s) { used[s] = 1; }); });
     return {
