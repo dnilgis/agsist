@@ -252,6 +252,60 @@ function mktSessionsClosedSince(pricedAt, now) {
   }
   return n;
 }
+/* A BOARD READ FOUR TIMES A TRADING DAY IS NOT OLD OVERNIGHT (Dec 21, 2026).
+   From Dec 21 the bids network reads the commercial bid platforms at 08:35,
+   10:30, 12:30 and 13:25 Central on CBOT session days only (dnilgis/bids
+   lib/schedule.mjs), and co-ops' own sites every pass. A 13:25 read is the
+   newest read there will be until 08:35 on the next session day: it stands
+   overnight, all weekend and over a holiday. What makes a price old by its READ
+   is a read slot that has come and gone with no newer read: the slot's read
+   window (50 minutes, READ_WINDOW_MIN in bids) has closed and the board was
+   last read more than five minutes before the slot (bids missedLatestSlot).
+   Every board is read at every slot or more often, so the rule needs no
+   platform. A board the network itself could not read is flagged by the feed
+   (stale) and withdrawn after a full day of missed slots; this catches the
+   rest, a pass that never ran. */
+var READ_SLOTS_CT=[[8,35],[10,30],[12,30],[13,25]];
+var READ_WINDOW_MIN=50;
+/* The newest read slot (ms) whose read window had closed by nowMs, or null. */
+function lastClosedReadSlot(nowMs){
+  var lim=nowMs-READ_WINDOW_MIN*6e4,p=mktParts(new Date(lim));
+  for(var i=0;i<15;i++){
+    if(p.dow>=1&&p.dow<=5&&!mktHolidayName(p.date))
+      for(var j=READ_SLOTS_CT.length-1;j>=0;j--){
+        var s=+mktInstant(p.y,p.m,p.d,READ_SLOTS_CT[j][0],READ_SLOTS_CT[j][1]);
+        if(s<=lim)return s;
+      }
+    p=mktAddDays(p,-1);
+  }
+  return null;
+}
+/* True when a read slot has passed, window and all, since the board was last read. */
+function readMissedSlot(readMs,nowMs){
+  if(readMs==null||!isFinite(readMs))return false;
+  var s=lastClosedReadSlot(nowMs);
+  return s!=null&&readMs<s-5*6e4;
+}
+/* "1:25 pm Fri" in Central time: the time alone on the same day, a weekday
+   inside six days, the date past that. */
+function readWhen(ms,nowMs){
+  var tz='America/Chicago',d=new Date(ms);
+  var t=d.toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).replace(/\s*AM$/,' am').replace(/\s*PM$/,' pm');
+  var day=function(x){return new Date(x).toLocaleDateString('en-CA',{timeZone:tz});};
+  if(day(ms)===day(nowMs))return t;
+  return t+' '+((nowMs-ms<6*864e5)?d.toLocaleDateString('en-US',{timeZone:tz,weekday:'short'})
+                                  :d.toLocaleDateString('en-US',{timeZone:tz,month:'short',day:'numeric'}));
+}
+/* The card head's read line: when the board was last read, if not today or if a
+   slot has passed since. '' otherwise, and for a board that is posted or pasted
+   rather than read. */
+function readLine(elev,nowMs){
+  if(!elev||elev.readT==null||elev.fromPortal||elev.pasted)return '';
+  var tz='America/Chicago',day=function(x){return new Date(x).toLocaleDateString('en-CA',{timeZone:tz});};
+  var missed=readMissedSlot(elev.readT,nowMs);
+  if(!missed&&day(elev.readT)===day(nowMs))return '';
+  return '<span class="elev-read'+(missed?' elev-read-late':'')+'" title="'+(missed?'AGSIST has not read this board since then. Call to confirm before hauling':'The newest read of this board. It is read again on the next trading day')+'">read '+escH(readWhen(elev.readT,nowMs))+'</span>';
+}
 /* A POSTED DATE BESIDE THE PRICE (benchmark review, Oct 29, 2026). The card's
    head says when the board last moved, but a row the board did not move with it
    (a held row with its own older time) or a whole board past its normal update
@@ -266,7 +320,12 @@ function rowPostedMark(bid,elev,nowMs){
   var now=new Date(nowMs!=null?nowMs:Date.now());
   var board=!!(elev&&(elev.via==='direct'||elev.fromPortal));
   var old=!!(elev&&elev.unread)||bid.stale===true||(board?mktSessionsClosedSince(t,now)>=2:(+now-t)>18*3600e3);
+  /* read: when this row's board was last read (its own time for a held row) */
+  var r=bid&&bid.readAt?Date.parse(bid.readAt):NaN;
+  if(!isFinite(r)&&elev&&elev.readT!=null)r=elev.readT;
+  var late=!!(elev&&elev.via==='direct'&&!elev.fromPortal&&!elev.pasted&&!bid.held)&&readMissedSlot(r,+now);
   var behind=elev&&elev.asOfT!=null&&t<elev.asOfT&&mktSessionsClosedSince(t,new Date(elev.asOfT))>=1;
+  if(late&&!old)return '<span class="bid-grade bid-posted bid-posted-old" title="AGSIST has not read this board since then. Call to confirm before hauling">old price, read '+escH(readWhen(r,+now))+'</span>';
   if(!old&&!behind)return '';
   var d=new Date(t),lbl=(+now-t<6*864e5)?d.toLocaleDateString('en-US',{weekday:'short',timeZone:'America/Chicago'})
                                          :d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Chicago'});
@@ -1160,6 +1219,7 @@ function groupElevators(bids){
     if(b.stale===true)map[key].unread=true;
     if(b.pasted&&(!map[key].pasted||b.pasted>map[key].pasted))map[key].pasted=b.pasted;
     if(b.asOf){var _t=Date.parse(b.asOf);if(!isNaN(_t)&&(map[key].asOfT==null||_t>map[key].asOfT))map[key].asOfT=_t;}
+    if(b.readAt&&!b.held){var _r=Date.parse(b.readAt);if(!isNaN(_r)&&(map[key].readT==null||_r>map[key].readT))map[key].readT=_r;}
     var e=map[key],cat=b.category||'other';
     /* The elevator's own listing (hours, contact, note), from its shard. */
     if(!e.portal&&b.portal)e.portal=b.portal;
@@ -1956,6 +2016,9 @@ function renderBids(bids,keepLimit){
         if(_age>18*3600e3){var _d=new Date(elev.asOfT);html+='<div class="elev-stale" title="This elevator\u2019s bid feed hasn\u2019t updated recently, confirm before hauling">'+(window.AgAsOf?AgAsOf.html(_d,'bids'):'bids quoted '+_d.toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</div>';}
       }
     }
+    /* When the board was last read, once that is not today (a 13:25 read on a
+       Monday morning) or a read slot has passed since (readLine). */
+    if(elev.via==='direct'&&!elev.unread){var _rl=readLine(elev,Date.now());if(_rl)html+='<div class="elev-posted'+(_rl.indexOf('elev-read-late')>0?' elev-stale':'')+'">'+_rl+'</div>';}
     if(elev.pasted)html+=pastedMark(elev.pasted,'elev-stale');
     html+='</div><div class="elev-meta">';
     if(elev.phone)html+='<a class="elev-call-btn" href="tel:'+elev.phone.replace(/[^\d]/g,'')+'" aria-label="Call '+(elev.portal&&elev.portal.contactName?escH(elev.portal.contactName)+' at ':'')+escH(elev.facility)+' on '+escH(fmtPhone(elev.phone))+'" title="'+escH(fmtPhone(elev.phone))+'"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Call'+(elev.portal&&elev.portal.contactName?' <span class="elev-who">'+escH(truncName(elev.portal.contactName,14))+'</span>':'')+'</a>';
@@ -2338,6 +2401,10 @@ function netRowsFrom(shard,distanceMi){
          "Read 8:40 pm". 1,985 of 2,094 boards carried no posted time on
          2026-10-15. */
       asOfRead:held?readTimeOnly(b.pricedAt,b.checkedAt):readTimeOnly(shard.pricedAt,shard.checkedAt),
+      /* When AGSIST last read this board (a held row: its own last read). The
+         card says it when that is not today, and marks the price old once a
+         read slot has passed with no newer read (readMissedSlot). */
+      readAt:(held?b.checkedAt:shard.checkedAt)||'',
       category:classify(b.commodity||b.crop||''),
       /* THE SEASON THE FEED ALREADY WORKED OUT, CARRIED RATHER THAN REDERIVED.
          An elevator's delivery label is often a season, not a month: Flash
