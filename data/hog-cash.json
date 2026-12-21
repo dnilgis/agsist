@@ -15,33 +15,33 @@
  "status": {
   "hogs": {
    "ok": false,
-   "note": "base 33.51 is over 30% from nearby lean hog futures 58.48",
-   "checked": "2026-12-18T21:56:30Z",
+   "note": "base 34.60 is over 30% from nearby lean hog futures 58.85",
+   "checked": "2026-12-21T15:32:56Z",
    "held": "2026-12-16"
   },
   "cutout": {
    "ok": true,
-   "note": "report 2026-12-11 older than 2026-12-17 held",
-   "checked": "2026-12-18T21:56:30Z"
+   "note": "",
+   "checked": "2026-12-21T15:32:56Z"
   }
  },
  "cutout": {
-  "date": "2026-12-17",
-  "carcass": 66.38,
-  "loads": 250.36,
-  "change": -0.38,
+  "date": "2026-12-18",
+  "carcass": 66.41,
+  "loads": 253.48,
+  "change": 0.03,
   "primals": {
-   "loin": 60.97,
-   "butt": 91.59,
-   "picnic": 56.66,
-   "rib": 125.29,
-   "ham": 46.42,
-   "belly": 92.36
+   "loin": 63.3,
+   "butt": 95.41,
+   "picnic": 53.36,
+   "rib": 124.03,
+   "ham": 44.02,
+   "belly": 91.97
   },
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
- "daily_line": "National cash hogs on hold since the Dec 16 report (the price since then did not pass our checks); pork cutout $66.38/cwt on Dec 17. USDA AMS.",
- "updated": "2026-12-18T21:56:30Z",
+ "daily_line": "National cash hogs on hold since the Dec 16 report (the price since then did not pass our checks); pork cutout $66.41/cwt on Dec 18. USDA AMS.",
+ "updated": "2026-12-21T15:32:56Z",
  "history": {
   "hogs": [
    {
@@ -402,10 +402,6 @@
   ],
   "cutout": [
    {
-    "d": "2026-09-09",
-    "carcass": 93.63
-   },
-   {
     "d": "2026-09-10",
     "carcass": 91.81
    },
@@ -680,29 +676,13 @@
    {
     "d": "2026-12-17",
     "carcass": 66.38
+   },
+   {
+    "d": "2026-12-18",
+    "carcass": 66.41
    }
   ],
   "hogs_ly": [
-   {
-    "d": "2025-09-10",
-    "base": 105.68
-   },
-   {
-    "d": "2025-09-11",
-    "base": 105.06
-   },
-   {
-    "d": "2025-09-12",
-    "base": 105.79
-   },
-   {
-    "d": "2025-09-15",
-    "base": 104.71
-   },
-   {
-    "d": "2025-09-16",
-    "base": 107.19
-   },
    {
     "d": "2025-09-17",
     "base": 106.8
@@ -950,6 +930,26 @@
    {
     "d": "2025-12-12",
     "base": 72.29
+   },
+   {
+    "d": "2025-12-15",
+    "base": 71.85
+   },
+   {
+    "d": "2025-12-16",
+    "base": 72.39
+   },
+   {
+    "d": "2025-12-17",
+    "base": 69.71
+   },
+   {
+    "d": "2025-12-18",
+    "base": 68.67
+   },
+   {
+    "d": "2025-12-19",
+    "base": 69.5
    }
   ]
  }
