@@ -411,7 +411,7 @@
        delay statement (AgPxStamp.stamp), not "last trade as of" the viewer's clock */
     var P = W.AgPxStamp, s = P && P.stamp && q.close_kind === 'last' ? P.stamp(q, _pricesFetched) : '';
     if (!s && P && P.clock && _pricesFetched) s = 'Read ' + P.clock(_pricesFetched) + '; ' + P.DELAY;
-    return { chg: null, text: s ? s.charAt(0).toLowerCase() + s.slice(1) : 'delayed trade (quotes delayed 10 to 25 min)' };
+    return { chg: null, text: s ? (/^CME /.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1)) : 'delayed trade (quotes delayed 10 to 25 min)' };
   }
   function updateLiveBar() {
     var bar = $('live-bar'); if (!_livePrices) { bar.style.display = 'none'; return; }

@@ -551,7 +551,7 @@
     var k = f.key + '-' + MKEY[m - 1] + String(y).slice(2), x = q[k];
     if (!x || !isFinite(x.close) || !x.close_date) return null;
     return { key: k, name: MON[m - 1] + ' ' + y + ' ' + f.name + ' futures', close: +x.close, date: String(x.close_date).replace(/-/g, ''),
-             kind: x.close_kind || null, ctime: x.close_time || null };
+             kind: x.close_kind || null, ctime: x.close_time || null, snap: x.snapshot_at || null };
   }
 
   /* How to word a futures price from data/prices.json, by when the file was
@@ -583,10 +583,12 @@
     var c = centralNow(F), day = c.slice(0, 8), m = +c.slice(8, 10) * 60 + +c.slice(10, 12);
     var wd = weekday(day), trading = wd !== 'Sat' && wd !== 'Sun';
     if (!trading || f.date !== day || m < 510) return { kind: 'close', text: closeWords };
-    var clock = centralClock(F.toISOString()).replace(/^[A-Z][a-z]{2} \d+, /, '');
+    /* the price is as of its HH:05 snapshot (DS-45), not the time the file was read */
+    var clock = centralClock(f.snap || F.toISOString()).replace(/^[A-Z][a-z]{2} \d+, /, '');
     if (m < 785) {
       var age = ((now || new Date()).getTime() - F.getTime()) / 60000;
-      if (age <= 45) return { kind: 'delayed', text: 'were at <b>' + price + '</b> at ' + clock + ' (delayed about 10 to 25 minutes, trading still open)' };
+      /* CME DS-45 (Dec 21, 2026): one snapshot an hour, taken at five past and posted about 25 minutes later */
+      if (age <= 90) return { kind: 'delayed', text: 'were at <b>' + price + '</b> at ' + clock + ' (the hourly snapshot, trading still open)' };
       return { kind: 'intraday', text: 'were at <b>' + price + '</b> at ' + clock + ' on ' + ymdLong(day).replace(/, \d{4}$/, '') + ', mid-session, before the close' };
     }
     if (m < 800) return { kind: 'unsettled', text: 'were at <b>' + price + '</b> at ' + clock + ', just after the 1:05 p.m. close; the closing price may not be final yet' };
