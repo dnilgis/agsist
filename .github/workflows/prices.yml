@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '11 * * * *'
+    - cron: '35 * * * *'
 
 concurrency:
   group: fetch-prices
@@ -34,11 +34,15 @@ jobs:
             7)       [ "$HM" -ge 1845 ] && OPEN=1 ;;
             1|2|3|4) { [ "$HM" -lt 1400 ] || [ "$HM" -ge 1845 ]; } && OPEN=1 ;;
             5)       { [ "$HM" -lt 1400 ] || [ "$HM" -ge 2330 ]; } && OPEN=1 ;;
-            6)       [ "$HM" -lt 200 ] && OPEN=1 ;;
+            6)       { [ "$HM" -lt 200 ] || { [ "$HM" -ge 700 ] && [ "$HM" -lt 800 ]; }; } && OPEN=1 ;;
           esac
+          # CME DS-45 (owner option a, Dec 21 2026): the site shows one futures snapshot an
+          # hour, taken at HH:05 CT and published 15 minutes later (scripts/ds45.py), and a
+          # settle from 07:00 CT the next day (the Saturday 07:00-08:00 run posts Friday's).
+          # One fetch an hour is all that needs: only a start between :25 and :44 fetches.
           MIN=$(( 10#$(TZ=America/Chicago date +%M) ))
-          if [ "$EVENT" = "workflow_dispatch" ] && [ "$IN_FORCE" != "true" ] && [ "$MIN" -ge 15 ]; then
-            { [ "$DOW" -le 5 ] && [ "$HM" -ge 745 ] && [ "$HM" -lt 1400 ]; } || { OPEN=0; echo "off the day session: only the first dispatch of each hour fetches"; }
+          if [ "$IN_FORCE" != "true" ] && { [ "$MIN" -lt 25 ] || [ "$MIN" -ge 45 ]; }; then
+            OPEN=0; echo "minute $MIN: the hourly snapshot fetch runs between :25 and :44 only"
           fi
           [ "$IN_FORCE" = "true" ] && OPEN=1
           echo "CT day $DOW, $HM -> open=$OPEN"
@@ -81,15 +85,22 @@ jobs:
           python scripts/test_overnight_settle.py
           python scripts/test_grain_symbols.py
           python scripts/test_nearby.py
+          python scripts/test_ds45.py
 
       - name: Fetch once
         env:
+          IN_FORCE: ${{ inputs.force }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
         run: |
           set -uo pipefail
           git config user.name  "AGSIST Bot"
           git config user.email "bot@agsist.com"
+
+          # one fetch an hour (DS-45): a dispatch and the schedule landing in the same hour fetch once
+          if [ "${IN_FORCE:-false}" != "true" ] && python3 -c "import json,sys,datetime as d; f=json.load(open('data/prices.json')).get('fetched'); t=d.datetime.strptime(f,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=d.timezone.utc); sys.exit(0 if (d.datetime.now(d.timezone.utc)-t).total_seconds() < 40*60 else 1)" 2>/dev/null; then
+            echo "fetched under 40 minutes ago: this hour's snapshot is in"; exit 0
+          fi
 
           python scripts/fetch_prices.py || echo "fetch_prices.py exited non-zero (kept last values)"
 
