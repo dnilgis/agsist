@@ -41,6 +41,10 @@
    "to": "/rain/california",
    "since": "2026-12-12"
   },
+  "rain/florida/hendry-county.html": {
+   "to": "/rain/florida",
+   "since": "2026-12-21"
+  },
   "rain/florida/okeechobee-county.html": {
    "to": "/rain/florida",
    "since": "2026-12-19"
@@ -89,10 +93,6 @@
    "to": "/rain/louisiana",
    "since": "2026-11-10"
   },
-  "rain/maryland/talbot-county.html": {
-   "to": "/rain/maryland",
-   "since": "2026-12-09"
-  },
   "rain/michigan/crawford-county.html": {
    "to": "/rain/michigan",
    "since": "2026-12-12"
@@ -104,6 +104,10 @@
   "rain/michigan/wexford-county.html": {
    "to": "/rain/michigan",
    "since": "2026-12-20"
+  },
+  "rain/minnesota/jackson-county.html": {
+   "to": "/rain/minnesota",
+   "since": "2026-12-21"
   },
   "rain/minnesota/watonwan-county.html": {
    "to": "/rain/minnesota",
@@ -249,6 +253,10 @@
    "to": "/rain/texas",
    "since": "2026-12-18"
   },
+  "rain/texas/franklin-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-21"
+  },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
@@ -264,6 +272,10 @@
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
+  },
+  "rain/virginia/manassas-city.html": {
+   "to": "/rain/virginia",
+   "since": "2026-12-21"
   },
   "rain/virginia/richmond-county.html": {
    "to": "/rain/virginia",
