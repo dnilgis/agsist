@@ -51,6 +51,13 @@
    "link": "/corn-futures-prices"
   },
   {
+   "id": "2026-12-21-futures-hourly-snapshot",
+   "date": "2026-12-21",
+   "title": "Futures: one snapshot an hour",
+   "line": "Futures prices are now a snapshot taken at five past each hour, Central time. A day's settle shows from 7 am CT the next morning.",
+   "link": "/markets"
+  },
+  {
    "id": "2026-12-21-honest-readers",
    "date": "2026-12-21",
    "title": "Daily news and land auction rows",
