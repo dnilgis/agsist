@@ -1,7 +1,7 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-21T22:39:29Z",
- "as_of": "2026-12-21",
+ "updated": "2026-12-22T22:51:59Z",
+ "as_of": "2026-12-22",
  "crop_year": 2026,
  "crop_years": [
   2026,
@@ -19,15 +19,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.59,
-   "hi": 4.59,
+   "lo": 4.61,
+   "hi": 4.61,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -50,7 +50,7 @@
    "contract": [
     "December"
    ],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -65,15 +65,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.59,
-   "hi": 4.59,
+   "lo": 4.61,
+   "hi": 4.61,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -92,7 +92,7 @@
    "hi": 0.253,
    "exch": [],
    "contract": [],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -107,11 +107,11 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.3288,
-   "hi": 0.3288,
+   "lo": 0.3289,
+   "hi": 0.3289,
    "exch": [],
    "contract": [],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -126,15 +126,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 11.99,
-   "hi": 11.99,
+   "lo": 12.06,
+   "hi": 12.06,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "November"
    ],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -149,15 +149,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.314,
-   "hi": 0.314,
+   "lo": 0.317,
+   "hi": 0.317,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   },
@@ -172,15 +172,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.301,
-   "hi": 0.301,
+   "lo": 0.303,
+   "hi": 0.303,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 7,
+   "day": 8,
    "span": 31,
    "in_days": null
   }
