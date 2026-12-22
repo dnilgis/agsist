@@ -594,7 +594,7 @@
 <script src="/components/fert-pick.js?v=2"></script>
 <script src="/components/fert-trend.js?v=2" defer></script>
 <script src="/components/fert-usda.js?v=2" defer></script>
-<script src="/components/fert-answer.js?v=1" defer></script>
+<script src="/components/fert-answer.js?v=2" defer></script>
 <script src="/components/fert-prepay.js?v=1" defer></script>
 <script>/* near-coop: the Your area box loads only for a reader with a saved location */try{if(localStorage.getItem('agsist-wx-loc')||localStorage.getItem('agsist_zip')){var s=document.createElement('script');s.src='/components/near-coop.js?v=7';document.head.appendChild(s);}}catch(e){}</script>
 
@@ -866,7 +866,7 @@ fetch('/data/prices.json').then(function(r){return r.ok?r.json():null;}).then(fu
   if(!data){noAfford();return;}var q=data.quotes||{};
   // Henry Hub: the NG=F front-month quote, dated by its own close_date (2026-10-16: it showed no date at all).
   var ng=q.natgas||null;if(ng){var price=ng.close||ng.price||ng.last||null;var el=document.getElementById('natgas-price');var nd=/^\d{4}-\d{2}-\d{2}$/.test(ng.close_date||'')?ng.close_date:null;
-    if(el&&price!=null&&nd){el.textContent='$'+parseFloat(price).toFixed(3);var nw=document.getElementById('natgas-when');if(nw)nw.textContent='NYMEX front-month futures, '+(ng.close_kind==='settle'?'settled ':ng.close_kind==='last'?'latest delayed trade, not the settle, ':'as of ')+shortDate(nd)+', '+nd.slice(0,4);}}
+    if(el&&price!=null&&nd){el.textContent='$'+parseFloat(price).toFixed(3);var nw=document.getElementById('natgas-when');if(nw)nw.textContent='NYMEX front-month futures, '+(ng.close_kind==='settle'?'settled ':ng.close_kind==='last'?'hourly snapshot, not the settle, ':'as of ')+shortDate(nd)+', '+nd.slice(0,4);}}
   var dc=decCorn(q,new Date(),data.fetched);
   if(dc){STATE.cornPx=dc.px;STATE.cornLabel=dc.label;STATE.cornDate=dc.date;renderAfford();}
   if(!STATE.cornPx)noAfford();
