@@ -735,8 +735,8 @@ function applyBasisHistory(){
   });
 }
 var _bhRows=[];
-/* One board hands back "715-643-2602", the next "7158746593" and the next
-   "715.632.2319 x3", and all three were printed exactly as given, one under
+/* One board hands back "515-555-0101", the next "5155550101" and the next
+   "515.555.0101 x3", and all three were printed exactly as given, one under
    the other. The tel: link has always been digits only and is untouched; this
    is the label. A number that is not a ten-digit North American one is printed
    as the elevator gave it rather than forced into a shape it is not. */
