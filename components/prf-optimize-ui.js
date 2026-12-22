@@ -419,7 +419,7 @@
       + o.sample.grids.toLocaleString('en-US') + ' grids, 1981 to ' + o.last_complete + '. All ' + fam.size + ' comparisons are counted together; by luck alone about '
       + fam.expectedByChanceAt5pct + ' of them would look like a find, so each is judged after that count. '
       + (kept.length ? 'Only what held up after the count moves the pick.' : 'None held up after the count, so none of these moves the pick.') + '</p><ul class="po-why">';
-    h += testedLines(pr).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    h += testedLines(pr, o.built_from).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     h += '</ul>';
     if (o.risk || o.productivity) {
       h += '<p>Not about earning more, so judged on their own:</p><ul class="po-why">';
@@ -431,14 +431,24 @@
   }
   /* One plain line per idea that was tested. Ideas not run (no past data) are
      left off; the seasonal forecast models are one line with their numbers,
-     no model names (no pipeline detail on public pages). */
-  function testedLines(pr) {
-    var out = [], fc = [], fcAvg = null;
+     no model names (no pipeline detail on public pages).
+     Dec 22, 2026 (clean-sources audit A15): once a model read from the Copernicus
+     Climate Change Service is in the test, the line carries the notice its
+     licence asks for, with the year of the data the test was built from. */
+  var C3S_MODELS = { 'fc-ecmwf': 1, 'fc-ukmo': 1, 'fc-meteofrance': 1, 'fc-dwd': 1, 'fc-cmcc': 1, 'fc-jma': 1 };
+  function c3sNotice(built) {
+    var y = String(built || '').slice(0, 4);
+    return 'Contains modified Copernicus Climate Change Service information' + (/^\d{4}$/.test(y) ? ' ' + y : '')
+      + '. Neither the European Commission nor the European Centre for Medium-Range Weather Forecasts is responsible for any use made of it.';
+  }
+  function testedLines(pr, built) {
+    var out = [], fc = [], fcAvg = null, c3s = false;
     Object.keys(pr).forEach(function (id) {
       var p = pr[id];
       if (!p || /not tested yet/i.test(p.line || '')) return;
       if (/^fc-/.test(id)) {
         if (!p.tested || !p.byCoverage || !p.byCoverage['90']) return;
+        if (C3S_MODELS[id]) c3s = true;
         if (id === 'fc-mmm') fcAvg = p; else fc.push(p);
         return;
       }
@@ -454,6 +464,7 @@
       out.push('Seasonal forecasts made in November, from ' + (['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][fc.length] || fc.length) + ' weather models' + (fcAvg ? ' and their average' : '') + ', where each has shown skill: '
         + (kept ? 'see the pick above.' : 'no edge' + (worse ? '; each did worse than the plain pick' : '') + ' (' + rng(d90) + ' per $100 of protection a year at 90% coverage'
         + (d70.length ? ', ' + rng(d70) + ' at 70%' : '') + '; better in ' + Math.min.apply(null, yb) + ' to ' + Math.max.apply(null, yb) + ' of ' + ny + ' years at 90%).'));
+      if (c3s) out.push(c3sNotice(built));
     }
     return out;
   }
