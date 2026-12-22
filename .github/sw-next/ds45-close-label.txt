@@ -1,1 +1,0 @@
-Markets and fertilizer pages: a finished session's close (energy and metals on a weekend or holiday) reads as the last trade before the close, not a snapshot (price-local.js?v=19, cb-sample.js?v=18)
