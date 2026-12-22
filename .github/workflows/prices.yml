@@ -39,8 +39,6 @@ jobs:
           MIN=$(( 10#$(TZ=America/Chicago date +%M) ))
           if [ "$IN_FORCE" != "true" ] && { [ "$MIN" -lt 25 ] || [ "$MIN" -ge 45 ]; }; then
             if [ "$EVENT" = "schedule" ]; then
-              # the :35 cron is the fallback; GitHub can start it late. A late one goes through, and the fetch
-              # job's own 40-minute rule stops it when this hour's snapshot is already in.
               echo "minute $MIN: a late scheduled run, let through to the 40-minute check"
             else
               OPEN=0; echo "minute $MIN: the hourly snapshot fetch runs between :25 and :44 only"
@@ -125,8 +123,6 @@ jobs:
             done
             [ "$pushed" = "0" ] && echo "::warning::could not push this cycle; will retry next cycle"
             [ "$pushed" = "1" ] && bash .github/pages-kick.sh
-            # CME DS-45: the five pages this bake wrote hold none of the retired words (read raw; red only after
-            # a bake that did not clean a page, never from the clock)
             copy_ok=1
             if [ -f scripts/ds45_copy.py ]; then
               python scripts/ds45_copy.py --check markets.html index.html corn-futures-prices.html soybean-futures-prices.html wheat-futures-prices.html || copy_ok=0

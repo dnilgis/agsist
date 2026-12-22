@@ -96,7 +96,6 @@ jobs:
         id: ds45
         continue-on-error: true
         run: |
-          # read raw, right after the bake: red only after a bake that did not clean a page, never from the clock
           if [ -f scripts/ds45_copy.py ]; then python scripts/ds45_copy.py --check; fi
 
       - name: Commit if changed
