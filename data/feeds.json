@@ -1,8 +1,8 @@
 {
  "schema": "agsist-feeds/1",
  "note": "Derived, never typed.",
- "count": 97,
- "with_known_cadence": 97,
+ "count": 116,
+ "with_known_cadence": 116,
  "feeds": [
   {
    "path": "data/afida/county.json",
@@ -999,7 +999,8 @@
   {
    "path": "data/directory.json",
    "pages": [
-    "desk.html"
+    "desk.html",
+    "desk/elevators.html"
    ],
    "written_by": [],
    "touched_by": [
@@ -1636,6 +1637,29 @@
    "why_quiet": null
   },
   {
+   "path": "data/index.json",
+   "pages": [
+    "desk/today.html"
+   ],
+   "written_by": [],
+   "touched_by": [
+    "Bid change ledger (dispatch only)",
+    "Cron health",
+    "Fetch Grain Bids",
+    "Morning report",
+    "Rebuild Feed Manifest"
+   ],
+   "cadence": "published by dnilgis/bids, every reader pass",
+   "curated": false,
+   "planned": false,
+   "external": true,
+   "url": "https://dnilgis.github.io/bids/data/index.json",
+   "crons": [],
+   "max_gap_hours": null,
+   "quiet": null,
+   "why_quiet": "Every board the bid network reads, with its last read and why it failed. The Today list (desk/today.html, a tab of /desk) and the morning email build the day's hand-paste list from it. Unreachable means the Today list says so and shows the other items; nothing on the public site reads it."
+  },
+  {
    "path": "data/land-sales/lead.json",
    "pages": [
     "index.html"
@@ -1662,9 +1686,441 @@
    "why_quiet": null
   },
   {
+   "path": "data/land-sales/map/ia.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/il.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/in.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/ky.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/md.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/mi.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/mn.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/mo.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/ne.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/nj.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/oh.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/ok.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/pa.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/sd.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/vt.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/wa.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land-sales/map/wi.json",
+   "pages": [
+    "land-sales/index.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
    "path": "data/land/atlas-layer.json",
    "pages": [
     "farmland-atlas.html"
+   ],
+   "written_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "touched_by": [
+    "Land data (parcel services and transfers)"
+   ],
+   "cadence": "1 launch Wednesdays at about 4am Central, and monthly, on day 3",
+   "curated": false,
+   "planned": false,
+   "external": false,
+   "url": null,
+   "crons": [
+    "23 9 3 * *",
+    "23 9 * * 3"
+   ],
+   "max_gap_hours": 168.0,
+   "quiet": null,
+   "why_quiet": null
+  },
+  {
+   "path": "data/land/index.json",
+   "pages": [
+    "land-sales/index.html"
    ],
    "written_by": [
     "Land data (parcel services and transfers)"
