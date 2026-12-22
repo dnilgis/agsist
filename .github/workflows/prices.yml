@@ -39,7 +39,7 @@ jobs:
           MIN=$(( 10#$(TZ=America/Chicago date +%M) ))
           if [ "$IN_FORCE" != "true" ] && { [ "$MIN" -lt 25 ] || [ "$MIN" -ge 45 ]; }; then
             if [ "$EVENT" = "schedule" ]; then
-              echo "minute $MIN: a late scheduled run, let through to the 40-minute check"
+              echo "minute $MIN: a late scheduled run, let through to the snapshot check"
             else
               OPEN=0; echo "minute $MIN: the hourly snapshot fetch runs between :25 and :44 only"
             fi
@@ -97,8 +97,8 @@ jobs:
           git config user.name  "AGSIST Bot"
           git config user.email "bot@agsist.com"
 
-          if [ "${IN_FORCE:-false}" != "true" ] && python3 -c "import json,sys,datetime as d; f=json.load(open('data/prices.json')).get('fetched'); t=d.datetime.strptime(f,'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=d.timezone.utc); sys.exit(0 if (d.datetime.now(d.timezone.utc)-t).total_seconds() < 40*60 else 1)" 2>/dev/null; then
-            echo "fetched under 40 minutes ago: this hour's snapshot is in"; exit 0
+          if [ "${IN_FORCE:-false}" != "true" ] && python3 -c "import json,sys,datetime as d; sys.path.insert(0,'scripts'); import ds45; sys.exit(0 if ds45.snapshot_in(json.load(open('data/prices.json')), d.datetime.now(d.timezone.utc)) else 1)" 2>/dev/null; then
+            echo "the newest snapshot that may be published is already in data/prices.json: nothing to fetch"; exit 0
           fi
 
           python scripts/fetch_prices.py || echo "fetch_prices.py exited non-zero (kept last values)"
