@@ -38,7 +38,6 @@
    "key": "basis:IA|ADM|CLINTON",
    "rule": "name+town",
    "candidates": [
-    "e0sdk8sp27",
     "edhq6zphvs",
     "ee0zzbr79j",
     "ewepys0tvk"
@@ -90,8 +89,6 @@
    "candidates": [
     "e04f2r51hd",
     "e6b9deqk60",
-    "ef9q024g1e",
-    "eh2n3r5rwa",
     "ezk9c693bk"
    ]
   },
@@ -111,7 +108,6 @@
    "candidates": [
     "e0ddh16vw0",
     "ekbzj3fbfa",
-    "emvpj841jh",
     "exqrqchhw2"
    ]
   },
@@ -299,10 +295,7 @@
     "e5rgq90b00",
     "ec0m7jfj41",
     "ejm528j17p",
-    "epr3tn9hcq",
-    "er13t2t8e3",
-    "ew8btjxcsg",
-    "eyja9779cr"
+    "er13t2t8e3"
    ]
   },
   {
@@ -311,9 +304,7 @@
    "candidates": [
     "e7sten68p9",
     "ebsk8p46t6",
-    "er9td1a63t",
-    "eres5e8c02",
-    "eyzmvzgqf7"
+    "er9td1a63t"
    ]
   },
   {
@@ -376,7 +367,6 @@
    "key": "basis:IA|ADM GRAIN|CLINTON",
    "rule": "name+town",
    "candidates": [
-    "e0sdk8sp27",
     "edhq6zphvs",
     "ee0zzbr79j",
     "ewepys0tvk"
@@ -617,8 +607,6 @@
    "candidates": [
     "e04f2r51hd",
     "e6b9deqk60",
-    "ef9q024g1e",
-    "eh2n3r5rwa",
     "ezk9c693bk"
    ]
   },
@@ -628,7 +616,6 @@
    "candidates": [
     "e0ddh16vw0",
     "ekbzj3fbfa",
-    "emvpj841jh",
     "exqrqchhw2"
    ]
   },
@@ -1171,10 +1158,7 @@
     "e5rgq90b00",
     "ec0m7jfj41",
     "ejm528j17p",
-    "epr3tn9hcq",
-    "er13t2t8e3",
-    "ew8btjxcsg",
-    "eyja9779cr"
+    "er13t2t8e3"
    ]
   },
   {
@@ -1183,9 +1167,7 @@
    "candidates": [
     "e7sten68p9",
     "ebsk8p46t6",
-    "er9td1a63t",
-    "eres5e8c02",
-    "eyzmvzgqf7"
+    "er9td1a63t"
    ]
   },
   {
@@ -1495,14 +1477,6 @@
    "candidates": [
     "en9g8rbwyq",
     "erh6f37nh5"
-   ]
-  },
-  {
-   "key": "dir:87290",
-   "rule": "company+0.5mi",
-   "candidates": [
-    "evnhx38q9n",
-    "ey740hctbn"
    ]
   },
   {

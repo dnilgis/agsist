@@ -10,6 +10,7 @@ line:function(doc,fips,now){
     if(!best||(c===1&&bc!==1)){best=e;bc=c;}}
   if(!best)return '';
   var due=' Emergency loan applications are due by '+this.day(best.loan_deadline)+'.';
+  var u=doc.updated;if(u&&/^\d{4}-\d\d-\d\d$/.test(u)&&(Date.parse(t)-Date.parse(u))/864e5>10)due+=' From the USDA list of '+this.day(u)+'.';
   return bc===1?'USDA designated this county a disaster area for '+this.words(best.type)+' on '+this.day(best.designated)+' (primary).'+due:
     'A neighboring county was designated a disaster area by USDA for '+this.words(best.type)+' on '+this.day(best.designated)+', so this county is eligible too.'+due;}
 };

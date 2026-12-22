@@ -88,6 +88,7 @@ jobs:
             echo "go=0" >> $GITHUB_OUTPUT; echo "month $M is outside the Aug/Sep release window — skipping"; fi
 
       - name: Fetch
+        id: fetch
         if: steps.window.outputs.go == '1'
         env:
           NASS_API_KEY: ${{ secrets.NASS_API_KEY }}
@@ -96,7 +97,8 @@ jobs:
           if ! printf '%s' "$IN_STATES" | grep -Eq '^[A-Za-z, ]*$'; then
             echo "::error::states must be like IA,IL"; exit 1
           fi
-          python scripts/fetch_cash_rent.py --states "$IN_STATES"
+          rc=0; python scripts/fetch_cash_rent.py --states "$IN_STATES" || rc=$?
+          if [ "$rc" = 3 ]; then echo "late=1" >> "$GITHUB_OUTPUT"; elif [ "$rc" != 0 ]; then exit "$rc"; fi
 
       - name: Commit
         if: steps.window.outputs.go == '1'
@@ -178,3 +180,9 @@ jobs:
             -H "Content-Type: application/json; charset=utf-8" \
             -d '{"host":"agsist.com","key":"f4a81c26db974e0f92c35b7a6e10d8c4","keyLocation":"https://agsist.com/f4a81c26db974e0f92c35b7a6e10d8c4.txt","urlList":["https://agsist.com/rent/","https://agsist.com/sitemap.xml"]}' \
             || echo "IndexNow ping failed - harmless"
+
+      - name: The county rent survey is late
+        if: steps.fetch.outputs.late == '1'
+        run: |
+          echo "::error::the window closed Sept 15 without this year's NASS county cash rents; see the Fetch step"
+          exit 1
