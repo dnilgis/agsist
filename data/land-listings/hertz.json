@@ -1,18 +1,18 @@
 {
  "broker": "hertz",
- "read_utc": "2026-12-19T05:56:07Z",
+ "read_utc": "2026-12-22T16:57:57Z",
  "robots": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-22",
   "listings_allowed": true
  },
  "counts": {
-  "listings": 88,
+  "listings": 89,
   "active": 33,
-  "under_contract": 52,
+  "under_contract": 50,
   "sold": 0,
   "removed": 0,
   "current_priced": 32,
-  "current_call_for_price": 53,
+  "current_call_for_price": 51,
   "current_unplaced": 0,
   "current_states": [
    "IA",
@@ -46,7 +46,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-06",
    "tracts": 2
   },
@@ -73,7 +73,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-07",
    "tracts": 5
   },
@@ -100,9 +100,90 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-14",
    "tracts": 7
+  },
+  {
+   "id": "hertz:bw175964",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/auction/bw175964",
+   "name": "Land auction in Henry County",
+   "state": "IL",
+   "counties": [
+    "Henry"
+   ],
+   "fips": [
+    "17073"
+   ],
+   "acres": 162.46,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "auction_date": "2027-01-27",
+   "tracts": 3
+  },
+  {
+   "id": "hertz:bw176052",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/auction/bw176052",
+   "name": "Land auction in Boone County",
+   "state": "IL",
+   "counties": [
+    "Boone"
+   ],
+   "fips": [
+    "17007"
+   ],
+   "acres": 30.5,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "auction_date": "2027-01-28",
+   "tracts": 2
+  },
+  {
+   "id": "hertz:bw176002",
+   "broker": "hertz",
+   "url": "https://www.hertz.ag/real-estate/auction/bw176002",
+   "name": "Land auction in Chickasaw County",
+   "state": "IA",
+   "counties": [
+    "Chickasaw"
+   ],
+   "fips": [
+    "19037"
+   ],
+   "acres": 161,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "auction_date": "2027-01-29",
+   "tracts": 1
   },
   {
    "id": "hertz:bw19792850",
@@ -127,7 +208,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw20373222",
@@ -152,32 +233,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
-  },
-  {
-   "id": "hertz:bw20373250",
-   "broker": "hertz",
-   "url": "https://www.hertz.ag/real-estate/item/bw20373250",
-   "name": "Farmland for sale in Hancock County",
-   "state": "IA",
-   "counties": [
-    "Hancock"
-   ],
-   "fips": [
-    "19081"
-   ],
-   "acres": 80,
-   "acres_approx": true,
-   "price": null,
-   "price_low": null,
-   "price_high": null,
-   "per_acre": null,
-   "per_acre_from": null,
-   "price_reduced": false,
-   "price_note": "price not listed",
-   "status": "under contract",
-   "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw21177991",
@@ -202,7 +258,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw21325922",
@@ -227,7 +283,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw21925569",
@@ -252,7 +308,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw22386480",
@@ -277,7 +333,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw22497845",
@@ -302,7 +358,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw22586322",
@@ -327,32 +383,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
-  },
-  {
-   "id": "hertz:bw23105278",
-   "broker": "hertz",
-   "url": "https://www.hertz.ag/real-estate/item/bw23105278",
-   "name": "Farmland for sale in Clarke County",
-   "state": "IA",
-   "counties": [
-    "Clarke"
-   ],
-   "fips": [
-    "19039"
-   ],
-   "acres": 65.93,
-   "acres_approx": true,
-   "price": null,
-   "price_low": null,
-   "price_high": null,
-   "per_acre": null,
-   "per_acre_from": null,
-   "price_reduced": false,
-   "price_note": "price not listed",
-   "status": "under contract",
-   "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw24318981",
@@ -377,7 +408,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw24452553",
@@ -402,7 +433,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw24542029",
@@ -427,7 +458,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw24555902",
@@ -452,7 +483,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25051477",
@@ -477,7 +508,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25346857",
@@ -502,7 +533,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25508223",
@@ -527,7 +558,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25519930",
@@ -552,7 +583,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25582803",
@@ -577,7 +608,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25583041",
@@ -602,7 +633,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25583310",
@@ -627,7 +658,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25747293",
@@ -652,7 +683,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25767361",
@@ -677,7 +708,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25815975",
@@ -702,7 +733,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25823598",
@@ -727,7 +758,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25978880",
@@ -752,7 +783,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw25998054",
@@ -777,7 +808,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26020745",
@@ -802,7 +833,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26077778",
@@ -827,7 +858,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26092236",
@@ -852,7 +883,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26092268",
@@ -877,7 +908,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26140045",
@@ -902,7 +933,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26140591",
@@ -927,7 +958,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26141408",
@@ -952,7 +983,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26141577",
@@ -977,7 +1008,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26143103",
@@ -1002,7 +1033,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26193959",
@@ -1027,7 +1058,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26196042",
@@ -1052,7 +1083,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26209311",
@@ -1077,7 +1108,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26213643",
@@ -1102,7 +1133,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26213844",
@@ -1127,7 +1158,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26279913",
@@ -1152,7 +1183,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26319296",
@@ -1177,7 +1208,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26334899",
@@ -1202,7 +1233,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26335881",
@@ -1227,7 +1258,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26342857",
@@ -1252,7 +1283,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26499453",
@@ -1277,7 +1308,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26499954",
@@ -1302,7 +1333,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26500102",
@@ -1327,7 +1358,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26679331",
@@ -1352,7 +1383,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26679363",
@@ -1377,7 +1408,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26679414",
@@ -1402,7 +1433,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26723849",
@@ -1427,7 +1458,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26724110",
@@ -1452,7 +1483,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26747129",
@@ -1477,7 +1508,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26768117",
@@ -1502,7 +1533,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26838952",
@@ -1527,7 +1558,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26847842",
@@ -1552,7 +1583,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26871904",
@@ -1577,7 +1608,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26888464",
@@ -1602,7 +1633,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26892430",
@@ -1627,7 +1658,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26894067",
@@ -1652,7 +1683,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26895106",
@@ -1677,7 +1708,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26943452",
@@ -1702,7 +1733,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw26944092",
@@ -1727,7 +1758,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27002872",
@@ -1752,7 +1783,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27003026",
@@ -1777,7 +1808,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27100454",
@@ -1802,7 +1833,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27130525",
@@ -1827,7 +1858,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27130889",
@@ -1852,7 +1883,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27132059",
@@ -1877,7 +1908,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27132892",
@@ -1902,7 +1933,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27161999",
@@ -1927,7 +1958,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27162408",
@@ -1952,7 +1983,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27165968",
@@ -1977,7 +2008,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27169699",
@@ -2002,7 +2033,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27169752",
@@ -2027,7 +2058,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27170088",
@@ -2052,7 +2083,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27251339",
@@ -2077,7 +2108,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27479179",
@@ -2102,7 +2133,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27553335",
@@ -2127,7 +2158,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27553753",
@@ -2152,7 +2183,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27553896",
@@ -2177,7 +2208,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27554068",
@@ -2202,7 +2233,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "hertz:bw27554138",
@@ -2227,7 +2258,7 @@
    "price_note": null,
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   }
  ]
 }

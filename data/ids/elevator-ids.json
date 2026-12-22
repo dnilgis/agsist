@@ -412,7 +412,8 @@
   },
   "a00095": {
    "first": "basis:IA|RIVER VALLEY COOPERATIVE|CLINTON",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "into": "ega4yerzrr"
   },
   "a00096": {
    "first": "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK",
@@ -5685,6 +5686,12 @@
    "retire": "etq5b30exv",
    "into": "e8vdgarb75",
    "why": "folded into e8vdgarb75 by the bids repo (mergedFrom, rule declared)"
+  },
+  {
+   "on": "2026-12-22",
+   "merge": "a00095",
+   "into": "ega4yerzrr",
+   "why": "every key now matches that bids-repo row"
   }
  ],
  "keys": {
@@ -6512,7 +6519,7 @@
   "basis:IA|RIVER VALLEY COOPERATIVE|CARGILL - CEDAR RAPIDS": "ews2qyrgb4",
   "basis:IA|RIVER VALLEY COOPERATIVE|CARGILL - MUSCATINE": "ewh1y1sm7c",
   "basis:IA|RIVER VALLEY COOPERATIVE|CHS - DAVENPORT": "eks6kf513r",
-  "basis:IA|RIVER VALLEY COOPERATIVE|CLINTON": "a00095",
+  "basis:IA|RIVER VALLEY COOPERATIVE|CLINTON": "ega4yerzrr",
   "basis:IA|RIVER VALLEY COOPERATIVE|DEWITT": "ekeqk7ge0q",
   "basis:IA|RIVER VALLEY COOPERATIVE|DONAHUE": "ezmvh17vb0",
   "basis:IA|RIVER VALLEY COOPERATIVE|DYERSVILLE": "ernfzav5bw",
