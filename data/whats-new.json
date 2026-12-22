@@ -23,6 +23,13 @@
    "link": "/cash-bids/company/adm"
   },
   {
+   "id": "2026-12-21-basis-history-unread-boards",
+   "date": "2026-12-21",
+   "title": "Basis history leaves out boards we no longer read",
+   "line": "Basis history, sparklines and weekly state basis now leave out the elevators whose bid boards we no longer read. Past weeks were recomputed without them.",
+   "link": "/cash-bids"
+  },
+  {
    "id": "2026-12-21-custom-rates-fixes",
    "date": "2026-12-21",
    "title": "Custom rates: your state first, fuller quote ranges",

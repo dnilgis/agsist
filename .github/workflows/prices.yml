@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '11 * * * *'
+    - cron: '35 * * * *'
 
 concurrency:
   group: fetch-prices
@@ -34,11 +34,15 @@ jobs:
             7)       [ "$HM" -ge 1845 ] && OPEN=1 ;;
             1|2|3|4) { [ "$HM" -lt 1400 ] || [ "$HM" -ge 1845 ]; } && OPEN=1 ;;
             5)       { [ "$HM" -lt 1400 ] || [ "$HM" -ge 2330 ]; } && OPEN=1 ;;
-            6)       [ "$HM" -lt 200 ] && OPEN=1 ;;
+            6)       { [ "$HM" -lt 200 ] || { [ "$HM" -ge 700 ] && [ "$HM" -lt 800 ]; }; } && OPEN=1 ;;
           esac
           MIN=$(( 10#$(TZ=America/Chicago date +%M) ))
-          if [ "$EVENT" = "workflow_dispatch" ] && [ "$IN_FORCE" != "true" ] && [ "$MIN" -ge 15 ]; then
-            { [ "$DOW" -le 5 ] && [ "$HM" -ge 745 ] && [ "$HM" -lt 1400 ]; } || { OPEN=0; echo "off the day session: only the first dispatch of each hour fetches"; }
+          if [ "$IN_FORCE" != "true" ] && { [ "$MIN" -lt 25 ] || [ "$MIN" -ge 45 ]; }; then
+            if [ "$EVENT" = "schedule" ]; then
+              echo "minute $MIN: a late scheduled run, let through to the snapshot check"
+            else
+              OPEN=0; echo "minute $MIN: the hourly snapshot fetch runs between :25 and :44 only"
+            fi
           fi
           [ "$IN_FORCE" = "true" ] && OPEN=1
           echo "CT day $DOW, $HM -> open=$OPEN"
@@ -81,15 +85,21 @@ jobs:
           python scripts/test_overnight_settle.py
           python scripts/test_grain_symbols.py
           python scripts/test_nearby.py
+          if [ -f scripts/test_ds45.py ]; then python scripts/test_ds45.py; else echo "scripts/test_ds45.py not on the engine yet: skipped"; fi
 
       - name: Fetch once
         env:
+          IN_FORCE: ${{ inputs.force }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAGES_FROM_ACTIONS: ${{ vars.PAGES_FROM_ACTIONS }}
         run: |
           set -uo pipefail
           git config user.name  "AGSIST Bot"
           git config user.email "bot@agsist.com"
+
+          if [ "${IN_FORCE:-false}" != "true" ] && python3 -c "import json,sys,datetime as d; sys.path.insert(0,'scripts'); import ds45; sys.exit(0 if ds45.snapshot_in(json.load(open('data/prices.json')), d.datetime.now(d.timezone.utc)) else 1)" 2>/dev/null; then
+            echo "the newest snapshot that may be published is already in data/prices.json: nothing to fetch"; exit 0
+          fi
 
           python scripts/fetch_prices.py || echo "fetch_prices.py exited non-zero (kept last values)"
 
@@ -113,6 +123,10 @@ jobs:
             done
             [ "$pushed" = "0" ] && echo "::warning::could not push this cycle; will retry next cycle"
             [ "$pushed" = "1" ] && bash .github/pages-kick.sh
+            copy_ok=1
+            if [ -f scripts/ds45_copy.py ]; then
+              python scripts/ds45_copy.py --check markets.html index.html corn-futures-prices.html soybean-futures-prices.html wheat-futures-prices.html || copy_ok=0
+            fi
 
             if [ "$pushed" = "1" ]; then
               gh workflow run daily.yml \
@@ -120,6 +134,7 @@ jobs:
                 && echo "briefing heartbeat sent" \
                 || echo "::warning::briefing heartbeat could not be sent this cycle"
             fi
+            [ "$copy_ok" = "1" ] || exit 1
           else
             echo "no price change this cycle"
           fi
