@@ -2,6 +2,6 @@
  "id": "2026-12-22-close-label",
  "date": "2026-12-22",
  "title": "Weekend futures prices",
- "line": "When energy and metals markets are closed, the markets board and the fertilizer page call the price the last trade before the close, not an hourly snapshot.",
+ "line": "With energy and metals markets closed, the markets board and fertilizer page show the last trade before the close, not a snapshot.",
  "link": "/markets"
 }
