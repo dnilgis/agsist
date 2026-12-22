@@ -865,8 +865,9 @@ Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.j
 fetch('/data/prices.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
   if(!data){noAfford();return;}var q=data.quotes||{};
   // Henry Hub: the NG=F front-month quote, dated by its own close_date (2026-10-16: it showed no date at all).
+  // A last trade with no snapshot_at is a finished session's close (a weekend or a holiday), not a snapshot (Dec 22, 2026).
   var ng=q.natgas||null;if(ng){var price=ng.close||ng.price||ng.last||null;var el=document.getElementById('natgas-price');var nd=/^\d{4}-\d{2}-\d{2}$/.test(ng.close_date||'')?ng.close_date:null;
-    if(el&&price!=null&&nd){el.textContent='$'+parseFloat(price).toFixed(3);var nw=document.getElementById('natgas-when');if(nw)nw.textContent='NYMEX front-month futures, '+(ng.close_kind==='settle'?'settled ':ng.close_kind==='last'?'hourly snapshot, not the settle, ':'as of ')+shortDate(nd)+', '+nd.slice(0,4);}}
+    if(el&&price!=null&&nd){el.textContent='$'+parseFloat(price).toFixed(3);var nw=document.getElementById('natgas-when');if(nw)nw.textContent='NYMEX front-month futures, '+(ng.close_kind==='settle'?'settled ':ng.close_kind==='last'?(ng.snapshot_at?'hourly snapshot, not the settle, ':'last trade before the close, '):'as of ')+shortDate(nd)+', '+nd.slice(0,4);}}
   var dc=decCorn(q,new Date(),data.fetched);
   if(dc){STATE.cornPx=dc.px;STATE.cornLabel=dc.label;STATE.cornDate=dc.date;renderAfford();}
   if(!STATE.cornPx)noAfford();
