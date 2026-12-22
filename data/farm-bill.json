@@ -1,7 +1,7 @@
 {
  "_comment": "AGSIST farm-bill page data. pills, tldr, next90, compare and tracker are baked into static HTML so crawlers see them. byOperation, detailNote, titles and ledger are NOT baked: components/farm-bill.js fetches this file and renders them only when a reader clicks, so they add nothing to the page weight. HTML entities allowed in text fields. Keep <b> for emphasis. A past date drops out by itself: each next90 item, and any <span data-until=\"YYYY-MM-DD\"> in a baked field, shows through that day and is gone the next (build_farmbill.py and components/farm-bill.js).",
- "updated": "2026-12-16",
- "updated_display": "Dec 16, 2026",
+ "updated": "2026-12-22",
+ "updated_display": "Dec 22, 2026",
  "pills": [
   {
    "cls": "live",
@@ -9,7 +9,11 @@
   },
   {
    "cls": "live",
-   "html": "Senate cleared a first vote <b>83&ndash;6</b> &middot; <b>no final vote yet</b> &middot; Dec 16, 2026"
+   "html": "Senate passed it <b>88&ndash;9</b>, unchanged &middot; Dec 18, 2026"
+  },
+  {
+   "cls": "warn",
+   "html": "With the President &middot; <b>no signature in the record</b> &middot; Dec 20, 2026"
   },
   {
    "cls": "live",
@@ -20,7 +24,7 @@
  "tldr": [
   {
    "k": "Status",
-   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, passed the House 376&ndash;43 on Dec 11. On Dec 14 the Senate cleared a first vote on it, 83&ndash;6. That vote is not passage. <b>It is not law.</b> The older House bill, H.R.&nbsp;7567, and the Senate's S.&nbsp;5526 (Calendar No.&nbsp;683) have not moved since."
+   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, passed the House 376&ndash;43 on Dec 11 and the Senate 88&ndash;9 on Dec 18, unchanged. It went to the President Dec 18. <b>It is not law until it is signed.</b> The older House bill, H.R.&nbsp;7567, and the Senate's S.&nbsp;5526 (Calendar No.&nbsp;683) have not moved since."
   },
   {
    "k": "The money",
@@ -37,7 +41,7 @@
   },
   {
    "k": "Next step",
-   "v": "<b>None scheduled</b> for the vote to pass H.R.&nbsp;11270, or for S.&nbsp;5526. Being on the calendar does not schedule a vote. If the Senate passes H.R.&nbsp;11270 unchanged, it goes to the President."
+   "v": "<b>The President's signature</b> on H.R.&nbsp;11270. The official record, last updated Dec 20, shows none yet. For S.&nbsp;5526: None scheduled. Being on the calendar does not schedule a vote."
   },
   {
    "k": "Not in either bill",
@@ -48,7 +52,7 @@
   {
    "k": "Status &amp; length",
    "h": "Passed the House 224&ndash;200 on Apr 30; received in the Senate May 19; ~800 pages; CBO-scored.",
-   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Dec 16."
+   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Dec 22. The Senate passed H.R.&nbsp;11270 instead, Dec 18."
   },
   {
    "k": "Overall cost",
@@ -125,21 +129,21 @@
   },
   {
    "stage": "Senate floor",
-   "desc": "Needs 60 votes. S.&nbsp;5526 has been on the Senate calendar since Sep 24; <b>no vote is scheduled</b> on it as of Dec 16",
+   "desc": "Needs 60 votes. S.&nbsp;5526 has been on the Senate calendar since Sep 24; <b>no vote is scheduled</b> on it as of Dec 22",
    "mk": "now",
    "label": "not set"
   },
   {
    "stage": "Senate floor (compromise bill)",
-   "desc": "<b>H.R.&nbsp;11270</b> passed the House 376&ndash;43 Dec 11. The Senate cleared a first vote on it 83&ndash;6 on Dec 14. No date is set for the vote to pass it",
-   "mk": "now",
-   "label": "pending"
+   "desc": "<b>H.R.&nbsp;11270</b> passed the House 376&ndash;43 Dec 11. The Senate cleared a first vote 83&ndash;6 Dec 14, ended debate 92&ndash;7 Dec 17 and <b>passed it 88&ndash;9, unchanged, on Dec 18</b>",
+   "mk": "done",
+   "label": "passed"
   },
   {
    "stage": "Enactment",
-   "desc": "Must pass both chambers before this Congress ends Jan 3, 2027",
-   "mk": "next",
-   "label": "ahead"
+   "desc": "Passed both chambers. Presented to the President Dec 18; the official record, last updated Dec 20, shows no signature yet",
+   "mk": "now",
+   "label": "unsigned"
   },
   {
    "stage": "Deadline",
@@ -167,7 +171,7 @@
    "date": "Jan 3, 2027",
    "iso": "2027-01-03",
    "what": "This Congress ends",
-   "means": "Bills not passed by then die, H.R. 11270 and S. 5526 included."
+   "means": "Bills not passed by then die, S. 5526 included. H.R. 11270 passed both chambers Dec 18."
   }
  ],
  "next90_outcomes": [
@@ -533,10 +537,10 @@
  ],
  "ledgerNote": "Separately, H.R. 7567 authorizes <b>$22.5B</b> in discretionary spending over ten years (with ~$21.4B in estimated outlays), money that only flows if future appropriations bills provide it. Commodities and Crop Insurance carry no specific discretionary authorizations. We have not found a CBO score for the Senate bill (S.&nbsp;5526) as of Oct 15; the table reflects the House bill only.",
  "status_facts": {
-  "_note": "Primary-source checks, read Dec 16, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next scheduled step: none found; never invent a date.",
-  "checked": "2026-12-16",
-  "checked_display": "Dec 16, 2026",
-  "next_step": "none found for S. 5526 or H.R. 7567 in GPO bill status records (updated Dec 11, 2026) as of Dec 16, 2026; H.R. 11270 passed the House 376-43 Dec 11 (Roll no. 355); on Dec 14 the Senate invoked cloture on the motion to proceed 83-6 (Record Vote Number 307); the GPO record updated 2026-12-15T16:22Z shows no passage vote and no date for one",
+  "_note": "Primary-source checks, read Dec 22, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next step: the President's signature on H.R. 11270, presented Dec 18; never invent a date.",
+  "checked": "2026-12-22",
+  "checked_display": "Dec 22, 2026",
+  "next_step": "H.R. 11270 passed the House 376-43 Dec 11 (Roll no. 355) and passed the Senate without amendment 88-9 Dec 18 (Record Vote Number 317), after cloture 83-6 on the motion to proceed Dec 14 (307) and 92-7 on the bill Dec 17 (315); presented to the President Dec 18; the GPO record updated 2026-12-20T12:08Z shows no signature. None found for S. 5526 (record updated 2026-12-16) or H.R. 7567 (record updated 2026-12-21). All read 2026-12-22 from the references branch copies fetched 2026-12-22T02:24Z",
   "bills": [
    {
     "id": "S.5526",
@@ -546,7 +550,7 @@
     "committee_business_meeting": "2026-09-16",
     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-11, read 2026-12-16"
+     "GPO bill status XML, updated 2026-12-16, read 2026-12-22"
     ]
    },
    {
@@ -557,7 +561,7 @@
     "received_in_senate": "2026-05-19",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-11, read 2026-12-16"
+     "GPO bill status XML, updated 2026-12-21, read 2026-12-22"
     ]
    }
   ],
@@ -607,11 +611,17 @@
    "id": "H.R.11270",
    "name": "Farm, Food, and National Security Act of 2026",
    "introduced": "2026-12-09",
-   "action": "Rule H. Res. 1693 reported Dec 9 and passed the House Dec 10; passed the House 376-43 Dec 11 (Roll no. 355); received in the Senate Dec 11, motion to proceed made and cloture motion on it presented Dec 11",
+   "action": "Rule H. Res. 1693 reported Dec 9 and passed the House Dec 10; passed the House 376-43 Dec 11 (Roll no. 355); received in the Senate Dec 11, motion to proceed made and cloture motion on it presented Dec 11; cloture on the motion to proceed invoked 83-6 Dec 14 (Record Vote 307); cloture on the bill invoked 92-7 Dec 17 (315); passed the Senate without amendment 88-9 Dec 18 (317); presented to the President Dec 18",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
    "also_checked": [
-    "GPO bill status XML, updated 2026-12-12T11:56Z, read 2026-12-14"
+    "GPO bill status XML, updated 2026-12-20T12:08Z, read 2026-12-22"
    ]
+  },
+  "aid": {
+   "what": "the extra farm aid in the 60-second read (about $11B, Boozman Dec 2, Agri-Pulse Dec 3)",
+   "checked": "2026-12-16",
+   "checked_display": "Dec 16, 2026",
+   "why": "Not re-checked Dec 22: none of the four GPO bill records read Dec 22 carries it, and no other source was read, so the cell keeps its Dec 16 day"
   }
  },
  "inline": {
