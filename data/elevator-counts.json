@@ -1,6 +1,6 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-22T04:03:40Z",
+ "generated": "2026-12-22T06:42:13Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
   "elevators": 1853,
@@ -152,11 +152,11 @@
   "WY"
  ],
  "coverage": {
-  "generated": "2026-12-21T12:50:20.917Z",
-  "read": 2090,
-  "held": 72,
-  "quiet": 258,
-  "known": 5851,
-  "elevators": 8271
+  "generated": "2026-12-22T06:09:15.483Z",
+  "read": 197,
+  "held": 1809,
+  "quiet": 267,
+  "known": 5996,
+  "elevators": 8269
  }
 }
