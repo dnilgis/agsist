@@ -350,8 +350,9 @@
     return 'Updated ' + s.at;
   }
   /* A whole board: "Oct 16 settle where posted, hourly snapshot at 1:05 am CT otherwise. Read 1:46 am CT"
-     ("latest hourly snapshot" only for a last trade with no snapshot time, which the DS-45 file never writes;
-     the twin of seed_static.mk_board, word for word) */
+     (the twin of seed_static.mk_board, word for word). A last trade with no snapshot time is a finished
+     session's close: the DS-45 file writes one for energy and metals once their session has ended (a weekend,
+     a holiday), so the board says "last trade before the close", never "snapshot" (Dec 22, 2026). */
   /* 2026-10-20: cards on different settle dates show the range ("Oct 16 to
      Oct 19 settles"), never the newest alone (a card one session behind read
      as current). Twin: seed_static.py mk_board. */
@@ -368,8 +369,8 @@
     var sw = st ? (lo && lo !== st ? isoDay(lo, now) + ' to ' + isoDay(st, now) + ' settles' : isoDay(st, now) + ' settle') : '';
     var sn = snap ? clock(snap, now) : '';
     if (st && !last) out = sw;
-    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest hourly snapshot') + ' otherwise';
-    else out = sn ? SNAP + sn : 'Latest hourly snapshots';
+    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'last trade before the close') + ' otherwise';
+    else out = sn ? SNAP + sn : 'Last trades before the close';
     return out + (read ? '. Read ' + read : '');
   }
   /* The same moment in the few words a small box holds (a card, the hero, a status line): the
