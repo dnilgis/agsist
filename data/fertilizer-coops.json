@@ -1,6 +1,6 @@
 {
  "source": "Posted retail fertilizer prices on co-op websites",
- "generated": "2026-12-22T06:35:52Z",
+ "generated": "2026-12-22T13:56:29Z",
  "checked": "2026-12-22T06:35:52Z",
  "stale_days": 60,
  "min_median": 2,
@@ -387,7 +387,7 @@
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-22T06:35:52Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -500,7 +500,7 @@
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-22T06:35:52Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -689,7 +689,7 @@
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-22T06:35:52Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -940,7 +940,7 @@
    "sheet": "https://s3.amazonaws.com/media.agricharts.com/sites/1041/2026-12-25.pdf",
    "fetched": "2026-12-22T06:35:52Z",
    "ok": true,
-   "note": null
+   "note": "co-op page fetch failed: URLError: <urlopen error timed out>; read the newest sheet on file, 2026-12-25.pdf"
   },
   {
    "id": "bartlett-ks",
@@ -1118,7 +1118,7 @@
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-22T06:35:52Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -1174,7 +1174,7 @@
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-22T06:35:52Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   }
