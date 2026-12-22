@@ -1,6 +1,6 @@
 {
  "schema": "agsist-daily-edge/1",
- "generated": "2026-12-21T12:04:12Z",
+ "generated": "2026-12-22T13:03:43Z",
  "label": "Only on AGSIST",
  "note": "From the elevator boards AGSIST reads.",
  "facts": [
@@ -8,60 +8,60 @@
    "id": "cash_change_corn",
    "crop": "corn",
    "kind": "cash_change",
-   "sentence": "On Friday, Dec 18, 1,495 of the 1,756 elevators AGSIST reads with the same delivery month both days posted a lower cash corn bid than Thursday, 127 a higher one; 191 changed their basis, 35 weaker and 156 stronger.",
-   "key": "1,495 of the 1,756 elevators",
-   "detail": "134 unchanged; median change 1¢ lower. Biggest state move: Kansas, 1¼¢ lower (232 elevators).",
-   "value": -1.0,
+   "sentence": "On Monday, Dec 21, 1,616 of the 1,617 elevators AGSIST reads with the same delivery month both days posted a higher cash corn bid than Friday; 89 changed their basis, 17 weaker and 72 stronger.",
+   "key": "1,616 of the 1,617 elevators",
+   "detail": "1 unchanged; median change 7½¢ higher. Biggest state move: Kansas, 8¢ higher (228 elevators).",
+   "value": 7.5,
    "unit": "cents per bushel, median change in cash bid",
-   "comparison": "last posted bid on 2026-12-18 vs 2026-12-17, same board, crop and delivery period",
-   "n": 1756,
-   "down": 1495,
-   "up": 127,
-   "unchanged": 134,
-   "basis_changed": 191,
-   "basis_weaker": 35,
-   "basis_stronger": 156,
+   "comparison": "last posted bid on 2026-12-21 vs 2026-12-18, same board, crop and delivery period",
+   "n": 1617,
+   "down": 0,
+   "up": 1616,
+   "unchanged": 1,
+   "basis_changed": 89,
+   "basis_weaker": 17,
+   "basis_stronger": 72,
    "outliers": 0,
    "states": [
     {
      "state": "KS",
      "name": "Kansas",
-     "n": 232,
-     "median_cents": -1.25
-    },
-    {
-     "state": "IN",
-     "name": "Indiana",
-     "n": 71,
-     "median_cents": -1.25
-    },
-    {
-     "state": "OK",
-     "name": "Oklahoma",
-     "n": 44,
-     "median_cents": -1.25
-    },
-    {
-     "state": "TX",
-     "name": "Texas",
-     "n": 16,
-     "median_cents": -1.25
-    },
-    {
-     "state": "IA",
-     "name": "Iowa",
-     "n": 348,
-     "median_cents": -1.0
+     "n": 228,
+     "median_cents": 8.0
     },
     {
      "state": "IL",
      "name": "Illinois",
-     "n": 249,
-     "median_cents": -1.0
+     "n": 218,
+     "median_cents": 8.0
+    },
+    {
+     "state": "NE",
+     "name": "Nebraska",
+     "n": 204,
+     "median_cents": 8.0
+    },
+    {
+     "state": "WI",
+     "name": "Wisconsin",
+     "n": 108,
+     "median_cents": 8.0
+    },
+    {
+     "state": "OH",
+     "name": "Ohio",
+     "n": 69,
+     "median_cents": 8.0
+    },
+    {
+     "state": "IN",
+     "name": "Indiana",
+     "n": 51,
+     "median_cents": 8.0
     }
    ],
-   "as_of": "2026-12-18",
-   "from": "2026-12-17",
+   "as_of": "2026-12-21",
+   "from": "2026-12-18",
    "source": "AGSIST elevator network, last posted bid per trading day (data/bids-prev)",
    "url": "/cash-bids",
    "link_text": "Cash bids near you"
@@ -70,60 +70,60 @@
    "id": "cash_change_soybeans",
    "crop": "soybeans",
    "kind": "cash_change",
-   "sentence": "On Friday, Dec 18, 1,483 of the 1,498 elevators AGSIST reads with the same delivery month both days posted a higher cash soybean bid than Thursday, 12 a lower one; 67 changed their basis, 29 weaker and 38 stronger.",
-   "key": "1,483 of the 1,498 elevators",
-   "detail": "3 unchanged; median change 3¢ higher. Biggest state move: South Dakota, 4¢ higher (88 elevators).",
-   "value": 3.0,
+   "sentence": "On Monday, Dec 21, all 1,386 elevators AGSIST reads with the same delivery month both days posted a higher cash soybean bid than Friday; 127 changed their basis, 79 weaker and 48 stronger.",
+   "key": "all 1,386 elevators",
+   "detail": "0 unchanged; median change 25¢ higher. Biggest state move: Oklahoma, 25¼¢ higher (42 elevators).",
+   "value": 25.0,
    "unit": "cents per bushel, median change in cash bid",
-   "comparison": "last posted bid on 2026-12-18 vs 2026-12-17, same board, crop and delivery period",
-   "n": 1498,
-   "down": 12,
-   "up": 1483,
-   "unchanged": 3,
-   "basis_changed": 67,
-   "basis_weaker": 29,
-   "basis_stronger": 38,
+   "comparison": "last posted bid on 2026-12-21 vs 2026-12-18, same board, crop and delivery period",
+   "n": 1386,
+   "down": 0,
+   "up": 1386,
+   "unchanged": 0,
+   "basis_changed": 127,
+   "basis_weaker": 79,
+   "basis_stronger": 48,
    "outliers": 0,
    "states": [
     {
-     "state": "SD",
-     "name": "South Dakota",
-     "n": 88,
-     "median_cents": 4.0
+     "state": "OK",
+     "name": "Oklahoma",
+     "n": 42,
+     "median_cents": 25.25
     },
     {
-     "state": "ND",
-     "name": "North Dakota",
-     "n": 58,
-     "median_cents": 4.0
+     "state": "IA",
+     "name": "Iowa",
+     "n": 269,
+     "median_cents": 25.0
     },
     {
-     "state": "IN",
-     "name": "Indiana",
-     "n": 57,
-     "median_cents": 3.5
-    },
-    {
-     "state": "MO",
-     "name": "Missouri",
-     "n": 25,
-     "median_cents": 3.5
-    },
-    {
-     "state": "MI",
-     "name": "Michigan",
-     "n": 23,
-     "median_cents": 3.5
+     "state": "KS",
+     "name": "Kansas",
+     "n": 193,
+     "median_cents": 25.0
     },
     {
      "state": "MN",
      "name": "Minnesota",
-     "n": 136,
-     "median_cents": 3.375
+     "n": 121,
+     "median_cents": 25.0
+    },
+    {
+     "state": "SD",
+     "name": "South Dakota",
+     "n": 88,
+     "median_cents": 25.0
+    },
+    {
+     "state": "IN",
+     "name": "Indiana",
+     "n": 41,
+     "median_cents": 25.0
     }
    ],
-   "as_of": "2026-12-18",
-   "from": "2026-12-17",
+   "as_of": "2026-12-21",
+   "from": "2026-12-18",
    "source": "AGSIST elevator network, last posted bid per trading day (data/bids-prev)",
    "url": "/cash-bids",
    "link_text": "Cash bids near you"
@@ -132,36 +132,36 @@
    "id": "over_futures_corn",
    "crop": "corn",
    "kind": "over_futures",
-   "sentence": "Of 1,703 elevators AGSIST reads with a fresh corn bid on Dec 21, 181 were paying over futures, most of them in Indiana (36).",
-   "key": "181 were paying over futures",
-   "detail": "1,479 under futures, 43 even. Each board against the futures month it names.",
-   "value": 181,
+   "sentence": "Of 1,618 elevators AGSIST reads with a fresh corn bid on Dec 22, 147 were paying over futures, most of them in Colorado (24).",
+   "key": "147 were paying over futures",
+   "detail": "1,431 under futures, 40 even. Each board against the futures month it names.",
+   "value": 147,
    "unit": "elevators bidding over futures",
    "comparison": "basis now on each board's nearest open delivery, boards posted within 36 hours",
-   "n": 1703,
-   "over": 181,
-   "under": 1479,
-   "even": 43,
+   "n": 1618,
+   "over": 147,
+   "under": 1431,
+   "even": 40,
    "states": [
-    {
-     "state": "IN",
-     "name": "Indiana",
-     "n": 36
-    },
     {
      "state": "CO",
      "name": "Colorado",
      "n": 24
     },
     {
+     "state": "IN",
+     "name": "Indiana",
+     "n": 20
+    },
+    {
      "state": "KS",
      "name": "Kansas",
-     "n": 20
+     "n": 17
     },
     {
      "state": "OH",
      "name": "Ohio",
-     "n": 19
+     "n": 16
     },
     {
      "state": "TX",
@@ -169,7 +169,7 @@
      "n": 16
     }
    ],
-   "as_of": "2026-12-21",
+   "as_of": "2026-12-22",
    "source": "AGSIST elevator network, live board basis (merged-index.json)",
    "url": "/cash-bids",
    "link_text": "Cash bids near you"
