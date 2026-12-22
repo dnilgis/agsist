@@ -384,12 +384,10 @@ jobs:
             if [ -s /tmp/ld-deleted.z ]; then xargs -0 git rm -q --ignore-unmatch -- < /tmp/ld-deleted.z; fi
             python3 scripts/land_keep_stamp_only.py data/land
             git add data/land
-            # one path at a time: git add refuses the whole list when one path is missing (a tree with no farmland-sales/)
-            if [ "$PAGES" = "success" ] && [ -d land-sales ]; then
-              for p in land-sales farmland-sales data/land-sales data/pointers/land-sales.json sitemap-land-sales.xml; do
-                if [ -e "$p" ]; then git add -- "$p" || true; fi
-              done
-            fi
+            if [ "$PAGES" = "success" ] && [ -d land-sales ]; then git add land-sales data/land-sales sitemap-land-sales.xml || true; fi
+            # the old farmland-sales copies and the pointer list each on their own, so a tree without one still stages the rest
+            if [ "$PAGES" = "success" ] && [ -d farmland-sales ]; then git add farmland-sales || true; fi
+            if [ "$PAGES" = "success" ] && [ -f data/pointers/land-sales.json ]; then git add data/pointers/land-sales.json || true; fi
             python3 scripts/generated_sets.py dependents land-sales --stage || true
             if git diff --staged --quiet; then echo "No change."; exit 0; fi
             git commit -m "Update land data $(date -u +%Y-%m-%dT%H:%M:%SZ) [skip ci]"
