@@ -1,0 +1,1 @@
+{"date":"2026-12-22","units":"integer cents per bushel","columns":["state","facility","city","commodity","symbol","deliveryMonth","from","to","idx"],"idCols":["elevId","fips","fipsSure"],"ids":[["e6hxtr1aw6","20135",true]],"changes":[["KS","MIDLAND MARKETING","BROWNELL","corn","4.4875S","CASH",-30,-35,0]]}
