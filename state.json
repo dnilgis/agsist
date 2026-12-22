@@ -6890,6 +6890,7 @@
   "2026_ADMLivestockLrp_Daily_20261217.zip": 17900,
   "2026_ADMLivestockLrp_Daily_20261218.zip": 17892,
   "2026_ADMLivestockLrp_Daily_20261219.zip": 17898,
+  "2026_ADMLivestockLrp_Daily_20261222.zip": 17886,
   "2027_ADMLivestockLrp_Daily_20260701.zip": 1432416,
   "2027_ADMLivestockLrp_Daily_20260702.zip": 1430101,
   "2027_ADMLivestockLrp_Daily_20260706.zip": 1433495,
@@ -7019,11 +7020,10 @@
   "2027_ADMLivestockLrp_Daily_20261217.zip": 1461223,
   "2027_ADMLivestockLrp_Daily_20261218.zip": 40879,
   "2027_ADMLivestockLrp_Daily_20261219.zip": 10133,
-  "2027_ADMLivestockLrp_Daily_20261221.zip": 1454460
+  "2027_ADMLivestockLrp_Daily_20261221.zip": 1454460,
+  "2027_ADMLivestockLrp_Daily_20261222.zip": 10146
  },
  "listed": {
-  "2026_ADMLivestockLrp_Daily_20251231.zip": "2025-12-31T14:18",
-  "2026_ADMLivestockLrp_Daily_20260101.zip": "2026-01-01T08:36",
   "2026_ADMLivestockLrp_Daily_20260102.zip": "2026-01-02T14:18",
   "2026_ADMLivestockLrp_Daily_20260103.zip": "2026-01-03T08:35",
   "2026_ADMLivestockLrp_Daily_20260105.zip": "2026-01-05T14:24",
@@ -7292,6 +7292,7 @@
   "2026_ADMLivestockLrp_Daily_20261217.zip": "2026-12-17T08:36",
   "2026_ADMLivestockLrp_Daily_20261218.zip": "2026-12-18T08:36",
   "2026_ADMLivestockLrp_Daily_20261219.zip": "2026-12-20T13:11",
+  "2026_ADMLivestockLrp_Daily_20261222.zip": "2026-12-22T08:35",
   "2027_ADMLivestockLrp_Daily_20260701.zip": "2026-07-01T14:58",
   "2027_ADMLivestockLrp_Daily_20260702.zip": "2026-07-02T14:23",
   "2027_ADMLivestockLrp_Daily_20260706.zip": "2026-07-06T14:29",
@@ -7421,7 +7422,8 @@
   "2027_ADMLivestockLrp_Daily_20261217.zip": "2026-12-17T14:39",
   "2027_ADMLivestockLrp_Daily_20261218.zip": "2026-12-18T14:52",
   "2027_ADMLivestockLrp_Daily_20261219.zip": "2026-12-20T13:11",
-  "2027_ADMLivestockLrp_Daily_20261221.zip": "2026-12-21T14:17"
+  "2027_ADMLivestockLrp_Daily_20261221.zip": "2026-12-21T14:17",
+  "2027_ADMLivestockLrp_Daily_20261222.zip": "2026-12-22T08:35"
  },
  "sob": {
   "lrp_2003.zip": {
@@ -7528,12 +7530,12 @@
  "stats": {
   "aev_deleted": 0,
   "aev_restated": 923,
-  "aev_rows": 739363,
+  "aev_rows": 739520,
   "last_run": {
    "failed": 0,
    "left": 0,
-   "read": 1,
-   "seconds": 3,
+   "read": 2,
+   "seconds": 1,
    "stopped_for_time": false,
    "unreadable": 0
   },
@@ -7556,5 +7558,5 @@
    "tries": 3
   }
  },
- "updated": "2026-12-21T20:26:24Z"
+ "updated": "2026-12-22T15:25:33Z"
 }
