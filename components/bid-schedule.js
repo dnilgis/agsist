@@ -1,7 +1,8 @@
 /* WHEN THE BIDS NETWORK READS A BOARD: the one place agsist keeps the read schedule (components/bid-schedule.js).
  *
  * The owner cut bid-board reads to two a trading day, about 09:00 and 13:45 Central, on CBOT session days only,
- * for every board (dnilgis/bids lib/schedule.mjs). A 13:45 Friday read is the newest read there will be until
+ * for every board read off the elevators' own pages (dnilgis/bids lib/schedule.mjs); partner feeds, posted and
+ * emailed boards stay off it (offSchedulePlatforms). A 13:45 Friday read is the newest read there will be until
  * Monday's 09:00 read, so it is current overnight, all weekend and over a holiday. A price is behind its reads
  * once a slot has come and gone, read window and all, with no newer read; it leaves the site once
  * SLOTS_BEFORE_WITHDRAWAL slots have passed that way (never sooner than the 14 hours every board had before).
@@ -17,11 +18,12 @@
 
   var CONFIG = /*bid-schedule*/{
     "slotsCT": ["09:00", "13:45"],
-    "windowMin": 50,
+    "windowMin": 120,
     "slackMin": 5,
     "slotsBeforeWithdrawal": 2,
     "withdrawH": 14,
-    "from": "2026-12-21T15:53:35Z"
+    "from": "2026-12-21T15:53:35Z",
+    "offSchedulePlatforms": ["emmert-cash-bids", "agsist-portal", "first-party", "bunge-email"]
   }/*end-bid-schedule*/;
 
   var CBOT_CLOSED = { '2026-11-26': 1, '2026-12-25': 1, '2027-01-01': 1, '2027-01-18': 1, '2027-02-15': 1, '2027-03-26': 1,
@@ -75,9 +77,12 @@
     var n = CONFIG.slotsBeforeWithdrawal, s = slotsBefore(nowMs - CONFIG.windowMin * MIN, n);
     return s.length < n || readMs >= s[n - 1] - CONFIG.slackMin * MIN;
   }
-  /* Does the schedule govern this index row at nowMs? Every board read by the network, from CONFIG.from on; a board
-     pasted by hand keeps its own seven-day line. */
-  function applies(s, nowMs) { return nowMs >= FROM && !(s && s.pasted === true); }
+  /* Does the schedule govern this index row at nowMs? Every board read by the network, from CONFIG.from on, except
+     partner feeds, the elevators' own posting page, first-party files and emailed boards (offSchedulePlatforms: read
+     every pass or when a file comes) and a board pasted by hand (its own seven-day line). */
+  function applies(s, nowMs) {
+    return nowMs >= FROM && !(s && s.pasted === true) && CONFIG.offSchedulePlatforms.indexOf(String((s && s.platform) || '')) < 0;
+  }
 
   var api = { CONFIG: CONFIG, CBOT_CLOSED: CBOT_CLOSED, sessionDay: sessionDay, slotsBefore: slotsBefore,
               lastClosedSlot: lastClosedSlot, missedSlot: missedSlot, publishes: publishes, applies: applies };
