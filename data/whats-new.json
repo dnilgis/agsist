@@ -30,20 +30,6 @@
    "link": "/corn-futures-prices"
   },
   {
-   "id": "2026-12-21-futures-hourly-snapshot",
-   "date": "2026-12-21",
-   "title": "Futures: one snapshot an hour",
-   "line": "Futures prices are now a snapshot taken at five past each hour, Central time. A day's settle shows from 7 am CT the next morning.",
-   "link": "/markets"
-  },
-  {
-   "id": "2026-12-21-futures-labels-named",
-   "date": "2026-12-21",
-   "title": "Futures labels say what the price is",
-   "line": "Fast Facts, the price pages and the grain tools name each futures price as the hourly snapshot and its time, or the settle and its day.",
-   "link": "/fast-facts"
-  },
-  {
    "id": "2026-12-21-prf-interval-card",
    "date": "2026-12-21",
    "title": "PRF: interval card fixes",
