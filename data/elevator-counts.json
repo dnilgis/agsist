@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-22T13:03:21Z",
+ "generated": "2026-12-22T15:08:10Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 1853,
-  "towns": 1462
+  "elevators": 1694,
+  "towns": 1368
  },
  "states": {
   "AL": {
@@ -16,8 +16,8 @@
    "towns": 12
   },
   "CO": {
-   "elevators": 26,
-   "towns": 20
+   "elevators": 25,
+   "towns": 19
   },
   "FL": {
    "elevators": 1,
@@ -28,52 +28,52 @@
    "towns": 1
   },
   "IA": {
-   "elevators": 356,
-   "towns": 251
+   "elevators": 319,
+   "towns": 229
   },
   "ID": {
    "elevators": 1,
    "towns": 1
   },
   "IL": {
-   "elevators": 236,
-   "towns": 168
+   "elevators": 173,
+   "towns": 135
   },
   "IN": {
-   "elevators": 57,
-   "towns": 49
+   "elevators": 53,
+   "towns": 46
   },
   "KS": {
-   "elevators": 254,
-   "towns": 181
+   "elevators": 231,
+   "towns": 172
   },
   "KY": {
    "elevators": 5,
    "towns": 5
   },
   "MI": {
-   "elevators": 25,
-   "towns": 25
+   "elevators": 26,
+   "towns": 26
   },
   "MN": {
-   "elevators": 140,
-   "towns": 119
+   "elevators": 132,
+   "towns": 113
   },
   "MO": {
-   "elevators": 32,
-   "towns": 28
+   "elevators": 31,
+   "towns": 27
   },
   "MT": {
    "elevators": 9,
    "towns": 9
   },
   "ND": {
-   "elevators": 64,
-   "towns": 58
+   "elevators": 61,
+   "towns": 55
   },
   "NE": {
-   "elevators": 218,
-   "towns": 171
+   "elevators": 203,
+   "towns": 157
   },
   "NY": {
    "elevators": 1,
@@ -84,8 +84,8 @@
    "towns": 73
   },
   "OK": {
-   "elevators": 80,
-   "towns": 69
+   "elevators": 79,
+   "towns": 68
   },
   "OR": {
    "elevators": 1,
@@ -96,7 +96,7 @@
    "towns": 3
   },
   "SD": {
-   "elevators": 106,
+   "elevators": 105,
    "towns": 94
   },
   "TN": {
@@ -112,12 +112,12 @@
    "towns": 7
   },
   "WI": {
-   "elevators": 113,
-   "towns": 101
+   "elevators": 112,
+   "towns": 100
   },
   "WY": {
-   "elevators": 3,
-   "towns": 2
+   "elevators": 1,
+   "towns": 1
   }
  },
  "read_states": [
