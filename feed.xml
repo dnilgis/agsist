@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 12:06:33 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 13:05:23 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>January soybeans rose 24 cents Monday to $12.95¼</title>
+      <link>https://agsist.com/daily/2026-12-22</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 13:04:15 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>January soybeans settled up 24 cents Monday at $12.95¼, the highest settle since Nov. 3. Overnight they are giving back part of it, so Monday's gain is not holding yet.
+• Beans give back some
+• Cattle firm
+Read more: https://agsist.com/daily/2026-12-22</description>
+    </item>
     <item>
       <title>January soybeans gain 24¼¢ to $12.95½</title>
       <link>https://agsist.com/daily/2026-12-21</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-24</description>
 • Grains edge up overnight
 • Cattle on Feed and hogs
 Read more: https://agsist.com/daily/2026-11-23</description>
-    </item>
-    <item>
-      <title>Monday Crop Progress opens a holiday week; hogs near $52</title>
-      <link>https://agsist.com/daily/2026-11-22</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-22</guid>
-      <pubDate>Sun, 22 Nov 2026 14:12:01 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Soybeans rallied 13 cents to $12.20¾ Friday while corn slipped 4½ cents to $4.34½, so beans pulled away from corn going into the holiday week. Hogs held at $52.60, with cattle steady at $223.
-• Grains settle mixed Friday
-• Livestock mixed into the holiday
-Read more: https://agsist.com/daily/2026-11-22</description>
     </item>
   </channel>
 </rss>
