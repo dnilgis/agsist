@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-22-farm-bill-1222",
+   "date": "2026-12-22",
+   "title": "Farm bill status for Dec 22",
+   "line": "The new farm bill, H.R. 11270, passed the Senate 88 to 9 on Dec 18 and went to the President. The official record shows no signature yet.",
+   "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-22-removal-requests",
+   "date": "2026-12-22",
+   "title": "Removal requests and credits",
+   "line": "The privacy, terms and contact pages say how to have something about you taken down. Cash bid pages say AGSIST is not affiliated with the elevators named.",
+   "link": "/contact#remove"
+  },
+  {
    "id": "2026-12-21-adm-poet-estimates",
    "date": "2026-12-21",
    "title": "Cash bids: ADM and POET locations",
