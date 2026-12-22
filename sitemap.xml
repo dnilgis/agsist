@@ -60,15 +60,15 @@
 
   <!-- Info -->
   <url><loc>https://agsist.com/about</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://agsist.com/privacy</loc><lastmod>2026-11-26</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://agsist.com/terms</loc><lastmod>2026-11-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://agsist.com/privacy</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://agsist.com/terms</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
 
   <!-- Added 2026-06-12: audit fixes -->
   <url><loc>https://agsist.com/cattle-futures-prices</loc><lastmod>2026-12-22</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/cattle-profit-calculator</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/sponsor</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://agsist.com/contact</loc><lastmod>2026-10-22</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://agsist.com/contact</loc><lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/accessibility</loc><lastmod>2026-11-13</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
   <!-- Daily Briefing Archive (one entry per published briefing; new entries auto-appended by daily.yml) -->
@@ -652,7 +652,7 @@
   <url><loc>https://agsist.com/custom-rates/oklahoma</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://agsist.com/custom-rates/wisconsin</loc><lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.6</priority></url>
   <url><loc>https://agsist.com/harvest-or-wait</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://agsist.com/editorial-standards</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://agsist.com/editorial-standards</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://agsist.com/glossary</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://agsist.com/daily/2026-10-17</loc><lastmod>2026-10-17</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/daily/2026-10-18</loc><lastmod>2026-10-18</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
