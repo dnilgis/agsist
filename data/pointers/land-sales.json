@@ -1766,11 +1766,11 @@
    "since": "2026-11-12"
   },
   "farmland-sales/pennsylvania/berks-county.html": {
-   "to": "/land-sales/pennsylvania/berks-county",
+   "to": "/land-sales/",
    "since": "2026-11-12"
   },
   "farmland-sales/pennsylvania/chester-county.html": {
-   "to": "/land-sales/pennsylvania/chester-county",
+   "to": "/land-sales/",
    "since": "2026-11-12"
   },
   "farmland-sales/pennsylvania/cumberland-county.html": {
@@ -2255,6 +2255,14 @@
   },
   "farmland-sales/wisconsin/wood-county.html": {
    "to": "/land-sales/wisconsin/wood-county",
+   "since": "2026-11-12"
+  },
+  "land-sales/pennsylvania/berks-county.html": {
+   "to": "/land-sales/",
+   "since": "2026-11-12"
+  },
+  "land-sales/pennsylvania/chester-county.html": {
+   "to": "/land-sales/",
    "since": "2026-11-12"
   }
  }
