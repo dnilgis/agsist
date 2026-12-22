@@ -35,15 +35,6 @@
    ]
   },
   {
-   "key": "basis:IA|ADM|CLINTON",
-   "rule": "name+town",
-   "candidates": [
-    "edhq6zphvs",
-    "ee0zzbr79j",
-    "ewepys0tvk"
-   ]
-  },
-  {
    "key": "basis:IA|GOLD-EAGLE COOPERATIVE|CLARION",
    "rule": "exact",
    "candidates": [
@@ -84,43 +75,6 @@
    ]
   },
   {
-   "key": "basis:IL|ADM|DECATUR",
-   "rule": "name+town",
-   "candidates": [
-    "e04f2r51hd",
-    "e6b9deqk60",
-    "ezk9c693bk"
-   ]
-  },
-  {
-   "key": "basis:IL|ADM|MENDOTA",
-   "rule": "name+town",
-   "candidates": [
-    "e9psn3gxa7",
-    "eez9c6888c",
-    "emga7h94rk",
-    "eyrz5j15bp"
-   ]
-  },
-  {
-   "key": "basis:IL|ADM|OTTAWA",
-   "rule": "name+town",
-   "candidates": [
-    "e0ddh16vw0",
-    "ekbzj3fbfa",
-    "exqrqchhw2"
-   ]
-  },
-  {
-   "key": "basis:IL|ADM|QUINCY",
-   "rule": "name+town",
-   "candidates": [
-    "ehsn6zrwvd",
-    "etf659gm5h",
-    "ey56tkfhsz"
-   ]
-  },
-  {
    "key": "basis:IL|BUNGE|GRIGGSVILLE",
    "rule": "exact",
    "candidates": [
@@ -150,35 +104,6 @@
    "candidates": [
     "e45mfbvb9a",
     "egf2jv2mby"
-   ]
-  },
-  {
-   "key": "basis:IN|ADM|EVANSVILLE",
-   "rule": "name+town",
-   "candidates": [
-    "e1mvxv1w1x",
-    "e2kfztrkyv",
-    "e6ww04b964",
-    "e6x85mnctq",
-    "e80dyfmczn",
-    "eq8sa2gcdd"
-   ]
-  },
-  {
-   "key": "basis:IN|ADM|MOUNT VERNON",
-   "rule": "name+town",
-   "candidates": [
-    "efa0p76q9r",
-    "er40jez9s5"
-   ]
-  },
-  {
-   "key": "basis:KS|ADM|COPELAND",
-   "rule": "name+town",
-   "candidates": [
-    "ecg52v6g22",
-    "epswp9tmc6",
-    "etcc6ba9br"
    ]
   },
   {
@@ -246,25 +171,6 @@
    ]
   },
   {
-   "key": "basis:MN|ADM|MARSHALL",
-   "rule": "name+town",
-   "candidates": [
-    "e0ae1wsea8",
-    "e10e4mmcxn",
-    "e198njsmjh"
-   ]
-  },
-  {
-   "key": "basis:MO|ADM|ST. LOUIS",
-   "rule": "name+town",
-   "candidates": [
-    "e05nkfpn51",
-    "e26wdzhm0q",
-    "ec9nrtqrx6",
-    "eyjbfcjc2p"
-   ]
-  },
-  {
    "key": "basis:MT|SCOULAR|BUTTE",
    "rule": "name+town",
    "candidates": [
@@ -286,25 +192,6 @@
    "candidates": [
     "e4xqr5hk77",
     "emb3a76r2r"
-   ]
-  },
-  {
-   "key": "basis:NE|ADM|FREMONT",
-   "rule": "name+town",
-   "candidates": [
-    "e5rgq90b00",
-    "ec0m7jfj41",
-    "ejm528j17p",
-    "er13t2t8e3"
-   ]
-  },
-  {
-   "key": "basis:NE|ADM|LINCOLN",
-   "rule": "name+town",
-   "candidates": [
-    "e7sten68p9",
-    "ebsk8p46t6",
-    "er9td1a63t"
    ]
   },
   {
@@ -365,6 +252,15 @@
   },
   {
    "key": "basis:IA|ADM GRAIN|CLINTON",
+   "rule": "name+town",
+   "candidates": [
+    "edhq6zphvs",
+    "ee0zzbr79j",
+    "ewepys0tvk"
+   ]
+  },
+  {
+   "key": "basis:IA|ADM|CLINTON",
    "rule": "name+town",
    "candidates": [
     "edhq6zphvs",
@@ -617,6 +513,43 @@
     "e0ddh16vw0",
     "ekbzj3fbfa",
     "exqrqchhw2"
+   ]
+  },
+  {
+   "key": "basis:IL|ADM|DECATUR",
+   "rule": "name+town",
+   "candidates": [
+    "e04f2r51hd",
+    "e6b9deqk60",
+    "ezk9c693bk"
+   ]
+  },
+  {
+   "key": "basis:IL|ADM|MENDOTA",
+   "rule": "name+town",
+   "candidates": [
+    "e9psn3gxa7",
+    "eez9c6888c",
+    "emga7h94rk",
+    "eyrz5j15bp"
+   ]
+  },
+  {
+   "key": "basis:IL|ADM|OTTAWA",
+   "rule": "name+town",
+   "candidates": [
+    "e0ddh16vw0",
+    "ekbzj3fbfa",
+    "exqrqchhw2"
+   ]
+  },
+  {
+   "key": "basis:IL|ADM|QUINCY",
+   "rule": "name+town",
+   "candidates": [
+    "ehsn6zrwvd",
+    "etf659gm5h",
+    "ey56tkfhsz"
    ]
   },
   {
@@ -877,6 +810,26 @@
    ]
   },
   {
+   "key": "basis:IN|ADM|EVANSVILLE",
+   "rule": "name+town",
+   "candidates": [
+    "e1mvxv1w1x",
+    "e2kfztrkyv",
+    "e6ww04b964",
+    "e6x85mnctq",
+    "e80dyfmczn",
+    "eq8sa2gcdd"
+   ]
+  },
+  {
+   "key": "basis:IN|ADM|MOUNT VERNON",
+   "rule": "name+town",
+   "candidates": [
+    "efa0p76q9r",
+    "er40jez9s5"
+   ]
+  },
+  {
    "key": "basis:IN|AGREX INC|PERU",
    "rule": "name+town",
    "candidates": [
@@ -891,6 +844,15 @@
     "e3erkf0cbj",
     "ecvg9htabz",
     "emvnj9jpnw"
+   ]
+  },
+  {
+   "key": "basis:KS|ADM|COPELAND",
+   "rule": "name+town",
+   "candidates": [
+    "ecg52v6g22",
+    "epswp9tmc6",
+    "etcc6ba9br"
    ]
   },
   {
@@ -990,6 +952,15 @@
    ]
   },
   {
+   "key": "basis:MN|ADM|MARSHALL",
+   "rule": "name+town",
+   "candidates": [
+    "e0ae1wsea8",
+    "e10e4mmcxn",
+    "e198njsmjh"
+   ]
+  },
+  {
    "key": "basis:MN|FARMWARD COOPERATIVE|MORGAN",
    "rule": "name+town",
    "candidates": [
@@ -1028,6 +999,16 @@
    "candidates": [
     "ecajpzx23w",
     "ern4jcdrab"
+   ]
+  },
+  {
+   "key": "basis:MO|ADM|ST. LOUIS",
+   "rule": "name+town",
+   "candidates": [
+    "e05nkfpn51",
+    "e26wdzhm0q",
+    "ec9nrtqrx6",
+    "eyjbfcjc2p"
    ]
   },
   {
@@ -1163,6 +1144,25 @@
   },
   {
    "key": "basis:NE|ADM GRAIN|LINCOLN",
+   "rule": "name+town",
+   "candidates": [
+    "e7sten68p9",
+    "ebsk8p46t6",
+    "er9td1a63t"
+   ]
+  },
+  {
+   "key": "basis:NE|ADM|FREMONT",
+   "rule": "name+town",
+   "candidates": [
+    "e5rgq90b00",
+    "ec0m7jfj41",
+    "ejm528j17p",
+    "er13t2t8e3"
+   ]
+  },
+  {
+   "key": "basis:NE|ADM|LINCOLN",
    "rule": "name+town",
    "candidates": [
     "e7sten68p9",
