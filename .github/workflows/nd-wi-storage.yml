@@ -77,6 +77,7 @@ jobs:
           case "$code" in
             401|403|429) echo "::warning::datcp.wi.gov refused AGSIST/1.0 (HTTP $code); the last Wisconsin file stays"; exit 0;;
             200) ;;
+            000|5[0-9][0-9]) echo "::warning::datcp.wi.gov is down or busy (HTTP $code); the last Wisconsin file stays, the next run asks again"; exit 0;;
             *) echo "::error::datcp.wi.gov did not answer (HTTP $code)"; exit 1;;
           esac
           if ! head -c 8 "$f" | od -An -tx1 | grep -q "d0 cf 11 e0"; then
