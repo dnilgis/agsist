@@ -7,7 +7,9 @@
 > Certified Crop Adviser (CCA), Chetek, Wisconsin, who also works at Farmers
 > First Agri Service.
 
-How fresh the numbers are: futures prices and cash bids refresh about every 15
+How fresh the numbers are: futures prices are one snapshot an hour (the last trade
+at five minutes past the hour, Central time, posted about half an hour later),
+and settles show from 7 am CT the next morning; cash bids refresh about every 15
 minutes. Prices are delayed exchange quotes from the Yahoo Finance feed, not an
 official CME feed. The AGSIST Daily briefing publishes each morning. Every other
 page states its own source and date on the page. Nothing on the site is financial or trading advice.
@@ -26,8 +28,8 @@ Each figure below is read from the same file the site's pages read and carries t
 
 - Cash bids: 23,238 bid prices (crop and delivery period) on the last read of the elevator boards, Dec 22, 2026, 00:12 UTC (https://agsist.com/cash-bids).
 - Elevators with a current bid: 1,715, in 1,377 towns, counted Dec 22, 2026, 15:41 UTC (https://agsist.com/cash-bids).
-- Cash corn bid by state, estimated: Iowa about $4.10 (futures plus the median basis of 279 elevators); Kansas about $4.01 (futures plus the median basis of 185 elevators); Nebraska about $4.07 (futures plus the median basis of 183 elevators); Illinois about $4.24 (futures plus the median basis of 158 elevators); Minnesota about $3.80 (futures plus the median basis of 114 elevators). Each is futures at the delayed trade of Dec 22, 10:20 am CT plus the state's median basis, read Dec 22, 2026, 15:41 UTC, not a posted bid (https://agsist.com/cash-bids).
-- Cash soybean bid by state, estimated: Iowa about $11.97 (futures plus the median basis of 181 elevators); Kansas about $12.09 (futures plus the median basis of 148 elevators); Nebraska about $11.96 (futures plus the median basis of 94 elevators); Illinois about $12.53 (futures plus the median basis of 92 elevators); Minnesota about $12.04 (futures plus the median basis of 89 elevators). Each is futures at the delayed trade of Dec 22, 10:20 am CT plus the state's median basis, read Dec 22, 2026, 15:41 UTC, not a posted bid (https://agsist.com/cash-bids).
+- Cash corn bid by state, estimated: Iowa about $4.10 (futures plus the median basis of 279 elevators); Kansas about $4.01 (futures plus the median basis of 185 elevators); Nebraska about $4.07 (futures plus the median basis of 183 elevators); Illinois about $4.24 (futures plus the median basis of 158 elevators); Minnesota about $3.80 (futures plus the median basis of 114 elevators). Each is futures at the hourly snapshot of Dec 22, 10:46 am CT plus the state's median basis, read Dec 22, 2026, 15:41 UTC, not a posted bid (https://agsist.com/cash-bids).
+- Cash soybean bid by state, estimated: Iowa about $11.94 (futures plus the median basis of 181 elevators); Kansas about $12.06 (futures plus the median basis of 148 elevators); Nebraska about $11.93 (futures plus the median basis of 94 elevators); Illinois about $12.49 (futures plus the median basis of 92 elevators); Minnesota about $12.01 (futures plus the median basis of 89 elevators). Each is futures at the hourly snapshot of Dec 22, 10:46 am CT plus the state's median basis, read Dec 22, 2026, 15:41 UTC, not a posted bid (https://agsist.com/cash-bids).
 - AGSIST Daily: latest issue Dec 22, 2026, at https://agsist.com/daily/2026-12-22 (the newest is always at https://agsist.com/daily).
 - County rain: 2026 totals for each county page, from NOAA daily station records, through Dec 21, 2026 (https://agsist.com/rain).
 - AGSIST USDA feeder steer index, not the CME index: $329.37 per cwt for the week Dec 14 to Dec 20, 2026, from USDA AMS auction reports; first count, late reports can still change it (https://agsist.com/cattle-auction-prices).
