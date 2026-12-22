@@ -2277,7 +2277,8 @@
   },
   "a00534": {
    "first": "dir:87290",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "into": "evnhx38q9n"
   },
   "a00535": {
    "first": "dir:87350",
@@ -5467,6 +5468,12 @@
    "on": "2026-12-21",
    "merge": "a00395",
    "into": "e6hqrh9khv",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-22",
+   "merge": "a00534",
+   "into": "evnhx38q9n",
    "why": "every key now matches that bids-repo row"
   }
  ],
@@ -10521,7 +10528,7 @@
   "dir:87262": "a00533",
   "dir:87263": "e8khh8xgmf",
   "dir:87286": "e3d08ww7sm",
-  "dir:87290": "a00534",
+  "dir:87290": "evnhx38q9n",
   "dir:87292": "edfqcej8c0",
   "dir:87350": "a00535",
   "dir:87414": "ejz1kpgsh4",
