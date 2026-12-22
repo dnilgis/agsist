@@ -1,5 +1,8 @@
 {
-  "fetched": "2026-12-22T16:46:46Z",
+  "fetched": "2026-12-22T17:32:17Z",
+  "snapshot_at": "2026-12-22T17:05:00Z",
+  "snapshot_rule": "ds45-v1",
+  "ds45_withheld": {},
   "ok": 67,
   "failed": 1,
   "stale_keys": [],
@@ -79,21 +82,18 @@
   ],
   "withheld_keys": {},
   "move_withheld": {
-    "crude": "CL=F moved +3.16% from 81.94 (2026-12-21) to 84.53 (2026-12-22), inside the Jan '27 contract's expiry window (last trade 2026-12-21); the two prices may be different contracts, so the change is withheld",
-    "rice": "ZR=F: the series' last trade on 2026-12-21 is +2.2% from that session's settle, so its trades and settles are different contract months; the change is withheld, the price is kept"
+    "crude": "CL=F moved +2.60% from 81.94 (2026-12-21) to 84.07 (2026-12-22), inside the Jan '27 contract's expiry window (last trade 2026-12-21); the two prices may be different contracts, so the change is withheld"
   },
-  "change_withheld": {
-    "rice": "ZR=F: the series' last trade on 2026-12-21 is +2.2% from that session's settle, so its trades and settles are different contract months; the change is withheld, the price is kept"
-  },
+  "change_withheld": {},
   "spreads": {
     "kcwheat": {
-      "cents": 47.5,
+      "cents": 47.0,
       "basis": "same-month",
       "month": "Mar '27",
       "class_key": "kcwheat-mar27",
       "chicago_key": "wheat-mar27",
-      "class_close": 594.75,
-      "chicago_close": 547.25
+      "class_close": 594.0,
+      "chicago_close": 547.0
     },
     "mplswheat": {
       "cents": null,
@@ -105,21 +105,23 @@
     "beans": "beans-nov27",
     "corn": "corn-dec27",
     "label": "Nov '27 beans \u00f7 Dec '27 corn",
-    "value": 2.5326
+    "value": 2.5318
   },
   "quotes": {
     "corn": {
       "ticker": "ZC=F",
-      "close": 440.75,
+      "close": 440.25,
       "open": 448.75,
-      "netChange": -8.0,
-      "pctChange": -1.7827,
-      "wk52_hi": 544.5,
-      "wk52_lo": 398.5,
+      "netChange": -8.5,
+      "pctChange": -1.8942,
+      "wk52_hi": 543.0,
+      "wk52_lo": 402.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:29Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 448.75,
       "settle_date": "2026-12-21",
@@ -130,33 +132,22 @@
         "2026-12-18": 441.25,
         "2026-12-21": 448.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 441.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 442.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 448.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "corn-dec": {
       "ticker": "ZCZ27.CBT",
-      "close": 479.75,
+      "close": 479.5,
       "open": 484.75,
-      "netChange": -5.0,
-      "pctChange": -1.0315,
-      "wk52_hi": 541.5,
-      "wk52_lo": 460.0,
+      "netChange": -5.25,
+      "pctChange": -1.083,
+      "wk52_hi": 538.75,
+      "wk52_lo": 460.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:30Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 484.75,
       "settle_date": "2026-12-21",
@@ -167,33 +158,22 @@
         "2026-12-18": 476.25,
         "2026-12-21": 484.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 473.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 476.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 484.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans": {
       "ticker": "ZS=F",
-      "close": 1265.75,
+      "close": 1262.5,
       "open": 1294.25,
-      "netChange": -28.5,
-      "pctChange": -2.202,
-      "wk52_hi": 1332.25,
-      "wk52_lo": 1022.0,
+      "netChange": -31.75,
+      "pctChange": -2.4532,
+      "wk52_hi": 1328.0,
+      "wk52_lo": 1023.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1294.25,
       "settle_date": "2026-12-21",
@@ -204,44 +184,33 @@
         "2026-12-18": 1269.0,
         "2026-12-21": 1294.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1257.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1269.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1292.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "repaired_from": "beans-mar27",
       "repair_reason": "continuous-pair-across-contracts",
       "_orig": {
         "ticker": "ZS=F",
-        "close": 1265.5,
+        "close": 1262.5,
         "open": 1295.25,
-        "netChange": -29.75,
-        "pctChange": -2.2969,
+        "netChange": -32.75,
+        "pctChange": -2.5285,
         "close_date": "2026-12-22",
         "prev_date": "2026-12-21"
       }
     },
     "beans-nov": {
       "ticker": "ZSX27.CBT",
-      "close": 1215.0,
+      "close": 1214.0,
       "open": 1234.5,
-      "netChange": -19.5,
-      "pctChange": -1.5796,
-      "wk52_hi": 1286.75,
-      "wk52_lo": 1054.0,
+      "netChange": -20.5,
+      "pctChange": -1.6606,
+      "wk52_hi": 1282.25,
+      "wk52_lo": 1059.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:30Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1234.5,
       "settle_date": "2026-12-21",
@@ -252,33 +221,22 @@
         "2026-12-18": 1219.0,
         "2026-12-21": 1234.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1206.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1219.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1233.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "wheat": {
       "ticker": "ZW=F",
-      "close": 547.25,
+      "close": 547.0,
       "open": 557.5,
-      "netChange": -10.25,
-      "pctChange": -1.8386,
-      "wk52_hi": 775.75,
-      "wk52_lo": 501.5,
+      "netChange": -10.5,
+      "pctChange": -1.8834,
+      "wk52_hi": 767.0,
+      "wk52_lo": 506.5,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:30Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 557.5,
       "settle_date": "2026-12-21",
@@ -289,33 +247,22 @@
         "2026-12-18": 550.5,
         "2026-12-21": 557.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 551.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 551.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 557.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "kcwheat": {
       "ticker": "KE=F",
-      "close": 594.75,
+      "close": 594.0,
       "open": 604.5,
-      "netChange": -9.75,
-      "pctChange": -1.6129,
-      "wk52_hi": 836.75,
-      "wk52_lo": 508.25,
+      "netChange": -10.5,
+      "pctChange": -1.737,
+      "wk52_hi": 827.75,
+      "wk52_lo": 514.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:31Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 604.5,
       "settle_date": "2026-12-21",
@@ -326,33 +273,22 @@
         "2026-12-18": 597.75,
         "2026-12-21": 604.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 595.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 599.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 604.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "oats": {
       "ticker": "ZO=F",
-      "close": 359.25,
+      "close": 357.75,
       "open": 361.75,
-      "netChange": -2.5,
-      "pctChange": -0.6911,
-      "wk52_hi": 446.5,
-      "wk52_lo": 257.0,
+      "netChange": -4.0,
+      "pctChange": -1.1057,
+      "wk52_hi": 433.75,
+      "wk52_lo": 259.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:33Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 361.75,
       "settle_date": "2026-12-21",
@@ -363,33 +299,22 @@
         "2026-12-18": 354.25,
         "2026-12-21": 361.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 355.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 354.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 361.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "cotton": {
       "ticker": "CT=F",
-      "close": 89.94,
+      "close": 89.82,
       "open": 89.6,
-      "netChange": 0.34,
-      "pctChange": 0.3795,
-      "wk52_hi": 92.85,
-      "wk52_lo": 60.71,
+      "netChange": 0.22,
+      "pctChange": 0.2455,
+      "wk52_hi": 92.39,
+      "wk52_lo": 61.06,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:33Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 89.6,
       "settle_date": "2026-12-21",
@@ -400,33 +325,23 @@
         "2026-12-18": 91.81999969482422,
         "2026-12-21": 89.5999984741211
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 89.73999786376953,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 91.80999755859375,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 89.43000030517578,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "rice": {
       "ticker": "ZR=F",
-      "close": 19.595,
-      "open": null,
-      "netChange": null,
-      "pctChange": null,
-      "wk52_hi": 19.595,
-      "wk52_lo": 9.33,
+      "close": 19.675,
+      "open": 19.22,
+      "netChange": 0.455,
+      "pctChange": 2.3673,
+      "wk52_hi": 19.675,
+      "wk52_lo": 9.405,
       "close_date": "2026-12-22",
-      "prev_date": null,
+      "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:33Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
+      "prev_kind": "settle",
       "settle": 19.22,
       "settle_date": "2026-12-21",
       "settle_net": -0.145,
@@ -436,36 +351,22 @@
         "2026-12-18": 19.364999771118164,
         "2026-12-21": 19.219999313354492
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 19.25,
-          "at": "2026-12-17T19:15:00Z"
-        },
-        "2026-12-18": {
-          "px": 19.834999084472656,
-          "at": "2026-12-18T19:15:00Z"
-        },
-        "2026-12-21": {
-          "px": 19.635000228881836,
-          "at": "2026-12-21T19:15:00Z"
-        }
-      },
-      "change_withheld": "ZR=F: the series' last trade on 2026-12-21 is +2.2% from that session's settle, so its trades and settles are different contract months; the change is withheld, the price is kept",
-      "move_withheld": "ZR=F: the series' last trade on 2026-12-21 is +2.2% from that session's settle, so its trades and settles are different contract months; the change is withheld, the price is kept",
-      "roll": true
+      "day_last": {}
     },
     "corn-mar27": {
       "ticker": "ZCH27.CBT",
-      "close": 440.75,
+      "close": 440.25,
       "open": 448.75,
-      "netChange": -8.0,
-      "pctChange": -1.7827,
-      "wk52_hi": 564.0,
-      "wk52_lo": 435.0,
+      "netChange": -8.5,
+      "pctChange": -1.8942,
+      "wk52_hi": 560.25,
+      "wk52_lo": 437.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 448.75,
       "settle_date": "2026-12-21",
@@ -476,33 +377,22 @@
         "2026-12-18": 441.25,
         "2026-12-21": 448.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 441.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 442.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 448.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "corn-may27": {
       "ticker": "ZCK27.CBT",
-      "close": 451.75,
+      "close": 451.5,
       "open": 459.75,
-      "netChange": -8.0,
-      "pctChange": -1.7401,
-      "wk52_hi": 570.5,
-      "wk52_lo": 444.25,
+      "netChange": -8.25,
+      "pctChange": -1.7945,
+      "wk52_hi": 566.75,
+      "wk52_lo": 446.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 459.75,
       "settle_date": "2026-12-21",
@@ -513,33 +403,22 @@
         "2026-12-18": 451.25,
         "2026-12-21": 459.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 450.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 452.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 459.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "corn-jul27": {
       "ticker": "ZCN27.CBT",
-      "close": 461.0,
+      "close": 460.5,
       "open": 468.5,
-      "netChange": -7.5,
-      "pctChange": -1.6009,
-      "wk52_hi": 572.0,
-      "wk52_lo": 452.0,
+      "netChange": -8.0,
+      "pctChange": -1.7076,
+      "wk52_hi": 568.5,
+      "wk52_lo": 454.5,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 468.5,
       "settle_date": "2026-12-21",
@@ -550,20 +429,7 @@
         "2026-12-18": 459.75,
         "2026-12-21": 468.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 457.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 460.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 467.5,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "corn-sep27": {
       "ticker": "ZCU27.CBT",
@@ -571,12 +437,14 @@
       "open": 470.25,
       "netChange": -6.0,
       "pctChange": -1.2759,
-      "wk52_hi": 540.75,
-      "wk52_lo": 453.0,
+      "wk52_hi": 537.25,
+      "wk52_lo": 454.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 470.25,
       "settle_date": "2026-12-21",
@@ -587,33 +455,22 @@
         "2026-12-18": 461.5,
         "2026-12-21": 470.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 459.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 461.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 469.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "corn-dec27": {
       "ticker": "ZCZ27.CBT",
-      "close": 479.75,
+      "close": 479.5,
       "open": 484.75,
-      "netChange": -5.0,
-      "pctChange": -1.0315,
-      "wk52_hi": 541.5,
-      "wk52_lo": 460.0,
+      "netChange": -5.25,
+      "pctChange": -1.083,
+      "wk52_hi": 538.75,
+      "wk52_lo": 460.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 484.75,
       "settle_date": "2026-12-21",
@@ -624,20 +481,7 @@
         "2026-12-18": 476.25,
         "2026-12-21": 484.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 473.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 476.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 484.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "corn-dec28": {
       "ticker": "ZCZ28.CBT",
@@ -645,12 +489,14 @@
       "open": 491.25,
       "netChange": -2.25,
       "pctChange": -0.458,
-      "wk52_hi": 520.0,
-      "wk52_lo": 462.0,
+      "wk52_hi": 519.5,
+      "wk52_lo": 463.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 491.25,
       "settle_date": "2026-12-21",
@@ -661,33 +507,22 @@
         "2026-12-18": 485.5,
         "2026-12-21": 491.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 484.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 486.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 491.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-jan27": {
       "ticker": "ZSF27.CBT",
-      "close": 1266.25,
+      "close": 1263.0,
       "open": 1295.25,
-      "netChange": -29.0,
-      "pctChange": -2.239,
-      "wk52_hi": 1350.25,
-      "wk52_lo": 1067.25,
+      "netChange": -32.25,
+      "pctChange": -2.4899,
+      "wk52_hi": 1347.25,
+      "wk52_lo": 1069.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1295.25,
       "settle_date": "2026-12-21",
@@ -698,33 +533,22 @@
         "2026-12-18": 1271.25,
         "2026-12-21": 1295.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1260.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1272.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1293.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-mar27": {
       "ticker": "ZSH27.CBT",
-      "close": 1265.75,
+      "close": 1262.5,
       "open": 1294.25,
-      "netChange": -28.5,
-      "pctChange": -2.202,
-      "wk52_hi": 1356.0,
-      "wk52_lo": 1068.0,
+      "netChange": -31.75,
+      "pctChange": -2.4532,
+      "wk52_hi": 1352.75,
+      "wk52_lo": 1072.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1294.25,
       "settle_date": "2026-12-21",
@@ -735,33 +559,22 @@
         "2026-12-18": 1269.0,
         "2026-12-21": 1294.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1257.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1269.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1292.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-may27": {
       "ticker": "ZSK27.CBT",
-      "close": 1272.5,
+      "close": 1269.75,
       "open": 1300.0,
-      "netChange": -27.5,
-      "pctChange": -2.1154,
-      "wk52_hi": 1361.0,
-      "wk52_lo": 1073.0,
+      "netChange": -30.25,
+      "pctChange": -2.3269,
+      "wk52_hi": 1358.0,
+      "wk52_lo": 1078.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1300.0,
       "settle_date": "2026-12-21",
@@ -772,33 +585,22 @@
         "2026-12-18": 1274.25,
         "2026-12-21": 1300.0
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1261.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1274.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1298.5,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-jul27": {
       "ticker": "ZSN27.CBT",
-      "close": 1276.5,
+      "close": 1274.5,
       "open": 1303.0,
-      "netChange": -26.5,
-      "pctChange": -2.0338,
-      "wk52_hi": 1364.0,
-      "wk52_lo": 1078.5,
+      "netChange": -28.5,
+      "pctChange": -2.1873,
+      "wk52_hi": 1361.25,
+      "wk52_lo": 1084.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1303.0,
       "settle_date": "2026-12-21",
@@ -809,33 +611,22 @@
         "2026-12-18": 1278.75,
         "2026-12-21": 1303.0
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1265.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1278.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1301.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-aug27": {
       "ticker": "ZSQ27.CBT",
-      "close": 1255.5,
+      "close": 1253.5,
       "open": 1279.75,
-      "netChange": -24.25,
-      "pctChange": -1.8949,
-      "wk52_hi": 1344.0,
+      "netChange": -26.25,
+      "pctChange": -2.0512,
+      "wk52_hi": 1342.0,
       "wk52_lo": 1076.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1279.75,
       "settle_date": "2026-12-21",
@@ -846,33 +637,22 @@
         "2026-12-18": 1257.75,
         "2026-12-21": 1279.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1244.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1257.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1278.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-sep27": {
       "ticker": "ZSU27.CBT",
-      "close": 1218.75,
+      "close": 1217.75,
       "open": 1239.75,
-      "netChange": -21.0,
-      "pctChange": -1.6939,
-      "wk52_hi": 1301.25,
-      "wk52_lo": 1057.0,
+      "netChange": -22.0,
+      "pctChange": -1.7746,
+      "wk52_hi": 1298.5,
+      "wk52_lo": 1061.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1239.75,
       "settle_date": "2026-12-21",
@@ -883,33 +663,22 @@
         "2026-12-18": 1222.0,
         "2026-12-21": 1239.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1209.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1222.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1238.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-nov27": {
       "ticker": "ZSX27.CBT",
-      "close": 1215.0,
+      "close": 1214.0,
       "open": 1234.5,
-      "netChange": -19.5,
-      "pctChange": -1.5796,
-      "wk52_hi": 1286.75,
-      "wk52_lo": 1054.0,
+      "netChange": -20.5,
+      "pctChange": -1.6606,
+      "wk52_hi": 1282.25,
+      "wk52_lo": 1059.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1234.5,
       "settle_date": "2026-12-21",
@@ -920,33 +689,22 @@
         "2026-12-18": 1219.0,
         "2026-12-21": 1234.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1206.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1219.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1233.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "beans-nov28": {
       "ticker": "ZSX28.CBT",
-      "close": 1191.0,
+      "close": 1182.0,
       "open": 1199.5,
-      "netChange": -8.5,
-      "pctChange": -0.7086,
+      "netChange": -17.5,
+      "pctChange": -1.4589,
       "wk52_hi": 1245.5,
       "wk52_lo": 1051.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1199.5,
       "settle_date": "2026-12-21",
@@ -957,33 +715,22 @@
         "2026-12-18": 1191.5,
         "2026-12-21": 1199.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1183.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1192.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1199.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "wheat-mar27": {
       "ticker": "ZWH27.CBT",
-      "close": 547.25,
+      "close": 547.0,
       "open": 557.5,
-      "netChange": -10.25,
-      "pctChange": -1.8386,
-      "wk52_hi": 810.5,
-      "wk52_lo": 540.75,
+      "netChange": -10.5,
+      "pctChange": -1.8834,
+      "wk52_hi": 797.75,
+      "wk52_lo": 546.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 557.5,
       "settle_date": "2026-12-21",
@@ -994,33 +741,22 @@
         "2026-12-18": 550.5,
         "2026-12-21": 557.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 551.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 551.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 557.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "wheat-may27": {
       "ticker": "ZWK27.CBT",
-      "close": 556.25,
+      "close": 556.0,
       "open": 566.25,
-      "netChange": -10.0,
-      "pctChange": -1.766,
-      "wk52_hi": 816.25,
-      "wk52_lo": 548.25,
+      "netChange": -10.25,
+      "pctChange": -1.8102,
+      "wk52_hi": 803.25,
+      "wk52_lo": 553.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 566.25,
       "settle_date": "2026-12-21",
@@ -1031,33 +767,22 @@
         "2026-12-18": 558.25,
         "2026-12-21": 566.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 557.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 559.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 565.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "wheat-jul27": {
       "ticker": "ZWN27.CBT",
-      "close": 566.0,
+      "close": 566.5,
       "open": 575.75,
-      "netChange": -9.75,
-      "pctChange": -1.6934,
-      "wk52_hi": 805.0,
-      "wk52_lo": 557.0,
+      "netChange": -9.25,
+      "pctChange": -1.6066,
+      "wk52_hi": 794.75,
+      "wk52_lo": 561.5,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 575.75,
       "settle_date": "2026-12-21",
@@ -1068,33 +793,22 @@
         "2026-12-18": 566.5,
         "2026-12-21": 575.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 565.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 567.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 575.5,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "wheat-sep27": {
       "ticker": "ZWU27.CBT",
-      "close": 581.0,
+      "close": 581.25,
       "open": 590.0,
-      "netChange": -9.0,
-      "pctChange": -1.5254,
-      "wk52_hi": 803.0,
-      "wk52_lo": 571.75,
+      "netChange": -8.75,
+      "pctChange": -1.4831,
+      "wk52_hi": 794.75,
+      "wk52_lo": 575.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:37Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 590.0,
       "settle_date": "2026-12-21",
@@ -1105,33 +819,22 @@
         "2026-12-18": 580.5,
         "2026-12-21": 590.0
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 579.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 581.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 589.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "wheat-dec27": {
       "ticker": "ZWZ27.CBT",
-      "close": 601.75,
+      "close": 602.0,
       "open": 610.5,
-      "netChange": -8.75,
-      "pctChange": -1.4333,
-      "wk52_hi": 806.0,
-      "wk52_lo": 591.75,
+      "netChange": -8.5,
+      "pctChange": -1.3923,
+      "wk52_hi": 799.5,
+      "wk52_lo": 595.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:37Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 610.5,
       "settle_date": "2026-12-21",
@@ -1142,33 +845,22 @@
         "2026-12-18": 600.5,
         "2026-12-21": 610.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 599.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 601.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 610.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "kcwheat-mar27": {
       "ticker": "KEH27.CBT",
-      "close": 594.75,
+      "close": 594.0,
       "open": 604.5,
-      "netChange": -9.75,
-      "pctChange": -1.6129,
-      "wk52_hi": 870.5,
-      "wk52_lo": 584.75,
+      "netChange": -10.5,
+      "pctChange": -1.737,
+      "wk52_hi": 858.5,
+      "wk52_lo": 591.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:37Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 604.5,
       "settle_date": "2026-12-21",
@@ -1179,33 +871,22 @@
         "2026-12-18": 597.75,
         "2026-12-21": 604.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 595.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 599.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 604.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "kcwheat-may27": {
       "ticker": "KEK27.CBT",
-      "close": 601.25,
+      "close": 600.75,
       "open": 611.5,
-      "netChange": -10.25,
-      "pctChange": -1.6762,
-      "wk52_hi": 874.0,
-      "wk52_lo": 590.75,
+      "netChange": -10.75,
+      "pctChange": -1.758,
+      "wk52_hi": 862.0,
+      "wk52_lo": 597.5,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:37Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 611.5,
       "settle_date": "2026-12-21",
@@ -1216,33 +897,22 @@
         "2026-12-18": 603.5,
         "2026-12-21": 611.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 600.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 604.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 611.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "kcwheat-jul27": {
       "ticker": "KEN27.CBT",
-      "close": 607.75,
+      "close": 607.0,
       "open": 617.0,
-      "netChange": -9.25,
-      "pctChange": -1.4992,
-      "wk52_hi": 860.0,
-      "wk52_lo": 595.5,
+      "netChange": -10.0,
+      "pctChange": -1.6207,
+      "wk52_hi": 850.0,
+      "wk52_lo": 599.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:37Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 617.0,
       "settle_date": "2026-12-21",
@@ -1253,33 +923,22 @@
         "2026-12-18": 608.0,
         "2026-12-21": 617.0
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 605.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 609.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 617.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "cattle": {
       "ticker": "LEZ26.CME",
-      "close": 221.35001,
+      "close": 220.925,
       "open": 220.875,
-      "netChange": 0.47501,
-      "pctChange": 0.2151,
-      "wk52_hi": 245.9,
-      "wk52_lo": 210.85,
+      "netChange": 0.05,
+      "pctChange": 0.0226,
+      "wk52_hi": 243.1,
+      "wk52_lo": 212.025,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 220.875,
       "settle_date": "2026-12-21",
@@ -1290,36 +949,25 @@
         "2026-12-18": 217.9499969482422,
         "2026-12-21": 220.875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 215.9499969482422,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 217.8000030517578,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 220.875,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "cattle-dec26",
       "contract": "Dec '26",
       "continuous_ticker": "LE=F"
     },
     "feeders": {
       "ticker": "GFF27.CME",
-      "close": 325.97501,
+      "close": 326.32501,
       "open": 323.875,
-      "netChange": 2.10001,
-      "pctChange": 0.6484,
-      "wk52_hi": 366.425,
-      "wk52_lo": 296.7,
+      "netChange": 2.45001,
+      "pctChange": 0.7565,
+      "wk52_hi": 361.35,
+      "wk52_lo": 297.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 323.875,
       "settle_date": "2026-12-21",
@@ -1330,36 +978,25 @@
         "2026-12-18": 317.57501220703125,
         "2026-12-21": 323.875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 317.2749938964844,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 317.29998779296875,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 323.875,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "feeders-jan27",
       "contract": "Jan '27",
       "continuous_ticker": "GF=F"
     },
     "hogs": {
       "ticker": "HEG27.CME",
-      "close": 58.7,
+      "close": 58.325,
       "open": 59.5,
-      "netChange": -0.8,
-      "pctChange": -1.3445,
-      "wk52_hi": 87.425,
-      "wk52_lo": 54.925,
+      "netChange": -1.175,
+      "pctChange": -1.9748,
+      "wk52_hi": 87.275,
+      "wk52_lo": 55.425,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 59.5,
       "settle_date": "2026-12-21",
@@ -1370,36 +1007,25 @@
         "2026-12-18": 58.375,
         "2026-12-21": 59.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 57.849998474121094,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 58.474998474121094,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 59.5,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "hogs-feb27",
       "contract": "Feb '27",
       "continuous_ticker": "HE=F"
     },
     "milk": {
       "ticker": "DCZ26.CME",
-      "close": 17.08,
+      "close": 17.07,
       "open": 17.08,
-      "netChange": 0.0,
-      "pctChange": 0.0,
-      "wk52_hi": 18.42,
-      "wk52_lo": 15.56,
+      "netChange": -0.01,
+      "pctChange": -0.0585,
+      "wk52_hi": 18.34,
+      "wk52_lo": 15.67,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:42Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 17.08,
       "settle_date": "2026-12-21",
@@ -1410,36 +1036,25 @@
         "2026-12-18": 17.09000015258789,
         "2026-12-21": 17.079999923706055
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 17.280000686645508,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.329999923706055,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 17.190000534057617,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "milk-dec26",
       "contract": "Dec '26",
       "continuous_ticker": "DC=F"
     },
     "cattle-dec26": {
       "ticker": "LEZ26.CME",
-      "close": 221.35001,
+      "close": 220.925,
       "open": 220.875,
-      "netChange": 0.47501,
-      "pctChange": 0.2151,
-      "wk52_hi": 245.9,
-      "wk52_lo": 210.85,
+      "netChange": 0.05,
+      "pctChange": 0.0226,
+      "wk52_hi": 243.1,
+      "wk52_lo": 212.025,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 220.875,
       "settle_date": "2026-12-21",
@@ -1450,33 +1065,22 @@
         "2026-12-18": 217.9499969482422,
         "2026-12-21": 220.875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 215.9499969482422,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 217.8000030517578,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 220.875,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "cattle-feb27": {
       "ticker": "LEG27.CME",
-      "close": 225.3,
+      "close": 224.95,
       "open": 225.075,
-      "netChange": 0.225,
-      "pctChange": 0.1,
-      "wk52_hi": 245.9,
-      "wk52_lo": 212.75,
+      "netChange": -0.125,
+      "pctChange": -0.0555,
+      "wk52_hi": 242.9,
+      "wk52_lo": 213.5,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 225.075,
       "settle_date": "2026-12-21",
@@ -1487,33 +1091,22 @@
         "2026-12-18": 221.4250030517578,
         "2026-12-21": 225.0749969482422
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 219.14999389648438,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 221.4499969482422,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 225.0749969482422,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "cattle-apr27": {
       "ticker": "LEJ27.CME",
-      "close": 228.55,
+      "close": 228.25,
       "open": 228.2,
-      "netChange": 0.35,
-      "pctChange": 0.1534,
-      "wk52_hi": 245.3,
-      "wk52_lo": 214.525,
+      "netChange": 0.05,
+      "pctChange": 0.0219,
+      "wk52_hi": 242.3,
+      "wk52_lo": 215.225,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 228.2,
       "settle_date": "2026-12-21",
@@ -1524,33 +1117,22 @@
         "2026-12-18": 223.8000030517578,
         "2026-12-21": 228.1999969482422
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 221.375,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 223.89999389648438,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 228.1999969482422,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "cattle-jun27": {
       "ticker": "LEM27.CME",
-      "close": 223.39999,
+      "close": 223.175,
       "open": 222.825,
-      "netChange": 0.57499,
-      "pctChange": 0.258,
-      "wk52_hi": 238.625,
-      "wk52_lo": 208.6,
+      "netChange": 0.35,
+      "pctChange": 0.1571,
+      "wk52_hi": 235.8,
+      "wk52_lo": 209.475,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 222.825,
       "settle_date": "2026-12-21",
@@ -1561,33 +1143,22 @@
         "2026-12-18": 218.14999389648438,
         "2026-12-21": 222.8249969482422
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 216.10000610351562,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 218.22500610351562,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 222.8249969482422,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "hogs-feb27": {
       "ticker": "HEG27.CME",
-      "close": 58.7,
+      "close": 58.325,
       "open": 59.5,
-      "netChange": -0.8,
-      "pctChange": -1.3445,
-      "wk52_hi": 87.425,
-      "wk52_lo": 54.925,
+      "netChange": -1.175,
+      "pctChange": -1.9748,
+      "wk52_hi": 87.275,
+      "wk52_lo": 55.425,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 59.5,
       "settle_date": "2026-12-21",
@@ -1598,33 +1169,22 @@
         "2026-12-18": 58.375,
         "2026-12-21": 59.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 57.849998474121094,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 58.474998474121094,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 59.5,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "hogs-apr27": {
       "ticker": "HEJ27.CME",
-      "close": 68.025,
+      "close": 67.525,
       "open": 68.825,
-      "netChange": -0.8,
-      "pctChange": -1.1624,
-      "wk52_hi": 91.0,
-      "wk52_lo": 62.15,
+      "netChange": -1.3,
+      "pctChange": -1.8888,
+      "wk52_hi": 90.9,
+      "wk52_lo": 63.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 68.825,
       "settle_date": "2026-12-21",
@@ -1635,33 +1195,22 @@
         "2026-12-18": 67.67500305175781,
         "2026-12-21": 68.82499694824219
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 67.8499984741211,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 67.69999694824219,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 68.82499694824219,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "hogs-jun27": {
       "ticker": "HEM27.CME",
-      "close": 83.875,
+      "close": 83.375,
       "open": 84.8,
-      "netChange": -0.925,
-      "pctChange": -1.0908,
-      "wk52_hi": 101.225,
-      "wk52_lo": 78.775,
+      "netChange": -1.425,
+      "pctChange": -1.6804,
+      "wk52_hi": 101.175,
+      "wk52_lo": 79.825,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 84.8,
       "settle_date": "2026-12-21",
@@ -1672,33 +1221,22 @@
         "2026-12-18": 83.5999984741211,
         "2026-12-21": 84.80000305175781
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 84.5250015258789,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 83.625,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 84.80000305175781,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "feeders-jan27": {
       "ticker": "GFF27.CME",
-      "close": 325.97501,
+      "close": 326.32501,
       "open": 323.875,
-      "netChange": 2.10001,
-      "pctChange": 0.6484,
-      "wk52_hi": 366.425,
-      "wk52_lo": 296.7,
+      "netChange": 2.45001,
+      "pctChange": 0.7565,
+      "wk52_hi": 361.35,
+      "wk52_lo": 297.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 323.875,
       "settle_date": "2026-12-21",
@@ -1709,33 +1247,22 @@
         "2026-12-18": 317.57501220703125,
         "2026-12-21": 323.875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 317.2749938964844,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 317.29998779296875,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 323.875,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "feeders-mar27": {
       "ticker": "GFH27.CME",
-      "close": 321.82501,
+      "close": 322.0,
       "open": 319.60001,
-      "netChange": 2.225,
-      "pctChange": 0.6962,
-      "wk52_hi": 361.6,
-      "wk52_lo": 293.5,
+      "netChange": 2.39999,
+      "pctChange": 0.7509,
+      "wk52_hi": 355.975,
+      "wk52_lo": 294.55,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 319.60001,
       "settle_date": "2026-12-21",
@@ -1746,33 +1273,22 @@
         "2026-12-18": 312.82501220703125,
         "2026-12-21": 319.6000061035156
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 312.17498779296875,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 312.79998779296875,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 319.6000061035156,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      }
+      "day_last": {}
     },
     "oats-mar27": {
       "ticker": "ZOH27.CBT",
-      "close": 359.25,
+      "close": 357.75,
       "open": 361.75,
-      "netChange": -2.5,
-      "pctChange": -0.6911,
-      "wk52_hi": 449.75,
+      "netChange": -4.0,
+      "pctChange": -1.1057,
+      "wk52_hi": 437.5,
       "wk52_lo": 318.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 361.75,
       "settle_date": "2026-12-21",
@@ -1783,20 +1299,7 @@
         "2026-12-18": 354.25,
         "2026-12-21": 361.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 355.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 354.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 361.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "oats-may27": {
       "ticker": "ZOK27.CBT",
@@ -1804,12 +1307,14 @@
       "open": 368.5,
       "netChange": 5.5,
       "pctChange": 1.4925,
-      "wk52_hi": 441.75,
+      "wk52_hi": 441.25,
       "wk52_lo": 324.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 368.5,
       "settle_date": "2026-12-21",
@@ -1820,33 +1325,22 @@
         "2026-12-18": 361.75,
         "2026-12-21": 368.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 364.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 363.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 367.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "meal-jan27": {
       "ticker": "ZMF27.CBT",
-      "close": 339.10001,
+      "close": 337.79999,
       "open": 346.79999,
-      "netChange": -7.69998,
-      "pctChange": -2.2203,
-      "wk52_hi": 376.1,
-      "wk52_lo": 300.6,
+      "netChange": -9.0,
+      "pctChange": -2.5952,
+      "wk52_hi": 372.1,
+      "wk52_lo": 301.4,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 346.79999,
       "settle_date": "2026-12-21",
@@ -1857,33 +1351,22 @@
         "2026-12-18": 337.29998779296875,
         "2026-12-21": 346.79998779296875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 333.1000061035156,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 337.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 347.1000061035156,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "meal-mar27": {
       "ticker": "ZMH27.CBT",
-      "close": 341.29999,
+      "close": 340.29999,
       "open": 350.5,
-      "netChange": -9.20001,
-      "pctChange": -2.6248,
-      "wk52_hi": 375.0,
-      "wk52_lo": 303.9,
+      "netChange": -10.20001,
+      "pctChange": -2.9101,
+      "wk52_hi": 371.6,
+      "wk52_lo": 304.7,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 350.5,
       "settle_date": "2026-12-21",
@@ -1894,33 +1377,22 @@
         "2026-12-18": 341.0,
         "2026-12-21": 350.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 335.70001220703125,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 341.29998779296875,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 350.3999938964844,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "soyoil-jan27": {
       "ticker": "ZLF27.CBT",
-      "close": 58.11,
+      "close": 57.97,
       "open": 58.55,
-      "netChange": -0.44,
-      "pctChange": -0.7515,
-      "wk52_hi": 73.95,
-      "wk52_lo": 49.05,
+      "netChange": -0.58,
+      "pctChange": -0.9906,
+      "wk52_hi": 73.4,
+      "wk52_lo": 49.09,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 58.55,
       "settle_date": "2026-12-21",
@@ -1931,33 +1403,22 @@
         "2026-12-18": 58.439998626708984,
         "2026-12-21": 58.54999923706055
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 57.86000061035156,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 58.400001525878906,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 58.47999954223633,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "soyoil-mar27": {
       "ticker": "ZLH27.CBT",
-      "close": 58.74,
+      "close": 58.59,
       "open": 59.17,
-      "netChange": -0.43,
-      "pctChange": -0.7267,
-      "wk52_hi": 73.35,
-      "wk52_lo": 49.11,
+      "netChange": -0.58,
+      "pctChange": -0.9802,
+      "wk52_hi": 72.86,
+      "wk52_lo": 49.15,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:42Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 59.17,
       "settle_date": "2026-12-21",
@@ -1968,33 +1429,22 @@
         "2026-12-18": 59.040000915527344,
         "2026-12-21": 59.16999816894531
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 58.459999084472656,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 59.0099983215332,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 59.099998474121094,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      }
+      "day_last": {}
     },
     "milk-dec26": {
       "ticker": "DCZ26.CME",
-      "close": 17.08,
+      "close": 17.07,
       "open": 17.08,
-      "netChange": 0.0,
-      "pctChange": 0.0,
-      "wk52_hi": 18.42,
-      "wk52_lo": 15.56,
+      "netChange": -0.01,
+      "pctChange": -0.0585,
+      "wk52_hi": 18.34,
+      "wk52_lo": 15.67,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:42Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 17.08,
       "settle_date": "2026-12-21",
@@ -2005,33 +1455,22 @@
         "2026-12-18": 17.09000015258789,
         "2026-12-21": 17.079999923706055
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 17.280000686645508,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.329999923706055,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 17.190000534057617,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      }
+      "day_last": {}
     },
     "milk-jan27": {
       "ticker": "DCF27.CME",
-      "close": 16.39,
+      "close": 16.32,
       "open": 16.39,
-      "netChange": 0.0,
-      "pctChange": 0.0,
+      "netChange": -0.07,
+      "pctChange": -0.4271,
       "wk52_hi": 17.9,
-      "wk52_lo": 15.92,
+      "wk52_lo": 16.0,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:42Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 16.39,
       "settle_date": "2026-12-21",
@@ -2042,33 +1481,22 @@
         "2026-12-18": 16.579999923706055,
         "2026-12-21": 16.389999389648438
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 16.700000762939453,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.059999465942383,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 16.709999084472656,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      }
+      "day_last": {}
     },
     "milk-feb27": {
       "ticker": "DCG27.CME",
-      "close": 16.21,
+      "close": 16.22,
       "open": 16.2,
-      "netChange": 0.01,
-      "pctChange": 0.0617,
+      "netChange": 0.02,
+      "pctChange": 0.1235,
       "wk52_hi": 17.83,
-      "wk52_lo": 16.18,
+      "wk52_lo": 16.2,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:42Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 16.2,
       "settle_date": "2026-12-21",
@@ -2079,33 +1507,22 @@
         "2026-12-18": 16.329999923706055,
         "2026-12-21": 16.200000762939453
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 16.709999084472656,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.200000762939453,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 16.719999313354492,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      }
+      "day_last": {}
     },
     "milk-mar27": {
       "ticker": "DCH27.CME",
-      "close": 16.41,
+      "close": 16.4,
       "open": 16.45,
-      "netChange": -0.04,
-      "pctChange": -0.2432,
-      "wk52_hi": 17.9,
-      "wk52_lo": 16.41,
+      "netChange": -0.05,
+      "pctChange": -0.304,
+      "wk52_hi": 17.8,
+      "wk52_lo": 16.4,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:43Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 16.45,
       "settle_date": "2026-12-21",
@@ -2116,20 +1533,7 @@
         "2026-12-18": 16.510000228881836,
         "2026-12-21": 16.450000762939453
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 17.0,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.34000015258789,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 16.959999084472656,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      }
+      "day_last": {}
     },
     "milk-apr27": {
       "ticker": "DCJ27.CME",
@@ -2137,12 +1541,14 @@
       "open": 16.74,
       "netChange": -0.05,
       "pctChange": -0.2987,
-      "wk52_hi": 18.0,
+      "wk52_hi": 17.74,
       "wk52_lo": 16.69,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:43Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 16.74,
       "settle_date": "2026-12-21",
@@ -2153,33 +1559,22 @@
         "2026-12-18": 16.84000015258789,
         "2026-12-21": 16.739999771118164
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 17.1200008392334,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.399999618530273,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 17.200000762939453,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      }
+      "day_last": {}
     },
     "meal": {
       "ticker": "ZM=F",
-      "close": 339.10001,
+      "close": 337.79999,
       "open": 346.79999,
-      "netChange": -7.69998,
-      "pctChange": -2.2203,
-      "wk52_hi": 377.6,
+      "netChange": -9.0,
+      "pctChange": -2.5952,
+      "wk52_hi": 376.1,
       "wk52_lo": 286.4,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 346.79999,
       "settle_date": "2026-12-21",
@@ -2190,44 +1585,33 @@
         "2026-12-18": 337.29998779296875,
         "2026-12-21": 346.79998779296875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 333.1000061035156,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 337.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 347.1000061035156,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "repaired_from": "meal-jan27",
       "repair_reason": "continuous-roll-contamination",
       "_orig": {
         "ticker": "ZM=F",
-        "close": 341.20001,
+        "close": 340.29999,
         "open": 346.79999,
-        "netChange": -5.59998,
-        "pctChange": -1.6148,
+        "netChange": -6.5,
+        "pctChange": -1.8743,
         "close_date": "2026-12-22",
         "prev_date": "2026-12-21"
       }
     },
     "soyoil": {
       "ticker": "ZL=F",
-      "close": 58.11,
+      "close": 57.97,
       "open": 58.55,
-      "netChange": -0.44,
-      "pctChange": -0.7515,
-      "wk52_hi": 79.69,
-      "wk52_lo": 48.0,
+      "netChange": -0.58,
+      "pctChange": -0.9906,
+      "wk52_hi": 79.09,
+      "wk52_lo": 48.07,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 58.55,
       "settle_date": "2026-12-21",
@@ -2238,100 +1622,95 @@
         "2026-12-18": 58.439998626708984,
         "2026-12-21": 58.54999923706055
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 57.86000061035156,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 58.400001525878906,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 58.47999954223633,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "repaired_from": "soyoil-jan27",
       "repair_reason": "continuous-roll-contamination",
       "_orig": {
         "ticker": "ZL=F",
-        "close": 58.74,
+        "close": 58.59,
         "open": 58.55,
-        "netChange": 0.19,
-        "pctChange": 0.3245,
+        "netChange": 0.04,
+        "pctChange": 0.0683,
         "close_date": "2026-12-22",
         "prev_date": "2026-12-21"
       }
     },
     "crude": {
       "ticker": "CL=F",
-      "close": 84.53,
+      "close": 84.07,
       "open": 81.94,
-      "netChange": 2.59,
-      "pctChange": 3.1608,
-      "wk52_hi": 119.48,
-      "wk52_lo": 55.76,
+      "netChange": 2.13,
+      "pctChange": 2.5995,
+      "wk52_hi": 112.95,
+      "wk52_lo": 55.99,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:43Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_net": 0.69,
       "prev_net_date": "2026-12-21",
-      "move_withheld": "CL=F moved +3.16% from 81.94 (2026-12-21) to 84.53 (2026-12-22), inside the Jan '27 contract's expiry window (last trade 2026-12-21); the two prices may be different contracts, so the change is withheld",
+      "move_withheld": "CL=F moved +2.60% from 81.94 (2026-12-21) to 84.07 (2026-12-22), inside the Jan '27 contract's expiry window (last trade 2026-12-21); the two prices may be different contracts, so the change is withheld",
       "roll": true
     },
     "natgas": {
       "ticker": "NG=F",
-      "close": 3.57,
+      "close": 3.582,
       "open": 3.499,
-      "netChange": 0.071,
-      "pctChange": 2.0292,
-      "wk52_hi": 7.827,
-      "wk52_lo": 2.483,
+      "netChange": 0.083,
+      "pctChange": 2.3721,
+      "wk52_hi": 7.46,
+      "wk52_lo": 2.523,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:44Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_net": -0.072,
       "prev_net_date": "2026-12-21"
     },
     "gold": {
       "ticker": "GC=F",
-      "close": 3613.80005,
+      "close": 3613.6001,
       "open": 3635.8999,
-      "netChange": -22.09985,
-      "pctChange": -0.6078,
-      "wk52_hi": 5586.2002,
-      "wk52_lo": 3425.2,
+      "netChange": -22.2998,
+      "pctChange": -0.6133,
+      "wk52_hi": 5318.3999,
+      "wk52_lo": 3515.3999,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:44Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_net": -42.0,
       "prev_net_date": "2026-12-21"
     },
     "silver": {
       "ticker": "SI=F",
-      "close": 41.49,
+      "close": 41.48,
       "open": 41.925,
-      "netChange": -0.435,
-      "pctChange": -1.0376,
-      "wk52_hi": 121.3,
+      "netChange": -0.445,
+      "pctChange": -1.0614,
+      "wk52_hi": 115.08,
       "wk52_lo": 40.052,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:44Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_net": -0.821,
       "prev_net_date": "2026-12-21"
     },
     "dollar": {
       "ticker": "DX-Y.NYB",
-      "close": 106.164,
+      "close": 106.162,
       "open": 106.16,
-      "netChange": 0.004,
-      "pctChange": 0.0038,
+      "netChange": 0.002,
+      "pctChange": 0.0019,
       "wk52_hi": 106.65,
       "wk52_lo": 95.55,
       "close_date": "2026-12-22",
@@ -2340,10 +1719,10 @@
     },
     "treasury10": {
       "ticker": "^TNX",
-      "close": 5.016,
+      "close": 5.011,
       "open": 5.01,
-      "netChange": 0.006,
-      "pctChange": 0.1198,
+      "netChange": 0.001,
+      "pctChange": 0.02,
       "wk52_hi": 5.364,
       "wk52_lo": 3.956,
       "close_date": "2026-12-22",
@@ -2352,10 +1731,10 @@
     },
     "sp500": {
       "ticker": "^GSPC",
-      "close": 7298.62012,
+      "close": 7281.10986,
       "open": 7349.16016,
-      "netChange": -50.54004,
-      "pctChange": -0.6877,
+      "netChange": -68.0503,
+      "pctChange": -0.926,
       "wk52_hi": 7844.52,
       "wk52_lo": 6316.9102,
       "close_date": "2026-12-22",
@@ -2364,10 +1743,10 @@
     },
     "bitcoin": {
       "ticker": "BTC-USD",
-      "close": 45370.01953,
+      "close": 45013.62109,
       "open": 44984.32031,
-      "netChange": 385.69922,
-      "pctChange": 0.8574,
+      "netChange": 29.30078,
+      "pctChange": 0.0651,
       "wk52_hi": 97860.6016,
       "wk52_lo": 40863.9297,
       "close_date": "2026-12-22",
@@ -2376,10 +1755,10 @@
     },
     "ripple": {
       "ticker": "XRP-USD",
-      "close": 0.7406,
+      "close": 0.7368,
       "open": 0.75378,
-      "netChange": -0.01318,
-      "pctChange": -1.7485,
+      "netChange": -0.01698,
+      "pctChange": -2.2526,
       "wk52_hi": 2.4103,
       "wk52_lo": 0.6843,
       "close_date": "2026-12-22",
@@ -2388,10 +1767,10 @@
     },
     "kaspa": {
       "ticker": "KAS-USD",
-      "close": 0.02084,
+      "close": 0.0209,
       "open": 0.02092,
-      "netChange": -8e-05,
-      "pctChange": -0.3824,
+      "netChange": -2e-05,
+      "pctChange": -0.0956,
       "wk52_hi": 0.0531,
       "wk52_lo": 0.0198,
       "close_date": "2026-12-22",
@@ -2400,16 +1779,18 @@
     },
     "corn-nearby": {
       "ticker": "ZCH27.CBT",
-      "close": 440.75,
+      "close": 440.25,
       "open": 448.75,
-      "netChange": -8.0,
-      "pctChange": -1.7827,
-      "wk52_hi": 564.0,
-      "wk52_lo": 435.0,
+      "netChange": -8.5,
+      "pctChange": -1.8942,
+      "wk52_hi": 560.25,
+      "wk52_lo": 437.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:34Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 448.75,
       "settle_date": "2026-12-21",
@@ -2420,35 +1801,24 @@
         "2026-12-18": 441.25,
         "2026-12-21": 448.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 441.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 442.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 448.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "corn-mar27",
       "contract": "Mar '27"
     },
     "beans-nearby": {
       "ticker": "ZSF27.CBT",
-      "close": 1266.25,
+      "close": 1263.0,
       "open": 1295.25,
-      "netChange": -29.0,
-      "pctChange": -2.239,
-      "wk52_hi": 1350.25,
-      "wk52_lo": 1067.25,
+      "netChange": -32.25,
+      "pctChange": -2.4899,
+      "wk52_hi": 1347.25,
+      "wk52_lo": 1069.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:35Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 1295.25,
       "settle_date": "2026-12-21",
@@ -2459,35 +1829,24 @@
         "2026-12-18": 1271.25,
         "2026-12-21": 1295.25
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 1260.0,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 1272.0,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 1293.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "beans-jan27",
       "contract": "Jan '27"
     },
     "wheat-nearby": {
       "ticker": "ZWH27.CBT",
-      "close": 547.25,
+      "close": 547.0,
       "open": 557.5,
-      "netChange": -10.25,
-      "pctChange": -1.8386,
-      "wk52_hi": 810.5,
-      "wk52_lo": 540.75,
+      "netChange": -10.5,
+      "pctChange": -1.8834,
+      "wk52_hi": 797.75,
+      "wk52_lo": 546.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:36Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 557.5,
       "settle_date": "2026-12-21",
@@ -2498,35 +1857,24 @@
         "2026-12-18": 550.5,
         "2026-12-21": 557.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 551.25,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 551.75,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 557.25,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "wheat-mar27",
       "contract": "Mar '27"
     },
     "cattle-nearby": {
       "ticker": "LEZ26.CME",
-      "close": 221.35001,
+      "close": 220.925,
       "open": 220.875,
-      "netChange": 0.47501,
-      "pctChange": 0.2151,
-      "wk52_hi": 245.9,
-      "wk52_lo": 210.85,
+      "netChange": 0.05,
+      "pctChange": 0.0226,
+      "wk52_hi": 243.1,
+      "wk52_lo": 212.025,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 220.875,
       "settle_date": "2026-12-21",
@@ -2537,35 +1885,24 @@
         "2026-12-18": 217.9499969482422,
         "2026-12-21": 220.875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 215.9499969482422,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 217.8000030517578,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 220.875,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "cattle-dec26",
       "contract": "Dec '26"
     },
     "kcwheat-nearby": {
       "ticker": "KEH27.CBT",
-      "close": 594.75,
+      "close": 594.0,
       "open": 604.5,
-      "netChange": -9.75,
-      "pctChange": -1.6129,
-      "wk52_hi": 870.5,
-      "wk52_lo": 584.75,
+      "netChange": -10.5,
+      "pctChange": -1.737,
+      "wk52_hi": 858.5,
+      "wk52_lo": 591.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:37Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 604.5,
       "settle_date": "2026-12-21",
@@ -2576,35 +1913,24 @@
         "2026-12-18": 597.75,
         "2026-12-21": 604.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 595.5,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 599.25,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 604.75,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "kcwheat-mar27",
       "contract": "Mar '27"
     },
     "oats-nearby": {
       "ticker": "ZOH27.CBT",
-      "close": 359.25,
+      "close": 357.75,
       "open": 361.75,
-      "netChange": -2.5,
-      "pctChange": -0.6911,
-      "wk52_hi": 449.75,
+      "netChange": -4.0,
+      "pctChange": -1.1057,
+      "wk52_hi": 437.5,
       "wk52_lo": 318.25,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 361.75,
       "settle_date": "2026-12-21",
@@ -2615,35 +1941,24 @@
         "2026-12-18": 354.25,
         "2026-12-21": 361.75
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 355.75,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 354.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 361.0,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "oats-mar27",
       "contract": "Mar '27"
     },
     "meal-nearby": {
       "ticker": "ZMF27.CBT",
-      "close": 339.10001,
+      "close": 337.79999,
       "open": 346.79999,
-      "netChange": -7.69998,
-      "pctChange": -2.2203,
-      "wk52_hi": 376.1,
-      "wk52_lo": 300.6,
+      "netChange": -9.0,
+      "pctChange": -2.5952,
+      "wk52_hi": 372.1,
+      "wk52_lo": 301.4,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 346.79999,
       "settle_date": "2026-12-21",
@@ -2654,35 +1969,24 @@
         "2026-12-18": 337.29998779296875,
         "2026-12-21": 346.79998779296875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 333.1000061035156,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 337.5,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 347.1000061035156,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "meal-jan27",
       "contract": "Jan '27"
     },
     "soyoil-nearby": {
       "ticker": "ZLF27.CBT",
-      "close": 58.11,
+      "close": 57.97,
       "open": 58.55,
-      "netChange": -0.44,
-      "pctChange": -0.7515,
-      "wk52_hi": 73.95,
-      "wk52_lo": 49.05,
+      "netChange": -0.58,
+      "pctChange": -0.9906,
+      "wk52_hi": 73.4,
+      "wk52_lo": 49.09,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:41Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 58.55,
       "settle_date": "2026-12-21",
@@ -2693,35 +1997,24 @@
         "2026-12-18": 58.439998626708984,
         "2026-12-21": 58.54999923706055
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 57.86000061035156,
-          "at": "2026-12-17T19:20:00Z"
-        },
-        "2026-12-18": {
-          "px": 58.400001525878906,
-          "at": "2026-12-18T19:20:00Z"
-        },
-        "2026-12-21": {
-          "px": 58.47999954223633,
-          "at": "2026-12-21T19:20:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "soyoil-jan27",
       "contract": "Jan '27"
     },
     "feeders-nearby": {
       "ticker": "GFF27.CME",
-      "close": 325.97501,
+      "close": 326.32501,
       "open": 323.875,
-      "netChange": 2.10001,
-      "pctChange": 0.6484,
-      "wk52_hi": 366.425,
-      "wk52_lo": 296.7,
+      "netChange": 2.45001,
+      "pctChange": 0.7565,
+      "wk52_hi": 361.35,
+      "wk52_lo": 297.75,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:40Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 323.875,
       "settle_date": "2026-12-21",
@@ -2732,35 +2025,24 @@
         "2026-12-18": 317.57501220703125,
         "2026-12-21": 323.875
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 317.2749938964844,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 317.29998779296875,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 323.875,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "feeders-jan27",
       "contract": "Jan '27"
     },
     "hogs-nearby": {
       "ticker": "HEG27.CME",
-      "close": 58.7,
+      "close": 58.325,
       "open": 59.5,
-      "netChange": -0.8,
-      "pctChange": -1.3445,
-      "wk52_hi": 87.425,
-      "wk52_lo": 54.925,
+      "netChange": -1.175,
+      "pctChange": -1.9748,
+      "wk52_hi": 87.275,
+      "wk52_lo": 55.425,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:39Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 59.5,
       "settle_date": "2026-12-21",
@@ -2771,35 +2053,24 @@
         "2026-12-18": 58.375,
         "2026-12-21": 59.5
       },
-      "day_last": {
-        "2026-12-17": {
-          "px": 57.849998474121094,
-          "at": "2026-12-17T19:05:00Z"
-        },
-        "2026-12-18": {
-          "px": 58.474998474121094,
-          "at": "2026-12-18T19:05:00Z"
-        },
-        "2026-12-21": {
-          "px": 59.5,
-          "at": "2026-12-21T19:05:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "hogs-feb27",
       "contract": "Feb '27"
     },
     "milk-nearby": {
       "ticker": "DCZ26.CME",
-      "close": 17.08,
+      "close": 17.07,
       "open": 17.08,
-      "netChange": 0.0,
-      "pctChange": 0.0,
-      "wk52_hi": 18.42,
-      "wk52_lo": 15.56,
+      "netChange": -0.01,
+      "pctChange": -0.0585,
+      "wk52_hi": 18.34,
+      "wk52_lo": 15.67,
       "close_date": "2026-12-22",
       "prev_date": "2026-12-21",
       "close_kind": "last",
-      "close_time": "2026-12-22T16:46:42Z",
+      "close_time": "2026-12-22T17:05:00Z",
+      "snapshot_at": "2026-12-22T17:05:00Z",
+      "wk52_from": "settles",
       "prev_kind": "settle",
       "settle": 17.08,
       "settle_date": "2026-12-21",
@@ -2810,20 +2081,7 @@
         "2026-12-18": 17.09000015258789,
         "2026-12-21": 17.079999923706055
       },
-      "day_last": {
-        "2026-11-13": {
-          "px": 17.280000686645508,
-          "at": "2026-11-13T19:55:00Z"
-        },
-        "2026-11-25": {
-          "px": 17.329999923706055,
-          "at": "2026-11-25T19:55:00Z"
-        },
-        "2026-12-10": {
-          "px": 17.190000534057617,
-          "at": "2026-12-10T19:55:00Z"
-        }
-      },
+      "day_last": {},
       "alias_of": "milk-dec26",
       "contract": "Dec '26"
     }
