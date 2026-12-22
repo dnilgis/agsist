@@ -157,7 +157,7 @@
     if (px > 50) px = px / 100;
     var dt = isDay(String(cn.close_date || '').slice(0, 10)) ? String(cn.close_date).slice(0, 10) : null;
     if (!dt) return null;
-    return { px: px, label: "Dec '" + yy + ' corn futures', date: dt, kind: cn.close_kind === 'settle' ? 'settle' : 'latest hourly snapshot' };
+    return { px: px, label: "Dec '" + yy + ' corn futures', date: dt, kind: cn.close_kind === 'settle' ? 'settle' : 'latest delayed trade' };
   }
 
   function where(rep, st, pk) {

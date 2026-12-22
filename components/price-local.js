@@ -349,7 +349,9 @@
       (s.vs ? ', change from the ' + s.vs + ' settle' : '') + (DELAY_ROOTS.test(String(q.ticker || '')) ? '; settle not posted yet' : '; delayed quote');
     return 'Updated ' + s.at;
   }
-  /* A whole board: "Oct 16 settle where posted, hourly snapshot at 1:05 am CT otherwise. Read 1:46 am CT" */
+  /* A whole board: "Oct 16 settle where posted, hourly snapshot at 1:05 am CT otherwise. Read 1:46 am CT"
+     ("latest delayed trade" only for a last trade with no snapshot time, which the DS-45 file never writes;
+     the twin of seed_static.mk_board, word for word) */
   /* 2026-10-20: cards on different settle dates show the range ("Oct 16 to
      Oct 19 settles"), never the newest alone (a card one session behind read
      as current). Twin: seed_static.py mk_board. */
@@ -366,8 +368,8 @@
     var sw = st ? (lo && lo !== st ? isoDay(lo, now) + ' to ' + isoDay(st, now) + ' settles' : isoDay(st, now) + ' settle') : '';
     var sn = snap ? clock(snap, now) : '';
     if (st && !last) out = sw;
-    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest hourly snapshot') + ' otherwise';
-    else out = sn ? SNAP + sn : 'Latest hourly snapshots';
+    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest delayed trade') + ' otherwise';
+    else out = sn ? SNAP + sn : 'Latest delayed trades';
     return out + (read ? '. Read ' + read : '');
   }
   /* The same moment in the few words a small box holds (a card, the hero, a status line): the
