@@ -27,46 +27,12 @@
   function botCheck(s) { return /bot check|Cloudflare challenge/i.test(s.error || ''); }
   function refused(s) { return s.health === 'refused' && !s.emptyBoard; }
 
-  /* FOUR READS A TRADING DAY (dnilgis/bids #63, Dec 21, 2026; lib/schedule.mjs). The commercial platforms are
-     read at 08:35, 10:30, 12:30 and 13:25 Central on CBOT session days only, so a 13:25 read is 19 hours old at
-     the next open and 67 on a Monday, with nothing wrong. Their line counts reads, not hours: the price stands
-     while it is newer than the fourth most recent slot whose 50 minute read window has closed (less five
-     minutes), and never goes sooner than the 14 hours every other board gets. scripts/bid_schedule.py is the
-     same rule in Python. Session days: AgPxStamp.isTradingDay when the page has it, else weekdays less
-     bids' CBOT_CLOSED (test/today-core.test.mjs pins it to scripts/contract_calendar.py). */
-  var SCHEDULED = { 'agricharts': 1, 'agricharts-cashgrid': 1, 'agricharts-cashgrid-browser': 1, 'dtn-cs': 1, 'bushel': 1,
-    'stonehedge': 1, 'graindesk': 1, 'cih': 1, 'qtmarket': 1, 'andersons': 1, 'bungeag': 1 };
-  var SCHEDULE_FROM = Date.parse('2026-12-21T15:53:35Z');   // bids #63 merged: older indexes keep the 14 hour line
-  var SLOTS = [[8, 35], [10, 30], [12, 30], [13, 25]], WINDOW_MIN = 50, SLOTS_BEFORE_WITHDRAWAL = 4;
-  var CBOT_CLOSED = { '2026-11-26': 1, '2026-12-25': 1, '2027-01-01': 1, '2027-01-18': 1, '2027-02-15': 1, '2027-03-26': 1,
-    '2027-05-31': 1, '2027-06-18': 1, '2027-07-05': 1, '2027-09-06': 1, '2027-11-25': 1, '2027-12-24': 1 };
-  function sessionDay(ymd) {
-    if (root && root.AgPxStamp && typeof root.AgPxStamp.isTradingDay === 'function') return !!root.AgPxStamp.isTradingDay(ymd);
-    var w = new Date(ymd + 'T12:00:00Z').getUTCDay();
-    return w !== 0 && w !== 6 && !CBOT_CLOSED[ymd];
-  }
-  /* The instant of a Central wall time on a Central date: the UTC offset is searched (5 or 6 hours). */
-  function ctInstant(ymd, h, m) {
-    var p = ymd.split('-').map(Number);
-    for (var off = 5; off <= 6; off++) {
-      var u = Date.UTC(p[0], p[1] - 1, p[2], h + off, m);
-      var back = new Date(u).toLocaleString('en-US', { timeZone: 'America/Chicago', hour12: false, hour: '2-digit', minute: '2-digit' });
-      if (back.replace(/^24/, '00') === (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m) return u;
-    }
-    return Date.UTC(p[0], p[1] - 1, p[2], h + 6, m);
-  }
-  function slotsBefore(now, n) {
-    var out = [], ymd = ctDay(now);
-    for (var i = 0; i < 40 && out.length < n; i++) {
-      if (sessionDay(ymd)) for (var j = SLOTS.length - 1; j >= 0 && out.length < n; j--) {
-        var u = ctInstant(ymd, SLOTS[j][0], SLOTS[j][1]);
-        if (u <= now) out.push(u);
-      }
-      ymd = new Date(Date.parse(ymd + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
-    }
-    return out;
-  }
-  function scheduled(s, now) { return now >= SCHEDULE_FROM && s.pasted !== true && SCHEDULED[s.platform] === 1; }
+  /* READS ON A SCHEDULE (components/bid-schedule.js, the one place the slots live). The bids network reads every
+     board a few times a trading day, so the day's last read is many hours old at the next open with nothing wrong.
+     A board's price stands while AgBidSchedule.publishes() says so (a set number of slots with no newer read),
+     never sooner than its old hour line. scripts/bid_schedule.py is the same rule in Python. */
+  var SCHED = (typeof module !== 'undefined' && module.exports && typeof require === 'function')
+    ? require('./bid-schedule.js') : (root && root.AgBidSchedule) || null;
 
   /* A board with a price on the site right now: last good read inside its line. */
   function current(s, now) {
@@ -74,9 +40,7 @@
     if (c == null || !(s.rows > 0)) return false;
     var line = s.pasted === true ? PASTED_H : LIVE_H;
     if ((now - c) / 36e5 < line) return true;
-    if (!scheduled(s, now)) return false;
-    var sl = slotsBefore(now - WINDOW_MIN * 6e4, SLOTS_BEFORE_WITHDRAWAL);
-    return sl.length < SLOTS_BEFORE_WITHDRAWAL || c >= sl[SLOTS_BEFORE_WITHDRAWAL - 1] - 5 * 6e4;
+    return !!(SCHED && SCHED.applies(s, now) && SCHED.publishes(c, now, line));
   }
 
   function health(index, now) {
@@ -144,8 +108,7 @@
   }
 
   var api = { LIVE_H: LIVE_H, PASTED_H: PASTED_H, STALE_H: STALE_H, STATES: STATES, host: host, current: current,
-              health: health, handPaste: handPaste, townsText: townsText, ct: ct, ctDay: ctDay,
-              slotsBefore: slotsBefore, sessionDay: sessionDay, CBOT_CLOSED: CBOT_CLOSED };
+              health: health, handPaste: handPaste, townsText: townsText, ct: ct, ctDay: ctDay };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AgsistToday = api;
 })(typeof window !== 'undefined' ? window : this);

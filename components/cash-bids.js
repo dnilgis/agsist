@@ -252,41 +252,24 @@ function mktSessionsClosedSince(pricedAt, now) {
   }
   return n;
 }
-/* A BOARD READ FOUR TIMES A TRADING DAY IS NOT OLD OVERNIGHT (Dec 21, 2026).
-   From Dec 21 the bids network reads the commercial bid platforms at 08:35,
-   10:30, 12:30 and 13:25 Central on CBOT session days only (dnilgis/bids
-   lib/schedule.mjs), and co-ops' own sites every pass. A 13:25 read is the
-   newest read there will be until 08:35 on the next session day: it stands
-   overnight, all weekend and over a holiday. What makes a price old by its READ
-   is a read slot that has come and gone with no newer read: the slot's read
-   window (50 minutes, READ_WINDOW_MIN in bids) has closed and the board was
-   last read more than five minutes before the slot (bids missedLatestSlot).
-   Every board is read at every slot or more often, so the rule needs no
-   platform. A board the network itself could not read is flagged by the feed
-   (stale) and withdrawn after a full day of missed slots; this catches the
-   rest, a pass that never ran. */
-var READ_SLOTS_CT=[[8,35],[10,30],[12,30],[13,25]];
-var READ_WINDOW_MIN=50;
-/* The newest read slot (ms) whose read window had closed by nowMs, or null. */
+/* A BOARD READ ON A SCHEDULE IS NOT OLD OVERNIGHT (Dec 21, 2026). The bids
+   network reads every board on a schedule of a few slots a trading day, on
+   CBOT session days only (components/bid-schedule.js holds the slots; change
+   them there). The last read of a day is the newest read there will be until
+   the first slot of the next session day: it stands overnight, all weekend and
+   over a holiday. What makes a price old by its READ is a slot that has come
+   and gone, read window and all, with no newer read (AgBidSchedule.missedSlot).
+   A board the network itself could not read is flagged by the feed (stale) and
+   withdrawn by the network; this catches the rest, a pass that never ran.
+   Without the schedule script the page marks nothing by read time. */
+function bidSchedule(){return typeof window!=='undefined'&&window.AgBidSchedule||null;}
 function lastClosedReadSlot(nowMs){
-  var lim=nowMs-READ_WINDOW_MIN*6e4,p=mktParts(new Date(lim));
-  for(var i=0;i<15;i++){
-    if(p.dow>=1&&p.dow<=5&&!mktHolidayName(p.date))
-      for(var j=READ_SLOTS_CT.length-1;j>=0;j--){
-        var s=+mktInstant(p.y,p.m,p.d,READ_SLOTS_CT[j][0],READ_SLOTS_CT[j][1]);
-        if(s<=lim)return s;
-      }
-    p=mktAddDays(p,-1);
-  }
-  return null;
+  var S=bidSchedule();return S?S.lastClosedSlot(nowMs):null;
 }
-/* True when a read slot has passed, window and all, since the board was last read. */
 function readMissedSlot(readMs,nowMs){
-  if(readMs==null||!isFinite(readMs))return false;
-  var s=lastClosedReadSlot(nowMs);
-  return s!=null&&readMs<s-5*6e4;
+  var S=bidSchedule();return !!(S&&S.missedSlot(readMs,nowMs));
 }
-/* "1:25 pm Fri" in Central time: the time alone on the same day, a weekday
+/* "1:45 pm Fri" in Central time: the time alone on the same day, a weekday
    inside six days, the date past that. */
 function readWhen(ms,nowMs){
   var tz='America/Chicago',d=new Date(ms);
@@ -2016,7 +1999,7 @@ function renderBids(bids,keepLimit){
         if(_age>18*3600e3){var _d=new Date(elev.asOfT);html+='<div class="elev-stale" title="This elevator\u2019s bid feed hasn\u2019t updated recently, confirm before hauling">'+(window.AgAsOf?AgAsOf.html(_d,'bids'):'bids quoted '+_d.toLocaleDateString('en-US',{month:'short',day:'numeric'}))+'</div>';}
       }
     }
-    /* When the board was last read, once that is not today (a 13:25 read on a
+    /* When the board was last read, once that is not today (a 13:45 read on a
        Monday morning) or a read slot has passed since (readLine). */
     if(elev.via==='direct'&&!elev.unread){var _rl=readLine(elev,Date.now());if(_rl)html+='<div class="elev-posted'+(_rl.indexOf('elev-read-late')>0?' elev-stale':'')+'">'+_rl+'</div>';}
     if(elev.pasted)html+=pastedMark(elev.pasted,'elev-stale');
