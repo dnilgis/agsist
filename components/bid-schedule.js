@@ -22,7 +22,7 @@
     "slackMin": 5,
     "slotsBeforeWithdrawal": 2,
     "withdrawH": 14,
-    "from": "2026-12-21T15:53:35Z",
+    "from": "2026-12-22T02:23:46Z",
     "offSchedulePlatforms": ["emmert-cash-bids", "agsist-portal", "first-party", "bunge-email"]
   }/*end-bid-schedule*/;
 

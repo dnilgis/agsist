@@ -257,17 +257,24 @@ function mktSessionsClosedSince(pricedAt, now) {
    CBOT session days only (components/bid-schedule.js holds the slots; change
    them there). The last read of a day is the newest read there will be until
    the first slot of the next session day: it stands overnight, all weekend and
-   over a holiday. What makes a price old by its READ is a slot that has come
-   and gone, read window and all, with no newer read (AgBidSchedule.missedSlot).
-   A board the network itself could not read is flagged by the feed (stale) and
-   withdrawn by the network; this catches the rest, a pass that never ran.
-   Without the schedule script the page marks nothing by read time. */
+   over a holiday. A board not asked on a pass (paced, not reached, held) is
+   carried by the network with its last read and is current too, the same as
+   the network's own merge: a price is old by its READ only once the schedule's
+   withdrawal line has passed (AgBidSchedule.publishes: two slots, read window
+   and all, with nothing newer). One missed slot only makes the card say when
+   the board was read. A board the network could not read is flagged by the
+   feed (stale) as before. Without the schedule script the page marks nothing
+   by read time. */
 function bidSchedule(){return typeof window!=='undefined'&&window.AgBidSchedule||null;}
 function lastClosedReadSlot(nowMs){
   var S=bidSchedule();return S?S.lastClosedSlot(nowMs):null;
 }
 function readMissedSlot(readMs,nowMs){
   var S=bidSchedule();return !!(S&&S.missedSlot(readMs,nowMs));
+}
+/* Past the withdrawal line: the price is old by its read. */
+function readPastLine(readMs,nowMs){
+  var S=bidSchedule();return !!(S&&readMs!=null&&isFinite(readMs)&&!S.publishes(readMs,nowMs));
 }
 /* "1:45 pm Fri" in Central time: the time alone on the same day, a weekday
    inside six days, the date past that. */
@@ -285,9 +292,9 @@ function readWhen(ms,nowMs){
 function readLine(elev,nowMs){
   if(!elev||elev.readT==null||elev.fromPortal||elev.pasted)return '';
   var tz='America/Chicago',day=function(x){return new Date(x).toLocaleDateString('en-CA',{timeZone:tz});};
-  var missed=readMissedSlot(elev.readT,nowMs);
-  if(!missed&&day(elev.readT)===day(nowMs))return '';
-  return '<span class="elev-read'+(missed?' elev-read-late':'')+'" title="'+(missed?'AGSIST has not read this board since then. Call to confirm before hauling':'The newest read of this board. It is read again on the next trading day')+'">read '+escH(readWhen(elev.readT,nowMs))+'</span>';
+  var late=readPastLine(elev.readT,nowMs);
+  if(!late&&!readMissedSlot(elev.readT,nowMs)&&day(elev.readT)===day(nowMs))return '';
+  return '<span class="elev-read'+(late?' elev-read-late':'')+'" title="'+(late?'AGSIST has not read this board since then. Call to confirm before hauling':'The newest read of this board. It is read again on the next trading day')+'">read '+escH(readWhen(elev.readT,nowMs))+'</span>';
 }
 /* A POSTED DATE BESIDE THE PRICE (benchmark review, Oct 29, 2026). The card's
    head says when the board last moved, but a row the board did not move with it
@@ -306,7 +313,7 @@ function rowPostedMark(bid,elev,nowMs){
   /* read: when this row's board was last read (its own time for a held row) */
   var r=bid&&bid.readAt?Date.parse(bid.readAt):NaN;
   if(!isFinite(r)&&elev&&elev.readT!=null)r=elev.readT;
-  var late=!!(elev&&elev.via==='direct'&&!elev.fromPortal&&!elev.pasted&&!bid.held)&&readMissedSlot(r,+now);
+  var late=!!(elev&&elev.via==='direct'&&!elev.fromPortal&&!elev.pasted&&!bid.held)&&readPastLine(r,+now);
   var behind=elev&&elev.asOfT!=null&&t<elev.asOfT&&mktSessionsClosedSince(t,new Date(elev.asOfT))>=1;
   if(late&&!old)return '<span class="bid-grade bid-posted bid-posted-old" title="AGSIST has not read this board since then. Call to confirm before hauling">old price, read '+escH(readWhen(r,+now))+'</span>';
   if(!old&&!behind)return '';
@@ -2385,8 +2392,8 @@ function netRowsFrom(shard,distanceMi){
          2026-10-15. */
       asOfRead:held?readTimeOnly(b.pricedAt,b.checkedAt):readTimeOnly(shard.pricedAt,shard.checkedAt),
       /* When AGSIST last read this board (a held row: its own last read). The
-         card says it when that is not today, and marks the price old once a
-         read slot has passed with no newer read (readMissedSlot). */
+         card says it when that is not today, and marks the price old once the
+         schedule's withdrawal line has passed (readPastLine). */
       readAt:(held?b.checkedAt:shard.checkedAt)||'',
       category:classify(b.commodity||b.crop||''),
       /* THE SEASON THE FEED ALREADY WORKED OUT, CARRIED RATHER THAN REDERIVED.
