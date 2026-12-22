@@ -269,12 +269,35 @@ function bidSchedule(){return typeof window!=='undefined'&&window.AgBidSchedule|
 function lastClosedReadSlot(nowMs){
   var S=bidSchedule();return S?S.lastClosedSlot(nowMs):null;
 }
-function readMissedSlot(readMs,nowMs){
-  var S=bidSchedule();return !!(S&&S.missedSlot(readMs,nowMs));
+/* Is the board read on the schedule? `x` is the card or the row: its platform
+   (carried from the shard) and pasted flag, the same test as the Python checks
+   (AgBidSchedule.applies, scripts/bid_schedule.py is_scheduled). Partner feeds
+   and emailed boards (offSchedulePlatforms) are read every pass or when a file
+   comes, so they keep the withdrawH hour line and never miss a slot. The
+   schedule's start date (CONFIG.from) is for an index from before it; this
+   page judges by the platform alone. */
+function readScheduled(x,nowMs){
+  var S=bidSchedule();if(!S)return false;if(!S.applies)return true;
+  var f=Date.parse(S.CONFIG.from);return !!S.applies(x||{},isFinite(f)?Math.max(nowMs,f):nowMs);
 }
-/* Past the withdrawal line: the price is old by its read. */
-function readPastLine(readMs,nowMs){
-  var S=bidSchedule();return !!(S&&readMs!=null&&isFinite(readMs)&&!S.publishes(readMs,nowMs));
+function readMissedSlot(readMs,nowMs,x){
+  var S=bidSchedule();return !!(S&&readScheduled(x,nowMs)&&S.missedSlot(readMs,nowMs));
+}
+/* Past the withdrawal line: the price is old by its read. Off the schedule:
+   withdrawH hours after the read. */
+function readPastLine(readMs,nowMs,x){
+  var S=bidSchedule();
+  if(!S||readMs==null||!isFinite(readMs))return false;
+  if(!readScheduled(x,nowMs))return (nowMs-readMs)/36e5>=S.CONFIG.withdrawH;
+  return !S.publishes(readMs,nowMs);
+}
+/* When the next read is due, for the card's title: today when a slot is still
+   to come today (before 09:00 CT, yesterday's read is read again today). */
+function readAgainWords(x,nowMs){
+  var S=bidSchedule();
+  if(!S||!readScheduled(x,nowMs))return '';
+  var n=S.nextSlot?S.nextSlot(nowMs):null,day=function(t){return new Date(t).toLocaleDateString('en-CA',{timeZone:'America/Chicago'});};
+  return (n!=null&&day(n)===day(nowMs))?' It is read again today':' It is read again on the next trading day';
 }
 /* "1:45 pm Fri" in Central time: the time alone on the same day, a weekday
    inside six days, the date past that. */
@@ -292,9 +315,9 @@ function readWhen(ms,nowMs){
 function readLine(elev,nowMs){
   if(!elev||elev.readT==null||elev.fromPortal||elev.pasted)return '';
   var tz='America/Chicago',day=function(x){return new Date(x).toLocaleDateString('en-CA',{timeZone:tz});};
-  var late=readPastLine(elev.readT,nowMs);
-  if(!late&&!readMissedSlot(elev.readT,nowMs)&&day(elev.readT)===day(nowMs))return '';
-  return '<span class="elev-read'+(late?' elev-read-late':'')+'" title="'+(late?'AGSIST has not read this board since then. Call to confirm before hauling':'The newest read of this board. It is read again on the next trading day')+'">read '+escH(readWhen(elev.readT,nowMs))+'</span>';
+  var late=readPastLine(elev.readT,nowMs,elev);
+  if(!late&&!readMissedSlot(elev.readT,nowMs,elev)&&day(elev.readT)===day(nowMs))return '';
+  return '<span class="elev-read'+(late?' elev-read-late':'')+'" title="'+(late?'AGSIST has not read this board since then. Call to confirm before hauling':'The newest read of this board.'+readAgainWords(elev,nowMs))+'">read '+escH(readWhen(elev.readT,nowMs))+'</span>';
 }
 /* A POSTED DATE BESIDE THE PRICE (benchmark review, Oct 29, 2026). The card's
    head says when the board last moved, but a row the board did not move with it
@@ -313,7 +336,7 @@ function rowPostedMark(bid,elev,nowMs){
   /* read: when this row's board was last read (its own time for a held row) */
   var r=bid&&bid.readAt?Date.parse(bid.readAt):NaN;
   if(!isFinite(r)&&elev&&elev.readT!=null)r=elev.readT;
-  var late=!!(elev&&elev.via==='direct'&&!elev.fromPortal&&!elev.pasted&&!bid.held)&&readPastLine(r,+now);
+  var late=!!(elev&&elev.via==='direct'&&!elev.fromPortal&&!elev.pasted&&!bid.held)&&readPastLine(r,+now,{platform:bid.platform||elev.platform||''});
   var behind=elev&&elev.asOfT!=null&&t<elev.asOfT&&mktSessionsClosedSince(t,new Date(elev.asOfT))>=1;
   if(late&&!old)return '<span class="bid-grade bid-posted bid-posted-old" title="AGSIST has not read this board since then. Call to confirm before hauling">old price, read '+escH(readWhen(r,+now))+'</span>';
   if(!old&&!behind)return '';
@@ -1209,6 +1232,7 @@ function groupElevators(bids){
     if(b.stale===true)map[key].unread=true;
     if(b.pasted&&(!map[key].pasted||b.pasted>map[key].pasted))map[key].pasted=b.pasted;
     if(b.asOf){var _t=Date.parse(b.asOf);if(!isNaN(_t)&&(map[key].asOfT==null||_t>map[key].asOfT))map[key].asOfT=_t;}
+    if(b.platform&&!map[key].platform)map[key].platform=b.platform;
     if(b.readAt&&!b.held){var _r=Date.parse(b.readAt);if(!isNaN(_r)&&(map[key].readT==null||_r>map[key].readT))map[key].readT=_r;}
     var e=map[key],cat=b.category||'other';
     /* The elevator's own listing (hours, contact, note), from its shard. */
@@ -2395,6 +2419,9 @@ function netRowsFrom(shard,distanceMi){
          card says it when that is not today, and marks the price old once the
          schedule's withdrawal line has passed (readPastLine). */
       readAt:(held?b.checkedAt:shard.checkedAt)||'',
+      /* The board's platform, when the shard names it: partner feeds and
+         emailed boards are not read on the schedule (readScheduled). */
+      platform:String(b.platform||shard.platform||''),
       category:classify(b.commodity||b.crop||''),
       /* THE SEASON THE FEED ALREADY WORKED OUT, CARRIED RATHER THAN REDERIVED.
          An elevator's delivery label is often a season, not a month: Flash

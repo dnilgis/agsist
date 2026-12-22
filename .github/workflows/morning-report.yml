@@ -45,6 +45,7 @@ jobs:
             scripts/cron_gate.py
             scripts/morning_report.py
             scripts/form_digest.py
+            /components/bid-schedule.js
             /.github/actions/engine/
             /.github/engine-paths
           sparse-checkout-cone-mode: false
@@ -87,6 +88,7 @@ jobs:
             /data/*.json
             /usda-calendar.ics
             /test/fixtures/today-bids-index-*.json.gz
+            /components/bid-schedule.js
             /.github/actions/engine/
             /.github/engine-paths
           sparse-checkout-cone-mode: false

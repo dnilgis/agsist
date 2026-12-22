@@ -1,11 +1,10 @@
 /* WHEN THE BIDS NETWORK READS A BOARD: the one place agsist keeps the read schedule (components/bid-schedule.js).
  *
- * The owner cut bid-board reads to two a trading day, about 09:00 and 13:45 Central, on CBOT session days only,
- * for every board read off the elevators' own pages (dnilgis/bids lib/schedule.mjs); partner feeds, posted and
- * emailed boards stay off it (offSchedulePlatforms). A 13:45 Friday read is the newest read there will be until
- * Monday's 09:00 read, so it is current overnight, all weekend and over a holiday. A price is behind its reads
- * once a slot has come and gone, read window and all, with no newer read; it leaves the site once
- * SLOTS_BEFORE_WITHDRAWAL slots have passed that way (never sooner than the 14 hours every board had before).
+ * Boards read off the elevators' own pages are read at the slots in slotsCT (Central time), on CBOT session days
+ * only; partner feeds, posted and emailed boards are not (offSchedulePlatforms). A 13:45 Friday read is the newest
+ * read there will be until Monday's 09:00 read, so it is current overnight, all weekend and over a holiday. A price
+ * is behind its reads once a slot has come and gone, read window and all, with no newer read; it leaves the site
+ * once SLOTS_BEFORE_WITHDRAWAL slots have passed that way (never sooner than withdrawH hours).
  *
  * To change the schedule, change the JSON below and nothing else: /cash-bids (components/cash-bids.js), the desk
  * Today list (components/today-core.js) and the Python checks (scripts/bid_schedule.py reads this JSON) all
@@ -61,6 +60,18 @@
     }
     return out;
   }
+  /* The next slot instant (ms) after nowMs, or null. */
+  function nextSlot(nowMs) {
+    var ymd = ctDay(nowMs);
+    for (var i = 0; i < 40; i++) {
+      if (sessionDay(ymd)) for (var j = 0; j < SLOTS.length; j++) {
+        var u = ctInstant(ymd, SLOTS[j][0], SLOTS[j][1]);
+        if (u > nowMs) return u;
+      }
+      ymd = new Date(Date.parse(ymd + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+    }
+    return null;
+  }
   /* The newest slot whose read window had closed by nowMs, or null. */
   function lastClosedSlot(nowMs) { var s = slotsBefore(nowMs - CONFIG.windowMin * MIN, 1); return s.length ? s[0] : null; }
   /* Has a slot passed, window and all, since the read at readMs? A read a few minutes before a slot is that slot's. */
@@ -85,7 +96,7 @@
   }
 
   var api = { CONFIG: CONFIG, CBOT_CLOSED: CBOT_CLOSED, sessionDay: sessionDay, slotsBefore: slotsBefore,
-              lastClosedSlot: lastClosedSlot, missedSlot: missedSlot, publishes: publishes, applies: applies };
+              lastClosedSlot: lastClosedSlot, nextSlot: nextSlot, missedSlot: missedSlot, publishes: publishes, applies: applies };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.AgBidSchedule = api;
 })(typeof window !== 'undefined' ? window : this);
