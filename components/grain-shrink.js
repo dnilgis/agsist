@@ -201,8 +201,10 @@
            the afternoon's last trade (Oct 16 soybeans 1260.50; CBOT settled
            1261.25). A last trade is "delayed" with the time it was current. */
         var settled = !!(d && q[k].close_kind === 'settle');
-        return { key: k, close: q[k].close / 100, date: d, settled: settled,
-                 read: settled ? null : (q[k].close_time || prices.fetched || null) };
+        /* CME DS-45 (Dec 21, 2026): a trade price is the hourly snapshot taken at HH:05 CT (snapshot_at) */
+        var snap = !settled && q[k].close_kind === 'last' && q[k].snapshot_at ? q[k].snapshot_at : null;
+        return { key: k, close: q[k].close / 100, date: d, settled: settled, snap: snap,
+                 read: settled ? null : (snap || q[k].close_time || prices.fetched || null) };
       }
     }
     return null;
@@ -219,15 +221,16 @@
     var fq = quoteFor(prices, best.c.contract);
     if (!fq) return null;
     return {
-      bid: r(fq.close + best.c.median, 4), futures: fq.close, futuresDate: fq.date, settled: fq.settled, futuresRead: fq.read, contract: best.c.contract,
+      bid: r(fq.close + best.c.median, 4), futures: fq.close, futuresDate: fq.date, settled: fq.settled, futuresRead: fq.read, futuresSnap: fq.snap, contract: best.c.contract,
       label: best.c.label || best.c.contract, basis: best.c.median, n: best.c.n, companies: best.c.companies, state: st, stateName: s.name || st,
       cls: best.k, asOf: basis.generated || null
     };
   }
 
   /* How the futures price is named: "settle Oct 15" only for a recorded
-     settle; otherwise "delayed, Oct 16 10:01 am CT" from the file's read time.
-     A quote with neither is "delayed" and no time is made up. */
+     settle; "hourly snapshot at Dec 21 9:05 am CT" for the HH:05 snapshot (CME
+     DS-45, Dec 21, 2026); otherwise "as of Oct 16 10:01 am CT" from the file's
+     read time. A quote with none of these names no time: none is made up. */
   function ctStamp(iso) {
     var d = new Date(iso); if (!iso || isNaN(d)) return '';
     try {
@@ -241,8 +244,9 @@
       var d = new Date(String(q.date).slice(0, 10) + 'T12:00:00Z');
       return isNaN(d) ? 'settle' : 'settle ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     }
+    if (q.snap) { var sn = ctStamp(q.snap); if (sn) return 'hourly snapshot at ' + sn; }
     var t = ctStamp(q.read);
-    return t ? 'delayed, ' + t : 'delayed';
+    return t ? 'as of ' + t : 'no time on file';
   }
 
   /* THE ZIP BID, ON THE SAME RULE AS /cash-bids (components/cb-rank.js).

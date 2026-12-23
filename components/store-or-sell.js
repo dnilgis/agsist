@@ -206,7 +206,9 @@
   /* The words for when the board quotes are from (2026-10-16 benchmark: it said "closes of
      2026-10-16" for quotes read at 11:01 am CT, mid-session). A quote is a close only when it was
      read after the 1:20 pm CT day close on its own date, or on a later day. Otherwise it is a
-     delayed quote, said with the time it was read. No read time: the date only, never "closes". */
+     quote, said with the time it was read. No read time: the date only, never "closes".
+     CME DS-45 (Dec 21, 2026): a quote the file marks a settle is "settles of Dec 18"; a trade price is
+     the hourly snapshot taken at HH:05 CT, "the hourly snapshot at 9:05 am CT Dec 21", never a close. */
   var MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function ctParts(iso) {
     var d = new Date(iso);
@@ -222,14 +224,16 @@
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     return m ? MON3[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
   }
-  function quoteWhen(date, fetched) {
+  function hmWords(min) { var h = Math.floor(min / 60), mm = ('0' + min % 60).slice(-2); return ((h % 12) || 12) + ':' + mm + (h < 12 ? ' am' : ' pm') + ' CT'; }
+  function quoteWhen(date, fetched, fm) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return 'latest quotes';
+    if (fm && fm.kind === 'settle') return 'settles of ' + dayWords(date);
+    var sp = fm && fm.snap ? ctParts(fm.snap) : null;
+    if (sp) return 'the hourly snapshot at ' + hmWords(sp.min) + ' ' + dayWords(sp.date).replace(/, \d{4}$/, '');
     var r = ctParts(fetched);
     if (!r) return 'quotes of ' + dayWords(date);
     if (r.date > date || (r.date === date && r.min >= 13 * 60 + 20)) return 'closes of ' + dayWords(date);
-    var h = Math.floor(r.min / 60), mm = ('0' + r.min % 60).slice(-2);
-    return 'delayed quotes read ' + ((h % 12) || 12) + ':' + mm + (h < 12 ? ' am' : ' pm') + ' CT ' + dayWords(r.date).replace(/, \d{4}$/, '') +
-      ', before the close';
+    return 'quotes read ' + hmWords(r.min) + ' ' + dayWords(r.date).replace(/, \d{4}$/, '') + ', before the close';
   }
   /* "KC HRW wheat futures" / "Chicago SRW wheat futures" / "corn futures" */
   function boardWord(fm) {
@@ -318,7 +322,7 @@
         ans.textContent = plainLine({ to: fm.to.label, carry: fm.carry, months: fm.months, spot: fm.spot, kind: 'futures', inputs: inp });
         ans.className = 'sos-line ' + tone(nf);
         where.innerHTML = esc(state.zip ? (state.models === null ? 'Reading the elevators near ' + state.zip + '… ' : noLaterText()) : 'Enter your ZIP for your elevator’s own posted bids. Until then, this is the board. ') +
-          esc('Carry from ' + fm.from.label + ' to ' + fm.to.label + ' ' + boardWord(fm) + ', ' + quoteWhen(fm.date, fm.fetched) + '.' + wheatNote(fm) + ' ') +
+          esc('Carry from ' + fm.from.label + ' to ' + fm.to.label + ' ' + boardWord(fm) + ', ' + quoteWhen(fm.date, fm.fetched, fm) + '.' + wheatNote(fm) + ' ') +
           esc(fm.fromToday ? 'Storage and interest from now: ' + spanText(fm) + '. A bid for delivery now is priced off ' + fm.from.label + ', so the months until then earn no carry but still cost you.'
                            : 'Storage and interest ' + spanText(fm) + '.') +
           fartherText();

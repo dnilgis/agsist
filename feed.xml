@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 13:05:23 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 13:59:44 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>January soybeans fell 27¾ cents Tuesday to $12.67½</title>
+      <link>https://agsist.com/daily/2026-12-23</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 13:58:31 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>January soybeans gave back 27¾ cents Tuesday to settle at $12.67½, the lowest close since Dec. 17. That is $277.50 off a 1,000-bushel position in one session.
+• Beans edge up
+• Hogs fall
+Read more: https://agsist.com/daily/2026-12-23</description>
+    </item>
     <item>
       <title>January soybeans rose 24 cents Monday to $12.95¼</title>
       <link>https://agsist.com/daily/2026-12-22</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-25</description>
 • Harvest nears the finish
 • Cattle firm, hogs soft
 Read more: https://agsist.com/daily/2026-11-24</description>
-    </item>
-    <item>
-      <title>Cattle on Feed shows placements below last year; corn up 3¾¢</title>
-      <link>https://agsist.com/daily/2026-11-23</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-23</guid>
-      <pubDate>Mon, 23 Nov 2026 13:49:10 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Dec corn is up 3¾ cents overnight at $4.38¼, giving back part of Friday's 1.0% drop. October cattle placements came in under last year, so fewer calves are heading to feedlots into winter.
-• Grains edge up overnight
-• Cattle on Feed and hogs
-Read more: https://agsist.com/daily/2026-11-23</description>
     </item>
   </channel>
 </rss>

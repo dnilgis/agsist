@@ -292,6 +292,8 @@
     if (!r || !num(r.w && r.w[0]) || !isFinite(e) || t - e > RAIN_MAX_H * 36e5) return '';
     return 'Rain here: <b>' + (r.w[0] / 100).toFixed(2) + ' in</b>, the 24 h to ' + esc(when(r.end, t));
   }
+  /* the stamp inside "Futures, ...": "read 8:31 am CT" or, under CME DS-45 (Dec 21, 2026), "hourly snapshot at 9:05 am CT" */
+  function futStamp(s) { return String(s || '').replace(/^Read /, 'read ').replace(/^Snapshot /, 'hourly snapshot at '); }
   /* the price strip's file, read with price-local.js's rules: corn and soybeans, the overnight move in the overnight hours */
   function futItems(P, now) {
     var PX = PXs();
@@ -456,7 +458,7 @@
   /* the no-place hero's futures line: the two headline contracts, each with its price and its move, dated by the quote's own stamp */
   function futWords(F) {
     if (!F || !F.items || !F.items.length) return null;
-    return { items: F.items.map(function (i) { return { name: i.name, px: i.px / 100, net: i.net, ovn: i.ovn }; }), stamp: F.stamp.replace(/^Read /, 'read ') };
+    return { items: F.items.map(function (i) { return { name: i.name, px: i.px / 100, net: i.net, ovn: i.ovn }; }), stamp: futStamp(F.stamp) };
   }
 
   /* ------------------------------------------------------------------ pictures (inline SVG, drawn at the box's own width) */
@@ -732,7 +734,7 @@
         var mvh = i.net == null ? '' : ' <span class="' + (i.net > 0 ? 'up' : i.net < 0 ? 'dn' : 'nc') + '">' + (i.net === 0 ? 'unch' : (i.net > 0 ? '▲ ' : '▼ ') + cents(i.net)) + '</span>';
         return '<b>' + esc(i.name) + '</b> ' + px(i.px) + mvh;
       }).map(function (h) { return '<span class="fp-fut-i">' + h + '</span>'; }).join('');
-      d.textContent = 'Futures, ' + F.stamp;
+      d.textContent = 'Futures, ' + futStamp(F.stamp);
     }).catch(function () { k.textContent = ''; d.textContent = ''; });
   }
   function answerFresh() {
@@ -847,7 +849,7 @@
       card('mkt', { k: esc(c.name.replace(' corn', '')) + ' corn · <b>CBOT</b>', v: px(p), n: p, f: function (x) { return '$' + x.toFixed(2); },
         s: chg + (rank ? rank + '.' : '') + (s ? ' ' + esc(s.name) + ' <b>' + px(s.px / 100) + '</b>.' : ''),
         g: last.length > 10 ? spark(last, { H: 96, label: 'Corn futures, weekly closes for a year and the price now', labels: [startDay ? MON[+startDay.slice(5, 7) - 1] + ' ' + startDay.slice(0, 4) : '', md(c.day)] }) : '',
-        src: 'CBOT, ' + F.stamp.replace(/^Read /, 'read ').replace(/ CT\b/, '').replace(/,? delayed$/, ''), href: '/corn-futures-prices' });
+        src: 'CBOT, ' + futStamp(F.stamp).replace(/ CT\b/, '').replace(/,? delayed$/, ''), href: '/corn-futures-prices' });
     }).catch(function () { cardFail('mkt', 'Could not read the price file just now.'); });
   }
   function fcCard() {
