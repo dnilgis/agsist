@@ -490,7 +490,11 @@
     var l = [];
     (crops || []).forEach(function (crop) {
       var c = (CROPS[crop] || [])[0];
-      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + c[1] + ':</b> basis <b>00¢ under</b> ' + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$0.00</b> cash on the hourly snapshot at 10:05 am CT. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
+      /* the widest real shape (Dec 23 2026: Wisconsin SRW wheat read "110¢ under Chicago Mar '27" and took
+         one more line than "00¢ under Dec '00" at 390 px): a three-figure basis, wheat's longest class and
+         exchange ("spring wheat", "Minneapolis"), a two-figure soybean price */
+      var w = crop === 'wheat';
+      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + (w ? 'spring wheat' : c[1]) + ':</b> basis <b>000¢ under</b> ' + (w ? 'Minneapolis ' : '') + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$" + (crop === 'soybeans' ? '00.00' : '0.00') + "</b> cash on the hourly snapshot at 10:05 am CT. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
     });
     return l.length ? l.join('<br>') + ' <a href="/cash-bids" tabindex="-1">Bids near you &rarr;</a>' : '';
   }
