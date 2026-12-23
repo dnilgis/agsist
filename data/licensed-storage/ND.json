@@ -4511,9 +4511,9 @@
 "ent_bu":29155000,
 "ent_n":6,
 "lic_twice":false,
-"id":"e0dm016tzy",
+"id":"ed69n1gd8w",
 "src":[
-"known:ADM Grain|Enderlin, ND (Northern Sun)|Enderlin|ND"
+"adm-enderlinnd"
 ],
 "how":"name+town"
 },
@@ -4607,9 +4607,9 @@
 "ent_bu":29155000,
 "ent_n":6,
 "lic_twice":true,
-"id":"ec8h9grabh",
+"id":"e0hxyvr88z",
 "src":[
-"known:ADM Grain|Velva, ND|Velva|ND"
+"adm-velvand"
 ],
 "how":"name+town"
 },

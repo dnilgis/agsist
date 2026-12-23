@@ -15,33 +15,33 @@
  "status": {
   "hogs": {
    "ok": false,
-   "note": "base 34.60 is over 30% from nearby lean hog futures 58.85",
-   "checked": "2026-12-21T15:32:56Z",
+   "note": "base 34.53 is over 30% from nearby lean hog futures 59.45",
+   "checked": "2026-12-21T21:59:03Z",
    "held": "2026-12-16"
   },
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-21T15:32:56Z"
+   "checked": "2026-12-21T21:59:03Z"
   }
  },
  "cutout": {
-  "date": "2026-12-18",
-  "carcass": 66.41,
-  "loads": 253.48,
-  "change": 0.03,
+  "date": "2026-12-21",
+  "carcass": 65.84,
+  "loads": 228.14,
+  "change": -0.57,
   "primals": {
-   "loin": 63.3,
-   "butt": 95.41,
-   "picnic": 53.36,
-   "rib": 124.03,
-   "ham": 44.02,
-   "belly": 91.97
+   "loin": 61.45,
+   "butt": 94.67,
+   "picnic": 46.87,
+   "rib": 133.95,
+   "ham": 44.86,
+   "belly": 93.73
   },
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
- "daily_line": "National cash hogs on hold since the Dec 16 report (the price since then did not pass our checks); pork cutout $66.41/cwt on Dec 18. USDA AMS.",
- "updated": "2026-12-21T15:32:56Z",
+ "daily_line": "National cash hogs on hold since the Dec 16 report (the price since then did not pass our checks); pork cutout $65.84/cwt on Dec 21. USDA AMS.",
+ "updated": "2026-12-21T21:59:03Z",
  "history": {
   "hogs": [
    {
@@ -402,14 +402,6 @@
   ],
   "cutout": [
    {
-    "d": "2026-09-10",
-    "carcass": 91.81
-   },
-   {
-    "d": "2026-09-11",
-    "carcass": 89.8
-   },
-   {
     "d": "2026-09-14",
     "carcass": 89.78
    },
@@ -680,6 +672,10 @@
    {
     "d": "2026-12-18",
     "carcass": 66.41
+   },
+   {
+    "d": "2026-12-21",
+    "carcass": 65.84
    }
   ],
   "hogs_ly": [

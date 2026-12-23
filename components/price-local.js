@@ -349,7 +349,9 @@
       (s.vs ? ', change from the ' + s.vs + ' settle' : '') + (DELAY_ROOTS.test(String(q.ticker || '')) ? '; settle not posted yet' : '; delayed quote');
     return 'Updated ' + s.at;
   }
-  /* A whole board: "Oct 16 settle where posted, latest delayed trade otherwise. Read 1:46 am CT" */
+  /* A whole board: "Oct 16 settle where posted, hourly snapshot at 1:05 am CT otherwise. Read 1:46 am CT"
+     ("latest hourly snapshot" only for a last trade with no snapshot time, which the DS-45 file never writes;
+     the twin of seed_static.mk_board, word for word) */
   /* 2026-10-20: cards on different settle dates show the range ("Oct 16 to
      Oct 19 settles"), never the newest alone (a card one session behind read
      as current). Twin: seed_static.py mk_board. */
@@ -366,8 +368,8 @@
     var sw = st ? (lo && lo !== st ? isoDay(lo, now) + ' to ' + isoDay(st, now) + ' settles' : isoDay(st, now) + ' settle') : '';
     var sn = snap ? clock(snap, now) : '';
     if (st && !last) out = sw;
-    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest delayed trade') + ' otherwise';
-    else out = sn ? SNAP + sn : 'Latest delayed trades';
+    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest hourly snapshot') + ' otherwise';
+    else out = sn ? SNAP + sn : 'Latest hourly snapshots';
     return out + (read ? '. Read ' + read : '');
   }
   /* The same moment in the few words a small box holds (a card, the hero, a status line): the
@@ -454,7 +456,7 @@
     var q = quoteFor(prices, r.contract), cash = null, on = '';
     if (q && q.close_date && (now - Date.parse(q.close_date + 'T18:00:00Z')) / DAY <= 5) {
       var v = Math.round(Math.round((q.close + r.median * 100) * 1e6) / 1e6) / 100;
-      if (v > 0) { cash = v; on = q.close_kind === 'settle' ? 'the ' + isoDay(q.settle_date || q.close_date, now) + ' settle' : 'the latest delayed trade'; }
+      if (v > 0) { cash = v; on = q.close_kind === 'settle' ? 'the ' + isoDay(q.settle_date || q.close_date, now) + ' settle' : 'the latest hourly snapshot'; }
     }
     return { crop: ok[1], name: s.name, fut: fut, label: r.label || r.contract, contract: r.contract, median: r.median,
       basis: basisWords(r.median), n: r.n, companies: r.companies, cash: cash, on: on, asOf: asOf ? MON[asOf.m - 1] + ' ' + asOf.d : '' };
@@ -480,12 +482,12 @@
      figures, for a reader with a saved state, so the page holds the space
      the line will take (2026-10-19 phone audit: the homepage moved down
      70 to 170px when it arrived). The page shows it hidden (.pl-wait). The longest
-     common shape: "the latest delayed trade" and the company count (Nov 10 2026). */
+     common shape: "the latest hourly snapshot" and the company count (Nov 10 2026). */
   function placeholder(st, crops) {
     var l = [];
     (crops || []).forEach(function (crop) {
       var c = (CROPS[crop] || [])[0];
-      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + c[1] + ':</b> basis <b>00¢ under</b> ' + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$0.00</b> cash on the latest delayed trade. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
+      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + c[1] + ':</b> basis <b>00¢ under</b> ' + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$0.00</b> cash on the latest hourly snapshot. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
     });
     return l.length ? l.join('<br>') + ' <a href="/cash-bids" tabindex="-1">Bids near you &rarr;</a>' : '';
   }
@@ -563,7 +565,7 @@
   };
   function settle(el, h) {
     /* the line keeps at least the box it held, so a shorter line (a settle instead of "the latest
-       delayed trade") never pulls the page up (CLS sweep, Nov 10 2026) */
+       hourly snapshot") never pulls the page up (CLS sweep, Nov 10 2026) */
     if (el.classList.contains('pl-wait') && h) { var hh = el.getBoundingClientRect().height; if (hh > 0) el.style.minHeight = hh + 'px'; }
     el.classList.remove('pl-wait'); el.removeAttribute('aria-hidden');
     if (h) { el.innerHTML = h; el.hidden = false; } else { el.hidden = true; el.innerHTML = ''; }

@@ -2957,7 +2957,7 @@
     "storage",
     "Tools hub dates"
    ],
-   "cadence": "every 15 minutes while CBOT trades, started by cron-job.org (the workflow's own hourly :11 cron is the fallback)",
+   "cadence": "one snapshot an hour while CME trades (CME DS-45: the last trade at five past the hour, Central time, posted half an hour later; settles from 7 am CT the next day), started by cron-job.org (the workflow's own hourly :35 cron is the fallback)",
    "curated": false,
    "planned": false,
    "external": false,
