@@ -11,7 +11,7 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=45"></script>
+     <script src="/components/futures.js?v=46"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
@@ -2059,18 +2059,19 @@ function setEl(id,txt,cls){var el=document.getElementById(id);if(!el)return;el.t
 // The hero and the lead tile use the nearest dated contract (<crop>-nearby)
 // when the pipeline publishes it with a price, else the continuous most-active
 // series, labeled "Most-active (ZC)" and never "Front Month".
-/* "the Oct 16 settle" | "the delayed quote read 9:15 am CT" | "the last trade at the 1:20 pm CT bell" |
+/* "the Oct 16 settle" | "the hourly snapshot at 9:05 am CT" (CME DS-45, Dec 21, 2026) | "the last trade at the 1:20 pm CT bell" |
    "the overnight trade read 11:45 pm CT" | "today's quote (Oct 17, 1:46 am)" (AgPxStamp.stampParts) */
 function pxWhat(q,fetched,ctf){
   var p=window.AgPxStamp&&AgPxStamp.stampParts&&q?AgPxStamp.stampParts(q,fetched):null;
   if(p&&p.kind==='settle')return 'the '+p.at+' settle';
-  if(p&&p.kind==='read')return 'the delayed quote read '+p.at;
+  if(p&&p.kind==='snapshot')return 'the hourly snapshot at '+p.at;
+  if(p&&p.kind==='read')return 'the quote read '+p.at;
   if(p&&p.kind==='bell')return 'the last trade at the '+p.at+' bell';
   if(p&&p.kind==='overnight')return 'the overnight trade read '+p.at;
   return 'today\u2019s quote'+(fetched&&ctf?' ('+ctf(fetched)+')':'');
 }
 /* The hero line's moment, in the baked seed's words (seed_static.py quote_when,
-   state_words): "Settle Oct 16" | "Read 10:42 am CT, delayed" | "Last trade, 1:20 pm CT bell" | "Last quote".
+   state_words): "Settle Oct 16" | "Snapshot 9:05 am CT" (the hourly HH:05 snapshot, CME DS-45) | "Last trade, 1:20 pm CT bell" | "Last quote".
    (The settle a change is from is named in the sentence under the hero, below, kept short here: one line at 390 px.)
    Night audit Oct 19, 2026: it called a Friday settle "refreshed" in session
    on a Sunday, and an answer engine can quote that as a live price. */
@@ -2078,7 +2079,8 @@ function exchWhen(q,fetched){
   /* short: the hero line held one line with "Last trade Oct 19, 10:42 a.m. CT"; the delay is under the price (heroFresh) */
   var p=window.AgPxStamp&&AgPxStamp.stampParts&&q?AgPxStamp.stampParts(q,fetched):null,k=p&&p.kind;
   if(k==='settle')return 'Settle '+p.at;
-  if(k==='read')return 'Read '+p.at+', delayed';
+  if(k==='snapshot')return 'Snapshot '+p.at;
+  if(k==='read')return 'Read '+p.at;
   if(k==='bell')return 'Last trade, '+p.at+' bell';
   if(k==='overnight')return 'Overnight trade read '+p.at;
   return 'Last quote';
@@ -2263,7 +2265,7 @@ loadPrices();
    scorecard and announces it with an "agsist-seas" event. */
 (function(){var KEY=CROP.stats,QK=CROP_KEY;function $(i){return document.getElementById(i);}function m(v,md){return AG.px.priceDollars(v,{mode:md});}function ord(n){var v=n%100;if(v>=10&&v<=20)return "th";return {1:"st",2:"nd",3:"rd"}[n%10]||"th";}function band(p){return p<10?"historically very low: near a 5-year bottom":p<25?"historically low: below most of the last 5 years":p<45?"below the 5-year midpoint":p<=55?"right around the 5-year midpoint":p<75?"above the 5-year midpoint":p<90?"historically high: above most of the last 5 years":"historically very high: near a 5-year peak";}function ct(iso){try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT";}catch(e){return String(iso);}}function J(u){return AG.json(u).catch(function(){return null;});}
   /* 5-yr bar = ONE measure: the dot sits at the percentile the sentence prints (share of weekly closes at or below the price), not at (price-low)/(high-low). When price-stats.json carries the weekly history (hist), today's live quote is ranked against it so the bar and the hero show the same price; otherwise the stored position is shown and dated. */
-  Promise.all([J("/data/price-stats.json"),J("/data/prices.json")]).then(function(a){var d=a[0],p=a[1],s=d&&d[KEY];if(s&&s.seasonality_method==="one-contract-calendar-year"&&s.seasonality_pct&&s.seasonality_pct.length===12){window.__agsistSeasS=s;try{window.dispatchEvent(new Event("agsist-seas"));}catch(e){}}if(!s||s.pct==null)return;var w=$("rng5-wrap");if(!w)return;var qs=(p&&p.quotes)||{},q=qs[QK+"-nearby"]||qs[QK]||null,live=(q&&q.close!=null)?q.close/100:null;var h=s.hist,cur,pct,n,lo,hi,note;if(h&&h.length>=29&&live!=null){var c=1;lo=live;hi=live;for(var i=0;i<h.length;i++){if(h[i]<=live)c++;if(h[i]<lo)lo=h[i];if(h[i]>hi)hi=h[i];}n=h.length+1;pct=Math.round(100*c/n);cur=live;note="Ranks "+pxWhat(q,p.fetched,ct)+" ("+m(live)+") against the prior "+h.length+" weekly closes.";}else{pct=s.pct;cur=s.cur;n=s.n;lo=s.lo;hi=s.hi;note="5-yr position as of the "+(d.updated?ct(d.updated):"last")+" update ("+m(s.cur)+"), not today’s live quote.";}pct=Math.max(0,Math.min(100,pct));$("rng5-lo").textContent="5-yr low "+m(lo,"down");$("rng5-hi").textContent="5-yr high "+m(hi,"up");$("rng5-cur").textContent=m(cur)+" · "+pct+ord(pct)+" pct";$("rng5-fill").style.width=pct+"%";$("rng5-dot").style.left="calc("+pct+"% - 6px)";$("rng5-read").textContent="At the "+pct+ord(pct)+" percentile of the last "+(s.years||5)+" years: "+band(pct)+". n = "+n+" weekly closes, continuous front-month (Yahoo Finance, delayed, not CME settlements). "+note;w.style.display="";});})();
+  Promise.all([J("/data/price-stats.json"),J("/data/prices.json")]).then(function(a){var d=a[0],p=a[1],s=d&&d[KEY];if(s&&s.seasonality_method==="one-contract-calendar-year"&&s.seasonality_pct&&s.seasonality_pct.length===12){window.__agsistSeasS=s;try{window.dispatchEvent(new Event("agsist-seas"));}catch(e){}}if(!s||s.pct==null)return;var w=$("rng5-wrap");if(!w)return;var qs=(p&&p.quotes)||{},q=qs[QK+"-nearby"]||qs[QK]||null,live=(q&&q.close!=null)?q.close/100:null;var h=s.hist,cur,pct,n,lo,hi,note;if(h&&h.length>=29&&live!=null){var c=1;lo=live;hi=live;for(var i=0;i<h.length;i++){if(h[i]<=live)c++;if(h[i]<lo)lo=h[i];if(h[i]>hi)hi=h[i];}n=h.length+1;pct=Math.round(100*c/n);cur=live;note="Ranks "+pxWhat(q,p.fetched,ct)+" ("+m(live)+") against the prior "+h.length+" weekly closes.";}else{pct=s.pct;cur=s.cur;n=s.n;lo=s.lo;hi=s.hi;note="5-yr position as of the "+(d.updated?ct(d.updated):"last")+" update ("+m(s.cur)+"), not today’s live quote.";}pct=Math.max(0,Math.min(100,pct));$("rng5-lo").textContent="5-yr low "+m(lo,"down");$("rng5-hi").textContent="5-yr high "+m(hi,"up");$("rng5-cur").textContent=m(cur)+" · "+pct+ord(pct)+" pct";$("rng5-fill").style.width=pct+"%";$("rng5-dot").style.left="calc("+pct+"% - 6px)";$("rng5-read").textContent="At the "+pct+ord(pct)+" percentile of the last "+(s.years||5)+" years: "+band(pct)+". n = "+n+" weekly closes, continuous front-month (Yahoo Finance, not CME settlements). "+note;w.style.display="";});})();
 
 
 /* RP revenue floor from data/harvest-prices.json, corn and soybeans. This ran

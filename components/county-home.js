@@ -45,6 +45,19 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
   function mdy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : ''; }
+  /* CME DS-45 (owner option a, Dec 21, 2026): a trade price is the hourly snapshot taken at HH:05 CT
+     (prices.json snapshot_at): "hourly snapshot at 1:05 pm CT"; '' without one. */
+  function snapAt(q) {
+    var t = q && q.close_kind === 'last' && q.snapshot_at ? new Date(q.snapshot_at) : null;
+    if (!t || isNaN(t)) return '';
+    try {
+      var o = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(t).forEach(function (x) { o[x.type] = x.value; });
+      var h = +o.hour % 24;
+      return 'hourly snapshot at ' + ((h % 12) || 12) + ':' + o.minute + (h < 12 ? ' am' : ' pm') + ' CT';
+    } catch (e) { return ''; }
+  }
   function md(iso) { return mdy(iso).replace(/, \d{4}$/, ''); }
   /* every read gives up after 10 s (Nov 18, 2026: on a slow or dead connection a box must never wait forever). A read
      that timed out, failed on the network or got a server error is LOST (a missing file is not): it is not kept, so
@@ -236,7 +249,7 @@
     var range = q.wk52_lo != null && q.wk52_hi != null ? ' 52-week range $' + q.wk52_lo.toFixed(2) + ' to $' + q.wk52_hi.toFixed(2) + '.' : '';
     var head = box.getAttribute('data-h-' + k);
     return { label: L.name, value: cwt(q.close), date: (settle ? q.settle_date || q.close_date : q.close_date) || '',
-      ctx: (label ? label + ', ' : '') + (settle ? 'settle' : 'last trade, delayed') + '.' + ch + range + (head ? ' The county had ' + head + ' ' + L.head + ' in 2022.' : ''), src: L.src };
+      ctx: (label ? label + ', ' : '') + (settle ? 'settle' : snapAt(q) || 'last trade') + '.' + ch + range + (head ? ' The county had ' + head + ' ' + L.head + ' in 2022.' : ''), src: L.src };
   }
   function futures() {
     getJSON('/data/prices.json').then(function (f) {
@@ -421,7 +434,7 @@
   function start() {
     lfp();
     loadScript('/components/bid-filter.js?v=3', function () { return !!(window.AG && window.AG.bidFilter && window.AG.bidFilter.windowKey); }).then(function () {
-      return loadScript('/components/place.js?v=24', function () { return !!window.AgPlace; });
+      return loadScript('/components/place.js?v=25', function () { return !!window.AgPlace; });
     }).then(function (ok) {
       if (!ok) { fail(ALL, 'this part did not load; try again in a minute'); return; }
       P = window.AgPlace;

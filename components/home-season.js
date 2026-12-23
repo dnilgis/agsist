@@ -438,7 +438,8 @@
       if(!rows.length)html='<span class="s7-nl">No revenue price for '+esc(st||'this state')+' in RMA’s '+d.crop_year+' data</span>';
       var meaning=anyCmp?'Revenue Protection uses the higher price. RP-HPE and Yield Protection stay at projected. <span class="tip"><button type="button" class="tip-b" aria-expanded="false" aria-describedby="tip-s7-rp">When RP pays</button><span id="tip-s7-rp" role="tooltip" class="tip-t" hidden>RP pays when a unit’s revenue to count (production × harvest price) falls below its revenue guarantee.</span></span>':'';
       var _fs=usedFut&&px&&px.fetched&&window.AgAsOf?AgAsOf.html(px.fetched,'prices',{prefix:'Futures updated'}):'';
-      var asof=_fs?' '+_fs+', delayed.':usedFut&&px&&px.fetched?' Futures '+dateLong(new Date(px.fetched)).replace(/, \d{4}$/,'')+', '+timeIn(new Date(px.fetched),'America/Chicago')+' CT, delayed.':'';
+      /* CME DS-45 (Dec 21, 2026): the futures in this sum are the hourly snapshot (or a settle), not a delayed stream */
+      var asof=_fs?' '+_fs+', from the hourly snapshot.':usedFut&&px&&px.fetched?' Futures '+dateLong(new Date(px.fetched)).replace(/, \d{4}$/,'')+', '+timeIn(new Date(px.fetched),'America/Chicago')+' CT, from the hourly snapshot.':'';
       var cw=rows.some(function(r){return r[6];})?'County windows: your county’s sales closing date sets which one is yours. RMA’s file lists the dates, not the counties. ':'';
       var lead1=cw+(oneWin?(oneWin.charAt(0).toUpperCase()+oneWin.slice(1))+'. ':'')+(trail?'RMA’s average can trail a day. ':'');
       var sub=lead1+(st?'':'Most states. ')+'Conventional (non-organic) prices, USDA RMA.'+asof+' <a href="/harvest-price-tracker">'+(extra?'Other crops, organic and counties':'Organic and counties')+' on the tracker</a>';
