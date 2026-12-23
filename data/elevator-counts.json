@@ -1,6 +1,6 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-22T22:51:18Z",
+ "generated": "2026-12-23T03:32:41Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
   "elevators": 1737,
