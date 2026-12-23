@@ -7,7 +7,7 @@
    is only redrawn from the server after a save that worked, and every change
    is also kept on this phone (localStorage) until it is saved.
 
-   Cash prices on this page are an estimate: the newest delayed futures price
+   Cash prices on this page are an estimate: the newest futures price (the hourly snapshot or the settle, CME DS-45)
    in /data/prices.json plus the basis typed here. A contract that file has
    no clean price for (missing, stale, held back or retired) shows no estimate.
 
@@ -125,6 +125,24 @@
     return null;
   }
   /* Cash estimate in dollars: futures (cents) / 100 + basis (dollars). */
+  /* What the futures number is (CME DS-45, Dec 21, 2026): "Dec 18 settle", "hourly snapshot at 9:05 am CT",
+     or '' when the file says neither (the line then names when the file was read). */
+  function futWords(code, prices) {
+    var f = quoteFor(code, prices), q = f && prices.quotes[f.key];
+    if (!q) return '';
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var d = /^(\d{4})-(\d{2})-(\d{2})/.exec(q.close_kind === 'settle' ? (q.settle_date || q.close_date || '') : '');
+    if (d) return M[+d[2] - 1] + ' ' + (+d[3]) + ' settle';
+    var t = q.close_kind === 'last' && q.snapshot_at ? new Date(q.snapshot_at) : null;
+    if (!t || isNaN(t)) return '';
+    try {
+      var o = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(t).forEach(function (x) { o[x.type] = x.value; });
+      var h = +o.hour % 24;
+      return 'hourly snapshot at ' + ((h % 12) || 12) + ':' + o.minute + (h < 12 ? ' am' : ' pm') + ' CT';
+    } catch (e) { return ''; }
+  }
   function cashEstimate(code, basis, prices) {
     var q = quoteFor(code, prices);
     if (!q || !isFinite(basis)) return null;
@@ -155,7 +173,7 @@
 
   var API = { nextFutures: nextFutures, futuresChoices: futuresChoices, futuresOk: futuresOk, futuresLabel: futuresLabel,
     periodFor: periodFor, newRow: newRow, parseBasis: parseBasis, basisText: basisText, quoteFor: quoteFor,
-    cashEstimate: cashEstimate, checkRows: checkRows, FUT: FUT, WORKER: WORKER };
+    cashEstimate: cashEstimate, futWords: futWords, checkRows: checkRows, FUT: FUT, WORKER: WORKER };
   root.ElevPost = API;
   if (typeof module === 'object' && module.exports) module.exports = API;
   if (typeof document === 'undefined' || !document.getElementById('ep')) return;
@@ -288,7 +306,7 @@
       cashEl.innerHTML = (px ? esc(px.priceDollars(est.cash)) : '$' + est.cash.toFixed(4)) + '<small>Cash price (estimate)</small>';
       var bw = px ? px.basis(Math.round(b * 10000) / 100) : basisText(b);
       futEl.textContent = futuresLabel(r.futures) + ' futures ' + (px ? px.price(est.futures) : '$' + (est.futures / 100).toFixed(4)) +
-        ' (delayed' + (asOf() ? ', ' + asOf() : '') + ') plus ' + bw + ' basis';
+        (function () { var w = futWords(r.futures, prices); return w ? ' (' + w + ')' : asOf() ? ' (read ' + asOf() + ')' : ''; })() + ' plus ' + bw + ' basis';
     } else {
       cashEl.innerHTML = '<span style="color:var(--text-muted)">--</span><small>' + (isFinite(b) ? 'no futures price on file for ' + esc(futuresLabel(r.futures)) : 'type a basis to see cash') + '</small>';
       futEl.textContent = words || '';
@@ -311,7 +329,7 @@
       '<p class="ep-nochange-note" id="ep-nochange-note">Same prices as last time? One tap tells farmers they are current.</p>' +
       '<section class="ep-card"><h2>Bids</h2><p class="hint">Basis in dollars a bushel: -0.35 is 35 under. The cash price is worked out for you.</p>' +
         '<div id="ep-rows"></div><button type="button" class="ep-add" id="ep-add">+ Add a row</button>' +
-        '<p class="ep-foot-note">Cash here is an estimate: the latest delayed futures price on AGSIST plus your basis. Farmers see your basis added to the futures price when they look.</p></section>' +
+        '<p class="ep-foot-note">Cash here is an estimate: the latest hourly futures snapshot on AGSIST plus your basis. Farmers see your basis added to the futures price when they look.</p></section>' +
       '<section class="ep-card"><h2>Hours</h2>' +
         '<label class="ep-switch"><input type="checkbox" id="ep-closed"' + (form.closed ? ' checked' : '') + '> Closed today</label>' +
         '<p class="hint">Shows farmers you are closed until midnight tonight, Central time. It turns off on its own.</p>' +

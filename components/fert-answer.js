@@ -157,7 +157,20 @@
     if (px > 50) px = px / 100;
     var dt = isDay(String(cn.close_date || '').slice(0, 10)) ? String(cn.close_date).slice(0, 10) : null;
     if (!dt) return null;
-    return { px: px, label: "Dec '" + yy + ' corn futures', date: dt, kind: cn.close_kind === 'settle' ? 'settle' : 'latest hourly snapshot' };
+    return { px: px, label: "Dec '" + yy + ' corn futures', date: dt, kind: cn.close_kind === 'settle' ? 'settle' : snapWords(cn) || 'latest trade' };
+  }
+  /* CME DS-45 (owner option a, Dec 21, 2026): a trade price is the hourly snapshot taken at HH:05 CT
+     (prices.json snapshot_at), named with its hour: "hourly snapshot at 1:05 pm CT". '' without one. */
+  function snapWords(q) {
+    var t = q && q.close_kind === 'last' && q.snapshot_at ? new Date(q.snapshot_at) : null;
+    if (!t || isNaN(t)) return '';
+    try {
+      var o = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(t).forEach(function (x) { o[x.type] = x.value; });
+      var h = +o.hour % 24;
+      return 'hourly snapshot at ' + ((h % 12) || 12) + ':' + o.minute + (h < 12 ? ' am' : ' pm') + ' CT';
+    } catch (e) { return ''; }
   }
 
   function where(rep, st, pk) {

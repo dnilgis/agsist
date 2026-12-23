@@ -166,7 +166,7 @@
     st.defBid = d;
     if (d) {
       setBid(d.bid, 'state', 'State estimate, not a posted bid: ' + esc(d.label) + ' futures ' + money(d.futures) +
-        ' (' + esc(S.futuresWhen({ settled: d.settled, date: d.futuresDate, read: d.futuresRead })) + ') ' + (d.basis < 0 ? 'less' : 'plus') + ' the ' + esc(d.stateName) + ' basis of ' +
+        ' (' + esc(S.futuresWhen({ settled: d.settled, date: d.futuresDate, read: d.futuresRead, snap: d.futuresSnap })) + ') ' + (d.basis < 0 ? 'less' : 'plus') + ' the ' + esc(d.stateName) + ' basis of ' +
         cents(Math.abs(d.basis)) + ', ' + medOf(d.n, d.companies) + (d.cls.indexOf('wheat_') === 0 ? ' (' + d.cls.slice(6).toUpperCase() + ' wheat)' : '') +
         (d.asOf ? ', ' + esc(mdy(d.asOf)) : '') + '. Your ZIP gets the nearest real bid.');
     } else {

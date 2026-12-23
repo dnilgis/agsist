@@ -117,16 +117,20 @@
     var SH = window.AgShrink, stc = $('ts-state').value;
     var d = stc && SH && st.prices && st.basis ? SH.defaultBid(st.prices, st.basis, stc, 'corn') : null;
     if (d) {
+      /* CME DS-45 (Dec 21, 2026): the futures number is named for what it is, the hourly snapshot or the settle
+         (grain-shrink.js futuresWhen), not "delayed" */
+      var fw = d.futuresSnap && SH.futuresWhen ? SH.futuresWhen({ snap: d.futuresSnap }) :
+        d.futuresDate ? mdy(d.futuresDate) + (d.settled ? ' settle' : '') : '';
       setPrice(d.bid, 'state', 'State cash estimate, not a posted bid: ' + d.label + ' corn futures ' + money(d.futures) +
-        (d.futuresDate ? ' (' + mdy(d.futuresDate) + ')' : '') + ' ' + (d.basis < 0 ? 'less' : 'plus') + ' the ' + d.stateName +
-        ' basis of ' + Math.round(Math.abs(d.basis) * 100) + ' cents, ' + medOf(d.n, d.companies) + (d.asOf ? ', ' + mdy(d.asOf) : '') +
-        '. Futures: CBOT, delayed.');
+        (fw ? ' (' + fw + ')' : '') + ' ' + (d.basis < 0 ? 'less' : 'plus') + ' the ' + d.stateName +
+        ' basis of ' + Math.round(Math.abs(d.basis) * 100) + ' cents, ' + medOf(d.n, d.companies) + (d.asOf ? ', ' + mdy(d.asOf) : '') + '. Futures: CBOT.');
       render(); return;
     }
     var q = st.prices && st.prices.quotes, k = decKey(new Date()), row = q && q[k.key];
     if (row && num(row.close) && row.close > 0) {
+      var S2 = window.AgShrink, rs = row.close_kind === 'last' && row.snapshot_at && S2 && S2.futuresWhen ? S2.futuresWhen({ snap: row.snapshot_at }) : '';
       setPrice(row.close / 100, 'futures', 'December ' + k.year + ' corn futures, CBOT, ' +
-        (row.close_kind === 'settle' ? 'settle' : 'delayed,') + (row.close_date ? ' ' + mdy(row.close_date) : '') +
+        (rs || (row.close_kind === 'settle' ? 'settle' : 'price of') + (row.close_date ? ' ' + mdy(row.close_date) : '')) +
         '. That is a futures price, before your basis. Pick a state for a cash estimate, or type your own price.');
     } else {
       setPrice(null, '', 'No corn price loaded. Type your price.');

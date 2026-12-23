@@ -27,7 +27,8 @@
   function SK() { return root.AgShareKit || (typeof require === 'function' ? require('./share-kit.js') : null); }
   var URL0 = 'https://agsist.com/';
   var ASK = 'Free every morning: the AGSIST Daily at agsist.com';
-  var SRC = 'Futures: Yahoo Finance, delayed.', SRC_BID = ' Cash bid as the elevator posted it.', SRC_TZ = ' Times Central.';
+  /* CME DS-45 (Dec 21, 2026): each row names its moment (AgPxStamp.stamp: the hourly snapshot or the settle), so the source line says no "delayed" */
+  var SRC = 'Futures: Yahoo Finance.', SRC_BID = ' Cash bid as the elevator posted it.', SRC_TZ = ' Times Central.';
   var QR_JS = '/components/qr.js?v=11', SK_JS = '/components/share-kit.js?v=1';
   var UP = '#5fd38a', DN = '#ff8a7a';
   /* the five markets on the board: key in the price file, name on the picture, the board element that holds the price */
