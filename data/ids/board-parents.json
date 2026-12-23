@@ -3,13 +3,12 @@
  "generated": "2026-12-23",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 1707,
-  "with_parent": 11,
+  "live_boards": 1701,
+  "with_parent": 5,
   "with_dest": 116,
   "parent_by_rule": {
    "board-page": 1,
-   "change": 4,
-   "chs-brand": 6
+   "change": 4
   },
   "dest_by_brand": {
    "ADM": 25,
@@ -92,36 +91,6 @@
    "elevId": "ecvqj0425e",
    "dest": "Cargill",
    "dv": "location"
-  },
-  "chsunitedplainsag-kanco": {
-   "elevId": "enh36pe1vm",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsunitedplainsag-selkirk": {
-   "elevId": "et4vjtndjg",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsunitedplainsag-sharonsprings": {
-   "elevId": "edq0997yx2",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsunitedplainsag-tribune": {
-   "elevId": "e9eyt6bb9x",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsunitedplainsag-wallace": {
-   "elevId": "esmztkahhe",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
-  },
-  "chsunitedplainsag-weskan": {
-   "elevId": "eev8k4xsz2",
-   "parent": "CHS Inc.",
-   "pv": "chs-brand"
   },
   "countrypartnerscooperative-agpdavidcity": {
    "elevId": "ex2c36pry4",
