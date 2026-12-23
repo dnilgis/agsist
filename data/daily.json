@@ -1,68 +1,65 @@
 {
-  "headline": "January soybeans rose 24 cents Monday to $12.95¼",
-  "lead": "January soybeans settled up 24 cents Monday at $12.95¼, the highest settle since Nov. 3. Overnight they are giving back part of it, so Monday's gain is not holding yet.",
-  "teaser": "Soybeans give back part of Monday's gain overnight; cattle and hogs settled higher Monday.",
+  "headline": "January soybeans fell 27¾ cents Tuesday to $12.67½",
+  "lead": "January soybeans gave back 27¾ cents Tuesday to settle at $12.67½, the lowest close since Dec. 17. That is $277.50 off a 1,000-bushel position in one session.",
+  "teaser": "January soybeans fell 27¾ cents Tuesday to $12.67½",
+  "one_number": {
+    "value": "498,000",
+    "unit": "head of hogs slaughtered Tuesday",
+    "context": "USDA estimates packers killed 498,000 hogs Tuesday, up from 484,000 a week ago and 485,408 a year ago."
+  },
   "sections": [
     {
-      "title": "Beans give back some",
-      "body": "- January soybeans are at $12.87½ overnight, down 7¾¢ from Monday's $12.95¼ settle.\n- March corn is at $4.45¼ overnight, down 3½¢ from Monday's $4.48¾ settle.",
+      "title": "Beans edge up",
+      "body": "- January soybeans are at $12.70¼ overnight, up 2¾¢ from Tuesday's $12.67½ settle.\n- Reports say extreme heat in Brazil is behind the rebound.",
       "conviction_level": "low",
       "overnight_surprise": false
     },
     {
-      "title": "Cattle firm",
-      "body": "- December live cattle settled at $220.875 on Monday, up 1.3% from Friday's $217.95 settle. January feeder cattle settled at $323.875 on Monday, up 2.0% from Friday's $317.575 settle.",
+      "title": "Hogs fall",
+      "body": "- February lean hogs settled at $57.925 on Tuesday, down 2.6% from Monday's $59.50 settle.\n- USDA put Tuesday's pork cutout at $63.34, down $2.50 from Monday.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "USDA names Greg Ibach trade under secretary",
-      "body": "A Nebraska farmer takes the USDA post that handles export deals, which matter to corn, beans and beef.",
-      "tag": "TRADE",
-      "link": "https://www.feedstuffs.com/policy/greg-ibach-confirmed-as-usda-trade-under-secretary",
-      "source": "feedstuffs.com",
-      "news_id": "N19"
-    },
-    {
-      "title": "RBC says 2027 oil may not be a glut",
-      "body": "A Middle East escalation could keep crude and diesel costs elevated for farm operations next year.",
-      "tag": "INPUTS",
-      "link": "https://oilprice.com/Latest-Energy-News/World-News/RBC-Challenges-2027-Oil-Glut-Forecasts-and-Warns-of-120-Crude.html",
+      "title": "Oil falls as Trump signals no immediate Iran strikes",
+      "body": "Lower crude can ease diesel costs, but two LNG tankers hit near Hormuz keep gas prices jumpy.",
+      "tag": "MACRO",
+      "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Fall-as-Trump-Signals-No-Immediate-Strikes-on-Iran.html",
       "source": "oilprice.com",
       "news_id": "N12"
     },
     {
-      "title": "Saudi crude exports reach an eight-month high",
-      "body": "Oil prices slipped on the news. Lower crude would ease pressure on diesel costs.",
-      "tag": "MACRO",
-      "link": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
-      "source": "oilprice.com",
-      "news_id": "N13"
+      "title": "Warm winter may speed anhydrous conversion to nitrate",
+      "body": "A larger concern than microbe loss in the band, Corn Source says.",
+      "tag": "INPUTS",
+      "link": "https://www.farmprogress.com/corn/what-s-really-happening-in-your-anhydrous-ammonia-band-this-winter-",
+      "source": "farmprogress.com",
+      "news_id": "N2"
     }
   ],
   "watch_list": [
     {
-      "time": "Tuesday, Dec 22, 2:00 p.m. CT",
-      "desc": "USDA Milk Production report."
-    },
-    {
       "time": "Wednesday, Dec 23, 2:00 p.m. CT",
       "desc": "USDA Cold Storage and Quarterly Hogs and Pigs."
+    },
+    {
+      "time": "Thursday, Dec 24, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
     }
   ],
-  "source_summary": "AGSIST price table, USDA AMS reports, AGSIST news digest",
-  "date": "Tuesday, December 22, 2026",
+  "source_summary": "AGSIST locked price table, USDA AMS, Farm Progress, Oilprice.com, Farm Policy News",
+  "date": "Wednesday, December 23, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
     "overnight_surprises_count": 0,
-    "word_count": 179,
+    "word_count": 163,
     "news_coverage": {
       "ok": 9,
       "total": 11,
-      "items": 58,
+      "items": 56,
       "dark": [
         "nass.usda.gov",
         "extension.iastate.edu"
@@ -72,88 +69,88 @@
   "figures": {
     "made": {
       "headline": [
-        "7¾¢",
-        "24¢",
-        "24 cents",
-        "$12.95¼"
+        "2¾¢",
+        "27¾¢",
+        "27¾ cents",
+        "$12.67½"
       ],
       "lead": [
-        "$12.95¼",
-        "24¢",
-        "$12.87½",
-        "7¾¢",
-        "$12.95¼",
-        "24 cents",
-        "$12.95¼",
-        "1.9%",
-        "$240.00"
+        "$12.67½",
+        "27¾¢",
+        "$12.70¼",
+        "2¾¢",
+        "$12.67½",
+        "27¾ cents",
+        "$12.67½",
+        "2.1%",
+        "$277.50"
       ],
       "sections": [
-        "$12.87½",
-        "7¾¢",
-        "$12.95¼",
-        "$4.45¼",
-        "3½¢",
-        "$4.48¾",
-        "$5.56",
-        "1½¢",
-        "$5.57½",
-        "$220.875",
-        "1.3%",
-        "$217.95",
-        "$323.875",
-        "2.0%",
-        "$317.575",
+        "$12.70¼",
+        "2¾¢",
+        "$12.67½",
+        "$4.43¼",
+        "½¢",
+        "$4.42¾",
+        "$5.48½",
+        "1¢",
+        "$5.47½",
+        "$57.925",
+        "2.6%",
         "$59.50",
-        "1.9%",
-        "$58.375"
+        "$220.25",
+        "0.3%",
+        "$220.875",
+        "$325.175",
+        "0.4%",
+        "$323.875"
       ]
     },
     "board": {
       "corn": [
-        4.45
+        4.43
       ],
       "beans": [
-        12.87
+        12.7
       ],
       "wheat": [
-        5.56
+        5.48
       ],
       "oats": [
-        3.65
+        3.56
       ],
       "cattle": [
-        220.875
+        220.25
       ],
       "feeders": [
-        323.875
+        325.175
       ],
       "hogs": [
-        59.5
+        57.925
       ],
       "milk": [
-        17.09
+        17.08
       ],
       "meal": [
-        344.0
+        338.9
       ],
       "soyoil": [
-        58.85
+        58.05
       ],
       "crude": [
-        83.27
+        81.94
       ],
       "natgas": [
-        3.57
+        3.18
       ],
       "gold": [
-        3595.4
+        3615.6
       ],
       "silver": [
-        41.05
+        41.47
       ],
       "dollar": [
-        106.2
+        106.34
       ],
       "sp500": [
         7349.16
@@ -162,182 +159,182 @@
   },
   "freshness": {
     "window": 7,
-    "tries": 1,
+    "tries": 2,
     "hits": []
   },
   "locked_prices": {
-    "corn": 4.4525,
-    "corn-dec": 4.825,
-    "beans": 12.875,
-    "beans-nov": 12.305,
-    "wheat": 5.56,
-    "oats": 3.6525,
-    "cattle": 220.875,
-    "feeders": 323.875,
-    "hogs": 59.5,
-    "milk": 17.09,
-    "meal": 344.0,
-    "soyoil": 58.85,
-    "crude": 83.27,
-    "natgas": 3.57,
-    "gold": 3595.3999,
-    "silver": 41.045,
-    "dollar": 106.199,
+    "corn": 4.4325,
+    "corn-dec": 4.8325,
+    "beans": 12.7025,
+    "beans-nov": 12.1575,
+    "wheat": 5.485,
+    "oats": 3.5625,
+    "cattle": 220.25,
+    "feeders": 325.17499,
+    "hogs": 57.925,
+    "milk": 17.08,
+    "meal": 338.89999,
+    "soyoil": 58.05,
+    "crude": 81.94,
+    "natgas": 3.177,
+    "gold": 3615.6001,
+    "silver": 41.47,
+    "dollar": 106.345,
     "sp500": 7349.16016,
-    "bitcoin": 45126.5
+    "bitcoin": 46934.25
   },
   "locked_changes": {
     "corn": {
-      "prev": 4.4875,
-      "pct": -0.7799,
+      "prev": 4.4275,
+      "pct": 0.1129,
       "kind": "last",
-      "at": "2026-12-22T13:01:24Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
       "contract": "Mar '27",
-      "prev_net": 0.075
+      "prev_net": -0.06
     },
     "corn-dec": {
-      "prev": 4.8475,
-      "pct": -0.4642,
+      "prev": 4.8225,
+      "pct": 0.2074,
       "kind": "last",
-      "at": "2026-12-22T13:01:22Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": 0.085
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -0.025
     },
     "beans": {
-      "prev": 12.9525,
-      "pct": -0.5983,
+      "prev": 12.675,
+      "pct": 0.217,
       "kind": "last",
-      "at": "2026-12-22T13:01:24Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
       "contract": "Jan '27",
-      "prev_net": 0.24
+      "prev_net": -0.2775
     },
     "beans-nov": {
-      "prev": 12.345,
-      "pct": -0.324,
+      "prev": 12.1475,
+      "pct": 0.0823,
       "kind": "last",
-      "at": "2026-12-22T13:01:22Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": 0.155
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -0.1975
     },
     "wheat": {
-      "prev": 5.575,
-      "pct": -0.2691,
+      "prev": 5.475,
+      "pct": 0.1826,
       "kind": "last",
-      "at": "2026-12-22T13:01:25Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
       "contract": "Mar '27",
-      "prev_net": 0.07
+      "prev_net": -0.1
     },
     "oats": {
-      "prev": 3.6175,
-      "pct": 0.9675,
+      "prev": 3.555,
+      "pct": 0.211,
       "kind": "last",
-      "at": "2026-12-22T13:01:23Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": 0.075
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -0.0625
     },
     "cattle": {
-      "prev": 217.95,
-      "pct": 1.3421,
+      "prev": 220.875,
+      "pct": -0.283,
       "kind": "settle",
-      "date": "2026-12-21",
-      "prev_date": "2026-12-18",
+      "date": "2026-12-22",
+      "prev_date": "2026-12-21",
       "contract": "Dec '26"
     },
     "feeders": {
-      "prev": 317.575,
-      "pct": 1.9838,
+      "prev": 323.875,
+      "pct": 0.4014,
       "kind": "settle",
-      "date": "2026-12-21",
-      "prev_date": "2026-12-18",
+      "date": "2026-12-22",
+      "prev_date": "2026-12-21",
       "contract": "Jan '27"
     },
     "hogs": {
-      "prev": 58.375,
-      "pct": 1.9272,
+      "prev": 59.5,
+      "pct": -2.6471,
       "kind": "settle",
-      "date": "2026-12-21",
-      "prev_date": "2026-12-18",
+      "date": "2026-12-22",
+      "prev_date": "2026-12-21",
       "contract": "Feb '27"
     },
     "milk": {
-      "prev": 17.08,
-      "pct": 0.0585,
-      "kind": "last",
-      "at": "2026-12-22T13:01:29Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "contract": "Dec '26",
-      "prev_net": -0.01
-    },
-    "meal": {
-      "prev": 346.8,
-      "pct": -0.8074,
-      "kind": "last",
-      "at": "2026-12-22T13:01:28Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": 9.5
-    },
-    "soyoil": {
-      "prev": 58.55,
-      "pct": 0.5124,
-      "kind": "last",
-      "at": "2026-12-22T13:01:28Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": 0.11
-    },
-    "crude": {
       "prev": null,
       "pct": null,
       "kind": "last",
-      "at": "2026-12-22T13:01:30Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "withheld": "CL=F moved +1.62% from 81.94 (2026-12-21) to 83.27 (2026-12-22), inside the Jan '27 contract's expiry window (last trade 2026-12-21); the two prices may be different contracts, so the change is withheld"
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": null,
+      "withheld": "no settle on file for the session before 2026-12-23",
+      "contract": "Dec '26"
+    },
+    "meal": {
+      "prev": 338.9,
+      "pct": 0.0,
+      "kind": "last",
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -7.89999
+    },
+    "soyoil": {
+      "prev": 57.85,
+      "pct": 0.3457,
+      "kind": "last",
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -0.7
+    },
+    "crude": {
+      "prev": 84.34,
+      "pct": -2.8456,
+      "kind": "last",
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": 2.39999
     },
     "natgas": {
-      "prev": 3.499,
-      "pct": 2.0292,
+      "prev": null,
+      "pct": null,
       "kind": "last",
-      "at": "2026-12-22T13:01:30Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": -0.072
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "withheld": "NG=F moved -11.23% from 3.579 (2026-12-22) to 3.177 (2026-12-23), inside the Jan '27 contract's expiry window (last trade 2026-12-29); the two prices may be different contracts, so the change is withheld"
     },
     "gold": {
-      "prev": 3635.8999,
-      "pct": -1.1139,
+      "prev": 3607.3,
+      "pct": 0.2301,
       "kind": "last",
-      "at": "2026-12-22T13:01:30Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": -42.0
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -28.59985
     },
     "silver": {
-      "prev": 41.925,
-      "pct": -2.099,
+      "prev": 40.977,
+      "pct": 1.2031,
       "kind": "last",
-      "at": "2026-12-22T13:01:30Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21",
-      "prev_net": -0.821
+      "at": "2026-12-23T13:05:00Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22",
+      "prev_net": -0.948
     },
     "dollar": {
       "prev": 106.16,
-      "pct": 0.0367,
+      "pct": 0.1743,
       "kind": "last",
-      "at": "2026-12-22T13:01:31Z",
-      "date": "2026-12-22",
+      "at": "2026-12-23T13:43:15Z",
+      "date": "2026-12-23",
       "prev_date": "2026-12-21"
     },
     "sp500": {
@@ -348,54 +345,53 @@
       "prev_date": "2026-12-18"
     },
     "bitcoin": {
-      "prev": 44984.3203,
-      "pct": 0.3161,
+      "prev": 47983.5195,
+      "pct": -2.1867,
       "kind": "last",
-      "at": "2026-12-22T13:01:31Z",
-      "date": "2026-12-22",
-      "prev_date": "2026-12-21"
+      "at": "2026-12-23T13:43:15Z",
+      "date": "2026-12-23",
+      "prev_date": "2026-12-22"
     }
   },
   "board": {
-    "fetched": "2026-12-22T13:01:31Z",
-    "quote_session": "2026-12-22",
-    "prev_close_session": "2026-12-21"
+    "fetched": "2026-12-23T13:43:15Z",
+    "quote_session": "2026-12-23",
+    "prev_close_session": "2026-12-22"
   },
   "basis_wow": {
     "print": true,
     "rows": [
       {
-        "st": "OH",
-        "name": "Ohio",
+        "st": "WI",
+        "name": "Wisconsin",
         "crop": "soybeans",
-        "wow": -5.0,
-        "n": 30,
-        "moved": 19,
-        "companies": 12
+        "wow": 5.0,
+        "n": 70,
+        "moved": 42,
+        "companies": 17
       }
     ],
-    "why": "entered OH:soybeans; left OH:corn",
-    "snapshot": "2026-12-22T11:02:02Z"
+    "why": "entered WI:soybeans; left OH:soybeans",
+    "snapshot": "2026-12-23T13:01:25Z"
   },
   "edge": {
     "label": "Only on AGSIST",
-    "generated": "2026-12-22T13:04:15Z",
+    "generated": "2026-12-23T13:58:30Z",
     "facts": [
       {
         "id": "basis_wow",
         "kind": "basis_wow",
-        "sentence": "Basis weakened this week: Ohio soybeans −5¢ (19 of 30 bids moved).",
-        "key": "Basis weakened this week",
+        "sentence": "Basis firmed this week: Wisconsin soybeans +5¢ (42 of 70 bids moved).",
+        "key": "Basis firmed this week",
         "detail": "Each state's middle change in a week, across bids matched with the same elevator's same delivery and futures month; states with 30 or more such bids from 8 or more companies.",
         "url": "/basis",
         "link_text": "Basis by state",
-        "as_of": "2026-12-22"
+        "as_of": "2026-12-23"
       }
     ]
   },
   "chart_series": {
     "corn": [
-      4.535,
       4.555,
       4.465,
       4.44,
@@ -404,10 +400,10 @@
       4.3775,
       4.415,
       4.4125,
-      4.4875
+      4.4875,
+      4.4275
     ],
     "soybeans": [
-      12.645,
       12.695,
       12.72,
       12.6425,
@@ -416,11 +412,11 @@
       12.42,
       12.595,
       12.7125,
-      12.9525
+      12.9525,
+      12.675
     ]
   },
   "chart_dates": [
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
@@ -429,11 +425,11 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
   ],
   "chart_series_dates": {
     "corn": [
-      "2026-12-08",
       "2026-12-09",
       "2026-12-10",
       "2026-12-11",
@@ -442,10 +438,10 @@
       "2026-12-16",
       "2026-12-17",
       "2026-12-18",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-22"
     ],
     "soybeans": [
-      "2026-12-08",
       "2026-12-09",
       "2026-12-10",
       "2026-12-11",
@@ -454,63 +450,64 @@
       "2026-12-16",
       "2026-12-17",
       "2026-12-18",
-      "2026-12-21"
+      "2026-12-21",
+      "2026-12-22"
     ]
   },
-  "chart_window": "Dec 8 - Dec 21",
+  "chart_window": "Dec 9 - Dec 22",
   "quote_strip": {
-    "asof": "2026-12-22T13:01:31Z",
-    "session": "2026-12-22",
-    "vs_session": "2026-12-21",
+    "asof": "2026-12-23T13:43:15Z",
+    "session": "2026-12-23",
+    "vs_session": "2026-12-22",
     "quotes": [
       {
         "key": "corn",
         "name": "Corn",
         "contract": "Mar '27",
-        "last": 4.4525,
-        "prev": 4.4875,
-        "pct": -0.7799,
+        "last": 4.4325,
+        "prev": 4.4275,
+        "pct": 0.1129,
         "kind": "last",
-        "at": "2026-12-22T13:01:24Z"
+        "at": "2026-12-23T13:05:00Z"
       },
       {
         "key": "beans",
         "name": "Soybeans",
         "contract": "Jan '27",
-        "last": 12.875,
-        "prev": 12.9525,
-        "pct": -0.5983,
+        "last": 12.7025,
+        "prev": 12.675,
+        "pct": 0.217,
         "kind": "last",
-        "at": "2026-12-22T13:01:24Z"
+        "at": "2026-12-23T13:05:00Z"
       },
       {
         "key": "wheat",
         "name": "Wheat",
         "contract": "Mar '27",
-        "last": 5.56,
-        "prev": 5.575,
-        "pct": -0.2691,
+        "last": 5.485,
+        "prev": 5.475,
+        "pct": 0.1826,
         "kind": "last",
-        "at": "2026-12-22T13:01:25Z"
+        "at": "2026-12-23T13:05:00Z"
       }
     ]
   },
   "price_windows": [
     {
-      "label": "Week so far, through Mon's settle",
+      "label": "Week so far, through Tue's settle",
       "window": "week",
       "items": [
         {
           "name": "Corn",
-          "text": "+7 1/2¢ (+1.70%)"
+          "text": "+1 1/2¢ (+0.34%)"
         },
         {
           "name": "Soybeans",
-          "text": "+24¢ (+1.89%)"
+          "text": "−3 3/4¢ (−0.29%)"
         },
         {
           "name": "Wheat",
-          "text": "+7¢ (+1.27%)"
+          "text": "−3¢ (−0.54%)"
         }
       ]
     },
@@ -520,15 +517,15 @@
       "items": [
         {
           "name": "Corn",
-          "text": "−8¢ (−1.75%)"
+          "text": "−14¢ (−3.07%)"
         },
         {
           "name": "Soybeans",
-          "text": "+34 1/4¢ (+2.72%)"
+          "text": "+6 1/2¢ (+0.52%)"
         },
         {
           "name": "Wheat",
-          "text": "−31 1/2¢ (−5.35%)"
+          "text": "−41 1/2¢ (−7.05%)"
         }
       ]
     }
@@ -544,7 +541,7 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-22T13:04:15.620865+00:00",
+  "generated_at": "2026-12-23T13:58:31.226458+00:00",
   "generator_version": "5.5.0",
   "surprise_count": 0,
   "surprises": [],
@@ -556,38 +553,38 @@
     "kind": "market_move",
     "tier": 3,
     "key": "beans",
-    "value": "2026-12-21:12.9525",
-    "headline": "January soybeans rose 24 cents Monday to $12.95¼",
+    "value": "2026-12-22:12.675",
+    "headline": "January soybeans fell 27¾ cents Tuesday to $12.67½",
     "lead": [
-      "January soybeans settled up 24 cents Monday at $12.95¼, a 1.9% gain.",
-      "That is the highest of the 34 settles on file since Nov. 3.",
-      "On 1,000 bushels that is $240.00."
+      "January soybeans settled down 27¾ cents Tuesday at $12.67½, a 2.1% drop.",
+      "That is the lowest settle since Dec. 17.",
+      "On 1,000 bushels that is $277.50."
     ],
-    "figure": "$12.95¼",
-    "date": "2026-12-22",
-    "move_date": "2026-12-21",
+    "figure": "$12.67½",
+    "date": "2026-12-23",
+    "move_date": "2026-12-22",
     "ledger": [
       {
         "id": "settle:beans",
+        "value": 12.675,
+        "unit": "bushel",
+        "file": "daily-archive",
+        "key": "locked_changes.beans",
+        "as_of": "2026-12-22",
+        "sample": "35 settles",
+        "comparable": "beans Jan '27",
+        "subject": "soybeans",
+        "kind": "settle",
+        "change": -0.27749999999999986,
+        "pct": -2.1424435437174276
+      },
+      {
+        "id": "settle:beans:prev",
         "value": 12.9525,
         "unit": "bushel",
         "file": "daily-archive",
         "key": "locked_changes.beans",
         "as_of": "2026-12-21",
-        "sample": "34 settles",
-        "comparable": "beans Jan '27",
-        "subject": "soybeans",
-        "kind": "settle",
-        "change": 0.2400000000000002,
-        "pct": 1.8879056047197658
-      },
-      {
-        "id": "settle:beans:prev",
-        "value": 12.7125,
-        "unit": "bushel",
-        "file": "daily-archive",
-        "key": "locked_changes.beans",
-        "as_of": "2026-12-18",
         "sample": "",
         "comparable": "beans Jan '27",
         "kind": "history"
@@ -598,45 +595,21 @@
         "unit": "bushels",
         "file": "",
         "key": "",
-        "as_of": "2026-12-21",
+        "as_of": "2026-12-22",
         "sample": "",
         "comparable": "unit:1000bu",
         "kind": "history"
       },
       {
-        "id": "window:beans",
-        "value": 34,
-        "unit": "settles",
-        "file": "daily-archive",
-        "key": "settle history beans",
-        "as_of": "2026-12-21",
-        "sample": "from 2026-11-03",
-        "comparable": "window:beans",
-        "kind": "history"
-      },
-      {
-        "id": "scope:beans:window",
-        "value": "2026-11-03",
+        "id": "scope:beans:low_since",
+        "value": "2026-12-17",
         "unit": "date",
         "file": "daily-archive",
         "key": "settle history beans",
-        "as_of": "2026-12-21",
-        "sample": "34 settles",
-        "comparable": "window:beans",
-        "scope": "window",
-        "subject": "soybeans",
-        "kind": "history"
-      },
-      {
-        "id": "scope:beans:move_since",
-        "value": "2026-11-10",
-        "unit": "date",
-        "file": "daily-archive",
-        "key": "settle history beans",
-        "as_of": "2026-12-21",
-        "sample": "34 settles from 2026-11-03",
+        "as_of": "2026-12-22",
+        "sample": "35 settles from 2026-11-03",
         "comparable": "beans Jan '27",
-        "scope": "move_since",
+        "scope": "low_since",
         "subject": "soybeans",
         "kind": "history"
       }
@@ -644,18 +617,27 @@
     "withheld": []
   },
   "chart_of_day": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\" role=\"img\" aria-label=\"January soybeans settled at $12.95¼ on Dec 21, up 81¼ cents from $12.14 33 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 21 ($12.95¼).\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect class=\"dc-bg\" x=\"0\" y=\"0\" width=\"600\" height=\"360\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">January soybeans, dollars a bushel</text><line x1=\"94.2\" x2=\"471.8\" y1=\"262.8\" y2=\"262.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"268.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.00</text><line x1=\"94.2\" x2=\"471.8\" y1=\"170.8\" y2=\"170.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"176.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.50</text><line x1=\"94.2\" x2=\"471.8\" y1=\"78.9\" y2=\"78.9\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"84.9\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$13.00</text><polyline points=\"94.2,237.0 105.6,258.6 117.0,284.4 128.5,274.3 139.9,284.4 151.4,211.3 162.8,206.2 174.3,227.8 185.7,204.8 197.2,209.4 208.6,215.9 220.0,232.0 231.5,249.0 242.9,224.6 254.4,209.9 265.8,200.3 277.3,181.9 288.7,140.9 300.1,150.6 311.6,132.2 323.0,128.1 334.5,148.8 345.9,156.1 357.4,162.1 368.8,144.2 380.3,135.0 391.7,130.4 403.1,144.6 414.6,163.5 426.0,188.3 437.5,185.5 448.9,153.4 460.4,131.7 471.8,87.6\" fill=\"none\" class=\"dc-s1\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect class=\"dc-hit\" x=\"86.2\" y=\"64.0\" width=\"13.7\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 3: January soybeans $12.14\"/><rect class=\"dc-hit\" x=\"99.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 4: January soybeans $12.02¼\"/><rect class=\"dc-hit\" x=\"111.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 5: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"122.8\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 6: January soybeans $11.93¾\"/><rect class=\"dc-hit\" x=\"134.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 9: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"145.7\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 10: January soybeans $12.28\"/><rect class=\"dc-hit\" x=\"157.1\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 11: January soybeans $12.30¾\"/><rect class=\"dc-hit\" x=\"168.5\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 12: January soybeans $12.19\"/><rect class=\"dc-hit\" x=\"180.0\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 13: January soybeans $12.31½\"/><rect class=\"dc-hit\" x=\"191.4\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 16: January soybeans $12.29\"/><rect class=\"dc-hit\" x=\"202.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 17: January soybeans $12.25½\"/><rect class=\"dc-hit\" x=\"214.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 18: January soybeans $12.16¾\"/><rect class=\"dc-hit\" x=\"225.8\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 19: January soybeans $12.07½\"/><rect class=\"dc-hit\" x=\"237.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 20: January soybeans $12.20¾\"/><rect class=\"dc-hit\" x=\"248.6\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 23: January soybeans $12.28¾\"/><rect class=\"dc-hit\" x=\"260.1\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 24: January soybeans $12.34\"/><rect class=\"dc-hit\" x=\"271.5\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 25: January soybeans $12.44\"/><rect class=\"dc-hit\" x=\"283.0\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 27: January soybeans $12.66¼\"/><rect class=\"dc-hit\" x=\"294.4\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 30: January soybeans $12.61\"/><rect class=\"dc-hit\" x=\"305.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 1: January soybeans $12.71\"/><rect class=\"dc-hit\" x=\"317.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 2: January soybeans $12.73¼\"/><rect class=\"dc-hit\" x=\"328.8\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 3: January soybeans $12.62\"/><rect class=\"dc-hit\" x=\"340.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 4: January soybeans $12.58\"/><rect class=\"dc-hit\" x=\"351.6\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 7: January soybeans $12.54¾\"/><rect class=\"dc-hit\" x=\"363.1\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 8: January soybeans $12.64½\"/><rect class=\"dc-hit\" x=\"374.5\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 9: January soybeans $12.69½\"/><rect class=\"dc-hit\" x=\"386.0\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 10: January soybeans $12.72\"/><rect class=\"dc-hit\" x=\"397.4\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 11: January soybeans $12.64¼\"/><rect class=\"dc-hit\" x=\"408.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 14: January soybeans $12.54\"/><rect class=\"dc-hit\" x=\"420.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 15: January soybeans $12.40½\"/><rect class=\"dc-hit\" x=\"431.7\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 16: January soybeans $12.42\"/><rect class=\"dc-hit\" x=\"443.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 17: January soybeans $12.59½\"/><rect class=\"dc-hit\" x=\"454.6\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 18: January soybeans $12.71¼\"/><rect class=\"dc-hit\" x=\"466.1\" y=\"64.0\" width=\"13.7\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 21: January soybeans $12.95¼\"/><text x=\"94.2\" y=\"197.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">$12.14</text><circle cx=\"471.8\" cy=\"87.6\" r=\"6\" class=\"dc-f1\"/><circle cx=\"94.2\" cy=\"237.0\" r=\"4.5\" class=\"dc-ring\" stroke-width=\"2\"/><text x=\"483.8\" y=\"94.6\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">$12.95¼</text><text x=\"94.2\" y=\"344.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Nov 3</text><text x=\"471.8\" y=\"344.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Dec 21</text><text x=\"283.0\" y=\"344.0\" font-size=\"22\" text-anchor=\"middle\" class=\"dc-mut\">34 settles</text></svg>",
-    "alt": "January soybeans settled at $12.95¼ on Dec 21, up 81¼ cents from $12.14 33 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 21 ($12.95¼). Source: CME settles through Dec 21.",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\" role=\"img\" aria-label=\"January soybeans settled at $12.67½ on Dec 22, up 53½ cents from $12.14 34 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 22 ($12.67½).\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect class=\"dc-bg\" x=\"0\" y=\"0\" width=\"600\" height=\"360\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">January soybeans, dollars a bushel</text><line x1=\"94.2\" x2=\"471.8\" y1=\"262.8\" y2=\"262.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"268.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.00</text><line x1=\"94.2\" x2=\"471.8\" y1=\"170.8\" y2=\"170.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"176.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.50</text><line x1=\"94.2\" x2=\"471.8\" y1=\"78.9\" y2=\"78.9\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"84.9\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$13.00</text><polyline points=\"94.2,237.0 105.3,258.6 116.4,284.4 127.5,274.3 138.6,284.4 149.7,211.3 160.8,206.2 171.9,227.8 183.0,204.8 194.1,209.4 205.2,215.9 216.3,232.0 227.4,249.0 238.6,224.6 249.7,209.9 260.8,200.3 271.9,181.9 283.0,140.9 294.1,150.6 305.2,132.2 316.3,128.1 327.4,148.8 338.5,156.1 349.6,162.1 360.7,144.2 371.8,135.0 382.9,130.4 394.1,144.6 405.2,163.5 416.3,188.3 427.4,185.5 438.5,153.4 449.6,131.7 460.7,87.6 471.8,138.6\" fill=\"none\" class=\"dc-s1\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect class=\"dc-hit\" x=\"86.2\" y=\"64.0\" width=\"13.6\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 3: January soybeans $12.14\"/><rect class=\"dc-hit\" x=\"99.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 4: January soybeans $12.02¼\"/><rect class=\"dc-hit\" x=\"110.8\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 5: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"121.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 6: January soybeans $11.93¾\"/><rect class=\"dc-hit\" x=\"133.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 9: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"144.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 10: January soybeans $12.28\"/><rect class=\"dc-hit\" x=\"155.2\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 11: January soybeans $12.30¾\"/><rect class=\"dc-hit\" x=\"166.4\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 12: January soybeans $12.19\"/><rect class=\"dc-hit\" x=\"177.5\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 13: January soybeans $12.31½\"/><rect class=\"dc-hit\" x=\"188.6\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 16: January soybeans $12.29\"/><rect class=\"dc-hit\" x=\"199.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 17: January soybeans $12.25½\"/><rect class=\"dc-hit\" x=\"210.8\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 18: January soybeans $12.16¾\"/><rect class=\"dc-hit\" x=\"221.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 19: January soybeans $12.07½\"/><rect class=\"dc-hit\" x=\"233.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 20: January soybeans $12.20¾\"/><rect class=\"dc-hit\" x=\"244.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 23: January soybeans $12.28¾\"/><rect class=\"dc-hit\" x=\"255.2\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 24: January soybeans $12.34\"/><rect class=\"dc-hit\" x=\"266.3\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 25: January soybeans $12.44\"/><rect class=\"dc-hit\" x=\"277.4\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 27: January soybeans $12.66¼\"/><rect class=\"dc-hit\" x=\"288.5\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 30: January soybeans $12.61\"/><rect class=\"dc-hit\" x=\"299.6\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 1: January soybeans $12.71\"/><rect class=\"dc-hit\" x=\"310.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 2: January soybeans $12.73¼\"/><rect class=\"dc-hit\" x=\"321.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 3: January soybeans $12.62\"/><rect class=\"dc-hit\" x=\"333.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 4: January soybeans $12.58\"/><rect class=\"dc-hit\" x=\"344.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 7: January soybeans $12.54¾\"/><rect class=\"dc-hit\" x=\"355.2\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 8: January soybeans $12.64½\"/><rect class=\"dc-hit\" x=\"366.3\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 9: January soybeans $12.69½\"/><rect class=\"dc-hit\" x=\"377.4\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 10: January soybeans $12.72\"/><rect class=\"dc-hit\" x=\"388.5\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 11: January soybeans $12.64¼\"/><rect class=\"dc-hit\" x=\"399.6\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 14: January soybeans $12.54\"/><rect class=\"dc-hit\" x=\"410.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 15: January soybeans $12.40½\"/><rect class=\"dc-hit\" x=\"421.8\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 16: January soybeans $12.42\"/><rect class=\"dc-hit\" x=\"432.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 17: January soybeans $12.59½\"/><rect class=\"dc-hit\" x=\"444.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 18: January soybeans $12.71¼\"/><rect class=\"dc-hit\" x=\"455.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 21: January soybeans $12.95¼\"/><rect class=\"dc-hit\" x=\"466.2\" y=\"64.0\" width=\"13.6\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 22: January soybeans $12.67½\"/><text x=\"94.2\" y=\"197.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">$12.14</text><circle cx=\"471.8\" cy=\"138.6\" r=\"6\" class=\"dc-f1\"/><circle cx=\"94.2\" cy=\"237.0\" r=\"4.5\" class=\"dc-ring\" stroke-width=\"2\"/><text x=\"483.8\" y=\"145.6\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">$12.67½</text><text x=\"94.2\" y=\"344.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Nov 3</text><text x=\"471.8\" y=\"344.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Dec 22</text><text x=\"283.0\" y=\"344.0\" font-size=\"22\" text-anchor=\"middle\" class=\"dc-mut\">35 settles</text></svg>",
+    "alt": "January soybeans settled at $12.67½ on Dec 22, up 53½ cents from $12.14 34 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 22 ($12.67½). Source: CME settles through Dec 22.",
     "h": 360,
-    "source": "CME settles through Dec 21",
-    "date": "2026-12-21",
+    "source": "CME settles through Dec 22",
+    "date": "2026-12-22",
     "template": "T2",
-    "takeaway": "January soybeans settled at $12.95¼ on Dec 21, up 81¼ cents from $12.14 33 settles earlier.",
+    "takeaway": "January soybeans settled at $12.67½ on Dec 22, up 53½ cents from $12.14 34 settles earlier.",
     "w": 600,
-    "card": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 586\" width=\"600\" height=\"586\" role=\"img\" aria-label=\"January soybeans settled at $12.95¼ on Dec 21, up 81¼ cents from $12.14 33 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 21 ($12.95¼). Source: CME settles through Dec 21.\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect class=\"dc-bg\" x=\"0\" y=\"0\" width=\"600\" height=\"586\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"586\" fill=\"#fbf8f1\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-f1\">AGSIST</text><text x=\"588.0\" y=\"30.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Chart of the day, Dec 22, 2026</text><line x1=\"12\" x2=\"588\" y1=\"42\" y2=\"42\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"12.0\" y=\"72.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">January soybeans settled at $12.95¼ on</text><text x=\"12.0\" y=\"104.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">Dec 21, up 81¼ cents from $12.14 33 settles</text><text x=\"12.0\" y=\"136.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">earlier.</text><svg x=\"0\" y=\"152\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\" role=\"img\" aria-label=\"January soybeans settled at $12.95¼ on Dec 21, up 81¼ cents from $12.14 33 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 21 ($12.95¼).\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect fill=\"#fbf8f1\" x=\"0\" y=\"0\" width=\"600\" height=\"360\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">January soybeans, dollars a bushel</text><line x1=\"94.2\" x2=\"471.8\" y1=\"262.8\" y2=\"262.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"268.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.00</text><line x1=\"94.2\" x2=\"471.8\" y1=\"170.8\" y2=\"170.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"176.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.50</text><line x1=\"94.2\" x2=\"471.8\" y1=\"78.9\" y2=\"78.9\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"84.9\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$13.00</text><polyline points=\"94.2,237.0 105.6,258.6 117.0,284.4 128.5,274.3 139.9,284.4 151.4,211.3 162.8,206.2 174.3,227.8 185.7,204.8 197.2,209.4 208.6,215.9 220.0,232.0 231.5,249.0 242.9,224.6 254.4,209.9 265.8,200.3 277.3,181.9 288.7,140.9 300.1,150.6 311.6,132.2 323.0,128.1 334.5,148.8 345.9,156.1 357.4,162.1 368.8,144.2 380.3,135.0 391.7,130.4 403.1,144.6 414.6,163.5 426.0,188.3 437.5,185.5 448.9,153.4 460.4,131.7 471.8,87.6\" fill=\"none\" class=\"dc-s1\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect class=\"dc-hit\" x=\"86.2\" y=\"64.0\" width=\"13.7\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 3: January soybeans $12.14\"/><rect class=\"dc-hit\" x=\"99.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 4: January soybeans $12.02¼\"/><rect class=\"dc-hit\" x=\"111.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 5: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"122.8\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 6: January soybeans $11.93¾\"/><rect class=\"dc-hit\" x=\"134.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 9: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"145.7\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 10: January soybeans $12.28\"/><rect class=\"dc-hit\" x=\"157.1\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 11: January soybeans $12.30¾\"/><rect class=\"dc-hit\" x=\"168.5\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 12: January soybeans $12.19\"/><rect class=\"dc-hit\" x=\"180.0\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 13: January soybeans $12.31½\"/><rect class=\"dc-hit\" x=\"191.4\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 16: January soybeans $12.29\"/><rect class=\"dc-hit\" x=\"202.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 17: January soybeans $12.25½\"/><rect class=\"dc-hit\" x=\"214.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 18: January soybeans $12.16¾\"/><rect class=\"dc-hit\" x=\"225.8\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 19: January soybeans $12.07½\"/><rect class=\"dc-hit\" x=\"237.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 20: January soybeans $12.20¾\"/><rect class=\"dc-hit\" x=\"248.6\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 23: January soybeans $12.28¾\"/><rect class=\"dc-hit\" x=\"260.1\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 24: January soybeans $12.34\"/><rect class=\"dc-hit\" x=\"271.5\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 25: January soybeans $12.44\"/><rect class=\"dc-hit\" x=\"283.0\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 27: January soybeans $12.66¼\"/><rect class=\"dc-hit\" x=\"294.4\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 30: January soybeans $12.61\"/><rect class=\"dc-hit\" x=\"305.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 1: January soybeans $12.71\"/><rect class=\"dc-hit\" x=\"317.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 2: January soybeans $12.73¼\"/><rect class=\"dc-hit\" x=\"328.8\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 3: January soybeans $12.62\"/><rect class=\"dc-hit\" x=\"340.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 4: January soybeans $12.58\"/><rect class=\"dc-hit\" x=\"351.6\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 7: January soybeans $12.54¾\"/><rect class=\"dc-hit\" x=\"363.1\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 8: January soybeans $12.64½\"/><rect class=\"dc-hit\" x=\"374.5\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 9: January soybeans $12.69½\"/><rect class=\"dc-hit\" x=\"386.0\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 10: January soybeans $12.72\"/><rect class=\"dc-hit\" x=\"397.4\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 11: January soybeans $12.64¼\"/><rect class=\"dc-hit\" x=\"408.9\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 14: January soybeans $12.54\"/><rect class=\"dc-hit\" x=\"420.3\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 15: January soybeans $12.40½\"/><rect class=\"dc-hit\" x=\"431.7\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 16: January soybeans $12.42\"/><rect class=\"dc-hit\" x=\"443.2\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 17: January soybeans $12.59½\"/><rect class=\"dc-hit\" x=\"454.6\" y=\"64.0\" width=\"11.4\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 18: January soybeans $12.71¼\"/><rect class=\"dc-hit\" x=\"466.1\" y=\"64.0\" width=\"13.7\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 21: January soybeans $12.95¼\"/><text x=\"94.2\" y=\"197.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">$12.14</text><circle cx=\"471.8\" cy=\"87.6\" r=\"6\" class=\"dc-f1\"/><circle cx=\"94.2\" cy=\"237.0\" r=\"4.5\" class=\"dc-ring\" stroke-width=\"2\"/><text x=\"483.8\" y=\"94.6\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">$12.95¼</text><text x=\"94.2\" y=\"344.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Nov 3</text><text x=\"471.8\" y=\"344.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Dec 21</text><text x=\"283.0\" y=\"344.0\" font-size=\"22\" text-anchor=\"middle\" class=\"dc-mut\">34 settles</text></svg><text x=\"12.0\" y=\"540.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Source: CME settles through Dec 21.</text><text x=\"12.0\" y=\"574.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">agsist.com/daily</text></svg>",
+    "card": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 586\" width=\"600\" height=\"586\" role=\"img\" aria-label=\"January soybeans settled at $12.67½ on Dec 22, up 53½ cents from $12.14 34 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 22 ($12.67½). Source: CME settles through Dec 22.\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect class=\"dc-bg\" x=\"0\" y=\"0\" width=\"600\" height=\"586\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"586\" fill=\"#fbf8f1\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-f1\">AGSIST</text><text x=\"588.0\" y=\"30.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Chart of the day, Dec 23, 2026</text><line x1=\"12\" x2=\"588\" y1=\"42\" y2=\"42\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"12.0\" y=\"72.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">January soybeans settled at $12.67½ on</text><text x=\"12.0\" y=\"104.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">Dec 22, up 53½ cents from $12.14 34 settles</text><text x=\"12.0\" y=\"136.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">earlier.</text><svg x=\"0\" y=\"152\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\" role=\"img\" aria-label=\"January soybeans settled at $12.67½ on Dec 22, up 53½ cents from $12.14 34 settles earlier. Chart: January soybeans settles from Nov 3 ($12.14) to Dec 22 ($12.67½).\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect fill=\"#fbf8f1\" x=\"0\" y=\"0\" width=\"600\" height=\"360\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">January soybeans, dollars a bushel</text><line x1=\"94.2\" x2=\"471.8\" y1=\"262.8\" y2=\"262.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"268.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.00</text><line x1=\"94.2\" x2=\"471.8\" y1=\"170.8\" y2=\"170.8\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"176.8\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$12.50</text><line x1=\"94.2\" x2=\"471.8\" y1=\"78.9\" y2=\"78.9\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"84.2\" y=\"84.9\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$13.00</text><polyline points=\"94.2,237.0 105.3,258.6 116.4,284.4 127.5,274.3 138.6,284.4 149.7,211.3 160.8,206.2 171.9,227.8 183.0,204.8 194.1,209.4 205.2,215.9 216.3,232.0 227.4,249.0 238.6,224.6 249.7,209.9 260.8,200.3 271.9,181.9 283.0,140.9 294.1,150.6 305.2,132.2 316.3,128.1 327.4,148.8 338.5,156.1 349.6,162.1 360.7,144.2 371.8,135.0 382.9,130.4 394.1,144.6 405.2,163.5 416.3,188.3 427.4,185.5 438.5,153.4 449.6,131.7 460.7,87.6 471.8,138.6\" fill=\"none\" class=\"dc-s1\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect class=\"dc-hit\" x=\"86.2\" y=\"64.0\" width=\"13.6\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 3: January soybeans $12.14\"/><rect class=\"dc-hit\" x=\"99.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 4: January soybeans $12.02¼\"/><rect class=\"dc-hit\" x=\"110.8\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 5: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"121.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 6: January soybeans $11.93¾\"/><rect class=\"dc-hit\" x=\"133.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 9: January soybeans $11.88¼\"/><rect class=\"dc-hit\" x=\"144.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 10: January soybeans $12.28\"/><rect class=\"dc-hit\" x=\"155.2\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 11: January soybeans $12.30¾\"/><rect class=\"dc-hit\" x=\"166.4\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 12: January soybeans $12.19\"/><rect class=\"dc-hit\" x=\"177.5\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 13: January soybeans $12.31½\"/><rect class=\"dc-hit\" x=\"188.6\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 16: January soybeans $12.29\"/><rect class=\"dc-hit\" x=\"199.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 17: January soybeans $12.25½\"/><rect class=\"dc-hit\" x=\"210.8\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 18: January soybeans $12.16¾\"/><rect class=\"dc-hit\" x=\"221.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 19: January soybeans $12.07½\"/><rect class=\"dc-hit\" x=\"233.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 20: January soybeans $12.20¾\"/><rect class=\"dc-hit\" x=\"244.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 23: January soybeans $12.28¾\"/><rect class=\"dc-hit\" x=\"255.2\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 24: January soybeans $12.34\"/><rect class=\"dc-hit\" x=\"266.3\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 25: January soybeans $12.44\"/><rect class=\"dc-hit\" x=\"277.4\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 27: January soybeans $12.66¼\"/><rect class=\"dc-hit\" x=\"288.5\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 30: January soybeans $12.61\"/><rect class=\"dc-hit\" x=\"299.6\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 1: January soybeans $12.71\"/><rect class=\"dc-hit\" x=\"310.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 2: January soybeans $12.73¼\"/><rect class=\"dc-hit\" x=\"321.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 3: January soybeans $12.62\"/><rect class=\"dc-hit\" x=\"333.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 4: January soybeans $12.58\"/><rect class=\"dc-hit\" x=\"344.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 7: January soybeans $12.54¾\"/><rect class=\"dc-hit\" x=\"355.2\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 8: January soybeans $12.64½\"/><rect class=\"dc-hit\" x=\"366.3\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 9: January soybeans $12.69½\"/><rect class=\"dc-hit\" x=\"377.4\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 10: January soybeans $12.72\"/><rect class=\"dc-hit\" x=\"388.5\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 11: January soybeans $12.64¼\"/><rect class=\"dc-hit\" x=\"399.6\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 14: January soybeans $12.54\"/><rect class=\"dc-hit\" x=\"410.7\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 15: January soybeans $12.40½\"/><rect class=\"dc-hit\" x=\"421.8\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 16: January soybeans $12.42\"/><rect class=\"dc-hit\" x=\"432.9\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 17: January soybeans $12.59½\"/><rect class=\"dc-hit\" x=\"444.0\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 18: January soybeans $12.71¼\"/><rect class=\"dc-hit\" x=\"455.1\" y=\"64.0\" width=\"11.1\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 21: January soybeans $12.95¼\"/><rect class=\"dc-hit\" x=\"466.2\" y=\"64.0\" width=\"13.6\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 22: January soybeans $12.67½\"/><text x=\"94.2\" y=\"197.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">$12.14</text><circle cx=\"471.8\" cy=\"138.6\" r=\"6\" class=\"dc-f1\"/><circle cx=\"94.2\" cy=\"237.0\" r=\"4.5\" class=\"dc-ring\" stroke-width=\"2\"/><text x=\"483.8\" y=\"145.6\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">$12.67½</text><text x=\"94.2\" y=\"344.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Nov 3</text><text x=\"471.8\" y=\"344.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Dec 22</text><text x=\"283.0\" y=\"344.0\" font-size=\"22\" text-anchor=\"middle\" class=\"dc-mut\">35 settles</text></svg><text x=\"12.0\" y=\"540.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Source: CME settles through Dec 22.</text><text x=\"12.0\" y=\"574.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">agsist.com/daily</text></svg>",
     "card_h": 586,
-    "image": "daily/img/chart-2026-12-22.png"
+    "image": "daily/img/chart-2026-12-23.png"
   },
-  "writer_headline": "Soybeans ease 7¾¢ overnight after Monday's 24¢ gain",
-  "writer_lead": "January soybeans settled at $12.95¼ on Monday, up 24¢. January soybeans are at $12.87½ overnight, down 7¾¢ from Monday's $12.95¼ settle."
+  "writer_headline": "January soybeans rebound 2¾¢ overnight after Tuesday's 27¾¢ drop",
+  "writer_lead": "January soybeans settled at $12.67½ on Tuesday, down 27¾¢. January soybeans are at $12.70¼ overnight, up 2¾¢ from Tuesday's $12.67½ settle.",
+  "headline_fix": {
+    "result": "follow",
+    "original": "January soybeans fell 27¾ cents Tuesday to $12.67½",
+    "headline": "January soybeans fell 27¾ cents Tuesday to $12.67½",
+    "tries": [],
+    "follow": [
+      "teaser"
+    ]
+  }
 }
