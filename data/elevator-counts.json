@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-23T14:53:54Z",
+ "generated": "2026-12-23T17:01:52Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 1737,
-  "towns": 1381
+  "elevators": 1646,
+  "towns": 1304
  },
  "states": {
   "AL": {
@@ -16,8 +16,8 @@
    "towns": 12
   },
   "CO": {
-   "elevators": 25,
-   "towns": 19
+   "elevators": 6,
+   "towns": 6
   },
   "FL": {
    "elevators": 1,
@@ -28,24 +28,24 @@
    "towns": 1
   },
   "IA": {
-   "elevators": 337,
-   "towns": 235
+   "elevators": 354,
+   "towns": 251
   },
   "ID": {
    "elevators": 1,
    "towns": 1
   },
   "IL": {
-   "elevators": 217,
-   "towns": 158
+   "elevators": 206,
+   "towns": 151
   },
   "IN": {
    "elevators": 55,
-   "towns": 47
+   "towns": 48
   },
   "KS": {
-   "elevators": 232,
-   "towns": 173
+   "elevators": 246,
+   "towns": 176
   },
   "KY": {
    "elevators": 5,
@@ -56,36 +56,36 @@
    "towns": 26
   },
   "MN": {
-   "elevators": 120,
-   "towns": 102
+   "elevators": 92,
+   "towns": 80
   },
   "MO": {
    "elevators": 31,
    "towns": 27
   },
   "MT": {
-   "elevators": 9,
-   "towns": 9
+   "elevators": 5,
+   "towns": 5
   },
   "ND": {
-   "elevators": 52,
-   "towns": 49
+   "elevators": 34,
+   "towns": 34
   },
   "NE": {
-   "elevators": 202,
-   "towns": 156
+   "elevators": 192,
+   "towns": 148
   },
   "NY": {
    "elevators": 1,
    "towns": 1
   },
   "OH": {
-   "elevators": 79,
-   "towns": 72
+   "elevators": 78,
+   "towns": 71
   },
   "OK": {
-   "elevators": 79,
-   "towns": 68
+   "elevators": 76,
+   "towns": 66
   },
   "OR": {
    "elevators": 1,
@@ -96,8 +96,8 @@
    "towns": 3
   },
   "SD": {
-   "elevators": 106,
-   "towns": 94
+   "elevators": 87,
+   "towns": 76
   },
   "TN": {
    "elevators": 1,
@@ -108,12 +108,12 @@
    "towns": 10
   },
   "WA": {
-   "elevators": 8,
-   "towns": 7
+   "elevators": 3,
+   "towns": 3
   },
   "WI": {
-   "elevators": 114,
-   "towns": 101
+   "elevators": 110,
+   "towns": 98
   },
   "WY": {
    "elevators": 1,
