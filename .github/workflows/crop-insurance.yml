@@ -38,8 +38,18 @@ jobs:
           YEAR: ${{ inputs.year || '2027' }}
         run: |
           case "$YEAR" in 20[2-9][0-9]) ;; *) echo "bad year"; exit 1;; esac
-          curl -sS -f -L -A "$UA" --retry 3 --max-time 1500 \
-            "https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/$YEAR/${YEAR}_ADM_YTD.zip" -o adm.zip
+          url="https://pubfs-rma.fpac.usda.gov/pub/References/actuarial_data_master/$YEAR/${YEAR}_ADM_YTD.zip"
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sS -L -A "$UA" --max-time 1500 -o adm.zip -w '%{http_code}' "$url" || true)
+            [ "$code" != "000" ] && break
+            sleep $((30 * i))
+          done
+          case "$code" in
+            200) ;;
+            401|403|429) echo "::warning::RMA refused the ADM file (HTTP $code); not asked again, the last county figures stay"; rm -f adm.zip; exit 0;;
+            *) echo "::error::RMA ADM file: HTTP $code"; rm -f adm.zip; exit 1;;
+          esac
           ls -la adm.zip
           python scripts/build_crop_insurance.py adm.zip data/crop-insurance
           python scripts/build_crop_insurance.py --check

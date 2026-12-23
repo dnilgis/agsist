@@ -5,7 +5,7 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
- * v5.86 (2026-12-21): FARM SALE NAMES MOVE BEHIND THE WORKER (owner decision, Dec 15: "Land buyer and seller names move
+ * v5.87 (2026-12-21): FARM SALE NAMES MOVE BEHIND THE WORKER (owner decision, Dec 15: "Land buyer and seller names move
  *   behind the worker (both stores)"). The buyer and seller names of recorded farm sales are no longer files on
  *   agsist.com or in the public repo. The one copy is the private repo's raw branch (scripts/land_names_private.py);
  *   the land data job posts each changed names file here, and the pages read one county's file on the reader's tap.
@@ -20,6 +20,10 @@
  *          {files: [{f, body}]} (at most LN_PUT_MAX files and LN_PUT_BYTES in one call; each f the same shape as
  *          above without /data/land/, each body JSON; the worker hashes it itself), POST /land-names/drop {files: [f]}.
  *   No new binding and no new secret. Every other route answers exactly as before.
+ * v5.86 (2026-12-22): THE FRAME COMES FIRST IN THE OWNER'S ORDER ALERT. No code change here. The owner's new-order
+ *   alert (scripts/rp_buyer_email.py, which reads /rp-order/list) now leads with the frame_color this Worker answers
+ *   (v5.63): the subject ends " - oak frame" or " - black frame" and the first line reads "FRAME: OAK", "FRAME: BLACK"
+ *   or "FRAME: NOT RECORDED - ask the buyer" (frame_color ""). Every route answers as before.
  * v5.85 (2026-12-18): RAIN PRINT SHIPPED (owner, Dec 18: "yes build it"). The owner marks a paid print or framed print
  *   shipped on the desk (desk/ship.html, the Ship prints tab) and the buyer gets one "Your Rain Print is on its way"
  *   email with the carrier's tracking link (scripts/rp_buyer_email.py, the same job as the proof).
@@ -1256,7 +1260,7 @@ function json(obj, status, extra) {
   });
 }
 
-// ---------- v5.86: farm sale names, one file on a reader's tap ----------
+// ---------- v5.87: farm sale names, one file on a reader's tap ----------
 // The path is the one the pages already name; the key drops the /data/land/ in front.
 const LN_REL_RE = /^(?:[a-z]{2}\/names\/\d{5}|names\/(?:[a-z]{2}\/\d{5}|\d{4}-\d{2}))\.json$/;
 const LN_PREFIX = "lnm:";
@@ -5135,7 +5139,7 @@ async function handle(req, env) {
 
     // v5.65: one sponsor's private report (sponsor-report.html). 404 with no detail for
     // anything but a live or retired token; never cached anywhere.
-    // v5.86: one farm sale names file, on a reader's tap (components/land-sales.js, field-scout-land.js).
+    // v5.87: one farm sale names file, on a reader's tap (components/land-sales.js, field-scout-land.js).
     if (path === "/land-names" && (req.method === "GET" || req.method === "HEAD")) {
       const h = Object.assign({ "Cache-Control": "private, max-age=600", "X-Robots-Tag": "noindex, nofollow" }, cors(req));
       const rel = lnRel(url.searchParams.get("f"));
@@ -6453,7 +6457,7 @@ async function handle(req, env) {
       const out = await areaPage(env, part, String(url.searchParams.get("cursor") || ""), limit);
       return json(Object.assign({ ok: true, part }, out), 200, ns);
     }
-    // v5.86: the land data job keeps the farm sale names files here (scripts/land_names_private.py publish). Bearer only.
+    // v5.87: the land data job keeps the farm sale names files here (scripts/land_names_private.py publish). Bearer only.
     if (path === "/land-names/list" || path === "/land-names/put" || path === "/land-names/drop") {
       const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
       if (!sig || url.searchParams.has("token")) return json({ ok: false }, 403, ns);

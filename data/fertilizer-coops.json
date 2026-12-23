@@ -1,7 +1,7 @@
 {
  "source": "Posted retail fertilizer prices on co-op websites",
- "generated": "2026-12-21T13:55:10Z",
- "checked": "2026-12-15T17:29:39Z",
+ "generated": "2026-12-22T13:56:29Z",
+ "checked": "2026-12-22T06:35:52Z",
  "stale_days": 60,
  "min_median": 2,
  "conventions": "Dollars per ton. Cash is each co-op's own cash price (cash, cash discount or cash pickup, as labeled). Rows dated over 60 days ago, rows whose per-unit or cwt figure does not match, and products the reader cannot name are shown but not summarized. One price per co-op per product: the first listed. Middle price from 2 co-ops up (from 2 it is their average); one co-op is named.",
@@ -19,8 +19,8 @@
    "median": null,
    "low": 795.4,
    "high": 795.4,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -33,10 +33,10 @@
    "symbol": "46-0-0",
    "n": 1,
    "median": null,
-   "low": 552.9,
-   "high": 552.9,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "low": 543.2,
+   "high": 543.2,
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -51,8 +51,8 @@
    "median": null,
    "low": 407.4,
    "high": 407.4,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -67,8 +67,8 @@
    "median": null,
    "low": 455.9,
    "high": 455.9,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -81,10 +81,10 @@
    "symbol": "18-46-0",
    "n": 1,
    "median": null,
-   "low": 921.5,
-   "high": 921.5,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "low": 892.4,
+   "high": 892.4,
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -97,10 +97,10 @@
    "symbol": "0-0-60",
    "n": 1,
    "median": null,
-   "low": 465.6,
-   "high": 465.6,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "low": 460.75,
+   "high": 460.75,
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -113,10 +113,10 @@
    "symbol": "21-0-0-24S",
    "n": 1,
    "median": null,
-   "low": 543.2,
-   "high": 543.2,
-   "oldest": "2026-11-25",
-   "newest": "2026-11-25",
+   "low": 572.3,
+   "high": 572.3,
+   "oldest": "2026-12-15",
+   "newest": "2026-12-15",
    "undated": 0,
    "coops": [
     "farmerscoop-columbus-ks"
@@ -152,7 +152,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 81,
+     "age_days": 82,
      "stale": true
     },
     {
@@ -171,7 +171,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 81,
+     "age_days": 82,
      "stale": true
     },
     {
@@ -190,7 +190,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 102,
+     "age_days": 103,
      "stale": true
     },
     {
@@ -209,7 +209,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 81,
+     "age_days": 82,
      "stale": true
     },
     {
@@ -229,7 +229,7 @@
      "notes": [],
      "flags": [],
      "first_seen": "2026-10-15",
-     "age_days": 67,
+     "age_days": 68,
      "stale": true
     },
     {
@@ -248,7 +248,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 70,
+     "age_days": 71,
      "stale": true
     },
     {
@@ -267,7 +267,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 77,
+     "age_days": 78,
      "stale": true
     },
     {
@@ -286,7 +286,7 @@
       "cash: priced per gallon or pound, not per ton (5.75/gal)"
      ],
      "flags": [],
-     "age_days": 1664,
+     "age_days": 1665,
      "stale": true
     },
     {
@@ -305,7 +305,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 81,
+     "age_days": 82,
      "stale": true
     },
     {
@@ -324,7 +324,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 1186,
+     "age_days": 1187,
      "stale": true
     },
     {
@@ -343,7 +343,7 @@
       "cash: priced per gallon or pound, not per ton (.60lb)"
      ],
      "flags": [],
-     "age_days": 1672,
+     "age_days": 1673,
      "stale": true
     },
     {
@@ -362,7 +362,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 139,
+     "age_days": 140,
      "stale": true
     },
     {
@@ -381,13 +381,13 @@
       "cash: priced per gallon or pound, not per ton (4.00/gal)"
      ],
      "flags": [],
-     "age_days": 516,
+     "age_days": 517,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-21T13:55:10Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -418,7 +418,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -437,7 +437,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -456,7 +456,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -475,7 +475,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -494,13 +494,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-21T13:55:10Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -531,7 +531,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -550,7 +550,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -569,7 +569,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -588,7 +588,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -607,7 +607,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -626,7 +626,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -645,7 +645,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -664,7 +664,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     },
     {
@@ -683,13 +683,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 76,
+     "age_days": 77,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-21T13:55:10Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -699,235 +699,248 @@
    "town": "Columbus",
    "state": "KS",
    "url": "https://www.farmerscoop.coop/agronomy",
-   "source_url": "https://www.farmerscoop.coop/agronomy",
+   "source_url": "https://s3.amazonaws.com/media.agricharts.com/sites/1041/2026-12-25.pdf",
    "layout": "pdf-sheet",
    "cash_label": "3% cash pickup",
-   "posted": "2026-11-25",
+   "posted": "2026-12-15",
    "rows": [
     {
      "product": "dap",
      "raw": "DAP",
      "prices": {
-      "cash_pickup": 921.5
+      "list": 920.0,
+      "cash_pickup": 892.4
      },
-     "cash": 921.5,
+     "cash": 892.4,
      "cash_basis": "cash_pickup",
      "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "cwt": 46.0,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "urea",
      "raw": "UREA",
      "prices": {
-      "cash_pickup": 552.9
+      "list": 560.0,
+      "cash_pickup": 543.2
      },
-     "cash": 552.9,
+     "cash": 543.2,
      "cash_basis": "cash_pickup",
-     "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "per_unit": 0.61,
+     "cwt": 28.0,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "potash",
      "raw": "POTASH",
      "prices": {
-      "cash_pickup": 465.6
+      "list": 475.0,
+      "cash_pickup": 460.75
      },
-     "cash": 465.6,
+     "cash": 460.75,
      "cash_basis": "cash_pickup",
      "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "cwt": 23.75,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "other",
      "raw": "9-23-30",
      "prices": {
-      "cash_pickup": 693.55
+      "list": 697.5,
+      "cash_pickup": 676.58
      },
-     "cash": 693.55,
+     "cash": 676.58,
      "cash_basis": "cash_pickup",
      "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "cwt": 34.88,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "other",
      "raw": "KMAG",
      "prices": {
+      "list": 575.0,
       "cash_pickup": 557.75
      },
      "cash": 557.75,
      "cash_basis": "cash_pickup",
      "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "cwt": 28.75,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "other",
      "raw": "POLY 4",
      "prices": {
+      "list": 480.0,
       "cash_pickup": 465.6
      },
      "cash": 465.6,
      "cash_basis": "cash_pickup",
      "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "cwt": 24.0,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "ams",
      "raw": "AMS 21-0-0-24",
      "prices": {
-      "cash_pickup": 543.2
+      "list": 590.0,
+      "cash_pickup": 572.3
      },
-     "cash": 543.2,
+     "cash": 572.3,
      "cash_basis": "cash_pickup",
      "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "cwt": 29.5,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "anhydrous",
      "raw": "ANHYDROUS",
      "prices": {
+      "list": 820.0,
       "cash_pickup": 795.4
      },
      "cash": 795.4,
      "cash_basis": "cash_pickup",
-     "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "per_unit": 0.5,
+     "cwt": 41.0,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "uan28",
      "raw": "28%",
      "prices": {
+      "list": 420.0,
       "cash_pickup": 407.4
      },
      "cash": 407.4,
      "cash_basis": "cash_pickup",
-     "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "per_unit": 0.75,
+     "cwt": 21.0,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "uan32",
      "raw": "32%",
      "prices": {
+      "list": 470.0,
       "cash_pickup": 455.9
      },
      "cash": 455.9,
      "cash_basis": "cash_pickup",
-     "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "per_unit": 0.73,
+     "cwt": 23.5,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "other",
      "raw": "28-0-0-5",
      "prices": {
-      "cash_pickup": 460.75
+      "list": 480.0,
+      "cash_pickup": 465.6
      },
-     "cash": 460.75,
+     "cash": 465.6,
      "cash_basis": "cash_pickup",
-     "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "per_unit": 0.86,
+     "cwt": 24.0,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     },
     {
      "product": "other",
      "raw": "SUPERU",
      "prices": {
-      "cash_pickup": 712.95
+      "list": 725.0,
+      "cash_pickup": 703.25
      },
-     "cash": 712.95,
+     "cash": 703.25,
      "cash_basis": "cash_pickup",
-     "per_unit": null,
-     "cwt": null,
-     "date": "2026-11-25",
-     "date_from": "history",
+     "per_unit": 0.79,
+     "cwt": 36.25,
+     "date": "2026-12-15",
+     "date_from": "page",
      "date_text": null,
      "notes": [],
      "flags": [
-      "flagged when it was read"
+      "per-unit figure 0.790 does not match any ton price"
      ],
-     "age_days": 26,
+     "age_days": 7,
      "stale": false
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-15T17:29:39Z",
-   "ok": false,
-   "note": "read a sheet posted 2026-09-24, older than the 2026-11-25 prices on file; kept those; co-op page fetch failed: URLError: <urlopen error timed out>"
+   "sheet": "https://s3.amazonaws.com/media.agricharts.com/sites/1041/2026-12-25.pdf",
+   "fetched": "2026-12-22T06:35:52Z",
+   "ok": true,
+   "note": "co-op page fetch failed: URLError: <urlopen error timed out>; read the newest sheet on file, 2026-12-25.pdf"
   },
   {
    "id": "bartlett-ks",
@@ -955,7 +968,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -973,7 +986,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -991,7 +1004,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -1009,7 +1022,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -1027,7 +1040,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -1045,7 +1058,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -1063,7 +1076,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -1081,7 +1094,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     },
     {
@@ -1099,13 +1112,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 73,
+     "age_days": 74,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-21T13:55:10Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   },
@@ -1136,7 +1149,7 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 81,
+     "age_days": 82,
      "stale": true
     },
     {
@@ -1155,13 +1168,13 @@
      "date_text": null,
      "notes": [],
      "flags": [],
-     "age_days": 81,
+     "age_days": 82,
      "stale": true
     }
    ],
    "dropped": [],
    "problems": [],
-   "fetched": "2026-12-21T13:55:10Z",
+   "fetched": "2026-12-22T13:56:29Z",
    "ok": true,
    "note": null
   }
