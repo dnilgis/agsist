@@ -7,7 +7,9 @@
 > Certified Crop Adviser (CCA), Chetek, Wisconsin, who also works at Farmers
 > First Agri Service.
 
-How fresh the numbers are: futures prices and cash bids refresh about every 15
+How fresh the numbers are: futures prices are one snapshot an hour (the last trade
+at five minutes past the hour, Central time, posted about half an hour later),
+and settles show from 7 am CT the next morning; cash bids refresh about every 15
 minutes. Prices are delayed exchange quotes from the Yahoo Finance feed, not an
 official CME feed. The AGSIST Daily briefing publishes each morning. Every other
 page states its own source and date on the page. Nothing on the site is financial or trading advice.
@@ -25,11 +27,11 @@ the as-of date shown with it. Each daily briefing has a permanent dated URL.
 Each figure below is read from the same file the site's pages read and carries that file's own date. A page can be newer than this list.
 
 - Cash bids: 23,238 bid prices (crop and delivery period) on the last read of the elevator boards, Dec 22, 2026, 00:12 UTC (https://agsist.com/cash-bids).
-- Elevators with a current bid: 1,853, in 1,462 towns, counted Dec 22, 2026, 04:03 UTC (https://agsist.com/cash-bids).
-- Cash corn bid by state, estimated: Iowa about $4.14 (futures plus the median basis of 313 elevators); Kansas about $4.11 (futures plus the median basis of 202 elevators); Illinois about $4.26 (futures plus the median basis of 218 elevators); Nebraska about $4.14 (futures plus the median basis of 198 elevators); Minnesota about $3.83 (futures plus the median basis of 121 elevators). Each is futures at the delayed trade of Dec 22, 7:01 am CT plus the state's median basis, read Dec 22, 2026, 13:03 UTC, not a posted bid (https://agsist.com/cash-bids).
-- Cash soybean bid by state, estimated: Iowa about $12.16 (futures plus the median basis of 201 elevators); Kansas about $12.25 (futures plus the median basis of 153 elevators); Illinois about $12.70 (futures plus the median basis of 147 elevators); Nebraska about $12.18 (futures plus the median basis of 77 elevators); Minnesota about $12.23 (futures plus the median basis of 90 elevators). Each is futures at the delayed trade of Dec 22, 7:01 am CT plus the state's median basis, read Dec 22, 2026, 13:03 UTC, not a posted bid (https://agsist.com/cash-bids).
+- Elevators with a current bid: 1,737, in 1,381 towns, counted Dec 22, 2026, 20:51 UTC (https://agsist.com/cash-bids).
+- Cash corn bid by state, estimated: Iowa about $4.13 (futures plus the median basis of 295 elevators); Kansas about $4.03 (futures plus the median basis of 185 elevators); Illinois about $4.24 (futures plus the median basis of 199 elevators); Nebraska about $4.10 (futures plus the median basis of 182 elevators); Minnesota about $3.83 (futures plus the median basis of 103 elevators). Each is futures at the hourly snapshot of Dec 22, 1:05 pm CT plus the state's median basis, read Dec 22, 2026, 22:51 UTC, not a posted bid (https://agsist.com/cash-bids).
+- Cash soybean bid by state, estimated: Iowa about $11.96 (futures plus the median basis of 183 elevators); Kansas about $12.08 (futures plus the median basis of 149 elevators); Illinois about $12.51 (futures plus the median basis of 126 elevators); Nebraska about $11.95 (futures plus the median basis of 101 elevators); Minnesota about $12.03 (futures plus the median basis of 89 elevators). Each is futures at the hourly snapshot of Dec 22, 1:05 pm CT plus the state's median basis, read Dec 22, 2026, 22:51 UTC, not a posted bid (https://agsist.com/cash-bids).
 - AGSIST Daily: latest issue Dec 22, 2026, at https://agsist.com/daily/2026-12-22 (the newest is always at https://agsist.com/daily).
-- County rain: 2026 totals for each county page, from NOAA daily station records, through Dec 20, 2026 (https://agsist.com/rain).
+- County rain: 2026 totals for each county page, from NOAA daily station records, through Dec 21, 2026 (https://agsist.com/rain).
 - AGSIST USDA feeder steer index, not the CME index: $329.37 per cwt for the week Dec 14 to Dec 20, 2026, from USDA AMS auction reports; first count, late reports can still change it (https://agsist.com/cattle-auction-prices).
 - Milk: Class III $17.75 and Class IV $20.93 per cwt for November 2026, as announced by USDA AMS; all-milk price $20.00 for October 2026, USDA NASS (https://agsist.com/milk-prices).
 - Cash Bid Index, November 2026, corn: 1,932 elevators, average cash bid $4.11, average basis -33 cents, 1,904 of them with a basis (https://agsist.com/cash-bid-index).

@@ -92,6 +92,12 @@ jobs:
           python scripts/check_number_consistency.py --selftest
           python scripts/check_number_consistency.py
 
+      - name: DS-45 copy holds on the seven price pages
+        id: ds45
+        continue-on-error: true
+        run: |
+          if [ -f scripts/ds45_copy.py ]; then python scripts/ds45_copy.py --check; fi
+
       - name: Commit if changed
         id: commit
         run: |
@@ -131,3 +137,9 @@ jobs:
           files=$(grep -E '\.html$' /tmp/fresh-changed.txt || true)
           if [ -z "$files" ]; then echo "no page changed"; exit 0; fi
           python scripts/indexnow_submit.py --changed $files || echo "IndexNow ping failed - harmless"
+
+      - name: DS-45 copy check failed
+        if: steps.ds45.outcome == 'failure'
+        run: |
+          echo "::error::a price page still says a retired DS-45 phrase after the bake (see the DS-45 copy step)"
+          exit 1

@@ -5,6 +5,10 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.86 (2026-12-22): THE FRAME COMES FIRST IN THE OWNER'S ORDER ALERT. No code change here. The owner's new-order
+ *   alert (scripts/rp_buyer_email.py, which reads /rp-order/list) now leads with the frame_color this Worker answers
+ *   (v5.63): the subject ends " - oak frame" or " - black frame" and the first line reads "FRAME: OAK", "FRAME: BLACK"
+ *   or "FRAME: NOT RECORDED - ask the buyer" (frame_color ""). Every route answers as before.
  * v5.85 (2026-12-18): RAIN PRINT SHIPPED (owner, Dec 18: "yes build it"). The owner marks a paid print or framed print
  *   shipped on the desk (desk/ship.html, the Ship prints tab) and the buyer gets one "Your Rain Print is on its way"
  *   email with the carrier's tracking link (scripts/rp_buyer_email.py, the same job as the proof).

@@ -73,9 +73,17 @@
    "to": "/rain/indiana",
    "since": "2026-11-15"
   },
+  "rain/iowa/crawford-county.html": {
+   "to": "/rain/iowa",
+   "since": "2026-12-22"
+  },
   "rain/iowa/kossuth-county.html": {
    "to": "/rain/iowa",
    "since": "2026-12-16"
+  },
+  "rain/iowa/worth-county.html": {
+   "to": "/rain/iowa",
+   "since": "2026-12-22"
   },
   "rain/kansas/jewell-county.html": {
    "to": "/rain/kansas",
@@ -125,6 +133,10 @@
    "to": "/rain/mississippi",
    "since": "2026-12-14"
   },
+  "rain/mississippi/jefferson-county.html": {
+   "to": "/rain/mississippi",
+   "since": "2026-12-22"
+  },
   "rain/mississippi/union-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-03"
@@ -169,6 +181,10 @@
    "to": "/rain/nebraska",
    "since": "2026-12-12"
   },
+  "rain/nebraska/colfax-county.html": {
+   "to": "/rain/nebraska",
+   "since": "2026-12-22"
+  },
   "rain/nebraska/dawson-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-12-12"
@@ -180,6 +196,10 @@
   "rain/nebraska/perkins-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-12-16"
+  },
+  "rain/north-carolina/columbus-county.html": {
+   "to": "/rain/north-carolina",
+   "since": "2026-12-22"
   },
   "rain/north-carolina/montgomery-county.html": {
    "to": "/rain/north-carolina",

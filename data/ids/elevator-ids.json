@@ -412,7 +412,8 @@
   },
   "a00095": {
    "first": "basis:IA|RIVER VALLEY COOPERATIVE|CLINTON",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "into": "ega4yerzrr"
   },
   "a00096": {
    "first": "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK",
@@ -5685,6 +5686,12 @@
    "retire": "etq5b30exv",
    "into": "e8vdgarb75",
    "why": "folded into e8vdgarb75 by the bids repo (mergedFrom, rule declared)"
+  },
+  {
+   "on": "2026-12-22",
+   "merge": "a00095",
+   "into": "ega4yerzrr",
+   "why": "every key now matches that bids-repo row"
   }
  ],
  "keys": {
@@ -6512,7 +6519,7 @@
   "basis:IA|RIVER VALLEY COOPERATIVE|CARGILL - CEDAR RAPIDS": "ews2qyrgb4",
   "basis:IA|RIVER VALLEY COOPERATIVE|CARGILL - MUSCATINE": "ewh1y1sm7c",
   "basis:IA|RIVER VALLEY COOPERATIVE|CHS - DAVENPORT": "eks6kf513r",
-  "basis:IA|RIVER VALLEY COOPERATIVE|CLINTON": "a00095",
+  "basis:IA|RIVER VALLEY COOPERATIVE|CLINTON": "ega4yerzrr",
   "basis:IA|RIVER VALLEY COOPERATIVE|DEWITT": "ekeqk7ge0q",
   "basis:IA|RIVER VALLEY COOPERATIVE|DONAHUE": "ezmvh17vb0",
   "basis:IA|RIVER VALLEY COOPERATIVE|DYERSVILLE": "ernfzav5bw",
@@ -9778,9 +9785,14 @@
   "bids:Grainland Farmers||Roanoke|IL": "egfw1xj467",
   "bids:H&B Specialties, Inc.||Naples|IL": "e5ydx7sekg",
   "bids:Hartsburg Grain Company||Hartsburg|IL": "enxga5y6y4",
+  "bids:Heartland Co-op|AVON|Carlisle|IA": "e9wgsv8k17",
   "bids:Heartland Co-op||Cambridge|IA": "ep46q3wwm1",
   "bids:Heartland Co-op||Council Bluffs|IA": "escncvss9k",
+  "bids:Heartland Co-op||Elberon|IA": "efwthshkad",
+  "bids:Heartland Co-op||Grundy Center|IA": "eq77xr59k7",
   "bids:Heartland Co-op||Jewell|IA": "ekr8tjgrck",
+  "bids:Heartland Co-op||Lincoln|IA": "erkste2zkc",
+  "bids:Heartland Co-op||Mitchellville|IA": "en2k2ctf78",
   "bids:Heartland Feeds||West Mansfield|OH": "e9mwpa259a",
   "bids:Heritage Coop||Ada|OH": "etg5mvtrn5",
   "bids:Heritage Coop||Kenton|OH": "eee9kyrz9a",
@@ -9973,6 +9985,7 @@
   "bids:Pro Cooperative||AGP- EAGLE GROVE|IA": "ezah1nyyw4",
   "bids:Quality Roasting, Inc.||Owen|WI": "ensz85e9yg",
   "bids:Ramsey Grain, Inc.||Ramsey Grain|IL": "e9tjk3czve",
+  "bids:Randolph Cooperative Grain Co.||Randolph|IL": "e0vee92pqm",
   "bids:Reddy Feed and Grain||Stitzer|WI": "ew1vm1q1mw",
   "bids:Riceland Foods||Des Arc|AR": "e8mk5z4vm5",
   "bids:Riceland Foods||Hazen|AR": "e5ftf2xp4b",
@@ -10066,6 +10079,7 @@
   "bids:zHanenkratt Grain Co, Inc. OLD||Monticello|IN": "e7wg7g6gbm",
   "bids:zOLDPettisville Grain Co.||Pettisville|OH": "ebr7wmsfy3",
   "bids:zPCE Producers Coop Elevator||Floydada|TX": "eh69nb2dka",
+  "bids:zSargeant Grain CompanyOLD||Sargeant Grain Company|MN": "e783hwvh7h",
   "bids:zShawnee Feed Old||Cashion|OK": "ev3yyf8nmr",
   "bids:zShawnee Feed Old||Minco|OK": "enyqqpjcdb",
   "bids:zShawnee Feed Old||Shawnee|OK": "e3cvf0cgb8",

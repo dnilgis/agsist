@@ -11,7 +11,7 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=44"></script>
+     <script src="/components/futures.js?v=45"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
@@ -2107,14 +2107,16 @@ function heroOvernight(q){
    is one line, held in the page CSS (.ph-fresh). */
 function heroFresh(q,data,failed){
   var el=document.getElementById('ph-fresh');if(!el)return;
-  var t='Quotes delayed 10 to 25 min',stale=false;
+  var t='Hourly snapshot',stale=false;
   if(failed){t='Not updating: last price on file';stale=true;}
   else if(q&&q.close_kind==='settle'){
     var a=window.AgPxStamp&&AgPxStamp.settleAge?AgPxStamp.settleAge(q.settle_date||q.close_date):null;
     if(a&&a.stale){t='Stale: settle is '+a.note;stale=true;}else t='Exchange settle, not a live trade';
   }else if(q&&data&&data.fetched&&window.AgAsOf){
     var st=AgAsOf.staleness(data.fetched,'prices');
-    if(st.stale){t='Stale: prices '+st.note;stale=true;}else t='Delayed 10 to 25 min';
+    if(st.stale){t='Stale: prices '+st.note;stale=true;}else t='Hourly snapshot';
+    /* CME DS-45 (Dec 21, 2026): the price is the hourly HH:05 CT snapshot; say which one */
+    if(!stale&&q.snapshot_at&&window.AgPxStamp&&AgPxStamp.stamp)t=AgPxStamp.stamp(q,data.fetched)||t;
   }
   el.textContent=t;el.classList.toggle('is-stale',stale);
 }
