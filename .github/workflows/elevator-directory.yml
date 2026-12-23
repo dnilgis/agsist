@@ -1,7 +1,6 @@
 name: Elevator Directory
 
-# Rebuilds data/elevator-directory.json from the public grain licence lists and the elevators' own bids boards, as
-# the bids network last read them (scripts/build_elevator_directory.py). Manual only: no schedule.
+# Manual only: rebuilds the elevator directory from public licence lists.
 
 on:
   workflow_dispatch:
