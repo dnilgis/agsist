@@ -1008,6 +1008,7 @@
     "API jobs (one-time)",
     "Bid change ledger (dispatch only)",
     "cash-bid-pages",
+    "Elevator Directory",
     "Fetch Grain Bids",
     "Morning report",
     "Rebuild Feed Manifest"
@@ -1645,6 +1646,7 @@
    "touched_by": [
     "Bid change ledger (dispatch only)",
     "Cron health",
+    "Elevator Directory",
     "Fetch Grain Bids",
     "Morning report",
     "Rebuild Feed Manifest"
