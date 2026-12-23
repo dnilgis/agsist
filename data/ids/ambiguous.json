@@ -36,7 +36,7 @@
   },
   {
    "key": "basis:IA|GOLD-EAGLE COOPERATIVE|CLARION",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "eg6t6kbk54",
     "eh4rg9gctr"
@@ -44,7 +44,7 @@
   },
   {
    "key": "basis:IA|GOLD-EAGLE COOPERATIVE|CORWITH",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "ec84fg1n59",
     "emjrppph0b"
