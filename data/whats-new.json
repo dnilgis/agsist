@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-23-honest-price-reader",
+   "date": "2026-12-23",
+   "title": "How futures prices are read",
+   "line": "Futures prices are read under the AGSIST name, never dressed up as a web browser. If the source says no, the page keeps the last good price with its date.",
+   "link": "/markets"
+  },
+  {
    "id": "2026-12-22-close-label",
    "date": "2026-12-22",
    "title": "Weekend futures prices",
@@ -58,6 +65,13 @@
    "link": "/daily"
   },
   {
+   "id": "2026-12-21-daily-settles",
+   "date": "2026-12-21",
+   "title": "The Daily quotes settles",
+   "line": "AGSIST Daily now gives each futures price as the last settle out, with its day, and says when the next settles post. Price alerts name the time of the price.",
+   "link": "/daily"
+  },
+  {
    "id": "2026-12-21-futures-holiday-hours",
    "date": "2026-12-21",
    "title": "Futures pages know the holiday hours",
@@ -70,6 +84,13 @@
    "title": "Futures: one snapshot an hour",
    "line": "Futures prices are now a snapshot taken at five past each hour, Central time. A day's settle shows from 7 am CT the next morning.",
    "link": "/markets"
+  },
+  {
+   "id": "2026-12-21-futures-labels-named",
+   "date": "2026-12-21",
+   "title": "Futures labels say what the price is",
+   "line": "Fast Facts, the price pages and grain tools label each futures price as the hourly snapshot with its time, or the settle with its day.",
+   "link": "/fast-facts"
   },
   {
    "id": "2026-12-21-honest-readers",

@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-23-honest-price-reader",
+ "date": "2026-12-23",
+ "title": "How futures prices are read",
+ "line": "Futures prices are read under the AGSIST name, never dressed up as a web browser. If the source says no, the page keeps the last good price with its date.",
+ "link": "/markets"
+}

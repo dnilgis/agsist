@@ -23,15 +23,15 @@
 "bushels":529961407
 },
 "join":{
-"joined":65,
+"joined":62,
 "of":383,
-"rate":0.1697,
+"rate":0.1619,
 "by_rule":{
-"name+town":65,
+"name+town":62,
 "alias+town":0
 },
-"with_bids_key":62,
-"unjoined":313,
+"with_bids_key":59,
+"unjoined":316,
 "ambiguous":5
 },
 "locations":[
@@ -6653,11 +6653,9 @@
 "ent_bu":19079000,
 "ent_n":13,
 "lic_twice":false,
-"id":"ey1fdf9907",
-"src":[
-"cendakcooperative-esmondelevator"
-],
-"how":"name+town"
+"id":null,
+"src":[],
+"how":null
 },
 {
 "lic":"307",
@@ -6789,11 +6787,9 @@
 "ent_bu":19079000,
 "ent_n":13,
 "lic_twice":false,
-"id":"ev906g83g0",
-"src":[
-"cendakcooperative-maddockelevator"
-],
-"how":"name+town"
+"id":null,
+"src":[],
+"how":null
 },
 {
 "lic":"1140",
@@ -6809,11 +6805,9 @@
 "ent_bu":19079000,
 "ent_n":13,
 "lic_twice":false,
-"id":"en1n3q99fx",
-"src":[
-"cendakcooperative-newrockfordelevator"
-],
-"how":"name+town"
+"id":null,
+"src":[],
+"how":null
 },
 {
 "lic":"1138",
@@ -8900,6 +8894,12 @@
 "city":"Noonan"
 },
 {
+"i":360,
+"why":"no facility of this operator in this town in our list",
+"lic":"308",
+"city":"Esmond"
+},
+{
 "i":363,
 "why":"no facility of this operator in this town in our list",
 "lic":"1352",
@@ -8910,6 +8910,18 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"311",
 "city":"Heimdal"
+},
+{
+"i":367,
+"why":"no facility of this operator in this town in our list",
+"lic":"1309",
+"city":"Maddock"
+},
+{
+"i":368,
+"why":"no facility of this operator in this town in our list",
+"lic":"1140",
+"city":"New Rockford"
 },
 {
 "i":373,
