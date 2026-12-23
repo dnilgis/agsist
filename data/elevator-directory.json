@@ -9,7 +9,7 @@
   "with_address": 722,
   "with_coords": 725,
   "with_url": 703,
-  "with_phone": 483,
+  "with_phone": 481,
   "saturated_zips": 0,
   "failed_zips": 0,
   "rows_read": 17385
@@ -971,7 +971,7 @@
    "zip": "51640",
    "source": "barchart",
    "phone": "712-382-1238",
-   "phoneSource": "Iowa grain licence list, read 2026-12-21"
+   "phoneSource": "Iowa grain licence list, read 2026-12-23"
   },
   {
    "facility": "Big River Resources",
@@ -1282,7 +1282,7 @@
    "zip": "51529",
    "source": "barchart",
    "phone": "712-643-5360",
-   "phoneSource": "Iowa grain licence list, read 2026-12-21"
+   "phoneSource": "Iowa grain licence list, read 2026-12-23"
   },
   {
    "facility": "Cogdill Farm Supply",
@@ -1561,7 +1561,7 @@
    "elevatorId": 2146,
    "source": "barchart",
    "phone": "(319) 256-5100",
-   "phoneSource": "Iowa grain licence list, read 2026-12-21"
+   "phoneSource": "Iowa grain licence list, read 2026-12-23"
   },
   {
    "facility": "Elite Octane",
@@ -2051,9 +2051,7 @@
    "city": "New Hampton",
    "state": "IA",
    "zip": "50659",
-   "source": "barchart",
-   "phone": "641-394-3052",
-   "phoneSource": "the elevator's own bids board"
+   "source": "barchart"
   },
   {
    "facility": "Five Star Cooperative",
@@ -2061,9 +2059,7 @@
    "city": "New Hampton",
    "state": "IA",
    "zip": "50659",
-   "source": "barchart",
-   "phone": "(641) 394-3052",
-   "phoneSource": "the elevator's own bids board"
+   "source": "barchart"
   },
   {
    "facility": "Five Star Cooperative",
@@ -21561,7 +21557,7 @@
    "zip": "68110",
    "source": "barchart",
    "phone": "877-558-0797",
-   "phoneSource": "Missouri grain licence list, read 2026-12-21"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Western Cooperative Company",
