@@ -312,8 +312,21 @@
     d.setDate(d.getDate() + (5 - d.getDay() + 7) % 7);
     return iso(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2));
   }
+  /* No next_release (Dec 23, 2026). CFTC's schedule lists no day for a report (Wednesday Dec 23, 2026 data: its
+     Friday is Christmas), so cot.json carries next_release null and upcoming[0].release null. The bar says the date
+     is not set, never a weekday rule, and names the first release day CFTC did list after it (that report could
+     come out before or after the unset one, so it is not called the next one):
+     "Next report: date not set by CFTC yet. The next day CFTC lists: Wednesday Dec 30, 3:30 PM ET". The same words as the bake
+     (scripts/prerender_wpi_scorecard.py cot_release_html). Without upcoming rows there is nothing to say: 'none'. */
+  function unset(cot, hm) {
+    var up = (cot && Array.isArray(cot.upcoming)) ? cot.upcoming : [];
+    if (!up.length || !up[0] || up[0].release) return { state: 'none', text: '', next: '' };
+    var later = up.filter(function (u) { return u && /^\d{4}-\d{2}-\d{2}$/.test(u.release || ''); })[0], ld = later && day(later.release);
+    var next = 'Next report: date not set by CFTC yet';
+    return { state: 'unset', next: next, text: next + (ld ? '. The next day CFTC lists: ' + DAY[ld.getDay()] + ' ' + short(ld) + ', ' + clock(hm) : '') };
+  }
   /* The release bar's state at `now` (ms).
-     -> {state: 'countdown'|'due'|'late'|'updated'|'none', text, next, due, moved, inbox}
+     -> {state: 'countdown'|'due'|'late'|'updated'|'unset'|'none', text, next, due, moved, inbox}
      countdown: "New report in 2 h 14 m · Friday 3:30 PM ET"
      due (first 3 hours past the time, the page still on the old report): "New report out at 3:30 PM ET, updating"
      late: "The report due Friday Nov 6, 3:30 PM ET is late. Still checking."
@@ -321,7 +334,7 @@
      next: the short phrase for the answer line ("Next report: today 3:30 PM ET"). */
   function release(cot, cx, now) {
     var nr = cot && cot.next_release, hm = (cot && cot.next_release_time_et) || '15:30';
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(nr || '')) return { state: 'none', text: '', next: '' };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nr || '')) return unset(cot, hm);
     /* Twice a week from Dec 16, 2026 (Monday data out Wednesday, Wednesday data out Friday): "moved" is against
        the day CFTC would publish with no holiday in the way (cot.json upcoming, scripts/fetch_cot.py), and the
        email is the Friday report's (Funds this week stays weekly), so the inbox day is that report's day. */
