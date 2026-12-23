@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:10:51Z",
+ "updated": "2026-12-22T23:24:54Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, state hay reports",
  "note": "Confirmed trades as AMS reports them, $ per ton, by grade and bale type. Each report has its own date. Not blended with the NASS monthly prices in hay-prices.json.",
  "reports": [
@@ -161,7 +161,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -382,7 +382,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -392,7 +392,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -658,7 +658,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -666,28 +666,28 @@
    "state": "KS",
    "state_name": "Kansas",
    "title": "Kansas Direct Hay Report",
-   "heading": "Direct Hay Weighted Average Report for week ending 12/4/2026",
-   "date": "2026-12-08",
-   "week_ending": "2026-12-04",
-   "last_reported": "2026-11-16",
+   "heading": "Direct Hay Weighted Average Report for week ending 12/18/2026",
+   "date": "2026-12-22",
+   "week_ending": "2026-12-18",
+   "last_reported": "2026-11-30",
    "tons": {
     "hay": {
-     "week": 40780.0,
-     "last": 37786.0,
-     "year": 25428.0
+     "week": 43563.0,
+     "last": 40780.0,
+     "year": 46153.0
     },
     "straw": {
-     "week": 840.0,
-     "last": 800.0,
-     "year": 683.0
+     "week": 850.0,
+     "last": 840.0,
+     "year": 1046.0
     },
     "total": {
-     "week": 41620.0,
-     "last": 38586.0,
-     "year": 26111.0
+     "week": 44413.0,
+     "last": 41620.0,
+     "year": 47199.0
     }
    },
-   "comment": "Hay movement and demand remained steady this past week, with some regions reporting a slight increase in movement. Dairy-quality alfalfa prices have increased significantly over the past several weeks, narrowing the gap with rising grinding-quality alfalfa prices. The weighted- average price paid by feedyards for ground alfalfa has increased $20 - $25 per ton compared to the previous month. RFV Chart",
+   "comment": "Hay movement increased slightly this past week, while prices remained steady. Demand for wheat straw remains strong, although supplies are limited. High-testing alfalfa continues to be in demand, with producers reporting rapid movement across all hay types.",
    "rows": [
     {
      "kind": "hay",
@@ -712,12 +712,42 @@
      "basis": "trade",
      "region": "North Central",
      "bale": "Large Square 3x4",
-     "qty": 300.0,
+     "qty": 350.0,
      "lo": 270.0,
      "hi": 350.0,
-     "avg": 296.67,
+     "avg": 282.86,
      "freight": "F.O.B.",
      "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
+     "grade": "Fair/Good",
+     "basis": "trade",
+     "region": "North Central",
+     "bale": "Large Round",
+     "qty": 600.0,
+     "lo": 180.0,
+     "hi": 180.0,
+     "avg": 180.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
+     "grade": "Fair/Good",
+     "basis": "trade",
+     "region": "North Central",
+     "bale": "Large Square 3x4",
+     "qty": 200.0,
+     "lo": 170.0,
+     "hi": 170.0,
+     "avg": 170.0,
+     "freight": "F.O.B.",
+     "desc": "Picked Up Out of the field"
     },
     {
      "kind": "hay",
@@ -752,17 +782,17 @@
     {
      "kind": "hay",
      "organic": false,
-     "commodity": "Alfalfa",
-     "grade": "Fair/Good",
+     "commodity": "Bluestem Grass",
+     "grade": "Good",
      "basis": "trade",
      "region": "North Central",
-     "bale": "Large Square 3x4",
-     "qty": 400.0,
-     "lo": 170.0,
-     "hi": 170.0,
-     "avg": 170.0,
-     "freight": "F.O.B.",
-     "desc": "Picked Up Out of the field"
+     "bale": "Large Round",
+     "qty": 69.0,
+     "lo": 95.0,
+     "hi": 95.0,
+     "avg": 95.0,
+     "freight": "Delivered",
+     "desc": ""
     },
     {
      "kind": "hay",
@@ -801,8 +831,23 @@
      "grade": "Good",
      "basis": "trade",
      "region": "North Central",
+     "bale": "Large Round",
+     "qty": 46.0,
+     "lo": 150.0,
+     "hi": 150.0,
+     "avg": 150.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Cane",
+     "grade": "Good",
+     "basis": "trade",
+     "region": "North Central",
      "bale": "Large Square 3x4",
-     "qty": 92.0,
+     "qty": 46.0,
      "lo": 160.0,
      "hi": 160.0,
      "avg": 160.0,
@@ -832,7 +877,7 @@
      "basis": "trade",
      "region": "Northeast",
      "bale": "Medium Square 3x3",
-     "qty": 150.0,
+     "qty": 100.0,
      "lo": 300.0,
      "hi": 300.0,
      "avg": 300.0,
@@ -870,36 +915,6 @@
      "desc": ""
     },
     {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Brome Grass",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "Northeast",
-     "bale": "Large Round",
-     "qty": 92.0,
-     "lo": 190.0,
-     "hi": 190.0,
-     "avg": 190.0,
-     "freight": "F.O.B.",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Brome Grass",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "Northeast",
-     "bale": "Large Square 3x4",
-     "qty": 92.0,
-     "lo": 220.0,
-     "hi": 220.0,
-     "avg": 220.0,
-     "freight": "F.O.B.",
-     "desc": ""
-    },
-    {
      "kind": "straw",
      "organic": false,
      "commodity": "Wheat",
@@ -922,7 +937,7 @@
      "basis": "trade",
      "region": "Northeast",
      "bale": "Round",
-     "qty": 80.0,
+     "qty": 40.0,
      "lo": 70.0,
      "hi": 70.0,
      "avg": 70.0,
@@ -952,7 +967,7 @@
      "basis": "trade",
      "region": "Northwest",
      "bale": "Large Square 3x4",
-     "qty": 200.0,
+     "qty": 100.0,
      "lo": 220.0,
      "hi": 220.0,
      "avg": 220.0,
@@ -1012,7 +1027,7 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Medium Square 3x3",
-     "qty": 276.0,
+     "qty": 138.0,
      "lo": 190.0,
      "hi": 190.0,
      "avg": 190.0,
@@ -1027,7 +1042,7 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Medium Square 3x3",
-     "qty": 276.0,
+     "qty": 138.0,
      "lo": 200.0,
      "hi": 200.0,
      "avg": 200.0,
@@ -1042,10 +1057,10 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Pellets 15% Suncured",
-     "qty": 2627.0,
-     "lo": 315.0,
-     "hi": 325.0,
-     "avg": 321.19,
+     "qty": 3181.0,
+     "lo": 335.0,
+     "hi": 340.0,
+     "avg": 336.57,
      "freight": "Delivered-Dealer/Mill/Processor",
      "desc": ""
     },
@@ -1057,10 +1072,10 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Ground",
-     "qty": 253.0,
-     "lo": 270.0,
+     "qty": 276.0,
+     "lo": 325.0,
      "hi": 325.0,
-     "avg": 300.0,
+     "avg": 325.0,
      "freight": "Delivered",
      "desc": ""
     },
@@ -1072,10 +1087,10 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Ground",
-     "qty": 1564.0,
-     "lo": 255.0,
+     "qty": 1472.0,
+     "lo": 275.0,
      "hi": 285.0,
-     "avg": 265.96,
+     "avg": 277.5,
      "freight": "Delivered-Feedlot",
      "desc": ""
     },
@@ -1117,10 +1132,10 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Large Square 3x4",
-     "qty": 3286.0,
-     "lo": 200.0,
-     "hi": 245.0,
-     "avg": 212.39,
+     "qty": 2932.0,
+     "lo": 130.0,
+     "hi": 237.5,
+     "avg": 207.08,
      "freight": "Delivered",
      "desc": ""
     },
@@ -1132,7 +1147,7 @@
      "basis": "trade",
      "region": "South Central",
      "bale": "Ground",
-     "qty": 100.0,
+     "qty": 200.0,
      "lo": 285.0,
      "hi": 285.0,
      "avg": 285.0,
@@ -1172,6 +1187,21 @@
     {
      "kind": "hay",
      "organic": false,
+     "commodity": "Grass",
+     "grade": "Good",
+     "basis": "trade",
+     "region": "South Central",
+     "bale": "Large Square 3x4",
+     "qty": 23.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "avg": 100.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
      "commodity": "Soybean",
      "grade": "Good",
      "basis": "trade",
@@ -1181,6 +1211,21 @@
      "lo": 150.0,
      "hi": 150.0,
      "avg": 150.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Sudan",
+     "grade": "Good",
+     "basis": "trade",
+     "region": "South Central",
+     "bale": "Large Square 3x4",
+     "qty": 23.0,
+     "lo": 95.0,
+     "hi": 95.0,
+     "avg": 95.0,
      "freight": "F.O.B.",
      "desc": ""
     },
@@ -1203,14 +1248,29 @@
      "kind": "hay",
      "organic": false,
      "commodity": "Alfalfa",
+     "grade": "Premium/Supreme",
+     "basis": "trade",
+     "region": "Southeast",
+     "bale": "Large Square 3x4",
+     "qty": 25.0,
+     "lo": 250.0,
+     "hi": 250.0,
+     "avg": 250.0,
+     "freight": "F.O.B.",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
      "grade": "Fair/Good",
      "basis": "trade",
      "region": "Southeast",
      "bale": "Large Square 3x4",
-     "qty": 350.0,
-     "lo": 200.0,
+     "qty": 250.0,
+     "lo": 175.0,
      "hi": 260.0,
-     "avg": 231.43,
+     "avg": 231.5,
      "freight": "F.O.B.",
      "desc": ""
     },
@@ -1222,57 +1282,12 @@
      "basis": "trade",
      "region": "Southeast",
      "bale": "Small Square",
-     "qty": 100.0,
-     "lo": 160.0,
-     "hi": 160.0,
-     "avg": 160.0,
+     "qty": 42.0,
+     "lo": 150.0,
+     "hi": 150.0,
+     "avg": 150.0,
      "freight": "F.O.B.",
      "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Bluestem Grass",
-     "grade": "Good/Premium",
-     "basis": "trade",
-     "region": "Southeast",
-     "bale": "Small Square",
-     "qty": 50.0,
-     "lo": 170.0,
-     "hi": 170.0,
-     "avg": 170.0,
-     "freight": "F.O.B.",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Bluestem Grass",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "Southeast",
-     "bale": "Large Round",
-     "qty": 92.0,
-     "lo": 100.0,
-     "hi": 100.0,
-     "avg": 100.0,
-     "freight": "F.O.B.",
-     "desc": ""
-    },
-    {
-     "kind": "hay",
-     "organic": false,
-     "commodity": "Bluestem Grass",
-     "grade": "Good",
-     "basis": "trade",
-     "region": "Southeast",
-     "bale": "Large Round",
-     "qty": 104.0,
-     "lo": 95.0,
-     "hi": 95.0,
-     "avg": 95.0,
-     "freight": "F.O.B.",
-     "desc": "Picked Up Out of the field"
     },
     {
      "kind": "hay",
@@ -1297,10 +1312,10 @@
      "basis": "trade",
      "region": "Southeast",
      "bale": "Large Square 3x4",
-     "qty": 1702.0,
+     "qty": 1452.0,
      "lo": 120.0,
      "hi": 160.0,
-     "avg": 124.05,
+     "avg": 124.75,
      "freight": "F.O.B.",
      "desc": ""
     },
@@ -1402,7 +1417,7 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Pellets 17% Suncured",
-     "qty": 425.0,
+     "qty": 471.5,
      "lo": 285.0,
      "hi": 285.0,
      "avg": 285.0,
@@ -1432,7 +1447,7 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Pellets 15% Suncured",
-     "qty": 425.0,
+     "qty": 471.5,
      "lo": 285.0,
      "hi": 285.0,
      "avg": 285.0,
@@ -1447,11 +1462,26 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Ground",
-     "qty": 1598.5,
+     "qty": 1265.0,
      "lo": 295.0,
      "hi": 300.0,
-     "avg": 295.97,
+     "avg": 297.54,
      "freight": "Delivered",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
+     "grade": "Fair/Good",
+     "basis": "trade",
+     "region": "Southwest",
+     "bale": "Ground",
+     "qty": 1700.0,
+     "lo": 290.0,
+     "hi": 290.0,
+     "avg": 290.0,
+     "freight": "F.O.B.",
      "desc": ""
     },
     {
@@ -1477,12 +1507,27 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Large Round",
-     "qty": 300.0,
+     "qty": 150.0,
      "lo": 260.0,
      "hi": 260.0,
      "avg": 260.0,
      "freight": "F.O.B.",
      "desc": "Picked Up Out of the field"
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Alfalfa",
+     "grade": "Fair/Good",
+     "basis": "trade",
+     "region": "Southwest",
+     "bale": "Large Round",
+     "qty": 150.0,
+     "lo": 270.0,
+     "hi": 270.0,
+     "avg": 270.0,
+     "freight": "F.O.B.",
+     "desc": ""
     },
     {
      "kind": "hay",
@@ -1507,7 +1552,7 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Large Square 3x4",
-     "qty": 1000.0,
+     "qty": 2000.0,
      "lo": 230.0,
      "hi": 240.0,
      "avg": 235.0,
@@ -1522,11 +1567,26 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Large Square 3x4",
-     "qty": 4400.0,
+     "qty": 3550.0,
      "lo": 252.0,
      "hi": 300.0,
-     "avg": 288.1,
+     "avg": 294.23,
      "freight": "Delivered",
+     "desc": ""
+    },
+    {
+     "kind": "hay",
+     "organic": false,
+     "commodity": "Milo",
+     "grade": "Good",
+     "basis": "trade",
+     "region": "Southwest",
+     "bale": "Large Round",
+     "qty": 50.0,
+     "lo": 160.0,
+     "hi": 160.0,
+     "avg": 160.0,
+     "freight": "F.O.B.",
      "desc": ""
     },
     {
@@ -1552,19 +1612,34 @@
      "basis": "trade",
      "region": "Southwest",
      "bale": "Large Round",
-     "qty": 100.0,
+     "qty": 50.0,
      "lo": 240.0,
      "hi": 240.0,
      "avg": 240.0,
      "freight": "F.O.B.",
      "desc": "Picked Up Out of the field"
+    },
+    {
+     "kind": "straw",
+     "organic": false,
+     "commodity": "Sorghum",
+     "grade": "",
+     "basis": "trade",
+     "region": "Southwest",
+     "bale": "Round",
+     "qty": 50.0,
+     "lo": 100.0,
+     "hi": 100.0,
+     "avg": 100.0,
+     "freight": "F.O.B.",
+     "desc": ""
     }
    ],
-   "per_bale_tables": 15,
+   "per_bale_tables": 16,
    "skipped": {
     "ask": 0,
-    "contract": 7,
-    "other_unit": 15
+    "contract": 8,
+    "other_unit": 16
    },
    "kind": "direct",
    "biweekly": false,
@@ -1574,7 +1649,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1584,7 +1659,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    },
    "title": "Iowa Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/18/2026",
@@ -1645,7 +1720,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1655,7 +1730,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1741,7 +1816,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1751,7 +1826,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1842,7 +1917,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1973,7 +2048,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -1983,7 +2058,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    },
    "title": "Montana Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -2255,7 +2330,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -2476,7 +2551,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -2757,7 +2832,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3028,7 +3103,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3038,7 +3113,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    },
    "title": "Utah Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/18/2026",
@@ -3229,7 +3304,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    },
    "title": "Nevada Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -3300,7 +3375,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3310,7 +3385,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3320,7 +3395,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3330,7 +3405,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3340,7 +3415,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3350,7 +3425,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3360,7 +3435,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3370,7 +3445,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3380,7 +3455,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3516,7 +3591,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3526,7 +3601,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 10 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -3947,7 +4022,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -4263,7 +4338,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -4414,7 +4489,7 @@
    "status": {
     "ok": false,
     "note": "no Per Ton hay or straw rows",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   },
   {
@@ -4424,7 +4499,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 5 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-19T15:10:51Z"
+    "checked": "2026-12-22T23:24:54Z"
    }
   }
  ]

@@ -1,0 +1,7 @@
+{
+ "id": "2026-12-21-cash-bids-read-time",
+ "date": "2026-12-21",
+ "title": "Cash bids: when a board was read",
+ "line": "Cash bid cards now say when I last read a board, if not today. A price is marked old only after two scheduled reads pass with nothing newer.",
+ "link": "/cash-bids"
+}

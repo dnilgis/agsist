@@ -68,10 +68,21 @@ jobs:
         timeout-minutes: 5
         run: |
           f="$RUNNER_TEMP/wi.xls"
-          curl -fsSL --max-time 120 --retry 2 -A "Mozilla/5.0 (compatible; AGSIST)" \
-            -o "$f" "https://datcp.wi.gov/Documents/LicensedGrainDealersAndWarehouseKeepers.xls"
-          head -c 8 "$f" | od -An -tx1 | grep -q "d0 cf 11 e0" \
-            || { echo "::error::the download is not an .xls file (a block page?)"; exit 1; }
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sSL --max-time 120 -A "AGSIST/1.0 (+https://agsist.com)" -w '%{http_code}' \
+              -o "$f" "https://datcp.wi.gov/Documents/LicensedGrainDealersAndWarehouseKeepers.xls" 2>/dev/null || true)
+            case "$code" in 000|"") code=000; sleep 20;; *) break;; esac
+          done
+          case "$code" in
+            401|403|429) echo "::warning::datcp.wi.gov refused AGSIST/1.0 (HTTP $code); the last Wisconsin file stays"; exit 0;;
+            200) ;;
+            000|5[0-9][0-9]) echo "::warning::datcp.wi.gov is down or busy (HTTP $code); the last Wisconsin file stays, the next run asks again"; exit 0;;
+            *) echo "::error::datcp.wi.gov did not answer (HTTP $code)"; exit 1;;
+          esac
+          if ! head -c 8 "$f" | od -An -tx1 | grep -q "d0 cf 11 e0"; then
+            echo "::warning::datcp.wi.gov sent a page, not the .xls (a block page?); the last Wisconsin file stays"; exit 0
+          fi
           python3 scripts/fetch_wi_storage.py --xls "$f"
           python3 scripts/fetch_wi_storage.py --check
 

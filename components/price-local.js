@@ -349,7 +349,10 @@
       (s.vs ? ', change from the ' + s.vs + ' settle' : '') + (DELAY_ROOTS.test(String(q.ticker || '')) ? '; settle not posted yet' : '; delayed quote');
     return 'Updated ' + s.at;
   }
-  /* A whole board: "Oct 16 settle where posted, latest delayed trade otherwise. Read 1:46 am CT" */
+  /* A whole board: "Oct 16 settle where posted, hourly snapshot at 1:05 am CT otherwise. Read 1:46 am CT"
+     (the twin of seed_static.mk_board, word for word). A last trade with no snapshot time is a finished
+     session's close: the DS-45 file writes one for energy and metals once their session has ended (a weekend,
+     a holiday), so the board says "last trade before the close", never "snapshot" (Dec 22, 2026). */
   /* 2026-10-20: cards on different settle dates show the range ("Oct 16 to
      Oct 19 settles"), never the newest alone (a card one session behind read
      as current). Twin: seed_static.py mk_board. */
@@ -366,8 +369,8 @@
     var sw = st ? (lo && lo !== st ? isoDay(lo, now) + ' to ' + isoDay(st, now) + ' settles' : isoDay(st, now) + ' settle') : '';
     var sn = snap ? clock(snap, now) : '';
     if (st && !last) out = sw;
-    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'latest delayed trade') + ' otherwise';
-    else out = sn ? SNAP + sn : 'Latest delayed trades';
+    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'last trade before the close') + ' otherwise';
+    else out = sn ? SNAP + sn : 'Last trades before the close';
     return out + (read ? '. Read ' + read : '');
   }
   /* The same moment in the few words a small box holds (a card, the hero, a status line): the
@@ -565,7 +568,7 @@
   };
   function settle(el, h) {
     /* the line keeps at least the box it held, so a shorter line (a settle instead of "the latest
-       delayed trade") never pulls the page up (CLS sweep, Nov 10 2026) */
+       hourly snapshot") never pulls the page up (CLS sweep, Nov 10 2026) */
     if (el.classList.contains('pl-wait') && h) { var hh = el.getBoundingClientRect().height; if (hh > 0) el.style.minHeight = hh + 'px'; }
     el.classList.remove('pl-wait'); el.removeAttribute('aria-hidden');
     if (h) { el.innerHTML = h; el.hidden = false; } else { el.hidden = true; el.innerHTML = ''; }

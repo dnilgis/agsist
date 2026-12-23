@@ -1,135 +1,15 @@
 {
  "note": "From the co-op posted prices only. Nothing typed by hand, no other source blended in.",
- "updated": "2026-11-25",
+ "updated": "2026-12-15",
  "prices": [
   {
    "key": "urea",
    "name": "Urea",
    "symbol": "46-0-0",
-   "price": 552.9,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 552.9,
-   "high": 552.9,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "anhydrous",
-   "name": "Anhydrous ammonia",
-   "symbol": "82-0-0",
-   "price": 795.4,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 795.4,
-   "high": 795.4,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "uan28",
-   "name": "UAN 28%",
-   "symbol": "28-0-0",
-   "price": 407.4,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 407.4,
-   "high": 407.4,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "uan32",
-   "name": "UAN 32%",
-   "symbol": "32-0-0",
-   "price": 455.9,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 455.9,
-   "high": 455.9,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "dap",
-   "name": "DAP",
-   "symbol": "18-46-0",
-   "price": 921.5,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 921.5,
-   "high": 921.5,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "potash",
-   "name": "Potash",
-   "symbol": "0-0-60",
-   "price": 465.6,
-   "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
-   "src": "coop",
-   "n": 1,
-   "low": 465.6,
-   "high": 465.6,
-   "region": "Kansas",
-   "coops": [
-    "farmerscoop-columbus-ks"
-   ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
-   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
-  },
-  {
-   "key": "ams",
-   "name": "AMS",
-   "symbol": "21-0-0-24S",
    "price": 543.2,
    "unit": "$/ton",
-   "as_of": "2026-11-25",
-   "oldest": "2026-11-25",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
    "src": "coop",
    "n": 1,
    "low": 543.2,
@@ -138,29 +18,149 @@
    "coops": [
     "farmerscoop-columbus-ks"
    ],
-   "src_label": "Farmers Coop, Kansas, posted Nov 25, 2026",
-   "short_label": "Farmers Coop, Nov 25",
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
+   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+  },
+  {
+   "key": "anhydrous",
+   "name": "Anhydrous ammonia",
+   "symbol": "82-0-0",
+   "price": 795.4,
+   "unit": "$/ton",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
+   "src": "coop",
+   "n": 1,
+   "low": 795.4,
+   "high": 795.4,
+   "region": "Kansas",
+   "coops": [
+    "farmerscoop-columbus-ks"
+   ],
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
+   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+  },
+  {
+   "key": "uan28",
+   "name": "UAN 28%",
+   "symbol": "28-0-0",
+   "price": 407.4,
+   "unit": "$/ton",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
+   "src": "coop",
+   "n": 1,
+   "low": 407.4,
+   "high": 407.4,
+   "region": "Kansas",
+   "coops": [
+    "farmerscoop-columbus-ks"
+   ],
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
+   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+  },
+  {
+   "key": "uan32",
+   "name": "UAN 32%",
+   "symbol": "32-0-0",
+   "price": 455.9,
+   "unit": "$/ton",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
+   "src": "coop",
+   "n": 1,
+   "low": 455.9,
+   "high": 455.9,
+   "region": "Kansas",
+   "coops": [
+    "farmerscoop-columbus-ks"
+   ],
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
+   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+  },
+  {
+   "key": "dap",
+   "name": "DAP",
+   "symbol": "18-46-0",
+   "price": 892.4,
+   "unit": "$/ton",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
+   "src": "coop",
+   "n": 1,
+   "low": 892.4,
+   "high": 892.4,
+   "region": "Kansas",
+   "coops": [
+    "farmerscoop-columbus-ks"
+   ],
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
+   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+  },
+  {
+   "key": "potash",
+   "name": "Potash",
+   "symbol": "0-0-60",
+   "price": 460.75,
+   "unit": "$/ton",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
+   "src": "coop",
+   "n": 1,
+   "low": 460.75,
+   "high": 460.75,
+   "region": "Kansas",
+   "coops": [
+    "farmerscoop-columbus-ks"
+   ],
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
+   "url": "https://agsist.com/fertilizer#fert-coops-more-h"
+  },
+  {
+   "key": "ams",
+   "name": "AMS",
+   "symbol": "21-0-0-24S",
+   "price": 572.3,
+   "unit": "$/ton",
+   "as_of": "2026-12-15",
+   "oldest": "2026-12-15",
+   "src": "coop",
+   "n": 1,
+   "low": 572.3,
+   "high": 572.3,
+   "region": "Kansas",
+   "coops": [
+    "farmerscoop-columbus-ks"
+   ],
+   "src_label": "Farmers Coop, Kansas, posted Dec 15, 2026",
+   "short_label": "Farmers Coop, Dec 15",
    "url": "https://agsist.com/fertilizer#fert-coops-more-h"
   }
  ],
  "per_lb": {
   "n": {
-   "usd": 0.601,
+   "usd": 0.5904,
    "from": "urea",
-   "as_of": "2026-11-25",
-   "how": "urea $552.90 a ton / (2,000 lb x 46% N) = $0.60 a lb of N (Farmers Coop, Kansas, posted Nov 25, 2026)"
+   "as_of": "2026-12-15",
+   "how": "urea $543.20 a ton / (2,000 lb x 46% N) = $0.59 a lb of N (Farmers Coop, Kansas, posted Dec 15, 2026)"
   },
   "p": {
-   "usd": 0.7665,
+   "usd": 0.739,
    "from": "dap",
-   "as_of": "2026-11-25",
-   "how": "DAP $921.50 a ton, less 360 lb of N at the urea price ($216), / 920 lb of P2O5 = $0.77 a lb of P2O5 (Farmers Coop, Kansas, posted Nov 25, 2026)"
+   "as_of": "2026-12-15",
+   "how": "DAP $892.40 a ton, less 360 lb of N at the urea price ($213), / 920 lb of P2O5 = $0.74 a lb of P2O5 (Farmers Coop, Kansas, posted Dec 15, 2026)"
   },
   "k": {
-   "usd": 0.388,
+   "usd": 0.384,
    "from": "potash",
-   "as_of": "2026-11-25",
-   "how": "potash $465.60 a ton / (2,000 lb x 60% K2O) = $0.39 a lb of K2O (Farmers Coop, Kansas, posted Nov 25, 2026)"
+   "as_of": "2026-12-15",
+   "how": "potash $460.75 a ton / (2,000 lb x 60% K2O) = $0.38 a lb of K2O (Farmers Coop, Kansas, posted Dec 15, 2026)"
   }
  },
  "programs": {
@@ -169,24 +169,24 @@
    "n_lb": 162,
    "p_lb": 68,
    "k_lb": 52,
-   "per_acre": 170,
-   "as_of": "2026-11-25"
+   "per_acre": 166,
+   "as_of": "2026-12-15"
   },
   "soybeans": {
    "yield": 55,
    "n_lb": 0,
    "p_lb": 44,
    "k_lb": 77,
-   "per_acre": 64,
-   "as_of": "2026-11-25"
+   "per_acre": 62,
+   "as_of": "2026-12-15"
   },
   "wheat": {
    "yield": 70,
    "n_lb": 84,
    "p_lb": 35,
    "k_lb": 24,
-   "per_acre": 87,
-   "as_of": "2026-11-25"
+   "per_acre": 85,
+   "as_of": "2026-12-15"
   }
  },
  "missing": [
@@ -210,6 +210,6 @@
   }
  ],
  "notes": [],
- "checked": "2026-12-15",
- "generated": "2026-12-21T13:56:17Z"
+ "checked": "2026-12-22",
+ "generated": "2026-12-22T13:57:35Z"
 }

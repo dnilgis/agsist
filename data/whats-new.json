@@ -2,11 +2,46 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-22-close-label",
+   "date": "2026-12-22",
+   "title": "Weekend futures prices",
+   "line": "With energy and metals markets closed, the markets board and fertilizer page show the last trade before the close, not a snapshot.",
+   "link": "/markets"
+  },
+  {
+   "id": "2026-12-22-farm-bill-1222",
+   "date": "2026-12-22",
+   "title": "Farm bill status for Dec 22",
+   "line": "The new farm bill, H.R. 11270, passed the Senate 88 to 9 on Dec 18 and went to the President. The official record shows no signature yet.",
+   "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-22-removal-requests",
+   "date": "2026-12-22",
+   "title": "Removal requests and credits",
+   "line": "The privacy, terms and contact pages say how to have something about you taken down. Cash bid pages say AGSIST is not affiliated with the elevators named.",
+   "link": "/contact#remove"
+  },
+  {
    "id": "2026-12-21-adm-poet-estimates",
    "date": "2026-12-21",
    "title": "Cash bids: ADM and POET locations",
    "line": "Every ADM and POET Grain location stays listed, with a labelled price from nearby bids and a button to report a bid.",
    "link": "/cash-bids/company/adm"
+  },
+  {
+   "id": "2026-12-21-basis-history-unread-boards",
+   "date": "2026-12-21",
+   "title": "Basis history leaves out boards we no longer read",
+   "line": "Basis history, sparklines and weekly state basis now leave out the elevators whose bid boards we no longer read. Past weeks were recomputed without them.",
+   "link": "/cash-bids"
+  },
+  {
+   "id": "2026-12-21-cash-bids-read-time",
+   "date": "2026-12-21",
+   "title": "Cash bids: when a board was read",
+   "line": "Cash bid cards now say when I last read a board, if not today. A price is marked old only after two scheduled reads pass with nothing newer.",
+   "link": "/cash-bids"
   },
   {
    "id": "2026-12-21-custom-rates-fixes",
@@ -28,6 +63,20 @@
    "title": "Futures pages know the holiday hours",
    "line": "The corn, soybean and wheat futures pages now show the Christmas Eve early close and read closed on Christmas and New Year's Day.",
    "link": "/corn-futures-prices"
+  },
+  {
+   "id": "2026-12-21-futures-hourly-snapshot",
+   "date": "2026-12-21",
+   "title": "Futures: one snapshot an hour",
+   "line": "Futures prices are now a snapshot taken at five past each hour, Central time. A day's settle shows from 7 am CT the next morning.",
+   "link": "/markets"
+  },
+  {
+   "id": "2026-12-21-honest-readers",
+   "date": "2026-12-21",
+   "title": "Daily news and land auction rows",
+   "line": "The Daily's farm news now comes only from publishers that answer our reader directly. Two Pennsylvania auction results left the land sales pages.",
+   "link": "/daily"
   },
   {
    "id": "2026-12-21-prf-interval-card",
