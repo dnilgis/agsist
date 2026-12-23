@@ -1,8 +1,8 @@
 {
  "broker": "wieman",
- "read_utc": "2026-12-19T05:56:07Z",
+ "read_utc": "2026-12-22T16:57:57Z",
  "robots": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-22",
   "listings_allowed": true
  },
  "counts": {
@@ -41,7 +41,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-13",
    "tracts": null
   }
