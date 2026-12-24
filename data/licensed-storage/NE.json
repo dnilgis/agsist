@@ -24,15 +24,15 @@
 }
 },
 "join":{
-"joined":107,
+"joined":154,
 "of":191,
-"rate":0.5602,
+"rate":0.8063,
 "by_rule":{
-"name+town":71,
-"alias+town":36
+"name+town":117,
+"alias+town":37
 },
-"with_bids_key":107,
-"unjoined":78,
+"with_bids_key":152,
+"unjoined":31,
 "ambiguous":6
 },
 "locations":[
@@ -44,9 +44,11 @@
 "st":"NE",
 "fips":"31089",
 "bu":2783405,
-"id":null,
-"src":[],
-"how":null
+"id":"eyh1d4hybb",
+"src":[
+"reg:NE|jemeuretgraincoinc|atkinson"
+],
+"how":"name+town"
 },
 {
 "lic":"19",
@@ -56,9 +58,11 @@
 "st":"NE",
 "fips":"31003",
 "bu":6614779,
-"id":null,
-"src":[],
-"how":null
+"id":"e4d8xpj76a",
+"src":[
+"reg:NE|jemeuretgraincoinc|brunswick"
+],
+"how":"name+town"
 },
 {
 "lic":"19",
@@ -80,9 +84,11 @@
 "st":"NE",
 "fips":"31107",
 "bu":654188,
-"id":null,
-"src":[],
-"how":null
+"id":"emh2q9b8zc",
+"src":[
+"reg:NE|jemeuretgraincoinc|creighton"
+],
+"how":"name+town"
 },
 {
 "lic":"19",
@@ -92,9 +98,11 @@
 "st":"NE",
 "fips":"31107",
 "bu":1556520,
-"id":null,
-"src":[],
-"how":null
+"id":"eb7q7fvkb8",
+"src":[
+"reg:NE|jemeuretgraincoinc|crofton"
+],
+"how":"name+town"
 },
 {
 "lic":"19",
@@ -104,9 +112,11 @@
 "st":"NE",
 "fips":"31043",
 "bu":2575556,
-"id":null,
-"src":[],
-"how":null
+"id":"e9fddxsnz6",
+"src":[
+"reg:NE|jemeuretgraincoinc|dakotacity"
+],
+"how":"name+town"
 },
 {
 "lic":"19",
@@ -116,9 +126,11 @@
 "st":"NE",
 "fips":"31003",
 "bu":2154613,
-"id":null,
-"src":[],
-"how":null
+"id":"eggbpaefk4",
+"src":[
+"reg:NE|jemeuretgraincoinc|orchard"
+],
+"how":"name+town"
 },
 {
 "lic":"19",
@@ -128,9 +140,11 @@
 "st":"NE",
 "fips":"31139",
 "bu":1126740,
-"id":null,
-"src":[],
-"how":null
+"id":"e73bq34dan",
+"src":[
+"reg:NE|jemeuretgraincoinc|pierce"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -140,9 +154,11 @@
 "st":"NE",
 "fips":"31065",
 "bu":650030,
-"id":null,
-"src":[],
-"how":null
+"id":"enka1wq3ya",
+"src":[
+"reg:NE|agvalleycooperativenonstock|arapahoe"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -320,9 +336,11 @@
 "st":"NE",
 "fips":"31065",
 "bu":299700,
-"id":null,
-"src":[],
-"how":null
+"id":"ejtttkykmx",
+"src":[
+"reg:NE|agvalleycooperativenonstock|oxford"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -332,9 +350,11 @@
 "st":"NE",
 "fips":"31113",
 "bu":1320323,
-"id":null,
-"src":[],
-"how":null
+"id":"erpf6w2rqa",
+"src":[
+"reg:NE|agvalleycooperativenonstock|stapleton"
+],
+"how":"name+town"
 },
 {
 "lic":"22",
@@ -358,9 +378,11 @@
 "st":"NE",
 "fips":"31127",
 "bu":1562244,
-"id":null,
-"src":[],
-"how":null
+"id":"ehnvewg867",
+"src":[
+"reg:NE|clarkgraincompany|johnson"
+],
+"how":"name+town"
 },
 {
 "lic":"153",
@@ -538,9 +560,9 @@
 "st":"NE",
 "fips":"31023",
 "bu":611881,
-"id":null,
+"id":"a01025",
 "src":[],
-"how":null
+"how":"name+town"
 },
 {
 "lic":"153",
@@ -826,9 +848,11 @@
 "st":"NE",
 "fips":"31109",
 "bu":178059,
-"id":null,
-"src":[],
-"how":null
+"id":"escb5fbspn",
+"src":[
+"reg:NE|frontiercooperativecompany|prairiehome"
+],
+"how":"name+town"
 },
 {
 "lic":"153",
@@ -880,9 +904,11 @@
 "st":"NE",
 "fips":"31131",
 "bu":4152460,
-"id":null,
-"src":[],
-"how":null
+"id":"ech8d7h1ff",
+"src":[
+"reg:NE|frontiercooperativecompany|syracusese"
+],
+"how":"name+town"
 },
 {
 "lic":"153",
@@ -1364,9 +1390,9 @@
 "st":"KS",
 "fips":"20117",
 "bu":455961,
-"id":null,
+"id":"a00845",
 "src":[],
-"how":null
+"how":"alias+town"
 },
 {
 "lic":"279",
@@ -1608,9 +1634,11 @@
 "st":"NE",
 "fips":"31059",
 "bu":1641041,
-"id":null,
-"src":[],
-"how":null
+"id":"ecqkh106kh",
+"src":[
+"reg:NE|genevamillingcoinc|geneva"
+],
+"how":"name+town"
 },
 {
 "lic":"349",
@@ -1632,9 +1660,11 @@
 "st":"NE",
 "fips":"31021",
 "bu":607822,
-"id":null,
-"src":[],
-"how":null
+"id":"ehqys06yc1",
+"src":[
+"reg:NE|prinzgrainfeedinc|tekamah"
+],
+"how":"name+town"
 },
 {
 "lic":"371",
@@ -1644,9 +1674,11 @@
 "st":"NE",
 "fips":"31039",
 "bu":1639452,
-"id":null,
-"src":[],
-"how":null
+"id":"e7f402xxna",
+"src":[
+"reg:NE|prinzgrainfeedinc|westpoint"
+],
+"how":"name+town"
 },
 {
 "lic":"378",
@@ -1684,9 +1716,11 @@
 "st":"NE",
 "fips":"31003",
 "bu":3765118,
-"id":null,
-"src":[],
-"how":null
+"id":"e96f85yqph",
+"src":[
+"reg:NE|battlecreekfarmerscooperativenonstock|neligh"
+],
+"how":"name+town"
 },
 {
 "lic":"378",
@@ -1772,9 +1806,11 @@
 "st":"NE",
 "fips":"31037",
 "bu":1373570,
-"id":null,
-"src":[],
-"how":null
+"id":"e2qvjcpx3v",
+"src":[
+"reg:NE|farmersunioncooperativesupplycompany|clarkson"
+],
+"how":"name+town"
 },
 {
 "lic":"535",
@@ -1784,9 +1820,11 @@
 "st":"NE",
 "fips":"31037",
 "bu":1378085,
-"id":null,
-"src":[],
-"how":null
+"id":"eagk7p3v76",
+"src":[
+"reg:NE|farmersunioncooperativesupplycompany|howells"
+],
+"how":"name+town"
 },
 {
 "lic":"535",
@@ -1810,9 +1848,11 @@
 "st":"NE",
 "fips":"31053",
 "bu":5355687,
-"id":null,
-"src":[],
-"how":null
+"id":"e8x3j8dz40",
+"src":[
+"reg:NE|cooperativesupplyincnonstock|dodge"
+],
+"how":"name+town"
 },
 {
 "lic":"537",
@@ -1822,9 +1862,11 @@
 "st":"NE",
 "fips":"31037",
 "bu":636898,
-"id":null,
-"src":[],
-"how":null
+"id":"ex52g4dt8h",
+"src":[
+"reg:NE|cooperativesupplyincnonstock|howells"
+],
+"how":"name+town"
 },
 {
 "lic":"537",
@@ -1834,9 +1876,11 @@
 "st":"NE",
 "fips":"31037",
 "bu":1652842,
-"id":null,
-"src":[],
-"how":null
+"id":"evn3rxm4rt",
+"src":[
+"reg:NE|cooperativesupplyincnonstock|leigh"
+],
+"how":"name+town"
 },
 {
 "lic":"537",
@@ -1870,9 +1914,11 @@
 "st":"NE",
 "fips":"31087",
 "bu":965673,
-"id":null,
-"src":[],
-"how":null
+"id":"e7zyf73he5",
+"src":[
+"reg:NE|farmerscooperativegrainandsupplycompany|stratton"
+],
+"how":"name+town"
 },
 {
 "lic":"578",
@@ -1882,9 +1928,11 @@
 "st":"NE",
 "fips":"31087",
 "bu":1062956,
-"id":null,
-"src":[],
-"how":null
+"id":"eef80y7mj7",
+"src":[
+"reg:NE|farmerscooperativegrainandsupplycompany|trenton"
+],
+"how":"name+town"
 },
 {
 "lic":"697",
@@ -2030,9 +2078,11 @@
 "st":"NE",
 "fips":"31169",
 "bu":523800,
-"id":null,
-"src":[],
-"how":null
+"id":"ea3v0ynee3",
+"src":[
+"reg:NE|bruninggrainfeedcoinc|belvidere"
+],
+"how":"name+town"
 },
 {
 "lic":"1013",
@@ -2056,9 +2106,11 @@
 "st":"NE",
 "fips":"31169",
 "bu":945052,
-"id":null,
-"src":[],
-"how":null
+"id":"e0dr64qqdj",
+"src":[
+"reg:NE|bruninggrainfeedcoinc|hebron"
+],
+"how":"name+town"
 },
 {
 "lic":"1033",
@@ -2094,9 +2146,11 @@
 "st":"NE",
 "fips":"31041",
 "bu":43411,
-"id":null,
-"src":[],
-"how":null
+"id":"e260hxe2ch",
+"src":[
+"reg:NE|trotterincorporated|ansley"
+],
+"how":"name+town"
 },
 {
 "lic":"1119",
@@ -2106,9 +2160,11 @@
 "st":"NE",
 "fips":"31175",
 "bu":959110,
-"id":null,
-"src":[],
-"how":null
+"id":"em6x3hhq29",
+"src":[
+"reg:NE|trotterincorporated|arcadia"
+],
+"how":"name+town"
 },
 {
 "lic":"1119",
@@ -2118,9 +2174,11 @@
 "st":"NE",
 "fips":"31163",
 "bu":629177,
-"id":null,
-"src":[],
-"how":null
+"id":"ezmpjkt3ex",
+"src":[
+"reg:NE|trotterincorporated|ashton"
+],
+"how":"name+town"
 },
 {
 "lic":"1119",
@@ -2130,9 +2188,11 @@
 "st":"NE",
 "fips":"31163",
 "bu":545230,
-"id":null,
-"src":[],
-"how":null
+"id":"e4m23m160s",
+"src":[
+"reg:NE|trotterincorporated|litchfield"
+],
+"how":"name+town"
 },
 {
 "lic":"1119",
@@ -2142,9 +2202,11 @@
 "st":"NE",
 "fips":"31163",
 "bu":807177,
-"id":null,
-"src":[],
-"how":null
+"id":"evxd9ty2jj",
+"src":[
+"reg:NE|trotterincorporated|loupcity"
+],
+"how":"name+town"
 },
 {
 "lic":"1119",
@@ -2154,9 +2216,11 @@
 "st":"NE",
 "fips":"31041",
 "bu":1959478,
-"id":null,
-"src":[],
-"how":null
+"id":"egrdx9nyzn",
+"src":[
+"reg:NE|trotterincorporated|sargent"
+],
+"how":"name+town"
 },
 {
 "lic":"1679",
@@ -2166,9 +2230,11 @@
 "st":"NE",
 "fips":"31107",
 "bu":1472463,
-"id":null,
-"src":[],
-"how":null
+"id":"erzb0mt1jn",
+"src":[
+"reg:NE|herbertfeedgrainco|verdigre"
+],
+"how":"name+town"
 },
 {
 "lic":"1766",
@@ -2178,9 +2244,11 @@
 "st":"NE",
 "fips":"31039",
 "bu":3637997,
-"id":null,
-"src":[],
-"how":null
+"id":"ed17f5pesq",
+"src":[
+"reg:NE|grainstatessoyaincorporated|westpoint"
+],
+"how":"name+town"
 },
 {
 "lic":"1806",
@@ -2190,9 +2258,11 @@
 "st":"NE",
 "fips":"31177",
 "bu":979761,
-"id":null,
-"src":[],
-"how":null
+"id":"eh5k80pak9",
+"src":[
+"reg:NE|tysonsinc|blair"
+],
+"how":"name+town"
 },
 {
 "lic":"1946",
@@ -2240,9 +2310,11 @@
 "st":"NE",
 "fips":"31059",
 "bu":1325935,
-"id":null,
-"src":[],
-"how":null
+"id":"e6z9pv04t6",
+"src":[
+"reg:NE|kassikmillingcoinc|milligan"
+],
+"how":"name+town"
 },
 {
 "lic":"2066",
@@ -2252,9 +2324,11 @@
 "st":"NE",
 "fips":"31041",
 "bu":2037177,
-"id":null,
-"src":[],
-"how":null
+"id":"e0ecgwkhhr",
+"src":[
+"reg:NE|sevenvalleysgraincompany|callaway"
+],
+"how":"name+town"
 },
 {
 "lic":"2107",
@@ -2264,9 +2338,11 @@
 "st":"NE",
 "fips":"31177",
 "bu":1149549,
-"id":null,
-"src":[],
-"how":null
+"id":"eqpqfssgbc",
+"src":[
+"reg:NE|mathiesengraincompany|blair"
+],
+"how":"name+town"
 },
 {
 "lic":"2127",
@@ -2316,9 +2392,11 @@
 "st":"NE",
 "fips":"31135",
 "bu":9304079,
-"id":null,
-"src":[],
-"how":null
+"id":"eqwdwgc0hy",
+"src":[
+"reg:NE|thescoularcompany|venango"
+],
+"how":"name+town"
 },
 {
 "lic":"2129",
@@ -2368,9 +2446,11 @@
 "st":"NE",
 "fips":"31033",
 "bu":5035128,
-"id":null,
-"src":[],
-"how":null
+"id":"etb19r0fqw",
+"src":[
+"reg:NE|thescoularcompany|sidney"
+],
+"how":"name+town"
 },
 {
 "lic":"2134",
@@ -2380,9 +2460,11 @@
 "st":"NE",
 "fips":"31139",
 "bu":133395,
-"id":null,
-"src":[],
-"how":null
+"id":"ebc6kj1tcg",
+"src":[
+"reg:NE|schaefergrainfeedinc|breslau"
+],
+"how":"name+town"
 },
 {
 "lic":"2134",
@@ -2392,9 +2474,11 @@
 "st":"NE",
 "fips":"31139",
 "bu":1293732,
-"id":null,
-"src":[],
-"how":null
+"id":"ehbb9xctnd",
+"src":[
+"reg:NE|schaefergrainfeedinc|plainview"
+],
+"how":"name+town"
 },
 {
 "lic":"2148",
@@ -2430,9 +2514,11 @@
 "st":"NE",
 "fips":"31173",
 "bu":2171807,
-"id":null,
-"src":[],
-"how":null
+"id":"efaqt65pwr",
+"src":[
+"reg:NE|pendergrainelevatorinc|thurston"
+],
+"how":"name+town"
 },
 {
 "lic":"2181",
@@ -2478,9 +2564,11 @@
 "st":"NE",
 "fips":"31059",
 "bu":7053286,
-"id":null,
-"src":[],
-"how":null
+"id":"e65ywp3fxn",
+"src":[
+"reg:NE|manninggraincompany|burress"
+],
+"how":"name+town"
 },
 {
 "lic":"2190",
@@ -2502,9 +2590,11 @@
 "st":"NE",
 "fips":"31013",
 "bu":1586033,
-"id":null,
-"src":[],
-"how":null
+"id":"evw96ps8qg",
+"src":[
+"reg:NE|jelinekcustomcleaninginc|alliance"
+],
+"how":"name+town"
 },
 {
 "lic":"2199",
@@ -2545,82 +2635,10 @@
 ],
 "unjoined":[
 {
-"i":0,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Atkinson"
-},
-{
-"i":1,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Brunswick"
-},
-{
 "i":2,
 "why":"no facility of this operator in this town in our list",
 "lic":"19",
 "city":"Copenhagen"
-},
-{
-"i":3,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Creighton"
-},
-{
-"i":4,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Crofton"
-},
-{
-"i":5,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Dakota City"
-},
-{
-"i":6,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Orchard"
-},
-{
-"i":7,
-"why":"no facility of this operator in this town in our list",
-"lic":"19",
-"city":"Pierce"
-},
-{
-"i":8,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Arapahoe"
-},
-{
-"i":21,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Oxford"
-},
-{
-"i":22,
-"why":"no facility of this operator in this town in our list",
-"lic":"22",
-"city":"Stapleton"
-},
-{
-"i":24,
-"why":"no facility of this operator in this town in our list",
-"lic":"91",
-"city":"Johnson"
-},
-{
-"i":37,
-"why":"no facility of this operator in this town in our list",
-"lic":"153",
-"city":"David City"
 },
 {
 "i":45,
@@ -2633,18 +2651,6 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"153",
 "city":"Mynard West"
-},
-{
-"i":58,
-"why":"no facility of this operator in this town in our list",
-"lic":"153",
-"city":"Prairie Home"
-},
-{
-"i":62,
-"why":"no facility of this operator in this town in our list",
-"lic":"153",
-"city":"Syracuse SE"
 },
 {
 "i":71,
@@ -2683,12 +2689,6 @@
 "city":"Kramer"
 },
 {
-"i":98,
-"why":"no facility of this operator in this town in our list",
-"lic":"279",
-"city":"Marysville"
-},
-{
 "i":108,
 "why":"no facility of this operator in this town in our list",
 "lic":"279",
@@ -2701,34 +2701,10 @@
 "city":"Wymore"
 },
 {
-"i":116,
-"why":"no facility of this operator in this town in our list",
-"lic":"306",
-"city":"Geneva"
-},
-{
 "i":117,
 "why":"no facility of this operator in this town in our list",
 "lic":"349",
 "city":"Shickley"
-},
-{
-"i":118,
-"why":"no facility of this operator in this town in our list",
-"lic":"371",
-"city":"Tekamah"
-},
-{
-"i":119,
-"why":"no facility of this operator in this town in our list",
-"lic":"371",
-"city":"West Point"
-},
-{
-"i":122,
-"why":"no facility of this operator in this town in our list",
-"lic":"378",
-"city":"Neligh"
 },
 {
 "i":125,
@@ -2749,36 +2725,6 @@
 "city":"Winside"
 },
 {
-"i":129,
-"why":"no facility of this operator in this town in our list",
-"lic":"535",
-"city":"Clarkson"
-},
-{
-"i":130,
-"why":"no facility of this operator in this town in our list",
-"lic":"535",
-"city":"Howells"
-},
-{
-"i":132,
-"why":"no facility of this operator in this town in our list",
-"lic":"537",
-"city":"Dodge"
-},
-{
-"i":133,
-"why":"no facility of this operator in this town in our list",
-"lic":"537",
-"city":"Howells"
-},
-{
-"i":134,
-"why":"no facility of this operator in this town in our list",
-"lic":"537",
-"city":"Leigh"
-},
-{
 "i":135,
 "why":"no facility of this operator in this town in our list",
 "lic":"537",
@@ -2786,21 +2732,9 @@
 },
 {
 "i":136,
-"why":"no facility of this operator in this town in our list",
+"why":"our facility there is placed in another county",
 "lic":"537",
 "city":"Richland"
-},
-{
-"i":137,
-"why":"no facility of this operator in this town in our list",
-"lic":"578",
-"city":"Stratton"
-},
-{
-"i":138,
-"why":"no facility of this operator in this town in our list",
-"lic":"578",
-"city":"Trenton"
 },
 {
 "i":139,
@@ -2815,76 +2749,10 @@
 "city":"Talmage"
 },
 {
-"i":149,
-"why":"no facility of this operator in this town in our list",
-"lic":"1013",
-"city":"Belvidere"
-},
-{
-"i":151,
-"why":"no facility of this operator in this town in our list",
-"lic":"1013",
-"city":"Hebron"
-},
-{
 "i":153,
 "why":"no facility of this operator in this town in our list",
 "lic":"1036",
 "city":"Lindsay"
-},
-{
-"i":154,
-"why":"no facility of this operator in this town in our list",
-"lic":"1119",
-"city":"Ansley"
-},
-{
-"i":155,
-"why":"no facility of this operator in this town in our list",
-"lic":"1119",
-"city":"Arcadia"
-},
-{
-"i":156,
-"why":"no facility of this operator in this town in our list",
-"lic":"1119",
-"city":"Ashton"
-},
-{
-"i":157,
-"why":"no facility of this operator in this town in our list",
-"lic":"1119",
-"city":"Litchfield"
-},
-{
-"i":158,
-"why":"no facility of this operator in this town in our list",
-"lic":"1119",
-"city":"Loup City"
-},
-{
-"i":159,
-"why":"no facility of this operator in this town in our list",
-"lic":"1119",
-"city":"Sargent"
-},
-{
-"i":160,
-"why":"no facility of this operator in this town in our list",
-"lic":"1679",
-"city":"Verdigre"
-},
-{
-"i":161,
-"why":"no facility of this operator in this town in our list",
-"lic":"1766",
-"city":"West Point"
-},
-{
-"i":162,
-"why":"no facility of this operator in this town in our list",
-"lic":"1806",
-"city":"Blair"
 },
 {
 "i":164,
@@ -2899,34 +2767,10 @@
 "city":"Randolph SE"
 },
 {
-"i":166,
-"why":"no facility of this operator in this town in our list",
-"lic":"1999",
-"city":"Milligan"
-},
-{
-"i":167,
-"why":"no facility of this operator in this town in our list",
-"lic":"2066",
-"city":"Callaway"
-},
-{
-"i":168,
-"why":"no facility of this operator in this town in our list",
-"lic":"2107",
-"city":"Blair"
-},
-{
 "i":169,
 "why":"our facility there is placed in another county",
 "lic":"2127",
 "city":"Big Springs"
-},
-{
-"i":172,
-"why":"no facility of this operator in this town in our list",
-"lic":"2127",
-"city":"Venango"
 },
 {
 "i":173,
@@ -2935,34 +2779,10 @@
 "city":"Grainton"
 },
 {
-"i":176,
-"why":"no facility of this operator in this town in our list",
-"lic":"2132",
-"city":"Sidney"
-},
-{
-"i":177,
-"why":"no facility of this operator in this town in our list",
-"lic":"2134",
-"city":"Breslau"
-},
-{
-"i":178,
-"why":"no facility of this operator in this town in our list",
-"lic":"2134",
-"city":"Plainview"
-},
-{
 "i":180,
 "why":"no facility of this operator in this town in our list",
 "lic":"2174",
 "city":"Pender"
-},
-{
-"i":181,
-"why":"no facility of this operator in this town in our list",
-"lic":"2174",
-"city":"Thurston"
 },
 {
 "i":182,
@@ -2981,18 +2801,6 @@
 "why":"no facility of this operator in this town in our list",
 "lic":"2187",
 "city":"South Sioux City"
-},
-{
-"i":185,
-"why":"no facility of this operator in this town in our list",
-"lic":"2190",
-"city":"Burress"
-},
-{
-"i":187,
-"why":"no facility of this operator in this town in our list",
-"lic":"2197",
-"city":"Alliance"
 },
 {
 "i":188,
@@ -3026,8 +2834,9 @@
 },
 {
 "i":74,
-"why":"2 facilities of this operator in this town",
+"why":"3 facilities of this operator in this town",
 "ids":[
+"a01018",
 "esvtgcjxv8",
 "etbzjsj9wx"
 ],
