@@ -422,8 +422,7 @@ button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none }
 .footer-bottom { display: flex; justify-content: center; align-items: center; padding: .5rem 0 }
 .footer-legal { display: flex; align-items: center; gap: .4rem; font-size:0.78rem; color: var(--text-muted); flex-wrap: wrap; }
 .footer-legal a { color: var(--text-muted); transition: color .15s } .footer-legal a:hover { color: var(--text-dim) }
-/* Footer legal taps: the links are 16 to 22 px tall; a clear overlay makes each 44 px to a finger, as the header's do,
-   and wrapped rows sit 46 px apart so no overlay reaches a link on the next row */
+/* Footer legal taps: a clear 44 px overlay per link; wrapped rows 46 px apart so no overlay reaches the next row */
 .footer-legal a { position: relative } .footer-legal a::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; margin-top: -22px }
 footer.footer div.footer-legal { row-gap: 24px }
 .footer-sep { opacity: .3 } .footer-disc { font-size:0.8rem; color: var(--text-muted) }
