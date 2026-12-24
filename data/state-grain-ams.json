@@ -1,6 +1,6 @@
 {
  "schema": "agsist-state-grain-ams/1",
- "generated": "2026-12-23T23:26:09Z",
+ "generated": "2026-12-24T23:25:55Z",
  "method": "USDA AMS state daily grain reports through My Market News. Country elevator bids only. Basis is USDA's reported figure, withheld where USDA's rows disagree or too few regions report.",
  "states": {
   "IA": {
@@ -81,9 +81,9 @@
    "name": "Illinois",
    "report_id": 3192,
    "report": "Illinois Grain Bids",
-   "report_date": "2026-12-23",
-   "published": "12/23/2026 13:09:41",
-   "source": "USDA AMS, Illinois Grain Bids, Dec 23, 2026",
+   "report_date": "2026-12-24",
+   "published": "12/24/2026 14:50:00",
+   "source": "USDA AMS, Illinois Grain Bids, Dec 24, 2026",
    "single_area": false,
    "stale": false,
    "crops": {
@@ -91,9 +91,9 @@
      "crop": "corn",
      "current": {
       "regions": 7,
-      "price_lo": 4.04,
-      "price_hi": 4.64,
-      "avg_price": 4.2474,
+      "price_lo": 4.0275,
+      "price_hi": 4.6275,
+      "avg_price": 4.2333,
       "avg_n": 7,
       "basis": {
        "H": {
@@ -113,9 +113,9 @@
      "crop": "soybeans",
      "current": {
       "regions": 7,
-      "price_lo": 12.2575,
-      "price_hi": 13.3175,
-      "avg_price": 12.6843,
+      "price_lo": 12.2,
+      "price_hi": 13.26,
+      "avg_price": 12.6267,
       "avg_n": 7,
       "basis": {
        "F": {
@@ -135,9 +135,9 @@
      "crop": "wheat_srw",
      "new_crop": {
       "regions": 2,
-      "price_lo": 5.125,
-      "price_hi": 5.425,
-      "avg_price": 5.25,
+      "price_lo": 5.09,
+      "price_hi": 5.39,
+      "avg_price": 5.215,
       "avg_n": 2,
       "basis": {
        "N": {
@@ -149,7 +149,7 @@
       },
       "month": "N",
       "avg_basis": {
-       "N": -47
+       "N": -48
       },
       "delivery": "Jun to Jul 2027"
      }
@@ -160,7 +160,7 @@
     "not_plain": 0,
     "other_points": 20
    },
-   "daily_line": "USDA's Illinois average cash bids: corn $4.25 (22 under Mar), soybeans $12.68 (16 under Jan). USDA AMS, Illinois Grain Bids, Dec 23, 2026."
+   "daily_line": "USDA's Illinois average cash bids: corn $4.23 (22 under Mar), soybeans $12.63 (16 under Jan). USDA AMS, Illinois Grain Bids, Dec 24, 2026."
   },
   "NE": {
    "name": "Nebraska",
@@ -1835,7 +1835,7 @@
  },
  "status": {
   "2850": "ok 2026-12-23",
-  "3192": "ok 2026-12-23",
+  "3192": "ok 2026-12-24",
   "3225": "ok 2026-12-23",
   "2886": "ok 2026-12-23",
   "3049": "ok 2026-12-23",
