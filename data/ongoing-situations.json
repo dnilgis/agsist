@@ -1,6 +1,6 @@
 {
   "_description": "Standing situations the Daily refers to across issues, kept by hand. Status is 'active', 'resolved' when a situation is over, or 'expired' when its facts are out of date; only active entries are used. Each entry carries its own 'updated' date (YYYY-MM-DD). An active entry not updated for 14 days is set aside until its facts are written again from a dated source, with 'updated' set to that date. At most 6 facts per situation. The anchor phrase is the short framing used the first time a situation comes up each week.",
-  "_last_updated": "2026-10-20",
+  "_last_updated": "2026-12-24",
   "situations": {
     "iran_hormuz": {
       "status": "expired",
@@ -57,7 +57,7 @@
         "2026/27 ending stocks: corn 1.849 billion bushels (1.567 in September), soybeans 315 million (310), wheat 740 million (717).",
         "Season-average farm price: corn $4.70 (down from $4.80), soybeans $12.00 (unchanged), wheat $6.30 (down from $6.40).",
         "These are USDA's current numbers until the next Crop Production and WASDE on Nov 10, 2026. August's 180.7/52.7 and September's 178.5/52.8 yields are superseded and must never be quoted as current.",
-      "USDA correction, Oct 23-24, 2026 (NASS notices, https://www.nass.usda.gov/Newsroom/Notices/2026/10-24-2026.php): NASS corrected its September 11 Crop Production corn yields. U.S. 178.8 bu/acre (first printed 178.5), Kansas 118 (121), Nebraska 182 (177). Cause: wrong acreage weights combining irrigated and non-irrigated field samples in Kansas and Nebraska. NASS says the October 9 forecasts were reviewed and did not change. Corrected September production totals are not on file: do not compute or quote them. If September's corn yield comes up, give both: 178.5 as printed, 178.8 as corrected."
+        "USDA correction, Oct 23-24, 2026 (NASS notices, https://www.nass.usda.gov/Newsroom/Notices/2026/10-24-2026.php): NASS corrected its September 11 Crop Production corn yields. U.S. 178.8 bu/acre (first printed 178.5), Kansas 118 (121), Nebraska 182 (177). Cause: wrong acreage weights combining irrigated and non-irrigated field samples in Kansas and Nebraska. NASS says the October 9 forecasts were reviewed and did not change. Corrected September production totals are not on file: do not compute or quote them. If September's corn yield comes up, give both: 178.5 as printed, 178.8 as corrected."
       ]
     },
     "cattle_mexico_screwworm": {
@@ -76,21 +76,21 @@
     },
     "farm_bill_2026": {
       "status": "active",
-      "updated": "2026-10-20",
-      "source": "https://farmpolicynews.illinois.edu/category/farm-bill/",
-      "source_date": "2026-10-16",
+      "updated": "2026-12-24",
+      "source": "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+      "source_date": "2026-12-24",
       "sources_also": [
-        "https://www.govinfo.gov/content/pkg/BILLS-119s5526rs/html/BILLS-119s5526rs.htm (S. 5526 reported Sep 24, 2026)",
-        "https://www.agriculture.senate.gov/agricultural-act-of-2026-farm-bill-20",
-        "https://nationalaglawcenter.org/farm-bill-2026-overview/"
+        "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11270.xml (GPO bill status, updated 2026-12-21, read 2026-12-24)",
+        "https://www.dtnpf.com/agriculture/web/ag/columns/washington-insider/article/2026/12/23/trump-signs-5-year-farm-bill-issues (DTN, Dec 23, 2026: the signing)"
       ],
-      "anchor": "the 2026 farm bill: the extension of the 2018 law ran out Sep 30, and the House and Senate bills are still not reconciled",
+      "anchor": "the new farm bill, H.R. 11270, signed into law Dec 23 after passing the House 376-43 and the Senate 88-9",
       "facts": [
-        "The latest extension of the 2018 Farm Bill expired Sep 30, 2026. As of mid-October no new farm bill has passed (Farm Policy News, read Oct 16, 2026). Do not say a new extension passed unless today's news says so.",
-        "The Senate Agriculture Committee advanced the Agricultural Act of 2026 on a 12-11 party-line vote in September, after Sen. McConnell returned. It was reported to the Senate as S. 5526 on Sep 24, 2026.",
-        "Chairman Boozman said the Senate bill is not expected to get a floor vote before the election. House and Senate members will instead meet informally to work out the differences.",
-        "The House passed its bill, the Farm, Food, and National Security Act of 2026, 224-200 on Apr 30, 2026, without year-round E15. The Senate bill authorizes year-round E15 sales.",
-        "Nothing is law yet: the Senate bill still needs a floor vote, a deal with the House and the president's signature."
+        "The President signed H.R. 11270, the Farm, Food, and National Security Act of 2026, on Dec 23, 2026 (DTN, Dec 23). The official record, updated Dec 21, does not show it yet. Never give a public law number until the record does.",
+        "It passed the House 376-43 on Dec 11 and the Senate 88-9, unchanged, on Dec 18. The older bills, H.R. 7567 and S. 5526, were never enacted.",
+        "It runs farm programs through fiscal 2031 and keeps permanent law suspended through 2031 (Sec. 1101), so the Jan 1, 2027 dairy cliff no longer applies.",
+        "Guaranteed operating loans rise to $3 million, guaranteed ownership loans to $3.5 million and microloans to $100,000 (Secs. 5201, 5202, 5213). CRP runs through 2031 with a 27 million acre cap.",
+        "It allows year-round E15 sales (Sec. 12808), orders USDA to write beef country-of-origin labeling rules within a year (Sec. 12625) and starts the SNAP state cost share in fiscal 2030 (Sec. 4102).",
+        "It does not change reference prices, ARC or PLC; the 2025 law set those. Some parts took effect on signing and others need USDA rules first (USDA's deputy secretary, DTN, Dec 23). Do not give a USDA date that USDA has not published."
       ]
     }
   },
