@@ -2306,8 +2306,9 @@
     "status": 429,
     "reason": "HTTP 429 on /v1/test/getcrumb",
     "first_at": "2026-12-23T19:31:19Z",
-    "at": "2026-12-24T03:40:45Z",
-    "runs": 2,
-    "retry_after": "2026-12-24T04:40:45Z"
+    "at": "2026-12-24T11:53:46Z",
+    "runs": 3,
+    "retry_after": "2026-12-24T12:53:46Z",
+    "hold": true
   }
 }
