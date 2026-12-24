@@ -56,33 +56,46 @@ jobs:
         run: |
           set -u
           mkdir -p data/fsa
-          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          UA="AGSIST/1.0 (+https://agsist.com)"
           PAGE="https://www.fsa.usda.gov/resources/programs/arc-plc/program-data"
-          curl -sSL --retry 4 --retry-delay 30 --retry-all-errors -m 60 -A "$UA" "$PAGE" -o /tmp/pd.html
-          echo "page bytes: $(wc -c < /tmp/pd.html)"
+          get() {
+            local c=000 i
+            for i in 1 2 3; do
+              c=$(curl -sSL -m "${3:-120}" -A "$UA" -w '%{http_code}' -o "$2" "$1" 2>/dev/null || true)
+              case "$c" in 000|"") c=000; sleep 20;; *) break;; esac
+            done
+            echo "$c"
+          }
+          row() {
+            touch data/fsa/manifest.tsv
+            awk -F'\t' -v f="$1" '$2 != f' data/fsa/manifest.tsv > /tmp/m && mv /tmp/m data/fsa/manifest.tsv
+            printf '%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$1" "$(wc -c < "$1")" "$2" >> data/fsa/manifest.tsv
+          }
+          code=$(get "$PAGE" /tmp/pd.html 60)
+          echo "page: HTTP $code, $(wc -c < /tmp/pd.html 2>/dev/null || echo 0) bytes"
+          if [ "$code" != "200" ]; then echo "::warning::fsa.usda.gov did not give the program data page to AGSIST/1.0 (HTTP $code); the last files stay"; exit 0; fi
           grep -o -i -E 'href="[^"]+"' /tmp/pd.html | sed 's/href="//;s/"$//' | sort -u > /tmp/all.txt
           echo "--- every link mentioning 2025, 2026 or 2027:"; grep -E '202[5-7]' /tmp/all.txt || true
           grep -i -E '\.(xlsx|xls|csv|pdf)([?#].*)?$|/media/|/documents/|/files/' /tmp/all.txt > /tmp/links.txt || true
           echo "--- file links:"; wc -l < /tmp/links.txt
           grep -i -E 'arc.?co|bench|ta_yield|trend|plc_county|county.?yield|erp|effective|mya|t.?yield' /tmp/links.txt | grep -E '202[3-7]' > /tmp/want.txt || true
           echo "--- downloading:"; cat /tmp/want.txt
-          : > data/fsa/manifest.tsv
+          touch data/fsa/manifest.tsv
           while read -r l; do
             case "$l" in http*) u="$l";; /*) u="https://www.fsa.usda.gov$l";; *) u="https://www.fsa.usda.gov/$l";; esac
             f="data/fsa/$(basename "${u%%\?*}" | sed 's/%20/_/g; s/[^A-Za-z0-9._-]/_/g')"
-            if curl -sSL --retry 3 --retry-delay 20 --retry-all-errors -m 120 -A "$UA" "$u" -o "$f"; then
-              printf '%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$f" "$(wc -c < "$f")" "$u" >> data/fsa/manifest.tsv
-              echo "ok $f $(wc -c < "$f")"
-            else echo "FAILED $u"; fi
+            c=$(get "$u" "$f.part")
+            if [ "$c" = "200" ]; then mv "$f.part" "$f"; row "$f" "$u"; echo "ok $f $(wc -c < "$f")"
+            else rm -f "$f.part"; echo "kept the row of $f (HTTP $c)"; fi
           done < /tmp/want.txt
           for p in data/fsa/*; do
-            case "$p" in *.xlsx|*.xls|*.pdf|*.csv|*.zip|*/manifest.tsv) continue;; esac
+            case "$p" in *.xlsx|*.xls|*.pdf|*.csv|*.zip|*.part|*/manifest.tsv|*/urls.txt) continue;; esac
             if head -c 200 "$p" | grep -qi '<!doctype html'; then
               grep -o -i -E 'https://www\.fsa\.usda\.gov/sites/default/files/[^"<> ]+\.(xlsx|xls|csv|pdf|zip)' "$p" | sort -u | while read -r u; do
                 n="data/fsa/$(basename "$u" | sed 's/%20/_/g; s/%28/(/g; s/%29/)/g; s/[^A-Za-z0-9._-]/_/g')"
-                if curl -sSL --retry 3 --retry-delay 20 --retry-all-errors -m 120 -A "$UA" "$u" -o "$n"; then
-                  printf '%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$n" "$(wc -c < "$n")" "$u" >> data/fsa/manifest.tsv; echo "file $n $(wc -c < "$n")"
-                fi
+                c=$(get "$u" "$n.part")
+                if [ "$c" = "200" ]; then mv "$n.part" "$n"; row "$n" "$u"; echo "file $n $(wc -c < "$n")"
+                else rm -f "$n.part"; echo "kept the row of $n (HTTP $c)"; fi
               done
               rm -f "$p"
             fi

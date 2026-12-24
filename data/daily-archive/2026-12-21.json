@@ -1,0 +1,568 @@
+{
+  "headline": "January soybeans gain 24¼¢ to $12.95½",
+  "lead": "January soybeans are at $12.95½ overnight, up 24¼¢ from Friday's $12.71¼ settle. Soybean meal is at $346.00 overnight, up 2.6% from Friday's $337.30 settle. Beans and meal are leading the grains again as South American weather comes back into view.",
+  "teaser": "Soybeans and meal lead the grains higher overnight; corn and wheat move too.",
+  "one_number": {
+    "value": "2.56",
+    "unit": "Nov '27 beans to Dec '27 corn ratio",
+    "context": "The planting ratio for next year's crop. It uses next year's contracts, so it is a number for the 2027 acreage talk, not a call."
+  },
+  "sections": [
+    {
+      "title": "Beans and meal lead",
+      "body": "- January soybeans are at $12.95½ overnight, up 24¼¢ from Friday's $12.71¼ settle. Soybean meal is at $346.00 overnight, up 2.6% from Friday's $337.30 settle.",
+      "conviction_level": "medium",
+      "overnight_surprise": true
+    },
+    {
+      "title": "Cattle and hogs firm",
+      "body": "- Livestock futures have no overnight session, so these are Friday's settles.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "USDA says where 1.5 million new base acres would go",
+      "body": "The USDA says it knows where the new base acres would land, which matters for ARC and PLC payments.",
+      "tag": "POLICY",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQenpMb3VqZXdtX25PM0Yxblp3U0dZV0V4WU5BOGEwWWhfQXdzd2Y1SFVScG82QWFWbmhud0JpVUI3b19ZMGJ4ZzhUU1VTRmNZQmhLaUd3WFVUbFRrcHJqeEtqZHNGeTZxWnZYRW1UeS01a25PS2VYQ1gzSVRGQkdkc2VHbmZmMXVqVFphS19iREhLemFkb1FpdEJyOHdndw?oc=5",
+      "source": "Successful Farming",
+      "news_id": "N3"
+    },
+    {
+      "title": "EPA drops DEF shutdown rules for diesel engines",
+      "body": "Trucks and tractors no longer have to derate when diesel exhaust fluid runs low.",
+      "tag": "INPUTS",
+      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPR0NvMGpobTQ2OUg5bUhZQS1SZ0Q1MjQ3VmZjZ1hCNnhuWUtlYWtNY1ZabVh2QXJoM0NaZHh6YUlGTFVJVGN3b25zMUNOM3BkOGM1V3lBWDVPRXJ4ZVRzdmZOV0kwRTRfc0t5Q041TkRpd2E4YkpRQXhrU3Mya1VJMmdRUUJLbFd1dTY0MEFqbjlJd2wwOHkzOUwyRjMxMnZzeF8xT3RhUGZwdlUxZkE?oc=5",
+      "source": "AgWeb",
+      "news_id": "N19"
+    },
+    {
+      "title": "Screwworm hit a South Texas herd; rancher shares what he learned",
+      "body": "A first-hand account of managing an outbreak in a cattle herd.",
+      "tag": "DISEASE",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZEVOa0xTSnd5SlNIRmdTNkpzNFFGNTZCd2lWRXdReTlMZVBzRmhjdk42WHlkLVZtanBWR29VbzRHZW1yMElUUVRLVVJZeEtqblZLMzhMTzdidjhGSW55d2RuVEtudlNWcVNQTGtEYmI2WUdaR2lPSU5HT2pjaTI4UzBfNUE5Z3FlSVVKSzRadThVSWtSanJtNFNSVVpMMVdybEthTWFHNkxfWEk?oc=5",
+      "source": "Drovers Magazine",
+      "news_id": "N1"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Today, 10:00 a.m. CT",
+      "desc": "USDA Export Inspections."
+    },
+    {
+      "time": "Tuesday, Dec 22, 2:00 p.m. CT",
+      "desc": "USDA Milk Production."
+    }
+  ],
+  "source_summary": "CME and CBOT futures, USDA, AgWeb, Reuters, Drovers, Successful Farming",
+  "date": "Monday, December 21, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 3,
+    "word_count": 193,
+    "news_coverage": {
+      "ok": 16,
+      "total": 26,
+      "items": 92,
+      "dark": [
+        "nass.usda.gov",
+        "eia.gov",
+        "agproud.com",
+        "brownfieldagnews.com",
+        "porkbusiness.com",
+        "farmpolicynews.illinois.edu",
+        "farmdocdaily.illinois.edu",
+        "extension.iastate.edu",
+        "extension.purdue.edu",
+        "cpc.ncep.noaa.gov"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "lead": [
+        "$12.95½",
+        "24¼¢",
+        "$12.71¼",
+        "$346.00",
+        "2.6%",
+        "$337.30"
+      ],
+      "sections": [
+        "$12.95½",
+        "24¼¢",
+        "$12.71¼",
+        "$346.00",
+        "2.6%",
+        "$337.30",
+        "$4.49",
+        "7¾¢",
+        "$4.41¼",
+        "$5.57½",
+        "7¢",
+        "$5.50½",
+        "$217.95",
+        "0.9%",
+        "$215.95",
+        "$58.375",
+        "0.9%",
+        "$57.85"
+      ],
+      "headline": [
+        "24¼¢",
+        "$12.95½"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.49
+      ],
+      "beans": [
+        12.95
+      ],
+      "wheat": [
+        5.57
+      ],
+      "oats": [
+        3.61
+      ],
+      "cattle": [
+        217.95
+      ],
+      "feeders": [
+        317.575
+      ],
+      "hogs": [
+        58.375
+      ],
+      "milk": [
+        17.08
+      ],
+      "meal": [
+        346.0
+      ],
+      "soyoil": [
+        58.94
+      ],
+      "crude": [
+        80.9
+      ],
+      "natgas": [
+        3.52
+      ],
+      "gold": [
+        3658.5
+      ],
+      "silver": [
+        42.88
+      ],
+      "dollar": [
+        106.17
+      ],
+      "sp500": [
+        7301.33
+      ]
+    }
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "locked_prices": {
+    "corn": 4.49,
+    "corn-dec": 4.825,
+    "beans": 12.955,
+    "beans-nov": 12.3625,
+    "wheat": 5.575,
+    "oats": 3.6125,
+    "cattle": 217.95,
+    "feeders": 317.57501,
+    "hogs": 58.375,
+    "milk": 17.08,
+    "meal": 346.0,
+    "soyoil": 58.94,
+    "crude": 80.9,
+    "natgas": 3.52,
+    "gold": 3658.5,
+    "silver": 42.88,
+    "dollar": 106.17,
+    "sp500": 7301.33008,
+    "bitcoin": 45106.17969
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.4125,
+      "pct": 1.7564,
+      "kind": "last",
+      "at": "2026-12-21T12:01:31Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "contract": "Mar '27",
+      "prev_net": -0.0025
+    },
+    "corn-dec": {
+      "prev": 4.7625,
+      "pct": 1.3123,
+      "kind": "last",
+      "at": "2026-12-21T12:01:25Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": 0.025
+    },
+    "beans": {
+      "prev": 12.7125,
+      "pct": 1.9076,
+      "kind": "last",
+      "at": "2026-12-21T12:01:33Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "contract": "Jan '27",
+      "prev_net": 0.1175
+    },
+    "beans-nov": {
+      "prev": 12.19,
+      "pct": 1.4151,
+      "kind": "last",
+      "at": "2026-12-21T12:01:26Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": 0.1225
+    },
+    "wheat": {
+      "prev": 5.505,
+      "pct": 1.2716,
+      "kind": "last",
+      "at": "2026-12-21T12:01:35Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "contract": "Mar '27",
+      "prev_net": -0.02
+    },
+    "oats": {
+      "prev": 3.5425,
+      "pct": 1.976,
+      "kind": "last",
+      "at": "2026-12-21T12:01:30Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": 0.005
+    },
+    "cattle": {
+      "prev": 215.95,
+      "pct": 0.9261,
+      "kind": "settle",
+      "date": "2026-12-18",
+      "prev_date": "2026-12-17",
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 317.275,
+      "pct": 0.0946,
+      "kind": "settle",
+      "date": "2026-12-18",
+      "prev_date": "2026-12-17",
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 57.85,
+      "pct": 0.9075,
+      "kind": "settle",
+      "date": "2026-12-18",
+      "prev_date": "2026-12-17",
+      "contract": "Feb '27"
+    },
+    "milk": {
+      "prev": 17.09,
+      "pct": -0.0585,
+      "kind": "last",
+      "at": "2026-12-21T12:01:45Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "contract": "Dec '26",
+      "prev_net": -0.01
+    },
+    "meal": {
+      "prev": 337.3,
+      "pct": 2.5793,
+      "kind": "last",
+      "at": "2026-12-21T12:01:44Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": 4.5
+    },
+    "soyoil": {
+      "prev": 58.44,
+      "pct": 0.8556,
+      "kind": "last",
+      "at": "2026-12-21T12:01:44Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": 0.52
+    },
+    "crude": {
+      "prev": 81.25,
+      "pct": -0.4308,
+      "kind": "last",
+      "at": "2026-12-21T12:01:47Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": -0.26
+    },
+    "natgas": {
+      "prev": 3.571,
+      "pct": -1.4282,
+      "kind": "last",
+      "at": "2026-12-21T12:01:48Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": -0.036
+    },
+    "gold": {
+      "prev": 3677.8999,
+      "pct": -0.5275,
+      "kind": "last",
+      "at": "2026-12-21T12:01:48Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": -56.7002
+    },
+    "silver": {
+      "prev": 42.746,
+      "pct": 0.3135,
+      "kind": "last",
+      "at": "2026-12-21T12:01:48Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18",
+      "prev_net": -0.576
+    },
+    "dollar": {
+      "prev": 106.29,
+      "pct": -0.1129,
+      "kind": "last",
+      "at": "2026-12-21T12:01:51Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-18"
+    },
+    "sp500": {
+      "prev": 7196.6001,
+      "pct": 1.4553,
+      "kind": "settle",
+      "date": "2026-12-18",
+      "prev_date": "2026-12-17"
+    },
+    "bitcoin": {
+      "prev": 46406.3281,
+      "pct": -2.8017,
+      "kind": "last",
+      "at": "2026-12-21T12:01:51Z",
+      "date": "2026-12-21",
+      "prev_date": "2026-12-20"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-21T12:01:51Z",
+    "quote_session": "2026-12-21",
+    "prev_close_session": "2026-12-18"
+  },
+  "basis_wow": {
+    "print": false,
+    "rows": [
+      {
+        "st": "OH",
+        "name": "Ohio",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 56,
+        "moved": 36,
+        "companies": 21
+      }
+    ],
+    "why": "the same states within 5 cents of the last print",
+    "snapshot": "2026-12-21T10:38:23Z"
+  },
+  "chart_series": {
+    "corn": [
+      4.5825,
+      4.535,
+      4.555,
+      4.465,
+      4.44,
+      4.45,
+      4.4375,
+      4.3775,
+      4.415,
+      4.4125
+    ],
+    "soybeans": [
+      12.5475,
+      12.645,
+      12.695,
+      12.72,
+      12.6425,
+      12.54,
+      12.405,
+      12.42,
+      12.595,
+      12.7125
+    ]
+  },
+  "chart_dates": [
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ],
+    "soybeans": [
+      "2026-12-07",
+      "2026-12-08",
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
+    ]
+  },
+  "chart_window": "Dec 7 - Dec 18",
+  "quote_strip": {
+    "asof": "2026-12-21T12:01:51Z",
+    "session": "2026-12-21",
+    "vs_session": "2026-12-18",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.49,
+        "prev": 4.4125,
+        "pct": 1.7564,
+        "kind": "last",
+        "at": "2026-12-21T12:01:31Z"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.955,
+        "prev": 12.7125,
+        "pct": 1.9076,
+        "kind": "last",
+        "at": "2026-12-21T12:01:33Z"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.575,
+        "prev": 5.505,
+        "pct": 1.2716,
+        "kind": "last",
+        "at": "2026-12-21T12:01:35Z"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Month to date",
+      "window": "month",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−15 1/2¢ (−3.39%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+10 1/4¢ (+0.81%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−38 1/2¢ (−6.54%)"
+        }
+      ]
+    }
+  ],
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-21T12:05:46.920077+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 3,
+  "surprises": [
+    {
+      "commodity": "Soybeans (nearby)",
+      "key": "beans",
+      "price": "$12.95½/bu",
+      "pct_change": 1.9076,
+      "direction": "up",
+      "surprise_magnitude": 1.3
+    },
+    {
+      "commodity": "Soybean Meal",
+      "key": "meal",
+      "price": "$346.00",
+      "pct_change": 2.5793,
+      "direction": "up",
+      "surprise_magnitude": 1.3
+    },
+    {
+      "commodity": "Corn (nearby)",
+      "key": "corn",
+      "price": "$4.49/bu",
+      "pct_change": 1.7564,
+      "direction": "up",
+      "surprise_magnitude": 1.2
+    }
+  ],
+  "price_validation_clean": true,
+  "market_closed": false,
+  "market_status_reason": "open",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2026-12-21",
+    "move_date": null,
+    "ledger": [],
+    "withheld": []
+  },
+  "first_published_at": "2026-12-21T12:05:46.920077+00:00"
+}

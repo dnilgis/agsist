@@ -361,6 +361,10 @@
    "to": "/cash-bids/illinois/",
    "since": "2026-12-11"
   },
+  "cash-bids/illinois/elburn.html": {
+   "to": "/cash-bids/illinois/",
+   "since": "2026-12-22"
+  },
   "cash-bids/indiana/hamilton.html": {
    "to": "/cash-bids/indiana/",
    "since": "2026-12-11"
@@ -408,6 +412,10 @@
   "cash-bids/minnesota/klossner.html": {
    "to": "/cash-bids/minnesota/",
    "since": "2026-12-09"
+  },
+  "cash-bids/north-dakota/center.html": {
+   "to": "/cash-bids/north-dakota/",
+   "since": "2026-12-21"
   },
   "cash-bids/texas/morton.html": {
    "to": "/cash-bids/texas/dumas",

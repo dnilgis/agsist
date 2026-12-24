@@ -3,7 +3,7 @@
 
    1. AgPxStamp: what the price stamp says. A quote the price file marks a
       settle (close_kind "settle") reads "Oct 16 settle"; a trade reads
-      "Read 1:46 pm CT; quotes delayed 10 to 25 min" (when the site read it),
+      "Read 1:46 pm CT; an hourly snapshot" (when the site read it),
       or "Last trade at the 1:20 pm CT bell, change from the Nov 10 settle;
       settle not posted yet" after the close (change(): the one pair rule). A quote with no close_kind says "Updated <time> CT". Always
       Central time, always named.
@@ -102,6 +102,17 @@
     return null;
   }
   function isTradingDay(iso) { var w = wdOf(tOf(iso)); return w >= 1 && w <= 5 && !holidayName(iso); }
+  /* EARLY CLOSES (Dec 21 2026). CBOT grains end the day session at 12:05 pm CT on these days instead of
+     1:20 pm (the day after Thanksgiving and Christmas Eve when it is a weekday that is not the observed
+     holiday). Dec 24 2027 is the observed Christmas holiday (HOL above), so it is not here. */
+  var EARLY = { '2026-11-27': '12:05', '2026-12-24': '12:05', '2027-11-26': '12:05' };
+  function earlyClose(iso) { return EARLY[iso] || null; }
+  function shiftIso(iso, n) { return isoOf(tOf(iso) + n * DAY); }
+  /* Does the overnight session open at 7 pm CT on this Central calendar day? Only when the next day is a
+     trading day: no session the evening before a holiday (Dec 24, Dec 31) or a weekend. Sunday opens
+     before a trading Monday, and a holiday's evening opens before a trading day (bid-age.js ovnLive reads
+     the Friday after Thanksgiving's morning as that session's overnight). */
+  function eveningSession(iso) { return isTradingDay(shiftIso(iso, 1)); }
   function ctIso(now) { var p = ct(now || new Date()); return p ? p.y + '-' + (p.m < 10 ? '0' : '') + p.m + '-' + (p.d < 10 ? '0' : '') + p.d : ''; }
 
   /* HOW OLD A SETTLE IS (2026-10-17, chaos-1). lag: the trading sessions
@@ -257,9 +268,11 @@
   function ovnWindow(now) {
     var p = ct(now == null ? new Date() : now);
     if (!p) return false;
-    var wd = new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(), m = p.hh * 60 + p.mm;
-    if (m >= 19 * 60) return wd <= 4;
-    return m < 8 * 60 + 30 && wd >= 1 && wd <= 5;
+    var iso = isoOf(Date.UTC(p.y, p.m - 1, p.d)), m = p.hh * 60 + p.mm;
+    /* the same next-day rule as the futures pages' session badge (eveningSession, Dec 21 2026): no
+       evening session before a holiday (Dec 24, Dec 31), and no overnight morning after one */
+    if (m >= 19 * 60) return eveningSession(iso);
+    return m < 8 * 60 + 30 && isTradingDay(iso) && eveningSession(shiftIso(iso, -1));
   }
   /* One line for under a price. fmt(px) and move(net) are the page's own
      formatters (plain text; this escapes them). With the overnight trade as
@@ -289,7 +302,9 @@
      15 minutes, so a grain or livestock quote is 10 to 25 minutes old in
      session (editorial-standards, terms). Energy, metals and the dollar can
      lag longer: those say "delayed" with no minutes. */
-  var DELAY = 'quotes delayed 10 to 25 min';
+  var DELAY = 'an hourly snapshot';
+  /* CME DS-45 (owner option a, Dec 21, 2026): the one label for a futures snapshot (scripts/ds45.py LABEL) */
+  var SNAP = 'CME futures, hourly snapshot at ';
   var DELAY_ROOTS = /^(ZC|ZS|ZW|KE|MW|ZO|ZM|ZL|ZR|LE|GF|HE)/;
   function delayWords(q) { return DELAY_ROOTS.test(String((q && q.ticker) || '')) ? DELAY : 'delayed quote'; }
   /* When a trade price is from (stampParts): the time the site READ it, never
@@ -302,6 +317,8 @@
   function stampParts(q, fetched, now) {
     var k = q && q.close_kind;
     if (k === 'settle') { var d = isoDay(q.settle_date || q.close_date, now); if (d) return { kind: 'settle', at: d }; }
+    /* CME DS-45 (Dec 21, 2026): a futures price is the hourly snapshot taken at HH:05 CT (fetch_prices snapshot_at) */
+    if (k === 'last' && q.snapshot_at) { var sa = clock(q.snapshot_at, now); if (sa) return { kind: 'snapshot', at: sa }; }
     if (k === 'last') {
       var ov = overnight(q), rd = fetched || q.close_time, ctm = q.close_time ? Date.parse(q.close_time) : NaN, ftm = fetched ? Date.parse(fetched) : NaN;
       if (ov && ov.hero) { var o = clock(rd, now); if (o) return { kind: 'overnight', at: o }; }
@@ -315,8 +332,8 @@
     var u = fetched ? clock(fetched, now) : '';
     return u ? { kind: 'updated', at: u } : null;
   }
-  /* The stamp for one quote: "Oct 16 settle" | "Read 1:05 pm CT; quotes delayed 10 to 25 min" |
-     "Overnight trade read 11:45 pm CT; quotes delayed 10 to 25 min" (overnight() hero) |
+  /* The stamp for one quote: "Oct 16 settle" | "Read 1:05 pm CT; an hourly snapshot" |
+     "Overnight trade read 11:45 pm CT; an hourly snapshot" (overnight() hero) |
      "Last trade at the 1:20 pm CT bell, change from the Nov 10 settle; settle not posted yet" |
      "Updated 1:46 am CT" */
   /* withChange: the stamp sits beside a printed change (html()), so after the bell it names the settle that change is from */
@@ -325,30 +342,35 @@
     if (!s) return '';
     if (!withChange) s.vs = '';
     if (s.kind === 'settle') return s.at + ' settle';
+    if (s.kind === 'snapshot') return SNAP + s.at;
     if (s.kind === 'read') return 'Read ' + s.at + '; ' + delayWords(q);
     if (s.kind === 'overnight') return 'Overnight trade read ' + s.at + '; ' + delayWords(q);
     if (s.kind === 'bell') return (DELAY_ROOTS.test(String(q.ticker || '')) ? 'Last trade at the ' + s.at + ' bell' : 'Last trade ' + s.at) +
       (s.vs ? ', change from the ' + s.vs + ' settle' : '') + (DELAY_ROOTS.test(String(q.ticker || '')) ? '; settle not posted yet' : '; delayed quote');
     return 'Updated ' + s.at;
   }
-  /* A whole board: "Oct 16 settle where posted, latest delayed trade otherwise. Read 1:46 am CT" */
+  /* A whole board: "Oct 16 settle where posted, hourly snapshot at 1:05 am CT otherwise. Read 1:46 am CT"
+     (the twin of seed_static.mk_board, word for word). A last trade with no snapshot time is a finished
+     session's close: the DS-45 file writes one for energy and metals once their session has ended (a weekend,
+     a holiday), so the board says "last trade before the close", never "snapshot" (Dec 22, 2026). */
   /* 2026-10-20: cards on different settle dates show the range ("Oct 16 to
      Oct 19 settles"), never the newest alone (a card one session behind read
      as current). Twin: seed_static.py mk_board. */
   function board(quotes, keys, fetched, now) {
-    var st = '', lo = '', last = 0, n = 0;
+    var st = '', lo = '', last = 0, n = 0, snap = '';
     (keys || Object.keys(quotes || {})).forEach(function (k) {
       var q = quotes && quotes[k];
       if (!q || q.close == null) return;
       n++;
-      if (q.close_kind === 'settle') { var d = q.settle_date || q.close_date || ''; if (d > st) st = d; if (d && (!lo || d < lo)) lo = d; } else last++;
+      if (q.close_kind === 'settle') { var d = q.settle_date || q.close_date || ''; if (d > st) st = d; if (d && (!lo || d < lo)) lo = d; } else { last++; if (q.snapshot_at && q.snapshot_at > snap) snap = q.snapshot_at; }
     });
     var read = fetched ? clock(fetched, now) : '', out;
     if (!n) return read ? 'Read ' + read : '';
     var sw = st ? (lo && lo !== st ? isoDay(lo, now) + ' to ' + isoDay(st, now) + ' settles' : isoDay(st, now) + ' settle') : '';
+    var sn = snap ? clock(snap, now) : '';
     if (st && !last) out = sw;
-    else if (st) out = sw + ' where posted, latest delayed trade otherwise';
-    else out = 'Latest delayed trades';
+    else if (st) out = sw + ' where posted, ' + (sn ? 'hourly snapshot at ' + sn : 'last trade before the close') + ' otherwise';
+    else out = sn ? SNAP + sn : 'Last trades before the close';
     return out + (read ? '. Read ' + read : '');
   }
   /* The same moment in the few words a small box holds (a card, the hero, a status line): the
@@ -358,6 +380,7 @@
     var s = stampParts(q, fetched, now);
     if (!s) return '';
     if (s.kind === 'settle') return s.at + ' settle';
+    if (s.kind === 'snapshot') return 'Snapshot ' + s.at;
     if (s.kind === 'read') return 'Read ' + s.at + ', delayed';
     if (s.kind === 'overnight') return 'Overnight, read ' + s.at;
     /* the settle the change is from is in the title (stamp withChange): a longer line wrapped and moved the page at 390 px */
@@ -368,7 +391,7 @@
   function html(q, fetched, now) {
     var s = shortStamp(q, fetched, now), full = stamp(q, fetched, now, true);
     if (!s) return '';
-    var sp = stampParts(q, fetched, now), t = sp && sp.kind === 'bell' ? q.close_time : (fetched || (q && q.close_time) || '');
+    var sp = stampParts(q, fetched, now), t = sp && sp.kind === 'bell' ? q.close_time : sp && sp.kind === 'snapshot' ? q.snapshot_at : (fetched || (q && q.close_time) || '');
     var dt = (q && q.close_kind === 'settle' && (q.settle_date || q.close_date)) || t;
     /* a settle the file should have moved past says how old it is; past
        OLD_SESSIONS it is greyed like any stale stamp (asof.css is-stale) */
@@ -434,7 +457,9 @@
     var q = quoteFor(prices, r.contract), cash = null, on = '';
     if (q && q.close_date && (now - Date.parse(q.close_date + 'T18:00:00Z')) / DAY <= 5) {
       var v = Math.round(Math.round((q.close + r.median * 100) * 1e6) / 1e6) / 100;
-      if (v > 0) { cash = v; on = q.close_kind === 'settle' ? 'the ' + isoDay(q.settle_date || q.close_date, now) + ' settle' : 'the latest delayed trade'; }
+      /* CME DS-45 (Dec 21, 2026): a trade price is the hourly HH:05 CT snapshot, named with its time */
+      var sa = q.close_kind === 'last' && q.snapshot_at ? clock(q.snapshot_at, now) : '';
+      if (v > 0) { cash = v; on = q.close_kind === 'settle' ? 'the ' + isoDay(q.settle_date || q.close_date, now) + ' settle' : sa ? 'the hourly snapshot at ' + sa : 'the latest trade'; }
     }
     return { crop: ok[1], name: s.name, fut: fut, label: r.label || r.contract, contract: r.contract, median: r.median,
       basis: basisWords(r.median), n: r.n, companies: r.companies, cash: cash, on: on, asOf: asOf ? MON[asOf.m - 1] + ' ' + asOf.d : '' };
@@ -460,12 +485,16 @@
      figures, for a reader with a saved state, so the page holds the space
      the line will take (2026-10-19 phone audit: the homepage moved down
      70 to 170px when it arrived). The page shows it hidden (.pl-wait). The longest
-     common shape: "the latest delayed trade" and the company count (Nov 10 2026). */
+     common shape: "the hourly snapshot at 10:05 am CT" (DS-45, Dec 21 2026) and the company count (Nov 10 2026). */
   function placeholder(st, crops) {
     var l = [];
     (crops || []).forEach(function (crop) {
       var c = (CROPS[crop] || [])[0];
-      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + c[1] + ':</b> basis <b>00¢ under</b> ' + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$0.00</b> cash on the latest delayed trade. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
+      /* the widest real shape (Dec 23 2026: Wisconsin SRW wheat read "110¢ under Chicago Mar '27" and took
+         one more line than "00¢ under Dec '00" at 390 px): a three-figure basis, wheat's longest class and
+         exchange ("spring wheat", "Minneapolis"), a two-figure soybean price */
+      var w = crop === 'wheat';
+      if (c && NAMES[st]) l.push('<b>' + esc(NAMES[st]) + ' ' + (w ? 'spring wheat' : c[1]) + ':</b> basis <b>000¢ under</b> ' + (w ? 'Minneapolis ' : '') + (crop === 'soybeans' ? 'Nov' : 'Dec') + " '00 futures, about <b>$" + (crop === 'soybeans' ? '00.00' : '0.00') + "</b> cash on the hourly snapshot at 10:05 am CT. <span class=\"pl-s\">The median of 000 elevators, 00 companies, Oct 00.</span>");
     });
     return l.length ? l.join('<br>') + ' <a href="/cash-bids" tabindex="-1">Bids near you &rarr;</a>' : '';
   }
@@ -527,7 +556,7 @@
     return { key: key, q: d, label: label(d.ticker) || null };
   }
 
-  var api = { headline: headline, harvest: harvest, stamp: stamp, stampParts: stampParts, change: change, pairGuard: pairGuard, shortStamp: shortStamp, DELAY: DELAY, overnight: overnight, overnightHtml: overnightHtml, ovnWindow: ovnWindow, board: board, boardAge: boardAge, settleAge: settleAge, OLD_SESSIONS: OLD_SESSIONS, isTradingDay: isTradingDay, holidayName: holidayName,
+  var api = { headline: headline, harvest: harvest, stamp: stamp, stampParts: stampParts, change: change, pairGuard: pairGuard, shortStamp: shortStamp, DELAY: DELAY, overnight: overnight, overnightHtml: overnightHtml, ovnWindow: ovnWindow, board: board, boardAge: boardAge, settleAge: settleAge, OLD_SESSIONS: OLD_SESSIONS, isTradingDay: isTradingDay, holidayName: holidayName, earlyClose: earlyClose, EARLY: EARLY, eveningSession: eveningSession,
     deadFrom: deadFrom, expired: expired, roll: roll, html: html, clock: clock, readState: readState, zipState: zipState, label: label, cell: cell, lines: lines, build: build, nearLine: nearLine, placeholder: placeholder, NAMES: NAMES };
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   root.AgPxStamp = api;
@@ -543,7 +572,7 @@
   };
   function settle(el, h) {
     /* the line keeps at least the box it held, so a shorter line (a settle instead of "the latest
-       delayed trade") never pulls the page up (CLS sweep, Nov 10 2026) */
+       hourly snapshot") never pulls the page up (CLS sweep, Nov 10 2026) */
     if (el.classList.contains('pl-wait') && h) { var hh = el.getBoundingClientRect().height; if (hh > 0) el.style.minHeight = hh + 'px'; }
     el.classList.remove('pl-wait'); el.removeAttribute('aria-hidden');
     if (h) { el.innerHTML = h; el.hidden = false; } else { el.hidden = true; el.innerHTML = ''; }

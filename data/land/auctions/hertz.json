@@ -1,11 +1,11 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-21",
  "credit": "Results reported by Hertz Farm Management",
  "credit_url": "https://www.hertz.ag/real-estate/results",
  "last_run": {
-  "captured": "2026-12-14",
+  "captured": "2026-12-21",
   "kept": 17,
-  "no_result": 6,
+  "no_result": 7,
   "pages": 1,
   "parcels_partly_reported": 1,
   "records_seen": 25,

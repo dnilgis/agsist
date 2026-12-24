@@ -5,8 +5,8 @@
      /data/land-sales/latest.json     the newest monthly update in brief
      /data/land-sales/<st>.json       each county's latest few sales with the township point
    Names (a site rule, Oct 27): never in a page. A "Show buyer and seller" button
-   (button.ls-nm[data-ls-id][data-ls-f]) loads them on tap from /data/land/names/..., a folder
-   robots.txt blocks, with a "Remove my name" link beside them.
+   (button.ls-nm[data-ls-id][data-ls-f]) loads them on tap: the button names /data/land/names/..., and the worker
+   answers that one file (Dec 21, 2026: no names file is on the site any more), with a "Remove my name" link beside them.
 
    What it draws, each only where its host is:
      button.ls-nm                          the names tap (land-sales pages, and every block below)
@@ -60,6 +60,9 @@
   }
 
   /* ── the names tap ───────────────────────────────────────────── */
+  /* Since Dec 21, 2026 the names are not files on this site: the worker answers one file on the tap, by the path the
+     page names (workers/subs-worker.js v5.87, GET /land-names). A file it does not have reads as did not load. */
+  var NAMES_API = 'https://agsist-api.dnilgis.workers.dev/land-names?f=';
   function removeHref(id) {
     return 'mailto:' + REMOVE_TO + '?subject=' + encodeURIComponent('Remove my name, farm sale ' + id)
       + '&body=' + encodeURIComponent('Please take my name off farm sale ' + id + ' on agsist.com.');
@@ -78,7 +81,7 @@
     var id = b.getAttribute('data-ls-id'), f = b.getAttribute('data-ls-f');
     if (!id || !/^\/data\/land\/names\//.test(f || '')) return;
     b.setAttribute('aria-busy', 'true'); b.textContent = 'Loading names';
-    get(f).then(function (d) {
+    get(NAMES_API + encodeURIComponent(f)).then(function (d) {
       b.removeAttribute('aria-busy');
       if (!d) { b.textContent = 'Names did not load. Tap to try again'; return; }
       var v = (d.sales && id in d.sales) ? d.sales[id] : (d.buyers && id in d.buyers) ? d.buyers[id] : null;

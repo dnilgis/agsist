@@ -1,10 +1,6 @@
 {
  "about": "Pointer pages for retired pages: path, where it sends readers, and the date retired.",
  "pointers": {
-  "rain/alabama/bullock-county.html": {
-   "to": "/rain/alabama",
-   "since": "2026-12-05"
-  },
   "rain/alabama/marengo-county.html": {
    "to": "/rain/alabama",
    "since": "2026-11-30"
@@ -41,6 +37,10 @@
    "to": "/rain/california",
    "since": "2026-12-12"
   },
+  "rain/florida/hendry-county.html": {
+   "to": "/rain/florida",
+   "since": "2026-12-21"
+  },
   "rain/florida/okeechobee-county.html": {
    "to": "/rain/florida",
    "since": "2026-12-19"
@@ -69,9 +69,17 @@
    "to": "/rain/indiana",
    "since": "2026-11-15"
   },
+  "rain/iowa/crawford-county.html": {
+   "to": "/rain/iowa",
+   "since": "2026-12-22"
+  },
   "rain/iowa/kossuth-county.html": {
    "to": "/rain/iowa",
    "since": "2026-12-16"
+  },
+  "rain/iowa/worth-county.html": {
+   "to": "/rain/iowa",
+   "since": "2026-12-22"
   },
   "rain/kansas/jewell-county.html": {
    "to": "/rain/kansas",
@@ -81,6 +89,10 @@
    "to": "/rain/kentucky",
    "since": "2026-11-12"
   },
+  "rain/kentucky/hickman-county.html": {
+   "to": "/rain/kentucky",
+   "since": "2026-12-23"
+  },
   "rain/kentucky/wayne-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-10-14"
@@ -88,10 +100,6 @@
   "rain/louisiana/st-helena-parish.html": {
    "to": "/rain/louisiana",
    "since": "2026-11-10"
-  },
-  "rain/maryland/talbot-county.html": {
-   "to": "/rain/maryland",
-   "since": "2026-12-09"
   },
   "rain/michigan/crawford-county.html": {
    "to": "/rain/michigan",
@@ -104,6 +112,10 @@
   "rain/michigan/wexford-county.html": {
    "to": "/rain/michigan",
    "since": "2026-12-20"
+  },
+  "rain/minnesota/jackson-county.html": {
+   "to": "/rain/minnesota",
+   "since": "2026-12-21"
   },
   "rain/minnesota/watonwan-county.html": {
    "to": "/rain/minnesota",
@@ -121,6 +133,10 @@
    "to": "/rain/mississippi",
    "since": "2026-12-14"
   },
+  "rain/mississippi/jefferson-county.html": {
+   "to": "/rain/mississippi",
+   "since": "2026-12-22"
+  },
   "rain/mississippi/union-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-03"
@@ -128,6 +144,10 @@
   "rain/mississippi/yalobusha-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-12"
+  },
+  "rain/missouri/atchison-county.html": {
+   "to": "/rain/missouri",
+   "since": "2026-12-23"
   },
   "rain/missouri/clark-county.html": {
    "to": "/rain/missouri",
@@ -165,6 +185,10 @@
    "to": "/rain/nebraska",
    "since": "2026-12-12"
   },
+  "rain/nebraska/colfax-county.html": {
+   "to": "/rain/nebraska",
+   "since": "2026-12-22"
+  },
   "rain/nebraska/dawson-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-12-12"
@@ -176,6 +200,10 @@
   "rain/nebraska/perkins-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-12-16"
+  },
+  "rain/north-carolina/columbus-county.html": {
+   "to": "/rain/north-carolina",
+   "since": "2026-12-22"
   },
   "rain/north-carolina/montgomery-county.html": {
    "to": "/rain/north-carolina",
@@ -189,6 +217,10 @@
    "to": "/rain/north-carolina",
    "since": "2026-12-12"
   },
+  "rain/north-dakota/foster-county.html": {
+   "to": "/rain/north-dakota",
+   "since": "2026-12-23"
+  },
   "rain/north-dakota/grant-county.html": {
    "to": "/rain/north-dakota",
    "since": "2026-12-12"
@@ -196,10 +228,6 @@
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
    "since": "2026-11-24"
-  },
-  "rain/north-dakota/sheridan-county.html": {
-   "to": "/rain/north-dakota",
-   "since": "2026-12-20"
   },
   "rain/oklahoma/harper-county.html": {
    "to": "/rain/oklahoma",
@@ -249,6 +277,10 @@
    "to": "/rain/texas",
    "since": "2026-12-18"
   },
+  "rain/texas/franklin-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-21"
+  },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
@@ -261,9 +293,17 @@
    "to": "/rain/texas",
    "since": "2026-12-15"
   },
+  "rain/texas/san-augustine-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-23"
+  },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
+  },
+  "rain/virginia/manassas-city.html": {
+   "to": "/rain/virginia",
+   "since": "2026-12-21"
   },
   "rain/virginia/richmond-county.html": {
    "to": "/rain/virginia",

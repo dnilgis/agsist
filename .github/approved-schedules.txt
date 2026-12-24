@@ -139,7 +139,7 @@ prf.yml	23 10 * * 3
 prf.yml	37 16 2 12 *
 price-stats.yml	40 21 * * 1-5
 price-watch.yml	51 * * * *
-prices.yml	11 * * * *
+prices.yml	35 * * * *
 radar-rain.yml	17 1,7,13,19 * * *
 rain-monthly.yml	41 14 2 * *
 refs.yml	23 9 3 * *

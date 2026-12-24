@@ -27,12 +27,20 @@
   function botCheck(s) { return /bot check|Cloudflare challenge/i.test(s.error || ''); }
   function refused(s) { return s.health === 'refused' && !s.emptyBoard; }
 
+  /* READS ON A SCHEDULE (components/bid-schedule.js, the one place the slots live). The bids network reads every
+     board a few times a trading day, so the day's last read is many hours old at the next open with nothing wrong.
+     A board's price stands while AgBidSchedule.publishes() says so (a set number of slots with no newer read),
+     never sooner than its old hour line. scripts/bid_schedule.py is the same rule in Python. */
+  var SCHED = (typeof module !== 'undefined' && module.exports && typeof require === 'function')
+    ? require('./bid-schedule.js') : (root && root.AgBidSchedule) || null;
+
   /* A board with a price on the site right now: last good read inside its line. */
   function current(s, now) {
     var c = t(s.checkedAt);
     if (c == null || !(s.rows > 0)) return false;
     var line = s.pasted === true ? PASTED_H : LIVE_H;
-    return (now - c) / 36e5 < line;
+    if ((now - c) / 36e5 < line) return true;
+    return !!(SCHED && SCHED.applies(s, now) && SCHED.publishes(c, now, line));
   }
 
   function health(index, now) {

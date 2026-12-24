@@ -86,7 +86,12 @@
       /* chaos-6: past the list date the sentence follows the gift line's own
          cutoffs (RainPrint.bizChristmasLine): ask through the print cutoff,
          then plainly after Christmas, and no Christmas clause after Dec 25 */
-      else if (px && R.bizChristmasLine) px.textContent = R.bizChristmasLine(chicagoToday(), j) + ' This year\u2019s print ships in January, once the full year\u2019s numbers are in.';
+      /* 2026-12-21: outside the Christmas dates the line is the page's own after text (data-after, the same words
+         loader.js and the bake on main put there): the next paragraph already says it ships within 3 business days */
+      else if (px && R.bizChristmasLine) {
+        var bl = R.bizChristmasLine(chicagoToday(), j);
+        px.textContent = (/^Any past year ships within /.test(bl) ? bl.replace(/^Any past year ships within [^.]*\.\s*/, '') : bl) + ' This year\u2019s print ships next January, once the full year\u2019s numbers are in.';
+      }
       else c2.textContent = 'ask me for dates';
     }
     var sb = $('rbz-sample-by'), sbt = sampleByLine(chicagoToday(), j.business_sample_by);

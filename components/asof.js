@@ -9,7 +9,7 @@
    stale: class "is-stale", data-stale, and a plain note ("2 days old").
 
    Feeds and when they go stale:
-     prices   more than 30 minutes of CBOT grain trading hours since the
+     prices   more than 90 minutes of CBOT grain trading hours since the
               stamp (Sun-Fri 7:00 pm-7:45 am and Mon-Fri 8:30 am-1:20 pm CT;
               exchange holidays are not known here)
      bids     not from today (Central time)
@@ -140,7 +140,7 @@
     if (!r) return { stale: false, note: '' };
     var age = now - r.t, s = false;
     var p = ct(r.t), q = ct(now);
-    if (feed === 'prices') s = tradingMinutes(r.t, now, 30) > 30;
+    if (feed === 'prices') s = tradingMinutes(r.t, now, 90) > 90;   /* hourly HH:05 snapshot, published about :30 (DS-45, Dec 21 2026) */
     else if (feed === 'bids') s = dayNum(q) !== dayNum(p);
     else if (feed === 'weather') s = age > 3 * 36e5;
     else if (feed === 'usda') s = age > 8 * 864e5;

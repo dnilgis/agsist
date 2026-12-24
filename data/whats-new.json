@@ -2,6 +2,69 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-23-cot-next-unset",
+   "date": "2026-12-23",
+   "title": "Funds report: next date not set",
+   "line": "CFTC has not set a day for the Christmas-week funds report. The page says so and names the next day CFTC lists, Dec 30.",
+   "link": "/cot"
+  },
+  {
+   "id": "2026-12-23-elevator-directory-public",
+   "date": "2026-12-23",
+   "title": "Elevator list checked against licence lists",
+   "line": "Elevators in site search are now checked against state and USDA grain licence lists; one not found there yet shows just its name and town.",
+   "link": "/cash-bids"
+  },
+  {
+   "id": "2026-12-23-honest-price-reader",
+   "date": "2026-12-23",
+   "title": "How futures prices are read",
+   "line": "Futures prices are read under the AGSIST name, never dressed up as a web browser. If the source says no, the page keeps the last good price with its date.",
+   "link": "/markets"
+  },
+  {
+   "id": "2026-12-22-close-label",
+   "date": "2026-12-22",
+   "title": "Weekend futures prices",
+   "line": "With energy and metals markets closed, the markets board and fertilizer page show the last trade before the close, not a snapshot.",
+   "link": "/markets"
+  },
+  {
+   "id": "2026-12-22-farm-bill-1222",
+   "date": "2026-12-22",
+   "title": "Farm bill status for Dec 22",
+   "line": "The new farm bill, H.R. 11270, passed the Senate 88 to 9 on Dec 18 and went to the President. The official record shows no signature yet.",
+   "link": "/farm-bill"
+  },
+  {
+   "id": "2026-12-22-removal-requests",
+   "date": "2026-12-22",
+   "title": "Removal requests and credits",
+   "line": "The privacy, terms and contact pages say how to have something about you taken down. Cash bid pages say AGSIST is not affiliated with the elevators named.",
+   "link": "/contact#remove"
+  },
+  {
+   "id": "2026-12-21-adm-poet-estimates",
+   "date": "2026-12-21",
+   "title": "Cash bids: ADM and POET locations",
+   "line": "Every ADM and POET Grain location stays listed, with a labelled price from nearby bids and a button to report a bid.",
+   "link": "/cash-bids/company/adm"
+  },
+  {
+   "id": "2026-12-21-basis-history-unread-boards",
+   "date": "2026-12-21",
+   "title": "Basis history leaves out boards we no longer read",
+   "line": "Basis history, sparklines and weekly state basis now leave out the elevators whose bid boards we no longer read. Past weeks were recomputed without them.",
+   "link": "/cash-bids"
+  },
+  {
+   "id": "2026-12-21-cash-bids-read-time",
+   "date": "2026-12-21",
+   "title": "Cash bids: when a board was read",
+   "line": "Cash bid cards now say when I last read a board, if not today. A price is marked old only after two scheduled reads pass with nothing newer.",
+   "link": "/cash-bids"
+  },
+  {
    "id": "2026-12-21-custom-rates-fixes",
    "date": "2026-12-21",
    "title": "Custom rates: your state first, fuller quote ranges",
@@ -9,11 +72,67 @@
    "link": "/custom-rates"
   },
   {
+   "id": "2026-12-21-daily-holidays",
+   "date": "2026-12-21",
+   "title": "Daily after a market holiday",
+   "line": "After a Friday market holiday, the weekend Daily now names the last day that traded, and the holiday issue is no longer rewritten that afternoon.",
+   "link": "/daily"
+  },
+  {
+   "id": "2026-12-21-daily-settles",
+   "date": "2026-12-21",
+   "title": "The Daily quotes settles",
+   "line": "AGSIST Daily now gives each futures price as the last settle out, with its day, and says when the next settles post. Price alerts name the time of the price.",
+   "link": "/daily"
+  },
+  {
+   "id": "2026-12-21-futures-holiday-hours",
+   "date": "2026-12-21",
+   "title": "Futures pages know the holiday hours",
+   "line": "The corn, soybean and wheat futures pages now show the Christmas Eve early close and read closed on Christmas and New Year's Day.",
+   "link": "/corn-futures-prices"
+  },
+  {
+   "id": "2026-12-21-futures-hourly-snapshot",
+   "date": "2026-12-21",
+   "title": "Futures: one snapshot an hour",
+   "line": "Futures prices are now a snapshot taken at five past each hour, Central time. A day's settle shows from 7 am CT the next morning.",
+   "link": "/markets"
+  },
+  {
+   "id": "2026-12-21-futures-labels-named",
+   "date": "2026-12-21",
+   "title": "Futures labels say what the price is",
+   "line": "Fast Facts, the price pages and grain tools label each futures price as the hourly snapshot with its time, or the settle with its day.",
+   "link": "/fast-facts"
+  },
+  {
+   "id": "2026-12-21-honest-readers",
+   "date": "2026-12-21",
+   "title": "Daily news and land auction rows",
+   "line": "The Daily's farm news now comes only from publishers that answer our reader directly. Two Pennsylvania auction results left the land sales pages.",
+   "link": "/daily"
+  },
+  {
    "id": "2026-12-21-prf-interval-card",
    "date": "2026-12-21",
    "title": "PRF: interval card fixes",
    "line": "The PRF interval card counts days left from today, says how old the rain data is, and no longer says won't pay on 2026 intervals.",
    "link": "/prf"
+  },
+  {
+   "id": "2026-12-21-privacy-names",
+   "date": "2026-12-21",
+   "title": "Farm sale names and the privacy page",
+   "line": "Farm sale buyer and seller names load one county at a time when you tap, not from files on the site. The privacy page names the email sender.",
+   "link": "/privacy"
+  },
+  {
+   "id": "2026-12-21-rain-print-year-end",
+   "date": "2026-12-21",
+   "title": "Rain Print: year-end dates",
+   "line": "Rain Print names the January a gift print ships in. In January, the year just finished comes first in the Year box.",
+   "link": "/rain-print"
   },
   {
    "id": "2026-12-19-gauge-ship-date",

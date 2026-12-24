@@ -11,7 +11,7 @@
 
    The page says which crop it is before loading this file:
      <script>window.AGSIST_FUTURES='corn'</script>
-     <script src="/components/futures.js?v=43"></script>
+     <script src="/components/futures.js?v=46"></script>
    Prices print through components/util.js (AG.px), which loads in the head. */
 (function(){
 'use strict';
@@ -896,29 +896,42 @@ function loadWasde(){
 
 
 
-// ============ MARKET SESSION (v13) ============
+// ============ MARKET SESSION (v13; holidays Dec 21 2026) ============
 // CME grain futures: Sun-Fri overnight 7:00 PM CT - 7:45 AM CT (next day),
 // Mon-Fri day session 8:30 AM CT - 1:20 PM CT.
+// Holidays and early closes come from the site's one exchange calendar (components/price-local.js:
+// isTradingDay, holidayName, earlyClose, eveningSession, the twin of scripts/contract_calendar.py):
+// a holiday is closed and named, a day before a holiday has no evening session (Dec 24, Dec 31),
+// and Christmas Eve's day session ends at 12:05 pm.
 // Returns {state:'open'|'overnight'|'closed', label, sub} where sub is a brief countdown/context.
-function computeMarketSession(){
-  // Get current Central Time using Intl
-  var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false});
-  var parts=fmt.formatToParts(new Date());
-  var dayName=parts.find(function(p){return p.type==='weekday';}).value; // Sun,Mon,Tue,Wed,Thu,Fri,Sat
-  var hourStr=parts.find(function(p){return p.type==='hour';}).value;
-  var minStr=parts.find(function(p){return p.type==='minute';}).value;
-  var hr=parseInt(hourStr,10); if(hr===24)hr=0; // some impls return 24 for midnight
-  var mn=parseInt(minStr,10);
+function computeMarketSession(now){
+  var at=now==null?new Date():new Date(now);
+  var fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false});
+  var parts=fmt.formatToParts(at);
+  function part(t){return parts.find(function(p){return p.type===t;}).value;}
+  var dayName=part('weekday'); // Sun,Mon,Tue,Wed,Thu,Fri,Sat
+  var hr=parseInt(part('hour'),10); if(hr===24)hr=0; // some impls return 24 for midnight
+  var mn=parseInt(part('minute'),10);
   var dayMap={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
   var dow=dayMap[dayName];
   var tod=hr*60+mn; // minutes since midnight CT
+  var DAYMS=864e5,base=Date.UTC(+part('year'),+part('month')-1,+part('day'));
+  function isoAt(k){return new Date(base+k*DAYMS).toISOString().slice(0,10);}
+  function wdAt(k){return new Date(base+k*DAYMS).getUTCDay();}
+  var iso=isoAt(0);
 
   var DAY_OPEN=8*60+30,    // 510  - 8:30 AM
       DAY_CLOSE=13*60+20,  // 800  - 1:20 PM
       OVN_OPEN=19*60,      // 1140 - 7:00 PM
       OVN_CLOSE=7*60+45;   // 465  - 7:45 AM
 
-  function pad2(n){return n<10?'0'+n:''+n;}
+  /* the exchange calendar; without the stamp helper, every weekday trades as before */
+  var P=(typeof window!=='undefined'&&window.AgPxStamp&&window.AgPxStamp.eveningSession)?window.AgPxStamp:null;
+  function trading(k){return P?P.isTradingDay(isoAt(k)):(wdAt(k)>=1&&wdAt(k)<=5);}
+  function evening(k){return P?P.eveningSession(isoAt(k)):(wdAt(k)<=4);}
+  var early=P&&P.earlyClose?P.earlyClose(iso):null;
+  var dayClose=early?parseInt(early,10)*60+parseInt(early.slice(-2),10):DAY_CLOSE;
+
   function untilToday(targetMin){
     var d=targetMin-tod;
     if(d<=0)return null;
@@ -931,48 +944,80 @@ function computeMarketSession(){
     if(h>=24){var dys=Math.floor(h/24);return dys+'d '+(h%24)+'h';}
     return (h>0?h+'h ':'')+m+'m';
   }
+  /* the next session start after now: a 7 pm evening open, or an 8:30 am day open with no overnight before it */
+  function nextOpen(){
+    for(var k=0;k<15;k++){
+      var c=[];
+      if(trading(k)&&!evening(k-1))c.push(DAY_OPEN);
+      if(evening(k))c.push(OVN_OPEN);
+      for(var i=0;i<c.length;i++)if(k*1440+c[i]>tod)return {k:k,min:c[i]};
+    }
+    return null;
+  }
+  var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function reopens(){
+    var n=nextOpen();
+    if(!n)return 'reopens later';
+    var d=new Date(base+n.k*DAYMS),t=n.min===OVN_OPEN?'7pm CT':'8:30am CT';
+    if(n.k===0)return 'reopens '+t;
+    return 'reopens '+DN[d.getUTCDay()]+' '+MN[d.getUTCMonth()]+' '+d.getUTCDate()+', '+t;
+  }
+  function closedOff(label){return {state:'closed',label:label,sub:reopens()};}
+  /* the usual weekend: closed from Friday's close to Sunday 7 pm before a trading Monday */
+  var sunK=dow===5?2:dow===6?1:dow===0?0:-1;
+  var plainWeekend=sunK>=0&&evening(sunK)&&(dow!==5||trading(0));
 
   // Saturday: closed all day until Sunday 7pm
   if(dow===6){
+    if(!plainWeekend)return closedOff('Weekend');
     var minsToSunOpen=(24-hr)*60-mn+OVN_OPEN; // rest of Sat + Sun until 7pm
     return {state:'closed',label:'Weekend',sub:'reopens Sun '+fmtUntil(minsToSunOpen)};
   }
-  // Sunday: closed until 7pm CT
+  // Sunday: closed until 7pm CT
   if(dow===0){
+    if(!plainWeekend)return closedOff('Weekend');
     if(tod<OVN_OPEN){
       return {state:'closed',label:'Weekend',sub:'reopens '+untilToday(OVN_OPEN)};
     }
     // Sunday >= 7pm: overnight session running into Monday 7:45am
-    var minsToMonOvnEnd=(24-hr)*60-mn+OVN_CLOSE;
     return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
   }
+  // A weekday holiday: closed and named; its evening opens at 7pm when the next day trades (a Monday holiday)
+  if(!trading(0)){
+    var hol=P&&P.holidayName?P.holidayName(iso):null;
+    if(tod>=OVN_OPEN&&evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
+    return closedOff(hol?'Closed for '+hol:'Market Closed');
+  }
   // Mon-Fri logic
-  // Pre-7:45 AM: still in overnight from last session
+  // Pre-7:45 AM: still in overnight from last session (none when last evening had no session)
   if(tod<OVN_CLOSE){
+    if(!evening(-1))return {state:'closed',label:'Market Closed',sub:'day session opens '+untilToday(DAY_OPEN)};
     return {state:'overnight',label:'Overnight Session',sub:'day session opens '+untilToday(DAY_OPEN)};
   }
   // 7:45-8:30 AM: pause between sessions
   if(tod<DAY_OPEN){
     return {state:'closed',label:'Pre-Open',sub:'day session opens '+untilToday(DAY_OPEN)};
   }
-  // 8:30 AM - 1:20 PM: day session open
-  if(tod<DAY_CLOSE){
-    return {state:'open',label:'Day Session Open',sub:'closes '+untilToday(DAY_CLOSE)};
+  // 8:30 AM - 1:20 PM (12:05 PM on an early close): day session open
+  if(tod<dayClose){
+    return {state:'open',label:'Day Session Open',sub:(early?'closes early ':'closes ')+untilToday(dayClose)};
   }
-  // 1:20 PM - 7:00 PM: closed; reopens overnight at 7pm same day (M-Th) or Sunday (Fri)
+  // after the close: reopens overnight at 7pm the same day (M-Th), Sunday (Fri), or after a holiday
   if(tod<OVN_OPEN){
-    if(dow===5){ // Friday afternoon: closed until Sunday 7pm
+    if(evening(0))return {state:'closed',label:'Market Closed',sub:'overnight reopens '+untilToday(OVN_OPEN)};
+    if(dow===5&&plainWeekend){ // Friday afternoon: closed until Sunday 7pm
       var minsToSun=(2*24*60)-tod+OVN_OPEN;
       return {state:'closed',label:'Market Closed',sub:'reopens Sun '+fmtUntil(minsToSun)};
     }
-    return {state:'closed',label:'Market Closed',sub:'overnight reopens '+untilToday(OVN_OPEN)};
+    return closedOff('Market Closed');
   }
-  // 7 PM onwards: overnight session
-  if(dow===5){ // Friday evening: there's no Friday overnight; market closed until Sunday
-    var minsToSun=2*24*60-tod+OVN_OPEN;
-    return {state:'closed',label:'Weekend',sub:'reopens Sun '+fmtUntil(minsToSun)};
+  // 7 PM onwards: overnight session, unless tomorrow does not trade
+  if(evening(0))return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
+  if(dow===5&&plainWeekend){ // Friday evening: there's no Friday overnight; market closed until Sunday
+    var minsToSun2=2*24*60-tod+OVN_OPEN;
+    return {state:'closed',label:'Weekend',sub:'reopens Sun '+fmtUntil(minsToSun2)};
   }
-  return {state:'overnight',label:'Overnight Session',sub:'day session opens 8:30am CT'};
+  return closedOff('Market Closed');
 }
 
 
@@ -2014,18 +2059,19 @@ function setEl(id,txt,cls){var el=document.getElementById(id);if(!el)return;el.t
 // The hero and the lead tile use the nearest dated contract (<crop>-nearby)
 // when the pipeline publishes it with a price, else the continuous most-active
 // series, labeled "Most-active (ZC)" and never "Front Month".
-/* "the Oct 16 settle" | "the delayed quote read 9:15 am CT" | "the last trade at the 1:20 pm CT bell" |
+/* "the Oct 16 settle" | "the hourly snapshot at 9:05 am CT" (CME DS-45, Dec 21, 2026) | "the last trade at the 1:20 pm CT bell" |
    "the overnight trade read 11:45 pm CT" | "today's quote (Oct 17, 1:46 am)" (AgPxStamp.stampParts) */
 function pxWhat(q,fetched,ctf){
   var p=window.AgPxStamp&&AgPxStamp.stampParts&&q?AgPxStamp.stampParts(q,fetched):null;
   if(p&&p.kind==='settle')return 'the '+p.at+' settle';
-  if(p&&p.kind==='read')return 'the delayed quote read '+p.at;
+  if(p&&p.kind==='snapshot')return 'the hourly snapshot at '+p.at;
+  if(p&&p.kind==='read')return 'the quote read '+p.at;
   if(p&&p.kind==='bell')return 'the last trade at the '+p.at+' bell';
   if(p&&p.kind==='overnight')return 'the overnight trade read '+p.at;
   return 'today\u2019s quote'+(fetched&&ctf?' ('+ctf(fetched)+')':'');
 }
 /* The hero line's moment, in the baked seed's words (seed_static.py quote_when,
-   state_words): "Settle Oct 16" | "Read 10:42 am CT, delayed" | "Last trade, 1:20 pm CT bell" | "Last quote".
+   state_words): "Settle Oct 16" | "Snapshot 9:05 am CT" (the hourly HH:05 snapshot, CME DS-45) | "Last trade, 1:20 pm CT bell" | "Last quote".
    (The settle a change is from is named in the sentence under the hero, below, kept short here: one line at 390 px.)
    Night audit Oct 19, 2026: it called a Friday settle "refreshed" in session
    on a Sunday, and an answer engine can quote that as a live price. */
@@ -2033,7 +2079,8 @@ function exchWhen(q,fetched){
   /* short: the hero line held one line with "Last trade Oct 19, 10:42 a.m. CT"; the delay is under the price (heroFresh) */
   var p=window.AgPxStamp&&AgPxStamp.stampParts&&q?AgPxStamp.stampParts(q,fetched):null,k=p&&p.kind;
   if(k==='settle')return 'Settle '+p.at;
-  if(k==='read')return 'Read '+p.at+', delayed';
+  if(k==='snapshot')return 'Snapshot '+p.at;
+  if(k==='read')return 'Read '+p.at;
   if(k==='bell')return 'Last trade, '+p.at+' bell';
   if(k==='overnight')return 'Overnight trade read '+p.at;
   return 'Last quote';
@@ -2062,14 +2109,16 @@ function heroOvernight(q){
    is one line, held in the page CSS (.ph-fresh). */
 function heroFresh(q,data,failed){
   var el=document.getElementById('ph-fresh');if(!el)return;
-  var t='Quotes delayed 10 to 25 min',stale=false;
+  var t='Hourly snapshot',stale=false;
   if(failed){t='Not updating: last price on file';stale=true;}
   else if(q&&q.close_kind==='settle'){
     var a=window.AgPxStamp&&AgPxStamp.settleAge?AgPxStamp.settleAge(q.settle_date||q.close_date):null;
     if(a&&a.stale){t='Stale: settle is '+a.note;stale=true;}else t='Exchange settle, not a live trade';
   }else if(q&&data&&data.fetched&&window.AgAsOf){
     var st=AgAsOf.staleness(data.fetched,'prices');
-    if(st.stale){t='Stale: prices '+st.note;stale=true;}else t='Delayed 10 to 25 min';
+    if(st.stale){t='Stale: prices '+st.note;stale=true;}else t='Hourly snapshot';
+    /* CME DS-45 (Dec 21, 2026): the price is the hourly HH:05 CT snapshot; say which one */
+    if(!stale&&q.snapshot_at&&window.AgPxStamp&&AgPxStamp.stamp)t=AgPxStamp.stamp(q,data.fetched)||t;
   }
   el.textContent=t;el.classList.toggle('is-stale',stale);
 }
@@ -2216,7 +2265,7 @@ loadPrices();
    scorecard and announces it with an "agsist-seas" event. */
 (function(){var KEY=CROP.stats,QK=CROP_KEY;function $(i){return document.getElementById(i);}function m(v,md){return AG.px.priceDollars(v,{mode:md});}function ord(n){var v=n%100;if(v>=10&&v<=20)return "th";return {1:"st",2:"nd",3:"rd"}[n%10]||"th";}function band(p){return p<10?"historically very low: near a 5-year bottom":p<25?"historically low: below most of the last 5 years":p<45?"below the 5-year midpoint":p<=55?"right around the 5-year midpoint":p<75?"above the 5-year midpoint":p<90?"historically high: above most of the last 5 years":"historically very high: near a 5-year peak";}function ct(iso){try{return new Date(iso).toLocaleString("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" CT";}catch(e){return String(iso);}}function J(u){return AG.json(u).catch(function(){return null;});}
   /* 5-yr bar = ONE measure: the dot sits at the percentile the sentence prints (share of weekly closes at or below the price), not at (price-low)/(high-low). When price-stats.json carries the weekly history (hist), today's live quote is ranked against it so the bar and the hero show the same price; otherwise the stored position is shown and dated. */
-  Promise.all([J("/data/price-stats.json"),J("/data/prices.json")]).then(function(a){var d=a[0],p=a[1],s=d&&d[KEY];if(s&&s.seasonality_method==="one-contract-calendar-year"&&s.seasonality_pct&&s.seasonality_pct.length===12){window.__agsistSeasS=s;try{window.dispatchEvent(new Event("agsist-seas"));}catch(e){}}if(!s||s.pct==null)return;var w=$("rng5-wrap");if(!w)return;var qs=(p&&p.quotes)||{},q=qs[QK+"-nearby"]||qs[QK]||null,live=(q&&q.close!=null)?q.close/100:null;var h=s.hist,cur,pct,n,lo,hi,note;if(h&&h.length>=29&&live!=null){var c=1;lo=live;hi=live;for(var i=0;i<h.length;i++){if(h[i]<=live)c++;if(h[i]<lo)lo=h[i];if(h[i]>hi)hi=h[i];}n=h.length+1;pct=Math.round(100*c/n);cur=live;note="Ranks "+pxWhat(q,p.fetched,ct)+" ("+m(live)+") against the prior "+h.length+" weekly closes.";}else{pct=s.pct;cur=s.cur;n=s.n;lo=s.lo;hi=s.hi;note="5-yr position as of the "+(d.updated?ct(d.updated):"last")+" update ("+m(s.cur)+"), not today’s live quote.";}pct=Math.max(0,Math.min(100,pct));$("rng5-lo").textContent="5-yr low "+m(lo,"down");$("rng5-hi").textContent="5-yr high "+m(hi,"up");$("rng5-cur").textContent=m(cur)+" · "+pct+ord(pct)+" pct";$("rng5-fill").style.width=pct+"%";$("rng5-dot").style.left="calc("+pct+"% - 6px)";$("rng5-read").textContent="At the "+pct+ord(pct)+" percentile of the last "+(s.years||5)+" years: "+band(pct)+". n = "+n+" weekly closes, continuous front-month (Yahoo Finance, delayed, not CME settlements). "+note;w.style.display="";});})();
+  Promise.all([J("/data/price-stats.json"),J("/data/prices.json")]).then(function(a){var d=a[0],p=a[1],s=d&&d[KEY];if(s&&s.seasonality_method==="one-contract-calendar-year"&&s.seasonality_pct&&s.seasonality_pct.length===12){window.__agsistSeasS=s;try{window.dispatchEvent(new Event("agsist-seas"));}catch(e){}}if(!s||s.pct==null)return;var w=$("rng5-wrap");if(!w)return;var qs=(p&&p.quotes)||{},q=qs[QK+"-nearby"]||qs[QK]||null,live=(q&&q.close!=null)?q.close/100:null;var h=s.hist,cur,pct,n,lo,hi,note;if(h&&h.length>=29&&live!=null){var c=1;lo=live;hi=live;for(var i=0;i<h.length;i++){if(h[i]<=live)c++;if(h[i]<lo)lo=h[i];if(h[i]>hi)hi=h[i];}n=h.length+1;pct=Math.round(100*c/n);cur=live;note="Ranks "+pxWhat(q,p.fetched,ct)+" ("+m(live)+") against the prior "+h.length+" weekly closes.";}else{pct=s.pct;cur=s.cur;n=s.n;lo=s.lo;hi=s.hi;note="5-yr position as of the "+(d.updated?ct(d.updated):"last")+" update ("+m(s.cur)+"), not today’s live quote.";}pct=Math.max(0,Math.min(100,pct));$("rng5-lo").textContent="5-yr low "+m(lo,"down");$("rng5-hi").textContent="5-yr high "+m(hi,"up");$("rng5-cur").textContent=m(cur)+" · "+pct+ord(pct)+" pct";$("rng5-fill").style.width=pct+"%";$("rng5-dot").style.left="calc("+pct+"% - 6px)";$("rng5-read").textContent="At the "+pct+ord(pct)+" percentile of the last "+(s.years||5)+" years: "+band(pct)+". n = "+n+" weekly closes, continuous front-month (Yahoo Finance, not CME settlements). "+note;w.style.display="";});})();
 
 
 /* RP revenue floor from data/harvest-prices.json, corn and soybeans. This ran

@@ -1,150 +1,152 @@
 {
- "month": "August 2026",
- "month_key": "2026-08",
- "value": 18.89,
- "prev_month_change": -0.34,
- "year_ago_change": -1.14,
+ "month": "September 2026",
+ "month_key": "2026-09",
+ "value": 18.51,
+ "prev_month_change": -0.38,
+ "year_ago_change": -1.04,
  "history": {
   "2025-06": 20.55,
   "2025-07": 20.14,
   "2025-08": 20.03,
+  "2025-09": 19.55,
   "2026-03": 18.84,
   "2026-05": 20.43,
   "2026-06": 20.18,
   "2026-07": 19.23,
-  "2026-08": 18.89
+  "2026-08": 18.89,
+  "2026-09": 18.51
  },
  "source": "USDA AMS Mailbox Milk Price Report (MMN 3357)",
  "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3357",
- "updated": "2026-12-01T14:26:58Z",
+ "updated": "2026-12-21T16:28:52Z",
  "status": {
   "ok": true,
   "note": "",
-  "checked": "2026-12-20T17:28:15Z"
+  "checked": "2026-12-23T16:33:16Z"
  },
  "areas": {
-  "month_key": "2026-08",
-  "all": 18.89,
+  "month_key": "2026-09",
+  "all": 18.51,
   "rows": [
    {
     "area": "New England States",
-    "value": 19.82,
-    "prev": 21.17,
-    "year_ago": 21.36
+    "value": 19.61,
+    "prev": 19.82,
+    "year_ago": 20.65
    },
    {
     "area": "New York",
-    "value": 20.2,
-    "prev": 21.85,
-    "year_ago": 21.27
+    "value": 19.9,
+    "prev": 20.2,
+    "year_ago": 20.47
    },
    {
     "area": "Eastern Pennsylvania",
-    "value": 19.3,
-    "prev": 20.64,
-    "year_ago": 20.62
+    "value": 19.0,
+    "prev": 19.3,
+    "year_ago": 20.07
    },
    {
     "area": "Appalachian States",
-    "value": 22.04,
-    "prev": 24.48,
-    "year_ago": 22.57
+    "value": 20.94,
+    "prev": 22.04,
+    "year_ago": 22.27
    },
    {
     "area": "Southeast States",
-    "value": 23.47,
-    "prev": 25.82,
-    "year_ago": 24.27
+    "value": 22.31,
+    "prev": 23.47,
+    "year_ago": 23.69
    },
    {
     "area": "Southern Missouri",
-    "value": 17.95,
-    "prev": 18.26,
-    "year_ago": 20.25
+    "value": 17.78,
+    "prev": 17.95,
+    "year_ago": 20.32
    },
    {
     "area": "Florida",
-    "value": 24.26,
-    "prev": 26.93,
-    "year_ago": 24.48
+    "value": 22.96,
+    "prev": 24.26,
+    "year_ago": 23.99
    },
    {
     "area": "Western Pennsylvania",
-    "value": 22.48,
-    "prev": 22.5,
-    "year_ago": 20.13
+    "value": 21.55,
+    "prev": 22.48,
+    "year_ago": 19.73
    },
    {
     "area": "Ohio",
-    "value": 21.35,
-    "prev": 21.69,
-    "year_ago": 21.15
+    "value": 20.71,
+    "prev": 21.35,
+    "year_ago": 20.95
    },
    {
     "area": "Indiana",
-    "value": 20.3,
-    "prev": 21.39,
-    "year_ago": 20.35
+    "value": 19.78,
+    "prev": 20.3,
+    "year_ago": 20.32
    },
    {
     "area": "Michigan",
-    "value": 19.87,
-    "prev": 20.61,
-    "year_ago": 19.38
+    "value": 19.35,
+    "prev": 19.87,
+    "year_ago": 19.23
    },
    {
     "area": "Wisconsin",
-    "value": 18.0,
-    "prev": 17.28,
-    "year_ago": 19.27
+    "value": 17.8,
+    "prev": 18.0,
+    "year_ago": 19.71
    },
    {
     "area": "Minnesota",
-    "value": 18.96,
-    "prev": 17.9,
-    "year_ago": 19.78
+    "value": 18.68,
+    "prev": 18.96,
+    "year_ago": 19.75
    },
    {
     "area": "Iowa",
-    "value": 18.04,
-    "prev": 17.63,
-    "year_ago": 19.17
+    "value": 17.42,
+    "prev": 18.04,
+    "year_ago": 19.05
    },
    {
     "area": "Illinois",
-    "value": 19.18,
-    "prev": 19.5,
-    "year_ago": 20.51
+    "value": 18.71,
+    "prev": 19.18,
+    "year_ago": 20.48
    },
    {
     "area": "Corn Belt States",
-    "value": 17.05,
-    "prev": 17.97,
-    "year_ago": 18.61
+    "value": 16.67,
+    "prev": 17.05,
+    "year_ago": 18.17
    },
    {
     "area": "Western Texas",
-    "value": 17.89,
-    "prev": 18.77,
-    "year_ago": 19.27
+    "value": 17.51,
+    "prev": 17.89,
+    "year_ago": 18.63
    },
    {
     "area": "New Mexico",
-    "value": 16.48,
-    "prev": 17.45,
-    "year_ago": 18.07
+    "value": 16.3,
+    "prev": 16.48,
+    "year_ago": 17.49
    },
    {
     "area": "Northwest States",
-    "value": 17.64,
-    "prev": 17.88,
-    "year_ago": 17.63
+    "value": 18.13,
+    "prev": 17.64,
+    "year_ago": 16.8
    },
    {
     "area": "California",
-    "value": 18.33,
-    "prev": 18.11,
-    "year_ago": 20.18
+    "value": 17.82,
+    "prev": 18.33,
+    "year_ago": 19.22
    }
   ]
  }

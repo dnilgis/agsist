@@ -1008,6 +1008,7 @@
     "API jobs (one-time)",
     "Bid change ledger (dispatch only)",
     "cash-bid-pages",
+    "Elevator Directory",
     "Fetch Grain Bids",
     "Morning report",
     "Rebuild Feed Manifest"
@@ -1078,7 +1079,8 @@
   {
    "path": "data/elevator-counts.json",
    "pages": [
-    "index.html"
+    "index.html",
+    "tools.html"
    ],
    "written_by": [
     "cash-bid-pages"
@@ -1644,6 +1646,7 @@
    "touched_by": [
     "Bid change ledger (dispatch only)",
     "Cron health",
+    "Elevator Directory",
     "Fetch Grain Bids",
     "Morning report",
     "Rebuild Feed Manifest"
@@ -2956,7 +2959,7 @@
     "storage",
     "Tools hub dates"
    ],
-   "cadence": "every 15 minutes while CBOT trades, started by cron-job.org (the workflow's own hourly :11 cron is the fallback)",
+   "cadence": "one snapshot an hour while CME trades (CME DS-45: the last trade at five past the hour, Central time, posted half an hour later; settles from 7 am CT the next day), started by cron-job.org (the workflow's own hourly :35 cron is the fallback)",
    "curated": false,
    "planned": false,
    "external": false,
@@ -2974,7 +2977,7 @@
     "11 14 * * 2",
     "23 16 15-27 * *",
     "41 13 * * 1-5",
-    "11 * * * *"
+    "35 * * * *"
    ],
    "max_gap_hours": 1.0,
    "quiet": null,

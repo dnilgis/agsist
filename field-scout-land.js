@@ -974,9 +974,12 @@
       ' Only ' + (stName || 'this state') + '\u2019s records are searched; sales across a state line are not.';
   };
   // Names on the tap (Oct 27 and Nov 4, 2026): each row's seller and buyer from its county's names
-  // file (data/land/<st>/names/<fips>.json, robots-blocked: s and b, the distinct names, at the row's si and bi),
+  // file (data/land/<st>/names/<fips>.json, served by the worker since Dec 21, 2026: s and b, the distinct names, at the row's si and bi),
   // trusted only when the file's read time and row count are the county file's. Fills r.grantor and r.grantee in
   // memory; resolves to how many rows got names.
+  // Since Dec 21, 2026 the names files are not on this site: the worker answers one on the tap, by the same path
+  // (workers/subs-worker.js v5.86, GET /land-names). A file it does not have counts as not loaded.
+  FSLand.NAMES_API = 'https://agsist-api.dnilgis.workers.dev/land-names?f=';
   var _names = {};
   FSLand.loadNames = function (rows) {
     var by = {};
@@ -984,7 +987,7 @@
       [r].concat(r.grpRows || []).forEach(function (x) { if (x && x._nf && /^\/data\/land\/[a-z]{2}\/names\/\d{5}\.json$/.test(x._nf)) (by[x._nf] = by[x._nf] || []).push(x); });
     });
     return Promise.all(Object.keys(by).map(function (u) {
-      if (!_names[u]) _names[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(function () { delete _names[u]; return null; });
+      if (!_names[u]) _names[u] = fetch(FSLand.NAMES_API + encodeURIComponent(u)).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch(function () { delete _names[u]; return null; });
       return _names[u].then(function (d) {
         var n = 0;
         if (!d || !d.s || !d.b) return 0;

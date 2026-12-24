@@ -1,5 +1,5 @@
 {
- "generated":"2026-12-21",
+ "generated":"2026-12-24",
  "units":"integer cents per bushel",
  "note":"Basis history by elevator, commodity and delivery month.",
  "publicFrom":"2026-10-12",
@@ -11,14 +11,14 @@
    "kb":0.8
   },
   "AR":{
-   "rows":66,
-   "facilities":13,
-   "kb":3.7
+   "rows":46,
+   "facilities":12,
+   "kb":2.4
   },
   "CO":{
-   "rows":348,
+   "rows":340,
    "facilities":21,
-   "kb":15.6
+   "kb":15.4
   },
   "FL":{
    "rows":2,
@@ -26,14 +26,14 @@
    "kb":0.4
   },
   "GA":{
-   "rows":21,
-   "facilities":8,
-   "kb":1.4
+   "rows":15,
+   "facilities":7,
+   "kb":1.1
   },
   "IA":{
-   "rows":10068,
-   "facilities":534,
-   "kb":471.1
+   "rows":9836,
+   "facilities":518,
+   "kb":457.1
   },
   "ID":{
    "rows":2,
@@ -41,74 +41,69 @@
    "kb":0.4
   },
   "IL":{
-   "rows":13802,
-   "facilities":279,
-   "kb":623.0
+   "rows":13285,
+   "facilities":252,
+   "kb":599.1
   },
   "IN":{
-   "rows":1629,
-   "facilities":83,
-   "kb":73.5
+   "rows":1141,
+   "facilities":64,
+   "kb":49.1
   },
   "KS":{
-   "rows":9507,
-   "facilities":265,
-   "kb":422.4
+   "rows":9429,
+   "facilities":259,
+   "kb":419.1
   },
   "KY":{
-   "rows":196,
-   "facilities":11,
-   "kb":9.8
-  },
-  "LA":{
-   "rows":4,
-   "facilities":1,
-   "kb":0.5
+   "rows":72,
+   "facilities":7,
+   "kb":3.9
   },
   "MI":{
-   "rows":581,
-   "facilities":30,
-   "kb":26.0
+   "rows":517,
+   "facilities":26,
+   "kb":22.5
   },
   "MN":{
-   "rows":6711,
-   "facilities":164,
-   "kb":299.5
+   "rows":6567,
+   "facilities":155,
+   "kb":291.5
   },
   "MO":{
-   "rows":547,
-   "facilities":42,
-   "kb":26.4
+   "rows":360,
+   "facilities":34,
+   "kb":17.8
   },
   "MT":{
-   "rows":168,
+   "rows":170,
    "facilities":10,
-   "kb":7.7
+   "kb":7.9
   },
   "ND":{
-   "rows":10136,
-   "facilities":71,
-   "kb":427.3
+   "rows":10119,
+   "facilities":68,
+   "kb":425.3
   },
   "NE":{
-   "rows":12525,
-   "facilities":276,
-   "kb":571.9
+   "rows":12563,
+   "facilities":268,
+   "kb":571.8
   },
   "NY":{
-   "rows":13,
-   "facilities":2,
-   "kb":0.9
+   "rows":11,
+   "facilities":1,
+   "kb":0.8
   },
   "OH":{
-   "rows":6676,
-   "facilities":91,
-   "kb":286.6
+   "rows":6745,
+   "facilities":86,
+   "kb":291.6
   },
   "OK":{
    "rows":5292,
-   "facilities":83,
-   "kb":223.0
+   "facilities":80,
+   "kb":224.6
   },
   "OR":{
    "rows":15,
@@ -116,9 +111,9 @@
    "kb":1.0
   },
   "PA":{
-   "rows":27,
+   "rows":29,
    "facilities":3,
-   "kb":1.9
+   "kb":2.0
   },
   "SC":{
    "rows":3,
@@ -126,14 +121,14 @@
    "kb":0.5
   },
   "SD":{
-   "rows":2796,
-   "facilities":116,
-   "kb":122.5
+   "rows":2722,
+   "facilities":110,
+   "kb":118.9
   },
   "TN":{
-   "rows":93,
-   "facilities":4,
-   "kb":5.0
+   "rows":8,
+   "facilities":1,
+   "kb":0.7
   },
   "TX":{
    "rows":854,
@@ -141,14 +136,14 @@
    "kb":36.3
   },
   "WA":{
-   "rows":164,
-   "facilities":9,
-   "kb":8.3
+   "rows":147,
+   "facilities":8,
+   "kb":7.4
   },
   "WI":{
-   "rows":3530,
+   "rows":3619,
    "facilities":115,
-   "kb":162.9
+   "kb":166.8
   },
   "WY":{
    "rows":31,

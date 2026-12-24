@@ -130,7 +130,7 @@
     }
   </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","url":"https://agsist.com/privacy","name":"Privacy Policy","isPartOf":{"@type":"WebSite","url":"https://agsist.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGSIST","item":"https://agsist.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://agsist.com/privacy"}]}}
+{"@context":"https://schema.org","@type":"WebPage","url":"https://agsist.com/privacy","name":"Privacy Policy","dateModified":"2026-12-22","isPartOf":{"@type":"WebSite","url":"https://agsist.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AGSIST","item":"https://agsist.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://agsist.com/privacy"}]}}
 </script>
 </head>
 <body>
@@ -159,11 +159,11 @@
     <div class="legal-page">
 
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: Nov 26, 2026</p>
+      <p class="updated">Last updated: Dec 22, 2026</p>
 
       <div class="tldr">
         <strong>Summary</strong>
-        AGSIST counts visits with Google Analytics, unless your browser sends Global Privacy Control or you turn it off below. Some features send the place you ask about (your browser&rsquo;s location, a ZIP code or a town) to the outside services named on this page. If you sign up for an email, your address is stored on AGSIST&rsquo;s server with what you asked to watch (for a hail alert, the spot you pinned), used only for that, and kept until you stop. Rain Print payments go through Stripe, and I never see your card. Nothing is sold.
+        AGSIST counts visits with Google Analytics, unless your browser sends Global Privacy Control or you turn it off below. Some features send the place you ask about (your browser&rsquo;s location, a ZIP code or a town) to the outside services named on this page. If you sign up for an email, your address is stored on AGSIST&rsquo;s server with what you asked to watch (for a hail alert, the spot you pinned), used only for that, and kept until you stop. A copy of that store is saved once a day to a private GitHub repository as a backup. Rain Print payments go through Stripe, and I never see your card. Nothing is sold.
       </div>
 
       <h2 id="analytics">Analytics on or off</h2>
@@ -195,17 +195,21 @@
       <h2>Who processes it</h2>
       <p>These services handle part of what the site does. Each one gets only what that feature needs. Every service your browser talks to also sees your IP address, as any website does.</p>
       <ul>
-        <li><strong>GitHub Pages</strong>: hosts the site itself, and the cash-bid files the bid pages load from dnilgis.github.io.</li>
+        <li><strong>GitHub</strong>: GitHub Pages hosts the site itself, and the cash-bid files the bid pages load from dnilgis.github.io. GitHub also runs the scheduled jobs that send the emails. Those jobs read the list from AGSIST&rsquo;s worker. Once a day one of them copies everything the worker stores to a private GitHub repository that only I can open. That backup holds signups and what they watch, form entries, orders, gift cards and Haymow posts.</li>
         <li><strong>Google Analytics</strong>: the visit counts described above, when analytics is on.</li>
-        <li><strong>Gmail (Google)</strong>: sends the AGSIST Daily, the alert and watch emails, and their confirmation emails, so Google handles those messages in transit.</li>
-        <li><strong>Cloudflare</strong>: runs AGSIST&rsquo;s small server programs (Workers). They take signups and store your email with what you watch (Cloudflare KV), take the forms above, answer Field Scout requests, and keep Rain Print design links, logos and gift cards. Cloudflare&rsquo;s cdnjs also hosts some code the pages load.</li>
+        <li><strong>Brevo</strong>: sends every AGSIST email: the AGSIST Daily, the alert and watch emails, their confirmation emails, and the copies of forms sent to me. Brevo gets your address and the message to deliver it, and keeps its own sending records under its own privacy policy.</li>
+        <li><strong>Cloudflare</strong>: runs AGSIST&rsquo;s small server programs (Workers). They take signups and store your email with what you watch (Cloudflare KV), take the forms above, answer Field Scout requests, keep Rain Print design links, logos and gift cards, and keep posts on <a href="/haymow">the Haymow</a>. The worker also holds the buyer and seller names of recorded farm sales (see Farm sale names below). Cloudflare&rsquo;s cdnjs also hosts some code the pages load.</li>
         <li><strong>Stripe</strong>: takes payment for Rain Print orders. Checkout runs on Stripe&rsquo;s own pages, under Stripe&rsquo;s privacy policy.</li>
-        <li><strong>NOAA&rsquo;s Regional Climate Centers (RCC-ACIS, data.rcc-acis.org)</strong>: the Rain Print page and the gift card ask it for the weather stations around a place and their daily rain records. Your browser sends the place&rsquo;s coordinates and the station, nothing about you.</li>
-        <li><strong>Open-Meteo</strong>: weather. It receives the coordinates of the place you asked about.</li>
-        <li><strong>Place lookups</strong>: a ZIP or town you type is found in a place list this site keeps (towns from GeoNames). Only its first two letters or digits leave the page, as the name of the part of the list to load.</li>
-        <li><strong>OpenStreetMap Nominatim</strong>: turns coordinates into a place name.</li>
+        <li><strong>NOAA&rsquo;s Regional Climate Centers (RCC-ACIS, data.rcc-acis.org and grid2.rcc-acis.org)</strong>: the Rain Print page and the gift card ask it for the weather stations around a place and their daily rain records. The GDU calculator, the rain pages, the place pages and Field Scout ask it for the daily rain and temperature grid (PRISM) at a place. A Rain Print for an exact spot also asks grid2.rcc-acis.org for that spot&rsquo;s normal rain. Your browser sends the place&rsquo;s coordinates and the station, nothing about you.</li>
+        <li><strong>NOAA&rsquo;s weather station records on Amazon (noaa-ghcn-pds.s3.amazonaws.com)</strong>: a Rain Print for a place in Canada reads its station&rsquo;s daily records from NOAA&rsquo;s public files there. Your browser sends the station, nothing about you.</li>
+        <li><strong>Place lookups</strong>: on most pages, a ZIP or town you type is found in a place list this site keeps (towns from GeoNames). Only its first two letters or digits leave the page, as the name of the part of the list to load. The planting date tool, the GDU calculator and Field Scout&rsquo;s search box work differently: they send what you type to OpenStreetMap Nominatim.</li>
+        <li><strong>OpenStreetMap Nominatim</strong>: turns coordinates into a place name. The ZIP or town you type in the planting date tool and the GDU calculator, and what you type in Field Scout&rsquo;s search box, go to it.</li>
+        <li><strong>National Weather Service (api.weather.gov)</strong>: the weather on the home page and on the weather pages and tools (spray, urea, planting date, grain drying, harvest timing and others) comes from it. Your browser sends it the coordinates of the place you asked about.</li>
         <li><strong>National Weather Service (api.weather.gov) and Iowa Environmental Mesonet</strong>: the hail map loads live storm warnings and the last 24 hours of storm reports from them. The requests carry no location from you.</li>
-        <li><strong>Field Scout services</strong>: a field you draw or look up goes to AGSIST&rsquo;s Cloudflare Worker, which asks USDA (soils, crop history), the FCC (county lookup), the U.S. Drought Monitor, Iowa Environmental Mesonet and Copernicus Sentinel (imagery). Weather history for the field is fetched by your browser from Open-Meteo, using the field&rsquo;s coordinates. Map tiles come from Esri (satellite) and CARTO (base map).</li>
+        <li><strong>Radar maps (NOAA nowCOAST and Iowa Environmental Mesonet)</strong>: the hail map&rsquo;s storm replay loads radar pictures from them for the part of the map in view.</li>
+        <li><strong>USGS map tiles (basemap.nationalmap.gov)</strong>: the maps on the rain, land sales, spray, hail map, place and Field Scout pages draw from the USGS National Map. It sees the part of the map in view.</li>
+        <li><strong>U.S. Drought Monitor (droughtmonitor.unl.edu)</strong>: the regional drought maps load from it, and the home page drought map does too when AGSIST&rsquo;s own copy is missing. The requests carry no location from you.</li>
+        <li><strong>Field Scout services</strong>: every time you read a field, your browser sends its outline or its center to AGSIST&rsquo;s Cloudflare Worker, which asks USDA (crop history), the U.S. Drought Monitor and Copernicus Sentinel (satellite imagery). It asks the FCC for the county only if the Drought Monitor lookup fails. For the soils, your browser sends the outline to USDA Soil Data Access (sdmdataaccess.sc.egov.usda.gov) itself; the Worker asks it instead only when that does not answer. Every field read also sends the field&rsquo;s outline or center from your browser to FEMA (flood maps), the U.S. Fish and Wildlife Service (wetlands), USGS (elevation, and its wind turbine and solar databases) and the OpenStreetMap Overpass servers (overpass-api.de and overpass.private.coffee). A field in Iowa or Minnesota also goes to the Iowa DNR or Minnesota feedlot layers. Weather now and rain come from the National Weather Service and RCC-ACIS, using the field&rsquo;s coordinates, and map tiles from the USGS National Map.</li>
         <li><strong>TradingView</strong>: the price charts on the corn, soybean and wheat futures pages load from TradingView.</li>
         <li><strong>Windy</strong>: the radar map on the home page is a frame from Windy.</li>
         <li><strong>Formspree</strong>: the backup for the forms above (not the sponsor application). It gets a form only when AGSIST&rsquo;s worker cannot take it.</li>
@@ -239,6 +243,18 @@
         <li><strong>Payment.</strong> The order buttons open Stripe&rsquo;s checkout. Stripe takes your card, your email, the shipping address and anything you put in its gift boxes. The page sends Stripe only the design (its code or short-link reference). I see the order details Stripe shows me, never your full card number.</li>
         <li><strong>Gift cards.</strong> When I issue a gift card, the worker keeps the giver&rsquo;s name and email, who it is for, the message, the order it came from and whether it has been used, with no end date, so the card keeps working. The card&rsquo;s code is not stored as written, only a scrambled form of it. Using a card sends an order like an order request. Your browser keeps the code you typed for that visit only.</li>
       </ul>
+      <h2 id="haymow">The Haymow (hay for sale and wanted)</h2>
+      <ul>
+        <li>What a post keeps. Everything the post form asks for: the hay, the price, your ZIP and the town it finds, your note, your name, and your phone and email if you give them. The worker keeps it all in one record.</li>
+        <li>Who sees your phone and email. The board shows your name, the town and the hay. Your phone and email are not in the page or the list behind it. Someone who taps Show contact on your post gets your name, phone and email for that one post. One network can open 20 contacts an hour and 60 a day.</li>
+        <li>How long. A post is kept 30 days. Renewing adds 30 days, never more than 60 days ahead. When it runs out, or you take it down with your private link, the worker deletes it. A daily backup copy made while it was up can still hold it (see GitHub above).</li>
+        <li>What I see. I see every post, with its phone and email, on my own page, so I can hide spam or a scam. The email I get about new posts carries only what the board shows.</li>
+        <li>Reports. A report keeps the reason, the time and a scrambled form of the reporter&rsquo;s network address, so one network counts once. Your private link&rsquo;s key is kept only as a scrambled form, never as written.</li>
+      </ul>
+
+      <h2 id="land-names">Farm sale names</h2>
+      <p>The farm sale pages list recorded sales from public state records. Buyer and seller names are not in those pages or in any file on this site. They load from AGSIST&rsquo;s worker, one county at a time, only when you tap Show buyer and seller. The worker keeps nothing about who asked. To spot bursts, it counts taps from each network for 10 minutes, in memory only. A Remove my name link sits beside each name.</p>
+
       <h2 id="sponsors">Sponsor impression counting</h2>
       <p>Sponsors pay to be seen, so the site counts when a sponsor slot is seen: at least half of it on screen for one continuous second. When that happens, the page sends one event to Google Analytics with the slot name, the page, and how long the slot was in view. A click on a sponsor link sends a click event the same way.</p>
       <p>It sets no cookie of its own, uses no ID, and stores nothing. Sponsors see totals for their own slots, never anything about one reader. When analytics is off, nothing is counted.</p>
@@ -273,12 +289,20 @@
         <li>Google Analytics: detailed records for at most 14 months, the longest Google allows for this kind of account.</li>
         <li>Forms, order requests and quotes: up to a year on AGSIST&rsquo;s worker, and in my mailbox once emailed to me.</li>
         <li>Rain Print design links: no end date. Logos: 400 days, or for good once on an order, a quote or a gift card. Gift cards: no end date.</li>
+        <li>Haymow posts: 30 days, or up to 60 days ahead when renewed, then deleted.</li>
+        <li>Daily backups: each day&rsquo;s copy of the worker&rsquo;s store stays in the private GitHub repository. There is no set end date for those copies yet.</li>
         <li>Payments: Stripe keeps its own records under its own policy.</li>
         <li>Emails you send me: in my mailbox, as with any email.</li>
       </ul>
 
       <h2>Your rights</h2>
       <p>You can ask what I hold about you, ask me to correct it, or ask me to delete it. Email <a href="mailto:privacy@agsist.com">privacy@agsist.com</a> from the address in question and I will answer myself. You can turn analytics off above, unsubscribe from any email with its link, and clear your browser storage at any time. Your data is not sold or shared for advertising, so there is no sale to opt out of.</p>
+
+      <h2 id="remove">Remove something about you</h2>
+      <p>If a page shows your name, phone number or email address, or something you posted, email <a href="mailto:sig@agsist.com">sig@agsist.com</a> with the page. It comes off the same day the email is read. If AGSIST reads a public page of yours (a bid board, a sale report, a listing) and you want that to stop, write to the same address. AGSIST stops reading that page and takes its numbers off. A business location itself stays listed.</p>
+
+      <h2 id="children">Children</h2>
+      <p>AGSIST is made for farmers and the people who work with them. It is not meant for children under 13, and I do not knowingly collect anything from a child under 13. If you think a child has signed up for an email, write to <a href="mailto:privacy@agsist.com">privacy@agsist.com</a> and I will delete it.</p>
 
       <h2>Who runs AGSIST</h2>
       <p>AGSIST is run by Sigurd Lindquist, PO Box 243, Chetek, WI 54728. See the <a href="/about">About page</a>.</p>
@@ -308,7 +332,7 @@
   </nav>
 <!-- /static-nav:footer -->
 </div>
-  <script src="/components/loader.js?v=40" defer></script>
+  <script src="/components/loader.js?v=41" defer></script>
 <script>
 /* 2026-10-01 consent B: the analytics switch. Sets or clears localStorage
    'agsist-ga-off'; the guard in every page's head reads the same key. */

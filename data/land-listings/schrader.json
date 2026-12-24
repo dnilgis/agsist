@@ -1,12 +1,12 @@
 {
  "broker": "schrader",
- "read_utc": "2026-12-19T05:56:07Z",
+ "read_utc": "2026-12-22T16:57:57Z",
  "robots": {
-  "checked": "2026-12-19",
+  "checked": "2026-12-22",
   "listings_allowed": true
  },
  "counts": {
-  "listings": 19,
+  "listings": 20,
   "active": 8,
   "under_contract": 4,
   "sold": 0,
@@ -46,7 +46,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2026-12-28",
    "tracts": 5
   },
@@ -73,7 +73,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-12",
    "tracts": 6
   },
@@ -100,7 +100,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-12",
    "tracts": 7
   },
@@ -127,7 +127,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-19",
    "tracts": 3
   },
@@ -154,7 +154,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-20",
    "tracts": 2
   },
@@ -181,7 +181,7 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-21",
    "tracts": 4
   },
@@ -208,9 +208,36 @@
    "price_note": null,
    "status": "upcoming",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18",
+   "last_seen": "2026-12-22",
    "auction_date": "2027-01-27",
    "tracts": 4
+  },
+  {
+   "id": "schrader:jasper-county-indiana-land-auction-684-acres-february-2027",
+   "broker": "schrader",
+   "url": "https://www.schraderauction.com/auctions/jasper-county-indiana-land-auction-684-acres-february-2027",
+   "name": "Land auction in Jasper County",
+   "state": "IN",
+   "counties": [
+    "Jasper"
+   ],
+   "fips": [
+    "18073"
+   ],
+   "acres": 684,
+   "acres_approx": true,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-22",
+   "last_seen": "2026-12-22",
+   "auction_date": "2027-02-04",
+   "tracts": 12
   },
   {
    "id": "schrader:farm:cass-county-indiana-land-for-sale-228-acres",
@@ -235,7 +262,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:dekalb-county-indiana-land-for-sale-53-acres",
@@ -260,7 +287,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:fleming-county-kentucky-land-for-sale-1083-acres",
@@ -287,7 +314,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:fond-du-lac-county-wisconsin-land-for-sale-120-acres",
@@ -312,7 +339,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:fulton-county-indiana-land-for-sale-52-acres",
@@ -337,7 +364,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:grant-county-indiana-land-for-sale-480-acres",
@@ -362,7 +389,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:newton-county-indiana-land-for-sale-129-acres",
@@ -387,7 +414,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:newton-county-indiana-land-for-sale-308-acres",
@@ -412,7 +439,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:noble-county-indiana-land-for-sale-35-acres",
@@ -437,7 +464,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:putnam-county-indiana-land-for-sale-196-acres",
@@ -462,7 +489,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:wayne-county-indiana-land-for-sale-151-acres",
@@ -487,7 +514,7 @@
    "price_note": "price not listed",
    "status": "under contract",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   },
   {
    "id": "schrader:farm:weld-county-colorado-land-for-sale-280-acres",
@@ -512,7 +539,7 @@
    "price_note": "price not listed",
    "status": "active",
    "first_seen": "2026-12-18",
-   "last_seen": "2026-12-18"
+   "last_seen": "2026-12-22"
   }
  ]
 }
