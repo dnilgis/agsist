@@ -165,12 +165,8 @@
    "to": "/cash-bids/company/hi-plains-coop",
    "since": "2026-11-19"
   },
-  "cash-bids/company/hoven-equity-exchange.html": {
-   "to": "/cash-bids/company/",
-   "since": "2026-12-24"
-  },
   "cash-bids/company/hoven-equity.html": {
-   "to": "/cash-bids/company/",
+   "to": "/cash-bids/company/hoven-equity-exchange",
    "since": "2026-11-19"
   },
   "cash-bids/company/james-valley.html": {
