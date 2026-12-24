@@ -1,1 +1,0 @@
-Farm sale names load from the worker on the tap; no names file is on the site any more (land-sales.js?v=13, field-scout-land.js?v=23, field-scout-read.js?v=41, field-scout.js?v=54, loader.js?v=41)
