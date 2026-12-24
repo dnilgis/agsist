@@ -5,6 +5,21 @@
  *   Without it, confirm links answer 503; unsubscribe links still work, unchecked.
  * Deploys from GitHub: Cloudflare Workers Builds runs wrangler.api.toml (agsist-api, the live host; wrangler.subs.toml
  *   is only the old agsist-subs Worker) on every push to main that touches this file. No more pasting into the dashboard.
+ * v5.87 (2026-12-21): FARM SALE NAMES MOVE BEHIND THE WORKER (owner decision, Dec 15: "Land buyer and seller names move
+ *   behind the worker (both stores)"). The buyer and seller names of recorded farm sales are no longer files on
+ *   agsist.com or in the public repo. The one copy is the private repo's raw branch (scripts/land_names_private.py);
+ *   the land data job posts each changed names file here, and the pages read one county's file on the reader's tap.
+ *     GET  /land-names?f=/data/land/<st>/names/<fips>.json (Field Scout, the comp report) or
+ *          /data/land/names/<st>/<fips>.json | /data/land/names/<YYYY-MM>.json (the farm sale pages): that one file
+ *          from KV (lnm:<path under data/land>), CORS for agsist.com, X-Robots-Tag noindex, private max-age 600.
+ *          Any other f answers 400; a file not on hand 404. Per isolate, in memory only: a network and place
+ *          (the GA burst key: cf.asn plus city, no address) gets LN_BURST_MAX files in LN_BURST_WINDOW_MS, then 429
+ *          until the window ends. Nothing is stored about who asked and nothing is logged.
+ *     Bearer LIST_TOKEN only (a ?token= is refused): GET /land-names/list[?cursor=] {files: {path: h}, cursor}
+ *          (h: the first 16 hex of the file's SHA-256, kept as the key's metadata), POST /land-names/put
+ *          {files: [{f, body}]} (at most LN_PUT_MAX files and LN_PUT_BYTES in one call; each f the same shape as
+ *          above without /data/land/, each body JSON; the worker hashes it itself), POST /land-names/drop {files: [f]}.
+ *   No new binding and no new secret. Every other route answers exactly as before.
  * v5.86 (2026-12-22): THE FRAME COMES FIRST IN THE OWNER'S ORDER ALERT. No code change here. The owner's new-order
  *   alert (scripts/rp_buyer_email.py, which reads /rp-order/list) now leads with the frame_color this Worker answers
  *   (v5.63): the subject ends " - oak frame" or " - black frame" and the first line reads "FRAME: OAK", "FRAME: BLACK"
@@ -1243,6 +1258,71 @@ function json(obj, status, extra) {
     status: status || 200,
     headers: Object.assign({ "Content-Type": "application/json" }, extra || {}),
   });
+}
+
+// ---------- v5.87: farm sale names, one file on a reader's tap ----------
+// The path is the one the pages already name; the key drops the /data/land/ in front.
+const LN_REL_RE = /^(?:[a-z]{2}\/names\/\d{5}|names\/(?:[a-z]{2}\/\d{5}|\d{4}-\d{2}))\.json$/;
+const LN_PREFIX = "lnm:";
+const LN_PUT_MAX = 100;
+const LN_PUT_BYTES = 8 * 1024 * 1024;
+const LN_FILE_BYTES = 4 * 1024 * 1024;
+const LN_BURST_MAX = 60;                  // files a network and place may read in one window
+const LN_BURST_WINDOW_MS = 10 * 60 * 1000;
+const LN_BURST_KEYS = 5000;
+const lnBursts = new Map();
+function lnRel(f) {
+  const s = String(f || "");
+  if (!s.startsWith("/data/land/")) return null;
+  const rel = s.slice("/data/land/".length);
+  return LN_REL_RE.test(rel) ? rel : null;
+}
+function lnBurstOk(cf, now) {
+  const key = gaBurstKey(cf);
+  let b = lnBursts.get(key);
+  if (!b || now - b.start >= LN_BURST_WINDOW_MS) {
+    if (!b && lnBursts.size >= LN_BURST_KEYS) {
+      for (const [k, x] of lnBursts) if (now - x.start >= LN_BURST_WINDOW_MS) lnBursts.delete(k);
+      while (lnBursts.size >= LN_BURST_KEYS) lnBursts.delete(lnBursts.keys().next().value);
+    }
+    lnBursts.delete(key);
+    b = { start: now, n: 0 };
+    lnBursts.set(key, b);
+  }
+  b.n++;
+  return b.n <= LN_BURST_MAX;
+}
+async function lnHash(text) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return [...d.slice(0, 8)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+async function lnList(env, cursor) {
+  const page = await env.SUBS.list({ prefix: LN_PREFIX, cursor: cursor || undefined, limit: 1000 });
+  const files = {};
+  for (const k of page.keys || []) files[k.name.slice(LN_PREFIX.length)] = (k.metadata && k.metadata.h) || "";
+  return { files, cursor: page.list_complete ? null : (page.cursor || null) };
+}
+async function lnPut(env, b) {
+  const list = Array.isArray(b && b.files) ? b.files : null;
+  if (!list || !list.length) return { ok: false, error: "files: a list of {f, body}" };
+  if (list.length > LN_PUT_MAX) return { ok: false, error: "at most " + LN_PUT_MAX + " files a call" };
+  let bytes = 0;
+  for (const x of list) {
+    if (!x || typeof x.f !== "string" || !LN_REL_RE.test(x.f)) return { ok: false, error: "f: a names file path under data/land" };
+    if (typeof x.body !== "string" || !x.body.length) return { ok: false, error: "body: the file's text" };
+    if (x.body.length > LN_FILE_BYTES) return { ok: false, error: "a file is too big" };
+    try { const j = JSON.parse(x.body); if (!j || typeof j !== "object" || Array.isArray(j)) throw new Error("shape"); }
+    catch (e) { return { ok: false, error: "body: not a JSON object" }; }
+    bytes += x.body.length;
+  }
+  if (bytes > LN_PUT_BYTES) return { ok: false, error: "too many bytes in one call" };
+  const out = {};
+  for (const x of list) {
+    const h = await lnHash(x.body);
+    await env.SUBS.put(LN_PREFIX + x.f, x.body, { metadata: { h } });
+    out[x.f] = h;
+  }
+  return { ok: true, put: list.length, files: out };
 }
 
 // v5.70 GA burst damping (Nov 13), a backstop: the main cuts are the cloud check below and the
@@ -5059,6 +5139,16 @@ async function handle(req, env) {
 
     // v5.65: one sponsor's private report (sponsor-report.html). 404 with no detail for
     // anything but a live or retired token; never cached anywhere.
+    // v5.87: one farm sale names file, on a reader's tap (components/land-sales.js, field-scout-land.js).
+    if (path === "/land-names" && (req.method === "GET" || req.method === "HEAD")) {
+      const h = Object.assign({ "Cache-Control": "private, max-age=600", "X-Robots-Tag": "noindex, nofollow" }, cors(req));
+      const rel = lnRel(url.searchParams.get("f"));
+      if (!rel) return json({ ok: false, error: "f: a names file path" }, 400, Object.assign({}, h, { "Cache-Control": "no-store" }));
+      if (!lnBurstOk(req.cf, Date.now())) return json({ ok: false, error: "too many" }, 429, Object.assign({}, h, { "Cache-Control": "no-store", "Retry-After": "600" }));
+      const v = await env.SUBS.get(LN_PREFIX + rel);
+      if (v === null || v === undefined) return json({ ok: false }, 404, Object.assign({}, h, { "Cache-Control": "no-store" }));
+      return new Response(req.method === "HEAD" ? null : v, { status: 200, headers: Object.assign({ "Content-Type": "application/json; charset=utf-8" }, h) });
+    }
     if (path === "/sponsor-report" && req.method === "GET") {
       const h = Object.assign({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex" }, cors(req));
       const got = await sprGet(env, url.searchParams.get("r"));
@@ -6366,6 +6456,27 @@ async function handle(req, env) {
       const limit = Number.isFinite(lim) ? Math.min(AREA_LIMIT, Math.max(1, Math.floor(lim))) : AREA_LIMIT;
       const out = await areaPage(env, part, String(url.searchParams.get("cursor") || ""), limit);
       return json(Object.assign({ ok: true, part }, out), 200, ns);
+    }
+    // v5.87: the land data job keeps the farm sale names files here (scripts/land_names_private.py publish). Bearer only.
+    if (path === "/land-names/list" || path === "/land-names/put" || path === "/land-names/drop") {
+      const ns = Object.assign({ "Cache-Control": "no-store" }, ac);
+      if (!sig || url.searchParams.has("token")) return json({ ok: false }, 403, ns);
+      if (path === "/land-names/list") {
+        if (req.method !== "GET") return json({ ok: false, error: "GET only" }, 405, ns);
+        return json(Object.assign({ ok: true }, await lnList(env, String(url.searchParams.get("cursor") || ""))), 200, ns);
+      }
+      if (req.method !== "POST") return json({ ok: false, error: "POST only" }, 405, ns);
+      let b = {};
+      try { b = await req.json(); } catch (e) { return json({ ok: false, error: "bad json" }, 400, ns); }
+      if (path === "/land-names/drop") {
+        const fs = Array.isArray(b && b.files) ? b.files : null;
+        if (!fs || !fs.length || fs.length > 1000 || fs.some(f => typeof f !== "string" || !LN_REL_RE.test(f)))
+          return json({ ok: false, error: "files: names file paths under data/land" }, 400, ns);
+        for (const f of fs) await env.SUBS.delete(LN_PREFIX + f);
+        return json({ ok: true, dropped: fs.length }, 200, ns);
+      }
+      const put = await lnPut(env, b);
+      return json(put.ok ? put : { ok: false, error: put.error }, put.ok ? 200 : 400, ns);
     }
     // v5.65: the sponsor report job writes each report here; the owner's desk lists them. Bearer only.
     if (path === "/sponsor-report/put" || path === "/sponsor-report/list" || path === "/sponsor-report/drop") {

@@ -144,3 +144,8 @@ build/shots/
 
 # The county rain stories are private (Nov 30, 2026): a job fetches a copy from the private store (scripts/rain_stories_private.py).
 /data/rain/stories/
+
+# Farm sale buyer and seller names (Dec 21, 2026): the one copy is the private repo (scripts/land_names_private.py);
+# a job or a session restores it here and the worker serves it. Never committed.
+/data/land/names/
+/data/land/*/names/

@@ -16,16 +16,16 @@
 "in_state":81
 },
 "join":{
-"joined":17,
+"joined":71,
 "of":83,
-"rate":0.2048,
+"rate":0.8554,
 "by_rule":{
-"name+town":17,
+"name+town":71,
 "alias+town":0
 },
-"with_bids_key":16,
-"unjoined":62,
-"ambiguous":4
+"with_bids_key":70,
+"unjoined":9,
+"ambiguous":3
 },
 "locations":[
 {
@@ -35,9 +35,11 @@
 "name":"121 Farms LLC",
 "city":"Independence",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"et6psm5gvx",
+"src":[
+"reg:WI|farmsllc|independence"
+],
+"how":"name+town"
 },
 {
 "lic":"264124",
@@ -46,9 +48,11 @@
 "name":"24/7 Grain Services LLC",
 "city":"Almena",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"egg2dgd7w0",
+"src":[
+"reg:WI|grainservicesllc|almena"
+],
+"how":"name+town"
 },
 {
 "lic":"331321",
@@ -70,9 +74,11 @@
 "name":"Albion Grain LLC",
 "city":"Eleva",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ew15zscb9p",
+"src":[
+"reg:WI|albiongrainllc|eleva"
+],
+"how":"name+town"
 },
 {
 "lic":"310017",
@@ -81,9 +87,11 @@
 "name":"Appell Grain Inc.",
 "city":"Shullsburg",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e2gmd781j4",
+"src":[
+"reg:WI|appellgraininc|shullsburg"
+],
+"how":"name+town"
 },
 {
 "lic":"198549",
@@ -92,9 +100,11 @@
 "name":"Atlas Cooperative",
 "city":"Luck",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ez3dtbp92q",
+"src":[
+"reg:WI|atlascooperative|luck"
+],
+"how":"name+town"
 },
 {
 "lic":"206997",
@@ -103,9 +113,11 @@
 "name":"Aurora Grains, LLC",
 "city":"Berlin",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e032zcjkz5",
+"src":[
+"reg:WI|auroragrainsllc|berlin"
+],
+"how":"name+town"
 },
 {
 "lic":"302162",
@@ -151,9 +163,11 @@
 "name":"Carrousel Grain Service Inc.",
 "city":"Monroe",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eqy1rfx059",
+"src":[
+"reg:WI|carrouselgrainserviceinc|monroe"
+],
+"how":"name+town"
 },
 {
 "lic":"330132",
@@ -175,9 +189,11 @@
 "name":"CFS Specialties, Inc.",
 "city":"Cashton",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ecrhdckmpy",
+"src":[
+"reg:WI|cfsspecialtiesinc|cashton"
+],
+"how":"name+town"
 },
 {
 "lic":"196963",
@@ -186,9 +202,11 @@
 "name":"Chaseburg Farmers Union Cooperative Service",
 "city":"Chaseburg",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eg8gpk5p6h",
+"src":[
+"reg:WI|chaseburgfarmersunioncooperativeservice|chaseburg"
+],
+"how":"name+town"
 },
 {
 "lic":"188188",
@@ -208,9 +226,11 @@
 "name":"Community AG Service, Inc.",
 "city":"Van Dyne",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eq921k8nz9",
+"src":[
+"reg:WI|communityagserviceinc|vandyne"
+],
+"how":"name+town"
 },
 {
 "lic":"188113",
@@ -232,9 +252,11 @@
 "name":"Daybreak Foods, Inc.",
 "city":"Lake Mills",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"er0sgqr6tm",
+"src":[
+"reg:WI|daybreakfoodsinc|lakemills"
+],
+"how":"name+town"
 },
 {
 "lic":"209657",
@@ -243,9 +265,11 @@
 "name":"Door County Cooperative",
 "city":"Sturgeon Bay",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ea7dchaaxf",
+"src":[
+"reg:WI|doorcountycooperative|sturgeonbay"
+],
+"how":"name+town"
 },
 {
 "lic":"322669",
@@ -265,9 +289,11 @@
 "name":"Edward Reinemann & Son, Inc.",
 "city":"Reedsville",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"evg7cc2n9a",
+"src":[
+"reg:WI|edwardreinemannsoninc|reedsville"
+],
+"how":"name+town"
 },
 {
 "lic":"188148",
@@ -276,9 +302,11 @@
 "name":"Fairwater Feed & Supply, LLC",
 "city":"Fairwater",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ewr4s1sdrt",
+"src":[
+"reg:WI|fairwaterfeedsupplyllc|fairwater"
+],
+"how":"name+town"
 },
 {
 "lic":"251981",
@@ -287,9 +315,11 @@
 "name":"Fan-Agra Corp.",
 "city":"Mazomanie",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e3e41yj8r8",
+"src":[
+"reg:WI|fanagracorp|mazomanie"
+],
+"how":"name+town"
 },
 {
 "lic":"188109",
@@ -335,9 +365,11 @@
 "name":"Furseth Farms, Inc.",
 "city":"Stoughton",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"em04rvde4a",
+"src":[
+"reg:WI|fursethfarmsinc|stoughton"
+],
+"how":"name+town"
 },
 {
 "lic":"521943",
@@ -357,9 +389,11 @@
 "name":"Grain X Milling LLC",
 "city":"Sturgeon Bay",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ejm01eg1e9",
+"src":[
+"reg:WI|grainxmillingllc|sturgeonbay"
+],
+"how":"name+town"
 },
 {
 "lic":"514925",
@@ -368,9 +402,11 @@
 "name":"Grantland Grain, LLC",
 "city":"Potosi",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e0ewzxwcwh",
+"src":[
+"reg:WI|grantlandgrainllc|potosi"
+],
+"how":"name+town"
 },
 {
 "lic":"310905",
@@ -379,9 +415,11 @@
 "name":"Great Lakes Agri-Services, Inc.",
 "city":"Adell",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"en3xc95ndy",
+"src":[
+"reg:WI|greatlakesagriservicesinc|adell"
+],
+"how":"name+town"
 },
 {
 "lic":"270412",
@@ -403,9 +441,11 @@
 "name":"Harvey Creek Grain, LLC",
 "city":"Mondovi",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"esfxffp4rv",
+"src":[
+"reg:WI|harveycreekgrainllc|mondovi"
+],
+"how":"name+town"
 },
 {
 "lic":"523543",
@@ -414,9 +454,11 @@
 "name":"Hay River Grain, LLC",
 "city":"Almena",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e4y8mbyfxx",
+"src":[
+"reg:WI|hayrivergrainllc|almena"
+],
+"how":"name+town"
 },
 {
 "lic":"228960",
@@ -425,9 +467,11 @@
 "name":"Hegg Mill, LLC",
 "city":"Ettrick",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"epvw8eyjnt",
+"src":[
+"reg:WI|heggmillllc|ettrick"
+],
+"how":"name+town"
 },
 {
 "lic":"560377",
@@ -436,9 +480,11 @@
 "name":"Holtz Farms Grain LLC",
 "city":"Lake Delton",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e5c6bknrk7",
+"src":[
+"reg:WI|holtzfarmsgrainllc|lakedelton"
+],
+"how":"name+town"
 },
 {
 "lic":"511550",
@@ -447,9 +493,11 @@
 "name":"Key Grains LLC",
 "city":"Viroqua",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eww80wjsrp",
+"src":[
+"reg:WI|keygrainsllc|viroqua"
+],
+"how":"name+town"
 },
 {
 "lic":"541454",
@@ -458,9 +506,11 @@
 "name":"Kruger, Inc.",
 "city":"Eleva",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ep3wtfcevg",
+"src":[
+"reg:WI|krugerinc|eleva"
+],
+"how":"name+town"
 },
 {
 "lic":"558960",
@@ -469,9 +519,11 @@
 "name":"Legacy Grain Solutions LLC",
 "city":"Cambria",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"esp7vxd7bd",
+"src":[
+"reg:WI|legacygrainsolutionsllc|cambria"
+],
+"how":"name+town"
 },
 {
 "lic":"188212",
@@ -480,9 +532,11 @@
 "name":"Lime Ridge Ag Supply, Inc.",
 "city":"Lime Ridge",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e9115y1t7h",
+"src":[
+"reg:WI|limeridgeagsupplyinc|limeridge"
+],
+"how":"name+town"
 },
 {
 "lic":"188175",
@@ -491,9 +545,11 @@
 "name":"Linden Milling Co., Inc.",
 "city":"Linden",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"em6qvgv30x",
+"src":[
+"reg:WI|lindenmillingcoinc|linden"
+],
+"how":"name+town"
 },
 {
 "lic":"188162",
@@ -502,9 +558,11 @@
 "name":"Luther Grain Sales & Service, LLC",
 "city":"Baraboo",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ex29qbctpk",
+"src":[
+"reg:WI|luthergrainsalesservicellc|baraboo"
+],
+"how":"name+town"
 },
 {
 "lic":"188194",
@@ -513,9 +571,11 @@
 "name":"Luxemburg Milling Co. Ltd.",
 "city":"Luxemburg",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ezkyfj0azq",
+"src":[
+"reg:WI|luxemburgmillingcoltd|luxemburg"
+],
+"how":"name+town"
 },
 {
 "lic":"193987",
@@ -524,9 +584,11 @@
 "name":"Main Grain L.L.C.",
 "city":"Conrath",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"emfk9eh1k5",
+"src":[
+"reg:WI|maingrainllc|conrath"
+],
+"how":"name+town"
 },
 {
 "lic":"204116",
@@ -559,9 +621,11 @@
 "name":"Meyer Brothers Grain, Inc.",
 "city":"Elk Mound",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"egj4h0chb1",
+"src":[
+"meyerbrothersgrain-elkmound"
+],
+"how":"name+town"
 },
 {
 "lic":"331907",
@@ -594,9 +658,11 @@
 "name":"Mt. Tabor Mill, LLC",
 "city":"Kendall",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"exwkzbyaqb",
+"src":[
+"reg:WI|mttabormillllc|kendall"
+],
+"how":"name+town"
 },
 {
 "lic":"329222",
@@ -605,9 +671,11 @@
 "name":"New Age Grain, LLC",
 "city":"Prairie Du Sac",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"enkxe0pknk",
+"src":[
+"reg:WI|newagegrainllc|prairiedusac"
+],
+"how":"name+town"
 },
 {
 "lic":"188122",
@@ -653,9 +721,11 @@
 "name":"Olson Feed Service, Inc.",
 "city":"Gays Mills",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"epv5cnjhdd",
+"src":[
+"reg:WI|olsonfeedserviceinc|gaysmills"
+],
+"how":"name+town"
 },
 {
 "lic":"536002",
@@ -664,9 +734,11 @@
 "name":"Oregon Farm Center, Inc.",
 "city":"Oregon",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eqx68eqaf8",
+"src":[
+"reg:WI|oregonfarmcenterinc|oregon"
+],
+"how":"name+town"
 },
 {
 "lic":"188154",
@@ -675,9 +747,11 @@
 "name":"Peachey Brothers Elevator, Inc.",
 "city":"Burnett",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eh1a9sgyg1",
+"src":[
+"reg:WI|peacheybrotherselevatorinc|burnett"
+],
+"how":"name+town"
 },
 {
 "lic":"188163",
@@ -686,9 +760,11 @@
 "name":"Pleasant Grain, LLC",
 "city":"Monticello",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e3r7c07a2e",
+"src":[
+"reg:WI|pleasantgrainllc|monticello"
+],
+"how":"name+town"
 },
 {
 "lic":"188174",
@@ -697,9 +773,11 @@
 "name":"Plum City Feed Mill, Inc.",
 "city":"Plum City",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ebn3pvy7rt",
+"src":[
+"reg:WI|plumcityfeedmillinc|plumcity"
+],
+"how":"name+town"
 },
 {
 "lic":"262530",
@@ -708,9 +786,11 @@
 "name":"Prairie Ag Supply, LLC",
 "city":"Menomonie",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ew1tan20t7",
+"src":[
+"reg:WI|prairieagsupplyllc|menomonie"
+],
+"how":"name+town"
 },
 {
 "lic":"548122",
@@ -732,9 +812,11 @@
 "name":"Reynolds Feed and Supply LLC",
 "city":"Cobb",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ergsh1w9hn",
+"src":[
+"reg:WI|reynoldsfeedandsupplyllc|cobb"
+],
+"how":"name+town"
 },
 {
 "lic":"188126",
@@ -769,9 +851,11 @@
 "name":"Rusk Prairie Grain Service",
 "city":"Menomonie",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ew9q3xhp14",
+"src":[
+"reg:WI|ruskprairiegrainservice|menomonie"
+],
+"how":"name+town"
 },
 {
 "lic":"536201",
@@ -780,9 +864,11 @@
 "name":"Schroeder Family Farms, Inc.",
 "city":"Ellsworth",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"emh85rz5ga",
+"src":[
+"reg:WI|schroederfamilyfarmsinc|ellsworth"
+],
+"how":"name+town"
 },
 {
 "lic":"188197",
@@ -802,9 +888,11 @@
 "name":"Seymour Flour Mill, Inc.",
 "city":"Seymour",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"en09h6acvq",
+"src":[
+"reg:WI|seymourflourmillinc|seymour"
+],
+"how":"name+town"
 },
 {
 "lic":"188138",
@@ -824,9 +912,11 @@
 "name":"Star Blends, LLC",
 "city":"Sparta",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"esecsb1jy5",
+"src":[
+"reg:WI|starblendsllc|sparta"
+],
+"how":"name+town"
 },
 {
 "lic":"321881",
@@ -835,9 +925,11 @@
 "name":"Stello Storage, LLC",
 "city":"Mindoro",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ezhpd091hm",
+"src":[
+"reg:WI|stellostoragellc|mindoro"
+],
+"how":"name+town"
 },
 {
 "lic":"188206",
@@ -846,9 +938,9 @@
 "name":"Synergy Community Cooperative",
 "city":"Ridgeland",
 "st":"WI",
-"id":null,
+"id":"a01159",
 "src":[],
-"how":null
+"how":"name+town"
 },
 {
 "lic":"214844",
@@ -857,9 +949,11 @@
 "name":"Tarkowski Grain & Roasting, LLC",
 "city":"Denmark",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ees4y4dw3q",
+"src":[
+"reg:WI|tarkowskigrainroastingllc|denmark"
+],
+"how":"name+town"
 },
 {
 "lic":"188182",
@@ -868,9 +962,11 @@
 "name":"Tisch Mills Farm Center, Inc.",
 "city":"Tisch Mills",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"et0k9wbb2e",
+"src":[
+"reg:WI|tischmillsfarmcenterinc|tischmills"
+],
+"how":"name+town"
 },
 {
 "lic":"188157",
@@ -879,8 +975,10 @@
 "name":"Total Grain Services, LLC",
 "city":"Wrightstown",
 "st":"WI",
-"id":"a00488",
-"src":[],
+"id":"e6hzs0bfew",
+"src":[
+"reg:WI|totalgrainservicesllc|wrightstown"
+],
 "how":"name+town"
 },
 {
@@ -890,9 +988,11 @@
 "name":"Universal Co-operative Association",
 "city":"Lebanon",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"e93ptzvv48",
+"src":[
+"reg:WI|universalcooperativeassociation|lebanon"
+],
+"how":"name+town"
 },
 {
 "lic":"188115",
@@ -901,9 +1001,11 @@
 "name":"Van Groll, Inc.",
 "city":"Kaukauna",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ej166cdvv7",
+"src":[
+"reg:WI|vangrollinc|kaukauna"
+],
+"how":"name+town"
 },
 {
 "lic":"188121",
@@ -934,9 +1036,11 @@
 "name":"Westdale Farm, LLC",
 "city":"Centuria",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"edb3gb6qrx",
+"src":[
+"reg:WI|westdalefarmllc|centuria"
+],
+"how":"name+town"
 },
 {
 "lic":"296355",
@@ -958,9 +1062,11 @@
 "name":"Wiese Brothers Farms",
 "city":"Greenleaf",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"eztnxa5dfw",
+"src":[
+"reg:WI|wiesebrothersfarms|greenleaf"
+],
+"how":"name+town"
 },
 {
 "lic":"222552",
@@ -969,71 +1075,19 @@
 "name":"Wisco Frozen Foods, Inc.",
 "city":"Abbotsford",
 "st":"WI",
-"id":null,
-"src":[],
-"how":null
+"id":"ej90a616jt",
+"src":[
+"reg:WI|wiscofrozenfoodsinc|abbotsford"
+],
+"how":"name+town"
 }
 ],
 "unjoined":[
-{
-"i":0,
-"why":"no facility of this operator in this town in our list",
-"lic":"559335",
-"city":"Independence"
-},
-{
-"i":1,
-"why":"no facility of this operator in this town in our list",
-"lic":"264124",
-"city":"Almena"
-},
-{
-"i":3,
-"why":"no facility of this operator in this town in our list",
-"lic":"283119",
-"city":"Eleva"
-},
-{
-"i":4,
-"why":"no facility of this operator in this town in our list",
-"lic":"310017",
-"city":"Shullsburg"
-},
-{
-"i":5,
-"why":"no facility of this operator in this town in our list",
-"lic":"198549",
-"city":"Luck"
-},
-{
-"i":6,
-"why":"no facility of this operator in this town in our list",
-"lic":"206997",
-"city":"Berlin"
-},
 {
 "i":8,
 "why":"no facility of this operator in this town in our list",
 "lic":"188127",
 "city":"Grantsburg"
-},
-{
-"i":10,
-"why":"no facility of this operator in this town in our list",
-"lic":"188185",
-"city":"Monroe"
-},
-{
-"i":12,
-"why":"no facility of this operator in this town in our list",
-"lic":"188210",
-"city":"Cashton"
-},
-{
-"i":13,
-"why":"no facility of this operator in this town in our list",
-"lic":"196963",
-"city":"Chaseburg"
 },
 {
 "i":14,
@@ -1042,46 +1096,10 @@
 "city":"Clintonville"
 },
 {
-"i":15,
-"why":"no facility of this operator in this town in our list",
-"lic":"188167",
-"city":"Van Dyne"
-},
-{
-"i":17,
-"why":"no facility of this operator in this town in our list",
-"lic":"188205",
-"city":"Lake Mills"
-},
-{
-"i":18,
-"why":"no facility of this operator in this town in our list",
-"lic":"209657",
-"city":"Sturgeon Bay"
-},
-{
 "i":19,
 "why":"no facility of this operator in this town in our list",
 "lic":"322669",
 "city":"Shannon"
-},
-{
-"i":20,
-"why":"no facility of this operator in this town in our list",
-"lic":"188147",
-"city":"Reedsville"
-},
-{
-"i":21,
-"why":"no facility of this operator in this town in our list",
-"lic":"188148",
-"city":"Fairwater"
-},
-{
-"i":22,
-"why":"no facility of this operator in this town in our list",
-"lic":"251981",
-"city":"Mazomanie"
 },
 {
 "i":23,
@@ -1090,106 +1108,10 @@
 "city":"Waupun"
 },
 {
-"i":26,
-"why":"no facility of this operator in this town in our list",
-"lic":"296329",
-"city":"Stoughton"
-},
-{
 "i":27,
 "why":"no facility of this operator in this town in our list",
 "lic":"521943",
 "city":"Rockford"
-},
-{
-"i":28,
-"why":"no facility of this operator in this town in our list",
-"lic":"559829",
-"city":"Sturgeon Bay"
-},
-{
-"i":29,
-"why":"no facility of this operator in this town in our list",
-"lic":"514925",
-"city":"Potosi"
-},
-{
-"i":30,
-"why":"no facility of this operator in this town in our list",
-"lic":"310905",
-"city":"Adell"
-},
-{
-"i":32,
-"why":"no facility of this operator in this town in our list",
-"lic":"262955",
-"city":"Mondovi"
-},
-{
-"i":33,
-"why":"no facility of this operator in this town in our list",
-"lic":"523543",
-"city":"Almena"
-},
-{
-"i":34,
-"why":"no facility of this operator in this town in our list",
-"lic":"228960",
-"city":"Ettrick"
-},
-{
-"i":35,
-"why":"no facility of this operator in this town in our list",
-"lic":"560377",
-"city":"Lake Delton"
-},
-{
-"i":36,
-"why":"no facility of this operator in this town in our list",
-"lic":"511550",
-"city":"Viroqua"
-},
-{
-"i":37,
-"why":"no facility of this operator in this town in our list",
-"lic":"541454",
-"city":"Eleva"
-},
-{
-"i":38,
-"why":"no facility of this operator in this town in our list",
-"lic":"558960",
-"city":"Cambria"
-},
-{
-"i":39,
-"why":"no facility of this operator in this town in our list",
-"lic":"188212",
-"city":"Lime Ridge"
-},
-{
-"i":40,
-"why":"no facility of this operator in this town in our list",
-"lic":"188175",
-"city":"Linden"
-},
-{
-"i":41,
-"why":"no facility of this operator in this town in our list",
-"lic":"188162",
-"city":"Baraboo"
-},
-{
-"i":42,
-"why":"no facility of this operator in this town in our list",
-"lic":"188194",
-"city":"Luxemburg"
-},
-{
-"i":43,
-"why":"no facility of this operator in this town in our list",
-"lic":"193987",
-"city":"Conrath"
 },
 {
 "i":47,
@@ -1198,82 +1120,10 @@
 "city":"Balsam Lake"
 },
 {
-"i":49,
-"why":"no facility of this operator in this town in our list",
-"lic":"525825",
-"city":"Kendall"
-},
-{
-"i":50,
-"why":"no facility of this operator in this town in our list",
-"lic":"329222",
-"city":"Prairie Du Sac"
-},
-{
 "i":53,
 "why":"no facility of this operator in this town in our list",
 "lic":"188117",
 "city":"Oakfield"
-},
-{
-"i":54,
-"why":"no facility of this operator in this town in our list",
-"lic":"282583",
-"city":"Gays Mills"
-},
-{
-"i":55,
-"why":"no facility of this operator in this town in our list",
-"lic":"536002",
-"city":"Oregon"
-},
-{
-"i":56,
-"why":"no facility of this operator in this town in our list",
-"lic":"188154",
-"city":"Burnett"
-},
-{
-"i":57,
-"why":"no facility of this operator in this town in our list",
-"lic":"188163",
-"city":"Monticello"
-},
-{
-"i":58,
-"why":"no facility of this operator in this town in our list",
-"lic":"188174",
-"city":"Plum City"
-},
-{
-"i":59,
-"why":"no facility of this operator in this town in our list",
-"lic":"262530",
-"city":"Menomonie"
-},
-{
-"i":61,
-"why":"no facility of this operator in this town in our list",
-"lic":"310263",
-"city":"Cobb"
-},
-{
-"i":64,
-"why":"no facility of this operator in this town in our list",
-"lic":"287717",
-"city":"Menomonie"
-},
-{
-"i":65,
-"why":"no facility of this operator in this town in our list",
-"lic":"536201",
-"city":"Ellsworth"
-},
-{
-"i":67,
-"why":"no facility of this operator in this town in our list",
-"lic":"188116",
-"city":"Seymour"
 },
 {
 "i":68,
@@ -1282,70 +1132,10 @@
 "city":"Sparta"
 },
 {
-"i":69,
-"why":"no facility of this operator in this town in our list",
-"lic":"289573",
-"city":"Sparta"
-},
-{
-"i":70,
-"why":"no facility of this operator in this town in our list",
-"lic":"321881",
-"city":"Mindoro"
-},
-{
-"i":71,
-"why":"no facility of this operator in this town in our list",
-"lic":"188206",
-"city":"Ridgeland"
-},
-{
-"i":72,
-"why":"no facility of this operator in this town in our list",
-"lic":"214844",
-"city":"Denmark"
-},
-{
-"i":73,
-"why":"no facility of this operator in this town in our list",
-"lic":"188182",
-"city":"Tisch Mills"
-},
-{
-"i":75,
-"why":"no facility of this operator in this town in our list",
-"lic":"188156",
-"city":"Lebanon"
-},
-{
-"i":76,
-"why":"no facility of this operator in this town in our list",
-"lic":"188115",
-"city":"Kaukauna"
-},
-{
 "i":78,
 "why":"no facility of this operator in this town in our list",
 "lic":"188173",
 "city":"West Bend"
-},
-{
-"i":79,
-"why":"no facility of this operator in this town in our list",
-"lic":"271639",
-"city":"Centuria"
-},
-{
-"i":81,
-"why":"no facility of this operator in this town in our list",
-"lic":"248090",
-"city":"Greenleaf"
-},
-{
-"i":82,
-"why":"no facility of this operator in this town in our list",
-"lic":"222552",
-"city":"Abbotsford"
 }
 ],
 "ambiguous":[
@@ -1358,16 +1148,6 @@
 ],
 "lic":"204116",
 "city":"Medford"
-},
-{
-"i":46,
-"why":"2 facilities of this operator in this town",
-"ids":[
-"a00478",
-"egj4h0chb1"
-],
-"lic":"188132",
-"city":"Elk Mound"
 },
 {
 "i":66,

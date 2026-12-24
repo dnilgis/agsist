@@ -1389,7 +1389,265 @@
    ]
   },
   {
-   "key": "dir:87784",
+   "key": "dir:AL|Agrex Inc|Montgomery",
+   "rule": "name+town",
+   "candidates": [
+    "ebwks7pd6k",
+    "en061m4d0g"
+   ]
+  },
+  {
+   "key": "dir:AL|Agrex Inc|Montgomery#2",
+   "rule": "name+town",
+   "candidates": [
+    "ebwks7pd6k",
+    "en061m4d0g"
+   ]
+  },
+  {
+   "key": "dir:GA|AGrowStar|Davisboro",
+   "rule": "name+town",
+   "candidates": [
+    "eg795rbp32",
+    "ep2xng3kq1"
+   ]
+  },
+  {
+   "key": "dir:IA|21st Century Coop|Cumberland",
+   "rule": "name+town",
+   "candidates": [
+    "ef4dg3azm5",
+    "ejtncvxey4"
+   ]
+  },
+  {
+   "key": "dir:IA|ADM Grain|Clinton",
+   "rule": "name+town",
+   "candidates": [
+    "edhq6zphvs",
+    "ee0zzbr79j",
+    "ewepys0tvk"
+   ]
+  },
+  {
+   "key": "dir:IA|ADM Grain|Clinton#2",
+   "rule": "name+town",
+   "candidates": [
+    "edhq6zphvs",
+    "ee0zzbr79j",
+    "ewepys0tvk"
+   ]
+  },
+  {
+   "key": "dir:IA|ADM Grain|Des Moines",
+   "rule": "name+town",
+   "candidates": [
+    "e9arsz4tpf",
+    "enn2h1pnqv"
+   ]
+  },
+  {
+   "key": "dir:IA|Bartlett Grain Company, LLC|Council Bluffs",
+   "rule": "name+town",
+   "candidates": [
+    "eks6b8ye47",
+    "etx1wd4pqd"
+   ]
+  },
+  {
+   "key": "dir:IA|Bartlett Grain Company, LLC|Council Bluffs#2",
+   "rule": "name+town",
+   "candidates": [
+    "eks6b8ye47",
+    "etx1wd4pqd"
+   ]
+  },
+  {
+   "key": "dir:IA|Central Valley Ag|Akron",
+   "rule": "name+town",
+   "candidates": [
+    "ekbegfk8d6",
+    "evbm6txk6d"
+   ]
+  },
+  {
+   "key": "dir:IA|Dunkerton Coop|Cedar Rapids",
+   "rule": "name+town",
+   "candidates": [
+    "e7n2pm465t",
+    "edcjprh5gk"
+   ]
+  },
+  {
+   "key": "dir:IA|Dunkerton Coop|Cedar Rapids#2",
+   "rule": "name+town",
+   "candidates": [
+    "e7n2pm465t",
+    "edcjprh5gk"
+   ]
+  },
+  {
+   "key": "dir:IA|Eastland Feed & Grain Inc.|Clinton",
+   "rule": "name+town",
+   "candidates": [
+    "e0nfw3cwtt",
+    "e1z4j2g3e1"
+   ]
+  },
+  {
+   "key": "dir:IA|Eastland Feed & Grain Inc.|Clinton#2",
+   "rule": "name+town",
+   "candidates": [
+    "e0nfw3cwtt",
+    "e1z4j2g3e1"
+   ]
+  },
+  {
+   "key": "dir:IA|FJ Krob|Walker",
+   "rule": "name+town",
+   "candidates": [
+    "ebvsjzvyha",
+    "excr9rt15v"
+   ]
+  },
+  {
+   "key": "dir:IA|Farmers Coop Society|Sioux Center",
+   "rule": "name+town",
+   "candidates": [
+    "eayp8rbgq4",
+    "eew5a39dep"
+   ]
+  },
+  {
+   "key": "dir:IA|Farmers Coop Society|Sioux Center#2",
+   "rule": "name+town",
+   "candidates": [
+    "eayp8rbgq4",
+    "eew5a39dep"
+   ]
+  },
+  {
+   "key": "dir:IA|Farmers Feed & Grain Co Inc.|Riceville",
+   "rule": "name+town",
+   "candidates": [
+    "ek983qt059",
+    "em3408mg9g"
+   ]
+  },
+  {
+   "key": "dir:IA|Farmers Win Coop|Cresco",
+   "rule": "name+town",
+   "candidates": [
+    "e5cpezkas0",
+    "ebzep20gj5"
+   ]
+  },
+  {
+   "key": "dir:IA|Farmers Win Coop|Cresco#2",
+   "rule": "name+town",
+   "candidates": [
+    "e5cpezkas0",
+    "ebzep20gj5"
+   ]
+  },
+  {
+   "key": "dir:IA|Farmers Win Coop|Cresco#3",
+   "rule": "name+town",
+   "candidates": [
+    "e5cpezkas0",
+    "ebzep20gj5"
+   ]
+  },
+  {
+   "key": "dir:IA|Five Star Cooperative|Mason City",
+   "rule": "name+town",
+   "candidates": [
+    "e2z4ge12ry",
+    "en2e3qd6c8"
+   ]
+  },
+  {
+   "key": "dir:IA|Five Star Cooperative|Mason City#2",
+   "rule": "name+town",
+   "candidates": [
+    "e2z4ge12ry",
+    "en2e3qd6c8"
+   ]
+  },
+  {
+   "key": "dir:IA|Gold-Eagle Cooperative|Clarion",
+   "rule": "name+town",
+   "candidates": [
+    "eg6t6kbk54",
+    "eh4rg9gctr"
+   ]
+  },
+  {
+   "key": "dir:IA|Gold-Eagle Cooperative|Clarion#2",
+   "rule": "name+town",
+   "candidates": [
+    "eg6t6kbk54",
+    "eh4rg9gctr"
+   ]
+  },
+  {
+   "key": "dir:IA|Gold-Eagle Cooperative|Eagle Grove",
+   "rule": "name+town",
+   "candidates": [
+    "e29wmje56r",
+    "e4988m7yx6"
+   ]
+  },
+  {
+   "key": "dir:IA|Gold-Eagle Cooperative|Eagle Grove#2",
+   "rule": "name+town",
+   "candidates": [
+    "e29wmje56r",
+    "e4988m7yx6"
+   ]
+  },
+  {
+   "key": "dir:IA|Green Plains|Shenandoah",
+   "rule": "name+town",
+   "candidates": [
+    "e1jsgd3tg1",
+    "ejxj2y0mhh"
+   ]
+  },
+  {
+   "key": "dir:IA|Heartland Coop|Earlham",
+   "rule": "name+town",
+   "candidates": [
+    "e0ntq9maee",
+    "eykrn5wx1m"
+   ]
+  },
+  {
+   "key": "dir:IA|Heartland Coop|Earlham#2",
+   "rule": "name+town",
+   "candidates": [
+    "e0ntq9maee",
+    "eykrn5wx1m"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Central City",
+   "rule": "name+town",
+   "candidates": [
+    "efd20j2fe8",
+    "efqta3277c"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Central City#2",
+   "rule": "name+town",
+   "candidates": [
+    "efd20j2fe8",
+    "efqta3277c"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Iowa Falls",
    "rule": "name+town",
    "candidates": [
     "e6xrhgw2zc",
@@ -1398,15 +1656,229 @@
    ]
   },
   {
-   "key": "dir:19929",
-   "rule": "company+0.5mi",
+   "key": "dir:IA|Innovative Ag Services|Iowa Falls#2",
+   "rule": "name+town",
+   "candidates": [
+    "e6xrhgw2zc",
+    "e7ephzxqxg",
+    "eb3cfmps8z"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Iowa Falls#3",
+   "rule": "name+town",
+   "candidates": [
+    "e6xrhgw2zc",
+    "e7ephzxqxg",
+    "eb3cfmps8z"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Iowa Falls#4",
+   "rule": "name+town",
+   "candidates": [
+    "e6xrhgw2zc",
+    "e7ephzxqxg",
+    "eb3cfmps8z"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Monticello",
+   "rule": "name+town",
+   "candidates": [
+    "ead3s0mwqb",
+    "evac8683mn"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Shell Rock",
+   "rule": "name+town",
+   "candidates": [
+    "eeq0cf8hyn",
+    "ey2r8ad1pm"
+   ]
+  },
+  {
+   "key": "dir:IA|Innovative Ag Services|Shell Rock#2",
+   "rule": "name+town",
+   "candidates": [
+    "eeq0cf8hyn",
+    "ey2r8ad1pm"
+   ]
+  },
+  {
+   "key": "dir:IA|Key Cooperative|Iowa Falls",
+   "rule": "name+town",
+   "candidates": [
+    "ecjx5hdxmt",
+    "epsfdmw4gh"
+   ]
+  },
+  {
+   "key": "dir:IA|Key Cooperative|Iowa Falls#2",
+   "rule": "name+town",
+   "candidates": [
+    "ecjx5hdxmt",
+    "epsfdmw4gh"
+   ]
+  },
+  {
+   "key": "dir:IA|Key Cooperative|Newton",
+   "rule": "name+town",
+   "candidates": [
+    "e6rwjy6e50",
+    "enzjenfqwy"
+   ]
+  },
+  {
+   "key": "dir:IA|Key Cooperative|Newton#2",
+   "rule": "name+town",
+   "candidates": [
+    "e6rwjy6e50",
+    "enzjenfqwy"
+   ]
+  },
+  {
+   "key": "dir:IA|LeMars Agri Center|Le Mars",
+   "rule": "name+town",
    "candidates": [
     "ecya7pkhd7",
     "ep7zz73f1f"
    ]
   },
   {
-   "key": "dir:21054",
+   "key": "dir:IA|Linn Coop Oil Company|Alburnett",
+   "rule": "name+town",
+   "candidates": [
+    "e5mp0qxwa3",
+    "e7ppqmvm5p"
+   ]
+  },
+  {
+   "key": "dir:IA|McCormick Ag Exchange|McGregor",
+   "rule": "name+town",
+   "candidates": [
+    "e66d15zzn7",
+    "efbqq3w5tw"
+   ]
+  },
+  {
+   "key": "dir:IA|Mid-Iowa Cooperative|Cedar Rapids",
+   "rule": "name+town",
+   "candidates": [
+    "etcy8dveyw",
+    "ezmjj2kvn0"
+   ]
+  },
+  {
+   "key": "dir:IA|Mid-Iowa Cooperative|Cedar Rapids#2",
+   "rule": "name+town",
+   "candidates": [
+    "etcy8dveyw",
+    "ezmjj2kvn0"
+   ]
+  },
+  {
+   "key": "dir:IA|Mid-Iowa Cooperative|Iowa Falls",
+   "rule": "name+town",
+   "candidates": [
+    "ed8nv70936",
+    "ee5w2phfkj"
+   ]
+  },
+  {
+   "key": "dir:IA|Mid-Iowa Cooperative|Iowa Falls#2",
+   "rule": "name+town",
+   "candidates": [
+    "ed8nv70936",
+    "ee5w2phfkj"
+   ]
+  },
+  {
+   "key": "dir:IA|Mid-Iowa Cooperative|Shell Rock",
+   "rule": "name+town",
+   "candidates": [
+    "em7brgkvkr",
+    "enpgnyhpzp"
+   ]
+  },
+  {
+   "key": "dir:IA|Mid-Iowa Cooperative|Shell Rock#2",
+   "rule": "name+town",
+   "candidates": [
+    "em7brgkvkr",
+    "enpgnyhpzp"
+   ]
+  },
+  {
+   "key": "dir:IA|Nexus Cooperative|Charles City",
+   "rule": "name+town",
+   "candidates": [
+    "edvr66h085",
+    "eexdjrpe4z",
+    "epxvh0870j"
+   ]
+  },
+  {
+   "key": "dir:IA|Nexus Cooperative|Charles City#2",
+   "rule": "name+town",
+   "candidates": [
+    "edvr66h085",
+    "eexdjrpe4z",
+    "epxvh0870j"
+   ]
+  },
+  {
+   "key": "dir:IA|Nexus Cooperative|Charles City#3",
+   "rule": "name+town",
+   "candidates": [
+    "edvr66h085",
+    "eexdjrpe4z",
+    "epxvh0870j"
+   ]
+  },
+  {
+   "key": "dir:IA|Nexus Cooperative|Shell Rock",
+   "rule": "name+town",
+   "candidates": [
+    "e08hrq7ata",
+    "evrvfrdxaj"
+   ]
+  },
+  {
+   "key": "dir:IA|North Iowa Cooperative|CLEAR LAKE",
+   "rule": "name+town",
+   "candidates": [
+    "eb47d8d14z",
+    "eb76mrcqk9"
+   ]
+  },
+  {
+   "key": "dir:IA|North Iowa Cooperative|Plymouth",
+   "rule": "name+town",
+   "candidates": [
+    "ef13yxpjms",
+    "eqs5j93eeg"
+   ]
+  },
+  {
+   "key": "dir:IA|River Valley Cooperative|Clinton",
+   "rule": "name+town",
+   "candidates": [
+    "e1kq5xbrmq",
+    "ega4yerzrr"
+   ]
+  },
+  {
+   "key": "dir:IA|River Valley Cooperative|Clinton#2",
+   "rule": "name+town",
+   "candidates": [
+    "e1kq5xbrmq",
+    "ega4yerzrr"
+   ]
+  },
+  {
+   "key": "dir:IA|St. Ansgar Mills|St. Ansgar",
    "rule": "name+town",
    "candidates": [
     "ehca0j718e",
@@ -1415,128 +1887,1096 @@
    ]
   },
   {
-   "key": "dir:21419",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|ADM Grain|Creve Coeur",
+   "rule": "name+town",
+   "candidates": [
+    "ehebkx0590",
+    "evvtekpwh1"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Curran",
+   "rule": "name+town",
+   "candidates": [
+    "eabsybn4xf",
+    "etdyj9fbk5"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Decatur",
+   "rule": "name+town",
+   "candidates": [
+    "e04f2r51hd",
+    "e6b9deqk60",
+    "ezk9c693bk"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Decatur#2",
+   "rule": "name+town",
+   "candidates": [
+    "e04f2r51hd",
+    "e6b9deqk60",
+    "ezk9c693bk"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Havana",
+   "rule": "name+town",
+   "candidates": [
+    "efzxr5vwtn",
+    "ej8re5fxpt"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Hennepin",
+   "rule": "name+town",
+   "candidates": [
+    "emnfs9wcwq",
+    "es6mcndxfs"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Hoopeston",
+   "rule": "name+town",
+   "candidates": [
+    "e2s812gym8",
+    "etarkhj7kn"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Hume",
+   "rule": "name+town",
+   "candidates": [
+    "eh6yfs5kkb",
+    "esd0cdzewx"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Lacon",
+   "rule": "name+town",
+   "candidates": [
+    "e4nyfacaf8",
+    "esw12f522g"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Macon",
+   "rule": "name+town",
+   "candidates": [
+    "ejt861kfb0",
+    "em447a2ptn"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Mt. Auburn",
+   "rule": "name+town",
+   "candidates": [
+    "e79bg9y9g0",
+    "ejj3c8ng3s"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Niantic",
+   "rule": "name+town",
+   "candidates": [
+    "eq95gk4rrn",
+    "es5wbnvre0"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Oakland",
+   "rule": "name+town",
+   "candidates": [
+    "e3prj6p67k",
+    "exkmtw7jdj"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Ottawa",
+   "rule": "name+town",
+   "candidates": [
+    "e0ddh16vw0",
+    "ekbzj3fbfa",
+    "exqrqchhw2"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Spring Valley",
+   "rule": "name+town",
+   "candidates": [
+    "epzpvpqv6x",
+    "ex66hwr90t"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Sullivan",
+   "rule": "name+town",
+   "candidates": [
+    "e81e3mkx72",
+    "e8ae0zc4sb"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Taylorville",
+   "rule": "name+town",
+   "candidates": [
+    "e4pbged6qb",
+    "ef7ek4k680"
+   ]
+  },
+  {
+   "key": "dir:IL|ADM Grain|Tuscola",
+   "rule": "name+town",
+   "candidates": [
+    "e9bmh9n9p4",
+    "ex3s7s3rej"
+   ]
+  },
+  {
+   "key": "dir:IL|Assumption Coop|Owaneco",
+   "rule": "name+town",
    "candidates": [
     "e7625dydh5",
     "esncb15pq3"
    ]
   },
   {
-   "key": "dir:84270",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Balk Grain and Trucking, Inc.|Savanna",
+   "rule": "name+town",
+   "candidates": [
+    "e30jm2y0nd",
+    "ep34r1a79j"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Illinois|Havana",
+   "rule": "name+town",
+   "candidates": [
+    "e4r9kab0k1",
+    "ezr746qggy"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Illinois|Shipman",
+   "rule": "name+town",
+   "candidates": [
+    "e2c8d9p9s2",
+    "ewx4kq1d0g"
+   ]
+  },
+  {
+   "key": "dir:IL|Danvers Farmers Elevator Company|Congerville",
+   "rule": "name+town",
    "candidates": [
     "ej53qrrbrq",
     "et6zbjk1aj"
    ]
   },
   {
-   "key": "dir:10273",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Danvers Farmers Elevator Company|Danvers",
+   "rule": "name+town",
    "candidates": [
-    "e8xq3ch7qn",
-    "ehh9krt75b"
+    "e077zhny6q",
+    "ekqtsrax4f"
    ]
   },
   {
-   "key": "dir:84258",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Danvers Farmers Elevator Company|Deer Creek",
+   "rule": "name+town",
+   "candidates": [
+    "eghn9bnt8e",
+    "etxg6a4n9r"
+   ]
+  },
+  {
+   "key": "dir:IL|Danvers Farmers Elevator Company|MacKinaw",
+   "rule": "name+town",
+   "candidates": [
+    "ew96yxhbvh",
+    "ez30petxqn"
+   ]
+  },
+  {
+   "key": "dir:IL|Hog, Inc.|Greenfield",
+   "rule": "name+town",
+   "candidates": [
+    "e18fb80w74",
+    "eh0g1b90er"
+   ]
+  },
+  {
+   "key": "dir:IL|Hog, Inc.|Greenfield#2",
+   "rule": "name+town",
+   "candidates": [
+    "e18fb80w74",
+    "eh0g1b90er"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Buckley",
+   "rule": "name+town",
+   "candidates": [
+    "er7xhawym4",
+    "esgr5m8x4h"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Danforth",
+   "rule": "name+town",
+   "candidates": [
+    "e1ngs8mg4a",
+    "epfyb9ycwy"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Gilman",
+   "rule": "name+town",
+   "candidates": [
+    "eej1sytq2y",
+    "ezjsj7jfzv"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Goodwine",
+   "rule": "name+town",
    "candidates": [
     "ev7gvedmas",
     "eyz3xc826s"
    ]
   },
   {
-   "key": "dir:85804",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Ludlow Coop|Hoopeston",
+   "rule": "name+town",
+   "candidates": [
+    "e6tkd2kd4f",
+    "edr0rc7qpz"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Ludlow",
+   "rule": "name+town",
+   "candidates": [
+    "eg538sqgcp",
+    "ezkr8zcwp4"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Milford",
+   "rule": "name+town",
+   "candidates": [
+    "e2tr5msj6z",
+    "ewnb8tgsas"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Paxton",
+   "rule": "name+town",
+   "candidates": [
+    "ek8exxf78c",
+    "epmk7djvx4"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Piper City",
+   "rule": "name+town",
+   "candidates": [
+    "eq7237sfjh",
+    "eya7wxz8jz"
+   ]
+  },
+  {
+   "key": "dir:IL|Ludlow Coop|Wellington",
+   "rule": "name+town",
+   "candidates": [
+    "e17fwfmsww",
+    "etvxathya8"
+   ]
+  },
+  {
+   "key": "dir:IL|Prairie Central Coop|Chenoa#2",
+   "rule": "name+town",
+   "candidates": [
+    "e0hyvahpak",
+    "ecne3k5x7k"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Champaign",
+   "rule": "name+town",
    "candidates": [
     "e9db7c07p8",
     "eefg1h4nqg"
    ]
   },
   {
-   "key": "dir:40728",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Premier Cooperative - IL|Dewey",
+   "rule": "name+town",
+   "candidates": [
+    "ee8cr1j0ce",
+    "ej3h65k4jf"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Fairmount",
+   "rule": "name+town",
+   "candidates": [
+    "ej5cyyvw5g",
+    "eztwthchfm"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Ivesdale",
+   "rule": "name+town",
+   "candidates": [
+    "ernmd7yxxt",
+    "ez9e826xt1"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Jamaica",
+   "rule": "name+town",
+   "candidates": [
+    "e5jbf58xyf",
+    "ez7majdn7e"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Mansfield",
+   "rule": "name+town",
+   "candidates": [
+    "efrzgn0643",
+    "ej6ayh44yj"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Rossville",
+   "rule": "name+town",
+   "candidates": [
+    "e3zqrzha25",
+    "eghm9nwmkp"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Royal",
+   "rule": "name+town",
+   "candidates": [
+    "e3vecs22j6",
+    "e5a4g7q8v0",
+    "eekrt9d7ry",
+    "efza1zhqhy",
+    "ez6k4gscbq",
+    "ezhc7f64wv"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Royal#2",
+   "rule": "name+town",
+   "candidates": [
+    "e3vecs22j6",
+    "e5a4g7q8v0",
+    "eekrt9d7ry",
+    "efza1zhqhy",
+    "ez6k4gscbq",
+    "ezhc7f64wv"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Royal#3",
+   "rule": "name+town",
+   "candidates": [
+    "e3vecs22j6",
+    "e5a4g7q8v0",
+    "eekrt9d7ry",
+    "efza1zhqhy",
+    "ez6k4gscbq",
+    "ezhc7f64wv"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Royal#4",
+   "rule": "name+town",
+   "candidates": [
+    "e3vecs22j6",
+    "e5a4g7q8v0",
+    "eekrt9d7ry",
+    "efza1zhqhy",
+    "ez6k4gscbq",
+    "ezhc7f64wv"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Royal#5",
+   "rule": "name+town",
+   "candidates": [
+    "e3vecs22j6",
+    "e5a4g7q8v0",
+    "eekrt9d7ry",
+    "efza1zhqhy",
+    "ez6k4gscbq",
+    "ezhc7f64wv"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Sadorus",
+   "rule": "name+town",
+   "candidates": [
+    "e4ers4frg6",
+    "ekrwpyct71"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Sidney",
+   "rule": "name+town",
+   "candidates": [
+    "e14v5cr657",
+    "e9wg2g6q4g",
+    "en791q9ktf",
+    "ewceq0wd0t"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Sidney#2",
+   "rule": "name+town",
+   "candidates": [
+    "e14v5cr657",
+    "e9wg2g6q4g",
+    "en791q9ktf",
+    "ewceq0wd0t"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Sidney#3",
+   "rule": "name+town",
+   "candidates": [
+    "e14v5cr657",
+    "e9wg2g6q4g",
+    "en791q9ktf",
+    "ewceq0wd0t"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Thomasboro",
+   "rule": "name+town",
+   "candidates": [
+    "e84hm8swga",
+    "etde2d4t69",
+    "ezdb92j82h"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Thomasboro#2",
+   "rule": "name+town",
+   "candidates": [
+    "e84hm8swga",
+    "etde2d4t69",
+    "ezdb92j82h"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Tolono",
+   "rule": "name+town",
+   "candidates": [
+    "e0jpfbvn1q",
+    "ec056nhvx1",
+    "ekcgekm7ny",
+    "ep9cxa0m43"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Tolono#2",
+   "rule": "name+town",
+   "candidates": [
+    "e0jpfbvn1q",
+    "ec056nhvx1",
+    "ekcgekm7ny",
+    "ep9cxa0m43"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative - IL|Tolono#3",
+   "rule": "name+town",
+   "candidates": [
+    "e0jpfbvn1q",
+    "ec056nhvx1",
+    "ekcgekm7ny",
+    "ep9cxa0m43"
+   ]
+  },
+  {
+   "key": "dir:IL|Stanford Grain Company|Stanford",
+   "rule": "name+town",
    "candidates": [
     "ehe86tg25d",
     "em2qc162by"
    ]
   },
   {
-   "key": "dir:40809",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Stephenson Service Company|Lena",
+   "rule": "name+town",
    "candidates": [
-    "en9g8rbwyq",
-    "erh6f37nh5"
+    "ebxx3vxt4a",
+    "ex7cbdqs20"
    ]
   },
   {
-   "key": "dir:85821",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|Stephenson Service Company|Lena#2",
+   "rule": "name+town",
    "candidates": [
-    "e75v5rnghx",
-    "ecs65xjhmm",
-    "enqtcywjg0"
+    "ebxx3vxt4a",
+    "ex7cbdqs20"
    ]
   },
   {
-   "key": "dir:87262",
-   "rule": "company+0.5mi",
+   "key": "dir:IL|The Scoular Company|Waverly",
+   "rule": "name+town",
+   "candidates": [
+    "em4j1sr9ng",
+    "emv87jp6vh"
+   ]
+  },
+  {
+   "key": "dir:IL|The Scoular Company|Waverly#2",
+   "rule": "name+town",
+   "candidates": [
+    "em4j1sr9ng",
+    "emv87jp6vh"
+   ]
+  },
+  {
+   "key": "dir:IL|Top Flight Grain Co-operative|Decatur",
+   "rule": "name+town",
+   "candidates": [
+    "e6fq4k3ghm",
+    "ees693kha3"
+   ]
+  },
+  {
+   "key": "dir:IL|Top Flight Grain Co-operative|Decatur#2",
+   "rule": "name+town",
+   "candidates": [
+    "e6fq4k3ghm",
+    "ees693kha3"
+   ]
+  },
+  {
+   "key": "dir:IL|Top Flight Grain Co-operative|Lincoln",
+   "rule": "name+town",
+   "candidates": [
+    "e8dk61baqj",
+    "eysjkjwjpz"
+   ]
+  },
+  {
+   "key": "dir:IL|Top Flight Grain Co-operative|Lincoln#2",
+   "rule": "name+town",
+   "candidates": [
+    "e8dk61baqj",
+    "eysjkjwjpz"
+   ]
+  },
+  {
+   "key": "dir:IL|Total Grain Marketing|Shelbyville",
+   "rule": "name+town",
+   "candidates": [
+    "e45mfbvb9a",
+    "egf2jv2mby"
+   ]
+  },
+  {
+   "key": "dir:IL|Total Grain Marketing|Shelbyville#2",
+   "rule": "name+town",
+   "candidates": [
+    "e45mfbvb9a",
+    "egf2jv2mby"
+   ]
+  },
+  {
+   "key": "dir:IL|Western Grain Marketing - FS|Beardstown",
+   "rule": "name+town",
+   "candidates": [
+    "eebvawwdrp",
+    "ev0fa3zqtp"
+   ]
+  },
+  {
+   "key": "dir:IL|Western Grain Marketing - FS|Beardstown#2",
+   "rule": "name+town",
+   "candidates": [
+    "eebvawwdrp",
+    "ev0fa3zqtp"
+   ]
+  },
+  {
+   "key": "dir:IL|Western Grain Marketing - FS|Havana",
+   "rule": "name+town",
+   "candidates": [
+    "e8psdyx73f",
+    "ecvb0s4fqz",
+    "enr8xqp8a6"
+   ]
+  },
+  {
+   "key": "dir:IL|Western Grain Marketing - FS|Havana#2",
+   "rule": "name+town",
+   "candidates": [
+    "e8psdyx73f",
+    "ecvb0s4fqz",
+    "enr8xqp8a6"
+   ]
+  },
+  {
+   "key": "dir:IL|Western Grain Marketing - FS|Havana#3",
+   "rule": "name+town",
+   "candidates": [
+    "e8psdyx73f",
+    "ecvb0s4fqz",
+    "enr8xqp8a6"
+   ]
+  },
+  {
+   "key": "dir:IN|ADM Grain|Attica",
+   "rule": "name+town",
+   "candidates": [
+    "ejm3s837qm",
+    "evthwtr7zg"
+   ]
+  },
+  {
+   "key": "dir:IN|ADM Grain|Frankfort",
+   "rule": "name+town",
+   "candidates": [
+    "e15c8m5nc9",
+    "et0sjz6e3a"
+   ]
+  },
+  {
+   "key": "dir:IN|ADM Grain|Swanington",
+   "rule": "name+town",
+   "candidates": [
+    "echb5mq4dp",
+    "ere8syk3zj"
+   ]
+  },
+  {
+   "key": "dir:IN|Agrex Inc|Peru",
+   "rule": "name+town",
+   "candidates": [
+    "ebj5tb6m5a",
+    "epj9ejvdw6"
+   ]
+  },
+  {
+   "key": "dir:IN|Agrex Inc|Peru#2",
+   "rule": "name+town",
+   "candidates": [
+    "ebj5tb6m5a",
+    "epj9ejvdw6"
+   ]
+  },
+  {
+   "key": "dir:IN|Keystone Cooperative|Frankfort",
+   "rule": "name+town",
+   "candidates": [
+    "e3erkf0cbj",
+    "ecvg9htabz",
+    "emvnj9jpnw"
+   ]
+  },
+  {
+   "key": "dir:IN|Keystone Cooperative|Frankfort#2",
+   "rule": "name+town",
+   "candidates": [
+    "e3erkf0cbj",
+    "ecvg9htabz",
+    "emvnj9jpnw"
+   ]
+  },
+  {
+   "key": "dir:KS|ADM Grain|Hutchinson",
+   "rule": "name+town",
+   "candidates": [
+    "e8pnxq2f04",
+    "enb4j6ajrn"
+   ]
+  },
+  {
+   "key": "dir:KS|AG Choice|Erie",
+   "rule": "name+town",
+   "candidates": [
+    "e3a03jcmx0",
+    "ep10sn3g9e"
+   ]
+  },
+  {
+   "key": "dir:KS|AG Choice|Erie#2",
+   "rule": "name+town",
+   "candidates": [
+    "e3a03jcmx0",
+    "ep10sn3g9e"
+   ]
+  },
+  {
+   "key": "dir:KS|Ag Partners Coop|Topeka",
+   "rule": "name+town",
+   "candidates": [
+    "e9gtkk5tbd",
+    "eacf3ndvxd"
+   ]
+  },
+  {
+   "key": "dir:KS|Ag Partners Coop|Topeka#2",
+   "rule": "name+town",
+   "candidates": [
+    "e9gtkk5tbd",
+    "eacf3ndvxd"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark LLC|Delphos",
+   "rule": "name+town",
    "candidates": [
     "ej2k531z2x",
     "ente6qsavd"
    ]
   },
   {
-   "key": "dir:1692",
-   "rule": "company+0.5mi",
+   "key": "dir:KS|Agri Trails Coop|Hope",
+   "rule": "name+town",
    "candidates": [
-    "e948cfrghx",
-    "etsz1s4q27"
+    "e43b6chvbr",
+    "eens8tdd6e",
+    "eskvx0ywat"
    ]
   },
   {
-   "key": "dir:81820",
-   "rule": "company+0.5mi",
+   "key": "dir:KS|Agri Trails Coop|Hope#3",
+   "rule": "name+town",
    "candidates": [
-    "es3y16ps7w",
-    "ex3ftn27q0"
+    "e43b6chvbr",
+    "eens8tdd6e",
+    "eskvx0ywat"
    ]
   },
   {
-   "key": "dir:86955",
-   "rule": "company+0.5mi",
+   "key": "dir:KS|Agri Trails Coop|Hope#4",
+   "rule": "name+town",
    "candidates": [
-    "e3x5sbp3vg",
-    "eb7xh4t0yy"
+    "e43b6chvbr",
+    "eens8tdd6e",
+    "eskvx0ywat"
    ]
   },
   {
-   "key": "dir:3475",
-   "rule": "company+0.5mi",
+   "key": "dir:KS|Beachner Grain|Erie",
+   "rule": "name+town",
    "candidates": [
-    "e4xt81qt85",
-    "eecsh0h55v"
+    "eggrtqh68m",
+    "erv8888pc9"
    ]
   },
   {
-   "key": "dir:87754",
-   "rule": "company+0.5mi",
+   "key": "dir:KS|Beachner Grain|Erie#2",
+   "rule": "name+town",
    "candidates": [
-    "e5fbz2ghk9",
-    "ejw79vf5wj"
+    "eggrtqh68m",
+    "erv8888pc9"
    ]
   },
   {
-   "key": "dir:1939",
-   "rule": "company+0.5mi",
+   "key": "dir:KS|CoMark Equity Alliance LLC|Hillsboro",
+   "rule": "name+town",
    "candidates": [
-    "edvp000n51",
-    "ewkbg744jd"
+    "e4n3mtbs8b",
+    "etxn3fjbzm"
    ]
   },
   {
-   "key": "dir:86890",
+   "key": "dir:KS|CoMark Equity Alliance LLC|Mt. Hope",
+   "rule": "name+town",
+   "candidates": [
+    "eef2vr1k62",
+    "epkmkqtb4e"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance LLC|Wellington",
+   "rule": "name+town",
+   "candidates": [
+    "ecsg64stej",
+    "eqrwysh0ts"
+   ]
+  },
+  {
+   "key": "dir:KS|Producer Ag|Argonia",
+   "rule": "name+town",
+   "candidates": [
+    "ehx8nj4zcx",
+    "ek9qgnbgvq"
+   ]
+  },
+  {
+   "key": "dir:KS|Producer Ag|Argonia#2",
+   "rule": "name+town",
+   "candidates": [
+    "ehx8nj4zcx",
+    "ek9qgnbgvq"
+   ]
+  },
+  {
+   "key": "dir:KS|Producer Ag|Wellington#2",
+   "rule": "name+town",
+   "candidates": [
+    "eg48dx26pp",
+    "ezcjk5jy8n"
+   ]
+  },
+  {
+   "key": "dir:KS|Producers Cooperative Association Girard|Girard",
+   "rule": "name+town",
+   "candidates": [
+    "e4z1emf95f",
+    "ebmwh16evp"
+   ]
+  },
+  {
+   "key": "dir:KS|PureField Ingredients|Little River",
+   "rule": "name+town",
+   "candidates": [
+    "eq4xk7fmm6",
+    "evfraw2kn1"
+   ]
+  },
+  {
+   "key": "dir:KS|PureField Ingredients|Little River#2",
+   "rule": "name+town",
+   "candidates": [
+    "eq4xk7fmm6",
+    "evfraw2kn1"
+   ]
+  },
+  {
+   "key": "dir:KS|The Ellsworth Coop|Claflin",
+   "rule": "name+town",
+   "candidates": [
+    "e0kr16h3mm",
+    "e1hc4edvb7"
+   ]
+  },
+  {
+   "key": "dir:KS|The Ellsworth Coop|Claflin#2",
+   "rule": "name+town",
+   "candidates": [
+    "e0kr16h3mm",
+    "e1hc4edvb7"
+   ]
+  },
+  {
+   "key": "dir:MI|ADM Grain|Grand Ledge",
+   "rule": "name+town",
+   "candidates": [
+    "ed8rjpt7yf",
+    "ezyhver2jx"
+   ]
+  },
+  {
+   "key": "dir:MI|ADM Grain|Ottawa Lake",
+   "rule": "name+town",
+   "candidates": [
+    "e7x2hby0cd",
+    "emjsdsnd2a"
+   ]
+  },
+  {
+   "key": "dir:MI|ADM Grain|Webberville",
+   "rule": "name+town",
+   "candidates": [
+    "emye36j3cf",
+    "eyc8kjdkje",
+    "ez3bfp8h7g"
+   ]
+  },
+  {
+   "key": "dir:MI|Star of the West Milling|Charlotte",
+   "rule": "name+town",
+   "candidates": [
+    "e7958730yw",
+    "eg1ns30ptt"
+   ]
+  },
+  {
+   "key": "dir:MI|Star of the West Milling Co. - Charlotte|Charlotte",
+   "rule": "name+town",
+   "candidates": [
+    "e7958730yw",
+    "eg1ns30ptt"
+   ]
+  },
+  {
+   "key": "dir:MN|ADM Grain|St Paul",
+   "rule": "name+town",
+   "candidates": [
+    "e3hz8pkdmv",
+    "edngat5kmq"
+   ]
+  },
+  {
+   "key": "dir:MN|ADM Grain|Winona",
+   "rule": "name+town",
+   "candidates": [
+    "e7hgbr215c",
+    "egdaqern6p"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Morgan",
+   "rule": "name+town",
+   "candidates": [
+    "enks2cphxw",
+    "evppn7g6w7",
+    "ewpvvge45n"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Morgan#2",
+   "rule": "name+town",
+   "candidates": [
+    "enks2cphxw",
+    "evppn7g6w7",
+    "ewpvvge45n"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Morton",
+   "rule": "name+town",
+   "candidates": [
+    "ebbsgf74h9",
+    "etnpn76gn0"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Springfield",
+   "rule": "name+town",
+   "candidates": [
+    "e1ddkdprca",
+    "et07x5zmbj"
+   ]
+  },
+  {
+   "key": "dir:MN|Green Plains|Fergus Falls",
+   "rule": "name+town",
+   "candidates": [
+    "e0zg94x6rs",
+    "e6rb5skkf0"
+   ]
+  },
+  {
+   "key": "dir:MN|Maple River Grain|Glyndon",
+   "rule": "name+town",
+   "candidates": [
+    "evfsy965t0",
+    "ex5e3b76tj"
+   ]
+  },
+  {
+   "key": "dir:MN|Maple River Grain|Moorhead",
+   "rule": "name+town",
+   "candidates": [
+    "e4ygp5f39p",
+    "ervqaqwx7p"
+   ]
+  },
+  {
+   "key": "dir:MN|Maple River Grain|Rothsay",
+   "rule": "name+town",
+   "candidates": [
+    "egbc8myynh",
+    "ey2kcajrv6"
+   ]
+  },
+  {
+   "key": "dir:MN|Maple River Grain|Sabin",
+   "rule": "name+town",
+   "candidates": [
+    "edb6vv03hb",
+    "ex1br5mghx"
+   ]
+  },
+  {
+   "key": "dir:MN|Nexus Cooperative|Lansing",
+   "rule": "name+town",
+   "candidates": [
+    "ecajpzx23w",
+    "ern4jcdrab"
+   ]
+  },
+  {
+   "key": "dir:MN|Nexus Cooperative|Oakland",
+   "rule": "name+town",
+   "candidates": [
+    "e0bd11ergj",
+    "ejrkpbxgsr"
+   ]
+  },
+  {
+   "key": "dir:MO|ADM Grain|Mexico",
+   "rule": "name+town",
+   "candidates": [
+    "eky5qtxjb3",
+    "epcyyqt4sf"
+   ]
+  },
+  {
+   "key": "dir:MO|AGRIServices of Brunswick|Brunswick",
+   "rule": "name+town",
+   "candidates": [
+    "ecd7k7mez9",
+    "epnswxa0sr"
+   ]
+  },
+  {
+   "key": "dir:MO|JBS Live Pork|Centralia",
+   "rule": "name+town",
+   "candidates": [
+    "e5vkdkh4qx",
+    "exhd279234"
+   ]
+  },
+  {
+   "key": "dir:MO|JBS Live Pork|Smithton",
+   "rule": "name+town",
+   "candidates": [
+    "e2sk7avyd2",
+    "eh8xr788vb",
+    "ehg38p0qag"
+   ]
+  },
+  {
+   "key": "dir:MO|POET Biorefining|Macon",
+   "rule": "name+town",
+   "candidates": [
+    "e35wbbmngr",
+    "erc9kh0sg5"
+   ]
+  },
+  {
+   "key": "dir:ND|ADM Grain|Hensler",
+   "rule": "name+town",
+   "candidates": [
+    "e9kd9vqdh8",
+    "ey65xxkvtm"
+   ]
+  },
+  {
+   "key": "dir:ND|ADM Grain|Velva",
+   "rule": "name+town",
+   "candidates": [
+    "e0hxyvr88z",
+    "enf72zsz1n"
+   ]
+  },
+  {
+   "key": "dir:ND|Farmers Coop Elevator Lidgerwood-Geneseo|Geneseo",
    "rule": "name+town",
    "candidates": [
     "ea1nc1v4x0",
@@ -1544,71 +2984,466 @@
    ]
   },
   {
-   "key": "dir:85884",
-   "rule": "company+0.5mi",
+   "key": "dir:ND|Farmers Coop Elevator Lidgerwood-Geneseo|Lidgerwood",
+   "rule": "name+town",
    "candidates": [
-    "eq5ewzchv1",
-    "ex0k8sxvd1"
+    "ed53de0zks",
+    "ehgb8tzaxg"
    ]
   },
   {
-   "key": "dir:86885",
-   "rule": "company+0.5mi",
+   "key": "dir:ND|Maple River Grain|Leonard",
+   "rule": "name+town",
    "candidates": [
-    "e24zaemv4y",
-    "eyz4hvhz50"
+    "e66mtxf4zs",
+    "e6z5kb9thx"
    ]
   },
   {
-   "key": "dir:84157",
-   "rule": "company+0.5mi",
+   "key": "dir:ND|Maple River Grain|Prosper",
+   "rule": "name+town",
+   "candidates": [
+    "e21h1mchh2",
+    "ednyhfmrpr"
+   ]
+  },
+  {
+   "key": "dir:ND|Plains Grain & Agronomy|Enderlin",
+   "rule": "name+town",
+   "candidates": [
+    "ec8qs90b4e",
+    "evyepjws21"
+   ]
+  },
+  {
+   "key": "dir:ND|Plains Grain & Agronomy|Sheldon",
+   "rule": "name+town",
+   "candidates": [
+    "e77mkcyazx",
+    "ex73ta9h4x"
+   ]
+  },
+  {
+   "key": "dir:NE|ADM Grain|Columbus",
+   "rule": "name+town",
+   "candidates": [
+    "ee40h59sye",
+    "eeqn235a9f"
+   ]
+  },
+  {
+   "key": "dir:NE|ADM Grain|Fremont",
+   "rule": "name+town",
+   "candidates": [
+    "e5rgq90b00",
+    "ec0m7jfj41",
+    "ejm528j17p",
+    "er13t2t8e3"
+   ]
+  },
+  {
+   "key": "dir:NE|ADM Grain|Fremont#2",
+   "rule": "name+town",
+   "candidates": [
+    "e5rgq90b00",
+    "ec0m7jfj41",
+    "ejm528j17p",
+    "er13t2t8e3"
+   ]
+  },
+  {
+   "key": "dir:NE|ADM Grain|Fremont#3",
+   "rule": "name+town",
+   "candidates": [
+    "e5rgq90b00",
+    "ec0m7jfj41",
+    "ejm528j17p",
+    "er13t2t8e3"
+   ]
+  },
+  {
+   "key": "dir:NE|ADM Grain|Lincoln",
+   "rule": "name+town",
+   "candidates": [
+    "e7sten68p9",
+    "ebsk8p46t6",
+    "er9td1a63t"
+   ]
+  },
+  {
+   "key": "dir:NE|ADM Grain|Lincoln#2",
+   "rule": "name+town",
+   "candidates": [
+    "e7sten68p9",
+    "ebsk8p46t6",
+    "er9td1a63t"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Coop|Geneva",
+   "rule": "name+town",
+   "candidates": [
+    "e2z0zpbc8d",
+    "enrq4ftyty"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Bee",
+   "rule": "name+town",
+   "candidates": [
+    "e6gttrddxd",
+    "et8pb6f9cm"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Benedict",
+   "rule": "name+town",
+   "candidates": [
+    "e755rekvav",
+    "ecsw06c126"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Bradshaw",
+   "rule": "name+town",
+   "candidates": [
+    "eej3pmgtam",
+    "ew5krq7ds3"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Daykin",
+   "rule": "name+town",
+   "candidates": [
+    "etkr0abr2r",
+    "ewmhgbzwhx"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Gresham",
+   "rule": "name+town",
+   "candidates": [
+    "e7v7fr4d69",
+    "ebd9r9wx9b"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Polk",
+   "rule": "name+town",
+   "candidates": [
+    "e2fd0wnt5x",
+    "eve9m9j40k"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Scribner",
+   "rule": "name+town",
+   "candidates": [
+    "ecz0t4a47j",
+    "er6baf7x6z"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Shelby",
+   "rule": "name+town",
+   "candidates": [
+    "e2wpf097yj",
+    "eq0648s1dj"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Stromsburg",
+   "rule": "name+town",
+   "candidates": [
+    "e8xn1zzf15",
+    "ee9ahr8a4y"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Ulysses",
+   "rule": "name+town",
+   "candidates": [
+    "eaxqt9dstx",
+    "ehsrvvn1qw"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Utica",
+   "rule": "name+town",
+   "candidates": [
+    "ek05j64pj0",
+    "epqwdcya3x"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|Waco",
+   "rule": "name+town",
+   "candidates": [
+    "e158nz608q",
+    "ekzkxv3j8v"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag|York",
+   "rule": "name+town",
+   "candidates": [
+    "eet53drj6x",
+    "ezpa4m0kcz"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Barneston",
+   "rule": "name+town",
+   "candidates": [
+    "e8vfr09zac",
+    "edfgfbp9nd"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Barneston#2",
+   "rule": "name+town",
+   "candidates": [
+    "e8vfr09zac",
+    "edfgfbp9nd"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Beatrice",
+   "rule": "name+town",
+   "candidates": [
+    "esvtgcjxv8",
+    "etbzjsj9wx"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Beatrice#2",
+   "rule": "name+town",
+   "candidates": [
+    "esvtgcjxv8",
+    "etbzjsj9wx"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Lincoln",
+   "rule": "name+town",
+   "candidates": [
+    "e4v60c05ze",
+    "emz7105jb6"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Lincoln#2",
+   "rule": "name+town",
+   "candidates": [
+    "e4v60c05ze",
+    "emz7105jb6"
+   ]
+  },
+  {
+   "key": "dir:NE|Farmers Coop of Dorchester|Raymond",
+   "rule": "name+town",
+   "candidates": [
+    "e1mgsacpwf",
+    "ezgsht4rp8"
+   ]
+  },
+  {
+   "key": "dir:NE|Frontier Cooperative|Adams",
+   "rule": "name+town",
+   "candidates": [
+    "ehp1127zjh",
+    "es3z3wf02r"
+   ]
+  },
+  {
+   "key": "dir:NE|Frontier Cooperative|Adams#2",
+   "rule": "name+town",
+   "candidates": [
+    "ehp1127zjh",
+    "es3z3wf02r"
+   ]
+  },
+  {
+   "key": "dir:NE|Frontier Cooperative|David City",
+   "rule": "name+town",
+   "candidates": [
+    "e1c0hdhk2a",
+    "e4zmj3703s",
+    "e9rm6cyhrf"
+   ]
+  },
+  {
+   "key": "dir:NE|Frontier Cooperative|David City#2",
+   "rule": "name+town",
+   "candidates": [
+    "e1c0hdhk2a",
+    "e4zmj3703s",
+    "e9rm6cyhrf"
+   ]
+  },
+  {
+   "key": "dir:NE|Frontier Cooperative|David City#3",
+   "rule": "name+town",
+   "candidates": [
+    "e1c0hdhk2a",
+    "e4zmj3703s",
+    "e9rm6cyhrf"
+   ]
+  },
+  {
+   "key": "dir:NE|Green Plains|Wood River",
+   "rule": "name+town",
    "candidates": [
     "e8skpt1a06",
     "ev69trwyh1"
    ]
   },
   {
-   "key": "dir:36925",
-   "rule": "company+0.5mi",
+   "key": "dir:NE|Green Plains|York",
+   "rule": "name+town",
    "candidates": [
-    "e09h2djp55",
-    "e71cbvec6f"
+    "ehvkap763x",
+    "es9c306xsd"
    ]
   },
   {
-   "key": "dir:75065",
-   "rule": "company+0.5mi",
+   "key": "dir:NE|Manning Grain Company|Fairmont#2",
+   "rule": "name+town",
    "candidates": [
-    "e26g6dgm24",
-    "eddath9gx0"
+    "ehywxcgpxb",
+    "eyn65k4k7w"
    ]
   },
   {
-   "key": "dir:37568",
-   "rule": "company+0.5mi",
+   "key": "dir:OH|ADM Grain|Columbus",
+   "rule": "name+town",
+   "candidates": [
+    "e84k065kym",
+    "eyw1vsmsb5"
+   ]
+  },
+  {
+   "key": "dir:OH|ADM Grain|Fostoria",
+   "rule": "name+town",
+   "candidates": [
+    "e55vzz81vr",
+    "ejvztd2rt9"
+   ]
+  },
+  {
+   "key": "dir:OH|ADM Grain|Toledo",
+   "rule": "name+town",
+   "candidates": [
+    "ex43gn5r0h",
+    "eyt2e967m2"
+   ]
+  },
+  {
+   "key": "dir:OH|Gerald Grain Center|Wauseon",
+   "rule": "name+town",
+   "candidates": [
+    "eaq6w94krj",
+    "eje7zgt73d"
+   ]
+  },
+  {
+   "key": "dir:OH|Gerald Grain Center|Wauseon#2",
+   "rule": "name+town",
+   "candidates": [
+    "eaq6w94krj",
+    "eje7zgt73d"
+   ]
+  },
+  {
+   "key": "dir:OH|Jennings-Gomer Equity Inc.|Fort Jennings",
+   "rule": "name+town",
+   "candidates": [
+    "e2ywzgxdcg",
+    "ea4hrfbp8g"
+   ]
+  },
+  {
+   "key": "dir:OH|Kahle Supply & Feed Mill|Kalida",
+   "rule": "name+town",
    "candidates": [
     "evcjbxkf23",
     "evv5h159ze"
    ]
   },
   {
-   "key": "dir:37441",
-   "rule": "company+0.5mi",
+   "key": "dir:OH|Sunrise Cooperative|Botkins",
+   "rule": "name+town",
    "candidates": [
-    "e3jyd2m0ne",
-    "e419e1gjzr"
+    "e0h4cc7vj4",
+    "edhshddh7n"
    ]
   },
   {
-   "key": "dir:86227",
-   "rule": "company+0.5mi",
+   "key": "dir:OH|Sunrise Cooperative|Botkins, Ohio",
+   "rule": "name+town",
    "candidates": [
-    "e1419mq87d",
-    "e6hf052axd"
+    "e0h4cc7vj4",
+    "edhshddh7n"
    ]
   },
   {
-   "key": "dir:83636",
+   "key": "dir:OH|The Andersons|Toledo",
+   "rule": "name+town",
+   "candidates": [
+    "e4d7rggwnn",
+    "e808z400aw"
+   ]
+  },
+  {
+   "key": "dir:OH|The Andersons|Toledo#2",
+   "rule": "name+town",
+   "candidates": [
+    "e4d7rggwnn",
+    "e808z400aw"
+   ]
+  },
+  {
+   "key": "dir:OH|The Mennel Milling Company|Upper Sandusky",
+   "rule": "name+town",
+   "candidates": [
+    "ekn1w2cbg7",
+    "ey1tsesrgq"
+   ]
+  },
+  {
+   "key": "dir:OH|The Mennel Milling Company|Upper Sandusky#2",
+   "rule": "name+town",
+   "candidates": [
+    "ekn1w2cbg7",
+    "ey1tsesrgq"
+   ]
+  },
+  {
+   "key": "dir:OH|centerracoop|Hebron#2",
+   "rule": "name+town",
+   "candidates": [
+    "e2kcevf6a8",
+    "ew2fybxyee"
+   ]
+  },
+  {
+   "key": "dir:SD|AGP|Aberdeen",
+   "rule": "name+town",
+   "candidates": [
+    "et421m74bb",
+    "eyp2k8axm6"
+   ]
+  },
+  {
+   "key": "dir:SD|AGP|Aberdeen#2",
+   "rule": "name+town",
+   "candidates": [
+    "et421m74bb",
+    "eyp2k8axm6"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Aberdeen",
    "rule": "name+town",
    "candidates": [
     "e0b6yr823d",
@@ -1618,15 +3453,157 @@
    ]
   },
   {
-   "key": "dir:82239",
-   "rule": "company+0.5mi",
+   "key": "dir:SD|Agtegra|Aberdeen#2",
+   "rule": "name+town",
    "candidates": [
-    "e0ae4tw4gk",
-    "e6wz8bw1mm"
+    "e0b6yr823d",
+    "e1hnxhn7jz",
+    "e6z5tq3z1j",
+    "er1rajgw9m"
    ]
   },
   {
-   "key": "dir:3974",
+   "key": "dir:SD|Agtegra|Aberdeen#3",
+   "rule": "name+town",
+   "candidates": [
+    "e0b6yr823d",
+    "e1hnxhn7jz",
+    "e6z5tq3z1j",
+    "er1rajgw9m"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Aberdeen#4",
+   "rule": "name+town",
+   "candidates": [
+    "e0b6yr823d",
+    "e1hnxhn7jz",
+    "e6z5tq3z1j",
+    "er1rajgw9m"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Andover",
+   "rule": "name+town",
+   "candidates": [
+    "ed21fepb3k",
+    "erkm4mj2g7"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Bowdle",
+   "rule": "name+town",
+   "candidates": [
+    "ee6sjpn25n",
+    "ektav1jrca"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Bristol",
+   "rule": "name+town",
+   "candidates": [
+    "e7t7jpd15s",
+    "ewfd6h0pev"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Faulkton",
+   "rule": "name+town",
+   "candidates": [
+    "e69fwa5fkf",
+    "ent2yk9k6q"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Faulkton#2",
+   "rule": "name+town",
+   "candidates": [
+    "e69fwa5fkf",
+    "ent2yk9k6q"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Leola",
+   "rule": "name+town",
+   "candidates": [
+    "e96j8hnsex",
+    "ex8ryjc90x"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Mansfield",
+   "rule": "name+town",
+   "candidates": [
+    "e9m3tks5w9",
+    "eey83wrb6t"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Mellette",
+   "rule": "name+town",
+   "candidates": [
+    "emeneqn17y",
+    "ewws8n5kzj"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Northville",
+   "rule": "name+town",
+   "candidates": [
+    "ewcwcv8949",
+    "ezahyzp1t4"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Redfield",
+   "rule": "name+town",
+   "candidates": [
+    "epxy1rk8zr",
+    "ermemxz12n"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Redfield#2",
+   "rule": "name+town",
+   "candidates": [
+    "epxy1rk8zr",
+    "ermemxz12n"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Roscoe",
+   "rule": "name+town",
+   "candidates": [
+    "e5ghdsyw7e",
+    "ej5n26kx92"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra|Tulare",
+   "rule": "name+town",
+   "candidates": [
+    "es9czrzmg2",
+    "esg7j93rpg"
+   ]
+  },
+  {
+   "key": "dir:SD|Glacial Lakes Energy, LLC|Mina",
+   "rule": "name+town",
+   "candidates": [
+    "eaab8x5xs9",
+    "ervz160cv7"
+   ]
+  },
+  {
+   "key": "dir:SD|Wheaton Dumont Co-op|Britton",
+   "rule": "name+town",
+   "candidates": [
+    "ef60e9htpe",
+    "ejkadef0a1"
+   ]
+  },
+  {
+   "key": "dir:TX|Dumas Co-op Elevators|Dumas",
    "rule": "name+town",
    "candidates": [
     "e9bh3vwdyj",
@@ -1635,43 +3612,1815 @@
    ]
   },
   {
-   "key": "dir:86454",
-   "rule": "company+0.5mi",
+   "key": "dir:TX|Dumas Co-op Elevators|Dumas#2",
+   "rule": "name+town",
    "candidates": [
-    "e0xdw63jsm",
-    "earnjvhhtt"
+    "e9bh3vwdyj",
+    "ejk0c4bdph",
+    "etyfgng8mx"
    ]
   },
   {
-   "key": "dir:79695",
-   "rule": "company+0.5mi",
+   "key": "dir:TX|Dumas Co-op Elevators|Dumas#3",
+   "rule": "name+town",
    "candidates": [
-    "e7t68ykjth",
-    "ect85b2fvt"
+    "e9bh3vwdyj",
+    "ejk0c4bdph",
+    "etyfgng8mx"
    ]
   },
   {
-   "key": "dir:36944",
-   "rule": "company+0.5mi",
+   "key": "dir:TX|Dumas Co-op Elevators|Dumas#4",
+   "rule": "name+town",
    "candidates": [
-    "egj4h0chb1",
-    "eyezbet4y6"
+    "e9bh3vwdyj",
+    "ejk0c4bdph",
+    "etyfgng8mx"
    ]
   },
   {
-   "key": "dir:40748",
-   "rule": "company+0.5mi",
+   "key": "dir:WI|ALCIVIA|Menomonie",
+   "rule": "name+town",
    "candidates": [
-    "e6hzs0bfew",
-    "epyrwk37r8"
+    "e9mzrqaz1e",
+    "eqajyk0dhh"
    ]
   },
   {
-   "key": "dir:3687",
-   "rule": "company+0.5mi",
+   "key": "dir:WI|Big River Resources|Boyceville",
+   "rule": "name+town",
    "candidates": [
-    "ec92pry9cv",
-    "ej77kn6y0v"
+    "e5rjg1pnfm",
+    "e6tzv87zp4"
+   ]
+  },
+  {
+   "key": "dir:WI|Eastland Feed & Grain Inc.|Monroe",
+   "rule": "name+town",
+   "candidates": [
+    "e9n4wy87cd",
+    "erhnt55182",
+    "ewpde3r46e"
+   ]
+  },
+  {
+   "key": "dir:WI|Eastland Feed & Grain Inc.|Monroe#2",
+   "rule": "name+town",
+   "candidates": [
+    "e9n4wy87cd",
+    "erhnt55182",
+    "ewpde3r46e"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Adams",
+   "rule": "name+town",
+   "candidates": [
+    "e8r4snb2jj",
+    "efa4z4m252"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Auburndale",
+   "rule": "name+town",
+   "candidates": [
+    "e2c4eqzqpq",
+    "ey9d19dmj3"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Blair",
+   "rule": "name+town",
+   "candidates": [
+    "e0ndzvd8m7",
+    "exv3zw38wy"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Hixton",
+   "rule": "name+town",
+   "candidates": [
+    "e8xd63a2zx",
+    "egh8hbj016"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Mauston",
+   "rule": "name+town",
+   "candidates": [
+    "e2npbteqk6",
+    "eqz454bnhx"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Stratford",
+   "rule": "name+town",
+   "candidates": [
+    "ecvtmmd1z1",
+    "eq31b6bw3k"
+   ]
+  },
+  {
+   "key": "dir:WI|ProVision Partners|Tomah",
+   "rule": "name+town",
+   "candidates": [
+    "e69ck6enh1",
+    "egrrb83qcx"
+   ]
+  },
+  {
+   "key": "dir:AR|ADM Grain Co. - Helena Elevator|Helena",
+   "rule": "name+town",
+   "candidates": [
+    "er83ncfgn1",
+    "exqwdvb159"
+   ]
+  },
+  {
+   "key": "dir:CA|Farmers' Rice Cooperative|Sutter",
+   "rule": "name+town",
+   "candidates": [
+    "e1qjdpc0kt",
+    "eq5m9vr3v6"
+   ]
+  },
+  {
+   "key": "dir:GA|Archer-Daniels-Midland Company|Valdosta",
+   "rule": "name+town",
+   "candidates": [
+    "eat3w4gsjc",
+    "estnv0mydr"
+   ]
+  },
+  {
+   "key": "dir:IA|Archer-Daniels-Midland Company|Burlington",
+   "rule": "name+town",
+   "candidates": [
+    "ea2szt0mc0",
+    "egqs9sy8a1"
+   ]
+  },
+  {
+   "key": "dir:IA|StateLine Cooperative|Burt",
+   "rule": "name+town",
+   "candidates": [
+    "ea1a5tw99a",
+    "eas4rhg8dz"
+   ]
+  },
+  {
+   "key": "dir:IA|Gold-Eagle Cooperative|Corwith",
+   "rule": "name+town",
+   "candidates": [
+    "ec84fg1n59",
+    "emjrppph0b"
+   ]
+  },
+  {
+   "key": "dir:IA|River Valley Cooperative|Davenport",
+   "rule": "name+town",
+   "candidates": [
+    "e85k9w7s49",
+    "eks6kf513r",
+    "ezjbgstkkp"
+   ]
+  },
+  {
+   "key": "dir:IA|Nexus Cooperative|Denison",
+   "rule": "name+town",
+   "candidates": [
+    "ehhh460zv6",
+    "et54vagnc1"
+   ]
+  },
+  {
+   "key": "dir:IA|Nexus Cooperative|Manly",
+   "rule": "name+town",
+   "candidates": [
+    "e1b28bp43m",
+    "esct69yfhr"
+   ]
+  },
+  {
+   "key": "dir:IA|New Cooperative, Inc.|Mount Ayr",
+   "rule": "name+town",
+   "candidates": [
+    "e3e8gf4jb6",
+    "e88zxe14x0"
+   ]
+  },
+  {
+   "key": "dir:IA|Agri-Center of Henry County, Inc.|Mt Pleasant",
+   "rule": "name+town",
+   "candidates": [
+    "e8948q31gt",
+    "ertxs2ny71"
+   ]
+  },
+  {
+   "key": "dir:IA|JBS Live Pork, LLC|Morning Sun",
+   "rule": "name+town",
+   "candidates": [
+    "e51s3wfrvf",
+    "ethm3hrcw3"
+   ]
+  },
+  {
+   "key": "dir:IA|Central Valley Ag Cooperative|Oyens",
+   "rule": "name+town",
+   "candidates": [
+    "epgry0986j",
+    "ewn4h7m4tc"
+   ]
+  },
+  {
+   "key": "dir:IA|JBS Live Pork, LLC|Oakville",
+   "rule": "name+town",
+   "candidates": [
+    "eeawmkbzve",
+    "evt7y5g3t7"
+   ]
+  },
+  {
+   "key": "dir:IA|JBS Live Pork, LLC|Richland",
+   "rule": "name+town",
+   "candidates": [
+    "e2wyvx64b5",
+    "edd8qdjk6e"
+   ]
+  },
+  {
+   "key": "dir:IA|St. Olaf Ag Sales & Service, Inc.|St Olaf",
+   "rule": "name+town",
+   "candidates": [
+    "e5fbppjjjh",
+    "e9fcbj3gx7"
+   ]
+  },
+  {
+   "key": "dir:ID|The Scoular Company|Jerome",
+   "rule": "name+town",
+   "candidates": [
+    "e4ctwp3tkv",
+    "emp9s8ata3"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Altamont",
+   "rule": "name+town",
+   "candidates": [
+    "ehg7qgk5fz",
+    "ers741h1yf"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Ashton",
+   "rule": "name+town",
+   "candidates": [
+    "e2fnc6mk2y",
+    "e4113rbs65"
+   ]
+  },
+  {
+   "key": "dir:IL|Pearl City Elevator, Inc.|Baileyville",
+   "rule": "name+town",
+   "candidates": [
+    "e6m8m33m3v",
+    "ed2ct982e9"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Bourbonnais",
+   "rule": "name+town",
+   "candidates": [
+    "ehjy0zz4cn",
+    "ehpgxpqb49"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Buda",
+   "rule": "name+town",
+   "candidates": [
+    "e4nhpp16rf",
+    "ecd2xs1bhh"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative, Inc.|Broadlands",
+   "rule": "name+town",
+   "candidates": [
+    "e82tgqn905",
+    "er4py0r3be"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative, Inc.|Collison",
+   "rule": "name+town",
+   "candidates": [
+    "es1v4xp0j7",
+    "ezve4de7hz"
+   ]
+  },
+  {
+   "key": "dir:IL|Effingham Equity|Effingham",
+   "rule": "name+town",
+   "candidates": [
+    "e2k221r41m",
+    "e42vv1d8gq"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Farina",
+   "rule": "name+town",
+   "candidates": [
+    "e2er6cpyr2",
+    "egnshvrpdk"
+   ]
+  },
+  {
+   "key": "dir:IL|River Valley Cooperative|Galva",
+   "rule": "name+town",
+   "candidates": [
+    "ep3az5b05p",
+    "eyqaw9ccjz"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative, Inc.|Gifford",
+   "rule": "name+town",
+   "candidates": [
+    "egre16z889",
+    "etzd5dcfvs"
+   ]
+  },
+  {
+   "key": "dir:IL|Jersey County Grain Company|Hardin",
+   "rule": "name+town",
+   "candidates": [
+    "eh7q2e9ev0",
+    "enac867fmc"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Harmon",
+   "rule": "name+town",
+   "candidates": [
+    "eh0aktr1a7",
+    "ejr1tryw54"
+   ]
+  },
+  {
+   "key": "dir:IL|Premier Cooperative, Inc.|Indianola",
+   "rule": "name+town",
+   "candidates": [
+    "eac6qz8j43",
+    "ekwrd8070w"
+   ]
+  },
+  {
+   "key": "dir:IL|Jersey County Grain Company|Jerseyville",
+   "rule": "name+town",
+   "candidates": [
+    "e59fkg39nw",
+    "e5vrwpzm5w"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Kankakee",
+   "rule": "name+town",
+   "candidates": [
+    "ecph3ea577",
+    "eexnv8zcbn"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Inc.|Lowder",
+   "rule": "name+town",
+   "candidates": [
+    "enbf8c7cp0",
+    "eszv3k3vmb"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Mendota",
+   "rule": "name+town",
+   "candidates": [
+    "e9psn3gxa7",
+    "eez9c6888c",
+    "emga7h94rk",
+    "eyrz5j15bp"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Morris",
+   "rule": "name+town",
+   "candidates": [
+    "e65qzh2y3n",
+    "ebmvx7p9ny"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Inc.|Morris",
+   "rule": "name+town",
+   "candidates": [
+    "ej5r94np7a",
+    "exqw44rhar"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Mound City",
+   "rule": "name+town",
+   "candidates": [
+    "ev1yshq0yj",
+    "evvj21bvc6"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Inc.|Newark",
+   "rule": "name+town",
+   "candidates": [
+    "e1tgmvemty",
+    "epekprmc9g"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Ohio",
+   "rule": "name+town",
+   "candidates": [
+    "enn0cyty3y",
+    "ep25zq5h4t"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Patoka",
+   "rule": "name+town",
+   "candidates": [
+    "eb3bbkx6rs",
+    "egxw8aw6fa"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Polo",
+   "rule": "name+town",
+   "candidates": [
+    "ebxrn0nzss",
+    "ezczqxfpb0"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Quincy",
+   "rule": "name+town",
+   "candidates": [
+    "ehsn6zrwvd",
+    "etf659gm5h",
+    "ey56tkfhsz"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Sauget",
+   "rule": "name+town",
+   "candidates": [
+    "ehsdkkhtpk",
+    "enw6vatwva"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Inc.|Seneca",
+   "rule": "name+town",
+   "candidates": [
+    "e3ncpn5da2",
+    "eec2jchx67"
+   ]
+  },
+  {
+   "key": "dir:IL|FS Grain, LLC|Serena",
+   "rule": "name+town",
+   "candidates": [
+    "e1jydzs8rg",
+    "e88zszs79g"
+   ]
+  },
+  {
+   "key": "dir:IL|River Valley Cooperative|Sheffield",
+   "rule": "name+town",
+   "candidates": [
+    "e4r8tngevw",
+    "egka4trt0z"
+   ]
+  },
+  {
+   "key": "dir:IL|Archer-Daniels-Midland Company|Shobonier",
+   "rule": "name+town",
+   "candidates": [
+    "edqva2a29j",
+    "eyzftrwe6z"
+   ]
+  },
+  {
+   "key": "dir:IL|CHS Inc.|Steward",
+   "rule": "name+town",
+   "candidates": [
+    "e5tdnjsnhz",
+    "ewxxm2hpmt"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|Brookston",
+   "rule": "name+town",
+   "candidates": [
+    "e82jd4aaj5",
+    "evk820gsj5"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|Evansville",
+   "rule": "name+town",
+   "candidates": [
+    "e1mvxv1w1x",
+    "e2kfztrkyv",
+    "e6ww04b964",
+    "e6x85mnctq",
+    "e80dyfmczn",
+    "eq8sa2gcdd"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|Fowler",
+   "rule": "name+town",
+   "candidates": [
+    "e26mzp9mey",
+    "ewjb793sda"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|Indianapolis",
+   "rule": "name+town",
+   "candidates": [
+    "eg86ns9gfd",
+    "ev1yjkvfdd"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|Montpelier",
+   "rule": "name+town",
+   "candidates": [
+    "e9ppv4x265",
+    "ehhvpk0j3v"
+   ]
+  },
+  {
+   "key": "dir:IN|Yoder Grain, Inc. - Monroe Grain|Monroe",
+   "rule": "name+town",
+   "candidates": [
+    "e7641wjejg",
+    "eycxzpwnjk"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|New Haven",
+   "rule": "name+town",
+   "candidates": [
+    "ehsak4bmkc",
+    "embp6x37t7"
+   ]
+  },
+  {
+   "key": "dir:IN|Archer-Daniels-Midland Company|Rockport",
+   "rule": "name+town",
+   "candidates": [
+    "e9183d3a9j",
+    "epf7tw58gr"
+   ]
+  },
+  {
+   "key": "dir:IN|Perdue AgriBusiness LLC|Vincennes",
+   "rule": "name+town",
+   "candidates": [
+    "ehd7szrqp1",
+    "ehsjmcmqcx"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Ada",
+   "rule": "name+town",
+   "candidates": [
+    "e1ec0f3ee4",
+    "e8sda156r4"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Athol",
+   "rule": "name+town",
+   "candidates": [
+    "efta1w43k3",
+    "eq9ykv7ems"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Agra",
+   "rule": "name+town",
+   "candidates": [
+    "edx0naeccn",
+    "enepcss282"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Belleville",
+   "rule": "name+town",
+   "candidates": [
+    "e29fjmmfsj",
+    "erzptgf5bq"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Brewster",
+   "rule": "name+town",
+   "candidates": [
+    "e52fwrp213",
+    "erc8sp6es1"
+   ]
+  },
+  {
+   "key": "dir:KS|Midland Marketing Co-Op, Inc.|Brownell",
+   "rule": "name+town",
+   "candidates": [
+    "e6hxtr1aw6",
+    "ecn3m951jv"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Burlington",
+   "rule": "name+town",
+   "candidates": [
+    "em7gp1k6m5",
+    "ez5j4c1xa1"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Cedar",
+   "rule": "name+town",
+   "candidates": [
+    "e6wadaj9et",
+    "ewf3fv99nc"
+   ]
+  },
+  {
+   "key": "dir:KS|Archer-Daniels-Midland Company|Copeland",
+   "rule": "name+town",
+   "candidates": [
+    "ecg52v6g22",
+    "epswp9tmc6",
+    "etcc6ba9br"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Courtland",
+   "rule": "name+town",
+   "candidates": [
+    "edcx8sxxa1",
+    "es1vbxgqk7"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Cullison",
+   "rule": "name+town",
+   "candidates": [
+    "e18xz4nmd5",
+    "e8ybs5pds6"
+   ]
+  },
+  {
+   "key": "dir:KS|Archer-Daniels-Midland Company|Dodge City",
+   "rule": "name+town",
+   "candidates": [
+    "e7pvvy0b3z",
+    "ejbsj2hx5w"
+   ]
+  },
+  {
+   "key": "dir:KS|The Garden City Co-op, Inc.|Deerfield",
+   "rule": "name+town",
+   "candidates": [
+    "e9wz9r6hhr",
+    "ejhgchgj8z",
+    "ey2xva85d2"
+   ]
+  },
+  {
+   "key": "dir:KS|The Garden City Co-op, Inc.|Dighton",
+   "rule": "name+town",
+   "candidates": [
+    "e2cxbwyc6z",
+    "eqnzkzhjmc",
+    "ez308wezvh"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Edgerton",
+   "rule": "name+town",
+   "candidates": [
+    "e63d458c98",
+    "en56vmcmn4"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Glade",
+   "rule": "name+town",
+   "candidates": [
+    "e6vh9b0d4b",
+    "entagqasy4"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Greensburg",
+   "rule": "name+town",
+   "candidates": [
+    "e85fy6sd6j",
+    "ehavf1fg02"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Glen Elder",
+   "rule": "name+town",
+   "candidates": [
+    "e4cfhryyhj",
+    "e7p64n8j20"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance, LLC|Herndon",
+   "rule": "name+town",
+   "candidates": [
+    "e478gkbqgf",
+    "exhcjkjj69"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Haddam",
+   "rule": "name+town",
+   "candidates": [
+    "e03xe8acm1",
+    "eqn6hazana"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Hunter",
+   "rule": "name+town",
+   "candidates": [
+    "e5yg67vxpf",
+    "ejj3375mrr"
+   ]
+  },
+  {
+   "key": "dir:KS|The Garden City Co-op, Inc.|Ingalls",
+   "rule": "name+town",
+   "candidates": [
+    "eag9mr7z08",
+    "egs75cfzsn"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Jewell",
+   "rule": "name+town",
+   "candidates": [
+    "ee3rhv0dsa",
+    "egkv38g0ax"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Jamestown",
+   "rule": "name+town",
+   "candidates": [
+    "e2t6vw3ejh",
+    "ea0c1bh0ny"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Kirwin",
+   "rule": "name+town",
+   "candidates": [
+    "e2thn4ep8r",
+    "ecbwxegw9p"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance, LLC|Lenora",
+   "rule": "name+town",
+   "candidates": [
+    "ef65c8akzj",
+    "es3pqpvzh0"
+   ]
+  },
+  {
+   "key": "dir:KS|Archer-Daniels-Midland Company|Leoti",
+   "rule": "name+town",
+   "candidates": [
+    "ed90px1d7b",
+    "egh1dd9rq0"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance, LLC|Liberal",
+   "rule": "name+town",
+   "candidates": [
+    "ebrmcac6bv",
+    "eeq8regz7c"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Logan",
+   "rule": "name+town",
+   "candidates": [
+    "ehxkrensp3",
+    "ext38vf0d4"
+   ]
+  },
+  {
+   "key": "dir:KS|The Garden City Co-op, Inc.|Lakin",
+   "rule": "name+town",
+   "candidates": [
+    "efm6jhp3nv",
+    "egkdkp41bp"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Lancaster",
+   "rule": "name+town",
+   "candidates": [
+    "e7zqbed43q",
+    "ey52xvv8c2"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Lincoln",
+   "rule": "name+town",
+   "candidates": [
+    "eb5mz4nrqb",
+    "ehcc9jeh26"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Lincoln",
+   "rule": "name+town",
+   "candidates": [
+    "es2zvacxnv",
+    "exmvtrsxm2"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Melvern",
+   "rule": "name+town",
+   "candidates": [
+    "e5j73nxyj1",
+    "eg9r22ymp4"
+   ]
+  },
+  {
+   "key": "dir:KS|The Redwood Group LLC|Mission",
+   "rule": "name+town",
+   "candidates": [
+    "e28v9aq6w1",
+    "eg6knf0pry"
+   ]
+  },
+  {
+   "key": "dir:KS|Archer-Daniels-Midland Company|Montezuma",
+   "rule": "name+town",
+   "candidates": [
+    "ee99yccv0a",
+    "ewgf93ab31"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Monument",
+   "rule": "name+town",
+   "candidates": [
+    "e6pns2r1eq",
+    "ewd3bng9e4"
+   ]
+  },
+  {
+   "key": "dir:KS|The Scoular Company|Minneapolis",
+   "rule": "name+town",
+   "candidates": [
+    "e18xbsx09t",
+    "eceavazs87"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance, LLC|Norcatur",
+   "rule": "name+town",
+   "candidates": [
+    "ejxc1jf8f1",
+    "eq2824p4da"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Narka",
+   "rule": "name+town",
+   "candidates": [
+    "etrw572z41",
+    "ez5v1afrek"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Norway",
+   "rule": "name+town",
+   "candidates": [
+    "e31cschmjc",
+    "ecr1hk8ktm"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance, LLC|Oberlin",
+   "rule": "name+town",
+   "candidates": [
+    "e5sav7hwhd",
+    "endsjez9yn"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Ottawa",
+   "rule": "name+town",
+   "candidates": [
+    "e09y62pp6r",
+    "em0gj9vkmp"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Phillipsburg",
+   "rule": "name+town",
+   "candidates": [
+    "ee3jh3rbj3",
+    "enmv6pwxbr"
+   ]
+  },
+  {
+   "key": "dir:KS|Archer-Daniels-Midland Company|Plains",
+   "rule": "name+town",
+   "candidates": [
+    "e1try15t3s",
+    "esvd060qan"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Prairie View",
+   "rule": "name+town",
+   "candidates": [
+    "ed4jtvs3hb",
+    "ekw85n0zc2"
+   ]
+  },
+  {
+   "key": "dir:KS|CoMark Equity Alliance, LLC|Prairieola",
+   "rule": "name+town",
+   "candidates": [
+    "ea5x9yh1ed",
+    "emrrywf7sh"
+   ]
+  },
+  {
+   "key": "dir:KS|The Garden City Co-op, Inc.|Pierceville",
+   "rule": "name+town",
+   "candidates": [
+    "ee60r4ef33",
+    "ej0ct1gg00"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Randall",
+   "rule": "name+town",
+   "candidates": [
+    "e9k0mmwfnt",
+    "ef3h6y2v5t"
+   ]
+  },
+  {
+   "key": "dir:KS|Aurora Cooperative Elevator Company|Republic",
+   "rule": "name+town",
+   "candidates": [
+    "e4j6ddb6w2",
+    "ewk8skypjm"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Smith Center",
+   "rule": "name+town",
+   "candidates": [
+    "ehyxa62jkp",
+    "enpkcxc2cp"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Tipton",
+   "rule": "name+town",
+   "candidates": [
+    "ejkz03n8ck",
+    "epv8y1vc4s"
+   ]
+  },
+  {
+   "key": "dir:KS|The Garden City Co-op, Inc.|Ulysses",
+   "rule": "name+town",
+   "candidates": [
+    "ej2gka8bfk",
+    "ep0vwvha2t"
+   ]
+  },
+  {
+   "key": "dir:KS|AgMark, LLC|Waverly",
+   "rule": "name+town",
+   "candidates": [
+    "e5tzqcrswd",
+    "enhvrfp4hn"
+   ]
+  },
+  {
+   "key": "dir:KY|Archer-Daniels-Midland Company|Ledbetter",
+   "rule": "name+town",
+   "candidates": [
+    "e9mtz7mzcg",
+    "exncfcs2ty"
+   ]
+  },
+  {
+   "key": "dir:KY|Archer-Daniels-Midland Company|Paducah",
+   "rule": "name+town",
+   "candidates": [
+    "e65ahh9yr3",
+    "e8kgjkgsgc"
+   ]
+  },
+  {
+   "key": "dir:LA|Louis Dreyfus Company LLC|Port Allen",
+   "rule": "name+town",
+   "candidates": [
+    "e3z6h619qc",
+    "ejv8edy8rk"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Danube",
+   "rule": "name+town",
+   "candidates": [
+    "ehp6t05vt0",
+    "epms3p2jj0"
+   ]
+  },
+  {
+   "key": "dir:MN|CHS Inc.|Herman",
+   "rule": "name+town",
+   "candidates": [
+    "eq3apvczgp",
+    "erh1xfr840"
+   ]
+  },
+  {
+   "key": "dir:MN|Archer-Daniels-Midland Company|Marshall",
+   "rule": "name+town",
+   "candidates": [
+    "e0ae1wsea8",
+    "e10e4mmcxn",
+    "e198njsmjh"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Olivia",
+   "rule": "name+town",
+   "candidates": [
+    "e1x885pqzn",
+    "e9ymxb2jnt"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Renville",
+   "rule": "name+town",
+   "candidates": [
+    "ex6m15sckr",
+    "ezj08h1sv6"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Sacred Heart",
+   "rule": "name+town",
+   "candidates": [
+    "epeyxmcg4f",
+    "esmg4cd0bf"
+   ]
+  },
+  {
+   "key": "dir:MN|CHS Inc|St. Paul",
+   "rule": "name+town",
+   "candidates": [
+    "e2m6k8x64a",
+    "ek1zx4nf42"
+   ]
+  },
+  {
+   "key": "dir:MN|Archer-Daniels-Midland Company|Saint Cloud",
+   "rule": "name+town",
+   "candidates": [
+    "e1kpyfcehz",
+    "eqav063mxz"
+   ]
+  },
+  {
+   "key": "dir:MN|Farmward Cooperative|Wood Lake",
+   "rule": "name+town",
+   "candidates": [
+    "e878cqvd1d",
+    "er1g45hgn2"
+   ]
+  },
+  {
+   "key": "dir:MO|Smithfield Grain- Lucerne|Lucerne",
+   "rule": "name+town",
+   "candidates": [
+    "e03rwczd3e",
+    "ev126m60bn"
+   ]
+  },
+  {
+   "key": "dir:MO|ADM Grain Company- Marston|Marston",
+   "rule": "name+town",
+   "candidates": [
+    "e5vhbjdbr7",
+    "ej8v46db7s"
+   ]
+  },
+  {
+   "key": "dir:MO|United Cooperatives, Inc.|Osborn",
+   "rule": "name+town",
+   "candidates": [
+    "e34xr4t2r1",
+    "em5rwh2q3b"
+   ]
+  },
+  {
+   "key": "dir:MO|Bartlett Grain Company, LLC|St Joseph",
+   "rule": "name+town",
+   "candidates": [
+    "e48hrx20pz",
+    "e6zmzcernh"
+   ]
+  },
+  {
+   "key": "dir:MO|Archer-Daniels-Midland Company|St. Louis",
+   "rule": "name+town",
+   "candidates": [
+    "e05nkfpn51",
+    "e26wdzhm0q",
+    "ec9nrtqrx6",
+    "eyjbfcjc2p"
+   ]
+  },
+  {
+   "key": "dir:MO|ADM Milling Co.|St. Louis",
+   "rule": "name+town",
+   "candidates": [
+    "e47htktxp7",
+    "ee00hmgvjq"
+   ]
+  },
+  {
+   "key": "dir:MT|The Scoular Company|Butte",
+   "rule": "name+town",
+   "candidates": [
+    "ea620m6q46",
+    "exg3et1gg9"
+   ]
+  },
+  {
+   "key": "dir:ND|CHS Inc.|Drayton",
+   "rule": "name+town",
+   "candidates": [
+    "egsv7kw65c",
+    "etk2fws3me"
+   ]
+  },
+  {
+   "key": "dir:ND|Agtegra Cooperative|Hague",
+   "rule": "name+town",
+   "candidates": [
+    "ehv8bt18t6",
+    "ejytwv9n3k"
+   ]
+  },
+  {
+   "key": "dir:ND|Archer-Daniels-Midland Company|Hebron",
+   "rule": "name+town",
+   "candidates": [
+    "e153gaxvah",
+    "ebheqtpgjd"
+   ]
+  },
+  {
+   "key": "dir:ND|Maple River Coop|Lynchburg",
+   "rule": "name+town",
+   "candidates": [
+    "efnf8e1rc8",
+    "ek517rfee2"
+   ]
+  },
+  {
+   "key": "dir:ND|Maple River Coop|Peak",
+   "rule": "name+town",
+   "candidates": [
+    "evgjyef2p7",
+    "eyvb19xx0z"
+   ]
+  },
+  {
+   "key": "dir:ND|Farmers Cooperative Elevator Company of Streeter, North Dakota|Streeter",
+   "rule": "name+town",
+   "candidates": [
+    "e0ydcw3xzc",
+    "egabpdxey5"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Ainsworth",
+   "rule": "name+town",
+   "candidates": [
+    "e1krpgjtc9",
+    "e7ypfba2pe"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Bow Valley",
+   "rule": "name+town",
+   "candidates": [
+    "e4781ehqff",
+    "er21x0m4ne"
+   ]
+  },
+  {
+   "key": "dir:NE|The Scoular Company|Brandon",
+   "rule": "name+town",
+   "candidates": [
+    "ea9zedtzkg",
+    "ezh97amhcm"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Byron",
+   "rule": "name+town",
+   "candidates": [
+    "erabw130sn",
+    "evvs94r858"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Central City",
+   "rule": "name+town",
+   "candidates": [
+    "eem145f03d",
+    "eph3x04k0d"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Chapman",
+   "rule": "name+town",
+   "candidates": [
+    "e5xstszsdv",
+    "ewwm437q5h"
+   ]
+  },
+  {
+   "key": "dir:NE|Frenchman Valley Farmers Cooperative, Inc.|Chappell",
+   "rule": "name+town",
+   "candidates": [
+    "er5mv869f2",
+    "eyyn5bc94h"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Clay Center",
+   "rule": "name+town",
+   "candidates": [
+    "e0pt8v0y5g",
+    "ec9wvwpm91"
+   ]
+  },
+  {
+   "key": "dir:NE|Frenchman Valley Farmers Cooperative, Inc.|Culbertson",
+   "rule": "name+town",
+   "candidates": [
+    "e4kzeayqkj",
+    "ex2f57fbdh"
+   ]
+  },
+  {
+   "key": "dir:NE|CoMark Equity Alliance, LLC|Danbury",
+   "rule": "name+town",
+   "candidates": [
+    "e5d0xb61vd",
+    "e7ca4178xa"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Elgin",
+   "rule": "name+town",
+   "candidates": [
+    "e3h4axwq99",
+    "erped5bvv2"
+   ]
+  },
+  {
+   "key": "dir:NE|Kaapa Ethanol Commodities, LLC|Elm Creek",
+   "rule": "name+town",
+   "candidates": [
+    "e2ejatf15q",
+    "ek6sfxn535"
+   ]
+  },
+  {
+   "key": "dir:NE|Archer-Daniels-Midland Company|Fullerton",
+   "rule": "name+town",
+   "candidates": [
+    "ersecx0e6x",
+    "estpb41m8h"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Fullerton",
+   "rule": "name+town",
+   "candidates": [
+    "ev40hbxaxp",
+    "exw79dmeet"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Grand Island",
+   "rule": "name+town",
+   "candidates": [
+    "e1yre2w26q",
+    "eqx884yzce"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Harvard",
+   "rule": "name+town",
+   "candidates": [
+    "ej8h51fjw6",
+    "ev24qck9qz"
+   ]
+  },
+  {
+   "key": "dir:NE|Cooperative Producers Inc|Hastings",
+   "rule": "name+town",
+   "candidates": [
+    "efqej4tpy9",
+    "enw983x948"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Hordville",
+   "rule": "name+town",
+   "candidates": [
+    "eked3j8yt2",
+    "ew28dntdtb"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Hubbell",
+   "rule": "name+town",
+   "candidates": [
+    "ef28btdrsw",
+    "efga7ge7ad"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Humphrey",
+   "rule": "name+town",
+   "candidates": [
+    "e8cn1h5e90",
+    "ebefd399be"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Hampton",
+   "rule": "name+town",
+   "candidates": [
+    "e9hs0d43t2",
+    "ej0av8sj5x"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Keene",
+   "rule": "name+town",
+   "candidates": [
+    "edjkzbm4z9",
+    "em5crgt23z"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Laurel",
+   "rule": "name+town",
+   "candidates": [
+    "ehatracrgx",
+    "esr848zn56"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Marquette",
+   "rule": "name+town",
+   "candidates": [
+    "e0pc0m6rdn",
+    "e9tv1smwh0"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Monroe",
+   "rule": "name+town",
+   "candidates": [
+    "ebj4qpp7wn",
+    "ejyq2rmeef"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Murphy",
+   "rule": "name+town",
+   "candidates": [
+    "e6eq253kcz",
+    "ee5e0hxcgn"
+   ]
+  },
+  {
+   "key": "dir:NE|Archer-Daniels-Midland Company|Newman Grove",
+   "rule": "name+town",
+   "candidates": [
+    "efg2fjh56b",
+    "ekdvfh69j9"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Petersburg",
+   "rule": "name+town",
+   "candidates": [
+    "e1k3d2xwej",
+    "ee38qxr4x3"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Royal",
+   "rule": "name+town",
+   "candidates": [
+    "efccjbxr03",
+    "ez0yzk46vt"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Rising City",
+   "rule": "name+town",
+   "candidates": [
+    "ehc0rzfqah",
+    "eyhbsw6sgs"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Sedan",
+   "rule": "name+town",
+   "candidates": [
+    "ef4769s72y",
+    "erpanamcpk"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|St Edward",
+   "rule": "name+town",
+   "candidates": [
+    "e5ewsagn05",
+    "exem3r28g1"
+   ]
+  },
+  {
+   "key": "dir:NE|Aurora Cooperative Elevator Company|Superior",
+   "rule": "name+town",
+   "candidates": [
+    "e08rfhrwtg",
+    "eg764vxgnq"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Tamora",
+   "rule": "name+town",
+   "candidates": [
+    "e44wmedd48",
+    "etf22231c3"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Tilden",
+   "rule": "name+town",
+   "candidates": [
+    "efd3ytck4w",
+    "ertfhs8f8r"
+   ]
+  },
+  {
+   "key": "dir:NE|Central Valley Ag Cooperative|Wakefield",
+   "rule": "name+town",
+   "candidates": [
+    "e7a8e6w3fb",
+    "eab7re4v7c"
+   ]
+  },
+  {
+   "key": "dir:NE|Archer-Daniels-Midland Company|Wisner",
+   "rule": "name+town",
+   "candidates": [
+    "e6yhvcs0kz",
+    "egab8qbzpx"
+   ]
+  },
+  {
+   "key": "dir:OH|The Scoular Company|Covington",
+   "rule": "name+town",
+   "candidates": [
+    "er1k41bjt4",
+    "ev06b7ffk2"
+   ]
+  },
+  {
+   "key": "dir:OH|Mercer Landmark, Inc.|Latty",
+   "rule": "name+town",
+   "candidates": [
+    "e83se7cba0",
+    "eysb24dhk4"
+   ]
+  },
+  {
+   "key": "dir:OK|CoMark Equity Alliance, LLC|Baker",
+   "rule": "name+town",
+   "candidates": [
+    "eqgembdnf5",
+    "ewfpagnqzv"
+   ]
+  },
+  {
+   "key": "dir:OK|CoMark Equity Alliance, LLC|Bryans Corner",
+   "rule": "name+town",
+   "candidates": [
+    "erqg2qj31x",
+    "ezjc8b32ng"
+   ]
+  },
+  {
+   "key": "dir:OK|Archer-Daniels-Midland Company|Enid",
+   "rule": "name+town",
+   "candidates": [
+    "eaxaxvbhzg",
+    "eqmtp3m6vd"
+   ]
+  },
+  {
+   "key": "dir:OK|CoMark Equity Alliance, LLC|Guymon",
+   "rule": "name+town",
+   "candidates": [
+    "e0ys9ajfba",
+    "eyk3z7xves"
+   ]
+  },
+  {
+   "key": "dir:OK|The Garden City Co-op, Inc.|Hooker",
+   "rule": "name+town",
+   "candidates": [
+    "e31qbvb0p8",
+    "e3e9vnkw9c"
+   ]
+  },
+  {
+   "key": "dir:OK|CoMark Equity Alliance, LLC|Turpin",
+   "rule": "name+town",
+   "candidates": [
+    "e0c1rm5ag7",
+    "e1dvw1r8pv"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Alpena",
+   "rule": "name+town",
+   "candidates": [
+    "ecdk41ybj3",
+    "ej3kyeqfay"
+   ]
+  },
+  {
+   "key": "dir:SD|Forestburg|Artesian",
+   "rule": "name+town",
+   "candidates": [
+    "e1nehkev16",
+    "ej1nd6jssp"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Craven",
+   "rule": "name+town",
+   "candidates": [
+    "efpwnb92yz",
+    "ekjs3x8wvp"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Cresbard",
+   "rule": "name+town",
+   "candidates": [
+    "e23h915693",
+    "em4abk7ax1"
+   ]
+  },
+  {
+   "key": "dir:SD|Dakota Mill & Grain Inc|Fort Pierre",
+   "rule": "name+town",
+   "candidates": [
+    "ede3evm9jd",
+    "eg7r8def6k"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Hecla",
+   "rule": "name+town",
+   "candidates": [
+    "ejzf4ybv2z",
+    "ek8kg7rbj7"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Herreid",
+   "rule": "name+town",
+   "candidates": [
+    "em48kwt24x",
+    "eng2hw8ng8"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Highmore",
+   "rule": "name+town",
+   "candidates": [
+    "enxwxzye1e",
+    "etkbdsq15d"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Huron",
+   "rule": "name+town",
+   "candidates": [
+    "essfmz6fjb",
+    "evf3s18k0m"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Java",
+   "rule": "name+town",
+   "candidates": [
+    "e7ztrec9e0",
+    "ezjsj5jcz3"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Kennebec",
+   "rule": "name+town",
+   "candidates": [
+    "err82tzet0",
+    "eygsgswdeh"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Lebanon",
+   "rule": "name+town",
+   "candidates": [
+    "eeeqzd24w9",
+    "eybsms6h0g"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|McLaughlin",
+   "rule": "name+town",
+   "candidates": [
+    "egyxs6d2v8",
+    "etphzj9cf7"
+   ]
+  },
+  {
+   "key": "dir:SD|Farmers Oil Company|Orient",
+   "rule": "name+town",
+   "candidates": [
+    "efptbqcfj4",
+    "ew9ket6v5f"
+   ]
+  },
+  {
+   "key": "dir:SD|Farmers Oil Company of Orient, South Dakota|Orient",
+   "rule": "name+town",
+   "candidates": [
+    "efptbqcfj4",
+    "ew9ket6v5f"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Pollock",
+   "rule": "name+town",
+   "candidates": [
+    "e2q0q2tvh3",
+    "eawdrfjp8m"
+   ]
+  },
+  {
+   "key": "dir:SD|Dakota Mill & Grain Inc|Rapid City",
+   "rule": "name+town",
+   "candidates": [
+    "e5xxn0pph3",
+    "em297t2q28"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Willow Lake",
+   "rule": "name+town",
+   "candidates": [
+    "e0gta0d8vf",
+    "e73g4bdnpx"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Wolsey",
+   "rule": "name+town",
+   "candidates": [
+    "evyre3xchq",
+    "ewcbt1bccn"
+   ]
+  },
+  {
+   "key": "dir:SD|Agtegra Cooperative|Yale",
+   "rule": "name+town",
+   "candidates": [
+    "e2bmc62ps6",
+    "ewegme82xy"
+   ]
+  },
+  {
+   "key": "dir:TN|Archer-Daniels-Midland Company|Memphis",
+   "rule": "name+town",
+   "candidates": [
+    "ec15w2w3a0",
+    "ehjcmh4kem"
+   ]
+  },
+  {
+   "key": "dir:TX|CoMark Equity Alliance, LLC|Holt",
+   "rule": "name+town",
+   "candidates": [
+    "eftcw04n5w",
+    "evkahb3w16"
+   ]
+  },
+  {
+   "key": "dir:TX|Dumas Co-op|Morton",
+   "rule": "name+town",
+   "candidates": [
+    "e44sxbg1xs",
+    "eza878stzg"
+   ]
+  },
+  {
+   "key": "dir:TX|CoMark Equity Alliance, LLC|Petersburg",
+   "rule": "name+town",
+   "candidates": [
+    "e6j48fxkqe",
+    "ertktvytp1"
+   ]
+  },
+  {
+   "key": "dir:VT|F.W. Cobs Co., Inc.|St Albans Bay",
+   "rule": "name+town",
+   "candidates": [
+    "et4marddt0",
+    "exsmdr0sbr"
+   ]
+  },
+  {
+   "key": "dir:WI|United Cooperative|Beaver Dam",
+   "rule": "name+town",
+   "candidates": [
+    "eyb595wjmv",
+    "ez5q0dkkw9"
+   ]
+  },
+  {
+   "key": "dir:WI|The DeLong Co., Inc.|Clinton",
+   "rule": "name+town",
+   "candidates": [
+    "edgvfkdxgc",
+    "ehbvcdj7a0"
+   ]
+  },
+  {
+   "key": "dir:WI|United Cooperative|Ripon",
+   "rule": "name+town",
+   "candidates": [
+    "egy69qfpb2",
+    "et15w3yz6p",
+    "ewjp14yqyd"
    ]
   }
  ]
