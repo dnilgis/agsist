@@ -1,7 +1,7 @@
 {
  "_note": "Open and upcoming price discovery windows from the RMA prices file.",
- "updated": "2026-12-23T22:52:14Z",
- "as_of": "2026-12-23",
+ "updated": "2026-12-24T22:42:56Z",
+ "as_of": "2026-12-24",
  "crop_year": 2026,
  "crop_years": [
   2026,
@@ -19,15 +19,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.62,
-   "hi": 4.62,
+   "lo": 4.63,
+   "hi": 4.63,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -50,7 +50,7 @@
    "contract": [
     "December"
    ],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -65,15 +65,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 4.62,
-   "hi": 4.62,
+   "lo": 4.63,
+   "hi": 4.63,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "September"
    ],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -88,11 +88,11 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.2531,
-   "hi": 0.2531,
+   "lo": 0.2532,
+   "hi": 0.2532,
    "exch": [],
    "contract": [],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -111,7 +111,7 @@
    "hi": 0.3291,
    "exch": [],
    "contract": [],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -126,15 +126,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 12.08,
-   "hi": 12.08,
+   "lo": 12.11,
+   "hi": 12.11,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "November"
    ],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -149,15 +149,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.317,
-   "hi": 0.317,
+   "lo": 0.318,
+   "hi": 0.318,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   },
@@ -172,15 +172,15 @@
     "Texas"
    ],
    "n_states": 1,
-   "lo": 0.303,
-   "hi": 0.303,
+   "lo": 0.304,
+   "hi": 0.304,
    "exch": [
     "CBOT"
    ],
    "contract": [
     "July"
    ],
-   "day": 9,
+   "day": 10,
    "span": 31,
    "in_days": null
   }
