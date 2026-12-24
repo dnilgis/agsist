@@ -3,7 +3,7 @@
  "keys": [
   {
    "key": "basis:CO|CHS HIGH PLAINS|FLEMING",
-   "rule": "exact",
+   "rule": "name+town",
    "candidates": [
     "ekfgs372nq",
     "eydq1sjn3h"
@@ -11,7 +11,7 @@
   },
   {
    "key": "basis:CO|CHS HIGH PLAINS|HOLYOKE",
-   "rule": "exact",
+   "rule": "name+town",
    "candidates": [
     "efj42jw2z9",
     "enen7k77yz",
@@ -20,7 +20,7 @@
   },
   {
    "key": "basis:CO|CHS HIGH PLAINS|OTIS",
-   "rule": "exact",
+   "rule": "name+town",
    "candidates": [
     "ewms1cyfjf",
     "ewwvkxfwkj"
@@ -28,7 +28,7 @@
   },
   {
    "key": "basis:CO|CHS HIGH PLAINS|YUMA",
-   "rule": "exact",
+   "rule": "name+town",
    "candidates": [
     "e44nd7xnqd",
     "eyk2anbaxr"
@@ -108,7 +108,7 @@
   },
   {
    "key": "basis:KS|CHS UNITED PLAINS AG|TRIBUNE",
-   "rule": "exact",
+   "rule": "name+town",
    "candidates": [
     "e9eyt6bb9x",
     "enh36pe1vm"
@@ -196,8 +196,9 @@
   },
   {
    "key": "basis:NE|CHS HOLDREGE|HOLDREGE",
-   "rule": "exact",
+   "rule": "name+town",
    "candidates": [
+    "e3n9y6bz65",
     "eg1y3n2vx9",
     "erddqm149k"
    ]

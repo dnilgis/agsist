@@ -1,5 +1,5 @@
 {
- "generated":"2026-12-23",
+ "generated":"2026-12-24",
  "units":"integer cents per bushel",
  "note":"Basis history by elevator, commodity and delivery month.",
  "publicFrom":"2026-10-12",
@@ -18,7 +18,7 @@
   "CO":{
    "rows":340,
    "facilities":21,
-   "kb":15.3
+   "kb":15.4
   },
   "FL":{
    "rows":2,
@@ -31,9 +31,9 @@
    "kb":1.1
   },
   "IA":{
-   "rows":9835,
+   "rows":9836,
    "facilities":518,
-   "kb":457.2
+   "kb":457.1
   },
   "ID":{
    "rows":2,
@@ -41,19 +41,19 @@
    "kb":0.4
   },
   "IL":{
-   "rows":13278,
+   "rows":13285,
    "facilities":252,
-   "kb":598.4
+   "kb":599.1
   },
   "IN":{
-   "rows":1139,
+   "rows":1141,
    "facilities":64,
-   "kb":48.9
+   "kb":49.1
   },
   "KS":{
-   "rows":9528,
+   "rows":9429,
    "facilities":259,
-   "kb":422.2
+   "kb":418.3
   },
   "KY":{
    "rows":72,
@@ -63,32 +63,32 @@
   "MI":{
    "rows":517,
    "facilities":26,
-   "kb":22.4
+   "kb":22.5
   },
   "MN":{
-   "rows":6558,
+   "rows":6567,
    "facilities":155,
-   "kb":290.7
+   "kb":291.5
   },
   "MO":{
-   "rows":359,
+   "rows":360,
    "facilities":34,
-   "kb":17.7
+   "kb":17.8
   },
   "MT":{
    "rows":170,
    "facilities":10,
-   "kb":7.8
+   "kb":7.9
   },
   "ND":{
-   "rows":10117,
+   "rows":10119,
    "facilities":68,
-   "kb":424.8
+   "kb":425.3
   },
   "NE":{
-   "rows":12458,
+   "rows":12563,
    "facilities":268,
-   "kb":566.7
+   "kb":572.5
   },
   "NY":{
    "rows":11,
@@ -96,14 +96,14 @@
    "kb":0.8
   },
   "OH":{
-   "rows":6735,
+   "rows":6745,
    "facilities":86,
-   "kb":291.2
+   "kb":291.6
   },
   "OK":{
-   "rows":5297,
+   "rows":5292,
    "facilities":80,
-   "kb":224.7
+   "kb":224.5
   },
   "OR":{
    "rows":15,
@@ -121,9 +121,9 @@
    "kb":0.5
   },
   "SD":{
-   "rows":2716,
+   "rows":2722,
    "facilities":110,
-   "kb":118.3
+   "kb":118.9
   },
   "TN":{
    "rows":8,
@@ -133,7 +133,7 @@
   "TX":{
    "rows":854,
    "facilities":18,
-   "kb":36.3
+   "kb":36.4
   },
   "WA":{
    "rows":147,
@@ -141,9 +141,9 @@
    "kb":7.4
   },
   "WI":{
-   "rows":3615,
+   "rows":3619,
    "facilities":115,
-   "kb":166.6
+   "kb":166.8
   },
   "WY":{
    "rows":31,
