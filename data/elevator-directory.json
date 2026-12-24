@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24T00:20:54Z",
- "from": "public grain licence lists (state agencies and USDA) and the elevators' own bids boards, as the bids network read them (lists 2026-12-23, boards 2026-12-23)",
+ "generated": "2026-12-24T01:31:06Z",
+ "from": "public grain licence lists (state agencies and USDA) and the elevators' own bids boards, as the bids network read them (lists 2026-12-23, boards 2026-12-24)",
  "complete": false,
  "note": "Directory only: who operates a facility and where, each row with the public source that says so. No prices, no basis. Rows marked pending-public-source are facilities no public list names yet; they keep only their name, town and state.",
  "counts": {
@@ -149,7 +149,7 @@
    "agency": "the elevator's own bids board",
    "list": "the bids network's index of elevator bid boards",
    "dates": [
-    "2026-12-23"
+    "2026-12-24"
    ],
    "date_is": [
     "read"
@@ -8291,7 +8291,7 @@
    "county": "Macoupin",
    "old": true,
    "phone": "(618) 729-9009",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "CHS Illinois",
@@ -17028,7 +17028,7 @@
    "county": "Crawford",
    "old": true,
    "phone": "(620) 724-8241",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "PureField Ingredients",
@@ -17093,7 +17093,7 @@
    "county": "Crawford",
    "old": true,
    "phone": "(620) 232-5800",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "SEK Coop, Inc.",
@@ -17256,7 +17256,7 @@
    "county": "Crawford",
    "old": true,
    "phone": "(620) 232-5800",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "The Scoular Company",
@@ -26327,7 +26327,7 @@
    "county": "Douglas",
    "old": true,
    "phone": "(877) 558-0797",
-   "phoneSource": "Nebraska grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Western Cooperative Company",
@@ -28397,7 +28397,7 @@
    "county": "Lucas",
    "old": true,
    "phone": "(419) 482-5009",
-   "phoneSource": "Ohio grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "The Andersons, Inc.",
@@ -33498,7 +33498,7 @@
    "id_key": "AR|OMP Farms, LLC|Bay",
    "county": "Craighead",
    "phone": "(870) 770-1902",
-   "phoneSource": "Arkansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "LRM Grain, LLC",
@@ -34116,7 +34116,7 @@
    "id_key": "AR|TRC Delta LLC|Helena",
    "county": "Phillips",
    "phone": "(501) 813-9932",
-   "phoneSource": "Arkansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Riceland Foods, Inc.",
@@ -34262,7 +34262,7 @@
    "id_key": "AR|K & T Agri, LLC|Jonesboro",
    "county": "Craighead",
    "phone": "(870) 919-3764",
-   "phoneSource": "Arkansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Poinsett Rice & Grain, Inc.",
@@ -34281,7 +34281,7 @@
    "id_key": "AR|Poinsett Rice & Grain, Inc.|Jonesboro",
    "county": "Craighead",
    "phone": "(870) 336-2268",
-   "phoneSource": "Arkansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Riceland Foods, Inc.",
@@ -34944,7 +34944,7 @@
    "id_key": "AR|Tyson Foods Local Grain Services|Springdale",
    "county": "Washington",
    "phone": "(479) 290-2258",
-   "phoneSource": "Arkansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Producers Rice Mill, Inc.",
@@ -35251,7 +35251,7 @@
    "id_key": "AR|Erwin - Keith, Inc.|Wynne",
    "county": "Cross",
    "phone": "(870) 238-2079",
-   "phoneSource": "Arkansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Ridgefield Rice LLC",
@@ -37340,7 +37340,7 @@
    "id_key": "IA|Stine Seed Company|Adel",
    "county": "Dallas",
    "phone": "(515) 677-2605",
-   "phoneSource": "Iowa grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Farmers Cooperative Association (Keota, IA)",
@@ -39565,7 +39565,7 @@
    "id_key": "IA|Remington Seeds, LLC- Harlan, IA|Harlan",
    "county": "Shelby",
    "phone": "(712) 755-3199",
-   "phoneSource": "Iowa grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "W. C. Gretter and Sons, Inc.",
@@ -45692,7 +45692,7 @@
    "id_key": "IL|Consolidated Grain & Barge Co. - Cahokia|Cahokia",
    "county": "St. Clair",
    "phone": "(618) 748-9272",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Total Grain Marketing LLC",
@@ -46559,7 +46559,7 @@
    "id_key": "IL|Cargill SRR Elevators, E. St. Louis, IL|East St. Louis",
    "county": "St. Clair",
    "phone": "(618) 583-6228",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Western Grain Marketing,LLC",
@@ -46739,7 +46739,7 @@
    "id_key": "IL|Bunge-Scf Grain, LLC|Fairmont City",
    "county": "St. Clair",
    "phone": "(618) 271-2202",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Archer-Daniels-Midland Company",
@@ -47302,7 +47302,7 @@
    "id_key": "IL|Remington Seeds, LLC- Geneseo, IL|Geneseo",
    "county": "Henry",
    "phone": "(309) 944-5332",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Alliance Grain Co.",
@@ -47848,7 +47848,7 @@
    "id_key": "IL|The Sorghum Company LLC|Irvington",
    "county": "Washington",
    "phone": "(618) 301-0303",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Bartlett Grain Company, LLC",
@@ -48523,7 +48523,7 @@
    "id_key": "IL|Remington Seeds, LLC- Lincoln, IL|Lincoln",
    "county": "Logan",
    "phone": "(217) 735-4488",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "M & M Service Company",
@@ -50269,7 +50269,7 @@
    "id_key": "IL|H & B Specialties, Inc.|Pleasant Plains",
    "county": "Sangamon",
    "phone": "(217) 626-1867",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Graymont Co-operative Association",
@@ -50527,7 +50527,7 @@
    "id_key": "IL|Remington Seeds, LLC- Ridgway, IL|Ridgway",
    "county": "Gallatin",
    "phone": "(618) 272-3321",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Western Grain Marketing,LLC",
@@ -50708,7 +50708,7 @@
    "id_key": "IL|All Star Trading Inc.|Schaumburg",
    "county": "Du Page",
    "phone": "(847) 375-8675",
-   "phoneSource": "Illinois grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Hog, Inc.",
@@ -60474,7 +60474,7 @@
    "id_key": "KS|The Redwood Commodities Group, LLC|Mission",
    "county": "Johnson",
    "phone": "(816) 979-1786",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "The Dodge City Cooperative Exchange",
@@ -60927,7 +60927,7 @@
    "id_key": "KS|Agrex, Inc|Overland Park",
    "county": "Johnson",
    "phone": "(913) 851-6300",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "The Andersons, Inc The Ohio Andersons, Inc",
@@ -60978,7 +60978,7 @@
    "id_key": "KS|Cargill West Elevators, Scalp/Flex|Olathe",
    "county": "Johnson",
    "phone": "(913) 367-3579",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "CSC Gold, Inc.",
@@ -61029,7 +61029,7 @@
    "id_key": "KS|The Andersons, Inc.- Overland Park, KS|Overland Park",
    "county": "Johnson",
    "phone": "(913) 748-3000",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Ag Partners Cooperative, Inc.",
@@ -62137,7 +62137,7 @@
    "id_key": "KS|Hannebaum Grain Co., Inc.|Salina",
    "county": "Saline",
    "phone": "(785) 825-8205",
-   "phoneSource": "Kansas grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "CoMark Equity Alliance, LLC",
@@ -63324,7 +63324,7 @@
    "id_key": "LA|Consolidated Grain And Barge Co.|Covington",
    "county": "St. Tammany",
    "phone": "(812) 557-6441",
-   "phoneSource": "LA grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Hardy Rice Dryer, LLC",
@@ -65238,7 +65238,7 @@
    "id_key": "MN|Grain Millers Inc|Eden Prairie",
    "county": "Hennepin",
    "phone": "(952) 983-1310",
-   "phoneSource": "Minnesota grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Merus, LLC",
@@ -65801,7 +65801,7 @@
    "id_key": "MN|CHS Inc. - Direct Ship|Inver Grove Hts.",
    "county": "Dakota",
    "phone": "(651) 355-5375",
-   "phoneSource": "Minnesota grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Hendricks Farmers Elevator Association",
@@ -79890,7 +79890,7 @@
    "id_key": "NE|S&g Commodities, LLC|Omaha",
    "county": "Douglas",
    "phone": "(402) 502-2444",
-   "phoneSource": "Nebraska grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Stonex Commodity Solutions LLC",
@@ -80039,7 +80039,7 @@
    "id_key": "NE|AGP Grain Marketing, LLC|Omaha",
    "county": "Douglas",
    "phone": "(816) 238-1700",
-   "phoneSource": "Nebraska grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Bunge USA Grain, LLC - Cross Country",
@@ -80058,7 +80058,7 @@
    "id_key": "NE|Bunge USA Grain, LLC - Cross Country|Omaha",
    "county": "Clay",
    "phone": "(402) 889-4469",
-   "phoneSource": "Nebraska grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "J. E. Meuret Grain Co., Inc.",
@@ -80160,7 +80160,7 @@
    "id_key": "NE|Sunrise Foods International (USA) Inc|Pender",
    "county": "Thurston",
    "phone": "(306) 657-5796",
-   "phoneSource": "Nebraska grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "The Gutzmann Company LLC",
@@ -80181,7 +80181,7 @@
    "id_key": "NE|The Gutzmann Company LLC|Pender",
    "county": "Thurston",
    "phone": "(877) 385-5579",
-   "phoneSource": "Nebraska grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Frenchman Valley Farmers Cooperative, Inc.",
@@ -88685,7 +88685,7 @@
    "id_key": "PA|Frey Commodities USA Inc.|Philadelphia",
    "county": "Philadelphia",
    "phone": "(813) 957-2020",
-   "phoneSource": "PA grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Lewis B. Osterbur & Associates, Inc.",
@@ -88704,7 +88704,7 @@
    "id_key": "SC|Lewis B. Osterbur & Associates, Inc.|Daniels Island",
    "county": "Berkeley",
    "phone": "(615) 944-1444",
-   "phoneSource": "SC grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Egt, LLC Blongview,",
@@ -100814,7 +100814,7 @@
    "id_key": "WI|The DeLong Co., Inc.|Clinton",
    "county": "Rock",
    "phone": "(608) 676-2255",
-   "phoneSource": "Wisconsin grain licence list, read 2026-12-23"
+   "phoneSource": "Missouri grain licence list, read 2026-12-23"
   },
   {
    "company": "Landmark Services Cooperative",
