@@ -90,6 +90,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Farm sale names from the private store
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          LAND_NAMES_BEFORE: ${{ runner.temp }}/land-names-before
+        run: python3 scripts/dev/quiet.py land-names-restore -- python3 scripts/land_names_private.py restore --strict --snapshot "$LAND_NAMES_BEFORE" --fresh
       - name: Install openpyxl (xlsx transfer files)
         run: pip install openpyxl==3.1.5 numpy==2.5.4 pyarrow==26.0.0
       - name: Selftests
@@ -300,6 +305,8 @@ jobs:
           fi
       - name: Keep timestamp-only changes out of the build
         if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
+        env:
+          LAND_NAMES_BEFORE: ${{ runner.temp }}/land-names-before
         run: python3 scripts/dev/quiet.py keep-stamp-only -- python3 scripts/land_keep_stamp_only.py data/land
       - name: Build Atlas sale summaries
         if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.probe || startsWith(inputs.task, 'soil'))) }}
@@ -360,6 +367,7 @@ jobs:
         env:
           PAGES: ${{ steps.pages.outcome }}
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          LAND_NAMES_BEFORE: ${{ runner.temp }}/land-names-before
           BUILT: ${{ github.ref_name == 'main' && (steps.engine2.outputs.sha || steps.engine.outputs.sha) || '' }}
         run: |
           set -eo pipefail
@@ -397,6 +405,18 @@ jobs:
             sleep $((RANDOM % 4 + 2))
           done
           echo "Failed to push after 5 attempts."; exit 1
+      - name: Farm sale names to the private store and the worker
+        if: ${{ github.ref_name == 'main' && !(github.event_name == 'workflow_dispatch' && startsWith(inputs.task, 'soil')) }}
+        continue-on-error: true
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          LIST_TOKEN: ${{ secrets.LIST_TOKEN }}
+        run: |
+          if ! { python3 scripts/dev/quiet.py land-names-save -- python3 scripts/land_names_private.py save \
+              && python3 scripts/dev/quiet.py land-names-publish -- python3 scripts/land_names_private.py publish; }; then
+            echo "::warning::The farm sale names did not reach the private store or the worker this run; the next run tries again"
+            exit 1
+          fi
       - name: The farm sale pages were refused
         if: ${{ steps.pages.outcome == 'failure' }}
         run: |
