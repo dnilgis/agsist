@@ -189,7 +189,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "corn-mar27",
       "contract": "Mar '27",
-      "continuous_ticker": "ZC=F"
+      "continuous_ticker": "ZCH27.CBT"
     },
     "corn-dec": {
       "ticker": "ZCZ27.CBT",
@@ -248,7 +248,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "beans-jan27",
       "contract": "Jan '27",
-      "continuous_ticker": "ZS=F"
+      "continuous_ticker": "ZSF27.CBT"
     },
     "beans-nov": {
       "ticker": "ZSX27.CBT",
@@ -307,7 +307,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "wheat-mar27",
       "contract": "Mar '27",
-      "continuous_ticker": "ZW=F"
+      "continuous_ticker": "ZWH27.CBT"
     },
     "kcwheat": {
       "ticker": "KEH27.CBT",
@@ -338,7 +338,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "kcwheat-mar27",
       "contract": "Mar '27",
-      "continuous_ticker": "KE=F"
+      "continuous_ticker": "KEH27.CBT"
     },
     "oats": {
       "ticker": "ZOH27.CBT",
@@ -369,7 +369,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "oats-mar27",
       "contract": "Mar '27",
-      "continuous_ticker": "ZO=F"
+      "continuous_ticker": "ZOH27.CBT"
     },
     "cotton": {
       "ticker": "CT=F",
@@ -1756,7 +1756,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "meal-jan27",
       "contract": "Jan '27",
-      "continuous_ticker": "ZM=F"
+      "continuous_ticker": "ZMF27.CBT"
     },
     "soyoil": {
       "ticker": "ZLF27.CBT",
@@ -1787,7 +1787,7 @@
       "stale_since": "2026-12-23T19:31:19Z",
       "alias_of": "soyoil-jan27",
       "contract": "Jan '27",
-      "continuous_ticker": "ZL=F"
+      "continuous_ticker": "ZLF27.CBT"
     },
     "crude": {
       "ticker": "CL=F",
@@ -2306,8 +2306,8 @@
     "status": 429,
     "reason": "HTTP 429 on /v1/test/getcrumb",
     "first_at": "2026-12-23T19:31:19Z",
-    "at": "2026-12-23T19:31:19Z",
-    "runs": 1,
-    "retry_after": "2026-12-23T20:31:19Z"
+    "at": "2026-12-24T03:40:45Z",
+    "runs": 2,
+    "retry_after": "2026-12-24T04:40:45Z"
   }
 }
