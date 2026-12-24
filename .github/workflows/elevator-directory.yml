@@ -1,0 +1,71 @@
+name: Elevator Directory
+
+# Manual only: rebuilds the elevator directory from public licence lists.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and report, but do not commit'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bids-and-basis
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Selftest
+        run: |
+          python3 scripts/dev/quiet.py directory-selftest -- python scripts/build_elevator_directory.py --selftest
+          python3 scripts/dev/quiet.py contacts-selftest -- python scripts/build_elevator_contacts.py --selftest
+      - name: Build the directory
+        run: |
+          mkdir -p private/data
+          python3 scripts/dev/quiet.py elevator-directory -- python scripts/build_elevator_directory.py --report private/data/elevator-directory-report.json
+          python3 scripts/dev/quiet.py elevator-contacts -- python scripts/build_elevator_contacts.py
+          python3 scripts/dev/quiet.py directory-check -- python scripts/build_elevator_directory.py --check data/elevator-directory.json
+      - name: Report to the private repo
+        if: github.event.inputs.dry_run != 'true'
+        continue-on-error: true
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          RAW_BRANCH: private-data
+          RAW_SOFT: '1'
+        run: bash scripts/push_raw.sh "elevator directory report" private/data/elevator-directory-report.json
+      - name: Commit and push
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          git add data/elevator-directory.json
+          [ -d data/elevator-contacts ] && git add -A data/elevator-contacts || true
+          git diff --staged --quiet && echo "No changes" && exit 0
+          git commit -m "Elevator directory from public lists $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          pushed=0
+          for n in 1 2 3 4 5; do
+            if git push; then pushed=1; break; fi
+            echo "Push race on attempt $n; rebasing..."
+            git pull --rebase origin main || { echo "Rebase failed."; exit 1; }
+            sleep $((RANDOM % 4 + 2))
+          done
+          [ "$pushed" = 1 ] || { echo "Failed to push after 5 attempts."; exit 1; }

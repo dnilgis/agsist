@@ -1,0 +1,12205 @@
+{
+"note": "The facilities of the elevator directory as it stood on Oct 11, 2026: name, town and state only, with the AGSIST id each holds. Frozen: the rebuild never drops one.",
+"facilities": [
+{
+"name": "One Earth Energy",
+"town": "Gibson City",
+"state": null,
+"agsist_id": "a00513"
+},
+{
+"name": "Cenovus Energy",
+"town": "Calgary",
+"state": "AB",
+"country": "CA",
+"agsist_id": "a00535"
+},
+{
+"name": "Providence Grain Solutions",
+"town": "Viking",
+"state": "AB",
+"country": "CA",
+"agsist_id": "a00514"
+},
+{
+"name": "Agrex Inc",
+"town": "Montgomery",
+"state": "AL"
+},
+{
+"name": "Agrex Inc",
+"town": "Montgomery",
+"state": "AL"
+},
+{
+"name": "Baltz Feed Company",
+"town": "Pocahontas",
+"state": "AR",
+"agsist_id": "eygc4c12pd"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Sherrill",
+"state": "AR"
+},
+{
+"name": "Farmers Supply Company Inc",
+"town": "Aubrey",
+"state": "AR",
+"agsist_id": "et7fwec5cg"
+},
+{
+"name": "Quality Feed Grains",
+"town": "Harrison",
+"state": "AR",
+"agsist_id": "e31ycpxa39"
+},
+{
+"name": "Riceland Co-op",
+"town": "Des Arc",
+"state": "AR"
+},
+{
+"name": "Riceland Co-op",
+"town": "Hazen",
+"state": "AR"
+},
+{
+"name": "Riceland Co-op",
+"town": "Stuttgart",
+"state": "AR",
+"agsist_id": "a00005"
+},
+{
+"name": "Viserion Grain Company",
+"town": "Blytheville",
+"state": "AR"
+},
+{
+"name": "Viserion Grain Company",
+"town": "Osceola",
+"state": "AR",
+"agsist_id": "e4660qk4tm"
+},
+{
+"name": "Anton Co-op",
+"town": "Anton",
+"state": "CO",
+"agsist_id": "ezhcqcdst5"
+},
+{
+"name": "CHS - United Plains Ag",
+"town": "Cheyenne Wells",
+"state": "CO",
+"agsist_id": "ecza11m4k4"
+},
+{
+"name": "CHS Grainland",
+"town": "Holyoke",
+"state": "CO",
+"agsist_id": "e9garegfmp"
+},
+{
+"name": "CHS M&M Coop",
+"town": "Holyoke",
+"state": "CO",
+"agsist_id": "e2pb66yd29"
+},
+{
+"name": "Crossroads Cooperative",
+"town": "Fort Morgan",
+"state": "CO",
+"agsist_id": "e022sqwsag"
+},
+{
+"name": "Flagler Coop",
+"town": "Flagler",
+"state": "CO",
+"agsist_id": "ekh3v8fe26"
+},
+{
+"name": "JBS Live Pork",
+"town": "Brandon",
+"state": "CO",
+"agsist_id": "et6dpe2qqp"
+},
+{
+"name": "Paoli Co-op",
+"town": "Paoli",
+"state": "CO",
+"agsist_id": "e52s367j77"
+},
+{
+"name": "Peetz Farmers Coop",
+"town": "Iliff",
+"state": "CO",
+"agsist_id": "esstvm8fxb"
+},
+{
+"name": "Pride Ag Resources",
+"town": "Campo",
+"state": "CO",
+"agsist_id": "eyxgavg6y8"
+},
+{
+"name": "Roggen Farmers Elevator Association",
+"town": "Commerce City",
+"state": "CO",
+"agsist_id": "emxsc3m52d"
+},
+{
+"name": "Roggen Farmers Elevator Association",
+"town": "Pierce",
+"state": "CO"
+},
+{
+"name": "Roggen Farmers Elevator Association",
+"town": "Roggen",
+"state": "CO"
+},
+{
+"name": "Roggen Farmers Elevator Association",
+"town": "Watkins",
+"state": "CO"
+},
+{
+"name": "Seibert Equity Coop",
+"town": "Seibert",
+"state": "CO",
+"agsist_id": "emd1na4tzk"
+},
+{
+"name": "Stratton Equity Coop",
+"town": "Burlington",
+"state": "CO",
+"agsist_id": "ens7yt4bgs"
+},
+{
+"name": "Tempel Grain",
+"town": "Bethune",
+"state": "CO",
+"agsist_id": "eqkhpaya4q"
+},
+{
+"name": "West Plains LLC",
+"town": "Greeley",
+"state": "CO",
+"agsist_id": "e1che95qa1"
+},
+{
+"name": "Laurel Grain Company",
+"town": "Laurel",
+"state": "DE",
+"agsist_id": "e9ds46kbk8"
+},
+{
+"name": "AGrowStar",
+"town": "Bonaire",
+"state": "GA"
+},
+{
+"name": "AGrowStar",
+"town": "Davisboro",
+"state": "GA"
+},
+{
+"name": "Cain Agra",
+"town": "Marshallville",
+"state": "GA",
+"agsist_id": "a00013"
+},
+{
+"name": "Central States Grain",
+"town": "Camilla",
+"state": "GA",
+"agsist_id": "e4pqas9r92"
+},
+{
+"name": "D & F Grain Company",
+"town": "FITZGERALD",
+"state": "GA",
+"agsist_id": "en91ah4jcv"
+},
+{
+"name": "Roche Farm & Garden, Inc.",
+"town": "Dublin",
+"state": "GA",
+"agsist_id": "er837ep6tn"
+},
+{
+"name": "Cedar Rapids",
+"town": "Cedar Rapids",
+"state": "IA",
+"agsist_id": "eqg41zg35s"
+},
+{
+"name": "21st Century Coop",
+"town": "Cumberland",
+"state": "IA"
+},
+{
+"name": "21st Century Coop",
+"town": "Manning",
+"state": "IA",
+"agsist_id": "es5khp20d1"
+},
+{
+"name": "ADM Grain",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "ADM Grain",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "ADM Grain",
+"town": "Des Moines",
+"state": "IA"
+},
+{
+"name": "AGP",
+"town": "Eage Grove",
+"state": "IA"
+},
+{
+"name": "AGP",
+"town": "Eage Grove",
+"state": "IA"
+},
+{
+"name": "AGP",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "AGP",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "AGP",
+"town": "Sheldon",
+"state": "IA"
+},
+{
+"name": "AGP",
+"town": "Sheldon",
+"state": "IA"
+},
+{
+"name": "AgState",
+"town": "Alton",
+"state": "IA",
+"agsist_id": "a00020"
+},
+{
+"name": "AgState",
+"town": "Ellsworth",
+"state": "IA"
+},
+{
+"name": "AgState",
+"town": "Hospers",
+"state": "IA"
+},
+{
+"name": "AgState",
+"town": "Maurice",
+"state": "IA"
+},
+{
+"name": "AgState",
+"town": "Sheldon",
+"state": "IA"
+},
+{
+"name": "Agri-Way Partners, LLC.",
+"town": "Cedar Rapids",
+"state": "IA",
+"agsist_id": "ecqmz3k2kn"
+},
+{
+"name": "Agvantage FS",
+"town": "Chapin",
+"state": "IA",
+"agsist_id": "ehsqyp5tc1"
+},
+{
+"name": "Archer Coop Grain Co",
+"town": "Archer",
+"state": "IA"
+},
+{
+"name": "Archer Coop Grain Co",
+"town": "Sheldon",
+"state": "IA",
+"agsist_id": "a00026"
+},
+{
+"name": "Aspinwall Coop",
+"town": "Manning",
+"state": "IA",
+"agsist_id": "e1796y3rwa"
+},
+{
+"name": "Aurora Elevator Inc.",
+"town": "Aurora",
+"state": "IA",
+"agsist_id": "ew8p5yx9v8"
+},
+{
+"name": "Balk Grain and Trucking, Inc.",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Council Bluffs",
+"state": "IA"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Council Bluffs",
+"state": "IA"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Hamburg",
+"state": "IA"
+},
+{
+"name": "Big River Resources",
+"town": "Dyersville",
+"state": "IA"
+},
+{
+"name": "Buckingham Coop",
+"town": "Buckingham",
+"state": "IA"
+},
+{
+"name": "Buckingham Coop",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Buckingham Coop",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Buckingham Coop",
+"town": "Shell Rock",
+"state": "IA",
+"agsist_id": "etwda62e08"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Allendorf",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Alvord",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Ashton",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "George",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "George",
+"state": "IA",
+"agsist_id": "eejt8wkn4d"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Hawarden",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Inwood",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Larchwood",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Lester",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Rock Rapids",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Rock Valley",
+"state": "IA"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Sibley",
+"state": "IA"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "St Ansgar",
+"state": "IA"
+},
+{
+"name": "CHS Illinois",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Cargill US",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Cargill US",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Cargill US",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Cedar County Coop",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Cedar County Coop",
+"town": "Clinton",
+"state": "IA",
+"agsist_id": "a00030"
+},
+{
+"name": "Cedar County Coop",
+"town": "Tipton",
+"state": "IA"
+},
+{
+"name": "Central Farm Service",
+"town": "Dolliver",
+"state": "IA"
+},
+{
+"name": "Central Valley Ag",
+"town": "Akron",
+"state": "IA"
+},
+{
+"name": "Central Valley Ag",
+"town": "Council Bluffs",
+"state": "IA"
+},
+{
+"name": "Christensen Farms",
+"town": "Forest City",
+"state": "IA"
+},
+{
+"name": "Circle J Grain",
+"town": "Marengo",
+"state": "IA",
+"agsist_id": "ezsyvf2bxd"
+},
+{
+"name": "Cogdill Farm Supply",
+"town": "Dow City",
+"state": "IA"
+},
+{
+"name": "Cogdill Farm Supply",
+"town": "Dunlap",
+"state": "IA"
+},
+{
+"name": "Cogdill Farm Supply",
+"town": "Harlan",
+"state": "IA",
+"agsist_id": "ej76w48b1x"
+},
+{
+"name": "Cogdill Farm Supply",
+"town": "Logan",
+"state": "IA"
+},
+{
+"name": "Cogdill Farm Supply",
+"town": "Panama",
+"state": "IA"
+},
+{
+"name": "Cogdill Farm Supply",
+"town": "Soldier",
+"state": "IA"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Clayton",
+"state": "IA"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Fayette",
+"state": "IA"
+},
+{
+"name": "Craig Coop",
+"town": "Le Mars",
+"state": "IA",
+"agsist_id": "ekwx58f23r"
+},
+{
+"name": "DFS Oskaloosa, LLC",
+"town": "Oskaloosa",
+"state": "IA",
+"agsist_id": "ebevwsdvg1"
+},
+{
+"name": "Delmar Grain",
+"town": "Clinton",
+"state": "IA",
+"agsist_id": "ebasfttx33"
+},
+{
+"name": "Delmar Grain",
+"town": "Delmar",
+"state": "IA"
+},
+{
+"name": "Doon Elevator, Inc.",
+"town": "Doon",
+"state": "IA",
+"agsist_id": "e0kv3k22xg"
+},
+{
+"name": "Dunkerton Coop",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Dunkerton Coop",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Dunkerton Coop",
+"town": "Cedar Rapids Direct",
+"state": "IA"
+},
+{
+"name": "Dunkerton Coop",
+"town": "Dunkerton",
+"state": "IA"
+},
+{
+"name": "Dunkerton Coop",
+"town": "Shell Rock",
+"state": "IA",
+"agsist_id": "a00034"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Dyersville",
+"state": "IA"
+},
+{
+"name": "Edgewood Feed Mill Inc",
+"town": "Edgewood",
+"state": "IA",
+"agsist_id": "e6b43pedd2"
+},
+{
+"name": "Eichelberger Milling",
+"town": "Wayland",
+"state": "IA",
+"agsist_id": "epkq096ks0"
+},
+{
+"name": "Elite Octane",
+"town": "Atlantic",
+"state": "IA",
+"agsist_id": "ectmtqbyfe"
+},
+{
+"name": "FAAS Feed & Grain",
+"town": "Cedar Rapids",
+"state": "IA",
+"agsist_id": "e6ctjj1pmx"
+},
+{
+"name": "FAAS Feed & Grain",
+"town": "Webster City",
+"state": "IA"
+},
+{
+"name": "FAC Coop",
+"town": "Manning",
+"state": "IA",
+"agsist_id": "enesmff86j"
+},
+{
+"name": "FJ Krob",
+"town": "Ely",
+"state": "IA",
+"agsist_id": "et7n9keqt7"
+},
+{
+"name": "FJ Krob",
+"town": "Walker",
+"state": "IA"
+},
+{
+"name": "FS Grain",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Farmers Coop Association Keota",
+"town": "Sigourney",
+"state": "IA",
+"agsist_id": "edmhmsrz4x"
+},
+{
+"name": "Farmers Coop Ottosen",
+"town": "Ottosen",
+"state": "IA",
+"agsist_id": "e8thqv8js9"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Sioux Center",
+"state": "IA"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Boyden",
+"state": "IA"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Ireton",
+"state": "IA"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Little Rock",
+"state": "IA"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Sheldon",
+"state": "IA"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Sioux Center",
+"state": "IA"
+},
+{
+"name": "Farmers Elevator & Exchange, Inc.",
+"town": "Cedar Rapids",
+"state": "IA",
+"agsist_id": "env893tdbj"
+},
+{
+"name": "Farmers Feed & Grain Co Inc.",
+"town": "Charles City",
+"state": "IA",
+"agsist_id": "e2k0catw4a"
+},
+{
+"name": "Farmers Feed & Grain Co Inc.",
+"town": "Riceville",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Charles City",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Cresco",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Cresco",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Cresco",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Fairbank",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Fredericksburg",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Hawkeye",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Lawler",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "McGregor",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Ridgeway",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Shell Rock",
+"state": "IA",
+"agsist_id": "e3y1ds3kcg"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Sumner",
+"state": "IA"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Waverly",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Burchinal",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Charles City",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Dougherty",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Forest City",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Ionia",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Lawler",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Lime Springs",
+"state": "IA",
+"agsist_id": "edzb7zdfzb"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Lime Springs",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "N. Wash",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Nashua",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "New Hampton",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "New Hampton",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Rockwell",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Scarville",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Sheffield",
+"state": "IA"
+},
+{
+"name": "Five Star Cooperative",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Fremont Farms",
+"town": "Malcom",
+"state": "IA",
+"agsist_id": "a00044"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Council Bluffs",
+"state": "IA"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Council Bluffs",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Clarion",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Clarion",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Eagle Grove",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Eagle Grove",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Galt",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Goldfield",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Hardy",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Leland",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Mason City",
+"state": "IA",
+"agsist_id": "e8be7qc7k3"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Renwick",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Thompson",
+"state": "IA"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Thor",
+"state": "IA"
+},
+{
+"name": "Golden Grain Energy",
+"town": "Mason City",
+"state": "IA",
+"agsist_id": "e5g3v2mzmp"
+},
+{
+"name": "Green Plains",
+"town": "Shenandoah",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Alleman",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Booneville",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Brooklyn",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Cambridge",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Carlisle",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Colo",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Council Bluffs",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Dallas Center",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Dexter",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Earlham",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Earlham",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Elberon",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Gilman",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Grundy Center",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Henderson",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Hudson",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Indianola",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Jewell",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Kellogg",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Lincoln",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Little Sioux",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Luther",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Madrid",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Malcom",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Marengo",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Melbourne",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Minburn",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Mingo",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Missouri Valley",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Mitchellville",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Modale",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Modamin",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Monroe",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Newton",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Prairie City",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Randall",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Randolph",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Redfield",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Reinbeck",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Slater",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Stanhope",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Traer",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Victor",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Washburn",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Waukee",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Winterset",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Woodbine",
+"state": "IA"
+},
+{
+"name": "Heartland Coop",
+"town": "Woodward",
+"state": "IA",
+"agsist_id": "eqh3nzkjxg"
+},
+{
+"name": "Hillsdale Elevator",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Hillsdale Elevator",
+"town": "Davenport",
+"state": "IA",
+"agsist_id": "e2ekqgn1wp"
+},
+{
+"name": "Homeland Energy Solutions",
+"town": "Lawler",
+"state": "IA",
+"agsist_id": "a00051"
+},
+{
+"name": "Hull Co-op Association",
+"town": "Hull",
+"state": "IA",
+"agsist_id": "earmyy78r6"
+},
+{
+"name": "Hull Feed & Produce, Inc",
+"town": "Hull",
+"state": "IA",
+"agsist_id": "eh5qw3bj7j"
+},
+{
+"name": "Idlenot Farms",
+"town": "Larchwood",
+"state": "IA",
+"agsist_id": "egyax2rgxc"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Ackley",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Ackley",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Alden",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Aplington",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Central City",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Central City",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Clayton",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Des Moines",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Dubuque",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Eagle Grove",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Elkader",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Ellsworth",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Elma",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Fairbank",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Farley",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Garden City",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Hubbard",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Independence",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Iowa Falls",
+"state": "IA",
+"agsist_id": "a00055"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Lawler",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Manchester",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Masonville",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "McGregor",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Monona",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Monticello",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "New Providence",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Oran",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Steamboat Rock",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Union",
+"state": "IA"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Williams",
+"state": "IA"
+},
+{
+"name": "Juhl Feed, Inc.",
+"town": "Dana",
+"state": "IA",
+"agsist_id": "e15m9sc5fc"
+},
+{
+"name": "Key Cooperative",
+"town": "Ackney",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Des Moines",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Gilbert",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Grinnell",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Grinnell",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Jewell",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Kelley",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Marshalltown",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Nevada",
+"state": "IA",
+"agsist_id": "ev970fpdaj"
+},
+{
+"name": "Key Cooperative",
+"town": "Nevada",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Nevada",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Newton",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Newton",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Parkersburg",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Roland",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "St. Anthony",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Story City",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Sully",
+"state": "IA"
+},
+{
+"name": "Key Cooperative",
+"town": "Zearing",
+"state": "IA"
+},
+{
+"name": "Klostermann Bros",
+"town": "Earlville",
+"state": "IA",
+"agsist_id": "exna57hbe2"
+},
+{
+"name": "Landus Cooperative",
+"town": "Aredale",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Atlantic",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Bayard",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Beaver",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Boone",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Boxholm",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Bradford",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Churdan",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Clarksville",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Collins",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Dawson",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Dayton",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Farnhamville",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Gowrie",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Greene",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Grundy Center",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Jefferson",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Latimer",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Manilla",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Mitchellville",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "New Hartford",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Panora",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Paton",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Plainfield",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Pleasant Hill",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Rake",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Ralston",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Rippey",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Rockwell City",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Somers",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Waverly",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Wellsburg",
+"state": "IA"
+},
+{
+"name": "Landus Cooperative",
+"town": "Yale",
+"state": "IA"
+},
+{
+"name": "LeMars Agri Center",
+"town": "Le Mars",
+"state": "IA",
+"agsist_id": "a00059"
+},
+{
+"name": "Lester Feed & Grain",
+"town": "Lester",
+"state": "IA",
+"agsist_id": "e7zdda3qme"
+},
+{
+"name": "Lincolnway Energy LLC",
+"town": "Nevada",
+"state": "IA",
+"agsist_id": "exmngswpng"
+},
+{
+"name": "Linn Coop Oil Company",
+"town": "Alburnett",
+"state": "IA"
+},
+{
+"name": "Linn Coop Oil Company",
+"town": "Cedar Rapids",
+"state": "IA",
+"agsist_id": "ehnj514xzq"
+},
+{
+"name": "Linn Coop Oil Company",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Linn Coop Oil Company",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Little Sioux Corn Processors",
+"town": "Marcus",
+"state": "IA",
+"agsist_id": "e5g8ga9kr1"
+},
+{
+"name": "Louis Dreyfus - Grand Junction",
+"town": "Grand Junction",
+"state": "IA",
+"agsist_id": "e0rc7rgrzw"
+},
+{
+"name": "MFA Iowa",
+"town": "Lineville",
+"state": "IA",
+"agsist_id": "e6we7f1b7j"
+},
+{
+"name": "McCormick Ag Exchange",
+"town": "McGregor",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Beaman",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Buckeye",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Cedar Falls",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Conrad",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Des Moines",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Earlville",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Edgewood",
+"state": "IA",
+"agsist_id": "e507ds65mn"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Fairbank",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Green Mountain",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Haverhill",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Holland",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Hudson",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Jesup",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Jewell",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "LaPorte City",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Liscomb",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Nevada",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Parkersburg",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "State Center",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Steamboat Rock",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Toledo",
+"state": "IA"
+},
+{
+"name": "Mid-Iowa Cooperative",
+"town": "Waterloo",
+"state": "IA"
+},
+{
+"name": "Mogler Farms LLC",
+"town": "Alvord",
+"state": "IA",
+"agsist_id": "egvykb4ek9"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Badger",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Barnum",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Belmond",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Blairsburg",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Blencoe",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Churdan",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Clare",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Davis City",
+"state": "IA",
+"agsist_id": "ewdqgjcfzh"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Dows",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Duncombe",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Essex",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Glidden",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Harcourt",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Humboldt",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Jefferson",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Knierim",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Lanesboro",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Lohrville",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Moorland",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Onawa",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Otho",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Red Oak",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Rockwell City",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Rowan",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Ute",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Villisca",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Vincent",
+"state": "IA"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Woolstock",
+"state": "IA"
+},
+{
+"name": "Nelson Grain, Inc.",
+"town": "Marshalltown",
+"state": "IA",
+"agsist_id": "e1egdte6hk"
+},
+{
+"name": "New Vision Coop",
+"town": "Ashton",
+"state": "IA"
+},
+{
+"name": "New Vision Coop",
+"town": "Sheldon",
+"state": "IA",
+"agsist_id": "a00071"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Carpenter",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Chapin",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Charles City",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Charles City",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Charles City",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Dewar",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Elgin",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Harlan",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Marble Rock",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Northwood",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Oelwein",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Rockford",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Rudd",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Stacyville",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Sumner",
+"state": "IA"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Toeterville",
+"state": "IA"
+},
+{
+"name": "North Iowa Cooperative",
+"town": "CLEAR LAKE",
+"state": "IA"
+},
+{
+"name": "North Iowa Cooperative",
+"town": "Mason City",
+"state": "IA"
+},
+{
+"name": "North Iowa Cooperative",
+"town": "Plymouth",
+"state": "IA"
+},
+{
+"name": "North Iowa Cooperative",
+"town": "Thornton",
+"state": "IA",
+"agsist_id": "eb2qc0q4fk"
+},
+{
+"name": "Nutrition Service Co., LLC.",
+"town": "Riceville",
+"state": "IA"
+},
+{
+"name": "Osage Co-op Elevator",
+"town": "Osage",
+"state": "IA",
+"agsist_id": "emjfs260jb"
+},
+{
+"name": "POET Biorefining",
+"town": "Ashton",
+"state": "IA",
+"agsist_id": "e7tzsm2afe"
+},
+{
+"name": "POET Biorefining",
+"town": "Coon Rapids",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Corning",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Fairbank",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Gowrie",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Jewell",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Menlo",
+"state": "IA"
+},
+{
+"name": "POET Biorefining",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Platinum Crush LLC.",
+"town": "Alta",
+"state": "IA",
+"agsist_id": "eda8kfasjb"
+},
+{
+"name": "Plymouth Energy LLC",
+"town": "Merrill",
+"state": "IA",
+"agsist_id": "emtwdmg233"
+},
+{
+"name": "Prairie Ag Commodities",
+"town": "Mt. Union",
+"state": "IA",
+"agsist_id": "eyfnkrev3y"
+},
+{
+"name": "Premier Co-op",
+"town": "Manchester",
+"state": "IA"
+},
+{
+"name": "Premier Co-op",
+"town": "Ossian",
+"state": "IA"
+},
+{
+"name": "Premier Co-op",
+"town": "Postville",
+"state": "IA"
+},
+{
+"name": "Premier Co-op",
+"town": "Waucoma",
+"state": "IA"
+},
+{
+"name": "Premium Feed & Grain",
+"town": "Brunsville",
+"state": "IA",
+"agsist_id": "e7h1nkpng1"
+},
+{
+"name": "Pro Cooperative",
+"town": "Eagle Grove",
+"state": "IA",
+"agsist_id": "a00094"
+},
+{
+"name": "Pro Cooperative",
+"town": "Manson",
+"state": "IA"
+},
+{
+"name": "Pro Cooperative",
+"town": "Pioneer",
+"state": "IA"
+},
+{
+"name": "Provision Feed",
+"town": "Diagonal",
+"state": "IA",
+"agsist_id": "e55190mp17"
+},
+{
+"name": "Quality Plus Feeds",
+"town": "St. Paul",
+"state": "IA",
+"agsist_id": "e7tsytssqt"
+},
+{
+"name": "Radcliffe Cooperative",
+"town": "Radcliffe",
+"state": "IA",
+"agsist_id": "e9t22hs2ms"
+},
+{
+"name": "Readlyn Shell Rock Coop",
+"town": "Readlyn",
+"state": "IA"
+},
+{
+"name": "Readlyn Shell Rock Coop",
+"town": "Shell Rock",
+"state": "IA",
+"agsist_id": "e7eeqj9zj1"
+},
+{
+"name": "Rembrandt Inc.",
+"town": "Rembrandt",
+"state": "IA",
+"agsist_id": "ej1ywjkedk"
+},
+{
+"name": "Remsen Farmers Coop",
+"town": "Remsen",
+"state": "IA",
+"agsist_id": "ey74w9pn4h"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "DeWitt",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Donahue",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Dyersville",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Martelle",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Olin",
+"state": "IA"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Ryan",
+"state": "IA"
+},
+{
+"name": "Roquette Grain",
+"town": "Stockport",
+"state": "IA",
+"agsist_id": "ej9wkwhfsy"
+},
+{
+"name": "Schmadeke Feed Mill",
+"town": "Clarksville",
+"state": "IA",
+"agsist_id": "e29ywt8cvd"
+},
+{
+"name": "Seaboard Foods",
+"town": "Iowa Falls",
+"state": "IA"
+},
+{
+"name": "Shell Rock Soy Processing LLC",
+"town": "Shell Rock",
+"state": "IA",
+"agsist_id": "ezevmbphsc"
+},
+{
+"name": "SilverEdge Cooperative",
+"town": "Edgewood",
+"state": "IA",
+"agsist_id": "ev04ye1t4m"
+},
+{
+"name": "Siouxland Energy Cooperative",
+"town": "Sioux Center",
+"state": "IA",
+"agsist_id": "a00097"
+},
+{
+"name": "Southwest Iowa Renewable Energy",
+"town": "Council Bluffs",
+"state": "IA",
+"agsist_id": "eym4z7s97t"
+},
+{
+"name": "St. Ansgar Mills",
+"town": "St. Ansgar",
+"state": "IA",
+"agsist_id": "a00098"
+},
+{
+"name": "StateLine Cooperative",
+"town": "Armstrong",
+"state": "IA"
+},
+{
+"name": "StateLine Cooperative",
+"town": "Lakota",
+"state": "IA"
+},
+{
+"name": "StateLine Cooperative",
+"town": "Ledyard",
+"state": "IA"
+},
+{
+"name": "StateLine Cooperative",
+"town": "Swea City",
+"state": "IA"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Clutier",
+"state": "IA"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Dysart",
+"state": "IA"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Shell Rock",
+"state": "IA"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Steamboat Rock",
+"state": "IA",
+"agsist_id": "a00100"
+},
+{
+"name": "Tama Benton Coop",
+"town": "Vinton",
+"state": "IA"
+},
+{
+"name": "Tettens Grain",
+"town": "Clinton",
+"state": "IA"
+},
+{
+"name": "The Andersons",
+"town": "Denison",
+"state": "IA",
+"agsist_id": "ehckfrhp44"
+},
+{
+"name": "The Mill, Inc.",
+"town": "Colwell",
+"state": "IA",
+"agsist_id": "e8d8kfrphx"
+},
+{
+"name": "The Scoular Company",
+"town": "Emerson",
+"state": "IA"
+},
+{
+"name": "The Scoular Company",
+"town": "Griswold",
+"state": "IA"
+},
+{
+"name": "The Scoular Company",
+"town": "Hancock",
+"state": "IA"
+},
+{
+"name": "The Scoular Company",
+"town": "Harlan",
+"state": "IA",
+"agsist_id": "ezdfvefxjf"
+},
+{
+"name": "Two Rivers Coop IA",
+"town": "Monroe",
+"state": "IA"
+},
+{
+"name": "Two Rivers Coop IA",
+"town": "Otley",
+"state": "IA"
+},
+{
+"name": "Two Rivers Coop IA",
+"town": "Pella",
+"state": "IA"
+},
+{
+"name": "Two Rivers Coop IA",
+"town": "Tracy",
+"state": "IA",
+"agsist_id": "etgkwzrk8q"
+},
+{
+"name": "United Cooperative Webster City",
+"town": "Webster City",
+"state": "IA",
+"agsist_id": "etqnn38938"
+},
+{
+"name": "Unknown",
+"town": "Cedar Rapids",
+"state": "IA"
+},
+{
+"name": "VERBIO North America LLC",
+"town": "Nevada",
+"state": "IA",
+"agsist_id": "emknz275z3"
+},
+{
+"name": "Versova Grain",
+"town": "Sioux Center",
+"state": "IA",
+"agsist_id": "emrmykrgh0"
+},
+{
+"name": "Versova Grain",
+"town": "Thompson",
+"state": "IA"
+},
+{
+"name": "Viserion Grain Company",
+"town": "McGregor",
+"state": "IA"
+},
+{
+"name": "Visser Elevator, Inc.",
+"town": "Sioux Center",
+"state": "IA",
+"agsist_id": "ewd0qg6nzr"
+},
+{
+"name": "Waukon Feed Ranch",
+"town": "Waukon",
+"state": "IA",
+"agsist_id": "ey1dp6h9gg"
+},
+{
+"name": "PNW Coop",
+"town": "Genesse",
+"state": "ID",
+"agsist_id": "e6gqshjhex"
+},
+{
+"name": "ADM (Havana)",
+"town": "Havana",
+"state": "IL",
+"agsist_id": "ejcbv8stfv"
+},
+{
+"name": "Crysalis",
+"town": "Sauget",
+"state": "IL",
+"agsist_id": "e3ns3x4ymj"
+},
+{
+"name": "ADM Grain",
+"town": "Creve Coeur",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Curran",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Decatur",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Decatur",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "East Dubuque",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Hennepin",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Hoopeston",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Hume",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Lacon",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Macon",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Mt. Auburn",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Niantic",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Oakland",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Ottawa",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Spring Valley",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Sullivan",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Taylorville",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Tuscola",
+"state": "IL"
+},
+{
+"name": "AgRail LLC",
+"town": "Bloomington",
+"state": "IL",
+"agsist_id": "ez3s4j436w"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Anchor",
+"state": "IL"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Bellflower",
+"state": "IL"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Cabery",
+"state": "IL"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Cullom",
+"state": "IL"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Gibson City",
+"state": "IL"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Reddick",
+"state": "IL",
+"agsist_id": "e2qcmk6cve"
+},
+{
+"name": "Alliance Grain Co.",
+"town": "Sibley",
+"state": "IL"
+},
+{
+"name": "Alto Ingredients, Inc.",
+"town": "Pekin",
+"state": "IL",
+"agsist_id": "e1gh8q5ecp"
+},
+{
+"name": "Assumption Coop",
+"town": "Assumption",
+"state": "IL"
+},
+{
+"name": "Assumption Coop",
+"town": "Owaneco",
+"state": "IL",
+"agsist_id": "a00465"
+},
+{
+"name": "Assumption Coop",
+"town": "Palmer",
+"state": "IL"
+},
+{
+"name": "Assumption Coop",
+"town": "Pana",
+"state": "IL"
+},
+{
+"name": "Assumption Coop",
+"town": "Westervelt",
+"state": "IL"
+},
+{
+"name": "Atkinson Grain & Fertilizer Inc.",
+"town": "Hennepin",
+"state": "IL",
+"agsist_id": "ej7g60mkkr"
+},
+{
+"name": "Augusta Farmers Coop",
+"town": "Augusta",
+"state": "IL",
+"agsist_id": "ehd6a555qj"
+},
+{
+"name": "B.A.B. Grain",
+"town": "Auburn",
+"state": "IL"
+},
+{
+"name": "B.A.B. Grain",
+"town": "Decatur",
+"state": "IL"
+},
+{
+"name": "B.A.B. Grain",
+"town": "Waverly",
+"state": "IL"
+},
+{
+"name": "Balk Grain and Trucking, Inc.",
+"town": "Mt Carroll",
+"state": "IL"
+},
+{
+"name": "Balk Grain and Trucking, Inc.",
+"town": "Savanna",
+"state": "IL"
+},
+{
+"name": "Balk Grain and Trucking, Inc.",
+"town": "Thomson",
+"state": "IL"
+},
+{
+"name": "Balk Grain and Trucking, Inc.",
+"town": "Thomson",
+"state": "IL",
+"agsist_id": "eh33nvm3y5"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "South Jacksonville",
+"state": "IL"
+},
+{
+"name": "Big River Resources",
+"town": "Galva",
+"state": "IL",
+"agsist_id": "e58dd455fr"
+},
+{
+"name": "Bocker Ruff Grain",
+"town": "Polo",
+"state": "IL",
+"agsist_id": "eswtq7ewe8"
+},
+{
+"name": "Burtonview Coop",
+"town": "Lincoln",
+"state": "IL",
+"agsist_id": "ezztgscgb3"
+},
+{
+"name": "CHS Illinois",
+"town": "East St. Louis",
+"state": "IL",
+"agsist_id": "eby2p9401f"
+},
+{
+"name": "CHS Illinois",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "CHS Illinois",
+"town": "Shipman",
+"state": "IL"
+},
+{
+"name": "CHS Illinois",
+"town": "Waverly",
+"state": "IL"
+},
+{
+"name": "Cameron Grain Corporation",
+"town": "Cameron",
+"state": "IL",
+"agsist_id": "eqrfta6dky"
+},
+{
+"name": "Cargill US",
+"town": "Beardstown",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Beardstown",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Bloomington",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Gibson City",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Gibson City",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Gilman",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Lacon",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Meredosia",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Paris",
+"state": "IL"
+},
+{
+"name": "Cargill US",
+"town": "Pittsfield",
+"state": "IL"
+},
+{
+"name": "Central Commodity FS",
+"town": "Harvel",
+"state": "IL",
+"agsist_id": "ekthw11qkv"
+},
+{
+"name": "Central Commodity FS",
+"town": "Morrisonville",
+"state": "IL"
+},
+{
+"name": "Central Commodity FS",
+"town": "Rosamond",
+"state": "IL"
+},
+{
+"name": "Chem Gro of Houghton, Inc.",
+"town": "Bowen",
+"state": "IL",
+"agsist_id": "e53xhdah0n"
+},
+{
+"name": "Cissna Park Co-op",
+"town": "Cissna Park",
+"state": "IL",
+"agsist_id": "e6schtqxvc"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Albany",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Dwight",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Fithian",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Freeport",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Hennepin",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Homer",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Monmouth",
+"state": "IL",
+"agsist_id": "eb3gz347tm"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Mt. Carroll",
+"state": "IL"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Naples",
+"state": "IL"
+},
+{
+"name": "Cooksville Grain Company",
+"town": "Cooksville",
+"state": "IL",
+"agsist_id": "e09ar5a8z9"
+},
+{
+"name": "Danvers Farmers Elevator Company",
+"town": "Congerville",
+"state": "IL"
+},
+{
+"name": "Danvers Farmers Elevator Company",
+"town": "Danvers",
+"state": "IL",
+"agsist_id": "a00129"
+},
+{
+"name": "Danvers Farmers Elevator Company",
+"town": "Deer Creek",
+"state": "IL"
+},
+{
+"name": "Danvers Farmers Elevator Company",
+"town": "MacKinaw",
+"state": "IL"
+},
+{
+"name": "Dearwester Grain",
+"town": "Golden",
+"state": "IL",
+"agsist_id": "ee5q6r0p5n"
+},
+{
+"name": "Deland Farmer's Grain",
+"town": "Deland",
+"state": "IL",
+"agsist_id": "e78p2w2xqg"
+},
+{
+"name": "Donovan Farmers Coop",
+"town": "Donovan",
+"state": "IL",
+"agsist_id": "e5jdgtyea8"
+},
+{
+"name": "Earlville Farmers Coop Elevator Co",
+"town": "Northern Crossing",
+"state": "IL",
+"agsist_id": "exaqmrmsnb"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Albany",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Hennepin",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Lena",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Mendota",
+"state": "IL",
+"agsist_id": "e3d08ww7sm"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Mt. Carroll",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Peru",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Savanna",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Savanna",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Shannon",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Stockton",
+"state": "IL"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Warren",
+"state": "IL"
+},
+{
+"name": "Elkhart Grain Company",
+"town": "Elkhart",
+"state": "IL",
+"agsist_id": "ehxazb8kas"
+},
+{
+"name": "Encompass Grain & Rail Co-op",
+"town": "Allen Station - San Jose",
+"state": "IL"
+},
+{
+"name": "Encompass Grain & Rail Co-op",
+"town": "Delavan",
+"state": "IL"
+},
+{
+"name": "Encompass Grain & Rail Co-op",
+"town": "Havana",
+"state": "IL",
+"agsist_id": "eb7vhtjz7n"
+},
+{
+"name": "Encompass Grain & Rail Co-op",
+"town": "Pekin",
+"state": "IL"
+},
+{
+"name": "Evergreen FS",
+"town": "Bloomington",
+"state": "IL"
+},
+{
+"name": "Evergreen FS",
+"town": "Downs",
+"state": "IL",
+"agsist_id": "entak5e5rr"
+},
+{
+"name": "Evergreen FS",
+"town": "McLean",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Albany",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Bloomington",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Bureau Junction",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Downs",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Grand Ridge",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Hennepin",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Maple Park",
+"state": "IL",
+"agsist_id": "e647xrzw27"
+},
+{
+"name": "FS Grain",
+"town": "Mazon",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "McLean",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Ransom",
+"state": "IL"
+},
+{
+"name": "FS Grain",
+"town": "Savanna",
+"state": "IL"
+},
+{
+"name": "Farmers Cooperative Association - Varna",
+"town": "Varna",
+"state": "IL",
+"agsist_id": "ey1dtdnyvc"
+},
+{
+"name": "Farmers Elevator Co. of Manteno",
+"town": "Manteno",
+"state": "IL",
+"agsist_id": "exz7qxmz3k"
+},
+{
+"name": "Farmers Grain Company - Roseville",
+"town": "Roseville",
+"state": "IL",
+"agsist_id": "eypq5gb7v7"
+},
+{
+"name": "Farmers Grain Company of Dorans",
+"town": "Dorans",
+"state": "IL",
+"agsist_id": "e4mcfh5etf"
+},
+{
+"name": "Farmers Grain Service, Inc.",
+"town": "Grand Ridge",
+"state": "IL"
+},
+{
+"name": "Farmers Grain Service, Inc.",
+"town": "Grand Ridge",
+"state": "IL",
+"agsist_id": "e2nszm8rwz"
+},
+{
+"name": "Farmers Grain of Central Illinois",
+"town": "Clinton",
+"state": "IL",
+"agsist_id": "a00455"
+},
+{
+"name": "Franklin Elevator Inc.",
+"town": "Alexander",
+"state": "IL"
+},
+{
+"name": "Franklin Elevator Inc.",
+"town": "Franklin",
+"state": "IL"
+},
+{
+"name": "Franklin Elevator Inc.",
+"town": "Scottville",
+"state": "IL",
+"agsist_id": "ejh0yt2zvw"
+},
+{
+"name": "Gateway FS, Inc.",
+"town": "Morrisonville",
+"state": "IL"
+},
+{
+"name": "Gateway FS, Inc.",
+"town": "Rosamond",
+"state": "IL"
+},
+{
+"name": "Glendenning Grain",
+"town": "Stillman Valley",
+"state": "IL",
+"agsist_id": "e0934pkqph"
+},
+{
+"name": "Grainland Farmers",
+"town": "Roanoke",
+"state": "IL",
+"agsist_id": "egfw1xj467"
+},
+{
+"name": "Grant Park Coop",
+"town": "Grant Park",
+"state": "IL",
+"agsist_id": "ec2tzzzeh3"
+},
+{
+"name": "Graymont Co-op Association",
+"town": "Graymont",
+"state": "IL",
+"agsist_id": "a00136"
+},
+{
+"name": "H & B Specialties, Inc.",
+"town": "Naples",
+"state": "IL"
+},
+{
+"name": "Hartsburg Grain Company",
+"town": "Hartsburg",
+"state": "IL",
+"agsist_id": "enxga5y6y4"
+},
+{
+"name": "Hog, Inc.",
+"town": "Greenfield",
+"state": "IL"
+},
+{
+"name": "Hog, Inc.",
+"town": "Greenfield",
+"state": "IL"
+},
+{
+"name": "Hog, Inc.",
+"town": "Greenfield",
+"state": "IL",
+"agsist_id": "exyjrpdt8s"
+},
+{
+"name": "Hudson Grain Co.",
+"town": "Hudson",
+"state": "IL",
+"agsist_id": "ej7hb95h89"
+},
+{
+"name": "Jersey County Grain Co.",
+"town": "White Hall",
+"state": "IL"
+},
+{
+"name": "Kasbeer Farmers Elevator",
+"town": "Kasbeer",
+"state": "IL",
+"agsist_id": "esbzts7wmd"
+},
+{
+"name": "Legacy Grain Cooperative",
+"town": "Blue Mound",
+"state": "IL",
+"agsist_id": "e5fmzap0ev"
+},
+{
+"name": "Leland Farmers Co.",
+"town": "Leland",
+"state": "IL",
+"agsist_id": "eh4767se1h"
+},
+{
+"name": "Lincolnland Agri Energy, LLC",
+"town": "Palestine",
+"state": "IL",
+"agsist_id": "ehtvmnfmj9"
+},
+{
+"name": "Litchfield Farmers Grain",
+"town": "Decatur",
+"state": "IL",
+"agsist_id": "a00139"
+},
+{
+"name": "Litchfield Farmers Grain",
+"town": "Fillmore",
+"state": "IL"
+},
+{
+"name": "Litchfield Farmers Grain",
+"town": "Litchfield",
+"state": "IL"
+},
+{
+"name": "Louis Dreyfus Company",
+"town": "Cahokia",
+"state": "IL",
+"agsist_id": "ea05zrfskg"
+},
+{
+"name": "Ludlow Coop",
+"town": "Buckley",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Danforth",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Gilman",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Goodwine",
+"state": "IL",
+"agsist_id": "a00143"
+},
+{
+"name": "Ludlow Coop",
+"town": "Hoopeston",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Ludlow",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Milford",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Paxton",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Piper City",
+"state": "IL"
+},
+{
+"name": "Ludlow Coop",
+"town": "Wellington",
+"state": "IL"
+},
+{
+"name": "Maplehurst Farms",
+"town": "Seward",
+"state": "IL",
+"agsist_id": "ea3gjezbgz"
+},
+{
+"name": "Marquis Energy",
+"town": "Hennepin",
+"state": "IL",
+"agsist_id": "er5hxwbhkd"
+},
+{
+"name": "Mont Eagle Mills",
+"town": "Flat Rock",
+"state": "IL",
+"agsist_id": "eh194kd79z"
+},
+{
+"name": "Mount Vernon Elevator",
+"town": "MT VERNON",
+"state": "IL",
+"agsist_id": "em9r3wengp"
+},
+{
+"name": "NEW Cooperative, Inc.",
+"town": "Villisca",
+"state": "IA"
+},
+{
+"name": "One Earth Energy",
+"town": "Gibson City",
+"state": "IL"
+},
+{
+"name": "Osbernville Grain Elevator",
+"town": "Blue Mound",
+"state": "IL",
+"agsist_id": "ex3eexfmfr"
+},
+{
+"name": "Pearl City Elevator",
+"town": "Lena",
+"state": "IL",
+"agsist_id": "ejsyrhbe3m"
+},
+{
+"name": "Prairie Central Coop",
+"town": "Chenoa",
+"state": "IL",
+"agsist_id": "e0hyvahpak"
+},
+{
+"name": "Prairie Central Coop",
+"town": "Chenoa",
+"state": "IL"
+},
+{
+"name": "Prairie Central Coop",
+"town": "Dwight",
+"state": "IL"
+},
+{
+"name": "Prairie Central Coop",
+"town": "Pontiac",
+"state": "IL"
+},
+{
+"name": "Prairie Creek Grain",
+"town": "Joliet",
+"state": "IL",
+"agsist_id": "eczw48440c"
+},
+{
+"name": "Prairie Creek Grain",
+"town": "Papineau",
+"state": "IL"
+},
+{
+"name": "Prairieland FS, Inc.",
+"town": "Franklin",
+"state": "IL"
+},
+{
+"name": "Prairieland FS, Inc.",
+"town": "Murrayville",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Champaign",
+"state": "IL",
+"agsist_id": "a00152"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Dewey",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Dillsburg",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Fairmount",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Farmer City",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Ivesdale",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Jamaica",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Mansfield",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Rossville",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Royal",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Royal",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Royal",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Royal",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Royal",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Sadorus",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Sidney",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Sidney",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Sidney",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Thomasboro",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Thomasboro",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Tolono",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Tolono",
+"state": "IL"
+},
+{
+"name": "Premier Cooperative - IL",
+"town": "Tolono",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Coles",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Cowden",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Decatur",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Decatur",
+"state": "IL",
+"agsist_id": "e701ajtmzv"
+},
+{
+"name": "Primient Grain",
+"town": "FINDLAY",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Farmer City",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Heyworth",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Le Roy",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Mattoon",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Sheldon",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Wapella",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Watseka",
+"state": "IL"
+},
+{
+"name": "Primient Grain",
+"town": "Watseka",
+"state": "IL"
+},
+{
+"name": "RCM Co-op",
+"town": "Athens",
+"state": "IL"
+},
+{
+"name": "RCM Co-op",
+"town": "Mechanicsburg",
+"state": "IL"
+},
+{
+"name": "RCM Co-op",
+"town": "Pleasant Plains",
+"state": "IL"
+},
+{
+"name": "RCM Co-op",
+"town": "Riverton",
+"state": "IL",
+"agsist_id": "ev6h5bpy0c"
+},
+{
+"name": "Ramsey Grain, Inc.",
+"town": "Rochester",
+"state": "IL",
+"agsist_id": "e9tjk3czve"
+},
+{
+"name": "Randolph Cooperative Grain Co.",
+"town": "Heyworth",
+"state": "IL",
+"agsist_id": "e0vee92pqm"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Bedford Park",
+"state": "IL",
+"agsist_id": "e3bw73te8m"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Bradford",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Creve Coeur",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Hennepin",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Pekin",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Princeton",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Princeville",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Putnam",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Speer",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Wyoming",
+"state": "IL"
+},
+{
+"name": "River Valley Cooperative",
+"town": "Wyoming",
+"state": "IL"
+},
+{
+"name": "Rock River Lumber and Grain Co.",
+"town": "Tampico",
+"state": "IL",
+"agsist_id": "e9k65b0f2s"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Ancona",
+"state": "IL"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Blackstone",
+"state": "IL",
+"agsist_id": "efa62bcfh2"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Gridley",
+"state": "IL"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Leonore",
+"state": "IL"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Long Point",
+"state": "IL"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Lowpoint",
+"state": "IL"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Minonk",
+"state": "IL"
+},
+{
+"name": "Ruff Brothers Grain",
+"town": "Rutland",
+"state": "IL"
+},
+{
+"name": "Russell Grain, Inc.",
+"town": "Industry",
+"state": "IL",
+"agsist_id": "evtjdvrxsk"
+},
+{
+"name": "Scott Equity Exchange",
+"town": "Decatur",
+"state": "IL",
+"agsist_id": "a00156"
+},
+{
+"name": "Seatonville Elevator Co",
+"town": "Hennepin",
+"state": "IL",
+"agsist_id": "efaz6et1h4"
+},
+{
+"name": "Seatonville Elevator Co",
+"town": "Spring Valley",
+"state": "IL"
+},
+{
+"name": "Sorells Farm Supply",
+"town": "Raymond",
+"state": "IL",
+"agsist_id": "etfjn568k3"
+},
+{
+"name": "St. Clair Service Co",
+"town": "Belleville",
+"state": "IL",
+"agsist_id": "epssmhs0h1"
+},
+{
+"name": "Stanford Grain Company",
+"town": "Stanford",
+"state": "IL",
+"agsist_id": "a00487"
+},
+{
+"name": "Stephenson Service Company",
+"town": "Lena",
+"state": "IL"
+},
+{
+"name": "Stephenson Service Company",
+"town": "Lena",
+"state": "IL"
+},
+{
+"name": "Stephenson Service Company",
+"town": "Pearl City",
+"state": "IL"
+},
+{
+"name": "Stronghurst Grain & Merchandise",
+"town": "Stronghurst",
+"state": "IL",
+"agsist_id": "etem3mrcma"
+},
+{
+"name": "Tettens Grain",
+"town": "Hennepin",
+"state": "IL"
+},
+{
+"name": "Tettens Grain",
+"town": "Princeton",
+"state": "IL",
+"agsist_id": "a00160"
+},
+{
+"name": "The Equity",
+"town": "Chrisman",
+"state": "IL"
+},
+{
+"name": "The Equity",
+"town": "Martinsville",
+"state": "IL"
+},
+{
+"name": "The Equity",
+"town": "Strasburg",
+"state": "IL"
+},
+{
+"name": "The Equity",
+"town": "West Union",
+"state": "IL",
+"agsist_id": "a00520"
+},
+{
+"name": "The Equity",
+"town": "Westfield",
+"state": "IL"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Mt. Olive",
+"state": "IL"
+},
+{
+"name": "The Scoular Company",
+"town": "Palmyra",
+"state": "IL",
+"agsist_id": "e7n0wwt7f2"
+},
+{
+"name": "The Scoular Company",
+"town": "Pisgah",
+"state": "IL"
+},
+{
+"name": "The Scoular Company",
+"town": "Waverly",
+"state": "IL"
+},
+{
+"name": "The Scoular Company",
+"town": "Waverly",
+"state": "IL"
+},
+{
+"name": "Top Ag Elevator",
+"town": "Trenton",
+"state": "IL",
+"agsist_id": "enaehwzk2z"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Atlanta",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Bement",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Cisco",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Decatur",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Decatur",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "LaPlace",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Lincoln",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Lincoln",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Maroa",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Milmine",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Monticello",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Pierson",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Seymour",
+"state": "IL"
+},
+{
+"name": "Top Flight Grain Co-operative",
+"town": "Waynesville",
+"state": "IL",
+"agsist_id": "esp3dz875w"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Arcola",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Cadwell",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Casey",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Champaign",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Charleston",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Greenup",
+"state": "IL",
+"agsist_id": "ekt6qhnm5x"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Hillsboro",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Ingraham",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Kansas",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Lovington",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Neoga",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Shelbyville",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Shelbyville",
+"state": "IL"
+},
+{
+"name": "Total Grain Marketing",
+"town": "Windsor",
+"state": "IL"
+},
+{
+"name": "Tremont Co-operative Grain Co.",
+"town": "Delavan",
+"state": "IL"
+},
+{
+"name": "Tremont Co-operative Grain Co.",
+"town": "Pekin",
+"state": "IL",
+"agsist_id": "a00167"
+},
+{
+"name": "Tremont Co-operative Grain Co.",
+"town": "Tremont",
+"state": "IL"
+},
+{
+"name": "Tri Central Coop",
+"town": "Ashkum",
+"state": "IL",
+"agsist_id": "ed8ge30a1n"
+},
+{
+"name": "Ursa Farmers Cooperative Co",
+"town": "Warsaw",
+"state": "IL",
+"agsist_id": "e6qfyrrwp3"
+},
+{
+"name": "Viserion Grain Company",
+"town": "Savanna",
+"state": "IL"
+},
+{
+"name": "WR Yakey Grain Co.",
+"town": "Mode",
+"state": "IL",
+"agsist_id": "a00489"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Arenzville",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Ashland",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Ashland",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Beardstown",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Beardstown",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Bluff Springs",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Chandlerville",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Chapin",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Creve Coeur",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Easton",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Easton",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Fiatt",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Forest City",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Havana",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Manito",
+"state": "IL",
+"agsist_id": "e33tqj0hsq"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Meredosia",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Naples",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Pekin",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Petersburg",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Pittsfield",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Rushville",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "South Jacksonville",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Tallula",
+"state": "IL"
+},
+{
+"name": "Western Grain Marketing - FS",
+"town": "Virginia",
+"state": "IL"
+},
+{
+"name": "Wheatfield Grain",
+"town": "Crescent City",
+"state": "IL"
+},
+{
+"name": "ADM Grain",
+"town": "Attica",
+"state": "IN"
+},
+{
+"name": "ADM Grain",
+"town": "Beech Grove",
+"state": "IN"
+},
+{
+"name": "ADM Grain",
+"town": "Beech Grove",
+"state": "IN"
+},
+{
+"name": "ADM Grain",
+"town": "Frankfort",
+"state": "IN"
+},
+{
+"name": "ADM Grain",
+"town": "Laotto",
+"state": "IN",
+"agsist_id": "evnhx38q9n"
+},
+{
+"name": "ADM Grain",
+"town": "Logansport",
+"state": "IN"
+},
+{
+"name": "ADM Grain",
+"town": "Parr",
+"state": "IN"
+},
+{
+"name": "ADM Grain",
+"town": "Swanington",
+"state": "IN"
+},
+{
+"name": "Ag Plus, Inc.",
+"town": "Garrett",
+"state": "IN",
+"agsist_id": "a00522"
+},
+{
+"name": "Ag Plus, Inc.",
+"town": "Woodburn",
+"state": "IN"
+},
+{
+"name": "Agrex Inc",
+"town": "Peru",
+"state": "IN"
+},
+{
+"name": "Agrex Inc",
+"town": "Peru",
+"state": "IN"
+},
+{
+"name": "Annapolis Grain Co.",
+"town": "Sullivan",
+"state": "IN",
+"agsist_id": "ez29smtash"
+},
+{
+"name": "Azalia Elevator Inc.",
+"town": "Waldron",
+"state": "IN",
+"agsist_id": "eqgf5dcqhd"
+},
+{
+"name": "Boswell Chase Grain, Inc.",
+"town": "Boswell",
+"state": "IN",
+"agsist_id": "ev7hkeca8c"
+},
+{
+"name": "Cargill US",
+"town": "Dana",
+"state": "IN"
+},
+{
+"name": "Cargill US",
+"town": "Indianapolis",
+"state": "IN"
+},
+{
+"name": "Cargill US",
+"town": "Lafayette",
+"state": "IN"
+},
+{
+"name": "Cargill US",
+"town": "Linden",
+"state": "IN"
+},
+{
+"name": "Cargill US",
+"town": "Tipton",
+"state": "IN"
+},
+{
+"name": "Ceres Midland",
+"town": "Swayzee",
+"state": "IN",
+"agsist_id": "evs50kr26n"
+},
+{
+"name": "Ceres Midland",
+"town": "Swayzee",
+"state": "IN"
+},
+{
+"name": "Creative Green Solutions",
+"town": "Amboy",
+"state": "IN"
+},
+{
+"name": "Creative Green Solutions",
+"town": "Elwood",
+"state": "IN"
+},
+{
+"name": "Creative Green Solutions",
+"town": "Kokomo",
+"state": "IN",
+"agsist_id": "erbtxegkdr"
+},
+{
+"name": "Creative Green Solutions",
+"town": "Marion",
+"state": "IN"
+},
+{
+"name": "Edon Farmers Co-op",
+"town": "South Milford",
+"state": "IN",
+"agsist_id": "ezbd9y94d6"
+},
+{
+"name": "Falmouth Farm Supply",
+"town": "Falmouth",
+"state": "IN"
+},
+{
+"name": "Falmouth Farm Supply",
+"town": "Glenwood",
+"state": "IN"
+},
+{
+"name": "Falmouth Farm Supply",
+"town": "Hagerstown",
+"state": "IN",
+"agsist_id": "ex1ttj0vhw"
+},
+{
+"name": "Gemstone Ag",
+"town": "Greensburg",
+"state": "IN",
+"agsist_id": "a00178"
+},
+{
+"name": "Grain Processing Corporation",
+"town": "Plainville",
+"state": "IN",
+"agsist_id": "exvr2q93ht"
+},
+{
+"name": "H & B Specialties, Inc.",
+"town": "Madison",
+"state": "IN",
+"agsist_id": "e4h6vvr0sw"
+},
+{
+"name": "Hanenkratt Grain",
+"town": "Idaville",
+"state": "IN",
+"agsist_id": "eecxsxez3e"
+},
+{
+"name": "Hanenkratt Grain",
+"town": "Monticello",
+"state": "IN"
+},
+{
+"name": "Herbruck's",
+"town": "Topeka",
+"state": "IN",
+"agsist_id": "e8h9xkmtbb"
+},
+{
+"name": "Inco Grain, Ltd.",
+"town": "Goodland",
+"state": "IN",
+"agsist_id": "ew61ajym7c"
+},
+{
+"name": "Iroquois Bio-Energy",
+"town": "Rensselaer",
+"state": "IN"
+},
+{
+"name": "Kentland Elevator & Supply Inc.",
+"town": "Kentland",
+"state": "IN",
+"agsist_id": "een8n1pfh5"
+},
+{
+"name": "Keystone Cooperative",
+"town": "Frankfort",
+"state": "IN"
+},
+{
+"name": "Keystone Cooperative",
+"town": "Frankfort",
+"state": "IN"
+},
+{
+"name": "Keystone Cooperative",
+"town": "New Castle",
+"state": "IN",
+"agsist_id": "a00180"
+},
+{
+"name": "Keystone Cooperative",
+"town": "Reynolds",
+"state": "IN"
+},
+{
+"name": "Knightstown Elevator, Inc.",
+"town": "Knightstown",
+"state": "IN",
+"agsist_id": "ee27nsyknx"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Amboy",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Anderson",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Burlington",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Edinburgh",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Frankfort",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Kokomo",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Lafayette",
+"state": "IN",
+"agsist_id": "a00181"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Markleville",
+"state": "IN"
+},
+{
+"name": "Kokomo Grain Co.",
+"town": "Winamac",
+"state": "IN"
+},
+{
+"name": "Lake County Coop",
+"town": "Lowell",
+"state": "IN",
+"agsist_id": "evjxwc64c0"
+},
+{
+"name": "Landus Cooperative",
+"town": "Rushville",
+"state": "IN",
+"agsist_id": "esv5cy63p7"
+},
+{
+"name": "Leiters Grain",
+"town": "Leiters Ford",
+"state": "IN",
+"agsist_id": "emd4jxjy9s"
+},
+{
+"name": "Louis Dreyfus - Claypool",
+"town": "Claypool",
+"state": "IN",
+"agsist_id": "egka65nq8q"
+},
+{
+"name": "Lowe's Pellets & Grain, Inc.",
+"town": "Greensburg",
+"state": "IN",
+"agsist_id": "e3jz5tv5cp"
+},
+{
+"name": "Matthews Feed and Grain, Inc.",
+"town": "Matthews",
+"state": "IN",
+"agsist_id": "eeg3d4x4j6"
+},
+{
+"name": "POET Biorefining",
+"town": "Alexandria",
+"state": "IN"
+},
+{
+"name": "POET Biorefining",
+"town": "Cloverdale",
+"state": "IN"
+},
+{
+"name": "POET Biorefining",
+"town": "Shelbyville",
+"state": "IN"
+},
+{
+"name": "Peterson Grain Company, Inc.",
+"town": "Decatur",
+"state": "IN",
+"agsist_id": "eb5sx1bk22"
+},
+{
+"name": "Primient Grain",
+"town": "Fowler",
+"state": "IN"
+},
+{
+"name": "Primient Grain",
+"town": "Francesville",
+"state": "IN"
+},
+{
+"name": "Primient Grain",
+"town": "Lafayette",
+"state": "IN"
+},
+{
+"name": "Robinson Grain Elevator",
+"town": "Vincennes",
+"state": "IN",
+"agsist_id": "eqv9mrqsrw"
+},
+{
+"name": "Shideler Grain Co. Inc.",
+"town": "Eaton",
+"state": "IN"
+},
+{
+"name": "Shideler Grain Co. Inc.",
+"town": "Monroe",
+"state": "IN",
+"agsist_id": "eesrqm3rn4"
+},
+{
+"name": "South Bend Ethanol",
+"town": "South Bend",
+"state": "IN",
+"agsist_id": "e7b427j892"
+},
+{
+"name": "Starke County Co-op",
+"town": "Knox",
+"state": "IN",
+"agsist_id": "e530xcpzv6"
+},
+{
+"name": "Stone Station Elevator",
+"town": "Winchester",
+"state": "IN",
+"agsist_id": "em69fbkzt7"
+},
+{
+"name": "Strauss Feedmill",
+"town": "North Manchester",
+"state": "IN",
+"agsist_id": "em0g2ckhy0"
+},
+{
+"name": "Superior Ag",
+"town": "Dale",
+"state": "IN",
+"agsist_id": "e778jd14c3"
+},
+{
+"name": "Tampico Grain LLC",
+"town": "Crothersville",
+"state": "IN",
+"agsist_id": "exa6tmyyka"
+},
+{
+"name": "The Andersons",
+"town": "Delphi",
+"state": "IN"
+},
+{
+"name": "The Andersons",
+"town": "Logansport",
+"state": "IN"
+},
+{
+"name": "The Andersons",
+"town": "Oakville",
+"state": "IN"
+},
+{
+"name": "The Farmers Cooperative Co.",
+"town": "Wolcott",
+"state": "IN",
+"agsist_id": "er20c7w4tm"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Mexico",
+"state": "IN"
+},
+{
+"name": "Valero Renewables",
+"town": "Bluffton",
+"state": "IN",
+"agsist_id": "ea3nqs01d5"
+},
+{
+"name": "Waitt Grain Co",
+"town": "Sheridan",
+"state": "IN",
+"agsist_id": "ecbn1nwkce"
+},
+{
+"name": "Wheatfield Grain",
+"town": "DeMotte",
+"state": "IN"
+},
+{
+"name": "Wheatfield Grain",
+"town": "Fair Oaks",
+"state": "IN"
+},
+{
+"name": "Wheatfield Grain",
+"town": "Morocco",
+"state": "IN"
+},
+{
+"name": "Wheatfield Grain",
+"town": "Rensselaer",
+"state": "IN"
+},
+{
+"name": "Wheatfield Grain",
+"town": "Wheatfield",
+"state": "IN"
+},
+{
+"name": "White River Soy Processing",
+"town": "Seymour",
+"state": "IN",
+"agsist_id": "efbchd589f"
+},
+{
+"name": "Wilson Fertilizer & Grain Inc.",
+"town": "Rochester",
+"state": "IN",
+"agsist_id": "ejcsrfcxcj"
+},
+{
+"name": "Alma",
+"town": "Alma",
+"state": "KS",
+"agsist_id": "ecm91zqz0r"
+},
+{
+"name": "Rexford",
+"town": "Rexford",
+"state": "KS",
+"agsist_id": "ep1xqywh6s"
+},
+{
+"name": "ADM Grain",
+"town": "Abilene",
+"state": "KS"
+},
+{
+"name": "ADM Grain",
+"town": "Hutchinson",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "Altamont",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "Erie",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "Erie",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "Parsons",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "St. Paul",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "Thayer",
+"state": "KS"
+},
+{
+"name": "AG Choice",
+"town": "Walnut",
+"state": "KS"
+},
+{
+"name": "Abbyville Farmers Co-op Grain Co.",
+"town": "Abbyville",
+"state": "KS",
+"agsist_id": "epb8e8r7nr"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Axtell",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Baileyville",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Belvue",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Centralia",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Corning",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Seneca",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "St. Marys",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Topeka",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Topeka",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Vliets",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Wamego",
+"state": "KS"
+},
+{
+"name": "Ag Partners Coop",
+"town": "Willis",
+"state": "KS",
+"agsist_id": "e1xffwaqd3"
+},
+{
+"name": "AgMark LLC",
+"town": "Burlingame",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Clay Center",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Clifton",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Clyde",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Delphos",
+"state": "KS",
+"agsist_id": "a00533"
+},
+{
+"name": "AgMark LLC",
+"town": "Greenleaf",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Holton",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Leonardville",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Linn",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Meriden",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Miltonvale",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Overbrook",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Scranton",
+"state": "KS"
+},
+{
+"name": "AgMark LLC",
+"town": "Topeka",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Carlton",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Chapman",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Chapman",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Council Grove",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Durham",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Gypsum",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Herington",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Hope",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Hope",
+"state": "KS",
+"agsist_id": "epwk1jxd68"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Hope",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Hope",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Lincolnville",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Tampa",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "White City",
+"state": "KS"
+},
+{
+"name": "Agri Trails Coop",
+"town": "Woodbine",
+"state": "KS"
+},
+{
+"name": "Alliance Ag & Grain, LLC",
+"town": "Englewood",
+"state": "KS",
+"agsist_id": "ebhwc5ca0z"
+},
+{
+"name": "American Plains Co-op",
+"town": "Dundee",
+"state": "KS"
+},
+{
+"name": "American Plains Co-op",
+"town": "Ellinwood",
+"state": "KS"
+},
+{
+"name": "American Plains Co-op",
+"town": "Great Bend",
+"state": "KS"
+},
+{
+"name": "American Plains Co-op",
+"town": "Pawnee Rock",
+"state": "KS"
+},
+{
+"name": "American Plains Co-op",
+"town": "Radium",
+"state": "KS"
+},
+{
+"name": "American Plains Co-op",
+"town": "Seward",
+"state": "KS"
+},
+{
+"name": "American Plains Co-op",
+"town": "Susank",
+"state": "KS",
+"agsist_id": "exeaeyy956"
+},
+{
+"name": "Anthony Farmers Coop Elevator",
+"town": "Anthony",
+"state": "KS"
+},
+{
+"name": "Anthony Farmers Coop Elevator",
+"town": "Harper",
+"state": "KS"
+},
+{
+"name": "Anthony Farmers Coop Elevator",
+"town": "Sharon",
+"state": "KS"
+},
+{
+"name": "Anthony Farmers Coop Elevator",
+"town": "Spring",
+"state": "KS",
+"agsist_id": "a00459"
+},
+{
+"name": "Bartlett Co-op Assn",
+"town": "Bartlett",
+"state": "KS",
+"agsist_id": "eeyhwg2r9v"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Cherryvale",
+"state": "KS"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Great Bend",
+"state": "KS"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Wichita",
+"state": "KS"
+},
+{
+"name": "Beachner Grain",
+"town": "Altamont",
+"state": "KS"
+},
+{
+"name": "Beachner Grain",
+"town": "Erie",
+"state": "KS"
+},
+{
+"name": "Beachner Grain",
+"town": "Erie",
+"state": "KS"
+},
+{
+"name": "Beachner Grain",
+"town": "Parsons",
+"state": "KS"
+},
+{
+"name": "Beachner Grain",
+"town": "St. Paul",
+"state": "KS",
+"agsist_id": "ep7mnfb080"
+},
+{
+"name": "Beachner Grain",
+"town": "Thayer",
+"state": "KS"
+},
+{
+"name": "Beachner Grain",
+"town": "Walnut",
+"state": "KS"
+},
+{
+"name": "Beardsley Equity Coop",
+"town": "Atwood",
+"state": "KS",
+"agsist_id": "ej6swnnp13"
+},
+{
+"name": "Cardinal Ethanol",
+"town": "Colwich",
+"state": "KS",
+"agsist_id": "emt178qm7f"
+},
+{
+"name": "Cargill US",
+"town": "Hutchinson",
+"state": "KS"
+},
+{
+"name": "Cargill US",
+"town": "Hutchinson",
+"state": "KS"
+},
+{
+"name": "Cargill US",
+"town": "Topeka",
+"state": "KS"
+},
+{
+"name": "Cargill US",
+"town": "Topeka",
+"state": "KS"
+},
+{
+"name": "Cargill US",
+"town": "Wichita",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Alden",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Bushton",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Chase",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Claflin",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Frederick",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Geneseo",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Hutchinson",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Little River",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Lorraine",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Lyons",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Nickerson",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Partridge",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Pollard",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Sterling",
+"state": "KS"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Sterling",
+"state": "KS",
+"agsist_id": "a00509"
+},
+{
+"name": "Central Prairie Co-op",
+"town": "Yoder",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Anthony",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Arkansas City",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Atlanta",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Attica",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Baxter Springs",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Belle Plaine",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Burden",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Burrton",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Caldwell",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Canton",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Clearwater",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Columbus",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Conway Springs",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Geuda Springs",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Geuda Springs",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Halstead",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Harper",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Harper",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Hillsboro",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Lehigh",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Marion",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Marion",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "McCune",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Mt. Hope",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Mulvane",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "New Cambria",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Scammon",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Sedgwick",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Sharon",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Shook",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Spring",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Udall",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Wellington",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Wellington",
+"state": "KS",
+"agsist_id": "ecsg64stej"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Winfield",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Winfield",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Winfield",
+"state": "KS"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Winfield",
+"state": "KS"
+},
+{
+"name": "Cornerstone Ag, LLC",
+"town": "Colby",
+"state": "KS",
+"agsist_id": "eajb95jdxn"
+},
+{
+"name": "DE Bondurant Grain Co, Inc",
+"town": "Ness City",
+"state": "KS",
+"agsist_id": "etm0b0he7n"
+},
+{
+"name": "Delphos Coop",
+"town": "Delphos",
+"state": "KS",
+"agsist_id": "ente6qsavd"
+},
+{
+"name": "East Kansas Agri-Energy",
+"town": "Garnett",
+"state": "KS",
+"agsist_id": "eq66fg7a31"
+},
+{
+"name": "Farmers Coop Conway Springs",
+"town": "Belle Plaine",
+"state": "KS",
+"agsist_id": "e9sk9c8wzs"
+},
+{
+"name": "Farmers Coop Conway Springs",
+"town": "Conway Springs",
+"state": "KS"
+},
+{
+"name": "Farmers Coop Elevator - Morganville Coop",
+"town": "Morganville",
+"state": "KS",
+"agsist_id": "erq55nk352"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Beattie",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Blue Rapids",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "EMPORIA",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Frankfort",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Frankfort",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Hanover",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Marietta",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Marysville",
+"state": "KS"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Waterville",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Association",
+"town": "Baxter Springs",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Association",
+"town": "Chetopa",
+"state": "KS",
+"agsist_id": "e389hq1pzv"
+},
+{
+"name": "Farmers Cooperative Association",
+"town": "Columbus",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Association",
+"town": "Galena",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Elevator Company",
+"town": "Burrton",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Elevator Company",
+"town": "Halstead",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Elevator Company",
+"town": "Mt. Hope",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Elevator Company",
+"town": "Sedgwick",
+"state": "KS",
+"agsist_id": "e311rj7m84"
+},
+{
+"name": "Farmers Cooperative Equity Company",
+"town": "Isabel",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Equity Company",
+"town": "Nashville",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Equity Company",
+"town": "Nashville",
+"state": "KS",
+"agsist_id": "e5gfdr3gsm"
+},
+{
+"name": "Farmers Cooperative Equity Company",
+"town": "Sawyer",
+"state": "KS"
+},
+{
+"name": "Farmers Cooperative Equity Company",
+"town": "Zenda",
+"state": "KS"
+},
+{
+"name": "Farmers Union Mercantile & Shipping",
+"town": "Stockton",
+"state": "KS",
+"agsist_id": "e4rey239qm"
+},
+{
+"name": "Frontier Ag",
+"town": "Ransom",
+"state": "KS",
+"agsist_id": "efj3z66mv2"
+},
+{
+"name": "Garden City Coop",
+"town": "Holcomb",
+"state": "KS",
+"agsist_id": "exw94y0esr"
+},
+{
+"name": "Global Grain",
+"town": "Ottawa",
+"state": "KS",
+"agsist_id": "ehzb48bya1"
+},
+{
+"name": "Global Grain",
+"town": "Topeka",
+"state": "KS"
+},
+{
+"name": "Golden Belt Cooperative",
+"town": "Ellis",
+"state": "KS",
+"agsist_id": "ebkv4c2s3d"
+},
+{
+"name": "Golden Valley Inc.",
+"town": "Rozel",
+"state": "KS",
+"agsist_id": "ezwnra1svz"
+},
+{
+"name": "Hi Plains Coop",
+"town": "St. Francis",
+"state": "KS",
+"agsist_id": "e3f6jd1bj5"
+},
+{
+"name": "Home City Grain, Inc.",
+"town": "Wakefield",
+"state": "KS"
+},
+{
+"name": "Irsik and Doll Feed",
+"town": "Hutchinson",
+"state": "KS",
+"agsist_id": "e1w7a5efrs"
+},
+{
+"name": "Jackson Farmers, Inc.",
+"town": "Holton",
+"state": "KS",
+"agsist_id": "e9zthe7shq"
+},
+{
+"name": "Jackson Farmers, Inc.",
+"town": "Meriden",
+"state": "KS"
+},
+{
+"name": "Kansas Ethanol",
+"town": "Lyons",
+"state": "KS",
+"agsist_id": "eb0rsw251p"
+},
+{
+"name": "Kanza Coop",
+"town": "Andale",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Byers",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Cheney",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Coats",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Colwich",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Garden Plain",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Iuka",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Kingman",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Macksville",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Milton",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Norwich",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Pratt",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Pratt",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Pretty Prairie",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Pretty Prairie",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Rago",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Sedgwick",
+"state": "KS",
+"agsist_id": "ecv4hhtr9e"
+},
+{
+"name": "Kanza Coop",
+"town": "St. John",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "St. John",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Stafford",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Stafford",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Valley Center",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Viola",
+"state": "KS"
+},
+{
+"name": "Kanza Coop",
+"town": "Wichita",
+"state": "KS"
+},
+{
+"name": "LeRoy Coop",
+"town": "Yates Center",
+"state": "KS",
+"agsist_id": "e7gk589dj2"
+},
+{
+"name": "MFA Inc",
+"town": "Emporia",
+"state": "KS"
+},
+{
+"name": "Midland Marketing Coop",
+"town": "LaCrosse",
+"state": "KS",
+"agsist_id": "e5vvtx8j3r"
+},
+{
+"name": "Midway Co-op, Inc.",
+"town": "Osborne",
+"state": "KS",
+"agsist_id": "ex61v7120p"
+},
+{
+"name": "Morrill Elevator, Inc.",
+"town": "Morrill",
+"state": "KS",
+"agsist_id": "e6953tx63n"
+},
+{
+"name": "Nesika Energy, LLC",
+"town": "Scandia",
+"state": "KS",
+"agsist_id": "ensdd0992c"
+},
+{
+"name": "Offerle Cooperative Grain & Supply Company",
+"town": "Offerle",
+"state": "KS",
+"agsist_id": "e66yqfbf0g"
+},
+{
+"name": "Pawnee Co. Cooperative Association",
+"town": "Larned",
+"state": "KS",
+"agsist_id": "e7e5x0h87s"
+},
+{
+"name": "Piqua Farmers Coop",
+"town": "Piqua",
+"state": "KS",
+"agsist_id": "ed2ehhhsgh"
+},
+{
+"name": "Producer Ag",
+"town": "Abilene",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Alta Vista",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Anthony",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Argonia",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Argonia",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Benton",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Bluff City",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Buhler",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Burns",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Caldwell",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Canton",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Castleton",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Coffeyville",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Danville",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Florence",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Groveland",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Haven",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Hilton",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Liberty",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Lindsborg",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Longford",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Manhattan",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Marquette",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "McPherson",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Milan",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Moundridge",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "North Newton",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Onaga",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Oxford",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Peabody",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Rice County",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "South Haven",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Talmage",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Walton",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Wellington",
+"state": "KS",
+"agsist_id": "eg48dx26pp"
+},
+{
+"name": "Producer Ag",
+"town": "Wellington",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Whitewater",
+"state": "KS"
+},
+{
+"name": "Producer Ag",
+"town": "Wichita Terminal",
+"state": "KS"
+},
+{
+"name": "Producers Cooperative Association Girard",
+"town": "Girard",
+"state": "KS"
+},
+{
+"name": "PureField Ingredients",
+"town": "Little River",
+"state": "KS"
+},
+{
+"name": "PureField Ingredients",
+"town": "Little River",
+"state": "KS"
+},
+{
+"name": "PureField Ingredients",
+"town": "Russell",
+"state": "KS",
+"agsist_id": "edfqcej8c0"
+},
+{
+"name": "Scott Coop",
+"town": "Scott City",
+"state": "KS",
+"agsist_id": "eyx74fca4a"
+},
+{
+"name": "Scoular Company - Missouri",
+"town": "Pittsburg",
+"state": "KS"
+},
+{
+"name": "Sek Coop Inc.",
+"town": "Severy",
+"state": "KS",
+"agsist_id": "eyte1yj2gx"
+},
+{
+"name": "Skyland Grain",
+"town": "Cunningham",
+"state": "KS"
+},
+{
+"name": "Stafford County Flour Mills",
+"town": "Hudson",
+"state": "KS",
+"agsist_id": "ez6afav0t2"
+},
+{
+"name": "Sublette Cooperative",
+"town": "Sublette",
+"state": "KS",
+"agsist_id": "er3y1sywap"
+},
+{
+"name": "The Ellsworth Coop",
+"town": "Claflin",
+"state": "KS"
+},
+{
+"name": "The Ellsworth Coop",
+"town": "Claflin",
+"state": "KS"
+},
+{
+"name": "The Ellsworth Coop",
+"town": "Ellsworth",
+"state": "KS"
+},
+{
+"name": "The Ellsworth Coop",
+"town": "Holyrood",
+"state": "KS"
+},
+{
+"name": "The Ellsworth Coop",
+"town": "Kanopolis",
+"state": "KS",
+"agsist_id": "a00532"
+},
+{
+"name": "The Ellsworth Coop",
+"town": "Wilson",
+"state": "KS"
+},
+{
+"name": "The Scoular Company",
+"town": "Pittsburg",
+"state": "KS",
+"agsist_id": "eg4wpqkzm1"
+},
+{
+"name": "The Scoular Company",
+"town": "Pratt",
+"state": "KS"
+},
+{
+"name": "The Scoular Company",
+"town": "Salina",
+"state": "KS"
+},
+{
+"name": "Turon Mill & Elevator, Inc.",
+"town": "Turon",
+"state": "KS",
+"agsist_id": "ek6pq1kgxx"
+},
+{
+"name": "Unknown",
+"town": "Alma",
+"state": "KS"
+},
+{
+"name": "Valley R Agri Services",
+"town": "Garnett",
+"state": "KS",
+"agsist_id": "efq5qgy22m"
+},
+{
+"name": "Valley View Milling",
+"town": "Atchison",
+"state": "KS",
+"agsist_id": "egjp3q600w"
+},
+{
+"name": "Weskan Grain",
+"town": "Tribune",
+"state": "KS",
+"agsist_id": "ehs8bkq7ha"
+},
+{
+"name": "Western Plains Energy, LLC",
+"town": "Oakley",
+"state": "KS",
+"agsist_id": "e2e5vjynnm"
+},
+{
+"name": "Burgess Grain",
+"town": "Clinton",
+"state": "KY",
+"agsist_id": "e2pge9qv9p"
+},
+{
+"name": "Cargill US",
+"town": "Owensboro",
+"state": "KY",
+"agsist_id": "e1gfnkxpq4"
+},
+{
+"name": "Christian County Grain Co",
+"town": "Pembroke",
+"state": "KY",
+"agsist_id": "ebad1jgzmh"
+},
+{
+"name": "Eric Howell Grain",
+"town": "Benton",
+"state": "KY",
+"agsist_id": "edabajkp60"
+},
+{
+"name": "Hudson Grain Company",
+"town": "Franklin",
+"state": "KY",
+"agsist_id": "e2hsx4sfb1"
+},
+{
+"name": "Peterson Farms",
+"town": "Loretto",
+"state": "KY",
+"agsist_id": "ejpf7ekpy4"
+},
+{
+"name": "Townsend Grain Co.",
+"town": "Winchester",
+"state": "KY",
+"agsist_id": "eqe896v5pc"
+},
+{
+"name": "WF Ware Company Inc.",
+"town": "Trenton",
+"state": "KY",
+"agsist_id": "ejg9feb8dw"
+},
+{
+"name": "BP & Sons Grain",
+"town": "Morden",
+"state": "MB",
+"country": "CA",
+"agsist_id": "a00502"
+},
+{
+"name": "Linear Grain Inc.",
+"town": "Carman",
+"state": "MB",
+"country": "CA",
+"agsist_id": "a00475"
+},
+{
+"name": "ADM Grain",
+"town": "Grand Ledge",
+"state": "MI"
+},
+{
+"name": "ADM Grain",
+"town": "Ottawa Lake",
+"state": "MI"
+},
+{
+"name": "ADM Grain",
+"town": "Webberville",
+"state": "MI"
+},
+{
+"name": "Active Feed Company",
+"town": "Pigeon",
+"state": "MI",
+"agsist_id": "e04nhjv4zn"
+},
+{
+"name": "Brown Milling, Inc.",
+"town": "Shepherd",
+"state": "MI",
+"agsist_id": "e33re7n4fs"
+},
+{
+"name": "Caledonia Farmers Elevator",
+"town": "Caledonia",
+"state": "MI"
+},
+{
+"name": "Caledonia Farmers Elevator",
+"town": "Charlotte",
+"state": "MI",
+"agsist_id": "e67dbaved5"
+},
+{
+"name": "Caledonia Farmers Elevator",
+"town": "Lake Odessa",
+"state": "MI"
+},
+{
+"name": "Carbon Green Bioenergy",
+"town": "Lake odessa",
+"state": "MI",
+"agsist_id": "emq1qtsqyc"
+},
+{
+"name": "Ellsworth Farmers Exchange",
+"town": "Ellsworth",
+"state": "MI",
+"agsist_id": "e4p9wvctf5"
+},
+{
+"name": "Farmers Co-Op Elevator Co",
+"town": "Hudsonville",
+"state": "MI",
+"agsist_id": "ekaqj4ka3r"
+},
+{
+"name": "Farmers Co-op Grain Company",
+"town": "Kinde",
+"state": "MI",
+"agsist_id": "e9v4v7xhv6"
+},
+{
+"name": "Freeland Bean & Grain",
+"town": "Freeland",
+"state": "MI",
+"agsist_id": "emmqmkg9ks"
+},
+{
+"name": "Hoffman Ag Service, Ltd",
+"town": "Marshall",
+"state": "MI",
+"agsist_id": "e51etf7n74"
+},
+{
+"name": "John Marion, Inc.",
+"town": "Saline",
+"state": "MI",
+"agsist_id": "escrbx90n0"
+},
+{
+"name": "Michigan Agricultural Commodities",
+"town": "Blissfield",
+"state": "MI"
+},
+{
+"name": "Michigan Agricultural Commodities",
+"town": "Breckenridge",
+"state": "MI"
+},
+{
+"name": "Michigan Agricultural Commodities",
+"town": "Jasper",
+"state": "MI"
+},
+{
+"name": "Michigan Agricultural Commodities",
+"town": "Middleton",
+"state": "MI"
+},
+{
+"name": "Michigan Agricultural Commodities",
+"town": "Newaygo",
+"state": "MI",
+"agsist_id": "e9c880egtv"
+},
+{
+"name": "Morning Star Grain",
+"town": "Lennon",
+"state": "MI",
+"agsist_id": "ercj3fj63v"
+},
+{
+"name": "Musgrove Grain LLC",
+"town": "Lake Odessa",
+"state": "MI",
+"agsist_id": "ermgk1p2ma"
+},
+{
+"name": "Quality Roasting, Inc.",
+"town": "Reese",
+"state": "MI",
+"agsist_id": "ektpr7rrhv"
+},
+{
+"name": "Star of the West Milling",
+"town": "Charlotte",
+"state": "MI"
+},
+{
+"name": "Star of the West Milling",
+"town": "Frankenmuth",
+"state": "MI"
+},
+{
+"name": "Star of the West Milling",
+"town": "Potterville",
+"state": "MI"
+},
+{
+"name": "Star of the West Milling",
+"town": "Shepherd",
+"state": "MI"
+},
+{
+"name": "Star of the West Milling",
+"town": "Vermontville",
+"state": "MI",
+"agsist_id": "edm7eah8aj"
+},
+{
+"name": "Star of the West Milling Co. - Charlotte",
+"town": "Charlotte",
+"state": "MI"
+},
+{
+"name": "Star of the West Milling Co. - Charlotte",
+"town": "Direct Ship",
+"state": "MI",
+"agsist_id": "eypj9h59ez"
+},
+{
+"name": "The Andersons",
+"town": "Albion",
+"state": "MI"
+},
+{
+"name": "The Andersons",
+"town": "Hemlock",
+"state": "MI"
+},
+{
+"name": "The Andersons",
+"town": "Oakley",
+"state": "MI"
+},
+{
+"name": "Tri County Feed Service, Inc",
+"town": "New Era",
+"state": "MI",
+"agsist_id": "eeb1c0kw86"
+},
+{
+"name": "Vogelsberg Grain Co.",
+"town": "Yale",
+"state": "MI",
+"agsist_id": "eheav2nqz5"
+},
+{
+"name": "Waldron Grain and Fuel Co",
+"town": "Waldron",
+"state": "MI",
+"agsist_id": "e339fvbhp1"
+},
+{
+"name": "Wheatfield Grain",
+"town": "Paw Paw",
+"state": "MI",
+"agsist_id": "e9xty9z7s4"
+},
+{
+"name": "ADM Grain",
+"town": "Mankato",
+"state": "MN"
+},
+{
+"name": "ADM Grain",
+"town": "St Paul",
+"state": "MN"
+},
+{
+"name": "ADM Grain",
+"town": "Winona",
+"state": "MN"
+},
+{
+"name": "AgMark LLC",
+"town": "Gaylord",
+"state": "MN"
+},
+{
+"name": "Agassiz Valley Grain, LLC",
+"town": "Barnesville",
+"state": "MN",
+"agsist_id": "a00224"
+},
+{
+"name": "Al-Corn Clean Fuel",
+"town": "Claremont",
+"state": "MN"
+},
+{
+"name": "Al-Corn Clean Fuel",
+"town": "Winthrop",
+"state": "MN",
+"agsist_id": "a00225"
+},
+{
+"name": "Albert Lea Elevator",
+"town": "Albert Lea",
+"state": "MN",
+"agsist_id": "e9xgkhya8a"
+},
+{
+"name": "Allied Grain",
+"town": "Blomkest",
+"state": "MN",
+"agsist_id": "etbktf6kc7"
+},
+{
+"name": "Argyle Coop",
+"town": "Argyle",
+"state": "MN",
+"agsist_id": "edrdejt9tw"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Minneapolis",
+"state": "MN",
+"agsist_id": "e2z73p2knv"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Savage",
+"state": "MN"
+},
+{
+"name": "Bartlett Grain Company, LLC",
+"town": "Shakopee",
+"state": "MN"
+},
+{
+"name": "Beardsley Farmers Elevator Company",
+"town": "Beardsley",
+"state": "MN",
+"agsist_id": "a00473"
+},
+{
+"name": "Boerboom Ag Resources",
+"town": "Marshall",
+"state": "MN",
+"agsist_id": "efse1rxgxp"
+},
+{
+"name": "Bushmills Ethanol Inc.",
+"town": "Atwater",
+"state": "MN",
+"agsist_id": "eewajm12gx"
+},
+{
+"name": "C-W Valley Coop",
+"town": "Comstock",
+"state": "MN",
+"agsist_id": "ewy0833n5w"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Bigelow",
+"state": "MN"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Rushmore",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Fairmont",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Kasson",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Mankato",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Ostrander",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Savage",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Winona",
+"state": "MN"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Wykoff",
+"state": "MN"
+},
+{
+"name": "CHS - Milton Group",
+"town": "Kennedy",
+"state": "MN",
+"agsist_id": "e731vsdkht"
+},
+{
+"name": "CHS Brandon",
+"town": "Luverne",
+"state": "MN"
+},
+{
+"name": "CHS Brandon",
+"town": "Magnolia",
+"state": "MN"
+},
+{
+"name": "CHS Brandon",
+"town": "Pipestone",
+"state": "MN",
+"agsist_id": "a00247"
+},
+{
+"name": "CHS Brandon",
+"town": "Ruthton",
+"state": "MN"
+},
+{
+"name": "CHS Herman",
+"town": "Fergus Falls",
+"state": "MN"
+},
+{
+"name": "CHS Herman",
+"town": "Fergus Falls",
+"state": "MN",
+"agsist_id": "a00536"
+},
+{
+"name": "CHS Herman",
+"town": "Underwood",
+"state": "MN"
+},
+{
+"name": "CHS Northern Grain",
+"town": "Callaway",
+"state": "MN"
+},
+{
+"name": "CHS Northern Grain",
+"town": "Ada",
+"state": "MN"
+},
+{
+"name": "CHS Northern Grain",
+"town": "Beltrami",
+"state": "MN"
+},
+{
+"name": "CHS Northern Grain",
+"town": "Crookston",
+"state": "MN"
+},
+{
+"name": "CHS Northern Grain",
+"town": "Mahnomen",
+"state": "MN"
+},
+{
+"name": "CHS Northern Grain",
+"town": "Ulen",
+"state": "MN",
+"agsist_id": "exdwtm1xwm"
+},
+{
+"name": "CVEC",
+"town": "Benson",
+"state": "MN",
+"agsist_id": "a00512"
+},
+{
+"name": "Canby Farmers Grain Co",
+"town": "Dawson",
+"state": "MN",
+"agsist_id": "ekqj3g75j9"
+},
+{
+"name": "Cargill US",
+"town": "Savage",
+"state": "MN"
+},
+{
+"name": "Centra Sota Coop",
+"town": "Albany",
+"state": "MN",
+"agsist_id": "ejb2bgh9t9"
+},
+{
+"name": "Central Farm Service",
+"town": "Clarks Grove",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Delavan",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Freeborn",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Hayfield",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Kenyon",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Lewisville",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Northfield",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Randolph",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "St. James",
+"state": "MN",
+"agsist_id": "e20g47vp5k"
+},
+{
+"name": "Central Farm Service",
+"town": "St. James",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Truman",
+"state": "MN"
+},
+{
+"name": "Central Farm Service",
+"town": "Welcome",
+"state": "MN"
+},
+{
+"name": "Central Grain Sauk Centre",
+"town": "Sauk Centre",
+"state": "MN",
+"agsist_id": "en20h8jy7g"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Brownton",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Buffalo Lake",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Cobden",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Cologne",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Fairfax",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Gibbon",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Hector",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Klossner",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "LeSueur",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "New Ulm",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Sleepy Eye",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Winthrop",
+"state": "MN"
+},
+{
+"name": "Central Region Cooperative",
+"town": "Winthrop",
+"state": "MN",
+"agsist_id": "e5wpq70vbz"
+},
+{
+"name": "Chandler Feed Co.",
+"town": "Chandler",
+"state": "MN"
+},
+{
+"name": "Chandler Feed Co.",
+"town": "Edgerton",
+"state": "MN"
+},
+{
+"name": "Chandler Feed Co.",
+"town": "Hardwick",
+"state": "MN"
+},
+{
+"name": "Chandler Feed Co.",
+"town": "Leota",
+"state": "MN"
+},
+{
+"name": "Chandler Feed Co.",
+"town": "Pipestone",
+"state": "MN",
+"agsist_id": "edf8hchmpn"
+},
+{
+"name": "Chandler Feed Co.",
+"town": "Woodstock",
+"state": "MN"
+},
+{
+"name": "Christensen Farms",
+"town": "Sleepy Eye",
+"state": "MN"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Savage",
+"state": "MN"
+},
+{
+"name": "Crystal Valley Coop",
+"town": "Hope",
+"state": "MN"
+},
+{
+"name": "Crystal Valley Coop",
+"town": "Lake Crystal",
+"state": "MN"
+},
+{
+"name": "Crystal Valley Coop",
+"town": "Madelia",
+"state": "MN"
+},
+{
+"name": "Crystal Valley Coop",
+"town": "Trimont",
+"state": "MN",
+"agsist_id": "ew02nhs5hc"
+},
+{
+"name": "Crystal Valley Coop",
+"town": "Vernon Center",
+"state": "MN"
+},
+{
+"name": "Dawson Grain Coop",
+"town": "Dawson",
+"state": "MN",
+"agsist_id": "a00464"
+},
+{
+"name": "Denco II LLC",
+"town": "Morris",
+"state": "MN",
+"agsist_id": "ejsg672k0x"
+},
+{
+"name": "Ecker Feed Service",
+"town": "New Munich",
+"state": "MN",
+"agsist_id": "enpe954yjs"
+},
+{
+"name": "Elbow Lake Co-op Grain",
+"town": "Wendell",
+"state": "MN",
+"agsist_id": "ebykdzkkdf"
+},
+{
+"name": "Farm Service Elevator",
+"town": "Willmar",
+"state": "MN",
+"agsist_id": "eg4r137wwg"
+},
+{
+"name": "Farmers Co-op Milroy",
+"town": "Milroy",
+"state": "MN",
+"agsist_id": "em2qt5v432"
+},
+{
+"name": "Farmers Cooperative Elevator Co. MN",
+"town": "Brewster",
+"state": "MN",
+"agsist_id": "edm7vyf5af"
+},
+{
+"name": "Farmers Elevator Co.",
+"town": "Eldred",
+"state": "MN",
+"agsist_id": "emqxm7qqsn"
+},
+{
+"name": "Farmers Grain, LLC",
+"town": "Thief River Falls",
+"state": "MN",
+"agsist_id": "a00524"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Houston",
+"state": "MN"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Mabel",
+"state": "MN"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Rushford",
+"state": "MN"
+},
+{
+"name": "Farmers Win Coop",
+"town": "Spring Grove",
+"state": "MN"
+},
+{
+"name": "Farmward Cooperative",
+"town": "Comfrey",
+"state": "MN",
+"agsist_id": "e7t0e7g2zj"
+},
+{
+"name": "Farmward Cooperative",
+"town": "Morgan",
+"state": "MN"
+},
+{
+"name": "Farmward Cooperative",
+"town": "Morgan",
+"state": "MN"
+},
+{
+"name": "Farmward Cooperative",
+"town": "Morton",
+"state": "MN"
+},
+{
+"name": "Farmward Cooperative",
+"town": "Springfield",
+"state": "MN"
+},
+{
+"name": "Fosston Tri-Coop",
+"town": "Fosston",
+"state": "MN",
+"agsist_id": "em9jgymfh9"
+},
+{
+"name": "Glacial Plains Cooperative",
+"town": "De Graff",
+"state": "MN",
+"agsist_id": "e5ntf83682"
+},
+{
+"name": "Gold-Eagle Cooperative",
+"town": "Kiester",
+"state": "MN"
+},
+{
+"name": "Granite Falls Energy LLC",
+"town": "Granite Falls",
+"state": "MN",
+"agsist_id": "a00499"
+},
+{
+"name": "Green Plains",
+"town": "Fergus Falls",
+"state": "MN"
+},
+{
+"name": "Hadley Farmers Elevator",
+"town": "Hadley",
+"state": "MN",
+"agsist_id": "efjew6yt8s"
+},
+{
+"name": "Harmony Agri Services, Inc.",
+"town": "Harmony",
+"state": "MN",
+"agsist_id": "eg0pmb8frw"
+},
+{
+"name": "Hendricks Farmers Elevator Association",
+"town": "Hendricks",
+"state": "MN",
+"agsist_id": "e9jjggdetm"
+},
+{
+"name": "High Water Ethanol",
+"town": "Lamberton",
+"state": "MN",
+"agsist_id": "e6xkh05s3k"
+},
+{
+"name": "Hord Feed & Grain",
+"town": "PIPESTONE",
+"state": "MN"
+},
+{
+"name": "Hugoson Feedmill and Pork",
+"town": "Granada",
+"state": "MN",
+"agsist_id": "e1ppz1xnrd"
+},
+{
+"name": "Jennie-o Turkey Store",
+"town": "Faribault",
+"state": "MN"
+},
+{
+"name": "Jennie-o Turkey Store",
+"town": "Perham",
+"state": "MN",
+"agsist_id": "e63cn33m2p"
+},
+{
+"name": "KBQ Inc.",
+"town": "Mountain Lake",
+"state": "MN",
+"agsist_id": "eejevng7ey"
+},
+{
+"name": "LaBolt Farmers Grain",
+"town": "Nassau",
+"state": "MN",
+"agsist_id": "epqenhwa60"
+},
+{
+"name": "Landus Cooperative",
+"town": "Bricelyn",
+"state": "MN"
+},
+{
+"name": "Maple River Grain",
+"town": "Glyndon",
+"state": "MN"
+},
+{
+"name": "Maple River Grain",
+"town": "Moorhead",
+"state": "MN"
+},
+{
+"name": "Maple River Grain",
+"town": "Rothsay",
+"state": "MN"
+},
+{
+"name": "Maple River Grain",
+"town": "Sabin",
+"state": "MN"
+},
+{
+"name": "MarKit County Grain LLC",
+"town": "Alvarado",
+"state": "MN",
+"agsist_id": "e5jpk7ytrj"
+},
+{
+"name": "Matawan Grain & Feed, Inc.",
+"town": "New Richland",
+"state": "MN",
+"agsist_id": "ezjp4a225v"
+},
+{
+"name": "Meadowland Farmers Coop",
+"town": "Lamberton",
+"state": "MN",
+"agsist_id": "e0d9kcb5j6"
+},
+{
+"name": "Michael Foods",
+"town": "Gaylord",
+"state": "MN",
+"agsist_id": "e2dg1s0gr7"
+},
+{
+"name": "Minn-Kota Ag Products",
+"town": "Breckenridge",
+"state": "MN"
+},
+{
+"name": "Minn-Kota Ag Products",
+"town": "Kent",
+"state": "MN"
+},
+{
+"name": "Minnesota Soybean Processors",
+"town": "Brewster",
+"state": "MN",
+"agsist_id": "emfqa2wn14"
+},
+{
+"name": "Minnesota Valley Grain",
+"town": "Le Center",
+"state": "MN"
+},
+{
+"name": "Minnesota Valley Grain",
+"town": "Montgomery",
+"state": "MN"
+},
+{
+"name": "Minnesota Valley Grain",
+"town": "Webster",
+"state": "MN",
+"agsist_id": "e9fxqqczvr"
+},
+{
+"name": "Munson Lakes Nutrition",
+"town": "Howard Lake",
+"state": "MN",
+"agsist_id": "eez6ea4pax"
+},
+{
+"name": "New Fashion Pork",
+"town": "Worthington",
+"state": "MN",
+"agsist_id": "em457tw9x2"
+},
+{
+"name": "New Vision Coop",
+"town": "Adrian",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Beaver Creek",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Ellsworth",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Fairmont",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Hills",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Magnolia",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Mankato",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Mankato",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Mankato",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Mountain Lake",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Reading",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Wilmont",
+"state": "MN"
+},
+{
+"name": "New Vision Coop",
+"town": "Windom",
+"state": "MN"
+},
+{
+"name": "Newfolden Coop Elevator Assn",
+"town": "Newfolden",
+"state": "MN",
+"agsist_id": "e5s6jqnrx8"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Adams",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Alden",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Blooming Prairie",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Brownsdale",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Conger",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Emmons",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Lansing",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Leroy",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "London",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Minnesota Lake",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Oakland",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Rose Creek",
+"state": "MN"
+},
+{
+"name": "Nexus Cooperative",
+"town": "Wells",
+"state": "MN",
+"agsist_id": "ev95n8p69y"
+},
+{
+"name": "POET Biorefining",
+"town": "Bingham Lake",
+"state": "MN"
+},
+{
+"name": "POET Biorefining",
+"town": "Lake Crystal",
+"state": "MN"
+},
+{
+"name": "POET Biorefining",
+"town": "Preston",
+"state": "MN"
+},
+{
+"name": "Pemberton Grain LLC",
+"town": "Pemberton",
+"state": "MN",
+"agsist_id": "en7a6ge16n"
+},
+{
+"name": "Prairie Grain Partners",
+"town": "Boyd",
+"state": "MN",
+"agsist_id": "e82stpv33e"
+},
+{
+"name": "Prinsburg Farmers Coop",
+"town": "Clara City",
+"state": "MN",
+"agsist_id": "egyc6tjv94"
+},
+{
+"name": "Pro-Ag Farmers Cooperative",
+"town": "Garfield",
+"state": "MN",
+"agsist_id": "ene4yy9ndx"
+},
+{
+"name": "Red River Grain Co.",
+"town": "Breckenridge",
+"state": "MN",
+"agsist_id": "egq4857n7b"
+},
+{
+"name": "Red Wing Grain",
+"town": "Red Wing",
+"state": "MN"
+},
+{
+"name": "Sargeant Grain Co.",
+"town": "Sargeant",
+"state": "MN",
+"agsist_id": "e783hwvh7h"
+},
+{
+"name": "StateLine Cooperative",
+"town": "Blue Earth",
+"state": "MN"
+},
+{
+"name": "StateLine Cooperative",
+"town": "Blue Earth",
+"state": "MN",
+"agsist_id": "ehkebqrcqy"
+},
+{
+"name": "Sunrise Ag Coop",
+"town": "Pierz",
+"state": "MN",
+"agsist_id": "e4627j8fpa"
+},
+{
+"name": "TDS Fertilizer, Inc.",
+"town": "Fertile",
+"state": "MN",
+"agsist_id": "ejnxk7rrb7"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Bird Island",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Brownton",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Buffalo Lake",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Cobden",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Cologne",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Fairfax",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Gibbon",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Hector",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Le Sueur",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "New Ulm",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "New Ulm",
+"state": "MN"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Sleepy Eye",
+"state": "MN",
+"agsist_id": "a00296"
+},
+{
+"name": "United Farmers Cooperative (UFC)",
+"town": "Winthrop",
+"state": "MN"
+},
+{
+"name": "Valley United Co-op",
+"town": "Halstad",
+"state": "MN"
+},
+{
+"name": "West Central Ag Services",
+"town": "Ada",
+"state": "MN"
+},
+{
+"name": "West Central Ag Services",
+"town": "Beltrami",
+"state": "MN"
+},
+{
+"name": "West Central Ag Services",
+"town": "Callaway",
+"state": "MN"
+},
+{
+"name": "West Central Ag Services",
+"town": "Crookston",
+"state": "MN"
+},
+{
+"name": "West Central Ag Services",
+"town": "Mahnomen",
+"state": "MN"
+},
+{
+"name": "West Central Ag Services",
+"town": "Oklee",
+"state": "MN",
+"agsist_id": "e1z0tb3mfx"
+},
+{
+"name": "West Central Ag Services",
+"town": "Ulen",
+"state": "MN"
+},
+{
+"name": "West-Con",
+"town": "Ortonville",
+"state": "MN",
+"agsist_id": "e14k1dt4kc"
+},
+{
+"name": "Wheaton Dumont Co-op",
+"town": "Graceville",
+"state": "MN",
+"agsist_id": "ezcq6fqxws"
+},
+{
+"name": "Whitewater Milling LLC",
+"town": "Utica",
+"state": "MN",
+"agsist_id": "erste9p717"
+},
+{
+"name": "ADM Grain",
+"town": "Carthage",
+"state": "MO"
+},
+{
+"name": "ADM Grain",
+"town": "Deerfield",
+"state": "MO"
+},
+{
+"name": "ADM Grain",
+"town": "Mexico",
+"state": "MO"
+},
+{
+"name": "AGRIServices of Brunswick",
+"town": "Brunswick",
+"state": "MO"
+},
+{
+"name": "AGRIServices of Brunswick",
+"town": "Mendon",
+"state": "MO",
+"agsist_id": "eq18js94rn"
+},
+{
+"name": "B.A.B. Grain",
+"town": "St. Louis",
+"state": "MO",
+"agsist_id": "e0khvv1kwr"
+},
+{
+"name": "Baring Elevator",
+"town": "Baring",
+"state": "MO",
+"agsist_id": "ew8bxp55cw"
+},
+{
+"name": "Buchheit Agri Division",
+"town": "Campbell",
+"state": "MO",
+"agsist_id": "eh93w98ce6"
+},
+{
+"name": "Butterfield & Associates Grain",
+"town": "Meadville",
+"state": "MO",
+"agsist_id": "eqshhfx45g"
+},
+{
+"name": "CE Grain Company LLC.",
+"town": "Farber",
+"state": "MO",
+"agsist_id": "edj79m7qrh"
+},
+{
+"name": "Cameron Cooperative",
+"town": "Cameron",
+"state": "MO",
+"agsist_id": "a00480"
+},
+{
+"name": "Central Commodities",
+"town": "St. Joseph",
+"state": "MO",
+"agsist_id": "e3vqrhm1zz"
+},
+{
+"name": "Central Missouri AgriService",
+"town": "Marshall",
+"state": "MO",
+"agsist_id": "ek9wkh4k7a"
+},
+{
+"name": "Chamois Grain, LLC",
+"town": "CHAMOIS",
+"state": "MO",
+"agsist_id": "ea51wc4kmz"
+},
+{
+"name": "Chamois Grain, LLC",
+"town": "TIPTON",
+"state": "MO"
+},
+{
+"name": "Chinn Feed Mill",
+"town": "Clarence",
+"state": "MO",
+"agsist_id": "efpmg71htg"
+},
+{
+"name": "Chula Farmers Coop",
+"town": "Chula",
+"state": "MO",
+"agsist_id": "ew7ckz77hd"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Caruthersville",
+"state": "MO"
+},
+{
+"name": "Craig Grain & Supply",
+"town": "Craig",
+"state": "MO",
+"agsist_id": "etahnqfawg"
+},
+{
+"name": "Farmers Elevator & Exchange",
+"town": "Monroe City",
+"state": "MO",
+"agsist_id": "erv1tntm37"
+},
+{
+"name": "Farmers Elevator and Supply Co.",
+"town": "Clinton",
+"state": "MO",
+"agsist_id": "a00506"
+},
+{
+"name": "Golden Triangle Energy",
+"town": "Craig",
+"state": "MO",
+"agsist_id": "edz6th83kg"
+},
+{
+"name": "Heart of Missouri MFA",
+"town": "Boonville",
+"state": "MO"
+},
+{
+"name": "Heart of Missouri MFA",
+"town": "Fayette",
+"state": "MO"
+},
+{
+"name": "Heart of Missouri MFA",
+"town": "Glasgow",
+"state": "MO"
+},
+{
+"name": "Heart of Missouri MFA",
+"town": "Salisbury",
+"state": "MO",
+"agsist_id": "erteaj8q8b"
+},
+{
+"name": "Hillside Grain, LLC",
+"town": "Golden City",
+"state": "MO",
+"agsist_id": "evzwpjq41a"
+},
+{
+"name": "Home City Grain, Inc.",
+"town": "St. Joseph",
+"state": "MO",
+"agsist_id": "eqembf0s3b"
+},
+{
+"name": "JBS Live Pork",
+"town": "Centralia",
+"state": "MO"
+},
+{
+"name": "JBS Live Pork",
+"town": "Smithton",
+"state": "MO"
+},
+{
+"name": "Jersey County Grain Co.",
+"town": "St. Louis",
+"state": "MO",
+"agsist_id": "eke86npkyc"
+},
+{
+"name": "Legit Grain",
+"town": "Laddonia",
+"state": "MO",
+"agsist_id": "e2jh7enet3"
+},
+{
+"name": "MFA - Grand River",
+"town": "Maysville",
+"state": "MO",
+"agsist_id": "ex881k87m7"
+},
+{
+"name": "MFA - Green Hill",
+"town": "Milan",
+"state": "MO",
+"agsist_id": "eafgqwj9x2"
+},
+{
+"name": "MFA - Macon",
+"town": "Macon",
+"state": "MO",
+"agsist_id": "exjses2fe1"
+},
+{
+"name": "MFA - North Central",
+"town": "Hale",
+"state": "MO",
+"agsist_id": "etkwszm5vm"
+},
+{
+"name": "MFA - Northwest",
+"town": "Burlington Junction",
+"state": "MO",
+"agsist_id": "es4ee3jarz"
+},
+{
+"name": "MFA - Prairie View Group",
+"town": "Laddonia",
+"state": "MO"
+},
+{
+"name": "MFA - Prairie View Group",
+"town": "Martinsburg",
+"state": "MO",
+"agsist_id": "ex50bmd7s0"
+},
+{
+"name": "MFA - Prairie View Group",
+"town": "Mexico",
+"state": "MO"
+},
+{
+"name": "MFA - Prairie View Group",
+"town": "Montgomery City",
+"state": "MO"
+},
+{
+"name": "MFA - Prairie View Group",
+"town": "Vandalia",
+"state": "MO"
+},
+{
+"name": "MFA - Rail Facility",
+"town": "Hamilton",
+"state": "MO",
+"agsist_id": "e27kqh0pev"
+},
+{
+"name": "MFA - Tipton",
+"town": "California",
+"state": "MO"
+},
+{
+"name": "MFA - Tipton",
+"town": "Versailles",
+"state": "MO",
+"agsist_id": "e0m504ma9s"
+},
+{
+"name": "MFA Agri Services",
+"town": "Kirksville",
+"state": "MO",
+"agsist_id": "ekjkyjd7x0"
+},
+{
+"name": "MFA Agri Services",
+"town": "Sedalia-Cole Camp-Windsor",
+"state": "MO",
+"agsist_id": "e7mgbexw56"
+},
+{
+"name": "MFA Inc",
+"town": "Boonville",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "California",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Center",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Centralia",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Clark",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Glasgow",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Jefferson City",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Laddonia",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Lamar",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Macon",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Mexico",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Moberly",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Montgomery City",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Salisbury",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Sedalia",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Shelbina",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Sweet Springs",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Tipton",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Vandalia",
+"state": "MO",
+"agsist_id": "eydc5p29j9"
+},
+{
+"name": "MFA Inc",
+"town": "Versailles",
+"state": "MO"
+},
+{
+"name": "MFA Inc",
+"town": "Wellsville",
+"state": "MO"
+},
+{
+"name": "MFA Incorporated",
+"town": "Burlington",
+"state": "MO",
+"agsist_id": "em4stcjrm5"
+},
+{
+"name": "Majestic Milling Company",
+"town": "Exeter",
+"state": "MO",
+"agsist_id": "e6re3r90wq"
+},
+{
+"name": "Mid-Missouri Energy",
+"town": "Malta Bend",
+"state": "MO",
+"agsist_id": "epp589se1z"
+},
+{
+"name": "Mid-Missouri MFA",
+"town": "Sweet Springs",
+"state": "MO",
+"agsist_id": "eq3wveqj17"
+},
+{
+"name": "Montrose Grain & Supply, LLC",
+"town": "Montrose",
+"state": "MO",
+"agsist_id": "a00474"
+},
+{
+"name": "POET Biorefining",
+"town": "Laddonia",
+"state": "MO"
+},
+{
+"name": "POET Biorefining",
+"town": "Macon",
+"state": "MO"
+},
+{
+"name": "Prairieland FS, Inc.",
+"town": "Memphis",
+"state": "MO",
+"agsist_id": "eyty39dzmv"
+},
+{
+"name": "Prairieland FS, Inc.",
+"town": "Pilot Grove",
+"state": "MO"
+},
+{
+"name": "Producers Cooperative Association Girard",
+"town": "Asbury",
+"state": "MO"
+},
+{
+"name": "Producers Cooperative Association Girard",
+"town": "Liberal",
+"state": "MO"
+},
+{
+"name": "Producers Cooperative Association Girard",
+"town": "Moundville",
+"state": "MO"
+},
+{
+"name": "Producers Cooperative Association Girard",
+"town": "Rich Hill",
+"state": "MO",
+"agsist_id": "e3rjz76afk"
+},
+{
+"name": "Ray-Carroll",
+"town": "Brunswick",
+"state": "MO"
+},
+{
+"name": "Ray-Carroll",
+"town": "Brunswick",
+"state": "MO"
+},
+{
+"name": "Ray-Carroll",
+"town": "Hardin",
+"state": "MO",
+"agsist_id": "e4j4shg8xn"
+},
+{
+"name": "Ray-Carroll",
+"town": "Slater",
+"state": "MO"
+},
+{
+"name": "Ray-Carroll",
+"town": "Slater",
+"state": "MO"
+},
+{
+"name": "Ricketts Farm Service",
+"town": "Salisbury",
+"state": "MO",
+"agsist_id": "e9v2rvgpr7"
+},
+{
+"name": "River Valley MFA",
+"town": "Orrick",
+"state": "MO",
+"agsist_id": "ex4j45mrkx"
+},
+{
+"name": "Roth Grains",
+"town": "Montrose",
+"state": "MO",
+"agsist_id": "et60hg057w"
+},
+{
+"name": "Scoular Company - Missouri",
+"town": "Butterfield",
+"state": "MO"
+},
+{
+"name": "Scoular Company - Missouri",
+"town": "Harrisonville",
+"state": "MO",
+"agsist_id": "e9gpt5fpjn"
+},
+{
+"name": "Show-Me MFA Agri Services",
+"town": "Centralia",
+"state": "MO",
+"agsist_id": "eak5ep15wn"
+},
+{
+"name": "Show-Me MFA Agri Services",
+"town": "Clark",
+"state": "MO"
+},
+{
+"name": "Show-Me MFA Agri Services",
+"town": "Moberly",
+"state": "MO"
+},
+{
+"name": "Smithfield Grain - West",
+"town": "East Gilman City",
+"state": "MO",
+"agsist_id": "emyxwap147"
+},
+{
+"name": "Smithfield Grain - West",
+"town": "Nevada",
+"state": "MO"
+},
+{
+"name": "Spring River MFA Agri Services",
+"town": "Lamar",
+"state": "MO",
+"agsist_id": "et5v9xc4w1"
+},
+{
+"name": "West Central Agri Services",
+"town": "Centerview-Chihowee",
+"state": "MO",
+"agsist_id": "e1ytw55ebc"
+},
+{
+"name": "CHS - Ag Terminals",
+"town": "Mt Olive",
+"state": "MS",
+"agsist_id": "evvty3kagt"
+},
+{
+"name": "Columbia Grain",
+"town": "Choteau",
+"state": "MT"
+},
+{
+"name": "Columbia Grain",
+"town": "Conrad",
+"state": "MT"
+},
+{
+"name": "Columbia Grain",
+"town": "Fort Benton",
+"state": "MT"
+},
+{
+"name": "Columbia Grain",
+"town": "Fort Benton",
+"state": "MT"
+},
+{
+"name": "Columbia Grain",
+"town": "Great Falls",
+"state": "MT"
+},
+{
+"name": "Mountain View Co-op",
+"town": "Dutton",
+"state": "MT",
+"agsist_id": "ejch2myca8"
+},
+{
+"name": "Cargill US",
+"town": "Fayetteville",
+"state": "NC"
+},
+{
+"name": "Cargill US",
+"town": "Selma",
+"state": "NC"
+},
+{
+"name": "Rose Acre Farms",
+"town": "Pantego",
+"state": "NC",
+"agsist_id": "eyg291bkxj"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Bentonville",
+"state": "NC"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Clinton",
+"state": "NC"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "LaGrange",
+"state": "NC"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Walstonburg",
+"state": "NC"
+},
+{
+"name": "Wolfe, Reece, & Lynch",
+"town": "Boonville",
+"state": "NC",
+"agsist_id": "etkav0nxxb"
+},
+{
+"name": "ADM Grain",
+"town": "Enderlin",
+"state": "ND"
+},
+{
+"name": "ADM Grain",
+"town": "Hensler",
+"state": "ND"
+},
+{
+"name": "ADM Grain",
+"town": "Velva",
+"state": "ND"
+},
+{
+"name": "Alton Terminal",
+"town": "Hillsboro",
+"state": "ND",
+"agsist_id": "er2jpa2nac"
+},
+{
+"name": "Arthur Companies",
+"town": "Anamoose",
+"state": "ND"
+},
+{
+"name": "Arthur Companies",
+"town": "Arthur",
+"state": "ND"
+},
+{
+"name": "Arthur Companies",
+"town": "Ayr",
+"state": "ND"
+},
+{
+"name": "Arthur Companies",
+"town": "Pillsbury",
+"state": "ND",
+"agsist_id": "e7syp74mf7"
+},
+{
+"name": "Berthold Farmers Elevator LLC.",
+"town": "Berthold",
+"state": "ND",
+"agsist_id": "e8swttzymb"
+},
+{
+"name": "Blue Flint Ethonal LLC",
+"town": "Underwood",
+"state": "ND",
+"agsist_id": "e6tbmnjsmv"
+},
+{
+"name": "Border Ag & Energy",
+"town": "Lansford",
+"state": "ND",
+"agsist_id": "ewprje4gdp"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Casselton",
+"state": "ND"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Edgeley",
+"state": "ND",
+"agsist_id": "e92b3gfqp1"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Galchutt",
+"state": "ND"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Gwinner",
+"state": "ND"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Harwood",
+"state": "ND"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Kindred",
+"state": "ND"
+},
+{
+"name": "CHS - Dakota Plains Ag",
+"town": "Mooreton",
+"state": "ND"
+},
+{
+"name": "CHS - Drayton",
+"town": "Cavalier",
+"state": "ND",
+"agsist_id": "epa9k4kbtc"
+},
+{
+"name": "CHS - Garrison",
+"town": "Garrison",
+"state": "ND",
+"agsist_id": "ey3n0m9m7w"
+},
+{
+"name": "CHS - Northern Plains",
+"town": "Ashley",
+"state": "ND"
+},
+{
+"name": "CHS - Northern Plains",
+"town": "Strasburg",
+"state": "ND"
+},
+{
+"name": "CHS - South Central",
+"town": "Napoleon",
+"state": "ND"
+},
+{
+"name": "CHS - South Central",
+"town": "Sterling",
+"state": "ND",
+"agsist_id": "a00316"
+},
+{
+"name": "CHS - SouthWest Grains",
+"town": "New Salem",
+"state": "ND"
+},
+{
+"name": "CHS - SouthWest Grains",
+"town": "Taylor",
+"state": "ND",
+"agsist_id": "e4mjg4dp9p"
+},
+{
+"name": "CHS - SunPrairie Grain",
+"town": "Lansford",
+"state": "ND"
+},
+{
+"name": "CHS - SunPrairie Grain",
+"town": "Minot",
+"state": "ND"
+},
+{
+"name": "CHS - SunPrairie Grain",
+"town": "Mohall",
+"state": "ND"
+},
+{
+"name": "CHS - SunPrairie Grain",
+"town": "Norma",
+"state": "ND",
+"agsist_id": "ed7c9tyg7p"
+},
+{
+"name": "Cargill US",
+"town": "Wahpeton",
+"state": "ND"
+},
+{
+"name": "Cargill US",
+"town": "West Fargo",
+"state": "ND"
+},
+{
+"name": "CenDak Cooperative",
+"town": "Maddock",
+"state": "ND",
+"agsist_id": "ev906g83g0"
+},
+{
+"name": "Central Plains Ag Services",
+"town": "Sarles",
+"state": "ND",
+"agsist_id": "ecwas13nzh"
+},
+{
+"name": "Columbia Grain",
+"town": "Valley City",
+"state": "ND"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Casselton",
+"state": "ND"
+},
+{
+"name": "Country Pride Coop",
+"town": "Strasburg",
+"state": "ND"
+},
+{
+"name": "Dakota Midland Grain",
+"town": "Balfour",
+"state": "ND",
+"agsist_id": "en9a0bxmr0"
+},
+{
+"name": "Dakota Midland Grain",
+"town": "Norwich",
+"state": "ND"
+},
+{
+"name": "Dakota Midland Grain",
+"town": "Volitaire",
+"state": "ND"
+},
+{
+"name": "Dakota Spirit",
+"town": "Spiritwood",
+"state": "ND",
+"agsist_id": "edntwfphss"
+},
+{
+"name": "Embden Grain Company",
+"town": "Embden",
+"state": "ND",
+"agsist_id": "ee6230qkye"
+},
+{
+"name": "Farmer's Elevator Honeyford",
+"town": "Honeyford",
+"state": "ND",
+"agsist_id": "e4jgpz5wy1"
+},
+{
+"name": "Farmers Coop Elevator Lidgerwood-Geneseo",
+"town": "Geneseo",
+"state": "ND",
+"agsist_id": "a00318"
+},
+{
+"name": "Farmers Coop Elevator Lidgerwood-Geneseo",
+"town": "Lidgerwood",
+"state": "ND"
+},
+{
+"name": "Farmers Elevator of Forest River",
+"town": "Forest River",
+"state": "ND",
+"agsist_id": "ej3ee5dwsm"
+},
+{
+"name": "Finley Farmers Grain & Elevator Co.",
+"town": "Cooperstown",
+"state": "ND",
+"agsist_id": "ecy06re57f"
+},
+{
+"name": "Fordville Coop",
+"town": "Fordville",
+"state": "ND",
+"agsist_id": "a00492"
+},
+{
+"name": "Fullerton Farmers Elevator",
+"town": "Fullerton",
+"state": "ND",
+"agsist_id": "ezc9s0wthr"
+},
+{
+"name": "Gevo North Dakota",
+"town": "Richardton",
+"state": "ND",
+"agsist_id": "ee9sf5h3vg"
+},
+{
+"name": "Horizon Resources",
+"town": "Williston",
+"state": "ND",
+"agsist_id": "eynavww7qv"
+},
+{
+"name": "Hunter Grain Company",
+"town": "Casselton",
+"state": "ND",
+"agsist_id": "e31ktf6x01"
+},
+{
+"name": "Hunter Grain Company",
+"town": "Hillsboro",
+"state": "ND"
+},
+{
+"name": "Hunter Grain Company",
+"town": "Hunter",
+"state": "ND"
+},
+{
+"name": "Iroquois Bio-Energy",
+"town": "Spiritwood",
+"state": "ND",
+"agsist_id": "epm8y5vj53"
+},
+{
+"name": "Iroquois Bio-Energy",
+"town": "Underwood",
+"state": "ND"
+},
+{
+"name": "James Valley Grain, LLC",
+"town": "Oakes",
+"state": "ND"
+},
+{
+"name": "Kensal Farmers Elevator",
+"town": "Bordulac",
+"state": "ND",
+"agsist_id": "eb5enyedww"
+},
+{
+"name": "Larson Grain Co",
+"town": "Adrian",
+"state": "ND",
+"agsist_id": "e44yqv9anh"
+},
+{
+"name": "Legacy Cooperative",
+"town": "Wales",
+"state": "ND",
+"agsist_id": "eexqfg696x"
+},
+{
+"name": "Maple River Grain",
+"town": "Casselton",
+"state": "ND"
+},
+{
+"name": "Maple River Grain",
+"town": "Durbin",
+"state": "ND",
+"agsist_id": "ex66sdw218"
+},
+{
+"name": "Maple River Grain",
+"town": "Leonard",
+"state": "ND"
+},
+{
+"name": "Maple River Grain",
+"town": "Prosper",
+"state": "ND"
+},
+{
+"name": "Maple River Grain",
+"town": "Valley City",
+"state": "ND"
+},
+{
+"name": "Milnor Grain Company",
+"town": "Milnor",
+"state": "ND",
+"agsist_id": "etzqgvcjaq"
+},
+{
+"name": "Minn-Kota Ag Products",
+"town": "Colfax",
+"state": "ND",
+"agsist_id": "egz0mjkrwm"
+},
+{
+"name": "Minn-Kota Ag Products",
+"town": "Mooreton",
+"state": "ND"
+},
+{
+"name": "Minn-Kota Ag Products",
+"town": "Wahpeton",
+"state": "ND"
+},
+{
+"name": "Minn-Kota Ag Products",
+"town": "Wyndmere",
+"state": "ND"
+},
+{
+"name": "North Prairie Ag - NPA Coop",
+"town": "Munich",
+"state": "ND",
+"agsist_id": "e906xpfvac"
+},
+{
+"name": "Northwood Equity Elevator",
+"town": "Hatton",
+"state": "ND",
+"agsist_id": "ey8kv6ra9r"
+},
+{
+"name": "Plains Grain & Agronomy",
+"town": "Enderlin",
+"state": "ND"
+},
+{
+"name": "Plains Grain & Agronomy",
+"town": "Lisbon",
+"state": "ND",
+"agsist_id": "efsyskh5av"
+},
+{
+"name": "Plains Grain & Agronomy",
+"town": "Sheldon",
+"state": "ND"
+},
+{
+"name": "Red Trail Energy",
+"town": "Richardton",
+"state": "ND",
+"agsist_id": "ebz3qt97mt"
+},
+{
+"name": "Rugby Farmers Union Elevator",
+"town": "Willow City",
+"state": "ND",
+"agsist_id": "eps104sdzb"
+},
+{
+"name": "Scranton Equity",
+"town": "Scranton",
+"state": "ND",
+"agsist_id": "er43wwhqft"
+},
+{
+"name": "Tharaldson Ethanol",
+"town": "Casselton",
+"state": "ND",
+"agsist_id": "ejejjkxgh3"
+},
+{
+"name": "Tronson Grain, LLC",
+"town": "Tolna",
+"state": "ND"
+},
+{
+"name": "Tronson Grain, LLC",
+"town": "Webster",
+"state": "ND",
+"agsist_id": "evrx38m3ba"
+},
+{
+"name": "United Quality Coop",
+"town": "New Town",
+"state": "ND",
+"agsist_id": "e0swn8pzb1"
+},
+{
+"name": "Valley United Co-op",
+"town": "Buxton",
+"state": "ND",
+"agsist_id": "ez5vz45pz1"
+},
+{
+"name": "Valley United Co-op",
+"town": "Hillsboro",
+"state": "ND"
+},
+{
+"name": "Valley United Co-op",
+"town": "Reynolds",
+"state": "ND"
+},
+{
+"name": "Walsh Grain Terminal LLC",
+"town": "Park River",
+"state": "ND",
+"agsist_id": "eyjbrdp9dy"
+},
+{
+"name": "Wilton Farmers Elevator",
+"town": "Wilton",
+"state": "ND",
+"agsist_id": "ehxyqzpzzv"
+},
+{
+"name": "Woodworth Farmers Grain Co.",
+"town": "Woodworth",
+"state": "ND",
+"agsist_id": "e3ms44pp3k"
+},
+{
+"name": "ADM Grain",
+"town": "Columbus",
+"state": "NE"
+},
+{
+"name": "ADM Grain",
+"town": "Fremont",
+"state": "NE"
+},
+{
+"name": "ADM Grain",
+"town": "Fremont",
+"state": "NE"
+},
+{
+"name": "ADM Grain",
+"town": "Fremont",
+"state": "NE"
+},
+{
+"name": "ADM Grain",
+"town": "Lincoln",
+"state": "NE"
+},
+{
+"name": "ADM Grain",
+"town": "Lincoln",
+"state": "NE"
+},
+{
+"name": "AGP",
+"town": "David City",
+"state": "NE",
+"agsist_id": "a00523"
+},
+{
+"name": "AGP",
+"town": "David City",
+"state": "NE"
+},
+{
+"name": "Ag Valley Co-op",
+"town": "Atlanta",
+"state": "NE",
+"agsist_id": "esvgverxq9"
+},
+{
+"name": "Ag Valley Co-op",
+"town": "Eustis",
+"state": "NE"
+},
+{
+"name": "Ag Valley Co-op",
+"town": "Hershey",
+"state": "NE"
+},
+{
+"name": "Ag Valley Co-op",
+"town": "Maywood",
+"state": "NE"
+},
+{
+"name": "Ag Valley Co-op",
+"town": "North Platte",
+"state": "NE"
+},
+{
+"name": "Ag Valley Co-op",
+"town": "Stapleton",
+"state": "NE"
+},
+{
+"name": "Aurora Coop",
+"town": "David City",
+"state": "NE",
+"agsist_id": "edw3vt4xxz"
+},
+{
+"name": "Aurora Coop",
+"town": "Geneva",
+"state": "NE"
+},
+{
+"name": "Blackshirt Feeders",
+"town": "Haigler",
+"state": "NE",
+"agsist_id": "eg6acs4fj2"
+},
+{
+"name": "Bruning Grain & Feed Co. Inc.",
+"town": "Bruning",
+"state": "NE",
+"agsist_id": "env6bhp6gd"
+},
+{
+"name": "CHS - Holdrege",
+"town": "Holdrege",
+"state": "NE",
+"agsist_id": "env5v49mwn"
+},
+{
+"name": "CHS Grainland",
+"town": "Brule",
+"state": "NE"
+},
+{
+"name": "CHS M&M Coop",
+"town": "Brule",
+"state": "NE"
+},
+{
+"name": "CIE - Norfolk",
+"town": "Norfolk",
+"state": "NE",
+"agsist_id": "e8khh8xgmf"
+},
+{
+"name": "CPI Cooperative Producers Inc",
+"town": "David City",
+"state": "NE"
+},
+{
+"name": "CPI Cooperative Producers Inc",
+"town": "Fairmont",
+"state": "NE"
+},
+{
+"name": "CPI Cooperative Producers Inc",
+"town": "Roseland",
+"state": "NE",
+"agsist_id": "a00528"
+},
+{
+"name": "Cargill US",
+"town": "Blair",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Atkinson",
+"state": "NE",
+"agsist_id": "et8wdvavbv"
+},
+{
+"name": "Central Valley Ag",
+"town": "Bee",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Benedict",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Blair",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Bradshaw",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Columbus",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "David City",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Daykin",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Fremont",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Gresham",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Hartington",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Hooper",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Lincoln",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Oakland",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Polk",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Rising",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Scribner",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Seward",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Shelby",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Stromsburg",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Ulysses",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Utica",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "Waco",
+"state": "NE"
+},
+{
+"name": "Central Valley Ag",
+"town": "York",
+"state": "NE"
+},
+{
+"name": "Chief Ethanol",
+"town": "Lexington",
+"state": "NE",
+"agsist_id": "eb0fk4n8pf"
+},
+{
+"name": "Christensen Farms",
+"town": "Atkinson",
+"state": "NE",
+"agsist_id": "eyzy8ww0cg"
+},
+{
+"name": "Cooperative Supply Inc.",
+"town": "Leigh",
+"state": "NE",
+"agsist_id": "e5x2zz6n4n"
+},
+{
+"name": "Country Partners Coop",
+"town": "Anselmo",
+"state": "NE"
+},
+{
+"name": "Country Partners Coop",
+"town": "Arnold",
+"state": "NE"
+},
+{
+"name": "Country Partners Coop",
+"town": "David City",
+"state": "NE",
+"agsist_id": "a00339"
+},
+{
+"name": "Country Partners Coop",
+"town": "Farnam",
+"state": "NE"
+},
+{
+"name": "Country Partners Coop",
+"town": "Gothenburg",
+"state": "NE"
+},
+{
+"name": "Country Partners Coop",
+"town": "Merna",
+"state": "NE"
+},
+{
+"name": "Dixon Elevator",
+"town": "Randolph",
+"state": "NE",
+"agsist_id": "a00531"
+},
+{
+"name": "E Energy Adams, LLC",
+"town": "Adams",
+"state": "NE",
+"agsist_id": "ekg8ngnbrs"
+},
+{
+"name": "Elys Inc",
+"town": "Guide Rock",
+"state": "NE",
+"agsist_id": "egqmnh00z6"
+},
+{
+"name": "Farmers Co-Op Pilger",
+"town": "Wayne",
+"state": "NE",
+"agsist_id": "evmjprxpk1"
+},
+{
+"name": "Farmers Coop Lindsey",
+"town": "Lindsay",
+"state": "NE",
+"agsist_id": "ejwam0v2jv"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Adams",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Barneston",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Barneston",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Beatrice",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Beatrice",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Blue Springs",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Burchard",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Cordova",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "DAVID CITY",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Daykin",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Dorchester",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Emerald",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Exeter",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Fairmont",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Firth",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Hallam",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Jansen",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Kramer",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Lincoln",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Lincoln",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Lushton",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "McCool Junction",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Milford",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Milligan",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Odell",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Ohiowa",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "PAWNEE",
+"state": "NE",
+"agsist_id": "enxzefs03v"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Pickrell",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Pleasant Dale",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Plymouth",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Raymond",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Sterling",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Swanton",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Virginia",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "Wilber",
+"state": "NE"
+},
+{
+"name": "Farmers Coop of Dorchester",
+"town": "York",
+"state": "NE"
+},
+{
+"name": "Farmers Union Coop Supply",
+"town": "Stanton",
+"state": "NE",
+"agsist_id": "eqvp3cbmbb"
+},
+{
+"name": "Farmers Union Cooperative Co.",
+"town": "Friend",
+"state": "NE",
+"agsist_id": "eft4nkw8qj"
+},
+{
+"name": "First Rate Trade LLC",
+"town": "Dunbar",
+"state": "NE",
+"agsist_id": "ej9t1x95ft"
+},
+{
+"name": "First Rate Trade LLC",
+"town": "Wahoo",
+"state": "NE"
+},
+{
+"name": "Fordyce, Farmers Non-Stock Coop",
+"town": "Fordyce",
+"state": "NE",
+"agsist_id": "e5a0decnn0"
+},
+{
+"name": "Frenchman Valley Coop",
+"town": "Grant",
+"state": "NE"
+},
+{
+"name": "Frenchman Valley Coop",
+"town": "Oshkosh",
+"state": "NE",
+"agsist_id": "e91sptc0c5"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Adams",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Adams",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Avoca",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Bellwood",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Bennet",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Blair",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Brainard",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Bruno",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Burr",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Cedar Bluffs",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Ceresco",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Columbus",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Cook",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "David City",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "David City",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "David City",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Duncan",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Dwight",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Eagle",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Elk Creek",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Elmwood",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Garrison",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Greenwood",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Lincoln",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Manley",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Martell",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Mead",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Murdock",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Nebraska City",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "North Bend",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Osceola",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Palmyra",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Plattsmouth",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Prague",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Schuyler",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Silver Creek",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "St. Mary",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Syracuse",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Syracuse",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Tecumseh",
+"state": "NE",
+"agsist_id": "eazv4a08hw"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Tecumseh",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Wahoo",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Walton",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Waverly",
+"state": "NE"
+},
+{
+"name": "Frontier Cooperative",
+"town": "Weston",
+"state": "NE"
+},
+{
+"name": "Gottsch Cattle Company",
+"town": "Red Cloud",
+"state": "NE",
+"agsist_id": "e0bkd2msc6"
+},
+{
+"name": "Green America Biofuels",
+"town": "Ord",
+"state": "NE",
+"agsist_id": "efjfdx9yqs"
+},
+{
+"name": "Green Plains",
+"town": "Wood River",
+"state": "NE",
+"agsist_id": "a00517"
+},
+{
+"name": "Green Plains",
+"town": "York",
+"state": "NE"
+},
+{
+"name": "Husker Ag, LLC",
+"town": "Plainview",
+"state": "NE",
+"agsist_id": "a00495"
+},
+{
+"name": "KAAPA Ethanol Commodities LLC",
+"town": "Aurora",
+"state": "NE",
+"agsist_id": "eh8j9hqy13"
+},
+{
+"name": "Legacy Coop",
+"town": "Clinton",
+"state": "NE",
+"agsist_id": "egm1qg1rpy"
+},
+{
+"name": "Manning Grain Company",
+"town": "Fairmont",
+"state": "NE",
+"agsist_id": "ehywxcgpxb"
+},
+{
+"name": "Manning Grain Company",
+"town": "Fairmont",
+"state": "NE"
+},
+{
+"name": "Nebraska Corn Processing",
+"town": "Cambridge",
+"state": "NE",
+"agsist_id": "a00477"
+},
+{
+"name": "Niewohner Farms",
+"town": "Albion",
+"state": "NE",
+"agsist_id": "a00500"
+},
+{
+"name": "Norfolk Crush",
+"town": "Norfolk",
+"state": "NE",
+"agsist_id": "ecd1xcge2q"
+},
+{
+"name": "North Side Grain Co",
+"town": "Laurel",
+"state": "NE",
+"agsist_id": "ekqyyssqex"
+},
+{
+"name": "Ochsner Grain Co, Inc",
+"town": "Madison",
+"state": "NE",
+"agsist_id": "ef5zwqj9rj"
+},
+{
+"name": "POET Biorefining",
+"town": "Fairmont",
+"state": "NE"
+},
+{
+"name": "Pillen Family Farms",
+"town": "Hastings",
+"state": "NE",
+"agsist_id": "ekyj3f1xcv"
+},
+{
+"name": "Pride Grain",
+"town": "Long Pine",
+"state": "NE",
+"agsist_id": "eq3v8t5cbj"
+},
+{
+"name": "Sandhills Renewable Energy, LLC",
+"town": "Atkinson",
+"state": "NE",
+"agsist_id": "eke9xdwjbs"
+},
+{
+"name": "Siouxland Ethanol LLC",
+"town": "Jackson",
+"state": "NE",
+"agsist_id": "a00468"
+},
+{
+"name": "TAP Grain LLC",
+"town": "Trenton",
+"state": "NE",
+"agsist_id": "ebgvg6nad1"
+},
+{
+"name": "The Scoular Company",
+"town": "Fremont",
+"state": "NE"
+},
+{
+"name": "The Scoular Company",
+"town": "Grant",
+"state": "NE"
+},
+{
+"name": "The Scoular Company",
+"town": "Madrid",
+"state": "NE"
+},
+{
+"name": "The Scoular Company",
+"town": "Ogallala",
+"state": "NE"
+},
+{
+"name": "The Scoular Company",
+"town": "Paxton",
+"state": "NE"
+},
+{
+"name": "The Scoular Company",
+"town": "Wallace",
+"state": "NE"
+},
+{
+"name": "The Scoular Company",
+"town": "Wallace",
+"state": "NE",
+"agsist_id": "ecdpdt682w"
+},
+{
+"name": "Thomas Livestock Co",
+"town": "Broken Bow",
+"state": "NE",
+"agsist_id": "a00379"
+},
+{
+"name": "West Plains LLC",
+"town": "Omaha",
+"state": "NE"
+},
+{
+"name": "Western Cooperative Company",
+"town": "Bridgeport",
+"state": "NE",
+"agsist_id": "ej9j5wvfrr"
+},
+{
+"name": "Agrex Inc",
+"town": "Medina",
+"state": "NY",
+"agsist_id": "egbh456txy"
+},
+{
+"name": "Western New York Energy",
+"town": "Medina",
+"state": "NY",
+"agsist_id": "en6wffscss"
+},
+{
+"name": "Germantown",
+"town": "Germantown",
+"state": "OH",
+"agsist_id": "ek8y10be3z"
+},
+{
+"name": "ADM Grain",
+"town": "Columbus",
+"state": "OH"
+},
+{
+"name": "ADM Grain",
+"town": "Fostoria",
+"state": "OH"
+},
+{
+"name": "ADM Grain",
+"town": "Toledo",
+"state": "OH"
+},
+{
+"name": "Bambauer Fertilizer & Seed INC",
+"town": "New Knoxville",
+"state": "OH"
+},
+{
+"name": "Bambauer Fertilizer & Seed INC",
+"town": "Pemberton",
+"state": "OH",
+"agsist_id": "evqk7gtbv3"
+},
+{
+"name": "Brennco Pork Inc.",
+"town": "Elida",
+"state": "OH",
+"agsist_id": "ed8s5rwsmm"
+},
+{
+"name": "Brubaker Grain",
+"town": "Hamilton",
+"state": "OH",
+"agsist_id": "etdwj8p9df"
+},
+{
+"name": "Buckeye Feed and Grain",
+"town": "Dalton",
+"state": "OH",
+"agsist_id": "a00479"
+},
+{
+"name": "Buckley Bros",
+"town": "Wilmington",
+"state": "OH",
+"agsist_id": "e25d50yp34"
+},
+{
+"name": "Cargill US",
+"town": "Bloomingburg",
+"state": "OH"
+},
+{
+"name": "Cargill US",
+"town": "Chillicothe",
+"state": "OH"
+},
+{
+"name": "Cargill US",
+"town": "Circleville",
+"state": "OH"
+},
+{
+"name": "Cargill US",
+"town": "Lima",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Fredricktown",
+"state": "OH",
+"agsist_id": "a00383"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Marion",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Marion",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Mount Gilead",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Mount Vernon",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "New Bloomington",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Prospect",
+"state": "OH"
+},
+{
+"name": "Central Ohio Farmers Co-op",
+"town": "Waldo",
+"state": "OH"
+},
+{
+"name": "Cooper Farms, Inc.",
+"town": "Fort Recovery",
+"state": "OH",
+"agsist_id": "eyhtb3makj"
+},
+{
+"name": "Countyline Cooperative Inc.",
+"town": "Gibsonburg",
+"state": "OH"
+},
+{
+"name": "Countyline Cooperative Inc.",
+"town": "Pemberville",
+"state": "OH",
+"agsist_id": "erwmjzfz5y"
+},
+{
+"name": "Countyline Cooperative Inc.",
+"town": "Pemberville",
+"state": "OH"
+},
+{
+"name": "Countyline Cooperative Inc.",
+"town": "Risingsun",
+"state": "OH"
+},
+{
+"name": "Deerfield Ag Service",
+"town": "Massillon",
+"state": "OH",
+"agsist_id": "e5nn0jcasv"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Archbold",
+"state": "OH"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Glandorf",
+"state": "OH"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Hamler",
+"state": "OH"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Liberty Center",
+"state": "OH"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Napoleon",
+"state": "OH"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Ottawa",
+"state": "OH",
+"agsist_id": "eyea5c0zfy"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Wauseon",
+"state": "OH"
+},
+{
+"name": "Gerald Grain Center",
+"town": "Wauseon",
+"state": "OH"
+},
+{
+"name": "Gerber & Sons, Inc.",
+"town": "New Waterford",
+"state": "OH",
+"agsist_id": "e14f3ek54e"
+},
+{
+"name": "Heartland Feeds",
+"town": "West Mansfield",
+"state": "OH",
+"agsist_id": "e9mwpa259a"
+},
+{
+"name": "Heimerl Farms",
+"town": "Celina",
+"state": "OH",
+"agsist_id": "emtpsp7p1q"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Ada",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Arlington",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Cairo",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "De Graff",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Fletcher",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Kenton",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Marysville",
+"state": "OH",
+"agsist_id": "ebaz5px8p5"
+},
+{
+"name": "Heritage Cooperative",
+"town": "McCutchenville",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Mechanicsburg",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Nashport",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Richwood",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Springfield",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Upper Sandusky",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Urbana",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "Vanlue",
+"state": "OH"
+},
+{
+"name": "Heritage Cooperative",
+"town": "West Liberty",
+"state": "OH"
+},
+{
+"name": "Hord Elevator",
+"town": "Bucyrus",
+"state": "OH"
+},
+{
+"name": "Hord Elevator",
+"town": "Edison",
+"state": "OH"
+},
+{
+"name": "Hord Family Farms",
+"town": "Edison",
+"state": "OH",
+"agsist_id": "ewxrf1jyrv"
+},
+{
+"name": "Jennings-Gomer Equity Inc.",
+"town": "Columbus Grove",
+"state": "OH",
+"agsist_id": "e0yf1jq24x"
+},
+{
+"name": "Jennings-Gomer Equity Inc.",
+"town": "Fort Jennings",
+"state": "OH"
+},
+{
+"name": "Jennings-Gomer Equity Inc.",
+"town": "Gomer",
+"state": "OH"
+},
+{
+"name": "Kahle Supply & Feed Mill",
+"town": "Kalida",
+"state": "OH",
+"agsist_id": "a00390"
+},
+{
+"name": "Kalmbach Feeds",
+"town": "Upper Sandusky",
+"state": "OH"
+},
+{
+"name": "Keller Grain & Feed, Inc.",
+"town": "Greenville",
+"state": "OH",
+"agsist_id": "ebpj3xb98s"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Custar",
+"state": "OH"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Defiance",
+"state": "OH",
+"agsist_id": "ee0zt2qhkf"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Deshler",
+"state": "OH"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Findlay",
+"state": "OH"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Fostoria",
+"state": "OH"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "McComb",
+"state": "OH"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Mt. Blanchard",
+"state": "OH"
+},
+{
+"name": "Legacy Farmers Coop",
+"town": "Mt. Cory",
+"state": "OH"
+},
+{
+"name": "Loudonville Farmer Equity",
+"town": "Loudonville",
+"state": "OH",
+"agsist_id": "ebg4rwvjd3"
+},
+{
+"name": "Luckey Farmers, Inc.",
+"town": "Bascom",
+"state": "OH"
+},
+{
+"name": "Luckey Farmers, Inc.",
+"town": "Bowling Green",
+"state": "OH"
+},
+{
+"name": "Luckey Farmers, Inc.",
+"town": "Curtice",
+"state": "OH"
+},
+{
+"name": "Luckey Farmers, Inc.",
+"town": "Cygnet",
+"state": "OH"
+},
+{
+"name": "Luckey Farmers, Inc.",
+"town": "Graytown",
+"state": "OH"
+},
+{
+"name": "Luckey Farmers, Inc.",
+"town": "Haskins",
+"state": "OH",
+"agsist_id": "evf57aedd8"
+},
+{
+"name": "Mercer Landmark",
+"town": "Antwerp",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Celina",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Convoy",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Elgin",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Fort Recovery",
+"state": "OH",
+"agsist_id": "eq8bmm29jz"
+},
+{
+"name": "Mercer Landmark",
+"town": "Grover Hill",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Minster",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Paulding",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Payne",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Rockford",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "Sherwood",
+"state": "OH"
+},
+{
+"name": "Mercer Landmark",
+"town": "St Marys",
+"state": "OH"
+},
+{
+"name": "Northern Ohio Grain Coop, Inc.",
+"town": "Weston",
+"state": "OH",
+"agsist_id": "e2cphgcczt"
+},
+{
+"name": "Ottawa Feed and Grain Co.",
+"town": "Ottawa",
+"state": "OH",
+"agsist_id": "epcvdtj0az"
+},
+{
+"name": "POET Biorefining",
+"town": "Fostoria",
+"state": "OH"
+},
+{
+"name": "POET Biorefining",
+"town": "Leipsic",
+"state": "OH"
+},
+{
+"name": "Pandora Grain & Supply, Inc.",
+"town": "Beaverdam",
+"state": "OH",
+"agsist_id": "ej8m0ekd8f"
+},
+{
+"name": "Pandora Grain & Supply, Inc.",
+"town": "Bluffton",
+"state": "OH"
+},
+{
+"name": "Pettisville Grain",
+"town": "Delta",
+"state": "OH",
+"agsist_id": "egc3atjygm"
+},
+{
+"name": "Pettisville Grain",
+"town": "Pettisville",
+"state": "OH"
+},
+{
+"name": "Premier Grain, LLC",
+"town": "Jamestown",
+"state": "OH"
+},
+{
+"name": "Premier Grain, LLC",
+"town": "Sabina",
+"state": "OH"
+},
+{
+"name": "Premier Grain, LLC",
+"town": "South Salem",
+"state": "OH",
+"agsist_id": "ejpne6qb1a"
+},
+{
+"name": "Premier Grain, LLC",
+"town": "Wilmington",
+"state": "OH"
+},
+{
+"name": "Ridgeville Elevator",
+"town": "Fayette",
+"state": "OH"
+},
+{
+"name": "Ridgeville Elevator",
+"town": "Ridgeville Corners",
+"state": "OH",
+"agsist_id": "ec0zmbcgzc"
+},
+{
+"name": "Rudy, Inc.",
+"town": "Covington",
+"state": "OH",
+"agsist_id": "a00483"
+},
+{
+"name": "Scott Equity Exchange",
+"town": "Delphos",
+"state": "OH"
+},
+{
+"name": "Scott Equity Exchange",
+"town": "Scott",
+"state": "OH"
+},
+{
+"name": "Scott Equity Exchange",
+"town": "Van Wert",
+"state": "OH"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Harpster",
+"state": "OH",
+"agsist_id": "ezfe9zqja3"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Morral",
+"state": "OH"
+},
+{
+"name": "Star of the West Milling",
+"town": "Willard",
+"state": "OH"
+},
+{
+"name": "Stryker Farmers Exchange",
+"town": "Stryker",
+"state": "OH",
+"agsist_id": "ek87qatqw9"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Bellevue",
+"state": "OH",
+"agsist_id": "ek4spdqw1p"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Botkins",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Botkins, Ohio",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Clyde",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Fremont",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Galion",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Monroeville",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "New Washington",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "South Charleston",
+"state": "OH"
+},
+{
+"name": "Sunrise Cooperative",
+"town": "Uniopolis",
+"state": "OH"
+},
+{
+"name": "The Andersons",
+"town": "Maumee",
+"state": "OH"
+},
+{
+"name": "The Andersons",
+"town": "Metamora",
+"state": "OH"
+},
+{
+"name": "The Andersons",
+"town": "Toledo",
+"state": "OH"
+},
+{
+"name": "The Andersons",
+"town": "Toledo",
+"state": "OH"
+},
+{
+"name": "The Farmers Elevator Grain & Supply Assn.",
+"town": "New Bavaria",
+"state": "OH",
+"agsist_id": "esa5vzhgft"
+},
+{
+"name": "The Jewell Grain Co.",
+"town": "Defiance",
+"state": "OH",
+"agsist_id": "ehk2sxm0x3"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Alger",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Bucyrus",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Fostoria",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Kingston",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Logan",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Nevada",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "New Holland",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Radnor",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Toledo",
+"state": "OH",
+"agsist_id": "egma0h6vqf"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Upper Sandusky",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Upper Sandusky",
+"state": "OH"
+},
+{
+"name": "The Mennel Milling Company",
+"town": "Wharton",
+"state": "OH"
+},
+{
+"name": "United Equity,Inc.",
+"town": "Celina",
+"state": "OH",
+"agsist_id": "ena3dgq5v1"
+},
+{
+"name": "United Equity,Inc.",
+"town": "Delphos",
+"state": "OH"
+},
+{
+"name": "United Equity,Inc.",
+"town": "Spencerville",
+"state": "OH"
+},
+{
+"name": "Versova Grain",
+"town": "Johnstown",
+"state": "OH"
+},
+{
+"name": "Versova Grain",
+"town": "LaRue",
+"state": "OH"
+},
+{
+"name": "Walnut Hill Grain LLC",
+"town": "Shelby",
+"state": "OH"
+},
+{
+"name": "Walnut Hill Grain LLC",
+"town": "Shelby",
+"state": "OH",
+"agsist_id": "a00525"
+},
+{
+"name": "Wheaton Grain",
+"town": "Georgetown",
+"state": "OH",
+"agsist_id": "ez2gb1q60x"
+},
+{
+"name": "Whiteleather Grain LLC",
+"town": "Minerva",
+"state": "OH",
+"agsist_id": "ew1jt4sx1q"
+},
+{
+"name": "centerracoop",
+"town": "Hebron",
+"state": "OH",
+"agsist_id": "e2kcevf6a8"
+},
+{
+"name": "centerracoop",
+"town": "Hebron",
+"state": "OH"
+},
+{
+"name": "AG Choice",
+"town": "Afton",
+"state": "OK"
+},
+{
+"name": "AG Choice",
+"town": "Miami",
+"state": "OK"
+},
+{
+"name": "AG Choice",
+"town": "Welch",
+"state": "OK",
+"agsist_id": "ed05w3gp8x"
+},
+{
+"name": "Beachner Grain",
+"town": "Afton",
+"state": "OK"
+},
+{
+"name": "Beachner Grain",
+"town": "Miami",
+"state": "OK"
+},
+{
+"name": "Beachner Grain",
+"town": "Welch",
+"state": "OK"
+},
+{
+"name": "Bison Cooperative Association",
+"town": "Bison",
+"state": "OK",
+"agsist_id": "eh1dcardcw"
+},
+{
+"name": "CHS Western Oklahama",
+"town": "Frederick",
+"state": "OK",
+"agsist_id": "ej6cyj834z"
+},
+{
+"name": "CHS Western Oklahama",
+"town": "Hinton",
+"state": "OK"
+},
+{
+"name": "CHS Western Oklahama",
+"town": "Kingfisher",
+"state": "OK"
+},
+{
+"name": "CHS Western Oklahama",
+"town": "Okarche",
+"state": "OK"
+},
+{
+"name": "CHS Western Oklahama",
+"town": "Piedmont",
+"state": "OK"
+},
+{
+"name": "CO-OP Services, Inc.",
+"town": "Grandfield",
+"state": "OK",
+"agsist_id": "etnvt3zdj5"
+},
+{
+"name": "Cassidy Grain Company",
+"town": "Frederick",
+"state": "OK",
+"agsist_id": "evx4v2awk8"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Apache",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Banner",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Braman",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Chickasha",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Fort Cobb",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Newkirk",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Tuttle",
+"state": "OK"
+},
+{
+"name": "CoMark Equity Alliance LLC",
+"town": "Union City",
+"state": "OK"
+},
+{
+"name": "Farmers Coop Mill and Elevator - Carnegie",
+"town": "Carnegie",
+"state": "OK",
+"agsist_id": "e54cwjn400"
+},
+{
+"name": "Farmers Cooperative Association of Eldorado",
+"town": "Eldorado",
+"state": "OK",
+"agsist_id": "ep2cjnrdvb"
+},
+{
+"name": "Farmers Cooperative Exchange",
+"town": "New Cordell",
+"state": "OK",
+"agsist_id": "eapsvjr9qk"
+},
+{
+"name": "Farmers Cooperative Of Western Oklahoma",
+"town": "Custer City",
+"state": "OK",
+"agsist_id": "ey16q409ct"
+},
+{
+"name": "Humphreys Coop",
+"town": "Tipton",
+"state": "OK",
+"agsist_id": "e5q00frj93"
+},
+{
+"name": "Planters Co-op Lone Wolf",
+"town": "Hobart",
+"state": "OK",
+"agsist_id": "ekp9yfve30"
+},
+{
+"name": "Seaboard Foods",
+"town": "Guymon",
+"state": "OK",
+"agsist_id": "ed1bzr6tmg"
+},
+{
+"name": "Shawnee Milling Co",
+"town": "Cashion",
+"state": "OK",
+"agsist_id": "ev3yyf8nmr"
+},
+{
+"name": "Shawnee Milling Co",
+"town": "Minco",
+"state": "OK"
+},
+{
+"name": "Shawnee Milling Co",
+"town": "Okarche",
+"state": "OK"
+},
+{
+"name": "Shawnee Milling Co",
+"town": "Shawnee",
+"state": "OK"
+},
+{
+"name": "Sooner Plains Ag",
+"town": "Meno",
+"state": "OK",
+"agsist_id": "erv2g3n54m"
+},
+{
+"name": "State Line Grain",
+"town": "Manchester",
+"state": "OK",
+"agsist_id": "eyp2a1289g"
+},
+{
+"name": "Walters Co-op Elevator Assn",
+"town": "Walters",
+"state": "OK",
+"agsist_id": "e565h2t0sc"
+},
+{
+"name": "Addis Grain",
+"town": "Oro Medonte",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00498"
+},
+{
+"name": "Beechwood Agri Services",
+"town": "Parkhill",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00494"
+},
+{
+"name": "Bowling Green Farms",
+"town": "Amaranth",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00496"
+},
+{
+"name": "Clare-Mar Farms Limited",
+"town": "Wilsonville",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00463"
+},
+{
+"name": "Collwest Grain Ltd.",
+"town": "Collingwood",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00467"
+},
+{
+"name": "Forest Agri Services LTD.",
+"town": "Watford",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00508"
+},
+{
+"name": "Ganaraska Grain",
+"town": "Port Hope",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00458"
+},
+{
+"name": "Gowanlea LTD.",
+"town": "Sunderland",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00462"
+},
+{
+"name": "Great Lakes Grain",
+"town": "Minesing",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00526"
+},
+{
+"name": "Greenfield Global",
+"town": "Johnstown",
+"state": "ON",
+"country": "CA"
+},
+{
+"name": "Hensall Co-op",
+"town": "Hensall",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00515"
+},
+{
+"name": "Homeland Grain, Inc.",
+"town": "Burgessville",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00470"
+},
+{
+"name": "Judge Farms",
+"town": "Simcoe",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00457"
+},
+{
+"name": "Lang Farms, Ltd.",
+"town": "Chepstow",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00469"
+},
+{
+"name": "Les Young Farms Ltd.",
+"town": "Cargill",
+"state": "ON",
+"country": "CA",
+"agsist_id": "e3gc84e8mw"
+},
+{
+"name": "London Ag Commodities",
+"town": "Arthur",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00507"
+},
+{
+"name": "RKM Grain",
+"town": "Walkerton",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00456"
+},
+{
+"name": "Rolling Acres",
+"town": "Belmore",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00460"
+},
+{
+"name": "Sharedon Farms",
+"town": "Owen Sound",
+"state": "ON",
+"country": "CA",
+"agsist_id": "es2hwjpw8y"
+},
+{
+"name": "Shawridge Farms LTD",
+"town": "Arthur",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00503"
+},
+{
+"name": "Snobelen Farmers",
+"town": "Blyth",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00516"
+},
+{
+"name": "Stoneybrook Elevators",
+"town": "New Hamburg",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00472"
+},
+{
+"name": "Thompsons Limited",
+"town": "St. Marys",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00485"
+},
+{
+"name": "Wanstead Farmers Cooperative",
+"town": "Wyoming",
+"state": "ON",
+"country": "CA",
+"agsist_id": "a00518"
+},
+{
+"name": "Columbia Grain",
+"town": "Portland",
+"state": "OR",
+"agsist_id": "ewryyxqsra"
+},
+{
+"name": "Morrow County Grain Growers, Inc.",
+"town": "Lexington",
+"state": "OR",
+"agsist_id": "ekmta5p9pw"
+},
+{
+"name": "Martins Creek",
+"town": "Easton",
+"state": "PA",
+"agsist_id": "e0h7byvpvj"
+},
+{
+"name": "Ag Central",
+"town": "New Castle",
+"state": "PA",
+"agsist_id": "eqyzkaw9ts"
+},
+{
+"name": "Kalmbach Feeds",
+"town": "Shippensburg",
+"state": "PA",
+"agsist_id": "e2hhcemxx2"
+},
+{
+"name": "MCCULLOUGH GRAIN",
+"town": "Sharpsville",
+"state": "PA",
+"agsist_id": "eb1c9vzbdn"
+},
+{
+"name": "Pennsylvania Grain Processing, LLC",
+"town": "Clearfield",
+"state": "PA",
+"agsist_id": "eath1bk5k2"
+},
+{
+"name": "Triple-M-Farms",
+"town": "Lebanon",
+"state": "PA",
+"agsist_id": "e8nf5r8vxv"
+},
+{
+"name": "Greenfield Global",
+"town": "Varennes",
+"state": "QC",
+"country": "CA",
+"agsist_id": "a00505"
+},
+{
+"name": "AGrowStar",
+"town": "Estill",
+"state": "SC",
+"agsist_id": "e1mhnqhepz"
+},
+{
+"name": "C&M Hog Farm",
+"town": "Latta",
+"state": "SC",
+"agsist_id": "ezyn48sk0e"
+},
+{
+"name": "Northwest Grains International",
+"town": "Dillon",
+"state": "SC",
+"agsist_id": "e51xw0xyhs"
+},
+{
+"name": "AGP",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "AGP",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "AXESS Cooperative",
+"town": "Castlewood",
+"state": "SD",
+"agsist_id": "enxsz9dfph"
+},
+{
+"name": "Agtegra",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Aberdeen",
+"state": "SD",
+"agsist_id": "a00408"
+},
+{
+"name": "Agtegra",
+"town": "Andover",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Bowdle",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Bristol",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Faulkton",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Faulkton",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Houghton",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Ipswich",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Ipswich",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Leola",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Mansfield",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Mellette",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Northville",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Redfield",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Redfield",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Roscoe",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Tulare",
+"state": "SD"
+},
+{
+"name": "Agtegra",
+"town": "Warner",
+"state": "SD"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Aurora",
+"state": "SD"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Clark",
+"state": "SD"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Garden City",
+"state": "SD"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Toronto",
+"state": "SD",
+"agsist_id": "e49wtmm393"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Wallace",
+"state": "SD"
+},
+{
+"name": "Agwrx Cooperative",
+"town": "Webster",
+"state": "SD"
+},
+{
+"name": "CFE Cooperative Farmers Elevator",
+"town": "Hudson",
+"state": "SD"
+},
+{
+"name": "CHS - Northern Plains",
+"town": "Aberdeen",
+"state": "SD",
+"agsist_id": "edtjc79v8v"
+},
+{
+"name": "CHS Brandon",
+"town": "Brandon",
+"state": "SD"
+},
+{
+"name": "CHS Brandon",
+"town": "Canton",
+"state": "SD"
+},
+{
+"name": "CHS Brandon",
+"town": "Elkton",
+"state": "SD"
+},
+{
+"name": "CHS Brandon",
+"town": "Worthing",
+"state": "SD"
+},
+{
+"name": "CHS Farmers Alliance",
+"town": "Wagner",
+"state": "SD",
+"agsist_id": "e0kxw7sga4"
+},
+{
+"name": "Cargill US",
+"town": "Emery",
+"state": "SD"
+},
+{
+"name": "Cargill US",
+"town": "Yankton",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Canova",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Freeman",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Lyons",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Marion",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Montrose",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Mount Vernon",
+"state": "SD",
+"agsist_id": "a00530"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Salem",
+"state": "SD"
+},
+{
+"name": "Central Farmers Coop (CFC)",
+"town": "Viborg",
+"state": "SD"
+},
+{
+"name": "Country Grain Cooperative",
+"town": "Aberdeen",
+"state": "SD",
+"agsist_id": "e2x804dgnf"
+},
+{
+"name": "Country Pride Coop",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Country Pride Coop",
+"town": "Fairfax",
+"state": "SD",
+"agsist_id": "e00p6as2yp"
+},
+{
+"name": "Dakota Ethanol",
+"town": "Wentworth",
+"state": "SD",
+"agsist_id": "e53hxy4738"
+},
+{
+"name": "Dakota Growers Coop",
+"town": "Colton",
+"state": "SD"
+},
+{
+"name": "Dakota Growers Coop",
+"town": "Hartford",
+"state": "SD",
+"agsist_id": "ef1y5my5gh"
+},
+{
+"name": "Dakota Mill & Grain",
+"town": "Wall",
+"state": "SD",
+"agsist_id": "e1dtq2weka"
+},
+{
+"name": "Estelline Coop Grain",
+"town": "Estelline",
+"state": "SD",
+"agsist_id": "ebkhrh3r6v"
+},
+{
+"name": "Farmers Coop Elevator Rosholt",
+"town": "Rosholt",
+"state": "SD",
+"agsist_id": "evqch7za7y"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Alcester",
+"state": "SD"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Beresford",
+"state": "SD",
+"agsist_id": "e2wyjqap4w"
+},
+{
+"name": "Farmers Coop Society",
+"town": "Worthing",
+"state": "SD"
+},
+{
+"name": "Farmers Pride Cooperative",
+"town": "Avon",
+"state": "SD",
+"agsist_id": "epenwfp24y"
+},
+{
+"name": "Full Circle Ag",
+"town": "Aberdeen",
+"state": "SD",
+"agsist_id": "a00426"
+},
+{
+"name": "Glacial Lakes Energy, LLC",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Glacial Lakes Energy, LLC",
+"town": "Mina",
+"state": "SD"
+},
+{
+"name": "Glacial Lakes Energy, LLC",
+"town": "Watertown",
+"state": "SD",
+"agsist_id": "ea0yptjrgn"
+},
+{
+"name": "Hoven Equity Exchange",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Hoven Equity Exchange",
+"town": "Mina",
+"state": "SD"
+},
+{
+"name": "Hoven Equity Exchange",
+"town": "Onida",
+"state": "SD",
+"agsist_id": "ejsfbqmhhf"
+},
+{
+"name": "Howard Farmers Co-op",
+"town": "Howard",
+"state": "SD",
+"agsist_id": "estvc71bx6"
+},
+{
+"name": "James Valley Grain, LLC",
+"town": "Aberdeen",
+"state": "SD",
+"agsist_id": "a00429"
+},
+{
+"name": "Kaylor Grain Co Inc",
+"town": "Kaylor",
+"state": "SD"
+},
+{
+"name": "Kaylor Grain Co Inc",
+"town": "Tabor",
+"state": "SD",
+"agsist_id": "exx2cp8a2w"
+},
+{
+"name": "Lake Norden Farmers Elevator",
+"town": "Lake Norden",
+"state": "SD",
+"agsist_id": "eskeyh6zy9"
+},
+{
+"name": "Madison Farmer's Elevator",
+"town": "Madison",
+"state": "SD"
+},
+{
+"name": "Madison Farmer's Elevator",
+"town": "Ramona",
+"state": "SD",
+"agsist_id": "epmt5nr6tq"
+},
+{
+"name": "New Century FS",
+"town": "Yankton",
+"state": "SD",
+"agsist_id": "ecbm9ftfvy"
+},
+{
+"name": "NuGen Energy, LLC",
+"town": "Marion",
+"state": "SD",
+"agsist_id": "e011hgtdgf"
+},
+{
+"name": "Oahe Grain Corp",
+"town": "Onida",
+"state": "SD",
+"agsist_id": "eqyra5k2d3"
+},
+{
+"name": "POET Biorefining",
+"town": "Chancellor",
+"state": "SD"
+},
+{
+"name": "POET Biorefining",
+"town": "Groton",
+"state": "SD"
+},
+{
+"name": "POET Biorefining",
+"town": "Hudson",
+"state": "SD"
+},
+{
+"name": "POET Biorefining",
+"town": "Scotland",
+"state": "SD"
+},
+{
+"name": "Prairie Ag Partners",
+"town": "Oldham",
+"state": "SD",
+"agsist_id": "exg2hhnn5k"
+},
+{
+"name": "Prairie Grain Partners",
+"town": "Hitchcock",
+"state": "SD"
+},
+{
+"name": "Red River Energy",
+"town": "Rosholt",
+"state": "SD",
+"agsist_id": "ear80ntznz"
+},
+{
+"name": "Revillo Farmers Elevator",
+"town": "Revillo",
+"state": "SD",
+"agsist_id": "eh8syf6z79"
+},
+{
+"name": "Ringneck Energy",
+"town": "Onida",
+"state": "SD",
+"agsist_id": "ed4m7kjetp"
+},
+{
+"name": "South Dakota Soybean Processors",
+"town": "Mitchell",
+"state": "SD",
+"agsist_id": "e25xsbnxnx"
+},
+{
+"name": "South Dakota Soybean Processors",
+"town": "Volga",
+"state": "SD"
+},
+{
+"name": "Southeast Farmers Co-op",
+"town": "Beresford",
+"state": "SD"
+},
+{
+"name": "Southeast Farmers Co-op",
+"town": "Centerville",
+"state": "SD"
+},
+{
+"name": "Southeast Farmers Co-op",
+"town": "Elk Point",
+"state": "SD"
+},
+{
+"name": "Southeast Farmers Co-op",
+"town": "Meckling",
+"state": "SD",
+"agsist_id": "er2pk3xj3t"
+},
+{
+"name": "Stickney Coop Elevator",
+"town": "Stickney",
+"state": "SD",
+"agsist_id": "expjp2k049"
+},
+{
+"name": "Valley Springs Farmers Coop",
+"town": "Valley Springs",
+"state": "SD",
+"agsist_id": "ehxkgda35t"
+},
+{
+"name": "West-Con",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Wheaton Dumont Co-op",
+"town": "Aberdeen",
+"state": "SD"
+},
+{
+"name": "Wheaton Dumont Co-op",
+"town": "Britton",
+"state": "SD"
+},
+{
+"name": "Louis Dreyfus - Yorkton",
+"town": "Yorkton",
+"state": "SK",
+"country": "CA",
+"agsist_id": "a00491"
+},
+{
+"name": "ADM Grain",
+"town": "Dyersburg",
+"state": "TN"
+},
+{
+"name": "ADM Grain",
+"town": "Jackson",
+"state": "TN"
+},
+{
+"name": "Cargill US",
+"town": "Halls",
+"state": "TN"
+},
+{
+"name": "Consolidated Grain & Barge",
+"town": "Dyersburg",
+"state": "TN"
+},
+{
+"name": "Obion Grain",
+"town": "Kenton",
+"state": "TN"
+},
+{
+"name": "Obion Grain",
+"town": "Union City",
+"state": "TN",
+"agsist_id": "a00511"
+},
+{
+"name": "Robinson & Belew Inc",
+"town": "Sharon",
+"state": "TN",
+"agsist_id": "en2607mva1"
+},
+{
+"name": "Rutherford Farmers Coop",
+"town": "Murfreesboro",
+"state": "TN",
+"agsist_id": "etz3r3889v"
+},
+{
+"name": "Tyson Local Grain Services",
+"town": "Kenton",
+"state": "TN",
+"agsist_id": "e79yss2txx"
+},
+{
+"name": "Woodall Grain",
+"town": "Decherd",
+"state": "TN",
+"agsist_id": "ezyxc50j72"
+},
+{
+"name": "Dumas Co-op Elevators",
+"town": "Dumas",
+"state": "TX"
+},
+{
+"name": "Dumas Co-op Elevators",
+"town": "Dumas",
+"state": "TX"
+},
+{
+"name": "Dumas Co-op Elevators",
+"town": "Dumas",
+"state": "TX",
+"agsist_id": "a00486"
+},
+{
+"name": "Dumas Co-op Elevators",
+"town": "Dumas",
+"state": "TX"
+},
+{
+"name": "Flatlands Grain",
+"town": "Kress",
+"state": "TX",
+"agsist_id": "eabttm2vmw"
+},
+{
+"name": "Muennink Grain",
+"town": "LaCoste",
+"state": "TX",
+"agsist_id": "ejr4jpdmgv"
+},
+{
+"name": "PCE Prod Coop",
+"town": "Boothe Spur",
+"state": "TX",
+"agsist_id": "e97x0q124n"
+},
+{
+"name": "Skyland Grain",
+"town": "Dumas",
+"state": "TX",
+"agsist_id": "e39bqrj5cx"
+},
+{
+"name": "Skyland Grain",
+"town": "Sunray",
+"state": "TX"
+},
+{
+"name": "Uvalde County Farmers Coop",
+"town": "Knippa",
+"state": "TX",
+"agsist_id": "e632r5kysy"
+},
+{
+"name": "Scoular Co - West",
+"town": "Pleasant View",
+"state": "UT",
+"agsist_id": "ewfsdz31xg"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Petersburg",
+"state": "VA"
+},
+{
+"name": "Smithfield Grain - East",
+"town": "Waverly",
+"state": "VA"
+},
+{
+"name": "The Scoular Company",
+"town": "Windsor",
+"state": "VA",
+"agsist_id": "e5zcwmdcpc"
+},
+{
+"name": "ADM Grain",
+"town": "Cheney",
+"state": "WA"
+},
+{
+"name": "CHS SunBasin Growers",
+"town": "Connell",
+"state": "WA"
+},
+{
+"name": "CHS SunBasin Growers",
+"town": "Kennewick",
+"state": "WA"
+},
+{
+"name": "CHS SunBasin Growers",
+"town": "Moses Lake",
+"state": "WA",
+"agsist_id": "a00527"
+},
+{
+"name": "CHS SunBasin Growers",
+"town": "Othello",
+"state": "WA"
+},
+{
+"name": "Eppich Grain Inc",
+"town": "Basin City",
+"state": "WA"
+},
+{
+"name": "Eppich Grain Inc",
+"town": "Mesa",
+"state": "WA"
+},
+{
+"name": "Eppich Grain Inc",
+"town": "Mesa",
+"state": "WA",
+"agsist_id": "eb7x1xh3se"
+},
+{
+"name": "HighLine Grain Growers, Inc",
+"town": "Douglas",
+"state": "WA",
+"agsist_id": "emkd8es6s3"
+},
+{
+"name": "HighLine Grain Growers, Inc",
+"town": "Farmer",
+"state": "WA"
+},
+{
+"name": "Horse Heaven Grain",
+"town": "Roosevelt",
+"state": "WA",
+"agsist_id": "e5hsj561wj"
+},
+{
+"name": "Inland Empire Milling Company Inc",
+"town": "St John",
+"state": "WA",
+"agsist_id": "e2eg988zm4"
+},
+{
+"name": "Northwest Grain Growers",
+"town": "Walla Walla",
+"state": "WA",
+"agsist_id": "etv7nt25m9"
+},
+{
+"name": "Pomeroy Grain",
+"town": "Pomeroy",
+"state": "WA",
+"agsist_id": "e2fegmr7pm"
+},
+{
+"name": "Ritzville Warehouse Co",
+"town": "Ritzville",
+"state": "WA",
+"agsist_id": "emgwjnydqf"
+},
+{
+"name": "Tri-Cities Grain, LLC.",
+"town": "Pasco",
+"state": "WA",
+"agsist_id": "a00432"
+},
+{
+"name": "Uniontown Cooperative Association",
+"town": "Uniontown",
+"state": "WA",
+"agsist_id": "a00433"
+},
+{
+"name": "ACE Ethanol",
+"town": "Stanley",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Baldwin",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Belleville",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Cottage Grove",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Durand",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Elmwood",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Evansville",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Fall Creek",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Fall River",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Hager City",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Menomonie",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Mondovi",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "New Richmond",
+"state": "WI",
+"agsist_id": "ejz1kpgsh4"
+},
+{
+"name": "ALCIVIA",
+"town": "Osseo",
+"state": "WI"
+},
+{
+"name": "ALCIVIA",
+"town": "Whitewater",
+"state": "WI"
+},
+{
+"name": "Adell Cooperative",
+"town": "Adell",
+"state": "WI",
+"agsist_id": "errpxgcweh"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Adams",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Auburndale",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Blair",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Clintonville",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Hixton",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Mauston",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Stratford",
+"state": "WI",
+"agsist_id": "ec6jtyhz9v"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Tomah",
+"state": "WI"
+},
+{
+"name": "Allied Cooperative, WI",
+"town": "Wisconsin Dells",
+"state": "WI"
+},
+{
+"name": "Aztalan Bio LLC",
+"town": "Johnson Creek",
+"state": "WI",
+"agsist_id": "eer4hmne38"
+},
+{
+"name": "Badger Grain Supply",
+"town": "Wheeler",
+"state": "WI",
+"agsist_id": "ephwex6d49"
+},
+{
+"name": "Big River Resources",
+"town": "Boyceville",
+"state": "WI"
+},
+{
+"name": "Burnett Dairy Cooperative",
+"town": "Grantsburg",
+"state": "WI",
+"agsist_id": "e1e1bgnk4j"
+},
+{
+"name": "CDR Farms, LLC",
+"town": "Bloomer",
+"state": "WI",
+"agsist_id": "eh8h7h57g5"
+},
+{
+"name": "Cadott Grain Service- Cadott, WI",
+"town": "Cadott",
+"state": "WI",
+"agsist_id": "e1wq5a9anx"
+},
+{
+"name": "Country Visions Coop",
+"town": "Black Creek",
+"state": "WI"
+},
+{
+"name": "Country Visions Coop",
+"town": "Chilton",
+"state": "WI"
+},
+{
+"name": "Country Visions Coop",
+"town": "Readfield",
+"state": "WI"
+},
+{
+"name": "Country Visions Coop",
+"town": "Wrightstown",
+"state": "WI",
+"agsist_id": "ecvjjtq63k"
+},
+{
+"name": "Cushing Cooperative",
+"town": "Cushing",
+"state": "WI",
+"agsist_id": "ezsvwq42aq"
+},
+{
+"name": "Duffy Grain Inc.",
+"town": "Columbus",
+"state": "WI"
+},
+{
+"name": "Duffy Grain Inc.",
+"town": "Marshall",
+"state": "WI",
+"agsist_id": "e65pn6yxad"
+},
+{
+"name": "Dummer's Grain Service & Buck County Grain",
+"town": "Holmen",
+"state": "WI",
+"agsist_id": "a00471"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Jefferson",
+"state": "WI"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Monroe",
+"state": "WI"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Monroe",
+"state": "WI"
+},
+{
+"name": "Eastland Feed & Grain Inc.",
+"town": "Shullsburg",
+"state": "WI"
+},
+{
+"name": "Farmers Grain & Feed, LLC.",
+"town": "Allenton",
+"state": "WI",
+"agsist_id": "ettd1jt742"
+},
+{
+"name": "Fox River Valley Ethanol LLC",
+"town": "Oshkosh",
+"state": "WI",
+"agsist_id": "enn1c26w11"
+},
+{
+"name": "Hartmann Farms LLC",
+"town": "Lodi",
+"state": "WI",
+"agsist_id": "ebqq3nbf3x"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Cuba City",
+"state": "WI"
+},
+{
+"name": "Innovative Ag Services",
+"town": "Prairie Du Chien",
+"state": "WI"
+},
+{
+"name": "Insight FS",
+"town": "Ixonia",
+"state": "WI"
+},
+{
+"name": "Insight FS",
+"town": "Jefferson",
+"state": "WI"
+},
+{
+"name": "Insight FS",
+"town": "Spring Green",
+"state": "WI",
+"agsist_id": "efaeskdr7n"
+},
+{
+"name": "Jennie-o Turkey Store",
+"town": "Barron",
+"state": "WI"
+},
+{
+"name": "Maribel Grain Co",
+"town": "Maribel",
+"state": "WI",
+"agsist_id": "a00504"
+},
+{
+"name": "Medford Cooperative",
+"town": "Medford",
+"state": "WI",
+"agsist_id": "eaptfre4ay"
+},
+{
+"name": "Melrose Farm Service Inc",
+"town": "Melrose",
+"state": "WI"
+},
+{
+"name": "Melrose Farm Service Inc",
+"town": "Sparta",
+"state": "WI",
+"agsist_id": "ey7xnsbpb2"
+},
+{
+"name": "Meyer Brothers Grain",
+"town": "Elk Mound",
+"state": "WI",
+"agsist_id": "a00478"
+},
+{
+"name": "Midwest Commodity Services Inc.",
+"town": "Baldwin",
+"state": "WI"
+},
+{
+"name": "Midwest Commodity Services Inc.",
+"town": "Wheeler",
+"state": "WI",
+"agsist_id": "a00490"
+},
+{
+"name": "Nutrition Service Co., LLC.",
+"town": "Embarrass",
+"state": "WI"
+},
+{
+"name": "Nutrition Service Co., LLC.",
+"town": "Seymour",
+"state": "WI",
+"agsist_id": "efqfm8khj2"
+},
+{
+"name": "Pilgrims Gold N Plump",
+"town": "Arcadia",
+"state": "WI",
+"agsist_id": "en60nwypx8"
+},
+{
+"name": "Premier Co-op",
+"town": "Mazomanie",
+"state": "WI"
+},
+{
+"name": "Premier Co-op",
+"town": "Mineral Point",
+"state": "WI"
+},
+{
+"name": "Premier Co-op",
+"town": "Richland Center",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Adams",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Auburndale",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Blair",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Hixton",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Mauston",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Stratford",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Tomah",
+"state": "WI"
+},
+{
+"name": "ProVision Partners",
+"town": "Wisconsin Rapids",
+"state": "WI",
+"agsist_id": "e1q9mmfcav"
+},
+{
+"name": "Quality Roasting, Inc.",
+"town": "Owen",
+"state": "WI"
+},
+{
+"name": "Reddy Ag Service",
+"town": "Stitzer",
+"state": "WI",
+"agsist_id": "a00450"
+},
+{
+"name": "Rio Creek Feed Mill",
+"town": "Luxemburg",
+"state": "WI",
+"agsist_id": "e0d18tvve7"
+},
+{
+"name": "River Country Co-Op",
+"town": "Athens",
+"state": "WI"
+},
+{
+"name": "River Country Co-Op",
+"town": "Bloomer",
+"state": "WI"
+},
+{
+"name": "River Country Co-Op",
+"town": "Boyd",
+"state": "WI"
+},
+{
+"name": "River Country Co-Op",
+"town": "Dorchester",
+"state": "WI"
+},
+{
+"name": "River Country Co-Op",
+"town": "Marathon",
+"state": "WI",
+"agsist_id": "e77q561ens"
+},
+{
+"name": "River Country Co-Op",
+"town": "Owen",
+"state": "WI"
+},
+{
+"name": "River Country Co-Op",
+"town": "Sheldon",
+"state": "WI"
+},
+{
+"name": "River Country Co-Op",
+"town": "Wausau",
+"state": "WI"
+},
+{
+"name": "Riverdale Ag Service",
+"town": "Muscoda",
+"state": "WI",
+"agsist_id": "erv67tqxqz"
+},
+{
+"name": "Rooney Grain",
+"town": "Chippewa Falls",
+"state": "WI",
+"agsist_id": "ex2gn12qmh"
+},
+{
+"name": "See-Mor Grain",
+"town": "Darlington",
+"state": "WI",
+"agsist_id": "efertg0pdn"
+},
+{
+"name": "Sparta Co-op Service",
+"town": "Sparta",
+"state": "WI",
+"agsist_id": "ekyvzeabhq"
+},
+{
+"name": "Total Grain Services, LLC",
+"town": "Wrightstown",
+"state": "WI",
+"agsist_id": "a00488"
+},
+{
+"name": "United Cooperative",
+"town": "Markesan",
+"state": "WI",
+"agsist_id": "esqmq138rx"
+},
+{
+"name": "United Wisconsin Grain Producers",
+"town": "Friesland",
+"state": "WI",
+"agsist_id": "a00476"
+},
+{
+"name": "United Wisconsin Grain Producers",
+"town": "Friesland",
+"state": "WI"
+},
+{
+"name": "Walsh Grain Farms, Inc.",
+"town": "Mauston",
+"state": "WI",
+"agsist_id": "ean2gdbbep"
+},
+{
+"name": "West Bend Elevator",
+"town": "West Bend",
+"state": "WI",
+"agsist_id": "enxhdh8vhz"
+},
+{
+"name": "Wheaton Grain",
+"town": "Boyceville",
+"state": "WI"
+},
+{
+"name": "Wheaton Grain",
+"town": "Chippewa Falls",
+"state": "WI"
+},
+{
+"name": "Winchester Ag Service, Inc",
+"town": "Chippewa Falls",
+"state": "WI",
+"agsist_id": "eq60vezx68"
+},
+{
+"name": "Wolf River Grain LLC",
+"town": "Stevens Point",
+"state": "WI",
+"agsist_id": "ef1x183z59"
+},
+{
+"name": "Frenchman Valley Coop",
+"town": "Burns",
+"state": "WY"
+},
+{
+"name": "Frenchman Valley Coop",
+"town": "Pine Bluffs",
+"state": "WY"
+},
+{
+"name": "PineBluffs Feed & Grain",
+"town": "Pine Bluffs",
+"state": "WY",
+"agsist_id": "esjpqqqkr4"
+},
+{
+"name": "The Maschhoffs",
+"town": "Albin",
+"state": "WY",
+"agsist_id": "ed5sam9fkx"
+}
+]
+}
