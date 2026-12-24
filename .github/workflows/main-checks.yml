@@ -90,9 +90,6 @@ jobs:
           node-version: '22'
       - name: Python packages
         run: pip install --quiet --disable-pip-version-check pillow==12.3.0 numpy==2.5.3 openpyxl==3.1.5 pypdf==6.17.0
-      # The farm sale pages read the buyer and seller names, which live only in the private store (Dec 24, 2026: a
-      # rebuild here without them wrote the Illinois buyer findings from zero names). The land sales builder refuses
-      # to build when they are missing, so a failed restore costs only that set.
       - name: Farm sale names from the private store
         continue-on-error: true
         env:
