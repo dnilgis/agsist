@@ -29,7 +29,8 @@
       if(!rows&&zero)rows=[z,z,z];
       if(!rows)return head+'<p style="margin:0 0 .5rem;color:var(--text-dim)">The Drought Monitor has no county figure for this county on the map valid '+esc(day(w.valid))+'.</p>';
       var now=rows[0],wk1=rows[1],wk4=rows[2];
-      var old=(Date.now()-Date.parse(w.valid+'T00:00:00Z'))/864e5>9;
+      /* late: the one rule the national line uses (fold/drought.js dmLate, loaded first): Thursday's release plus the fetch's grace */
+      var old=window.__dmLate?__dmLate(w,Date.now()):false;
       var t='<table class="dm-wk"><thead><tr><th scope="col">Share of the county</th><th scope="col">Map valid '+esc(day(w.valid))+'</th><th scope="col">vs a week before</th><th scope="col">vs 4 weeks before</th></tr></thead><tbody>';
       for(var i=0;i<5;i++)t+='<tr><td>'+ROWS[i]+'</td><td><strong>'+f1(now[i])+'%</strong></td><td>'+chg(now[i],wk1&&wk1[i])+'</td><td>'+chg(now[i],wk4&&wk4[i])+'</td></tr>';
       t+='</tbody></table>';
@@ -115,6 +116,14 @@
       for(var y=+d.first_year;y<=+d.last_full_year;y++){if(!s[y]||s[y].maps<40)o.push(y);}
       return o;
     }
+    /* The newest map in a year's running count: the Drought Monitor dates a map every Tuesday, so map n is the
+       year's first Tuesday plus n-1 weeks (scripts/build_atlas_pages.py drought_map_thru). The Atlas count can trail
+       this week's map, so the date says how far it reaches. */
+    function mapThru(py){
+      var y=+py.year,n=+py.maps;if(!(y>1999&&n>0))return '';
+      var j=Date.UTC(y,0,1),d=new Date(j+(((2-new Date(j).getUTCDay())+7)%7+7*(n-1))*864e5);
+      return d.getUTCFullYear()===y?d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):'';
+    }
     function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
     function n(x){return Number(x).toLocaleString('en-US');}
     function loadIdx(){
@@ -150,7 +159,7 @@
         var miss=missingYears(d),exc=miss.length?' except '+miss.join(', '):'';
         var py=d.partial_year,last=d.series&&d.series[String(d.last_full_year)],w=d.weeks||{},wy=d.worst_year;
         var rows=[];
-        if(py)rows.push(py.year+' so far: '+py.d2+' of '+py.maps+' weekly maps');
+        if(py)rows.push(py.year+' so far: '+py.d2+' of '+py.maps+' weekly maps'+(mapThru(py)?', through '+mapThru(py):''));
         if(last)rows.push(d.last_full_year+': '+last.d2+' of '+last.maps+' weekly maps');
         if(w.counted)rows.push(d.first_year+'\u2013'+d.last_full_year+exc+': '+n(w.d2)+' of '+n(w.counted)+' weekly maps ('+w.share_d2_pct+'%)'+(w.d3!=null?'; '+n(w.d3)+' of them at D3 or worse':''));
         if(miss.length)rows.push(miss.join(', ')+' left out: the Atlas copy of that year is incomplete, so it is in no total here');
@@ -166,7 +175,20 @@
           if(!r.ok)return;var l=document.getElementById('dm-county-links');
           if(l&&q.value===h[1])l.insertAdjacentHTML('beforeend',' &middot; <a href="'+esc(rain)+'" style="color:var(--gold)">Rain so far this year</a>');
         }).catch(function(){});
-      }).catch(function(){out.textContent='That county\u2019s record did not load. Try again.';});
+      }).catch(function(){
+        /* the Atlas file (another host) did not load: this week's numbers come from this site's own file, so they
+           still show; only the since-2000 record is withheld. A place saved on this device fills the box as the
+           page loads, so there the one line stays: a whole box arriving late would push the map down. */
+        if(saved){if(q.value===h[1])out.textContent='That county\u2019s record did not load. Try again.';return;}
+        wkP.then(function(w){
+          if(q.value!==h[1])return;
+          if(!saved)remember(h);
+          out.innerHTML=note+'<strong>'+esc(h[1])+'</strong>'+weekHtml(w,h[0])+'<div id="dm-county-rain"></div>'+streakHtml(w,h[0])
+            +'<div style="font-weight:700;margin:.1rem 0 .15rem">Since 2000</div>That county&rsquo;s record since 2000 did not load. Try again. '
+            +'<a href="'+esc(h[2])+'" style="color:var(--gold)">Full county record in the Atlas</a>';
+          loadRain(h);
+        });
+      });
     }
     function loadRain(h){
       var st=String(h[1]).split(', ').pop().toLowerCase();

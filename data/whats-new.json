@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-25-friday-chart-cash-rent",
+   "date": "2026-12-25",
+   "title": "Friday Chart: cash rent slipped",
+   "line": "Iowa cash rent fell from $276 to $271 an acre in two years, Illinois from $269 to $261. The median U.S. county rose $1 from 2025. Six states, to save or print.",
+   "link": "/infographic/"
+  },
+  {
    "id": "2026-12-23-cot-next-unset",
    "date": "2026-12-23",
    "title": "Funds report: next date not set",
@@ -84,6 +91,13 @@
    "title": "The Daily quotes settles",
    "line": "AGSIST Daily now gives each futures price as the last settle out, with its day, and says when the next settles post. Price alerts name the time of the price.",
    "link": "/daily"
+  },
+  {
+   "id": "2026-12-21-drought-d0-words",
+   "date": "2026-12-21",
+   "title": "Drought: abnormally dry is not drought",
+   "line": "County drought lines call a move between none and D0 drier or less dry, not worse or eased. The county box keeps this week's numbers if the record since 2000 fails.",
+   "link": "/rain#drought"
   },
   {
    "id": "2026-12-21-futures-holiday-hours",
