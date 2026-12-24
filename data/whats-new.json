@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-23-cot-next-unset",
+   "date": "2026-12-23",
+   "title": "Funds report: next date not set",
+   "line": "CFTC has not set a day for the Christmas-week funds report. The page says so and names the next day CFTC lists, Dec 30.",
+   "link": "/cot"
+  },
+  {
    "id": "2026-12-23-honest-price-reader",
    "date": "2026-12-23",
    "title": "How futures prices are read",
