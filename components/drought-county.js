@@ -177,7 +177,9 @@
         }).catch(function(){});
       }).catch(function(){
         /* the Atlas file (another host) did not load: this week's numbers come from this site's own file, so they
-           still show; only the since-2000 record is withheld */
+           still show; only the since-2000 record is withheld. A place saved on this device fills the box as the
+           page loads, so there the one line stays: a whole box arriving late would push the map down. */
+        if(saved){if(q.value===h[1])out.textContent='That county\u2019s record did not load. Try again.';return;}
         wkP.then(function(w){
           if(q.value!==h[1])return;
           if(!saved)remember(h);
