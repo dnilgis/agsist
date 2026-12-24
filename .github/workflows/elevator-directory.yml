@@ -36,14 +36,14 @@ jobs:
           python-version: "3.12"
       - name: Selftest
         run: |
-          python scripts/build_elevator_directory.py --selftest
-          python scripts/build_elevator_contacts.py --selftest
+          python3 scripts/dev/quiet.py directory-selftest -- python scripts/build_elevator_directory.py --selftest
+          python3 scripts/dev/quiet.py contacts-selftest -- python scripts/build_elevator_contacts.py --selftest
       - name: Build the directory
         run: |
           mkdir -p private/data
-          python scripts/build_elevator_directory.py --report private/data/elevator-directory-report.json
-          python scripts/build_elevator_contacts.py
-          python scripts/build_elevator_directory.py --check data/elevator-directory.json
+          python3 scripts/dev/quiet.py elevator-directory -- python scripts/build_elevator_directory.py --report private/data/elevator-directory-report.json
+          python3 scripts/dev/quiet.py elevator-contacts -- python scripts/build_elevator_contacts.py
+          python3 scripts/dev/quiet.py directory-check -- python scripts/build_elevator_directory.py --check data/elevator-directory.json
       - name: Report to the private repo
         if: github.event.inputs.dry_run != 'true'
         continue-on-error: true
