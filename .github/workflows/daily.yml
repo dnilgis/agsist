@@ -513,7 +513,8 @@ jobs:
         run: python scripts/briefing_gate.py data/daily.json --prices data/prices.json
 
       - name: Notify critic status
-        if: always()
+        # only when the generator wrote today's issue: a held or failed run would read the day before's daily.json (a generator failure is reported by "Tell Sig which check held the Daily")
+        if: always() && steps.gen.outcome == 'success'
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
