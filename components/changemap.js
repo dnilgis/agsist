@@ -138,7 +138,7 @@
     Object.keys(f.by).forEach(function (k) {
       var o = f.by[k], d = o.d;
       by[k] = { k: o.k, t: !d || d.status !== 'ok' ? (d ? d.why : 'no drought map') :
-        (d.dir === 'held' ? 'held at ' + catWords(d.now) : (d.dir === 'worse' ? 'worse, ' : 'eased, ') + catWords(d.now) + ' from ' + catWords(d.was)) + ' (' + md(d.valid) + ' map)' };
+        (d.dir === 'held' ? (d.now < 0 ? 'held, ' : 'held at ') + catWords(d.now) : L.dryOnly && L.dryOnly(d) ? (d.dir === 'worse' ? 'drier, ' : 'less dry, ') + 'abnormally dry (D0), not drought' : (d.dir === 'worse' ? 'worse, ' : 'eased, ') + catWords(d.now) + ' from ' + catWords(d.was)) + ' (' + md(d.valid) + ' map)' };
     });
     var n = f.n;
     return { by: by, n: n, key: [['worse', 'Worse'], ['better', 'Eased'], ['held', 'Held'], ['none', 'No map']],
