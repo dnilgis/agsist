@@ -3,26 +3,26 @@
  "generated": "2026-12-24",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 1732,
+  "live_boards": 1741,
   "with_parent": 5,
-  "with_dest": 122,
+  "with_dest": 120,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4
   },
   "dest_by_brand": {
-   "ADM": 25,
-   "AGP": 29,
-   "Big River": 6,
+   "ADM": 27,
+   "AGP": 25,
+   "Big River": 5,
    "Bunge": 4,
-   "CGB": 9,
-   "Cargill": 20,
+   "CGB": 10,
+   "Cargill": 18,
    "Green Plains": 3,
    "Ingredion": 2,
-   "Marquis": 5,
+   "Marquis": 6,
    "POET": 11,
    "Valero": 3,
-   "Viserion": 5
+   "Viserion": 6
   },
   "board_pages_with_other_firms": 1
  },
@@ -302,54 +302,49 @@
    "dest": "Viserion",
    "dv": "location"
   },
+  "fsgrain-admclintoncorn": {
+   "elevId": "ekz8tqgy53",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-admmorris": {
+   "elevId": "e3ej6cs9hz",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-admnortherncrossing": {
+   "elevId": "ecm7acw3qj",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-admottawa": {
+   "elevId": "ezqh7mnh0v",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-cgbalbany": {
+   "elevId": "e9xs287xs7",
+   "dest": "CGB",
+   "dv": "location"
+  },
+  "fsgrain-cgbhennepin": {
+   "elevId": "e11v66p39b",
+   "dest": "CGB",
+   "dv": "location"
+  },
+  "fsgrain-marquis": {
+   "elevId": "eww8kvctrk",
+   "dest": "Marquis",
+   "dv": "location"
+  },
+  "fsgrain-viserionsavanna": {
+   "elevId": "eq4pgrxk46",
+   "dest": "Viserion",
+   "dv": "location"
+  },
   "fullcircleag-agpaberdeen": {
    "elevId": "ebn7vhdmrb",
    "dest": "AGP",
-   "dv": "location"
-  },
-  "hovenequity-agpdirectship": {
-   "elevId": "e5x4qs87tx",
-   "dest": "AGP",
-   "dv": "location"
-  },
-  "innovativeag-admclint": {
-   "elevId": "e8sr5vk66t",
-   "dest": "ADM",
-   "dv": "location"
-  },
-  "innovativeag-admcr": {
-   "elevId": "e4ycsntf4k",
-   "dest": "ADM",
-   "dv": "location"
-  },
-  "innovativeag-agpeagle": {
-   "elevId": "e4q853gs8j",
-   "dest": "AGP",
-   "dv": "location"
-  },
-  "innovativeag-agpmason": {
-   "elevId": "e49yjwzwvv",
-   "dest": "AGP",
-   "dv": "location"
-  },
-  "innovativeag-bigriver": {
-   "elevId": "eyty9ww9kr",
-   "dest": "Big River",
-   "dv": "location"
-  },
-  "innovativeag-cargillcr": {
-   "elevId": "edjnjd3gx5",
-   "dest": "Cargill",
-   "dv": "location"
-  },
-  "innovativeag-cargillif": {
-   "elevId": "epdpaqe1wa",
-   "dest": "Cargill",
-   "dv": "location"
-  },
-  "innovativeag-cgbclay": {
-   "elevId": "esrgeggxpx",
-   "dest": "CGB",
    "dv": "location"
   },
   "innovativeag-poetfbk": {
@@ -380,11 +375,6 @@
   "innovativeag-viserion": {
    "elevId": "ec1etj4w76",
    "dest": "Viserion",
-   "dv": "location"
-  },
-  "jamesvalleygrain-agpaberdeensd": {
-   "elevId": "ex6cpvw8za",
-   "dest": "AGP",
    "dv": "location"
   },
   "laddelevator-marquis": {

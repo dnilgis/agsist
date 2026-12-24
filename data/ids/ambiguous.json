@@ -205,7 +205,7 @@
   },
   {
    "key": "basis:NE|FRENCHMAN VALLEY FARMERS COOPERATIVE, INC.|CHAPPELL",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "er5mv869f2",
     "eyyn5bc94h"
