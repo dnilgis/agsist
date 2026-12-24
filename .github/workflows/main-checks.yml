@@ -90,6 +90,11 @@ jobs:
           node-version: '22'
       - name: Python packages
         run: pip install --quiet --disable-pip-version-check pillow==12.3.0 numpy==2.5.3 openpyxl==3.1.5 pypdf==6.17.0
+      - name: Farm sale names from the private store
+        continue-on-error: true
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: python3 scripts/dev/quiet.py land-names-restore -- python3 scripts/land_names_private.py restore --strict
       - name: rebuild the sets whose builder changed on main
         env:
           GH_TOKEN: ${{ github.token }}
