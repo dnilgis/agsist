@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-25",
+ "slug": "2026-12-25",
+ "kind": "cash-rent",
+ "topic": "land",
+ "related_page": "/rent/",
+ "title": "Iowa and Illinois cash rent slipped two years in a row",
+ "lede": [
+  "Non-irrigated cropland cash rent in dollars an acre, from the USDA NASS Cash Rents Survey.",
+  "State figures are the statewide averages NASS publishes, not a median of the counties."
+ ],
+ "big": {
+  "value": 271.0,
+  "unit": "$",
+  "label": "an acre, Iowa's 2026 non-irrigated cash rent, down from $276 in 2024"
+ },
+ "chart": {
+  "type": "steps",
+  "title": "Non-irrigated cash rent in the six highest-rent states, 2024 to 2026",
+  "unit": "$/acre",
+  "axis": {
+   "x": "Change, dollars an acre",
+   "y": "State"
+  },
+  "years": [
+   2024,
+   2025,
+   2026
+  ],
+  "series": [
+   "2024 to 2025",
+   "2025 to 2026"
+  ],
+  "rows": [
+   {
+    "key": "IA",
+    "label": "Iowa",
+    "vals": [
+     276.0,
+     274.0,
+     271.0
+    ],
+    "d1": -2.0,
+    "d2": -3.0,
+    "total": -5.0,
+    "fell2": true
+   },
+   {
+    "key": "IL",
+    "label": "Illinois",
+    "vals": [
+     269.0,
+     264.0,
+     261.0
+    ],
+    "d1": -5.0,
+    "d2": -3.0,
+    "total": -8.0,
+    "fell2": true
+   },
+   {
+    "key": "IN",
+    "label": "Indiana",
+    "vals": [
+     228.0,
+     225.0,
+     230.0
+    ],
+    "d1": -3.0,
+    "d2": 5.0,
+    "total": 2.0,
+    "fell2": false
+   },
+   {
+    "key": "MN",
+    "label": "Minnesota",
+    "vals": [
+     200.0,
+     199.0,
+     205.0
+    ],
+    "d1": -1.0,
+    "d2": 6.0,
+    "total": 5.0,
+    "fell2": false
+   },
+   {
+    "key": "OH",
+    "label": "Ohio",
+    "vals": [
+     185.0,
+     184.0,
+     188.0
+    ],
+    "d1": -1.0,
+    "d2": 4.0,
+    "total": 3.0,
+    "fell2": false
+   },
+   {
+    "key": "KY",
+    "label": "Kentucky",
+    "vals": [
+     171.0,
+     166.0,
+     169.0
+    ],
+    "d1": -5.0,
+    "d2": 3.0,
+    "total": -2.0,
+    "fell2": false
+   }
+  ],
+  "highlight": [
+   "IA",
+   "IL"
+  ],
+  "counts": {
+   "up": 1154,
+   "down": 928,
+   "same": 66,
+   "total": 2148,
+   "states": 44,
+   "median": 1.0,
+   "median_pct": 1.5,
+   "years": [
+    2025,
+    2026
+   ]
+  },
+  "fell_both": [
+   "IA",
+   "IL",
+   "WV",
+   "WY"
+  ],
+  "n_states": 45
+ },
+ "facts": [
+  {
+   "text": "Iowa: non-irrigated cash rent was $276 an acre in 2024, $274 in 2025 and $271 in 2026.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "Illinois: non-irrigated cash rent was $269 an acre in 2024, $264 in 2025 and $261 in 2026.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "4 of 45 states with a statewide figure fell in both years: Iowa, Illinois, West Virginia and Wyoming.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "Across 2,148 counties in 44 states with non-irrigated rent in both 2025 and 2026, 1,154 rose, 928 fell and 66 did not change.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "The median county change from 2025 to 2026 was +$1 an acre (+1.5%).",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "Iowa: 47 of the 99 counties with rent in both years fell from 2025 to 2026; 49 rose and 3 did not change.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "Illinois: 45 of the 85 counties with rent in both years fell from 2025 to 2026; 40 rose.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  },
+  {
+   "text": "The other four charted states rose from 2025 to 2026: Minnesota +$6, Indiana +$5, Ohio +$4 and Kentucky +$3.",
+   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
+   "date": "2026-12-06"
+  }
+ ],
+ "sources": [
+  {
+   "name": "USDA NASS Cash Rents Survey",
+   "url": "https://www.nass.usda.gov/Surveys/Guide_to_NASS_Surveys/Cash_Rents_by_County/",
+   "period": "2024, 2025 and 2026 surveys; non-irrigated cropland, dollars an acre"
+  }
+ ],
+ "data_date": "2026-12-06"
+}
