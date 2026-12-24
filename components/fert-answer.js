@@ -230,7 +230,7 @@
     var corn = o.quotes ? decCorn(o.quotes, today) : null;
     if (nr && corn) {
       var lbN = perLbN(nr.key, nr.p.avg), rt = lbN / corn.px;
-      ratio = '<p class="fa-r">Nitrogen to corn: ' + esc(inText(nr)) + ' at ' + esc(money(lbN)) + ' a pound of N. ' +
+      ratio = '<p class="fa-r">Nitrogen to corn: ' + esc(inText(nr)) + ' at ' + esc(money(lbN)) + ' a pound of nitrogen. ' +
         esc(corn.label) + ' at ' + esc(money(corn.px)) + ' a bushel (' + esc(corn.kind) + ', ' + esc(md(corn.date, true)) + '). Ratio: <b>' + rt.toFixed(3) +
         '</b>. A ton of ' + esc(inText(nr)) + ' costs about ' + Math.round(nr.p.avg / corn.px).toLocaleString('en-US') +
         ' bushels. The higher the ratio, the dearer nitrogen is against corn.</p>';
