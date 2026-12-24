@@ -165,8 +165,12 @@
    "to": "/cash-bids/company/hi-plains-coop",
    "since": "2026-11-19"
   },
+  "cash-bids/company/hoven-equity-exchange.html": {
+   "to": "/cash-bids/company/",
+   "since": "2026-12-24"
+  },
   "cash-bids/company/hoven-equity.html": {
-   "to": "/cash-bids/company/hoven-equity-exchange",
+   "to": "/cash-bids/company/",
    "since": "2026-11-19"
   },
   "cash-bids/company/james-valley.html": {
@@ -360,10 +364,6 @@
   "cash-bids/illinois/bartlett.html": {
    "to": "/cash-bids/illinois/",
    "since": "2026-12-11"
-  },
-  "cash-bids/illinois/elburn.html": {
-   "to": "/cash-bids/illinois/",
-   "since": "2026-12-22"
   },
   "cash-bids/indiana/hamilton.html": {
    "to": "/cash-bids/indiana/",
