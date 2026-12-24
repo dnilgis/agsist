@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T00:08:14Z",
+ "generated": "2026-12-24T00:20:54Z",
  "from": "public grain licence lists (state agencies and USDA) and the elevators' own bids boards, as the bids network read them (lists 2026-12-23, boards 2026-12-23)",
  "complete": false,
  "note": "Directory only: who operates a facility and where, each row with the public source that says so. No prices, no basis. Rows marked pending-public-source are facilities no public list names yet; they keep only their name, town and state.",
