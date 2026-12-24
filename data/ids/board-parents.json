@@ -3,26 +3,26 @@
  "generated": "2026-12-24",
  "note": "Parent company and destination buyer per live bids board (key: the board id, the bid row's `source`), from evidence on the board itself, never a name alone. parent: the firm that runs the board (pv: board-page:<host> = listed on that firm's own cash bid page; chs-brand = a CHS-branded unit; change:<id> = a dated ownership change in data/ids/ownership-changes.json). dest: the buyer the board's location names (dv: location); a co-op's delivered bid, never a company join. No entry = no evidence.",
  "counts": {
-  "live_boards": 1732,
+  "live_boards": 1783,
   "with_parent": 5,
-  "with_dest": 122,
+  "with_dest": 129,
   "parent_by_rule": {
    "board-page": 1,
    "change": 4
   },
   "dest_by_brand": {
-   "ADM": 25,
+   "ADM": 29,
    "AGP": 29,
    "Big River": 6,
    "Bunge": 4,
-   "CGB": 9,
-   "Cargill": 20,
+   "CGB": 11,
+   "Cargill": 19,
    "Green Plains": 3,
    "Ingredion": 2,
-   "Marquis": 5,
+   "Marquis": 6,
    "POET": 11,
    "Valero": 3,
-   "Viserion": 5
+   "Viserion": 6
   },
   "board_pages_with_other_firms": 1
  },
@@ -302,6 +302,46 @@
    "dest": "Viserion",
    "dv": "location"
   },
+  "fsgrain-admclintoncorn": {
+   "elevId": "ekz8tqgy53",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-admmorris": {
+   "elevId": "e3ej6cs9hz",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-admnortherncrossing": {
+   "elevId": "ecm7acw3qj",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-admottawa": {
+   "elevId": "ezqh7mnh0v",
+   "dest": "ADM",
+   "dv": "location"
+  },
+  "fsgrain-cgbalbany": {
+   "elevId": "e9xs287xs7",
+   "dest": "CGB",
+   "dv": "location"
+  },
+  "fsgrain-cgbhennepin": {
+   "elevId": "e11v66p39b",
+   "dest": "CGB",
+   "dv": "location"
+  },
+  "fsgrain-marquis": {
+   "elevId": "eww8kvctrk",
+   "dest": "Marquis",
+   "dv": "location"
+  },
+  "fsgrain-viserionsavanna": {
+   "elevId": "eq4pgrxk46",
+   "dest": "Viserion",
+   "dv": "location"
+  },
   "fullcircleag-agpaberdeen": {
    "elevId": "ebn7vhdmrb",
    "dest": "AGP",
@@ -390,11 +430,6 @@
   "laddelevator-marquis": {
    "elevId": "eypsd9qqmc",
    "dest": "Marquis",
-   "dv": "location"
-  },
-  "lesyoungfarms-cargillon": {
-   "elevId": "e3gc84e8mw",
-   "dest": "Cargill",
    "dv": "location"
   },
   "linncoop-adm": {

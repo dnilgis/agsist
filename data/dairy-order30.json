@@ -32,6 +32,19 @@
    "mover": 16.93,
    "mover_higher_of": true,
    "released": "2026-11-18"
+  },
+  {
+   "adv_butterfat": 1.2868,
+   "adv_class3_skim": 12.93,
+   "adv_class4_skim": 16.32,
+   "class1": 23.45,
+   "class1_bf": 1.3188,
+   "class1_diff": 3.2,
+   "class1_skim": 19.52,
+   "month_key": "2027-01",
+   "mover": 16.32,
+   "mover_higher_of": true,
+   "released": "2026-12-23"
   }
  ],
  "ppd_history": [
@@ -228,11 +241,11 @@
    "uniform": 18.4
   }
  ],
- "read": "2026-12-23",
+ "read": "2026-12-24",
  "source": "Upper Midwest Market Administrator (Federal Order 30)",
  "source_url": "https://www.fmma30.com/",
  "status": {
-  "at": "2026-12-23T16:34:42Z",
+  "at": "2026-12-24T16:27:30Z",
   "ok": true
  },
  "year_ago": {
