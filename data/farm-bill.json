@@ -1,7 +1,7 @@
 {
  "_comment": "AGSIST farm-bill page data. pills, tldr, next90, compare and tracker are baked into static HTML so crawlers see them. byOperation, detailNote, titles and ledger are NOT baked: components/farm-bill.js fetches this file and renders them only when a reader clicks, so they add nothing to the page weight. HTML entities allowed in text fields. Keep <b> for emphasis. A past date drops out by itself: each next90 item, and any <span data-until=\"YYYY-MM-DD\"> in a baked field, shows through that day and is gone the next (build_farmbill.py and components/farm-bill.js).",
- "updated": "2026-12-22",
- "updated_display": "Dec 22, 2026",
+ "updated": "2026-12-24",
+ "updated_display": "Dec 24, 2026",
  "pills": [
   {
    "cls": "live",
@@ -12,8 +12,8 @@
    "html": "Senate passed it <b>88&ndash;9</b>, unchanged &middot; Dec 18, 2026"
   },
   {
-   "cls": "warn",
-   "html": "With the President &middot; <b>no signature in the record</b> &middot; Dec 20, 2026"
+   "cls": "live",
+   "html": "<b>Signed into law</b> Dec 23, 2026 &middot; reported by DTN"
   },
   {
    "cls": "live",
@@ -24,7 +24,7 @@
  "tldr": [
   {
    "k": "Status",
-   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, passed the House 376&ndash;43 on Dec 11 and the Senate 88&ndash;9 on Dec 18, unchanged. It went to the President Dec 18. <b>It is not law until it is signed.</b> The older House bill, H.R.&nbsp;7567, and the Senate's S.&nbsp;5526 (Calendar No.&nbsp;683) have not moved since."
+   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, was <b>signed into law Dec 23</b> (reported by DTN, Dec 23). It passed the House 376&ndash;43 and the Senate 88&ndash;9. The official record, last updated Dec 21, does not show the signing or a law number yet. H.R.&nbsp;7567 and S.&nbsp;5526 (Calendar No.&nbsp;683) were not enacted."
   },
   {
    "k": "The money",
@@ -41,7 +41,7 @@
   },
   {
    "k": "Next step",
-   "v": "<b>The President's signature</b> on H.R.&nbsp;11270. The official record, last updated Dec 20, shows none yet. For S.&nbsp;5526: None scheduled. Being on the calendar does not schedule a vote."
+   "v": "<b>USDA puts it in place.</b> Some parts took effect on signing; others need new rules first (USDA, reported by DTN). For S.&nbsp;5526: None scheduled. Being on the calendar does not schedule a vote."
   },
   {
    "k": "Not in either bill",
@@ -52,7 +52,7 @@
   {
    "k": "Status &amp; length",
    "h": "Passed the House 224&ndash;200 on Apr 30; received in the Senate May 19; ~800 pages; CBO-scored.",
-   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled as of Dec 22. The Senate passed H.R.&nbsp;11270 instead, Dec 18."
+   "s": "Failed in committee Aug 6, then <b>passed 12&ndash;11 on Sep 16</b>; reported Sep 24 as <b>S.&nbsp;5526</b>. No CBO score found as of Oct 15; On the Senate calendar; no floor vote scheduled. H.R.&nbsp;11270 became the law instead, signed Dec 23."
   },
   {
    "k": "Overall cost",
@@ -129,8 +129,8 @@
   },
   {
    "stage": "Senate floor",
-   "desc": "Needs 60 votes. S.&nbsp;5526 has been on the Senate calendar since Sep 24; <b>no vote is scheduled</b> on it as of Dec 22",
-   "mk": "now",
+   "desc": "Needs 60 votes. S.&nbsp;5526 has been on the Senate calendar since Sep 24; <b>no vote is scheduled</b> on it. The Senate passed H.R.&nbsp;11270 instead",
+   "mk": "miss",
    "label": "not set"
   },
   {
@@ -141,9 +141,9 @@
   },
   {
    "stage": "Enactment",
-   "desc": "Passed both chambers. Presented to the President Dec 18; the official record, last updated Dec 20, shows no signature yet",
-   "mk": "now",
-   "label": "unsigned"
+   "desc": "<b>Signed into law Dec 23, 2026</b> (reported by DTN). The official record, last updated Dec 21, shows it presented Dec 18 and no law number yet",
+   "mk": "done",
+   "label": "signed"
   },
   {
    "stage": "Deadline",
@@ -171,21 +171,21 @@
    "date": "Jan 3, 2027",
    "iso": "2027-01-03",
    "what": "This Congress ends",
-   "means": "Bills not passed by then die, S. 5526 included. H.R. 11270 passed both chambers Dec 18."
+   "means": "Bills not passed by then die, S. 5526 included. H.R. 11270 is already law, signed Dec 23."
   }
  ],
  "next90_outcomes": [
   {
-   "k": "A bill passes",
-   "v": "Five more years of rules. Both bills extend the permanent-law suspension through 2031."
+   "k": "The new law",
+   "v": "Farm programs run through fiscal 2031. Permanent law stays suspended through 2031 (Sec. 1101)."
   },
   {
    "k": "A short extension",
-   "v": "One was signed Dec 12. It runs the 2018 rules through at least Sep 30, 2027, and keeps milk off permanent law through 2027."
+   "v": "One was signed Dec 12. The new law now carries farm programs past it."
   },
   {
-   "k": "Nothing more",
-   "v": "Insurance, ARC and PLC keep running under the extension."
+   "k": "What waits on USDA",
+   "v": "Rules for parts of it, such as beef labels, due within a year (Sec. 12625)."
   }
  ],
  "byOperation": {
@@ -203,13 +203,15 @@
    "profarmer": "Pro Farmer, Aug 1, 2026",
    "afbf": "<a href=\"https://www.fb.org/intel/policy/time-to-finish-the-job-2026-farm-bill\" rel=\"noopener\">AFBF Market Intel on the Senate text and Aug 6 markup</a>",
    "nsac": "<a href=\"https://sustainableagriculture.net/blog/the-senate-farm-bill-markup-what-happened-and-whats-next/\" rel=\"noopener\">NSAC Aug 6 markup recap</a>",
-   "nalc": "<a href=\"https://nationalaglawcenter.org/farm-bill-2026-overview/\" rel=\"noopener\">National Agricultural Law Center, House bill overview</a>"
+   "nalc": "<a href=\"https://nationalaglawcenter.org/farm-bill-2026-overview/\" rel=\"noopener\">National Agricultural Law Center, House bill overview</a>",
+   "enr": "H.R.&nbsp;11270 as signed, GPO enrolled text",
+   "dtn_sign": "DTN, Dec 23, 2026"
   },
   "corn-soy": {
    "label": "Corn and soybeans",
    "lines": [
     {
-     "t": "Your reference prices are law: <b>$4.10 corn, $10.00 soybeans</b> for 2025 through 2030, rising 0.5% a year from 2031. ARC and PLC run through the 2031 crop. Neither bill reopens them.",
+     "t": "Your reference prices are law: <b>$4.10 corn, $10.00 soybeans</b> for 2025 through 2030, rising 0.5% a year from 2031. ARC and PLC run through the 2031 crop. The new law does not reopen them.",
      "src": "pl21"
     },
     {
@@ -217,8 +219,8 @@
      "src": "crs75"
     },
     {
-     "t": "If Congress does nothing at all, permanent law reaches corn on <b>Oct 1, 2027</b>. That is the corn date to watch, not Sep 30 and not Jan 1.",
-     "src": "crs75"
+     "t": "Permanent law no longer reaches corn on Oct 1, 2027. The new law keeps it suspended through 2031.",
+     "src": "enr"
     },
     {
      "t": "The House struck the pesticide-labeling preemption from its bill, 280&ndash;142, so state label rules stand in its version.",
@@ -247,8 +249,8 @@
      "src": "pl21"
     },
     {
-     "t": "Wheat is second in line for permanent law: <b>Jun 1, 2027</b> if Congress passes nothing. Dairy goes first, on Jan 1.",
-     "src": "crs75"
+     "t": "Permanent law no longer reaches wheat on Jun 1, 2027. The new law keeps it suspended through 2031.",
+     "src": "enr"
     },
     {
      "t": "Crop insurance runs on permanent law. Your winter wheat policy is not affected by the lapse.",
@@ -290,12 +292,12 @@
      "src": "fsa_dmc"
     },
     {
-     "t": "Dairy Forward Pricing and the Dairy Indemnity Payment Program are paused since Oct 1.",
-     "src": "fpn"
+     "t": "<b>The new law renews the Dairy Indemnity Payment Program through 2031</b> and rewrites Dairy Forward Pricing. We have not seen USDA say when new contracts open.",
+     "src": "enr"
     },
     {
-     "t": "The Senate text renews both <b>through 2031</b>, not permanently.",
-     "src": "afbf"
+     "t": "No dairy pays a fee to join Dairy Margin Coverage any more (Sec. 1204).",
+     "src": "enr"
     },
     {
      "t": "<b>Milk stays off permanent law through Dec 31, 2027.</b> H.R. 1520 became Public Law 119-163 on Dec 12, 2026. Without it, CRS put the parity support price at 252% of the market price (July 2025).",
@@ -315,20 +317,16 @@
    "label": "Cattle and hogs",
    "lines": [
     {
-     "t": "<b>Prop 12:</b> the House bill keeps Sec. 12006, which would bar states from setting rules for how livestock raised in other states is housed. The Rules Committee voted 4&ndash;7 against letting a bipartisan amendment to strike it reach the floor.",
-     "src": "rules"
+     "t": "<b>Prop 12:</b> the new law does not bar state rules on out-of-state livestock. Sec. 12006 only orders USDA reports on those state laws.",
+     "src": "enr"
     },
     {
-     "t": "<b>Beef country-of-origin labeling:</b> the Senate committee adopted Sen. Thune&rsquo;s amendment <b>17&ndash;6</b> on Aug 6, the only amendment outside the bipartisan package to pass. AFBF reads it as telling USDA and the trade office to find a way back to mandatory beef labels that meets WTO rules, not as a label on day one. NSAC calls it reinstating COOL. The House bill has nothing like it that we have found.",
+     "t": "<b>Beef country-of-origin labeling is in the law.</b> USDA must write rules to reinstate it within a year, in line with WTO rules (Sec. 12625). It began as Sen. Thune&rsquo;s committee amendment, adopted <b>17&ndash;6</b> Aug 6.",
      "src": "nsac"
     },
     {
-     "t": "The Senate committee bill leaves state animal-confinement laws out. That gap is for a conference to settle.",
-     "src": "profarmer"
-    },
-    {
-     "t": "Animal Disease Prevention and Management money (the animal vaccine bank and disease-lab network) is one of six programs that stopped Oct 1 for lack of a budget baseline.",
-     "src": "crs75"
+     "t": "Animal Disease Prevention and Management is renewed through 2031, with more money each year (Sec. 12001).",
+     "src": "enr"
     },
     {
      "t": "Livestock Risk Protection is crop insurance and runs on permanent law. The Senate draft expands livestock indemnity and ELAP for disasters.",
@@ -346,17 +344,17 @@
    "label": "CRP landowner",
    "lines": [
     {
-     "t": "FSA's authority to approve CRP contracts ran through <b>Sep 30, 2026</b>. New and re-enrollment offers wait until Congress renews it; FSA says a new notice will follow.",
-     "src": "dtn_crp"
+     "t": "FSA's authority to approve CRP contracts ran out Sep 30, 2026. The new law renews CRP through 2031 with a 27 million acre cap (Sec. 2101).",
+     "src": "enr"
     },
     {
      "t": "Contract already approved? In the 2024 lapse FSA kept paying contracts approved by Sep 30. We have not seen a 2026 notice that says the same; ask your county office."
     },
     {
-     "t": "Contract expired Sep 30 and no new one approved? That ground is out of CRP until authority comes back."
+     "t": "Contract expired Sep 30 and no new one approved? We have not seen FSA's notice reopening offers yet; ask your county office."
     },
     {
-     "t": "Both bills reauthorize CRP at a 27 million acre cap through FY2031.",
+     "t": "It runs CRP through FY2031 at that cap, as both earlier bills would have.",
      "src": "crs18"
     }
    ],
@@ -371,8 +369,8 @@
    "label": "Specialty crops and organic",
    "lines": [
     {
-     "t": "Specialty Crop Block Grants, the Local Agriculture Market Program and Organic Agriculture Research and Extension <b>stopped Oct 1</b>: they have no budget baseline. They need money written into a bill or extension.",
-     "src": "crs75"
+     "t": "Specialty Crop Block Grants, the Local Agriculture Market Program and Organic Agriculture Research and Extension <b>stopped Oct 1</b>. The new law renews all three through 2031.",
+     "src": "enr"
     },
     {
      "t": "Both bills keep the block grants with no new cost-share. The Senate draft adds a specialty-crop assistance framework and a Specialty Crop Advisory Committee for crop insurance.",
@@ -537,10 +535,10 @@
  ],
  "ledgerNote": "Separately, H.R. 7567 authorizes <b>$22.5B</b> in discretionary spending over ten years (with ~$21.4B in estimated outlays), money that only flows if future appropriations bills provide it. Commodities and Crop Insurance carry no specific discretionary authorizations. We have not found a CBO score for the Senate bill (S.&nbsp;5526) as of Oct 15; the table reflects the House bill only.",
  "status_facts": {
-  "_note": "Primary-source checks, read Dec 22, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. Next step: the President's signature on H.R. 11270, presented Dec 18; never invent a date.",
-  "checked": "2026-12-22",
-  "checked_display": "Dec 22, 2026",
-  "next_step": "H.R. 11270 passed the House 376-43 Dec 11 (Roll no. 355) and passed the Senate without amendment 88-9 Dec 18 (Record Vote Number 317), after cloture 83-6 on the motion to proceed Dec 14 (307) and 92-7 on the bill Dec 17 (315); presented to the President Dec 18; the GPO record updated 2026-12-20T12:08Z shows no signature. None found for S. 5526 (record updated 2026-12-16) or H.R. 7567 (record updated 2026-12-21). All read 2026-12-22 from the references branch copies fetched 2026-12-22T02:24Z",
+  "_note": "Primary-source checks, read Dec 24, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. H.R. 11270 was signed Dec 23 as reported (DTN, Dec 23); the GPO record does not show it yet, so the page names the report and the record's own day; never invent a law number.",
+  "checked": "2026-12-24",
+  "checked_display": "Dec 24, 2026",
+  "next_step": "H.R. 11270: passed the House 376-43 Dec 11 (Roll no. 355) and the Senate without amendment 88-9 Dec 18 (Record Vote 317); presented to the President Dec 18; the GPO record updated 2026-12-21T18:29Z shows no signature and no public law number. Signed Dec 23 per DTN (Dec 23, 4:42 PM CST), read 2026-12-24; whitehouse.gov and usda.gov could not be read from here. None found for S. 5526 (record updated 2026-12-16) or H.R. 7567 (record updated 2026-12-22). GPO records read 2026-12-24 from govinfo.gov",
   "bills": [
    {
     "id": "S.5526",
@@ -550,7 +548,7 @@
     "committee_business_meeting": "2026-09-16",
     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-16, read 2026-12-22"
+     "GPO bill status XML, updated 2026-12-16, read 2026-12-24"
     ]
    },
    {
@@ -561,7 +559,7 @@
     "received_in_senate": "2026-05-19",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-21, read 2026-12-22"
+     "GPO bill status XML, updated 2026-12-22, read 2026-12-24"
     ]
    }
   ],
@@ -605,6 +603,11 @@
     "outlet": "Agri-Pulse",
     "date": "2026-12-09",
     "what": "Senate procedural vote on the year-end vehicle failed 45-50; House agreed 344-74 on H. Res. 1689 (the CR)"
+   },
+   {
+    "outlet": "DTN",
+    "date": "2026-12-23",
+    "what": "The President signed the Farm, Food and National Security Act of 2026 Dec 23 at Mar-a-Lago; it takes effect on signature, some parts need regulations (Deputy Secretary Vaden)"
    }
   ],
   "new_bill": {
@@ -614,14 +617,21 @@
    "action": "Rule H. Res. 1693 reported Dec 9 and passed the House Dec 10; passed the House 376-43 Dec 11 (Roll no. 355); received in the Senate Dec 11, motion to proceed made and cloture motion on it presented Dec 11; cloture on the motion to proceed invoked 83-6 Dec 14 (Record Vote 307); cloture on the bill invoked 92-7 Dec 17 (315); passed the Senate without amendment 88-9 Dec 18 (317); presented to the President Dec 18",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
    "also_checked": [
-    "GPO bill status XML, updated 2026-12-20T12:08Z, read 2026-12-22"
-   ]
+    "GPO bill status XML, updated 2026-12-21T18:29Z, read 2026-12-24",
+    "GPO enrolled bill text (BILLS-119hr11270enr), read 2026-12-24"
+   ],
+   "signed": {
+    "date": "2026-12-23",
+    "as_reported_by": "DTN, Dec 23, 2026",
+    "in_record": false,
+    "why": "the GPO record (updated 2026-12-21) has no Signed by President action yet; whitehouse.gov and usda.gov were not reachable"
+   }
   },
   "aid": {
    "what": "the extra farm aid in the 60-second read (about $11B, Boozman Dec 2, Agri-Pulse Dec 3)",
    "checked": "2026-12-16",
    "checked_display": "Dec 16, 2026",
-   "why": "Not re-checked Dec 22: none of the four GPO bill records read Dec 22 carries it, and no other source was read, so the cell keeps its Dec 16 day"
+   "why": "Not re-checked Dec 22 or Dec 24: none of the GPO bill records read then carries it, and no other source on the aid was read, so the cell keeps its Dec 16 day"
   }
  },
  "inline": {
