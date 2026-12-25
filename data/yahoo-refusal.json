@@ -1,0 +1,11 @@
+{
+ "yahoo_refusal": {
+  "status": 429,
+  "reason": "HTTP 429 on /v1/test/getcrumb",
+  "first_at": "2026-12-25T03:27:42Z",
+  "at": "2026-12-25T13:31:17Z",
+  "runs": 3,
+  "retry_after": "2026-12-25T14:31:17Z",
+  "hold": true
+ }
+}

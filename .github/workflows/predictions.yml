@@ -63,6 +63,8 @@ jobs:
     concurrency:
       group: prediction-bot
       cancel-in-progress: false
+    env:
+      YAHOO_RECORD_PENDING: ${{ github.workspace }}/.git/yahoo-record.json  # what a Yahoo read heard, for the step below
     steps:
       - uses: actions/checkout@v4
       - name: Engine checkout
@@ -119,3 +121,6 @@ jobs:
       - name: Entry-day watch
         if: always()
         run: python scripts/prediction_bot.py --watch
+      - name: Yahoo refusal record
+        if: always()
+        run: python3 scripts/yf_record.py apply
