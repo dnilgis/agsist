@@ -1,189 +1,400 @@
 {
  "date": "2026-12-25",
  "slug": "2026-12-25",
- "kind": "cash-rent",
- "topic": "land",
- "related_page": "/rent/",
- "title": "Iowa and Illinois cash rent slipped two years in a row",
- "lede": [
-  "Non-irrigated cropland cash rent in dollars an acre, from the USDA NASS Cash Rents Survey.",
-  "State figures are the statewide averages NASS publishes, not a median of the counties."
- ],
+ "kind": "funds-corn",
+ "topic": "grain",
+ "related_page": "/cot",
+ "title": "Corn funds' net position fell 13 reports in a row",
  "big": {
-  "value": 271.0,
-  "unit": "$",
-  "label": "an acre, Iowa's 2026 non-irrigated cash rent, down from $276 in 2024"
+  "value": -186190,
+  "unit": "contracts net short",
+  "label": "Managed money in corn futures, positions Dec 16, 2026"
  },
  "chart": {
-  "type": "steps",
-  "title": "Non-irrigated cash rent in the six highest-rent states, 2024 to 2026",
-  "unit": "$/acre",
+  "type": "line",
+  "title": "Managed money net position in corn, Sep 15 to Dec 16, 2026",
+  "unit": "contracts",
   "axis": {
-   "x": "Change, dollars an acre",
-   "y": "State"
+   "x": "Report week (positions on Tuesday)",
+   "y": "Net contracts (long minus short)"
   },
-  "years": [
-   2024,
-   2025,
-   2026
-  ],
   "series": [
-   "2024 to 2025",
-   "2025 to 2026"
+   "Managed money net"
   ],
-  "rows": [
+  "points": [
    {
-    "key": "IA",
-    "label": "Iowa",
-    "vals": [
-     276.0,
-     274.0,
-     271.0
-    ],
-    "d1": -2.0,
-    "d2": -3.0,
-    "total": -5.0,
-    "fell2": true
+    "x": "2026-09-15",
+    "label": "Sep 15",
+    "y": 414460,
+    "words": "414,460 net long"
    },
    {
-    "key": "IL",
-    "label": "Illinois",
-    "vals": [
-     269.0,
-     264.0,
-     261.0
-    ],
-    "d1": -5.0,
-    "d2": -3.0,
-    "total": -8.0,
-    "fell2": true
+    "x": "2026-09-22",
+    "label": "Sep 22",
+    "y": 404097,
+    "words": "404,097 net long"
    },
    {
-    "key": "IN",
-    "label": "Indiana",
-    "vals": [
-     228.0,
-     225.0,
-     230.0
-    ],
-    "d1": -3.0,
-    "d2": 5.0,
-    "total": 2.0,
-    "fell2": false
+    "x": "2026-09-29",
+    "label": "Sep 29",
+    "y": 381220,
+    "words": "381,220 net long"
    },
    {
-    "key": "MN",
-    "label": "Minnesota",
-    "vals": [
-     200.0,
-     199.0,
-     205.0
-    ],
-    "d1": -1.0,
-    "d2": 6.0,
-    "total": 5.0,
-    "fell2": false
+    "x": "2026-10-06",
+    "label": "Oct 6",
+    "y": 329839,
+    "words": "329,839 net long"
    },
    {
-    "key": "OH",
-    "label": "Ohio",
-    "vals": [
-     185.0,
-     184.0,
-     188.0
-    ],
-    "d1": -1.0,
-    "d2": 4.0,
-    "total": 3.0,
-    "fell2": false
+    "x": "2026-10-13",
+    "label": "Oct 13",
+    "y": 246425,
+    "words": "246,425 net long"
    },
    {
-    "key": "KY",
-    "label": "Kentucky",
-    "vals": [
-     171.0,
-     166.0,
-     169.0
-    ],
-    "d1": -5.0,
-    "d2": 3.0,
-    "total": -2.0,
-    "fell2": false
+    "x": "2026-10-20",
+    "label": "Oct 20",
+    "y": 164423,
+    "words": "164,423 net long"
+   },
+   {
+    "x": "2026-10-27",
+    "label": "Oct 27",
+    "y": 81113,
+    "words": "81,113 net long"
+   },
+   {
+    "x": "2026-11-03",
+    "label": "Nov 3",
+    "y": 8795,
+    "words": "8,795 net long"
+   },
+   {
+    "x": "2026-11-10",
+    "label": "Nov 10",
+    "y": -22628,
+    "words": "22,628 net short"
+   },
+   {
+    "x": "2026-11-17",
+    "label": "Nov 17",
+    "y": -33862,
+    "words": "33,862 net short"
+   },
+   {
+    "x": "2026-11-24",
+    "label": "Nov 24",
+    "y": -72837,
+    "words": "72,837 net short"
+   },
+   {
+    "x": "2026-12-01",
+    "label": "Dec 1",
+    "y": -85425,
+    "words": "85,425 net short"
+   },
+   {
+    "x": "2026-12-08",
+    "label": "Dec 8",
+    "y": -113738,
+    "words": "113,738 net short"
+   },
+   {
+    "x": "2026-12-16",
+    "label": "Dec 16",
+    "y": -186190,
+    "words": "186,190 net short"
    }
   ],
   "highlight": [
-   "IA",
-   "IL"
+   0,
+   13
   ],
-  "counts": {
-   "up": 1154,
-   "down": 928,
-   "same": 66,
-   "total": 2148,
-   "states": 44,
-   "median": 1.0,
-   "median_pct": 1.5,
-   "years": [
-    2025,
-    2026
+  "split": {
+   "long_change": -7630,
+   "short_change": 64822,
+   "label": "mostly new short selling"
+  },
+  "moves": {
+   "heading": "How much the net position fell each report",
+   "col": "Drop in contracts",
+   "rows": [
+    {
+     "x": "2026-09-22",
+     "label": "Sep 22",
+     "chg": -10363,
+     "shown": "10,363"
+    },
+    {
+     "x": "2026-09-29",
+     "label": "Sep 29",
+     "chg": -22877,
+     "shown": "22,877"
+    },
+    {
+     "x": "2026-10-06",
+     "label": "Oct 6",
+     "chg": -51381,
+     "shown": "51,381"
+    },
+    {
+     "x": "2026-10-13",
+     "label": "Oct 13",
+     "chg": -83414,
+     "shown": "83,414"
+    },
+    {
+     "x": "2026-10-20",
+     "label": "Oct 20",
+     "chg": -82002,
+     "shown": "82,002"
+    },
+    {
+     "x": "2026-10-27",
+     "label": "Oct 27",
+     "chg": -83310,
+     "shown": "83,310"
+    },
+    {
+     "x": "2026-11-03",
+     "label": "Nov 3",
+     "chg": -72318,
+     "shown": "72,318"
+    },
+    {
+     "x": "2026-11-10",
+     "label": "Nov 10",
+     "chg": -31423,
+     "shown": "31,423"
+    },
+    {
+     "x": "2026-11-17",
+     "label": "Nov 17",
+     "chg": -11234,
+     "shown": "11,234"
+    },
+    {
+     "x": "2026-11-24",
+     "label": "Nov 24",
+     "chg": -38975,
+     "shown": "38,975"
+    },
+    {
+     "x": "2026-12-01",
+     "label": "Dec 1",
+     "chg": -12588,
+     "shown": "12,588"
+    },
+    {
+     "x": "2026-12-08",
+     "label": "Dec 8",
+     "chg": -28313,
+     "shown": "28,313"
+    },
+    {
+     "x": "2026-12-16",
+     "label": "Dec 16",
+     "chg": -72452,
+     "shown": "72,452"
+    }
    ]
   },
-  "fell_both": [
-   "IA",
-   "IL",
-   "WV",
-   "WY"
-  ],
-  "n_states": 45
+  "alt": "Line chart: managed money's net position in corn futures, from 414,460 net long on Sep 15 to 186,190 net short on Dec 16, 2026, falling every report. Source: CFTC Commitments of Traders.",
+  "card": {
+   "caption": "13 straight declines, the last over 8 days to Dec 16. What changed in longs and shorts?",
+   "meta": "CFTC · Positions Dec 16, 2026 · AGSIST",
+   "start": "414,460 net long",
+   "end": "186,190 net short",
+   "zero": "Longs = shorts"
+  }
  },
  "facts": [
   {
-   "text": "Iowa: non-irrigated cash rent was $276 an acre in 2024, $274 in 2025 and $271 in 2026.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
+   "text": "In the 8 days to Dec 16 (from Dec 8), funds' net corn position fell 72,452 contracts, to 186,190 net short.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   },
   {
-   "text": "Illinois: non-irrigated cash rent was $269 an acre in 2024, $264 in 2025 and $261 in 2026.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
+   "text": "From Dec 8 to Dec 16, shorts rose by 64,822 contracts. Longs fell by 7,630.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   },
   {
-   "text": "4 of 45 states with a statewide figure fell in both years: Iowa, Illinois, West Virginia and Wyoming.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
+   "text": "Over 13 reports, funds cut longs by 283,897 contracts and added 316,753 shorts.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   },
   {
-   "text": "Across 2,148 counties in 44 states with non-irrigated rent in both 2025 and 2026, 1,154 rose, 928 fell and 66 did not change.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
-  },
-  {
-   "text": "The median county change from 2025 to 2026 was +$1 an acre (+1.5%).",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
-  },
-  {
-   "text": "Iowa: 47 of the 99 counties with rent in both years fell from 2025 to 2026; 49 rose and 3 did not change.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
-  },
-  {
-   "text": "Illinois: 45 of the 85 counties with rent in both years fell from 2025 to 2026; 40 rose.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
-  },
-  {
-   "text": "The other four charted states rose from 2025 to 2026: Minnesota +$6, Indiana +$5, Ohio +$4 and Kentucky +$3.",
-   "source": "USDA NASS Cash Rents Survey, 2024 to 2026",
-   "date": "2026-12-06"
+   "text": "Record high: 414,460 net long on Sep 15, 2026, the largest net long since our series began in 2010, in contracts.",
+   "source": "CFTC Commitments of Traders, Disaggregated Futures-Only, positions Dec 16, 2026, released Dec 18, 2026",
+   "date": "2026-12-16"
   }
  ],
  "sources": [
   {
-   "name": "USDA NASS Cash Rents Survey",
-   "url": "https://www.nass.usda.gov/Surveys/Guide_to_NASS_Surveys/Cash_Rents_by_County/",
-   "period": "2024, 2025 and 2026 surveys; non-irrigated cropland, dollars an acre"
+   "name": "CFTC Commitments of Traders, Disaggregated Futures-Only",
+   "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+   "period": "Positions Dec 16, 2026, released Dec 18, 2026"
   }
  ],
- "data_date": "2026-12-06"
+ "data_date": "2026-12-16",
+ "poster": {
+  "kicker": "Funds",
+  "headline": {
+   "lead": "Corn funds' net position fell ",
+   "em": "13 reports",
+   "tail": " in a row"
+  },
+  "lede": [
+   {
+    "s": "Funds' net corn position fell 13 reports in a row from a record high, the last over 8 days to Dec 16. "
+   },
+   {
+    "s": "On Dec 16, they held 186,190 more short contracts than long ones."
+   }
+  ],
+  "record_note": "Record high: 414,460 net long on Sep 15, 2026, the largest net long since our series began in 2010, in contracts.",
+  "panels": [
+   {
+    "id": "line",
+    "title": "Funds' net position in corn, week by week",
+    "date": "2026-12-16",
+    "source": "Positions as of Wed, Dec 16, 2026. CFTC released this report Fri, Dec 18.",
+    "points": [
+     {
+      "x": "2026-09-15",
+      "label": "Sep 15",
+      "y": 414460
+     },
+     {
+      "x": "2026-09-22",
+      "label": "Sep 22",
+      "y": 404097
+     },
+     {
+      "x": "2026-09-29",
+      "label": "Sep 29",
+      "y": 381220
+     },
+     {
+      "x": "2026-10-06",
+      "label": "Oct 6",
+      "y": 329839
+     },
+     {
+      "x": "2026-10-13",
+      "label": "Oct 13",
+      "y": 246425
+     },
+     {
+      "x": "2026-10-20",
+      "label": "Oct 20",
+      "y": 164423
+     },
+     {
+      "x": "2026-10-27",
+      "label": "Oct 27",
+      "y": 81113
+     },
+     {
+      "x": "2026-11-03",
+      "label": "Nov 3",
+      "y": 8795
+     },
+     {
+      "x": "2026-11-10",
+      "label": "Nov 10",
+      "y": -22628
+     },
+     {
+      "x": "2026-11-17",
+      "label": "Nov 17",
+      "y": -33862
+     },
+     {
+      "x": "2026-11-24",
+      "label": "Nov 24",
+      "y": -72837
+     },
+     {
+      "x": "2026-12-01",
+      "label": "Dec 1",
+      "y": -85425
+     },
+     {
+      "x": "2026-12-08",
+      "label": "Dec 8",
+      "y": -113738
+     },
+     {
+      "x": "2026-12-16",
+      "label": "Dec 16",
+      "y": -186190
+     }
+    ],
+    "start": "414,460 net long",
+    "end": "186,190 net short",
+    "zero": "Longs = shorts",
+    "futures": {
+     "text": "Same weeks in March 2027 corn futures: $4.63 on Nov 27 to $4.37¾ on Dec 16, down 25¼ cents. Our settle files start on Nov 27.",
+     "source": "CME settles, Nov 27 to Dec 16",
+     "from": "2026-11-27",
+     "to": "2026-12-16",
+     "start": 463.0,
+     "end": 437.75,
+     "contract": "Mar '27"
+    }
+   },
+   {
+    "id": "split",
+    "title": "Longs and shorts",
+    "date": "2026-12-16",
+    "source": "CFTC, positions Dec 16",
+    "lead": "From Dec 8 to Dec 16, shorts rose by 64,822 contracts. Longs fell by 7,630.",
+    "run": "Over 13 reports, funds cut longs by 283,897 contracts and added 316,753 shorts.",
+    "weeks": [
+     {
+      "x": "2026-09-15",
+      "label": "Sep 15",
+      "long": 483738,
+      "short": 69278
+     },
+     {
+      "x": "2026-12-16",
+      "label": "Dec 16",
+      "long": 199841,
+      "short": 386031
+     }
+    ]
+   },
+   {
+    "id": "rank",
+    "title": "Against every week since 2010",
+    "date": "2026-12-16",
+    "source": "CFTC, positions Dec 16",
+    "pctl": 14.9,
+    "weeks": 885,
+    "since": "2010-01-05",
+    "net_oi": -10.062,
+    "line": "Measured against all open corn futures contracts, funds were this net short or more net short in 15% of the 885 weeks since 2010.",
+    "sub": "Size of the net short: 10.1% of all open corn futures contracts.",
+    "ends": [
+     "Most net short",
+     "Most net long"
+    ]
+   },
+   {
+    "id": "read",
+    "title": "How to read the chart",
+    "date": "2026-12-16",
+    "source": "Definitions: CFTC",
+    "lines": [
+     "Net is long contracts minus short contracts. Below zero, funds hold more shorts than longs."
+    ],
+    "small": "Funds here are managed money: the CFTC's name for professional money managers."
+   }
+  ],
+  "data_line": "Data: CFTC Commitments of Traders, Disaggregated Futures-Only, managed money in corn futures, positions Dec 16, 2026, released Dec 18, 2026. Futures: CME settles, Mar '27. Facts only, not a price forecast."
+ }
 }
