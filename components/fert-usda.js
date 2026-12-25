@@ -115,7 +115,16 @@
     var nav = doc.querySelectorAll('.usda-states a[data-st]'), chips = [], docs = {}, idx = null, seq = 0;
     for (var i = 0; i < nav.length; i++) chips.push({ el: nav[i], id: nav[i].id, st: nav[i].getAttribute('data-st') });
     function getJ(u) { return w.fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-    function none(t) { out.innerHTML = '<p class="usda-none">' + esc(t) + '</p>'; }
+    /* Dec 25, 2026: a link to #usda-<state> lands once the page has drawn. The head of fertilizer.html (fert-hold) takes
+       the hash off before the browser jumps to it, because the boxes above this section (the state answer, the co-op
+       cards, the cost per pound, the fertility bill) draw late and are thousands of pixels tall at 390 px: a jump at load
+       landed in the middle of them and the page moved under the reader (layout shift on #usda-colorado, Dec 24 and 25).
+       This reads the held hash and adds its own first draw to window.AgFertWait; the head goes to the chip when every
+       box in that list has drawn. */
+    function hash() { return typeof w.AgFertHash === 'string' && w.AgFertHash ? w.AgFertHash : w.location.hash; }
+    var drawn, first = new Promise(function (r) { drawn = r; });
+    if (w.AgFertWait && w.AgFertWait.push) w.AgFertWait.push(first);
+    function none(t) { out.innerHTML = '<p class="usda-none">' + esc(t) + '</p>'; drawn(); }
     function mark(st) {
       chips.forEach(function (c) { if (c.st === st) c.el.setAttribute('aria-current', 'true'); else c.el.removeAttribute('aria-current'); });
     }
@@ -128,15 +137,15 @@
       var done = function (d) {
         if (n !== seq) return;
         var h = render(d, st, Date.now());
-        if (h) out.innerHTML = h; else none('Could not read the USDA report for ' + (NAME[st] || st) + ' just now.');
+        if (h) { out.innerHTML = h; drawn(); } else none('Could not read the USDA report for ' + (NAME[st] || st) + ' just now.');
       };
       if (docs[r.id]) done(docs[r.id]);
       else getJ('/data/fert-prices/' + r.id + '.json').then(function (d) { if (d) docs[r.id] = d; done(d); });
     }
-    function open() { show(stateFor(w.location.hash, chips)); }
+    function open() { show(stateFor(hash(), chips)); }
     getJ('/data/fert-prices/index.json').then(function (d) { idx = d; open(); });
     /* only a link into this section moves the table; any other hash on the page leaves the state as it is */
-    w.addEventListener('hashchange', function () { if (idx && /^#usda-/.test(w.location.hash)) open(); });
+    w.addEventListener('hashchange', function () { w.AgFertHash = null; if (idx && /^#usda-/.test(w.location.hash)) open(); });
   }
 
   return { render: render, stateFor: stateFor, reportFor: reportFor, cell: cell, money: money, dollars: dollars, changeText: changeText, start: start };
