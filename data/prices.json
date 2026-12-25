@@ -2301,5 +2301,13 @@
       "alias_of": "milk-dec26",
       "contract": "Dec '26"
     }
+  },
+  "yahoo_refusal": {
+    "status": 429,
+    "reason": "HTTP 429 on /v1/test/getcrumb",
+    "first_at": "2026-12-25T03:27:42Z",
+    "at": "2026-12-25T03:27:42Z",
+    "runs": 1,
+    "retry_after": "2026-12-25T04:27:42Z"
   }
 }
