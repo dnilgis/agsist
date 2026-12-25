@@ -45,6 +45,10 @@ jobs:
           node -e "import('./scripts/prf_grid_ensure.mjs').then(m => m.ensureGrid())"
           node --test test/prf-math.test.mjs test/prf-check.test.mjs test/prf-page.test.mjs test/prf-outlook.test.mjs test/prf-sponsor.test.mjs
           python scripts/fetch_prf_outlook.py --selftest
+      - name: Catch up the pages main is about to rebuild
+        env:
+          PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+        run: python scripts/generated_sets.py catch-up prf
       - name: The page is what the stamper writes
         run: |
           python scripts/stamp_prf.py --selftest
