@@ -50,6 +50,8 @@ jobs:
       group: fetch-cot
       cancel-in-progress: false
     timeout-minutes: 45
+    env:
+      YAHOO_RECORD_PENDING: ${{ github.workspace }}/.git/yahoo-record.json  # what a Yahoo read heard, for the step below
     steps:
       - uses: actions/checkout@v4
       - name: Engine checkout
@@ -122,3 +124,6 @@ jobs:
           echo "data/cot-analysis.json is on the previous run, so the analysis"
           echo "sections on /cot are hiding themselves until this is fixed."
           exit 1
+      - name: Yahoo refusal record
+        if: always()
+        run: python3 scripts/yf_record.py apply

@@ -51,6 +51,8 @@ jobs:
     if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      YAHOO_RECORD_PENDING: ${{ github.workspace }}/.git/yahoo-record.json  # what a Yahoo read heard, for the step below
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,3 +94,6 @@ jobs:
             git pull --rebase origin main || { git rebase --abort; cp data/harvest-prices.json /tmp/hp.json; cp harvest-price-tracker.html /tmp/hp.html; git reset --hard origin/main; cp /tmp/hp.json data/harvest-prices.json; cp /tmp/hp.html harvest-price-tracker.html; git add data/harvest-prices.json harvest-price-tracker.html; git commit -m "data: harvest/projected price update [skip ci]" || true; }
           done
           exit 1
+      - name: Yahoo refusal record
+        if: always()
+        run: python3 scripts/yf_record.py apply

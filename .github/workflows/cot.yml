@@ -24,6 +24,8 @@ jobs:
   fetch-cot:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      YAHOO_RECORD_PENDING: ${{ github.workspace }}/.git/yahoo-record.json  # what a Yahoo read heard, for the step below
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -175,3 +177,6 @@ jobs:
           echo "data/cot-deep.json could not be unpacked from the private raw branch,"
           echo "so this week was not appended and data/cot-analysis.json was not rebuilt."
           exit 1
+      - name: Yahoo refusal record
+        if: always()
+        run: python3 scripts/yf_record.py apply
