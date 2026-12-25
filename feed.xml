@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 13:59:44 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 17:38:54 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Markets closed for Christmas Day; March corn last settled Thursday at $4.45¾</title>
+      <link>https://agsist.com/daily/2026-12-25</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 17:37:48 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>December live cattle settled up $3.08 Thursday at $222.58, a 1.4% gain. Markets are shut for Christmas, so that settle stands until Monday.
+• Cattle lead the board
+• Grains ease into the holiday
+Read more: https://agsist.com/daily/2026-12-25</description>
+    </item>
     <item>
       <title>January soybeans fell 27¾ cents Tuesday to $12.67½</title>
       <link>https://agsist.com/daily/2026-12-23</link>
@@ -332,17 +343,6 @@ Read more: https://agsist.com/daily/2026-11-26</description>
 • Beans slip, meal holds
 • Cattle firm, hogs soft
 Read more: https://agsist.com/daily/2026-11-25</description>
-    </item>
-    <item>
-      <title>Corn harvest reaches 94%; the five-year average is 96%</title>
-      <link>https://agsist.com/daily/2026-11-24</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-24</guid>
-      <pubDate>Tue, 24 Nov 2026 14:04:30 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>USDA put corn 94% harvested by Nov. 22, up from 88% a week earlier; the five-year average is 96%. Winter wheat were 95% planted, against 97% on average.
-• Harvest nears the finish
-• Cattle firm, hogs soft
-Read more: https://agsist.com/daily/2026-11-24</description>
     </item>
   </channel>
 </rss>

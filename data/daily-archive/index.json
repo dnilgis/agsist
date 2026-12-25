@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-25",
+      "date_display": "Friday, December 25, 2026",
+      "headline": "Markets closed for Christmas Day; March corn last settled Thursday at $4.45¾",
+      "teaser": "Markets are closed for Christmas Day; the last settles are Thursday's.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-12-25",
+      "market_closed": true
+    },
+    {
       "date": "2026-12-23",
       "date_display": "Wednesday, December 23, 2026",
       "headline": "January soybeans fell 27¾ cents Tuesday to $12.67½",
@@ -3240,5 +3251,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-23T13:59:39.053966+00:00"
+  "updated": "2026-12-25T17:37:59.547136+00:00"
 }
