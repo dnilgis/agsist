@@ -1,6 +1,6 @@
 {
 "schema": "agsist-elevators/1",
-"generated": "2026-12-24",
+"generated": "2026-12-25",
 "note": "One record per physical facility.",
 "counts": {"facilities": 8089, "with_fips": 6973, "with_point": 6975, "maybe_records": 449, "matched_2plus_sources": 7113, "ambiguous_keys": 661, "with_schedules": 384, "agsist_ids": 994, "bids_repo_ids": 7095, "fips_differs_from_bids_repo": 153, "retired_ids": 167, "stale_ids": 0, "with_ownership_change": 21, "by_source": {"basis": 3233, "bids": 212, "bids_repo": 7095, "directory": 6419}, "keys_by_rule": {"kept": 10585}},
 "elevators": [
