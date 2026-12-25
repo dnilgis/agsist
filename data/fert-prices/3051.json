@@ -6137,10 +6137,8 @@
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-21T15:55:20Z",
+  "checked": "2026-12-25T20:27:46Z",
   "notes": [
-   "week of 2025-11-17: Manure (Solid) - Poultry: 10.0-20.0 outside the sane band (100, 3000), left out",
-   "week of 2025-11-17: Manure (Solid) - Poultry: 40.0-60.0 outside the sane band (100, 3000), left out",
    "week of 2025-12-01: Manure (Solid) - Poultry: 10.0-20.0 outside the sane band (100, 3000), left out",
    "week of 2025-12-01: Manure (Solid) - Poultry: 40.0-60.0 outside the sane band (100, 3000), left out",
    "week of 2025-12-08: Manure (Solid) - Poultry: 10.0-20.0 outside the sane band (100, 3000), left out",
@@ -6158,7 +6156,9 @@
    "week of 2026-02-02: Manure (Solid) - Poultry: 10.0-20.0 outside the sane band (100, 3000), left out",
    "week of 2026-02-02: Manure (Solid) - Poultry: 40.0-60.0 outside the sane band (100, 3000), left out",
    "week of 2026-02-09: Manure (Solid) - Poultry: 10.0-20.0 outside the sane band (100, 3000), left out",
-   "week of 2026-02-09: Manure (Solid) - Poultry: 40.0-60.0 outside the sane band (100, 3000), left out"
+   "week of 2026-02-09: Manure (Solid) - Poultry: 40.0-60.0 outside the sane band (100, 3000), left out",
+   "week of 2026-02-16: Manure (Solid) - Poultry: 10.0-20.0 outside the sane band (100, 3000), left out",
+   "week of 2026-02-16: Manure (Solid) - Poultry: 40.0-60.0 outside the sane band (100, 3000), left out"
   ]
  }
 }

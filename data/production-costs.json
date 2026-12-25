@@ -208,10 +208,10 @@
     "NC"
    ],
    "cadence": "weekly",
-   "week_begin": "2026-12-07",
-   "week_end": "2026-12-11",
-   "published": "2026-12-11",
-   "credit": "USDA AMS, North Carolina Production Cost Report (Weekly), Dec 11, 2026",
+   "week_begin": "2026-12-21",
+   "week_end": "2026-12-25",
+   "published": "2026-12-23",
+   "credit": "USDA AMS, North Carolina Production Cost Report (Weekly), Dec 23, 2026",
    "items": [
     {
      "key": "ams",
@@ -267,10 +267,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 3.62,
-     "high": 4.27,
-     "avg": 4.0,
-     "change": -0.61,
+     "low": 3.58,
+     "high": 4.06,
+     "avg": 3.87,
+     "change": -0.13,
      "thin": false
     },
     {
@@ -305,8 +305,8 @@
      "freight": "F.O.B.",
      "low": 1.54,
      "high": 1.72,
-     "avg": 1.59,
-     "change": -0.09,
+     "avg": 1.62,
+     "change": 0.03,
      "thin": false
     },
     {
@@ -318,7 +318,7 @@
      "low": 490.0,
      "high": 900.0,
      "avg": 640.0,
-     "change": 5.0,
+     "change": 0.0,
      "thin": false
     },
     {
@@ -343,10 +343,10 @@
     "IL"
    ],
    "cadence": "biweekly",
-   "week_begin": "2026-12-07",
-   "week_end": "2026-12-11",
-   "published": "2026-12-11",
-   "credit": "USDA AMS, Illinois Production Cost Report (Bi-weekly), Dec 11, 2026",
+   "week_begin": "2026-12-21",
+   "week_end": "2026-12-25",
+   "published": "2026-12-24",
+   "credit": "USDA AMS, Illinois Production Cost Report (Bi-weekly), Dec 24, 2026",
    "items": [
     {
      "key": "anhydrous",
@@ -366,10 +366,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 3.6,
-     "high": 4.17,
-     "avg": 3.93,
-     "change": -0.55,
+     "low": 3.52,
+     "high": 3.79,
+     "avg": 3.68,
+     "change": -0.24,
      "thin": false
     },
     {
@@ -390,10 +390,10 @@
      "commod": "Fuels",
      "unit": "$/gal",
      "freight": "F.O.B.",
-     "low": 3.86,
-     "high": 4.46,
-     "avg": 4.12,
-     "change": -0.56,
+     "low": 3.78,
+     "high": 4.05,
+     "avg": 3.9,
+     "change": -0.22,
      "thin": false
     },
     {
@@ -906,18 +906,18 @@
  },
  "daily_line": {
   "key": "diesel",
-  "date": "2026-12-18",
-  "text": "Farm diesel in USDA's dealer survey: Pacific Northwest $5.22 a gallon delivered, Alabama $4.07 delivered (USDA AMS production cost reports, Dec 15 to Dec 18)."
+  "date": "2026-12-24",
+  "text": "Farm diesel in USDA's dealer survey: Illinois $3.90 a gallon, North Carolina $3.87, Alabama $4.07 delivered (USDA AMS production cost reports, Dec 18 to Dec 24)."
  },
  "status": {
   "ok": true,
-  "checked": "2026-12-21T15:55:12Z",
+  "checked": "2026-12-25T20:27:38Z",
   "notes": {
    "3657": "Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out; Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "3051": "Manure (Solid) - Poultry: 15.0-25.0 outside the sane band (100, 3000), left out; Manure (Solid) - Poultry: 65.0-100.0 outside the sane band (100, 3000), left out",
    "3726": "nothing new read; no price rows in the answer"
   },
-  "reconcile": "Illinois 2026-12-11: PDF and MARS agree on 6 products"
+  "reconcile": "different reports on file: PDF 2026-12-11, MARS 2026-12-24"
  },
- "generated": "2026-12-18T20:25:24Z"
+ "generated": "2026-12-25T20:27:38Z"
 }
