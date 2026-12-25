@@ -2,6 +2,6 @@
  "id": "2026-12-25-welcome-retry",
  "date": "2026-12-25",
  "title": "Welcome email after a mail outage",
- "line": "If our mail service is down when you sign up for the Daily, your welcome email now goes out on the next try instead of being skipped.",
+ "line": "If our mail service is down when you sign up, your welcome email now goes out on the next try.",
  "link": "/daily.html"
 }
