@@ -1,7 +1,7 @@
 {
- "id": "2026-12-25-daily-prices-read-again",
+ "id": "2026-12-25-daily-prices-new-reader",
  "date": "2026-12-25",
- "title": "Stock, fund and harvest prices read again",
- "line": "Ag stock closes, fund positioning prices, harvest price tracking, price ranges and the forecast record read daily prices again, the same way as futures.",
+ "title": "Stock, fund and harvest prices move to a new reader",
+ "line": "Ag stock closes, fund positioning prices, harvest price tracking, price ranges and the forecast record move to the daily price reader futures use.",
  "link": "/ag-stocks"
 }
