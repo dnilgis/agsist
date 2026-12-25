@@ -25,6 +25,10 @@
    "to": "/rain/arkansas",
    "since": "2026-10-14"
   },
+  "rain/arkansas/ouachita-county.html": {
+   "to": "/rain/arkansas",
+   "since": "2026-12-25"
+  },
   "rain/arkansas/phillips-county.html": {
    "to": "/rain/arkansas",
    "since": "2026-12-12"
@@ -89,10 +93,6 @@
    "to": "/rain/kentucky",
    "since": "2026-11-12"
   },
-  "rain/kentucky/hickman-county.html": {
-   "to": "/rain/kentucky",
-   "since": "2026-12-23"
-  },
   "rain/kentucky/wayne-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-10-14"
@@ -100,6 +100,10 @@
   "rain/louisiana/st-helena-parish.html": {
    "to": "/rain/louisiana",
    "since": "2026-11-10"
+  },
+  "rain/maryland/talbot-county.html": {
+   "to": "/rain/maryland",
+   "since": "2026-12-25"
   },
   "rain/michigan/crawford-county.html": {
    "to": "/rain/michigan",
@@ -177,10 +181,6 @@
    "to": "/rain/missouri",
    "since": "2026-10-14"
   },
-  "rain/montana/wheatland-county.html": {
-   "to": "/rain/montana",
-   "since": "2026-12-18"
-  },
   "rain/nebraska/blaine-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-12-12"
@@ -253,9 +253,9 @@
    "to": "/rain/south-carolina",
    "since": "2026-10-14"
   },
-  "rain/tennessee/overton-county.html": {
-   "to": "/rain/tennessee",
-   "since": "2026-12-19"
+  "rain/south-dakota/aurora-county.html": {
+   "to": "/rain/south-dakota",
+   "since": "2026-12-25"
   },
   "rain/texas/concho-county.html": {
    "to": "/rain/texas",
