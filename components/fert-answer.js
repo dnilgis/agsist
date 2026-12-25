@@ -310,7 +310,7 @@
     var co = getJ('/data/fertilizer-coops.json'), idx = getJ('/data/fert-prices/index.json'), pr = getJ('/data/prices.json'), seq = 0;
     function draw(st) {
       var n = ++seq;
-      idx.then(function (x) {
+      return idx.then(function (x) {
         var pk = pick(x, st);
         return Promise.all([co, x, pk ? getJ('/data/fert-prices/' + pk.id + '.json') : null, pr]);
       }).then(function (a) {
@@ -326,7 +326,9 @@
     var sel0 = doc.getElementById('fa-st');
     if (sel0) sel0.addEventListener('change', function () { draw(sel0.value); });
     /* redraw on load only when it can differ from the bake: another state, or the reader's own day */
-    draw(st0);
+    var first = draw(st0);
+    /* a link to #usda-<state> waits on this first draw before it lands (fertilizer.html fert-hold, components/fert-usda.js) */
+    if (w.AgFertWait && w.AgFertWait.push) w.AgFertWait.push(first);
   }
 
   return { answer: answer, national: national, coopRows: coopRows, monthBack: monthBack, yearBack: yearBack, perAcre: perAcre, perLbN: perLbN,

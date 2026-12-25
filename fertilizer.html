@@ -11,6 +11,13 @@
   <!-- /static-nav:fonts -->
   <link rel="preload" href="/components/styles.css?v=33" as="style">
 <link rel="stylesheet" href="/components/styles.css?v=33">
+<script>/* fert-hold (Dec 25, 2026): a link to #usda-<state> (the old state pages forward to one) lands on its chip once the boxes above it have drawn: the jump at load raced their late draw and the page moved under the reader. Each box that draws late adds its first draw to AgFertWait (components/fert-answer.js, fert-usda.js, the co-op draw below); 6 s at most. Without script the browser jumps as before. */
+(function(w){var h=w.location.hash,moved=0,H=w.history;if(!/^#usda-[a-z-]+$/.test(h)||!H||!H.replaceState)return;try{H.replaceState(H.state,'',w.location.pathname+w.location.search);}catch(e){return;}w.AgFertHash=h;var wait=w.AgFertWait=[];
+['wheel','touchstart','keydown','mousedown'].forEach(function(t){w.addEventListener(t,function(){moved=1;},{passive:true,once:true});});
+var go=function(){if(w.AgFertHash!==h)return;w.AgFertHash=null;try{H.replaceState(H.state,'',w.location.pathname+w.location.search+h);}catch(e){}var t=moved?null:document.getElementById(h.slice(1));if(t){try{t.scrollIntoView({block:'start',behavior:'instant'});}catch(e){t.scrollIntoView(true);}}};
+/* two frames on, so what the draws moved is painted before the jump and nothing moves under the reader after it */
+var land=function(){var f=w.requestAnimationFrame;if(f)f(function(){f(go);});else go();};
+document.addEventListener('DOMContentLoaded',function(){Promise.all(wait).then(land,land);});setTimeout(land,6000);})(window);</script>
   <script src="/components/util.js?v=21"></script>
   <link rel="preload" href="/data/fertilizer-coops.json" as="fetch" crossorigin><link rel="preload" href="/data/fertilizer-prices.json" as="fetch" crossorigin><link rel="preload" href="/data/fert-prices/index.json" as="fetch" crossorigin>
 <link rel="icon" href="/img/favicon.ico" sizes="32x32">
@@ -593,8 +600,8 @@
 <script src="/components/fert-nutrient.js?v=2"></script>
 <script src="/components/fert-pick.js?v=2"></script>
 <script src="/components/fert-trend.js?v=2" defer></script>
-<script src="/components/fert-usda.js?v=2" defer></script>
-<script src="/components/fert-answer.js?v=4" defer></script>
+<script src="/components/fert-usda.js?v=3" defer></script>
+<script src="/components/fert-answer.js?v=5" defer></script>
 <script src="/components/fert-prepay.js?v=1" defer></script>
 <script>/* near-coop: the Your area box loads only for a reader with a saved location */try{if(localStorage.getItem('agsist-wx-loc')||localStorage.getItem('agsist_zip')){var s=document.createElement('script');s.src='/components/near-coop.js?v=7';document.head.appendChild(s);}}catch(e){}</script>
 
@@ -814,7 +821,7 @@ function getJ(u){return fetch(u).then(function(r){return r.ok?r.json():null;}).c
 /* The reader's USDA report is read alongside the co-op files, so every box below draws in one pass (no late shift). */
 var fertSt=(window.AgFertPick&&AgFertPick.visitorState())||'IA',fertIdx=getJ('/data/fert-prices/index.json');
 /* The chosen rows for the Your area box (components/near-coop.js): it waits on this instead of choosing again. null when nothing loads. */
-var fertDone;window.AgFertChoice=new Promise(function(r){fertDone=r;});
+var fertDone;window.AgFertChoice=new Promise(function(r){fertDone=r;});if(window.AgFertWait)AgFertWait.push(AgFertChoice);
 Promise.all([getJ('/data/fertilizer-coops.json'),getJ('/data/fertilizer-prices.json'),fertIdx,fertIdx.then(function(x){var p=x&&window.FertSources&&FertSources.usdaPick?FertSources.usdaPick(x,fertSt):null;return p?getJ('/data/fert-prices/'+p.id+'.json'):null;})]).then(function(res){
   var co=res[0],FS=window.FertSources,FC=window.FertCoops,prices=res[1];
   /* Dec 6, 2026: everything below is counted on the reader's own day (Central), so a price that passed 60 days since the
