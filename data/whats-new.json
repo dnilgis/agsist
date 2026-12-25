@@ -23,6 +23,13 @@
    "link": "/markets"
   },
   {
+   "id": "2026-12-25-land-email-check",
+   "date": "2026-12-25",
+   "title": "Monthly farm sale email check fixed",
+   "line": "A check that runs before each monthly farm sale email had held it back since Dec 24. The check passes again, so the email can go out.",
+   "link": "/land-sales/"
+  },
+  {
    "id": "2026-12-25-welcome-retry",
    "date": "2026-12-25",
    "title": "Welcome email after a mail outage",
