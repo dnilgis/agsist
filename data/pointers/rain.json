@@ -293,6 +293,10 @@
    "to": "/rain/texas",
    "since": "2026-12-23"
   },
+  "rain/texas/somervell-county.html": {
+   "to": "/rain/texas",
+   "since": "2026-12-26"
+  },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
