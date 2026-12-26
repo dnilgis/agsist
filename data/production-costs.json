@@ -911,13 +911,13 @@
  },
  "status": {
   "ok": true,
-  "checked": "2026-12-25T20:27:38Z",
+  "checked": "2026-12-26T02:11:43Z",
   "notes": {
    "3657": "Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out; Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "3051": "Manure (Solid) - Poultry: 15.0-25.0 outside the sane band (100, 3000), left out; Manure (Solid) - Poultry: 65.0-100.0 outside the sane band (100, 3000), left out",
    "3726": "nothing new read; no price rows in the answer"
   },
-  "reconcile": "different reports on file: PDF 2026-12-11, MARS 2026-12-24"
+  "reconcile": "Illinois 2026-12-24: PDF and MARS agree on 6 products"
  },
  "generated": "2026-12-25T20:27:38Z"
 }
