@@ -1,6 +1,6 @@
 {
   "schema": "agsist-same-facility/1",
-  "note": "Same facility, reviewed by hand: an AGSIST id (from) that is the same elevator as a live bids-repo id (into), in the same state, where no name rule joins the two. scripts/build_ids.py merges from into into, with a merge event in data/ids/elevator-ids.json, and the old id resolves into the survivor from then on. Each pair names its evidence and the date it was reviewed (on). A pair naming an unknown id, or two ids in different states, stops the build.",
+  "note": "Same facility, reviewed by hand: an AGSIST id (from) that is the same elevator as a live bids-repo id (into), in the same state, where no name rule joins the two. The id build merges from into into, with a merge event in data/ids/elevator-ids.json, and the old id resolves into the survivor from then on. Each pair names its evidence and the date it was reviewed (on). A pair naming an unknown id, or two ids in different states, stops the build.",
   "pairs": [
     {
       "from": "a00450",
