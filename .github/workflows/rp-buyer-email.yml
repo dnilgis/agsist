@@ -193,9 +193,16 @@ jobs:
                        "Each order is marked before its email goes, so a rerun never sends one twice. "
                        "The run log counts any email that failed after its mark; those are not sent again on their own.",
                        "Read the run log, then rerun it."]
+          elif os.environ.get("EVENT") == "schedule":
+              # a scheduled check stops here before it reads the orders: it cannot know of one, so it names none
+              lines = ["The Rain Print buyer email job failed before its send step.", "",
+                       "Nothing was sent. The run stopped before it read the orders, so it did not look at any; "
+                       "the next scheduled run (every 30 minutes) picks up anything that is due. To check sooner, rerun it."]
           else:
               lines = ["The Rain Print buyer email job failed before its send step.", "",
-                       "Nothing was sent to the buyer; rerun it. Your paid order alert did not go either; the rerun sends it."]
+                       "Nothing was sent to the buyer; rerun it. This run was started by hand or by a new payment: "
+                       "if it was for a paid order, that buyer's email and your paid order alert did not go. "
+                       "The rerun sends them, or the next scheduled run (every 30 minutes) picks them up."]
           if extra:
               lines += [""] + extra
           lines += ["", "To rerun: open the run and choose Re-run all jobs (it keeps the same dry_run)."]
