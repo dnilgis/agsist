@@ -1,0 +1,18 @@
+{
+  "schema": "agsist-same-facility/1",
+  "note": "Same facility, reviewed by hand: an AGSIST id (from) that is the same elevator as a live bids-repo id (into), in the same state, where no name rule joins the two. scripts/build_ids.py merges from into into, with a merge event in data/ids/elevator-ids.json, and the old id resolves into the survivor from then on. Each pair names its evidence and the date it was reviewed (on). A pair naming an unknown id, or two ids in different states, stops the build.",
+  "pairs": [
+    {
+      "from": "a00450",
+      "into": "ew1vm1q1mw",
+      "st": "WI",
+      "on": "2026-12-26",
+      "why": "Reddy Ag Service, Stitzer (old roster row) is the elevator of the bids board reddyagservice-stitzer (Reddy Feed and Grain, Stitzer)",
+      "evidence": [
+        "bids repo data/same-yard-decisions.json (decided 2026-10-02): the board reddyagservice-stitzer is the same yard as the old roster's elevator 2165 (location 83799, Reddy Ag Service, Stitzer, WI), and the ledger key dir:83799 holds a00450",
+        "Wisconsin DATCP grain dealer and warehouse list (as of 2026-05-04): Reddy Feed & Grain LLC, Stitzer, warehouse licence 548122, joined to ew1vm1q1mw in data/licensed-storage/WI.json",
+        "the board's own website is reddyagservice.com"
+      ]
+    }
+  ]
+}
