@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 17:38:54 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:14:34 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Farm bill signed Dec 23; China trade truce runs to July 2027</title>
+      <link>https://agsist.com/daily/2026-12-26</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 12:13:32 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>The farm bill is signed, and farm programs now run through fiscal 2031. The China trade truce runs to July 10, 2027, so current tariff terms hold for six more months.
+• Grains and oilseeds
+• Cattle and hogs
+Read more: https://agsist.com/daily/2026-12-26</description>
+    </item>
     <item>
       <title>Markets closed for Christmas Day; March corn last settled Thursday at $4.45¾</title>
       <link>https://agsist.com/daily/2026-12-25</link>
@@ -331,18 +342,6 @@ Read more: https://agsist.com/daily/2026-11-27</description>
 • Hogs drop, cattle slip
 • Grains firm before the holiday
 Read more: https://agsist.com/daily/2026-11-26</description>
-    </item>
-    <item>
-      <title>Ohio soybeans basis firmed 5 cents in a week</title>
-      <link>https://agsist.com/daily/2026-11-25</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-25</guid>
-      <pubDate>Wed, 25 Nov 2026 13:49:12 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Local bids improved this week even though futures slipped. Ohio soybean basis firmed 5 cents, with North Dakota and Ohio corn up the same. That gain softens the overnight drop in January soybeans.
-• Basis firms in the Eastern Corn Belt
-• Beans slip, meal holds
-• Cattle firm, hogs soft
-Read more: https://agsist.com/daily/2026-11-25</description>
     </item>
   </channel>
 </rss>

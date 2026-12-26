@@ -1,6 +1,6 @@
 {
  "schema": "agsist-daily-edge/1",
- "generated": "2026-12-25T17:37:20Z",
+ "generated": "2026-12-26T12:11:12Z",
  "label": "Only on AGSIST",
  "note": "From the elevator boards AGSIST reads.",
  "facts": [
@@ -65,55 +65,14 @@
    "source": "AGSIST elevator network, last posted bid per trading day (data/bids-prev)",
    "url": "/cash-bids",
    "link_text": "Cash bids near you"
-  },
-  {
-   "id": "over_futures_corn",
-   "crop": "corn",
-   "kind": "over_futures",
-   "sentence": "Of 1,487 elevators AGSIST reads with a fresh corn bid on Dec 25, 112 were paying over futures, most of them in Texas (16).",
-   "key": "112 were paying over futures",
-   "detail": "1,341 under futures, 34 even. Each board against the futures month it names.",
-   "value": 112,
-   "unit": "elevators bidding over futures",
-   "comparison": "basis now on each board's nearest open delivery, boards posted within 36 hours",
-   "n": 1487,
-   "over": 112,
-   "under": 1341,
-   "even": 34,
-   "states": [
-    {
-     "state": "TX",
-     "name": "Texas",
-     "n": 16
-    },
-    {
-     "state": "KS",
-     "name": "Kansas",
-     "n": 15
-    },
-    {
-     "state": "OH",
-     "name": "Ohio",
-     "n": 15
-    },
-    {
-     "state": "IN",
-     "name": "Indiana",
-     "n": 13
-    },
-    {
-     "state": "OK",
-     "name": "Oklahoma",
-     "n": 11
-    }
-   ],
-   "as_of": "2026-12-25",
-   "source": "AGSIST elevator network, live board basis (merged-index.json)",
-   "url": "/cash-bids",
-   "link_text": "Cash bids near you"
   }
  ],
  "withheld": [
+  {
+   "id": "over_futures_corn",
+   "why": "sample",
+   "detail": "0 fresh boards, need 200"
+  },
   {
    "id": "cash_change_corn",
    "why": "sample",

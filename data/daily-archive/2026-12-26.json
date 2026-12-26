@@ -1,0 +1,678 @@
+{
+  "headline": "Farm bill signed Dec 23; China trade truce runs to July 2027",
+  "lead": "The farm bill is signed, and farm programs now run through fiscal 2031. The China trade truce runs to July 10, 2027, so current tariff terms hold for six more months.",
+  "teaser": "Trump signed the farm bill and China's trade truce was extended to July 2027.",
+  "one_number": {
+    "value": "July 10, 2027",
+    "unit": "new end date of China trade truce",
+    "context": "The U.S. and China agreed to a six-month extension of the Busan Agreement, Treasury Secretary Bessent said."
+  },
+  "sections": [
+    {
+      "title": "Grains and oilseeds",
+      "body": "- Farmprogress reported corn export sales gained this week even as soybeans cooled.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Cattle and hogs",
+      "body": "- Beef Magazine said cash cattle slipped this week.\n- February lean hogs settled at $58.95 on Thursday, down 1.9% from Wednesday's $60.10 settle.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "Six more months for the China trade truce",
+      "body": "Soybean, beef and pork exports keep current terms.",
+      "tag": "TRADE",
+      "link": "https://www.thefencepost.com/news/bessent-china-trade-truce-extended/",
+      "source": "thefencepost.com",
+      "news_id": "N14"
+    },
+    {
+      "title": "New screwworm sterile fly facility goes to Arizona",
+      "body": "USDA picked Douglas, Arizona, for a sterile insect dispersal facility to help guard cattle.",
+      "tag": "DISEASE",
+      "link": "https://www.thefencepost.com/news/usda-to-locate-sterile-insect-facility-in-arizona/",
+      "source": "thefencepost.com",
+      "news_id": "N13"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Thursday, Dec 31, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
+    }
+  ],
+  "source_summary": "CME Group settles, USDA, CFTC, Treasury, Beef Magazine, Farm Progress, Fence Post",
+  "date": "Saturday, December 26, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 0,
+    "word_count": 142,
+    "news_coverage": {
+      "ok": 7,
+      "total": 11,
+      "items": 49,
+      "dark": [
+        "nass.usda.gov",
+        "farmpolicynews.illinois.edu",
+        "farmdocdaily.illinois.edu",
+        "extension.iastate.edu"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "sections": [
+        "$4.45¾",
+        "1¼¢",
+        "$4.47",
+        "$12.79",
+        "5¾¢",
+        "$12.84¾",
+        "$222.575",
+        "1.4%",
+        "$219.50",
+        "$329.325",
+        "1.4%",
+        "$324.875",
+        "$58.95",
+        "1.9%",
+        "$60.10"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.45
+      ],
+      "beans": [
+        12.79
+      ],
+      "wheat": [
+        5.5
+      ],
+      "oats": [
+        3.59
+      ],
+      "cattle": [
+        222.575
+      ],
+      "feeders": [
+        329.325
+      ],
+      "hogs": [
+        58.95
+      ],
+      "milk": [
+        17.02
+      ],
+      "meal": [
+        343.2
+      ],
+      "soyoil": [
+        57.99
+      ],
+      "crude": [
+        80.93
+      ],
+      "natgas": [
+        3.44
+      ],
+      "gold": [
+        3646.7
+      ],
+      "silver": [
+        42.42
+      ],
+      "dollar": [
+        106.06
+      ],
+      "sp500": [
+        7430.93
+      ]
+    }
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "locked_prices": {
+    "corn": 4.4575,
+    "corn-dec": 4.8425,
+    "beans": 12.79,
+    "beans-nov": 12.24,
+    "wheat": 5.5025,
+    "oats": 3.5925,
+    "cattle": 222.575,
+    "feeders": 329.32501,
+    "hogs": 58.95,
+    "milk": 17.02,
+    "meal": 343.20001,
+    "soyoil": 57.99,
+    "crude": 80.93,
+    "natgas": 3.444,
+    "gold": 3646.69995,
+    "silver": 42.424,
+    "dollar": 106.06,
+    "sp500": 7430.93018,
+    "bitcoin": 49052.28906
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.47,
+      "pct": -0.2796,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "corn-dec": {
+      "prev": 4.8525,
+      "pct": -0.2061,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "beans": {
+      "prev": 12.8475,
+      "pct": -0.4476,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Jan '27"
+    },
+    "beans-nov": {
+      "prev": 12.2875,
+      "pct": -0.3866,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "wheat": {
+      "prev": 5.5325,
+      "pct": -0.5423,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "oats": {
+      "prev": 3.575,
+      "pct": 0.4895,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "cattle": {
+      "prev": 219.5,
+      "pct": 1.4009,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 324.875,
+      "pct": 1.3698,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 60.1,
+      "pct": -1.9135,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Feb '27"
+    },
+    "milk": {
+      "prev": 17.07,
+      "pct": -0.2929,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Dec '26"
+    },
+    "meal": {
+      "prev": 344.0,
+      "pct": -0.2326,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "soyoil": {
+      "prev": 57.9,
+      "pct": 0.1554,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "crude": {
+      "prev": 81.29,
+      "pct": -0.4429,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "natgas": {
+      "prev": 3.543,
+      "pct": -2.7942,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "gold": {
+      "prev": 3618.6001,
+      "pct": 0.7765,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "silver": {
+      "prev": 41.461,
+      "pct": 2.3227,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "dollar": {
+      "prev": 106.37,
+      "pct": -0.2914,
+      "kind": "last",
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23"
+    },
+    "sp500": {
+      "prev": 7378.4399,
+      "pct": 0.7114,
+      "kind": "last",
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23"
+    },
+    "bitcoin": {
+      "prev": 49856.1289,
+      "pct": -1.6123,
+      "kind": "last",
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-26",
+      "prev_date": "2026-12-25"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-26T07:50:11Z",
+    "quote_session": "2026-12-24",
+    "prev_close_session": "2026-12-23",
+    "ds45_asof": "2026-12-26T12:12:13Z",
+    "settles_next": "Monday's settles post Tuesday at 7 am CT."
+  },
+  "basis_wow": {
+    "print": false,
+    "rows": [
+      {
+        "st": "WI",
+        "name": "Wisconsin",
+        "crop": "soybeans",
+        "wow": 5.0,
+        "n": 71,
+        "moved": 45,
+        "companies": 17
+      }
+    ],
+    "why": "the same states within 5 cents of the last print",
+    "snapshot": "2026-12-26T10:01:27Z"
+  },
+  "chart_series": {
+    "corn": [
+      4.44,
+      4.45,
+      4.4375,
+      4.3775,
+      4.415,
+      4.4125,
+      4.4875,
+      4.4275,
+      4.47,
+      4.4575
+    ],
+    "soybeans": [
+      12.6425,
+      12.54,
+      12.405,
+      12.42,
+      12.595,
+      12.7125,
+      12.9525,
+      12.675,
+      12.8475,
+      12.79
+    ]
+  },
+  "chart_dates": [
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "soybeans": [
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ]
+  },
+  "chart_window": "Dec 11 - Dec 24",
+  "quote_strip": {
+    "asof": "2026-12-26T07:50:11Z",
+    "session": "2026-12-24",
+    "vs_session": "2026-12-23",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.4575,
+        "prev": 4.47,
+        "pct": -0.2796,
+        "kind": "settle",
+        "date": "2026-12-24"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.79,
+        "prev": 12.8475,
+        "pct": -0.4476,
+        "kind": "settle",
+        "date": "2026-12-24"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.5025,
+        "prev": 5.5325,
+        "pct": -0.5423,
+        "kind": "settle",
+        "date": "2026-12-24"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "+4 1/2¢ (+1.02%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+7 3/4¢ (+0.61%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−1/4¢ (−0.05%)"
+        }
+      ]
+    },
+    {
+      "label": "Month to date",
+      "window": "month",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−11¢ (−2.41%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+18¢ (+1.43%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−38 3/4¢ (−6.58%)"
+        }
+      ]
+    }
+  ],
+  "week_review": {
+    "title": "The week in review",
+    "head": "Thursday vs last Friday",
+    "stamp": "settle Thursday and last Friday",
+    "friday": "2026-12-25",
+    "prior": "2026-12-18",
+    "rows": [
+      {
+        "key": "corn-mar27",
+        "name": "Corn (Mar)",
+        "now": 445.75,
+        "prev": 441.25,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$4.45 3/4",
+        "change": "up 4 1/2 cents",
+        "pct": "+1.0%",
+        "line": "Corn (Mar) $4.45 3/4, up 4 1/2 cents (+1.0%)"
+      },
+      {
+        "key": "beans-jan27",
+        "name": "Soybeans (Jan)",
+        "now": 1279.0,
+        "prev": 1271.25,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$12.79",
+        "change": "up 7 3/4 cents",
+        "pct": "+0.6%",
+        "line": "Soybeans (Jan) $12.79, up 7 3/4 cents (+0.6%)"
+      },
+      {
+        "key": "wheat-mar27",
+        "name": "Chicago wheat (Mar)",
+        "now": 550.25,
+        "prev": 550.5,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$5.50 1/4",
+        "change": "down 1/4 cent",
+        "pct": "0.0%",
+        "line": "Chicago wheat (Mar) $5.50 1/4, down 1/4 cent (0.0%)"
+      },
+      {
+        "key": "cattle-dec26",
+        "name": "Live cattle (Dec)",
+        "now": 222.575,
+        "prev": 217.95,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$222.58",
+        "change": "up $4.63",
+        "pct": "+2.1%",
+        "line": "Live cattle (Dec) $222.58, up $4.63 (+2.1%)"
+      },
+      {
+        "key": "feeders-jan27",
+        "name": "Feeder cattle (Jan)",
+        "now": 329.325,
+        "prev": 317.575,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$329.33",
+        "change": "up $11.75",
+        "pct": "+3.7%",
+        "line": "Feeder cattle (Jan) $329.33, up $11.75 (+3.7%)"
+      },
+      {
+        "key": "hogs-feb27",
+        "name": "Lean hogs (Feb)",
+        "now": 58.95,
+        "prev": 58.375,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$58.95",
+        "change": "up $0.58",
+        "pct": "+1.0%",
+        "line": "Lean hogs (Feb) $58.95, up $0.58 (+1.0%)"
+      }
+    ],
+    "lines": [
+      "Corn (Mar) $4.45 3/4, up 4 1/2 cents (+1.0%)",
+      "Soybeans (Jan) $12.79, up 7 3/4 cents (+0.6%)",
+      "Chicago wheat (Mar) $5.50 1/4, down 1/4 cent (0.0%)",
+      "Live cattle (Dec) $222.58, up $4.63 (+2.1%)",
+      "Feeder cattle (Jan) $329.33, up $11.75 (+3.7%)",
+      "Lean hogs (Feb) $58.95, up $0.58 (+1.0%)"
+    ],
+    "notes": [],
+    "source": "CME futures via Yahoo Finance, delayed",
+    "closes": {
+      "corn-mar27": {
+        "root": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "date": "2026-12-24",
+        "px": 445.75,
+        "kind": "settle",
+        "wk52_hi": 560.25,
+        "wk52_lo": 437.75
+      },
+      "beans-jan27": {
+        "root": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "date": "2026-12-24",
+        "px": 1279.0,
+        "kind": "settle",
+        "wk52_hi": 1347.25,
+        "wk52_lo": 1069.75
+      },
+      "wheat-mar27": {
+        "root": "wheat",
+        "name": "Chicago wheat",
+        "contract": "Mar '27",
+        "date": "2026-12-24",
+        "px": 550.25,
+        "kind": "settle",
+        "wk52_hi": 797.75,
+        "wk52_lo": 546.25
+      },
+      "cattle-dec26": {
+        "root": "cattle",
+        "name": "Live cattle",
+        "contract": "Dec '26",
+        "date": "2026-12-24",
+        "px": 222.575,
+        "kind": "settle",
+        "wk52_hi": 243.1,
+        "wk52_lo": 212.025
+      },
+      "feeders-jan27": {
+        "root": "feeders",
+        "name": "Feeder cattle",
+        "contract": "Jan '27",
+        "date": "2026-12-24",
+        "px": 329.325,
+        "kind": "settle",
+        "wk52_hi": 361.35,
+        "wk52_lo": 297.75
+      },
+      "hogs-feb27": {
+        "root": "hogs",
+        "name": "Lean hogs",
+        "contract": "Feb '27",
+        "date": "2026-12-24",
+        "px": 58.95,
+        "kind": "settle",
+        "wk52_hi": 87.275,
+        "wk52_lo": 55.425
+      }
+    }
+  },
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-26T12:13:32.416544+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 0,
+  "surprises": [],
+  "price_validation_clean": true,
+  "market_closed": true,
+  "market_status_reason": "weekend",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2026-12-26",
+    "move_date": null,
+    "ledger": [],
+    "withheld": []
+  },
+  "first_published_at": "2026-12-26T12:13:32.416544+00:00"
+}

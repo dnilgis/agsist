@@ -1,67 +1,57 @@
 {
-  "headline": "Markets closed for Christmas Day; March corn last settled Thursday at $4.45¾",
-  "lead": "December live cattle settled up $3.08 Thursday at $222.58, a 1.4% gain. Markets are shut for Christmas, so that settle stands until Monday.",
+  "headline": "Farm bill signed Dec 23; China trade truce runs to July 2027",
+  "lead": "The farm bill is signed, and farm programs now run through fiscal 2031. The China trade truce runs to July 10, 2027, so current tariff terms hold for six more months.",
+  "teaser": "Trump signed the farm bill and China's trade truce was extended to July 2027.",
   "one_number": {
-    "value": "5.3%",
-    "unit": "drop in November feedlot placements from a year ago",
-    "context": "USDA's December Cattle on Feed report showed fewer cattle going into feedlots last month than a year earlier, according to Beef Magazine."
+    "value": "July 10, 2027",
+    "unit": "new end date of China trade truce",
+    "context": "The U.S. and China agreed to a six-month extension of the Busan Agreement, Treasury Secretary Bessent said."
   },
   "sections": [
     {
-      "title": "Cattle lead the board",
-      "body": "- December live cattle settled at $222.575 on Thursday, up 1.4% from Wednesday's $219.50 settle.",
-      "conviction_level": "medium",
+      "title": "Grains and oilseeds",
+      "body": "- Farmprogress reported corn export sales gained this week even as soybeans cooled.",
+      "conviction_level": "low",
       "overnight_surprise": false
     },
     {
-      "title": "Grains ease into the holiday",
-      "body": "- March corn settled at $4.45¾ on Thursday, down 1¼¢ from Wednesday's $4.47 settle.\n- January soybeans settled at $12.79 on Thursday, down 5¾¢ from Wednesday's $12.84¾ settle.",
+      "title": "Cattle and hogs",
+      "body": "- Beef Magazine said cash cattle slipped this week.\n- February lean hogs settled at $58.95 on Thursday, down 1.9% from Wednesday's $60.10 settle.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "Trump signs the 2026 farm bill into law",
-      "body": "Farmers get new farm legislation for the first time since 2018, with year-round E15 now legal for corn and ethanol.",
-      "tag": "POLICY",
-      "link": "https://www.feedstuffs.com/policy/trump-signs-2026-farm-bill-into-law",
-      "source": "feedstuffs.com",
-      "news_id": "N16"
-    },
-    {
-      "title": "U.S.-China trade truce extended",
-      "body": "Farm Progress says corn sales are gaining while soybeans cool. NCBA says the truce matters for beef and pork exports.",
+      "title": "Six more months for the China trade truce",
+      "body": "Soybean, beef and pork exports keep current terms.",
       "tag": "TRADE",
-      "link": "https://www.farmprogress.com/markets-and-quotes/morning-market-review",
-      "source": "farmprogress.com",
-      "news_id": "N4"
+      "link": "https://www.thefencepost.com/news/bessent-china-trade-truce-extended/",
+      "source": "thefencepost.com",
+      "news_id": "N14"
     },
     {
-      "title": "Feedlot placements fall 5.3% from last year",
-      "body": "Fewer cattle entered feedlots in November than a year earlier, a tighter supply signal for the months ahead.",
-      "tag": "LIVESTOCK",
-      "link": "https://www.beefmagazine.com/market-news/feedlot-placements-plummet",
-      "source": "beefmagazine.com",
-      "news_id": "N7"
-    },
-    {
-      "title": "Oil gives back its war premium",
-      "body": "Oilprice says traders took out some of the tanker-attack premium Wednesday after Trump signaled no immediate Iran strikes.",
-      "tag": "MACRO",
-      "link": "https://oilprice.com/Energy/Oil-Prices/Oil-Gives-Back-War-Premium-After-Tanker-Attacks-Spark-Rally.html",
-      "source": "oilprice.com",
-      "news_id": "N12"
+      "title": "New screwworm sterile fly facility goes to Arizona",
+      "body": "USDA picked Douglas, Arizona, for a sterile insect dispersal facility to help guard cattle.",
+      "tag": "DISEASE",
+      "link": "https://www.thefencepost.com/news/usda-to-locate-sterile-insect-facility-in-arizona/",
+      "source": "thefencepost.com",
+      "news_id": "N13"
     }
   ],
-  "watch_list": [],
-  "source_summary": "CME settlements, USDA AMS and FAS reports, farm press digest",
-  "date": "Friday, December 25, 2026",
+  "watch_list": [
+    {
+      "time": "Thursday, Dec 31, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales."
+    }
+  ],
+  "source_summary": "CME Group settles, USDA, CFTC, Treasury, Beef Magazine, Farm Progress, Fence Post",
+  "date": "Saturday, December 26, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
     "overnight_surprises_count": 0,
-    "word_count": 207,
+    "word_count": 142,
     "news_coverage": {
       "ok": 7,
       "total": 11,
@@ -76,28 +66,22 @@
   },
   "figures": {
     "made": {
-      "lead": [
-        "$3.08",
-        "$222.58",
-        "1.4%"
-      ],
       "sections": [
+        "$4.45¾",
+        "1¼¢",
+        "$4.47",
+        "$12.79",
+        "5¾¢",
+        "$12.84¾",
         "$222.575",
         "1.4%",
         "$219.50",
         "$329.325",
         "1.4%",
         "$324.875",
-        "$4.45¾",
-        "1¼¢",
-        "$4.47",
-        "$12.79",
-        "5¾¢",
-        "$12.84¾"
-      ],
-      "teaser": [],
-      "headline": [
-        "$4.45¾"
+        "$58.95",
+        "1.9%",
+        "$60.10"
       ]
     },
     "board": {
@@ -149,15 +133,13 @@
       "sp500": [
         7430.93
       ]
-    },
-    "teaser_from": "code"
+    }
   },
   "freshness": {
     "window": 7,
-    "tries": 1,
+    "tries": 2,
     "hits": []
   },
-  "teaser": "Markets are closed for Christmas Day; the last settles are Thursday's.",
   "locked_prices": {
     "corn": 4.4575,
     "corn-dec": 4.8425,
@@ -177,7 +159,7 @@
     "silver": 42.424,
     "dollar": 106.06,
     "sp500": 7430.93018,
-    "bitcoin": 49348.57031
+    "bitcoin": 49052.28906
   },
   "locked_changes": {
     "corn": {
@@ -323,7 +305,7 @@
       "prev": 106.37,
       "pct": -0.2914,
       "kind": "last",
-      "at": "2026-12-25T17:35:28Z",
+      "at": "2026-12-26T07:50:11Z",
       "date": "2026-12-24",
       "prev_date": "2026-12-23"
     },
@@ -331,24 +313,24 @@
       "prev": 7378.4399,
       "pct": 0.7114,
       "kind": "last",
-      "at": "2026-12-25T17:35:28Z",
+      "at": "2026-12-26T07:50:11Z",
       "date": "2026-12-24",
       "prev_date": "2026-12-23"
     },
     "bitcoin": {
-      "prev": 49187.4961,
-      "pct": 0.3275,
+      "prev": 49856.1289,
+      "pct": -1.6123,
       "kind": "last",
-      "at": "2026-12-25T17:35:28Z",
-      "date": "2026-12-25",
-      "prev_date": "2026-12-24"
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-26",
+      "prev_date": "2026-12-25"
     }
   },
   "board": {
-    "fetched": "2026-12-25T17:35:28Z",
+    "fetched": "2026-12-26T07:50:11Z",
     "quote_session": "2026-12-24",
     "prev_close_session": "2026-12-23",
-    "ds45_asof": "2026-12-25T17:37:22Z",
+    "ds45_asof": "2026-12-26T12:12:13Z",
     "settles_next": "Monday's settles post Tuesday at 7 am CT."
   },
   "basis_wow": {
@@ -365,7 +347,7 @@
       }
     ],
     "why": "the same states within 5 cents of the last print",
-    "snapshot": "2026-12-25T17:01:26Z"
+    "snapshot": "2026-12-26T10:01:27Z"
   },
   "chart_series": {
     "corn": [
@@ -433,7 +415,7 @@
   },
   "chart_window": "Dec 11 - Dec 24",
   "quote_strip": {
-    "asof": "2026-12-25T17:35:28Z",
+    "asof": "2026-12-26T07:50:11Z",
     "session": "2026-12-24",
     "vs_session": "2026-12-23",
     "quotes": [
@@ -507,6 +489,159 @@
       ]
     }
   ],
+  "week_review": {
+    "title": "The week in review",
+    "head": "Thursday vs last Friday",
+    "stamp": "settle Thursday and last Friday",
+    "friday": "2026-12-25",
+    "prior": "2026-12-18",
+    "rows": [
+      {
+        "key": "corn-mar27",
+        "name": "Corn (Mar)",
+        "now": 445.75,
+        "prev": 441.25,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$4.45 3/4",
+        "change": "up 4 1/2 cents",
+        "pct": "+1.0%",
+        "line": "Corn (Mar) $4.45 3/4, up 4 1/2 cents (+1.0%)"
+      },
+      {
+        "key": "beans-jan27",
+        "name": "Soybeans (Jan)",
+        "now": 1279.0,
+        "prev": 1271.25,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$12.79",
+        "change": "up 7 3/4 cents",
+        "pct": "+0.6%",
+        "line": "Soybeans (Jan) $12.79, up 7 3/4 cents (+0.6%)"
+      },
+      {
+        "key": "wheat-mar27",
+        "name": "Chicago wheat (Mar)",
+        "now": 550.25,
+        "prev": 550.5,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$5.50 1/4",
+        "change": "down 1/4 cent",
+        "pct": "0.0%",
+        "line": "Chicago wheat (Mar) $5.50 1/4, down 1/4 cent (0.0%)"
+      },
+      {
+        "key": "cattle-dec26",
+        "name": "Live cattle (Dec)",
+        "now": 222.575,
+        "prev": 217.95,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$222.58",
+        "change": "up $4.63",
+        "pct": "+2.1%",
+        "line": "Live cattle (Dec) $222.58, up $4.63 (+2.1%)"
+      },
+      {
+        "key": "feeders-jan27",
+        "name": "Feeder cattle (Jan)",
+        "now": 329.325,
+        "prev": 317.575,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$329.33",
+        "change": "up $11.75",
+        "pct": "+3.7%",
+        "line": "Feeder cattle (Jan) $329.33, up $11.75 (+3.7%)"
+      },
+      {
+        "key": "hogs-feb27",
+        "name": "Lean hogs (Feb)",
+        "now": 58.95,
+        "prev": 58.375,
+        "now_basis": "settle",
+        "prev_basis": "settle",
+        "price": "$58.95",
+        "change": "up $0.58",
+        "pct": "+1.0%",
+        "line": "Lean hogs (Feb) $58.95, up $0.58 (+1.0%)"
+      }
+    ],
+    "lines": [
+      "Corn (Mar) $4.45 3/4, up 4 1/2 cents (+1.0%)",
+      "Soybeans (Jan) $12.79, up 7 3/4 cents (+0.6%)",
+      "Chicago wheat (Mar) $5.50 1/4, down 1/4 cent (0.0%)",
+      "Live cattle (Dec) $222.58, up $4.63 (+2.1%)",
+      "Feeder cattle (Jan) $329.33, up $11.75 (+3.7%)",
+      "Lean hogs (Feb) $58.95, up $0.58 (+1.0%)"
+    ],
+    "notes": [],
+    "source": "CME futures via Yahoo Finance, delayed",
+    "closes": {
+      "corn-mar27": {
+        "root": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "date": "2026-12-24",
+        "px": 445.75,
+        "kind": "settle",
+        "wk52_hi": 560.25,
+        "wk52_lo": 437.75
+      },
+      "beans-jan27": {
+        "root": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "date": "2026-12-24",
+        "px": 1279.0,
+        "kind": "settle",
+        "wk52_hi": 1347.25,
+        "wk52_lo": 1069.75
+      },
+      "wheat-mar27": {
+        "root": "wheat",
+        "name": "Chicago wheat",
+        "contract": "Mar '27",
+        "date": "2026-12-24",
+        "px": 550.25,
+        "kind": "settle",
+        "wk52_hi": 797.75,
+        "wk52_lo": 546.25
+      },
+      "cattle-dec26": {
+        "root": "cattle",
+        "name": "Live cattle",
+        "contract": "Dec '26",
+        "date": "2026-12-24",
+        "px": 222.575,
+        "kind": "settle",
+        "wk52_hi": 243.1,
+        "wk52_lo": 212.025
+      },
+      "feeders-jan27": {
+        "root": "feeders",
+        "name": "Feeder cattle",
+        "contract": "Jan '27",
+        "date": "2026-12-24",
+        "px": 329.325,
+        "kind": "settle",
+        "wk52_hi": 361.35,
+        "wk52_lo": 297.75
+      },
+      "hogs-feb27": {
+        "root": "hogs",
+        "name": "Lean hogs",
+        "contract": "Feb '27",
+        "date": "2026-12-24",
+        "px": 58.95,
+        "kind": "settle",
+        "wk52_hi": 87.275,
+        "wk52_lo": 55.425
+      }
+    }
+  },
   "sponsor": {
     "active": false,
     "label": "SPONSOR · 1 SLOT",
@@ -518,80 +653,25 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-25T17:37:48.639968+00:00",
+  "generated_at": "2026-12-26T12:13:32.416544+00:00",
   "generator_version": "5.5.0",
   "surprise_count": 0,
   "surprises": [],
   "price_validation_clean": true,
   "market_closed": true,
-  "market_status_reason": "holiday",
+  "market_status_reason": "weekend",
   "otp_week_ahead": false,
   "theme": {
-    "kind": "market_move",
-    "tier": 3,
-    "key": "cattle",
-    "value": "2026-12-24:222.575",
-    "headline": "December live cattle rose $3.08 Thursday to $222.58",
-    "lead": [
-      "December live cattle settled up $3.08 Thursday at $222.58, a 1.4% gain.",
-      "That is the highest settle since Dec. 1."
-    ],
-    "figure": "$222.58",
-    "date": "2026-12-25",
-    "move_date": "2026-12-24",
-    "ledger": [
-      {
-        "id": "settle:cattle",
-        "value": 222.575,
-        "unit": "cwt",
-        "file": "daily-archive",
-        "key": "locked_changes.cattle",
-        "as_of": "2026-12-24",
-        "sample": "39 settles",
-        "comparable": "cattle Dec '26",
-        "subject": "cattle",
-        "kind": "settle",
-        "change": 3.0749999999999886,
-        "pct": 1.400911161731202
-      },
-      {
-        "id": "settle:cattle:prev",
-        "value": 219.5,
-        "unit": "cwt",
-        "file": "daily-archive",
-        "key": "locked_changes.cattle",
-        "as_of": "2026-12-23",
-        "sample": "",
-        "comparable": "cattle Dec '26",
-        "kind": "history"
-      },
-      {
-        "id": "scope:cattle:high_since",
-        "value": "2026-12-01",
-        "unit": "date",
-        "file": "daily-archive",
-        "key": "settle history cattle",
-        "as_of": "2026-12-24",
-        "sample": "39 settles from 2026-10-30",
-        "comparable": "cattle Dec '26",
-        "scope": "high_since",
-        "subject": "cattle",
-        "kind": "history"
-      }
-    ],
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2026-12-26",
+    "move_date": null,
+    "ledger": [],
     "withheld": []
-  },
-  "chart_of_day": {
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\" role=\"img\" aria-label=\"December live cattle settled at $222.58 on Dec 24, up $1.63 from $220.95 38 settles earlier. Chart: December live cattle settles from Oct 30 ($220.95) to Dec 24 ($222.58).\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect class=\"dc-bg\" x=\"0\" y=\"0\" width=\"600\" height=\"360\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">December live cattle, dollars a cwt</text><line x1=\"73.9\" x2=\"471.8\" y1=\"268.6\" y2=\"268.6\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"63.9\" y=\"274.6\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$215</text><line x1=\"73.9\" x2=\"471.8\" y1=\"185.6\" y2=\"185.6\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"63.9\" y=\"191.6\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$220</text><line x1=\"73.9\" x2=\"471.8\" y1=\"102.6\" y2=\"102.6\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"63.9\" y=\"108.6\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$225</text><polyline points=\"73.9,169.8 84.4,190.6 94.9,216.3 105.3,218.8 115.8,278.6 126.3,284.4 136.7,248.7 147.2,198.9 157.7,202.6 168.2,203.9 178.6,174.8 189.1,180.2 199.6,205.9 210.0,189.3 220.5,138.3 231.0,135.8 241.4,110.0 251.9,87.6 262.4,130.4 272.9,113.4 283.3,127.5 293.8,107.5 304.3,184.8 314.7,172.3 325.2,209.7 335.7,199.3 346.2,230.0 356.6,232.5 367.1,218.8 377.6,247.4 388.0,235.4 398.5,240.8 409.0,264.0 419.4,252.8 429.9,219.6 440.4,171.1 450.9,181.4 461.3,193.9 471.8,142.8\" fill=\"none\" class=\"dc-s1\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect class=\"dc-hit\" x=\"65.9\" y=\"64.0\" width=\"13.2\" height=\"244.0\" fill=\"transparent\" data-r=\"Oct 30: December live cattle $220.95\"/><rect class=\"dc-hit\" x=\"79.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 2: December live cattle $219.70\"/><rect class=\"dc-hit\" x=\"89.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 3: December live cattle $218.15\"/><rect class=\"dc-hit\" x=\"100.1\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 4: December live cattle $218.00\"/><rect class=\"dc-hit\" x=\"110.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 5: December live cattle $214.40\"/><rect class=\"dc-hit\" x=\"121.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 6: December live cattle $214.05\"/><rect class=\"dc-hit\" x=\"131.5\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 9: December live cattle $216.20\"/><rect class=\"dc-hit\" x=\"142.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 10: December live cattle $219.20\"/><rect class=\"dc-hit\" x=\"152.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 11: December live cattle $218.98\"/><rect class=\"dc-hit\" x=\"162.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 12: December live cattle $218.90\"/><rect class=\"dc-hit\" x=\"173.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 13: December live cattle $220.65\"/><rect class=\"dc-hit\" x=\"183.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 16: December live cattle $220.33\"/><rect class=\"dc-hit\" x=\"194.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 17: December live cattle $218.78\"/><rect class=\"dc-hit\" x=\"204.8\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 18: December live cattle $219.78\"/><rect class=\"dc-hit\" x=\"215.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 19: December live cattle $222.85\"/><rect class=\"dc-hit\" x=\"225.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 20: December live cattle $223.00\"/><rect class=\"dc-hit\" x=\"236.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 23: December live cattle $224.55\"/><rect class=\"dc-hit\" x=\"246.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 24: December live cattle $225.90\"/><rect class=\"dc-hit\" x=\"257.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 25: December live cattle $223.33\"/><rect class=\"dc-hit\" x=\"267.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 27: December live cattle $224.35\"/><rect class=\"dc-hit\" x=\"278.1\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 30: December live cattle $223.50\"/><rect class=\"dc-hit\" x=\"288.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 1: December live cattle $224.70\"/><rect class=\"dc-hit\" x=\"299.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 2: December live cattle $220.05\"/><rect class=\"dc-hit\" x=\"309.5\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 3: December live cattle $220.80\"/><rect class=\"dc-hit\" x=\"320.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 4: December live cattle $218.55\"/><rect class=\"dc-hit\" x=\"330.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 7: December live cattle $219.18\"/><rect class=\"dc-hit\" x=\"340.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 8: December live cattle $217.33\"/><rect class=\"dc-hit\" x=\"351.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 9: December live cattle $217.18\"/><rect class=\"dc-hit\" x=\"361.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 10: December live cattle $218.00\"/><rect class=\"dc-hit\" x=\"372.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 11: December live cattle $216.28\"/><rect class=\"dc-hit\" x=\"382.8\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 14: December live cattle $217.00\"/><rect class=\"dc-hit\" x=\"393.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 15: December live cattle $216.68\"/><rect class=\"dc-hit\" x=\"403.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 16: December live cattle $215.28\"/><rect class=\"dc-hit\" x=\"414.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 17: December live cattle $215.95\"/><rect class=\"dc-hit\" x=\"424.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 18: December live cattle $217.95\"/><rect class=\"dc-hit\" x=\"435.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 21: December live cattle $220.88\"/><rect class=\"dc-hit\" x=\"445.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 22: December live cattle $220.25\"/><rect class=\"dc-hit\" x=\"456.1\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 23: December live cattle $219.50\"/><rect class=\"dc-hit\" x=\"466.6\" y=\"64.0\" width=\"13.2\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 24: December live cattle $222.58\"/><text x=\"73.9\" y=\"155.8\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">$220.95</text><circle cx=\"471.8\" cy=\"142.8\" r=\"6\" class=\"dc-f1\"/><circle cx=\"73.9\" cy=\"169.8\" r=\"4.5\" class=\"dc-ring\" stroke-width=\"2\"/><text x=\"483.8\" y=\"149.8\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">$222.58</text><text x=\"73.9\" y=\"344.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Oct 30</text><text x=\"471.8\" y=\"344.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Dec 24</text><text x=\"272.9\" y=\"344.0\" font-size=\"22\" text-anchor=\"middle\" class=\"dc-mut\">39 settles</text></svg>",
-    "alt": "December live cattle settled at $222.58 on Dec 24, up $1.63 from $220.95 38 settles earlier. Chart: December live cattle settles from Oct 30 ($220.95) to Dec 24 ($222.58). Source: CME settles through Dec 24.",
-    "h": 360,
-    "source": "CME settles through Dec 24",
-    "date": "2026-12-24",
-    "template": "T2",
-    "takeaway": "December live cattle settled at $222.58 on Dec 24, up $1.63 from $220.95 38 settles earlier.",
-    "w": 600,
-    "card": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 586\" width=\"600\" height=\"586\" role=\"img\" aria-label=\"December live cattle settled at $222.58 on Dec 24, up $1.63 from $220.95 38 settles earlier. Chart: December live cattle settles from Oct 30 ($220.95) to Dec 24 ($222.58). Source: CME settles through Dec 24.\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect class=\"dc-bg\" x=\"0\" y=\"0\" width=\"600\" height=\"586\"/><rect x=\"0\" y=\"0\" width=\"600\" height=\"586\" fill=\"#fbf8f1\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-f1\">AGSIST</text><text x=\"588.0\" y=\"30.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Chart of the day, Dec 25, 2026</text><line x1=\"12\" x2=\"588\" y1=\"42\" y2=\"42\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"12.0\" y=\"72.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">December live cattle settled at $222.58</text><text x=\"12.0\" y=\"104.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">on Dec 24, up $1.63 from $220.95 38 settles</text><text x=\"12.0\" y=\"136.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">earlier.</text><svg x=\"0\" y=\"152\" viewBox=\"0 0 600 360\" width=\"600\" height=\"360\" role=\"img\" aria-label=\"December live cattle settled at $222.58 on Dec 24, up $1.63 from $220.95 38 settles earlier. Chart: December live cattle settles from Oct 30 ($220.95) to Dec 24 ($222.58).\" class=\"dc-svg\" font-family=\"Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif\"><style>.dc-bg{fill:#ffffff}.dc-ink{fill:#14100a}.dc-mut{fill:#5f5a52}.dc-grid{stroke:#e3ded4}.dc-s1{stroke:#7a5c14}.dc-f1{fill:#7a5c14}.dc-s2{stroke:#1f5f8a}.dc-f2{fill:#1f5f8a}.dc-bar{fill:#e3ded4}.dc-ring{fill:#ffffff;stroke:#14100a}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dc-bg{fill:#191510}:root:not([data-theme=light]) .dc-ink{fill:#ece6da}:root:not([data-theme=light]) .dc-mut{fill:#b3aa9e}:root:not([data-theme=light]) .dc-grid{stroke:#332d24}:root:not([data-theme=light]) .dc-s1{stroke:#e3b955}:root:not([data-theme=light]) .dc-f1{fill:#e3b955}:root:not([data-theme=light]) .dc-s2{stroke:#7fb8e0}:root:not([data-theme=light]) .dc-f2{fill:#7fb8e0}:root:not([data-theme=light]) .dc-bar{fill:#6b6150}:root:not([data-theme=light]) .dc-ring{fill:#191510;stroke:#ece6da}}:root[data-theme=dark] .dc-bg{fill:#191510}:root[data-theme=dark] .dc-ink{fill:#ece6da}:root[data-theme=dark] .dc-mut{fill:#b3aa9e}:root[data-theme=dark] .dc-grid{stroke:#332d24}:root[data-theme=dark] .dc-s1{stroke:#e3b955}:root[data-theme=dark] .dc-f1{fill:#e3b955}:root[data-theme=dark] .dc-s2{stroke:#7fb8e0}:root[data-theme=dark] .dc-f2{fill:#7fb8e0}:root[data-theme=dark] .dc-bar{fill:#6b6150}:root[data-theme=dark] .dc-ring{fill:#191510;stroke:#ece6da}</style><rect fill=\"#fbf8f1\" x=\"0\" y=\"0\" width=\"600\" height=\"360\"/><text x=\"12.0\" y=\"30.0\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">December live cattle, dollars a cwt</text><line x1=\"73.9\" x2=\"471.8\" y1=\"268.6\" y2=\"268.6\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"63.9\" y=\"274.6\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$215</text><line x1=\"73.9\" x2=\"471.8\" y1=\"185.6\" y2=\"185.6\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"63.9\" y=\"191.6\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$220</text><line x1=\"73.9\" x2=\"471.8\" y1=\"102.6\" y2=\"102.6\" class=\"dc-grid\" stroke-width=\"1\"/><text x=\"63.9\" y=\"108.6\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">$225</text><polyline points=\"73.9,169.8 84.4,190.6 94.9,216.3 105.3,218.8 115.8,278.6 126.3,284.4 136.7,248.7 147.2,198.9 157.7,202.6 168.2,203.9 178.6,174.8 189.1,180.2 199.6,205.9 210.0,189.3 220.5,138.3 231.0,135.8 241.4,110.0 251.9,87.6 262.4,130.4 272.9,113.4 283.3,127.5 293.8,107.5 304.3,184.8 314.7,172.3 325.2,209.7 335.7,199.3 346.2,230.0 356.6,232.5 367.1,218.8 377.6,247.4 388.0,235.4 398.5,240.8 409.0,264.0 419.4,252.8 429.9,219.6 440.4,171.1 450.9,181.4 461.3,193.9 471.8,142.8\" fill=\"none\" class=\"dc-s1\" stroke-width=\"3\" stroke-linejoin=\"round\"/><rect class=\"dc-hit\" x=\"65.9\" y=\"64.0\" width=\"13.2\" height=\"244.0\" fill=\"transparent\" data-r=\"Oct 30: December live cattle $220.95\"/><rect class=\"dc-hit\" x=\"79.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 2: December live cattle $219.70\"/><rect class=\"dc-hit\" x=\"89.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 3: December live cattle $218.15\"/><rect class=\"dc-hit\" x=\"100.1\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 4: December live cattle $218.00\"/><rect class=\"dc-hit\" x=\"110.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 5: December live cattle $214.40\"/><rect class=\"dc-hit\" x=\"121.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 6: December live cattle $214.05\"/><rect class=\"dc-hit\" x=\"131.5\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 9: December live cattle $216.20\"/><rect class=\"dc-hit\" x=\"142.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 10: December live cattle $219.20\"/><rect class=\"dc-hit\" x=\"152.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 11: December live cattle $218.98\"/><rect class=\"dc-hit\" x=\"162.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 12: December live cattle $218.90\"/><rect class=\"dc-hit\" x=\"173.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 13: December live cattle $220.65\"/><rect class=\"dc-hit\" x=\"183.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 16: December live cattle $220.33\"/><rect class=\"dc-hit\" x=\"194.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 17: December live cattle $218.78\"/><rect class=\"dc-hit\" x=\"204.8\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 18: December live cattle $219.78\"/><rect class=\"dc-hit\" x=\"215.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 19: December live cattle $222.85\"/><rect class=\"dc-hit\" x=\"225.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 20: December live cattle $223.00\"/><rect class=\"dc-hit\" x=\"236.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 23: December live cattle $224.55\"/><rect class=\"dc-hit\" x=\"246.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 24: December live cattle $225.90\"/><rect class=\"dc-hit\" x=\"257.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 25: December live cattle $223.33\"/><rect class=\"dc-hit\" x=\"267.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 27: December live cattle $224.35\"/><rect class=\"dc-hit\" x=\"278.1\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Nov 30: December live cattle $223.50\"/><rect class=\"dc-hit\" x=\"288.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 1: December live cattle $224.70\"/><rect class=\"dc-hit\" x=\"299.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 2: December live cattle $220.05\"/><rect class=\"dc-hit\" x=\"309.5\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 3: December live cattle $220.80\"/><rect class=\"dc-hit\" x=\"320.0\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 4: December live cattle $218.55\"/><rect class=\"dc-hit\" x=\"330.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 7: December live cattle $219.18\"/><rect class=\"dc-hit\" x=\"340.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 8: December live cattle $217.33\"/><rect class=\"dc-hit\" x=\"351.4\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 9: December live cattle $217.18\"/><rect class=\"dc-hit\" x=\"361.9\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 10: December live cattle $218.00\"/><rect class=\"dc-hit\" x=\"372.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 11: December live cattle $216.28\"/><rect class=\"dc-hit\" x=\"382.8\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 14: December live cattle $217.00\"/><rect class=\"dc-hit\" x=\"393.3\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 15: December live cattle $216.68\"/><rect class=\"dc-hit\" x=\"403.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 16: December live cattle $215.28\"/><rect class=\"dc-hit\" x=\"414.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 17: December live cattle $215.95\"/><rect class=\"dc-hit\" x=\"424.7\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 18: December live cattle $217.95\"/><rect class=\"dc-hit\" x=\"435.2\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 21: December live cattle $220.88\"/><rect class=\"dc-hit\" x=\"445.6\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 22: December live cattle $220.25\"/><rect class=\"dc-hit\" x=\"456.1\" y=\"64.0\" width=\"10.5\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 23: December live cattle $219.50\"/><rect class=\"dc-hit\" x=\"466.6\" y=\"64.0\" width=\"13.2\" height=\"244.0\" fill=\"transparent\" data-r=\"Dec 24: December live cattle $222.58\"/><text x=\"73.9\" y=\"155.8\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">$220.95</text><circle cx=\"471.8\" cy=\"142.8\" r=\"6\" class=\"dc-f1\"/><circle cx=\"73.9\" cy=\"169.8\" r=\"4.5\" class=\"dc-ring\" stroke-width=\"2\"/><text x=\"483.8\" y=\"149.8\" font-size=\"24\" font-weight=\"700\" text-anchor=\"start\" class=\"dc-ink\">$222.58</text><text x=\"73.9\" y=\"344.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Oct 30</text><text x=\"471.8\" y=\"344.0\" font-size=\"22\" text-anchor=\"end\" class=\"dc-mut\">Dec 24</text><text x=\"272.9\" y=\"344.0\" font-size=\"22\" text-anchor=\"middle\" class=\"dc-mut\">39 settles</text></svg><text x=\"12.0\" y=\"540.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">Source: CME settles through Dec 24.</text><text x=\"12.0\" y=\"574.0\" font-size=\"22\" text-anchor=\"start\" class=\"dc-mut\">agsist.com/daily</text></svg>",
-    "card_h": 586,
-    "image": "daily/img/chart-2026-12-25.png"
   }
 }
