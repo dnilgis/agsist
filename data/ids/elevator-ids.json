@@ -4981,6 +4981,14 @@
     "basis:IA|BALK GRAIN AND TRUCKING, INC.|CLINTON"
    ]
   },
+  "e33856nv2x": {
+   "into": "eqj557vf35",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|Wheatfield Grain|Fair Oaks"
+   ]
+  },
   "e356zcxg15": {
    "into": "enax56jtn7",
    "on": "2026-10-27",
@@ -5070,6 +5078,14 @@
     "dir:70837"
    ]
   },
+  "e4n2c70wg6": {
+   "into": "ekdfg0mb9r",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|Bunge USA Grain, LLC Terre|Haute"
+   ]
+  },
   "e4nbfba1sp": {
    "into": "e389hq1pzv",
    "on": "2026-10-27",
@@ -5140,6 +5156,14 @@
    "rule": "phone",
    "keys": [
     "basis:KS|AGMARK LLC|LINN"
+   ]
+  },
+  "e6h2hx2djg": {
+   "into": "e0v7z8k9r5",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|Smithfield Grain La|Paz"
    ]
   },
   "e6hqrh9khv": {
@@ -5424,6 +5448,14 @@
     "basis:IL|RCM CO-OP|PLEASANT PLAINS"
    ]
   },
+  "eczznqb4es": {
+   "into": "ebnaw9ykhz",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|Anson Farm Services, LLC Monroe|City"
+   ]
+  },
   "ed2nhs86s1": {
    "into": "e7azwjggak",
    "on": "2026-10-27",
@@ -5446,6 +5478,14 @@
    "rule": "phone",
    "keys": [
     "basis:IL|FS GRAIN|ALBANY"
+   ]
+  },
+  "edcq5seayh": {
+   "into": "eje7p56qpw",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:NE|Battle Creek Farmers Cooperative, Non-Stock Battle|Creek"
    ]
   },
   "edns0b3760": {
@@ -5599,6 +5639,14 @@
    "rule": "phone",
    "keys": [
     "basis:IL|PRIMIENT GRAIN|FARMER CITY"
+   ]
+  },
+  "eh7yc49z9c": {
+   "into": "ehsak4bmkc",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|ADM Grain Company New|Haven"
    ]
   },
   "eh9askr9yg": {
@@ -5779,6 +5827,14 @@
     "basis:IA|NEW VISION COOP|ASHTON"
    ]
   },
+  "emdspdpceh": {
+   "into": "ettt5trn9m",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|Ag Plus, Inc. South|Whitley"
+   ]
+  },
   "en2n1rrbbe": {
    "into": "epbxbd4c02",
    "on": "2026-10-27",
@@ -5889,6 +5945,14 @@
    "rule": "phone",
    "keys": [
     "basis:ND|MINN-KOTA AG PRODUCTS|MOORETON"
+   ]
+  },
+  "er48dcnz4d": {
+   "into": "e1gxa8d05q",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:IN|Farmers Grain & Feed Co., Inc. Columbia|City"
    ]
   },
   "er6nkq0rhn": {
@@ -6102,6 +6166,14 @@
     "basis:IL|FS GRAIN|DOWNS, IL 61736"
    ]
   },
+  "exxb81hswe": {
+   "into": "ed17f5pesq",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:NE|Grain States Soya, Incorporated West|Point"
+   ]
+  },
   "ey5xem7fe7": {
    "into": "eyp1m2cfrh",
    "on": "2026-10-27",
@@ -6172,6 +6244,14 @@
    "rule": "phone",
    "keys": [
     "dir:81638"
+   ]
+  },
+  "ezw8jkaz4m": {
+   "into": "e7f402xxna",
+   "on": "2026-12-27",
+   "rule": "renamed",
+   "keys": [
+    "dir:NE|Prinz Grain & Feed, Inc. West|Point"
    ]
   }
  },
@@ -8314,6 +8394,66 @@
    "into": "ew1vm1q1mw",
    "rule": "same-facility",
    "why": "same facility, reviewed by hand (data/ids/same-facility.json): Reddy Ag Service, Stitzer (old roster row) is the elevator of the bids board reddyagservice-stitzer (Reddy Feed and Grain, Stitzer)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "e33856nv2x",
+   "into": "eqj557vf35",
+   "why": "folded into eqj557vf35 by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "e4n2c70wg6",
+   "into": "ekdfg0mb9r",
+   "why": "folded into ekdfg0mb9r by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "e6h2hx2djg",
+   "into": "e0v7z8k9r5",
+   "why": "folded into e0v7z8k9r5 by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "eczznqb4es",
+   "into": "ebnaw9ykhz",
+   "why": "folded into ebnaw9ykhz by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "edcq5seayh",
+   "into": "eje7p56qpw",
+   "why": "folded into eje7p56qpw by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "eh7yc49z9c",
+   "into": "ehsak4bmkc",
+   "why": "folded into ehsak4bmkc by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "emdspdpceh",
+   "into": "ettt5trn9m",
+   "why": "folded into ettt5trn9m by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "er48dcnz4d",
+   "into": "e1gxa8d05q",
+   "why": "folded into e1gxa8d05q by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "exxb81hswe",
+   "into": "ed17f5pesq",
+   "why": "folded into ed17f5pesq by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-27",
+   "retire": "ezw8jkaz4m",
+   "into": "e7f402xxna",
+   "why": "folded into e7f402xxna by the bids repo (mergedFrom, rule renamed)"
   }
  ],
  "keys": {
@@ -15423,7 +15563,7 @@
   "dir:IL|Zimmerman Feed & Grain, Inc.|Forrest": "egd3y3hk4n",
   "dir:IN|AC Grain LLC|Dana": "e8a6pxpf1t",
   "dir:IN|ADM Grain Company Mt.|Vernon": "era616yw8b",
-  "dir:IN|ADM Grain Company New|Haven": "eh7yc49z9c",
+  "dir:IN|ADM Grain Company New|Haven": "ehsak4bmkc",
   "dir:IN|ADM Grain Company State|Line": "e7pknp5b4h",
   "dir:IN|ADM Grain Company|Newburgh": "eme2x6dd16",
   "dir:IN|ADM Grain Company|Rensselaer": "erz5bgpfpp",
@@ -15438,7 +15578,7 @@
   "dir:IN|ADM Milling Company Mt.|Vernon": "eb142mnda9",
   "dir:IN|Advanced Ag Resources, Inc.|Wabash": "esdq8z7ran",
   "dir:IN|Ag Plus, Inc. Columbia|City": "edqz4emjs9",
-  "dir:IN|Ag Plus, Inc. South|Whitley": "emdspdpceh",
+  "dir:IN|Ag Plus, Inc. South|Whitley": "ettt5trn9m",
   "dir:IN|Ag Plus, Inc.|Churubusco": "e2xamgtfaq",
   "dir:IN|Ag Plus, Inc.|Columbia City (Peabody)": "exmh9121pg",
   "dir:IN|Ag Plus, Inc.|Columbia City (Raber)": "e19saf5wxm",
@@ -15457,7 +15597,7 @@
   "dir:IN|Agrex Inc|Peru#2": "a00175",
   "dir:IN|Alliance Feed, LLC Columbia|City": "e18b847zsh",
   "dir:IN|Annapolis Grain Co.|Sullivan": "ez29smtash",
-  "dir:IN|Anson Farm Services, LLC Monroe|City": "eczznqb4es",
+  "dir:IN|Anson Farm Services, LLC Monroe|City": "ebnaw9ykhz",
   "dir:IN|Anson Farm Services, LLC|Monroe City": "ebnaw9ykhz",
   "dir:IN|Anson Farm Services, LLC|Vincennes (fritchton)": "e389e6qdx6",
   "dir:IN|Anson Farm Services, LLC|Winslow": "ek9f6a1g0x",
@@ -15488,7 +15628,7 @@
   "dir:IN|Bunge North America, Inc.|Decatur": "a00778",
   "dir:IN|Bunge North America, Inc.|Indianapolis": "a00779",
   "dir:IN|Bunge North America, Inc.|Morristown": "a00780",
-  "dir:IN|Bunge USA Grain, LLC Terre|Haute": "e4n2c70wg6",
+  "dir:IN|Bunge USA Grain, LLC Terre|Haute": "ekdfg0mb9r",
   "dir:IN|Bunge USA Grain, LLC|Glenwood": "e33ggy3y1r",
   "dir:IN|Bunge USA Grain, LLC|Haw Creek": "eb95wpqjh0",
   "dir:IN|Bunge USA Grain, LLC|Ladoga": "a00781",
@@ -15553,7 +15693,7 @@
   "dir:IN|Farbest Farms, Inc.|Jasper": "e4ccjyfct8",
   "dir:IN|Farmers Grain & Feed Co, Inc.-Wolf Lake Feed & Farm Supply, Inc.|Albion": "er5beyw80b",
   "dir:IN|Farmers Grain & Feed Co-Farmers Grain of Lapel|Lapel": "e9qn8zv6nd",
-  "dir:IN|Farmers Grain & Feed Co., Inc. Columbia|City": "er48dcnz4d",
+  "dir:IN|Farmers Grain & Feed Co., Inc. Columbia|City": "e1gxa8d05q",
   "dir:IN|Farmers Grain & Feed Co., Inc.|Kimmell": "e67n632bwh",
   "dir:IN|Farmers Grain & Supply Company of Thornhope Star|City": "epve10mk60",
   "dir:IN|Farmers Grain and Feed Company Inc.|Albion (wolf Lake)": "ewr0psc0v6",
@@ -15704,7 +15844,7 @@
   "dir:IN|Silver Lake Agri Center LLC|Silver Lake": "ewgmj5t883",
   "dir:IN|Simpson Grain, LLC|Elizabeth": "epe5gm8kyw",
   "dir:IN|Smith Grain, Inc.|Rochester": "e2r0vp59a0",
-  "dir:IN|Smithfield Grain La|Paz": "e6h2hx2djg",
+  "dir:IN|Smithfield Grain La|Paz": "e0v7z8k9r5",
   "dir:IN|South Bend Ethanol, LLC South Bend|St.": "a00788",
   "dir:IN|South Bend Ethanol|South Bend": "e7b427j892",
   "dir:IN|South Milford Grain) South|Milford": "enw37amsdk",
@@ -15759,7 +15899,7 @@
   "dir:IN|Weaver Popcorn Bulk, LLC|Fowler": "e1s3yh85t0",
   "dir:IN|Weaver Popcorn Manufacturing, LLC|Indianapolis": "et5t3ttenb",
   "dir:IN|Wheatfield Grain|DeMotte": "a00791",
-  "dir:IN|Wheatfield Grain|Fair Oaks": "e33856nv2x",
+  "dir:IN|Wheatfield Grain|Fair Oaks": "eqj557vf35",
   "dir:IN|Wheatfield Grain|Morocco": "e1zce0hr6f",
   "dir:IN|Wheatfield Grain|Rensselaer": "e2v30w40ct",
   "dir:IN|Wheatfield Grain|Wheatfield": "e28ayhteca",
@@ -17780,7 +17920,7 @@
   "dir:NE|Aurora Coop|David City": "edw3vt4xxz",
   "dir:NE|Aurora Coop|Geneva": "a00332",
   "dir:NE|Bartlett Grain Company, LLC|Stella": "ey5g6ghzzt",
-  "dir:NE|Battle Creek Farmers Cooperative, Non-Stock Battle|Creek": "edcq5seayh",
+  "dir:NE|Battle Creek Farmers Cooperative, Non-Stock Battle|Creek": "eje7p56qpw",
   "dir:NE|Battle Creek Farmers Cooperative, Non-Stock|Battle Creek": "eje7p56qpw",
   "dir:NE|Battle Creek Farmers Cooperative, Non-Stock|Bloomfield": "ef5f0z0ghw",
   "dir:NE|Battle Creek Farmers Cooperative, Non-Stock|Neligh": "e96f85yqph",
@@ -18054,7 +18194,7 @@
   "dir:NE|Frontier Cooperative|Weston": "eg7ymnt2kv",
   "dir:NE|Geneva Milling Co., Inc.|Geneva": "ecqkh106kh",
   "dir:NE|Gottsch Cattle Company|Red Cloud": "e0bkd2msc6",
-  "dir:NE|Grain States Soya, Incorporated West|Point": "exxb81hswe",
+  "dir:NE|Grain States Soya, Incorporated West|Point": "ed17f5pesq",
   "dir:NE|Grain States Soya, Incorporated|West Point": "ed17f5pesq",
   "dir:NE|Green America Biofuels|Ord": "efjfdx9yqs",
   "dir:NE|Green Plains Grain Company, LLC|Central City": "e1vs4h89ve",
@@ -18101,7 +18241,7 @@
   "dir:NE|Pennington Seed Inc Ppk1, Ppk2, Ppk3, D&d Commodities|Sidney": "ev2k17w07h",
   "dir:NE|Pillen Family Farms|Hastings": "ekyj3f1xcv",
   "dir:NE|Pride Grain|Long Pine": "eq3v8t5cbj",
-  "dir:NE|Prinz Grain & Feed, Inc. West|Point": "ezw8jkaz4m",
+  "dir:NE|Prinz Grain & Feed, Inc. West|Point": "e7f402xxna",
   "dir:NE|Prinz Grain & Feed, Inc.|Tekamah": "ehqys06yc1",
   "dir:NE|Prinz Grain & Feed, Inc.|West Point": "e7f402xxna",
   "dir:NE|Richardson Milling Inc. So Sioux|City": "epznna3xrv",
