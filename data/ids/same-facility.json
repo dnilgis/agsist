@@ -22,7 +22,7 @@
       "why": "ADM Grain, Havana (directory licence row) is the elevator of the bids board adm-havanail (ADM, Havana)",
       "evidence": [
         "bids repo data/same-yard-decisions.json (decided 2026-12-27): the board adm-havanail is ADM's one site in Havana on the licence roll, and its roster row known:3214 (ejcbv8stfv) folds into it",
-        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): one Archer-Daniels-Midland Company warehouse row in Havana, Mason County",
+        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): one Archer-Daniels-Midland Company warehouse row in Havana",
         "a00671 holds only the directory key dir:IL|ADM Grain|Havana, whose name and town match ej8re5fxpt"
       ]
     },
@@ -35,7 +35,7 @@
       "evidence": [
         "bids repo board seatonvilleelevator-marquis: address Prairie Industrial Parkway, Hennepin, IL 61327",
         "efaz6et1h4 already holds the directory row Seatonville Elevator Co, Hennepin; Hennepin is the yard's postal town",
-        "no other Seatonville Elevator Co location in Putnam County in our records"
+        "no other Seatonville Elevator Co location near Hennepin in our records"
       ]
     },
     {
@@ -185,7 +185,7 @@
       "on": "2026-12-27",
       "why": "Hog, Inc., Greenfield (basis and directory rows) is the Hog, Inc. yard at Greenfield, the live bids roster row known:2669",
       "evidence": [
-        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): one Hog, Inc. warehouse row in Greenfield, Greene County",
+        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): one Hog, Inc. warehouse row in Greenfield",
         "the bids roster row known:2669 is Hog, Inc., Rt. 2, Box 8, Greenfield 62044, and holds the third directory row for that licence",
         "the other two Hog, Inc. Greenfield roster rows in the bids repo are not live boards here"
       ]
