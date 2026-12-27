@@ -1,0 +1,36 @@
+{
+  "schema": "agsist-split-facility/1",
+  "note": "Two towns under one id, reviewed by hand: a live id (id) that held the keys of two locations of one company. The id stays with its own location (the bid board's town, else the bids-repo row's town). The listed keys of the other town move to the id that already stands for that town (to), or, with no to, to a newly minted AGSIST id. The id build applies each split once, with a split event in data/ids/elevator-ids.json; no id is deleted and links to the old id keep opening the location that kept it. Each split names its evidence and the date it was reviewed (on). An unknown id, a key the id does not hold, or a key in two splits stops the build.",
+  "splits": [
+    {
+      "id": "e6qfyrrwp3",
+      "st": "IL",
+      "stays": "Meyer",
+      "town": "Warsaw",
+      "keys": ["dir:IL|Ursa Farmers Cooperative Co|Warsaw"],
+      "to": "efqqagg98s",
+      "on": "2026-12-27",
+      "why": "URSA Farmers Co-operative Company has a warehouse in Meyer (Adams County) and another in Warsaw (Hancock County); e6qfyrrwp3 is the Meyer row and also held the Warsaw licence row",
+      "evidence": [
+        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): two URSA Farmers Co-operative Company warehouse rows, MEYER, Adams County, and WARSAW, Hancock County, each with its own capacity",
+        "bids repo directory: e6qfyrrwp3 is known:2369, Meyer, IL, in Adams County; efqqagg98s is the Warsaw licence row reg:IL|ursafarmerscooperativecompany|warsaw",
+        "the Warsaw key carried e6qfyrrwp3 only from the old roster's numbered key (carry_directory_keys, Dec 23), not from any name or place match"
+      ]
+    },
+    {
+      "id": "ec0zmbcgzc",
+      "st": "OH",
+      "stays": "Malinta",
+      "town": "Ridgeville Corners",
+      "keys": ["dir:OH|Ridgeville Elevator|Ridgeville Corners"],
+      "to": "ejx99j1dkp",
+      "on": "2026-12-27",
+      "why": "Ridgeville Elevator has a yard in Malinta and another in Ridgeville Corners (both Henry County); ec0zmbcgzc is the Malinta bid board and also held the Ridgeville Corners licence row",
+      "evidence": [
+        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): two Ridgeville Elevator, Inc. warehouse rows, Malinta and Ridgeville Corners, Henry County",
+        "the bids repo reads a board for each town: ridgevilleelevator-malinta (ec0zmbcgzc) and ridgevilleelevator-ridgevilleelevatorridgevillecorners",
+        "ejx99j1dkp is the Ohio licence row for Ridgeville Corners (reg:OH|ridgevilleelevatorinc|ridgevillecorners) and already holds that town's basis key"
+      ]
+    }
+  ]
+}

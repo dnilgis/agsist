@@ -13,6 +13,194 @@
         "Wisconsin DATCP grain dealer and warehouse list (as of 2026-05-04): Reddy Feed & Grain LLC, Stitzer, warehouse licence 548122, joined to ew1vm1q1mw in data/licensed-storage/WI.json",
         "the board's own website is reddyagservice.com"
       ]
+    },
+    {
+      "from": "a00671",
+      "into": "ej8re5fxpt",
+      "st": "IL",
+      "on": "2026-12-27",
+      "why": "ADM Grain, Havana (directory licence row) is the elevator of the bids board adm-havanail (ADM, Havana)",
+      "evidence": [
+        "bids repo data/same-yard-decisions.json (decided 2026-12-27): the board adm-havanail is ADM's one site in Havana on the licence roll, and its roster row known:3214 (ejcbv8stfv) folds into it",
+        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): one Archer-Daniels-Midland Company warehouse row in Havana",
+        "a00671 holds only the directory key dir:IL|ADM Grain|Havana, whose name and town match ej8re5fxpt"
+      ]
+    },
+    {
+      "from": "a00157",
+      "into": "efaz6et1h4",
+      "st": "IL",
+      "on": "2026-12-27",
+      "why": "Seatonville Elevator Co, Hennepin (basis row) is the bids board seatonvilleelevator-marquis, whose yard is on Prairie Industrial Parkway, Hennepin",
+      "evidence": [
+        "bids repo board seatonvilleelevator-marquis: address Prairie Industrial Parkway, Hennepin, IL 61327",
+        "efaz6et1h4 already holds the directory row Seatonville Elevator Co, Hennepin; Hennepin is the yard's postal town",
+        "no other Seatonville Elevator Co location near Hennepin in our records"
+      ]
+    },
+    {
+      "from": "a00061",
+      "into": "e6s5vp846g",
+      "st": "IA",
+      "on": "2026-12-27",
+      "why": "Lincolnway Energy LLC, Nevada (basis row) is the Lincolnway Energy plant, the bids board lincolnwayenergy-lincolnwayenergy",
+      "evidence": [
+        "bids repo data/same-yard-decisions.json (decided 2026-12-27): Lincolnway Energy at Nevada, IA is one plant; the roster row known:2972 (59511 W Lincoln Hwy, Nevada) folds into the board",
+        "Iowa grain dealer licence list: one Lincolnway Energy, LLC row, Nevada, Story County"
+      ]
+    },
+    {
+      "from": "a00096",
+      "into": "evxyn8k0ye",
+      "st": "IA",
+      "on": "2026-12-27",
+      "why": "Shell Rock Soy Processing LLC, Shell Rock (basis row) is the one Shell Rock Soy plant, the bids board shellrocksoyprocessing-shellrocksoyorigination",
+      "evidence": [
+        "bids repo data/same-yard-decisions.json (decided 2026-12-27): Shell Rock Soy Processing at Shell Rock is one plant; the roster row known:3191 (30340 220th St, Shell Rock) folds into the board",
+        "Iowa grain dealer licence list: one Shell Rock Soy Origination, LLC row, Shell Rock, Butler County"
+      ]
+    },
+    {
+      "from": "a00257",
+      "into": "e1ppz1xnrd",
+      "st": "MN",
+      "on": "2026-12-27",
+      "why": "Hugoson Feedmill and Pork, Granada (basis row) is the bids board hugosonpork-hugosonfeedmill",
+      "evidence": [
+        "e1ppz1xnrd already holds the directory row Hugoson Feedmill and Pork, Granada",
+        "the board's zip is 56039, Granada; no other Hugoson location in our records"
+      ]
+    },
+    {
+      "from": "a00915",
+      "into": "eak5ep15wn",
+      "st": "MO",
+      "on": "2026-12-27",
+      "why": "MFA Incorporated, Centralia (directory licence row) is Show-Me MFA Agri Services, Centralia (bids roster row known:2110)",
+      "evidence": [
+        "Missouri Department of Agriculture grain licence list (read 2026-12-27): Show-Me MFA Agri Services- Centralia, warehouse WH-554, 202 N Jefferson, Centralia, the only MFA row in Centralia",
+        "the bids roster row known:2110 gives the same address, 202 N Jefferson, Centralia 65240",
+        "both directory rows (MFA Inc, Centralia and Show-Me MFA Agri Services, Centralia) carry the same licences, county and phone"
+      ]
+    },
+    {
+      "from": "a00919",
+      "into": "exjses2fe1",
+      "st": "MO",
+      "on": "2026-12-27",
+      "why": "MFA Incorporated, Macon (directory licence row) is MFA - Macon (bids roster row known:2239)",
+      "evidence": [
+        "Missouri Department of Agriculture grain licence list (read 2026-12-27): MFA Agri Services- Macon, warehouse WH-569, 1805A N Missouri Street, Macon, the only MFA row in Macon",
+        "the bids roster row known:2239 gives the same address, 1805 A N Missouri St, Macon 63552",
+        "both directory rows (MFA Inc, Macon and MFA - Macon, Macon) carry the same licences, county and phone"
+      ]
+    },
+    {
+      "from": "a00921",
+      "into": "erteaj8q8b",
+      "st": "MO",
+      "on": "2026-12-27",
+      "why": "Heart of Missouri MFA Agri Services, Salisbury (directory licence row) is Heart of Missouri MFA, Salisbury (bids roster row known:2113)",
+      "evidence": [
+        "Missouri Department of Agriculture grain licence list (read 2026-12-27): Heart of Missouri MFA Agri Services- Salisbury, 304 W Front Street, Salisbury",
+        "the bids roster row known:2113 gives the same address, 304 W. Front St, Salisbury 65281",
+        "both directory rows carry the same licences, county and phone"
+      ]
+    },
+    {
+      "from": "a00913",
+      "into": "eydc5p29j9",
+      "st": "MO",
+      "on": "2026-12-27",
+      "why": "MFA Incorporated, Vandalia (directory licence row) is MFA Inc, Vandalia (bids roster row known:3152)",
+      "evidence": [
+        "Missouri Department of Agriculture grain licence list (read 2026-12-27): MFA Agri Services- Vandalia, warehouse WH-584, 411 W State Street, Vandalia, the only MFA row in Vandalia",
+        "the bids roster row known:3152 gives the same address, 411 W State St, Vandalia 63382",
+        "both directory rows (MFA - Prairie View Group, Vandalia and MFA Inc, Vandalia) carry the same licences, county and phone"
+      ]
+    },
+    {
+      "from": "a00925",
+      "into": "e0m504ma9s",
+      "st": "MO",
+      "on": "2026-12-27",
+      "why": "MFA Incorporated, Versailles (directory licence row) is MFA Trails Agri Services, Versailles (bids roster row known:3164, MFA - Tipton)",
+      "evidence": [
+        "Missouri Department of Agriculture grain licence list (read 2026-12-27): MFA Trails Agri Services- Versailles, 13148 Hwy 52, Versailles, the only MFA row in Versailles",
+        "the bids roster row known:3164 gives the same address, 13148 Highway 52, Versailles 65084",
+        "both directory rows (MFA Inc, Versailles and MFA - Tipton, Versailles) carry the same licences, county and phone"
+      ]
+    },
+    {
+      "from": "a00918",
+      "into": "et5v9xc4w1",
+      "st": "MO",
+      "on": "2026-12-27",
+      "why": "MFA Incorporated, Lamar (directory licence row) is Spring River MFA Agri Services, Lamar (bids roster row known:2242)",
+      "evidence": [
+        "Missouri Department of Agriculture grain licence list (read 2026-12-27): MFA Agri Services- Lamar, warehouse WH-646, 1901 Hwy KK, Lamar, the only MFA row in Lamar",
+        "the bids roster row known:2242 gives the same address, 1901 Hwy KK, Lamar 64759",
+        "both directory rows carry the same licences, county and phone"
+      ]
+    },
+    {
+      "from": "a00404",
+      "into": "ena3dgq5v1",
+      "st": "OH",
+      "on": "2026-12-27",
+      "why": "United Equity,Inc., Celina (basis row) is the Neptune yard, the bids board unitedequityinc-neptune, whose postal town is Celina",
+      "evidence": [
+        "bids repo board unitedequityinc-neptune: address 8731 State Route 197, Celina, OH 45822",
+        "Ohio Department of Agriculture licence list: one United Equity, Inc. row, Neptune, Mercer County, 8731 State Route 197",
+        "ena3dgq5v1 already holds the directory row United Equity,Inc., Celina"
+      ]
+    },
+    {
+      "from": "a00396",
+      "into": "ejpne6qb1a",
+      "st": "OH",
+      "on": "2026-12-27",
+      "why": "Premier Grain, LLC, South Salem (basis row) is the Lyndon yard, the bids board premiergrain-lyndon, whose postal town is South Salem",
+      "evidence": [
+        "Ohio Department of Agriculture licence list: one Premier Grain, LLC row, Lyndon, Ross County, 3540 State Route 28 East",
+        "bids repo data/same-yard-decisions.json (decided 2026-12-27): the licence row South Salem (Lyndon) folds into premiergrain-lyndon",
+        "ejpne6qb1a already holds the directory row Premier Grain, LLC, South Salem"
+      ]
+    },
+    {
+      "from": "a00435",
+      "into": "ejz1kpgsh4",
+      "st": "WI",
+      "on": "2026-12-27",
+      "why": "ALCIVIA, New Richmond (basis row) is the Four Corners yard, the bids board alciviacoop-fourcornersnewrichmond",
+      "evidence": [
+        "the board names the yard Four Corners (New Richmond), zip 54017, New Richmond",
+        "ejz1kpgsh4 already holds the directory row ALCIVIA, New Richmond; no other ALCIVIA location in New Richmond in our records"
+      ]
+    },
+    {
+      "from": "a00137",
+      "into": "exyjrpdt8s",
+      "st": "IL",
+      "on": "2026-12-27",
+      "why": "Hog, Inc., Greenfield (basis and directory rows) is the Hog, Inc. yard at Greenfield, the live bids roster row known:2669",
+      "evidence": [
+        "USDA Warehouse and Commodity Management licence list (dated 2026-09-09): one Hog, Inc. warehouse row in Greenfield",
+        "the bids roster row known:2669 is Hog, Inc., Rt. 2, Box 8, Greenfield 62044, and holds the third directory row for that licence",
+        "the other two Hog, Inc. Greenfield roster rows in the bids repo are not live boards here"
+      ]
+    },
+    {
+      "from": "a00382",
+      "into": "e2kcevf6a8",
+      "st": "OH",
+      "on": "2026-12-27",
+      "why": "centerracoop, Hebron (basis row) is the Centerra Co-op Hebron yard, the live bids roster row for centerracoop, Hebron",
+      "evidence": [
+        "e2kcevf6a8 holds the directory row centerracoop, Hebron; a00382 holds the same name and town as basis and second directory rows",
+        "the only other candidate, the bids roster row known:2371 (centerracoop, Hebron), is not a live board here",
+        "Ohio Department of Agriculture licence list: one Centerra Co-op row in Hebron, Licking County"
+      ]
     }
   ]
 }
