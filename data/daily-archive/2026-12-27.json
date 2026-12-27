@@ -1,0 +1,571 @@
+{
+  "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+  "lead": "Feedlots took in 5.3% fewer cattle in November than a year ago, USDA said. Fewer calves entering feedlots means fewer fed cattle to sell next spring.",
+  "teaser": "Placements fell 5.3% in USDA's December report, and markets are closed Friday for New Year's Day.",
+  "sections": [
+    {
+      "title": "Cattle",
+      "body": "- The December Cattle on Feed report showed November placements down 5.3% from a year ago.",
+      "conviction_level": "medium",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Grains ease into the break",
+      "body": "- Farm Progress reported soybean futures slipped on Thursday after Wednesday's sharp rally, with extreme heat in Brazil still a concern.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "Senators press EPA to reallocate 2025 small refinery exemptions",
+      "body": "A bipartisan group wants the EPA to finalize the reallocation rule, which bears on ethanol and soybean oil demand.",
+      "tag": "POLICY",
+      "link": "https://www.thefencepost.com/news/senators-urge-zeldin-to-reallocate-all-sres/",
+      "source": "thefencepost.com",
+      "news_id": "N16"
+    },
+    {
+      "title": "USDA proposes a dairy manufacturing cost survey",
+      "body": "The proposed rule sets up a required survey of manufacturing costs and product yields, which feeds the milk price formulas.",
+      "tag": "LIVESTOCK",
+      "link": "https://www.thefencepost.com/news/usda-issues-rule-on-dairy-manufacturing/",
+      "source": "thefencepost.com",
+      "news_id": "N2"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Monday, Dec 28, 10:00 a.m. CT",
+      "desc": "USDA Export Inspections."
+    },
+    {
+      "time": "Thursday, Dec 31, 7:30 a.m. CT",
+      "desc": "USDA weekly export sales (Dec 31)."
+    }
+  ],
+  "source_summary": "CME settlements through Thursday, Dec 24; USDA; Farm Progress; Fence Post; Beef Magazine",
+  "date": "Sunday, December 27, 2026",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 0,
+    "word_count": 144,
+    "news_coverage": {
+      "ok": 8,
+      "total": 11,
+      "items": 52,
+      "dark": [
+        "nass.usda.gov",
+        "eia.gov",
+        "extension.iastate.edu"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "lead": [
+        "$222.575",
+        "1.4%",
+        "$219.50"
+      ],
+      "sections": [
+        "$222.575",
+        "1.4%",
+        "$219.50",
+        "$329.325",
+        "1.4%",
+        "$324.875",
+        "$58.95",
+        "1.9%",
+        "$60.10",
+        "$4.45¾",
+        "1¼¢",
+        "$4.47",
+        "$12.79",
+        "5¾¢",
+        "$12.84¾"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.45
+      ],
+      "beans": [
+        12.79
+      ],
+      "wheat": [
+        5.5
+      ],
+      "oats": [
+        3.59
+      ],
+      "cattle": [
+        222.575
+      ],
+      "feeders": [
+        329.325
+      ],
+      "hogs": [
+        58.95
+      ],
+      "milk": [
+        17.02
+      ],
+      "meal": [
+        343.2
+      ],
+      "soyoil": [
+        57.99
+      ],
+      "crude": [
+        80.93
+      ],
+      "natgas": [
+        3.44
+      ],
+      "gold": [
+        3646.7
+      ],
+      "silver": [
+        42.42
+      ],
+      "dollar": [
+        106.06
+      ],
+      "sp500": [
+        7430.93
+      ]
+    }
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "locked_prices": {
+    "corn": 4.4575,
+    "corn-dec": 4.8425,
+    "beans": 12.79,
+    "beans-nov": 12.24,
+    "wheat": 5.5025,
+    "oats": 3.5925,
+    "cattle": 222.575,
+    "feeders": 329.32501,
+    "hogs": 58.95,
+    "milk": 17.02,
+    "meal": 343.20001,
+    "soyoil": 57.99,
+    "crude": 80.93,
+    "natgas": 3.444,
+    "gold": 3646.69995,
+    "silver": 42.424,
+    "dollar": 106.06,
+    "sp500": 7430.93018,
+    "bitcoin": 49052.28906
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.47,
+      "pct": -0.2796,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "corn-dec": {
+      "prev": 4.8525,
+      "pct": -0.2061,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "beans": {
+      "prev": 12.8475,
+      "pct": -0.4476,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Jan '27"
+    },
+    "beans-nov": {
+      "prev": 12.2875,
+      "pct": -0.3866,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "wheat": {
+      "prev": 5.5325,
+      "pct": -0.5423,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "oats": {
+      "prev": 3.575,
+      "pct": 0.4895,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "cattle": {
+      "prev": 219.5,
+      "pct": 1.4009,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Dec '26"
+    },
+    "feeders": {
+      "prev": 324.875,
+      "pct": 1.3698,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 60.1,
+      "pct": -1.9135,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Feb '27"
+    },
+    "milk": {
+      "prev": 17.07,
+      "pct": -0.2929,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true,
+      "contract": "Dec '26"
+    },
+    "meal": {
+      "prev": 344.0,
+      "pct": -0.2326,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "soyoil": {
+      "prev": 57.9,
+      "pct": 0.1554,
+      "kind": "settle",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "crude": {
+      "prev": 81.29,
+      "pct": -0.4429,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "natgas": {
+      "prev": 3.543,
+      "pct": -2.7942,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "gold": {
+      "prev": 3618.6001,
+      "pct": 0.7765,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "silver": {
+      "prev": 41.461,
+      "pct": 2.3227,
+      "kind": "last",
+      "at": "2026-12-24T22:00:00Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23",
+      "released": true
+    },
+    "dollar": {
+      "prev": 106.37,
+      "pct": -0.2914,
+      "kind": "last",
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23"
+    },
+    "sp500": {
+      "prev": 7378.4399,
+      "pct": 0.7114,
+      "kind": "last",
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-24",
+      "prev_date": "2026-12-23"
+    },
+    "bitcoin": {
+      "prev": 49856.1289,
+      "pct": -1.6123,
+      "kind": "last",
+      "at": "2026-12-26T07:50:11Z",
+      "date": "2026-12-26",
+      "prev_date": "2026-12-25"
+    }
+  },
+  "board": {
+    "fetched": "2026-12-26T07:50:11Z",
+    "quote_session": "2026-12-24",
+    "prev_close_session": "2026-12-23",
+    "ds45_asof": "2026-12-27T12:11:31Z",
+    "settles_next": "Monday's settles post Tuesday at 7 am CT."
+  },
+  "basis_wow": {
+    "print": false,
+    "rows": [
+      {
+        "st": "WI",
+        "name": "Wisconsin",
+        "crop": "soybeans",
+        "wow": 5.0,
+        "n": 70,
+        "moved": 44,
+        "companies": 17
+      }
+    ],
+    "why": "the same states within 5 cents of the last print",
+    "snapshot": "2026-12-27T11:11:21Z"
+  },
+  "chart_series": {
+    "corn": [
+      4.44,
+      4.45,
+      4.4375,
+      4.3775,
+      4.415,
+      4.4125,
+      4.4875,
+      4.4275,
+      4.47,
+      4.4575
+    ],
+    "soybeans": [
+      12.6425,
+      12.54,
+      12.405,
+      12.42,
+      12.595,
+      12.7125,
+      12.9525,
+      12.675,
+      12.8475,
+      12.79
+    ]
+  },
+  "chart_dates": [
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "soybeans": [
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ]
+  },
+  "chart_window": "Dec 11 - Dec 24",
+  "quote_strip": {
+    "asof": "2026-12-26T07:50:11Z",
+    "session": "2026-12-24",
+    "vs_session": "2026-12-23",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.4575,
+        "prev": 4.47,
+        "pct": -0.2796,
+        "kind": "settle",
+        "date": "2026-12-24"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Jan '27",
+        "last": 12.79,
+        "prev": 12.8475,
+        "pct": -0.4476,
+        "kind": "settle",
+        "date": "2026-12-24"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.5025,
+        "prev": 5.5325,
+        "pct": -0.5423,
+        "kind": "settle",
+        "date": "2026-12-24"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "+4 1/2¢ (+1.02%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+7 3/4¢ (+0.61%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−1/4¢ (−0.05%)"
+        }
+      ]
+    },
+    {
+      "label": "Month to date",
+      "window": "month",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−11¢ (−2.41%)"
+        },
+        {
+          "name": "Soybeans",
+          "text": "+18¢ (+1.43%)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−38 3/4¢ (−6.58%)"
+        }
+      ]
+    }
+  ],
+  "week_ahead": {
+    "title": "The week ahead",
+    "head": "Reports this week",
+    "monday": "2026-12-28",
+    "items": [
+      {
+        "date": "2026-12-30",
+        "day": "Wed Dec 30",
+        "text": "COT report for Dec 22, 2:30 PM CT (moved by Christmas Day)"
+      },
+      {
+        "date": "2026-12-31",
+        "day": "Thu Dec 31",
+        "text": "Export Sales, 7:30 AM CT"
+      },
+      {
+        "date": "2027-01-01",
+        "day": "Fri Jan 1",
+        "text": "New Year's Day (federal offices closed)"
+      }
+    ],
+    "lines": [
+      "Wed Dec 30: COT report for Dec 22, 2:30 PM CT (moved by Christmas Day)",
+      "Thu Dec 31: Export Sales, 7:30 AM CT",
+      "Fri Jan 1: New Year's Day (federal offices closed)"
+    ],
+    "notes": [
+      "The COT report for Dec 29 moves to Mon Jan 4, 2:30 PM CT, because of New Year's Day."
+    ],
+    "source": "USDA and CFTC release calendars"
+  },
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2026-12-27T12:11:58.831551+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 0,
+  "surprises": [],
+  "price_validation_clean": true,
+  "market_closed": true,
+  "market_status_reason": "weekend",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2026-12-27",
+    "move_date": null,
+    "ledger": [],
+    "withheld": []
+  },
+  "headline_fix": {
+    "result": "rewritten",
+    "original": "Cattle on Feed shows placements down 5.3%; Jan 1 market holiday",
+    "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+    "tries": [
+      {
+        "try": 1,
+        "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+        "rules": []
+      }
+    ]
+  },
+  "first_published_at": "2026-12-27T12:11:58.831551+00:00"
+}

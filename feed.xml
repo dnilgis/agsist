@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 12:14:34 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:13:07 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1</title>
+      <link>https://agsist.com/daily/2026-12-27</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-27</guid>
+      <pubDate>Sun, 27 Dec 2026 12:11:58 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Feedlots took in 5.3% fewer cattle in November than a year ago, USDA said. Fewer calves entering feedlots means fewer fed cattle to sell next spring.
+• Cattle
+• Grains ease into the break
+Read more: https://agsist.com/daily/2026-12-27</description>
+    </item>
     <item>
       <title>Farm bill signed Dec 23; China trade truce runs to July 2027</title>
       <link>https://agsist.com/daily/2026-12-26</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-11-28</description>
 • Beans lead grains higher
 • Livestock bounces
 Read more: https://agsist.com/daily/2026-11-27</description>
-    </item>
-    <item>
-      <title>December lean hogs fell $1.87 Wednesday to $49.93</title>
-      <link>https://agsist.com/daily/2026-11-26</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-26</guid>
-      <pubDate>Thu, 26 Nov 2026 12:06:16 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>December lean hogs settled at $49.925 on Wednesday, down 3.6% from Tuesday's $51.80 settle. Cash pork cutout was $66.98 per hundredweight, up $0.74, so packers are still paying less for hogs while pork itself is holding. Markets are closed today for Thanksgiving.
-• Hogs drop, cattle slip
-• Grains firm before the holiday
-Read more: https://agsist.com/daily/2026-11-26</description>
     </item>
   </channel>
 </rss>

@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-27",
+      "date_display": "Sunday, December 27, 2026",
+      "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+      "teaser": "Placements fell 5.3% in USDA's December report, and markets are closed Friday for New Year's Day.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-12-27",
+      "market_closed": true
+    },
+    {
       "date": "2026-12-26",
       "date_display": "Saturday, December 26, 2026",
       "headline": "Farm bill signed Dec 23; China trade truce runs to July 2027",
@@ -3262,5 +3273,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-26T12:13:37.634321+00:00"
+  "updated": "2026-12-27T12:13:01.550152+00:00"
 }

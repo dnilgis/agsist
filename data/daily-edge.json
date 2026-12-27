@@ -1,82 +1,24 @@
 {
  "schema": "agsist-daily-edge/1",
- "generated": "2026-12-26T12:11:12Z",
+ "generated": "2026-12-27T12:11:30Z",
  "label": "Only on AGSIST",
  "note": "From the elevator boards AGSIST reads.",
- "facts": [
+ "facts": [],
+ "withheld": [
+  {
+   "id": "cash_change_corn",
+   "why": "stale",
+   "detail": "bids-prev generated 2026-12-25T06:08:20Z"
+  },
   {
    "id": "cash_change_soybeans",
-   "crop": "soybeans",
-   "kind": "cash_change",
-   "sentence": "On Thursday, Dec 24, 1,186 of the 1,265 elevators AGSIST reads with the same delivery month both days posted a lower cash soybean bid than Wednesday, 71 a higher one; 75 changed their basis, 33 weaker and 42 stronger.",
-   "key": "1,186 of the 1,265 elevators",
-   "detail": "8 unchanged; median change 7¢ lower. Biggest state move: South Dakota, 8¢ lower (71 elevators).",
-   "value": -7.0,
-   "unit": "cents per bushel, median change in cash bid",
-   "comparison": "last posted bid on 2026-12-24 vs 2026-12-23, same board, crop and delivery period",
-   "n": 1265,
-   "down": 1186,
-   "up": 71,
-   "unchanged": 8,
-   "basis_changed": 75,
-   "basis_weaker": 33,
-   "basis_stronger": 42,
-   "outliers": 0,
-   "states": [
-    {
-     "state": "SD",
-     "name": "South Dakota",
-     "n": 71,
-     "median_cents": -8.0
-    },
-    {
-     "state": "MN",
-     "name": "Minnesota",
-     "n": 100,
-     "median_cents": -7.75
-    },
-    {
-     "state": "OH",
-     "name": "Ohio",
-     "n": 63,
-     "median_cents": -7.75
-    },
-    {
-     "state": "OK",
-     "name": "Oklahoma",
-     "n": 40,
-     "median_cents": -7.75
-    },
-    {
-     "state": "MI",
-     "name": "Michigan",
-     "n": 18,
-     "median_cents": -7.375
-    },
-    {
-     "state": "IA",
-     "name": "Iowa",
-     "n": 275,
-     "median_cents": -7.0
-    }
-   ],
-   "as_of": "2026-12-24",
-   "from": "2026-12-23",
-   "source": "AGSIST elevator network, last posted bid per trading day (data/bids-prev)",
-   "url": "/cash-bids",
-   "link_text": "Cash bids near you"
-  }
- ],
- "withheld": [
+   "why": "stale",
+   "detail": "bids-prev generated 2026-12-25T06:08:20Z"
+  },
   {
    "id": "over_futures_corn",
    "why": "sample",
    "detail": "0 fresh boards, need 200"
-  },
-  {
-   "id": "cash_change_corn",
-   "why": "sample",
-   "detail": "1431 boards, under 80% of the 5-day median 1805"
   }
  ]
 }

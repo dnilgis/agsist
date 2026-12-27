@@ -1,78 +1,75 @@
 {
-  "headline": "Farm bill signed Dec 23; China trade truce runs to July 2027",
-  "lead": "The farm bill is signed, and farm programs now run through fiscal 2031. The China trade truce runs to July 10, 2027, so current tariff terms hold for six more months.",
-  "teaser": "Trump signed the farm bill and China's trade truce was extended to July 2027.",
-  "one_number": {
-    "value": "July 10, 2027",
-    "unit": "new end date of China trade truce",
-    "context": "The U.S. and China agreed to a six-month extension of the Busan Agreement, Treasury Secretary Bessent said."
-  },
+  "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+  "lead": "Feedlots took in 5.3% fewer cattle in November than a year ago, USDA said. Fewer calves entering feedlots means fewer fed cattle to sell next spring.",
+  "teaser": "Placements fell 5.3% in USDA's December report, and markets are closed Friday for New Year's Day.",
   "sections": [
     {
-      "title": "Grains and oilseeds",
-      "body": "- Farmprogress reported corn export sales gained this week even as soybeans cooled.",
-      "conviction_level": "low",
+      "title": "Cattle",
+      "body": "- The December Cattle on Feed report showed November placements down 5.3% from a year ago.",
+      "conviction_level": "medium",
       "overnight_surprise": false
     },
     {
-      "title": "Cattle and hogs",
-      "body": "- Beef Magazine said cash cattle slipped this week.\n- February lean hogs settled at $58.95 on Thursday, down 1.9% from Wednesday's $60.10 settle.",
+      "title": "Grains ease into the break",
+      "body": "- Farm Progress reported soybean futures slipped on Thursday after Wednesday's sharp rally, with extreme heat in Brazil still a concern.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "Six more months for the China trade truce",
-      "body": "Soybean, beef and pork exports keep current terms.",
-      "tag": "TRADE",
-      "link": "https://www.thefencepost.com/news/bessent-china-trade-truce-extended/",
+      "title": "Senators press EPA to reallocate 2025 small refinery exemptions",
+      "body": "A bipartisan group wants the EPA to finalize the reallocation rule, which bears on ethanol and soybean oil demand.",
+      "tag": "POLICY",
+      "link": "https://www.thefencepost.com/news/senators-urge-zeldin-to-reallocate-all-sres/",
       "source": "thefencepost.com",
-      "news_id": "N14"
+      "news_id": "N16"
     },
     {
-      "title": "New screwworm sterile fly facility goes to Arizona",
-      "body": "USDA picked Douglas, Arizona, for a sterile insect dispersal facility to help guard cattle.",
-      "tag": "DISEASE",
-      "link": "https://www.thefencepost.com/news/usda-to-locate-sterile-insect-facility-in-arizona/",
+      "title": "USDA proposes a dairy manufacturing cost survey",
+      "body": "The proposed rule sets up a required survey of manufacturing costs and product yields, which feeds the milk price formulas.",
+      "tag": "LIVESTOCK",
+      "link": "https://www.thefencepost.com/news/usda-issues-rule-on-dairy-manufacturing/",
       "source": "thefencepost.com",
-      "news_id": "N13"
+      "news_id": "N2"
     }
   ],
   "watch_list": [
     {
+      "time": "Monday, Dec 28, 10:00 a.m. CT",
+      "desc": "USDA Export Inspections."
+    },
+    {
       "time": "Thursday, Dec 31, 7:30 a.m. CT",
-      "desc": "USDA weekly export sales."
+      "desc": "USDA weekly export sales (Dec 31)."
     }
   ],
-  "source_summary": "CME Group settles, USDA, CFTC, Treasury, Beef Magazine, Farm Progress, Fence Post",
-  "date": "Saturday, December 26, 2026",
+  "source_summary": "CME settlements through Thursday, Dec 24; USDA; Farm Progress; Fence Post; Beef Magazine",
+  "date": "Sunday, December 27, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
     "overnight_surprises_count": 0,
-    "word_count": 142,
+    "word_count": 144,
     "news_coverage": {
-      "ok": 7,
+      "ok": 8,
       "total": 11,
-      "items": 49,
+      "items": 52,
       "dark": [
         "nass.usda.gov",
-        "farmpolicynews.illinois.edu",
-        "farmdocdaily.illinois.edu",
+        "eia.gov",
         "extension.iastate.edu"
       ]
     }
   },
   "figures": {
     "made": {
+      "lead": [
+        "$222.575",
+        "1.4%",
+        "$219.50"
+      ],
       "sections": [
-        "$4.45¾",
-        "1¼¢",
-        "$4.47",
-        "$12.79",
-        "5¾¢",
-        "$12.84¾",
         "$222.575",
         "1.4%",
         "$219.50",
@@ -81,7 +78,13 @@
         "$324.875",
         "$58.95",
         "1.9%",
-        "$60.10"
+        "$60.10",
+        "$4.45¾",
+        "1¼¢",
+        "$4.47",
+        "$12.79",
+        "5¾¢",
+        "$12.84¾"
       ]
     },
     "board": {
@@ -330,7 +333,7 @@
     "fetched": "2026-12-26T07:50:11Z",
     "quote_session": "2026-12-24",
     "prev_close_session": "2026-12-23",
-    "ds45_asof": "2026-12-26T12:12:13Z",
+    "ds45_asof": "2026-12-27T12:11:31Z",
     "settles_next": "Monday's settles post Tuesday at 7 am CT."
   },
   "basis_wow": {
@@ -341,13 +344,13 @@
         "name": "Wisconsin",
         "crop": "soybeans",
         "wow": 5.0,
-        "n": 71,
-        "moved": 45,
+        "n": 70,
+        "moved": 44,
         "companies": 17
       }
     ],
     "why": "the same states within 5 cents of the last print",
-    "snapshot": "2026-12-26T10:01:27Z"
+    "snapshot": "2026-12-27T11:11:21Z"
   },
   "chart_series": {
     "corn": [
@@ -489,158 +492,36 @@
       ]
     }
   ],
-  "week_review": {
-    "title": "The week in review",
-    "head": "Thursday vs last Friday",
-    "stamp": "settle Thursday and last Friday",
-    "friday": "2026-12-25",
-    "prior": "2026-12-18",
-    "rows": [
+  "week_ahead": {
+    "title": "The week ahead",
+    "head": "Reports this week",
+    "monday": "2026-12-28",
+    "items": [
       {
-        "key": "corn-mar27",
-        "name": "Corn (Mar)",
-        "now": 445.75,
-        "prev": 441.25,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$4.45 3/4",
-        "change": "up 4 1/2 cents",
-        "pct": "+1.0%",
-        "line": "Corn (Mar) $4.45 3/4, up 4 1/2 cents (+1.0%)"
+        "date": "2026-12-30",
+        "day": "Wed Dec 30",
+        "text": "COT report for Dec 22, 2:30 PM CT (moved by Christmas Day)"
       },
       {
-        "key": "beans-jan27",
-        "name": "Soybeans (Jan)",
-        "now": 1279.0,
-        "prev": 1271.25,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$12.79",
-        "change": "up 7 3/4 cents",
-        "pct": "+0.6%",
-        "line": "Soybeans (Jan) $12.79, up 7 3/4 cents (+0.6%)"
+        "date": "2026-12-31",
+        "day": "Thu Dec 31",
+        "text": "Export Sales, 7:30 AM CT"
       },
       {
-        "key": "wheat-mar27",
-        "name": "Chicago wheat (Mar)",
-        "now": 550.25,
-        "prev": 550.5,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$5.50 1/4",
-        "change": "down 1/4 cent",
-        "pct": "0.0%",
-        "line": "Chicago wheat (Mar) $5.50 1/4, down 1/4 cent (0.0%)"
-      },
-      {
-        "key": "cattle-dec26",
-        "name": "Live cattle (Dec)",
-        "now": 222.575,
-        "prev": 217.95,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$222.58",
-        "change": "up $4.63",
-        "pct": "+2.1%",
-        "line": "Live cattle (Dec) $222.58, up $4.63 (+2.1%)"
-      },
-      {
-        "key": "feeders-jan27",
-        "name": "Feeder cattle (Jan)",
-        "now": 329.325,
-        "prev": 317.575,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$329.33",
-        "change": "up $11.75",
-        "pct": "+3.7%",
-        "line": "Feeder cattle (Jan) $329.33, up $11.75 (+3.7%)"
-      },
-      {
-        "key": "hogs-feb27",
-        "name": "Lean hogs (Feb)",
-        "now": 58.95,
-        "prev": 58.375,
-        "now_basis": "settle",
-        "prev_basis": "settle",
-        "price": "$58.95",
-        "change": "up $0.58",
-        "pct": "+1.0%",
-        "line": "Lean hogs (Feb) $58.95, up $0.58 (+1.0%)"
+        "date": "2027-01-01",
+        "day": "Fri Jan 1",
+        "text": "New Year's Day (federal offices closed)"
       }
     ],
     "lines": [
-      "Corn (Mar) $4.45 3/4, up 4 1/2 cents (+1.0%)",
-      "Soybeans (Jan) $12.79, up 7 3/4 cents (+0.6%)",
-      "Chicago wheat (Mar) $5.50 1/4, down 1/4 cent (0.0%)",
-      "Live cattle (Dec) $222.58, up $4.63 (+2.1%)",
-      "Feeder cattle (Jan) $329.33, up $11.75 (+3.7%)",
-      "Lean hogs (Feb) $58.95, up $0.58 (+1.0%)"
+      "Wed Dec 30: COT report for Dec 22, 2:30 PM CT (moved by Christmas Day)",
+      "Thu Dec 31: Export Sales, 7:30 AM CT",
+      "Fri Jan 1: New Year's Day (federal offices closed)"
     ],
-    "notes": [],
-    "source": "CME futures via Yahoo Finance, delayed",
-    "closes": {
-      "corn-mar27": {
-        "root": "corn",
-        "name": "Corn",
-        "contract": "Mar '27",
-        "date": "2026-12-24",
-        "px": 445.75,
-        "kind": "settle",
-        "wk52_hi": 560.25,
-        "wk52_lo": 437.75
-      },
-      "beans-jan27": {
-        "root": "beans",
-        "name": "Soybeans",
-        "contract": "Jan '27",
-        "date": "2026-12-24",
-        "px": 1279.0,
-        "kind": "settle",
-        "wk52_hi": 1347.25,
-        "wk52_lo": 1069.75
-      },
-      "wheat-mar27": {
-        "root": "wheat",
-        "name": "Chicago wheat",
-        "contract": "Mar '27",
-        "date": "2026-12-24",
-        "px": 550.25,
-        "kind": "settle",
-        "wk52_hi": 797.75,
-        "wk52_lo": 546.25
-      },
-      "cattle-dec26": {
-        "root": "cattle",
-        "name": "Live cattle",
-        "contract": "Dec '26",
-        "date": "2026-12-24",
-        "px": 222.575,
-        "kind": "settle",
-        "wk52_hi": 243.1,
-        "wk52_lo": 212.025
-      },
-      "feeders-jan27": {
-        "root": "feeders",
-        "name": "Feeder cattle",
-        "contract": "Jan '27",
-        "date": "2026-12-24",
-        "px": 329.325,
-        "kind": "settle",
-        "wk52_hi": 361.35,
-        "wk52_lo": 297.75
-      },
-      "hogs-feb27": {
-        "root": "hogs",
-        "name": "Lean hogs",
-        "contract": "Feb '27",
-        "date": "2026-12-24",
-        "px": 58.95,
-        "kind": "settle",
-        "wk52_hi": 87.275,
-        "wk52_lo": 55.425
-      }
-    }
+    "notes": [
+      "The COT report for Dec 29 moves to Mon Jan 4, 2:30 PM CT, because of New Year's Day."
+    ],
+    "source": "USDA and CFTC release calendars"
   },
   "sponsor": {
     "active": false,
@@ -653,7 +534,7 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-26T12:13:32.416544+00:00",
+  "generated_at": "2026-12-27T12:11:58.831551+00:00",
   "generator_version": "5.5.0",
   "surprise_count": 0,
   "surprises": [],
@@ -669,9 +550,21 @@
     "headline": "",
     "lead": [],
     "figure": null,
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "move_date": null,
     "ledger": [],
     "withheld": []
+  },
+  "headline_fix": {
+    "result": "rewritten",
+    "original": "Cattle on Feed shows placements down 5.3%; Jan 1 market holiday",
+    "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+    "tries": [
+      {
+        "try": 1,
+        "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
+        "rules": []
+      }
+    ]
   }
 }
