@@ -1,6 +1,6 @@
 {
  "schema": "agsist-elevator-ids/1",
- "note": "Which id each key holds. A key keeps its id; ids are never renumbered or reused. minted: AGSIST ids (a + 5 digits) with the key that first held each; into: merged into a bids-repo elevId. events: every merge and split. retired: bids-repo ids the bids repo folded into another row (into), or that left its directory with no fold (rule vanished: into the one row all their keys match, else a new AGSIST id; an event back if the id returns), never used again; their keys hold the survivor; keys: the keys that held it when it was retired (the Oct 27 2026 retirements filled from this ledger as it stood before them, commit 3dd4c29b39d).",
+ "note": "Which id each key holds. A key keeps its id; ids are never renumbered or reused. minted: AGSIST ids (a + 5 digits) with the key that first held each; into: merged into a bids-repo elevId. events: every merge and split (rule same-facility: a hand-reviewed pair of data/ids/same-facility.json; keys: the keys the AGSIST id held). retired: bids-repo ids the bids repo folded into another row (into), or that left its directory with no fold (rule vanished: into the one row all their keys match, else a new AGSIST id; an event back if the id returns), never used again; their keys hold the survivor; keys: the keys that held it when it was retired (the Oct 27 2026 retirements filled from this ledger as it stood before them, commit 3dd4c29b39d).",
  "next": 1163,
  "minted": {
   "a00001": {
@@ -1928,7 +1928,14 @@
   },
   "a00450": {
    "first": "basis:WI|REDDY AG SERVICE|STITZER",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:WI|REDDY AG SERVICE|STITZER",
+    "dir:83799",
+    "dir:WI|Reddy Ag Service|Stitzer"
+   ],
+   "into": "ew1vm1q1mw",
+   "rule": "same-facility"
   },
   "a00451": {
    "first": "basis:WI|SEE-MOR GRAIN|DARLINGTON",
@@ -8300,6 +8307,13 @@
    "merge": "a00536",
    "into": "e6yqndv4tk",
    "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-27",
+   "merge": "a00450",
+   "into": "ew1vm1q1mw",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Reddy Ag Service, Stitzer (old roster row) is the elevator of the bids board reddyagservice-stitzer (Reddy Feed and Grain, Stitzer)"
   }
  ],
  "keys": {
@@ -12032,7 +12046,7 @@
   "basis:WI|PROVISION PARTNERS|WISCONSIN RAPIDS": "ebqfagztb4",
   "basis:WI|QUALITY ROASTING, INC.|OWEN": "ensz85e9yg",
   "basis:WI|QUALITY ROASTING, INC.|VALDERS": "emp23vhczy",
-  "basis:WI|REDDY AG SERVICE|STITZER": "a00450",
+  "basis:WI|REDDY AG SERVICE|STITZER": "ew1vm1q1mw",
   "basis:WI|REDDY FEED AND GRAIN|STITZER": "ew1vm1q1mw",
   "basis:WI|RIVER COUNTRY CO-OP|ATHENS": "efdq5cehcn",
   "basis:WI|RIVER COUNTRY CO-OP|BLOOMER": "emfbgbsg6c",
@@ -13177,7 +13191,7 @@
   "dir:83775": "a00100",
   "dir:83787": "enesmff86j",
   "dir:83797": "ebaz5px8p5",
-  "dir:83799": "a00450",
+  "dir:83799": "ew1vm1q1mw",
   "dir:83840": "ewryyxqsra",
   "dir:83846": "epm8y5vj53",
   "dir:83856": "e2wyjqap4w",
@@ -19883,7 +19897,7 @@
   "dir:WI|Quality Roasting, Inc.|Reedsville": "e7hqhxf16m",
   "dir:WI|Quality Roasting, Inc.|Valders": "emp23vhczy",
   "dir:WI|Red Cedar Grain Service, Inc.|Menomonie": "evyjc4x9ks",
-  "dir:WI|Reddy Ag Service|Stitzer": "a00450",
+  "dir:WI|Reddy Ag Service|Stitzer": "ew1vm1q1mw",
   "dir:WI|Reynolds Feed and Supply LLC|Cobb": "ergsh1w9hn",
   "dir:WI|Rio Creek Feed Mill, Inc.|Algoma": "evee8yagww",
   "dir:WI|Rio Creek Feed Mill|Luxemburg": "e0d18tvve7",
