@@ -53,6 +53,10 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
+  "rain/georgia/brooks-county.html": {
+   "to": "/rain/georgia",
+   "since": "2026-12-27"
+  },
   "rain/georgia/charlton-county.html": {
    "to": "/rain/georgia",
    "since": "2026-12-12"
@@ -92,6 +96,10 @@
   "rain/kentucky/garrard-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-11-12"
+  },
+  "rain/kentucky/owen-county.html": {
+   "to": "/rain/kentucky",
+   "since": "2026-12-27"
   },
   "rain/kentucky/wayne-county.html": {
    "to": "/rain/kentucky",
@@ -140,6 +148,10 @@
   "rain/mississippi/jefferson-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-22"
+  },
+  "rain/mississippi/tishomingo-county.html": {
+   "to": "/rain/mississippi",
+   "since": "2026-12-27"
   },
   "rain/mississippi/union-county.html": {
    "to": "/rain/mississippi",
@@ -225,9 +237,17 @@
    "to": "/rain/north-dakota",
    "since": "2026-12-12"
   },
+  "rain/north-dakota/griggs-county.html": {
+   "to": "/rain/north-dakota",
+   "since": "2026-12-27"
+  },
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
    "since": "2026-11-24"
+  },
+  "rain/north-dakota/oliver-county.html": {
+   "to": "/rain/north-dakota",
+   "since": "2026-12-27"
   },
   "rain/oklahoma/harper-county.html": {
    "to": "/rain/oklahoma",
@@ -300,6 +320,10 @@
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
    "since": "2026-11-12"
+  },
+  "rain/virginia/fredericksburg-city.html": {
+   "to": "/rain/virginia",
+   "since": "2026-12-27"
   },
   "rain/virginia/manassas-city.html": {
    "to": "/rain/virginia",
