@@ -1,60 +1,68 @@
 {
-  "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
-  "lead": "Feedlots took in 5.3% fewer cattle in November than a year ago, USDA said. Fewer calves entering feedlots means fewer fed cattle to sell next spring.",
-  "teaser": "Placements fell 5.3% in USDA's December report, and markets are closed Friday for New Year's Day.",
+  "headline": "USDA to merge hog price reports as packers lose over $50 a head",
+  "lead": "USDA will combine producer-sold and packer-sold hogs in its price reports, Farm Progress America said. Hog futures sit near the low end of their 52-week range.",
+  "one_number": {
+    "value": "$50",
+    "unit": "per-head pork producer loss, as reported",
+    "context": "Farm Progress America puts losses above this figure per hog, the reason USDA is changing how it reports hog prices."
+  },
   "sections": [
     {
-      "title": "Cattle",
-      "body": "- The December Cattle on Feed report showed November placements down 5.3% from a year ago.",
-      "conviction_level": "medium",
+      "title": "Hogs and cattle",
+      "body": "- USDA will merge producer-sold and packer-sold hogs in its reports, Farm Progress America said.\n- Feedlot placements fell 5.3% from a year ago in the December Cattle on Feed report, Beef Magazine said.",
+      "conviction_level": "low",
       "overnight_surprise": false
     },
     {
-      "title": "Grains ease into the break",
-      "body": "- Farm Progress reported soybean futures slipped on Thursday after Wednesday's sharp rally, with extreme heat in Brazil still a concern.",
+      "title": "Grains hold near lows",
+      "body": "- Feedstuffs said Thursday's pullback came as corn, soybean and winter wheat prices all tracked lower before the holiday.\n- March wheat settled at $5.50¼ on Thursday, down 3¢ from Wednesday's $5.53¼ settle.",
       "conviction_level": "low",
       "overnight_surprise": false
     }
   ],
   "outside_the_pit": [
     {
-      "title": "Senators press EPA to reallocate 2025 small refinery exemptions",
-      "body": "A bipartisan group wants the EPA to finalize the reallocation rule, which bears on ethanol and soybean oil demand.",
-      "tag": "POLICY",
-      "link": "https://www.thefencepost.com/news/senators-urge-zeldin-to-reallocate-all-sres/",
-      "source": "thefencepost.com",
+      "title": "Iran has hit seven ships since Dec. 24",
+      "body": "Oil shipments from the Gulf stay at risk, which matters for diesel costs.",
+      "tag": "MACRO",
+      "link": "https://oilprice.com/Energy/Energy-General/Iran-Steps-Up-Attacks-on-Ships-in-the-Middle-East.html",
+      "source": "oilprice.com",
       "news_id": "N16"
     },
     {
-      "title": "USDA proposes a dairy manufacturing cost survey",
-      "body": "The proposed rule sets up a required survey of manufacturing costs and product yields, which feeds the milk price formulas.",
-      "tag": "LIVESTOCK",
-      "link": "https://www.thefencepost.com/news/usda-issues-rule-on-dairy-manufacturing/",
-      "source": "thefencepost.com",
-      "news_id": "N2"
+      "title": "Trump orders faster EPA pesticide reviews",
+      "body": "The order sets tighter deadlines for reviews of widely used pesticides and herbicides.",
+      "tag": "POLICY",
+      "link": "https://farmpolicynews.illinois.edu/2026/12/trump-orders-expedited-pesticide-reviews-despite-farm-bill-delay/",
+      "source": "farmpolicynews.illinois.edu",
+      "news_id": "N18"
+    },
+    {
+      "title": "Domestic demand now shapes corn, bean and wheat margins",
+      "body": "Ethanol leans on corn, renewable diesel on soybeans, and wheat loses food use, Farm Progress said.",
+      "tag": "GRAINS",
+      "link": "https://www.farmprogress.com/marketing/what-domestic-demand-means-for-corn-soybeans-and-wheat-prices",
+      "source": "farmprogress.com",
+      "news_id": "N3"
     }
   ],
   "watch_list": [
     {
-      "time": "Monday, Dec 28, 10:00 a.m. CT",
+      "time": "Today 10:00 a.m. CT",
       "desc": "USDA Export Inspections."
-    },
-    {
-      "time": "Thursday, Dec 31, 7:30 a.m. CT",
-      "desc": "USDA weekly export sales (Dec 31)."
     }
   ],
-  "source_summary": "CME settlements through Thursday, Dec 24; USDA; Farm Progress; Fence Post; Beef Magazine",
-  "date": "Sunday, December 27, 2026",
+  "source_summary": "CME settles, USDA, Farm Progress, Beef Magazine, Feedstuffs, OilPrice",
+  "date": "Monday, December 28, 2026",
   "meta": {
     "market_mood": "mixed",
     "heat_section": 0,
     "overnight_surprises_count": 0,
-    "word_count": 144,
+    "word_count": 197,
     "news_coverage": {
       "ok": 8,
       "total": 11,
-      "items": 52,
+      "items": 50,
       "dark": [
         "nass.usda.gov",
         "eia.gov",
@@ -65,26 +73,31 @@
   "figures": {
     "made": {
       "lead": [
-        "$222.575",
-        "1.4%",
-        "$219.50"
+        "$58.95",
+        "1.9%",
+        "$60.10"
       ],
       "sections": [
-        "$222.575",
-        "1.4%",
-        "$219.50",
-        "$329.325",
-        "1.4%",
-        "$324.875",
         "$58.95",
         "1.9%",
         "$60.10",
+        "$222.575",
+        "1.4%",
+        "$219.50",
         "$4.45¾",
         "1¼¢",
         "$4.47",
         "$12.79",
         "5¾¢",
-        "$12.84¾"
+        "$12.84¾",
+        "$5.50¼",
+        "3¢",
+        "$5.53¼"
+      ],
+      "teaser": [
+        "$58.95",
+        "1.9%",
+        "$60.10"
       ]
     },
     "board": {
@@ -131,18 +144,20 @@
         42.42
       ],
       "dollar": [
-        106.06
+        106.34
       ],
       "sp500": [
         7430.93
       ]
-    }
+    },
+    "teaser_from": "code"
   },
   "freshness": {
     "window": 7,
     "tries": 2,
     "hits": []
   },
+  "teaser": "February lean hogs settled at $58.95 on Thursday, down 1.9% from Wednesday's $60.10 settle.",
   "locked_prices": {
     "corn": 4.4575,
     "corn-dec": 4.8425,
@@ -160,9 +175,9 @@
     "natgas": 3.444,
     "gold": 3646.69995,
     "silver": 42.424,
-    "dollar": 106.06,
+    "dollar": 106.337,
     "sp500": 7430.93018,
-    "bitcoin": 49052.28906
+    "bitcoin": 48668.25
   },
   "locked_changes": {
     "corn": {
@@ -278,13 +293,14 @@
       "released": true
     },
     "natgas": {
-      "prev": 3.543,
-      "pct": -2.7942,
+      "prev": null,
+      "pct": null,
       "kind": "last",
       "at": "2026-12-24T22:00:00Z",
       "date": "2026-12-24",
       "prev_date": "2026-12-23",
-      "released": true
+      "released": true,
+      "withheld": "NG=F moved -16.52% from 3.444 (2026-12-24) to 2.875 (2026-12-28), inside the Jan '27 contract's expiry window (last trade 2026-12-29); the two prices may be different contracts, so the change is withheld"
     },
     "gold": {
       "prev": 3618.6001,
@@ -305,35 +321,34 @@
       "released": true
     },
     "dollar": {
-      "prev": 106.37,
-      "pct": -0.2914,
+      "prev": 106.06,
+      "pct": 0.2612,
       "kind": "last",
-      "at": "2026-12-26T07:50:11Z",
-      "date": "2026-12-24",
-      "prev_date": "2026-12-23"
+      "at": "2026-12-28T13:33:34Z",
+      "date": "2026-12-28",
+      "prev_date": "2026-12-24"
     },
     "sp500": {
       "prev": 7378.4399,
       "pct": 0.7114,
-      "kind": "last",
-      "at": "2026-12-26T07:50:11Z",
+      "kind": "settle",
       "date": "2026-12-24",
       "prev_date": "2026-12-23"
     },
     "bitcoin": {
-      "prev": 49856.1289,
-      "pct": -1.6123,
+      "prev": 49236.9883,
+      "pct": -1.1551,
       "kind": "last",
-      "at": "2026-12-26T07:50:11Z",
-      "date": "2026-12-26",
-      "prev_date": "2026-12-25"
+      "at": "2026-12-28T13:33:34Z",
+      "date": "2026-12-28",
+      "prev_date": "2026-12-27"
     }
   },
   "board": {
-    "fetched": "2026-12-26T07:50:11Z",
+    "fetched": "2026-12-28T13:33:34Z",
     "quote_session": "2026-12-24",
     "prev_close_session": "2026-12-23",
-    "ds45_asof": "2026-12-27T12:11:31Z",
+    "ds45_asof": "2026-12-28T13:35:37Z",
     "settles_next": "Monday's settles post Tuesday at 7 am CT."
   },
   "basis_wow": {
@@ -344,13 +359,13 @@
         "name": "Wisconsin",
         "crop": "soybeans",
         "wow": 5.0,
-        "n": 70,
-        "moved": 44,
+        "n": 71,
+        "moved": 41,
         "companies": 17
       }
     ],
     "why": "the same states within 5 cents of the last print",
-    "snapshot": "2026-12-27T11:11:21Z"
+    "snapshot": "2026-12-28T13:01:37Z"
   },
   "chart_series": {
     "corn": [
@@ -418,7 +433,7 @@
   },
   "chart_window": "Dec 11 - Dec 24",
   "quote_strip": {
-    "asof": "2026-12-26T07:50:11Z",
+    "asof": "2026-12-28T13:33:34Z",
     "session": "2026-12-24",
     "vs_session": "2026-12-23",
     "quotes": [
@@ -456,24 +471,6 @@
   },
   "price_windows": [
     {
-      "label": "Week so far",
-      "window": "week",
-      "items": [
-        {
-          "name": "Corn",
-          "text": "+4 1/2¢ (+1.02%)"
-        },
-        {
-          "name": "Soybeans",
-          "text": "+7 3/4¢ (+0.61%)"
-        },
-        {
-          "name": "Wheat",
-          "text": "−1/4¢ (−0.05%)"
-        }
-      ]
-    },
-    {
       "label": "Month to date",
       "window": "month",
       "items": [
@@ -492,37 +489,6 @@
       ]
     }
   ],
-  "week_ahead": {
-    "title": "The week ahead",
-    "head": "Reports this week",
-    "monday": "2026-12-28",
-    "items": [
-      {
-        "date": "2026-12-30",
-        "day": "Wed Dec 30",
-        "text": "COT report for Dec 22, 2:30 PM CT (moved by Christmas Day)"
-      },
-      {
-        "date": "2026-12-31",
-        "day": "Thu Dec 31",
-        "text": "Export Sales, 7:30 AM CT"
-      },
-      {
-        "date": "2027-01-01",
-        "day": "Fri Jan 1",
-        "text": "New Year's Day (federal offices closed)"
-      }
-    ],
-    "lines": [
-      "Wed Dec 30: COT report for Dec 22, 2:30 PM CT (moved by Christmas Day)",
-      "Thu Dec 31: Export Sales, 7:30 AM CT",
-      "Fri Jan 1: New Year's Day (federal offices closed)"
-    ],
-    "notes": [
-      "The COT report for Dec 29 moves to Mon Jan 4, 2:30 PM CT, because of New Year's Day."
-    ],
-    "source": "USDA and CFTC release calendars"
-  },
   "sponsor": {
     "active": false,
     "label": "SPONSOR · 1 SLOT",
@@ -534,13 +500,13 @@
     "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
     "is_house_ad": true
   },
-  "generated_at": "2026-12-27T12:11:58.831551+00:00",
+  "generated_at": "2026-12-28T13:36:06.984891+00:00",
   "generator_version": "5.5.0",
   "surprise_count": 0,
   "surprises": [],
   "price_validation_clean": true,
-  "market_closed": true,
-  "market_status_reason": "weekend",
+  "market_closed": false,
+  "market_status_reason": "open",
   "otp_week_ahead": false,
   "theme": {
     "kind": "quiet",
@@ -550,21 +516,9 @@
     "headline": "",
     "lead": [],
     "figure": null,
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "move_date": null,
     "ledger": [],
     "withheld": []
-  },
-  "headline_fix": {
-    "result": "rewritten",
-    "original": "Cattle on Feed shows placements down 5.3%; Jan 1 market holiday",
-    "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
-    "tries": [
-      {
-        "try": 1,
-        "headline": "Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1",
-        "rules": []
-      }
-    ]
   }
 }

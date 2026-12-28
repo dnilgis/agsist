@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 12:13:07 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 13:37:20 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>USDA to merge hog price reports as packers lose over $50 a head</title>
+      <link>https://agsist.com/daily/2026-12-28</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 13:36:06 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>USDA will combine producer-sold and packer-sold hogs in its price reports, Farm Progress America said. Hog futures sit near the low end of their 52-week range.
+• Hogs and cattle
+• Grains hold near lows
+Read more: https://agsist.com/daily/2026-12-28</description>
+    </item>
     <item>
       <title>Feedlots took in 5.3% fewer cattle in November; markets closed Jan 1</title>
       <link>https://agsist.com/daily/2026-12-27</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-11-29</description>
 • Grains sit quiet over the holiday weekend
 • Livestock bounces on tight feeders
 Read more: https://agsist.com/daily/2026-11-28</description>
-    </item>
-    <item>
-      <title>Iowa corn basis firmed 5 cents in a week</title>
-      <link>https://agsist.com/daily/2026-11-27</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-27</guid>
-      <pubDate>Fri, 27 Nov 2026 13:04:34 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Beans did the work on a thin post-Thanksgiving Friday, with January up 22¼¢ from Wednesday's settle while corn added only 7¢. October feedlot placements came in the lowest on record, and tight feeder supplies point to smaller beef output into 2027.
-• Beans lead grains higher
-• Livestock bounces
-Read more: https://agsist.com/daily/2026-11-27</description>
     </item>
   </channel>
 </rss>
