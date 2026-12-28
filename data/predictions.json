@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T20:56:07Z",
+ "updated": "2026-12-28T19:56:35Z",
  "rules": {
   "version": "bot-v1.1",
   "registered": "2026-10-03",
@@ -1533,6 +1533,34 @@
    "date": "2026-11-03",
    "entry_day": "2026-11-02",
    "reason": "missed: no run at its entry close on 2026-11-02; never made late"
+  },
+  {
+   "crop": "corn",
+   "report": "2026-12-21",
+   "date": "2026-12-28",
+   "entry_day": "2026-12-24",
+   "reason": "missed: no run at its entry close on 2026-12-24; never made late"
+  },
+  {
+   "crop": "beans",
+   "report": "2026-12-21",
+   "date": "2026-12-28",
+   "entry_day": "2026-12-24",
+   "reason": "missed: no run at its entry close on 2026-12-24; never made late"
+  },
+  {
+   "crop": "wheat",
+   "report": "2026-12-21",
+   "date": "2026-12-28",
+   "entry_day": "2026-12-24",
+   "reason": "missed: no run at its entry close on 2026-12-24; never made late"
+  },
+  {
+   "crop": "kcwheat",
+   "report": "2026-12-21",
+   "date": "2026-12-28",
+   "entry_day": "2026-12-24",
+   "reason": "missed: no run at its entry close on 2026-12-24; never made late"
   }
  ],
  "next_entry": {
@@ -1541,9 +1569,9 @@
   "after_holiday": null
  },
  "backtest": {
-  "computed": "2026-12-25T20:56:07Z",
+  "computed": "2026-12-28T19:56:35Z",
   "source": "data/cot-deep.json (CFTC disaggregated COT; Yahoo continuous front-month, roll-repaired by cot_calendar.roll_adjust)",
-  "source_built": "append 2026-12-21",
+  "source_built": "rebuild 2006–2026",
   "cutoff": "2026-10-02",
   "rules_version": "bot-v1.1",
   "rules_tested": 1,
@@ -1915,9 +1943,8 @@
   "skipped": {
    "fewer than 156 prior reports": 624,
    "report held back by a federal shutdown (release date unknown)": 116,
-   "exit after the backtest cutoff": 48,
-   "exit close missing or not yet known": 16,
-   "entry close missing": 8
+   "exit after the backtest cutoff": 56,
+   "exit close missing or not yet known": 16
   },
   "calls_file": "data/predictions-backtest.json"
  }
