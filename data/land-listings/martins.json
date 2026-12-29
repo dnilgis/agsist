@@ -1,12 +1,12 @@
 {
  "broker": "martins",
- "read_utc": "2026-12-22T16:57:57Z",
+ "read_utc": "2026-12-29T17:24:24Z",
  "robots": {
-  "checked": "2026-12-22",
+  "checked": "2026-12-29",
   "listings_allowed": true
  },
  "counts": {
-  "listings": 0,
+  "listings": 1,
   "active": 0,
   "under_contract": 0,
   "sold": 0,
@@ -17,5 +17,33 @@
   "current_states": [],
   "current_counties": 0
  },
- "listings": []
+ "listings": [
+  {
+   "id": "martins:48-acres-farm-land-newville-pa-fri-january-18-2027-100-pm",
+   "broker": "martins",
+   "url": "https://martinsauctionservice.com/product-category/48-acres-farm-land-newville-pa-fri-january-18-2027-100-pm/",
+   "name": "Land auction in Cumberland County",
+   "state": "PA",
+   "counties": [
+    "Cumberland"
+   ],
+   "fips": [
+    "42041"
+   ],
+   "acres": 48,
+   "acres_approx": false,
+   "price": null,
+   "price_low": null,
+   "price_high": null,
+   "per_acre": null,
+   "per_acre_from": null,
+   "price_reduced": false,
+   "price_note": null,
+   "status": "upcoming",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "auction_date": "2027-01-15",
+   "tracts": null
+  }
+ ]
 }
