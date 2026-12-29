@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-29",
+      "date_display": "Tuesday, December 29, 2026",
+      "headline": "January soybeans fell 22¼ cents Monday to $12.56¾",
+      "teaser": "Soybeans, meal and wheat fell Monday while hogs dropped and cattle edged up.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2026-12-29",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-28",
       "date_display": "Monday, December 28, 2026",
       "headline": "USDA to merge hog price reports as packers lose over $50 a head",
@@ -3284,5 +3295,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-28T13:36:06.995492+00:00"
+  "updated": "2026-12-29T13:36:30.673865+00:00"
 }

@@ -1,82 +1,66 @@
 {
  "schema": "agsist-daily-edge/1",
- "generated": "2026-12-28T13:35:34Z",
+ "generated": "2026-12-29T13:35:50Z",
  "label": "Only on AGSIST",
  "note": "From the elevator boards AGSIST reads.",
  "facts": [
   {
-   "id": "cash_change_soybeans",
-   "crop": "soybeans",
-   "kind": "cash_change",
-   "sentence": "On Thursday, Dec 24, 1,186 of the 1,265 elevators AGSIST reads with the same delivery month both days posted a lower cash soybean bid than Wednesday, 71 a higher one; 75 changed their basis, 33 weaker and 42 stronger.",
-   "key": "1,186 of the 1,265 elevators",
-   "detail": "8 unchanged; median change 7¢ lower. Biggest state move: South Dakota, 8¢ lower (71 elevators).",
-   "value": -7.0,
-   "unit": "cents per bushel, median change in cash bid",
-   "comparison": "last posted bid on 2026-12-24 vs 2026-12-23, same board, crop and delivery period",
-   "n": 1265,
-   "down": 1186,
-   "up": 71,
-   "unchanged": 8,
-   "basis_changed": 75,
-   "basis_weaker": 33,
-   "basis_stronger": 42,
-   "outliers": 0,
+   "id": "over_futures_corn",
+   "crop": "corn",
+   "kind": "over_futures",
+   "sentence": "Of 1,412 elevators AGSIST reads with a fresh corn bid on Dec 29, 121 were paying over futures, most of them in Indiana (18).",
+   "key": "121 were paying over futures",
+   "detail": "1,257 under futures, 34 even. Each board against the futures month it names.",
+   "value": 121,
+   "unit": "elevators bidding over futures",
+   "comparison": "basis now on each board's nearest open delivery, boards posted within 36 hours",
+   "n": 1412,
+   "over": 121,
+   "under": 1257,
+   "even": 34,
    "states": [
     {
-     "state": "SD",
-     "name": "South Dakota",
-     "n": 71,
-     "median_cents": -8.0
+     "state": "IN",
+     "name": "Indiana",
+     "n": 18
     },
     {
-     "state": "MN",
-     "name": "Minnesota",
-     "n": 100,
-     "median_cents": -7.75
+     "state": "KS",
+     "name": "Kansas",
+     "n": 16
+    },
+    {
+     "state": "TX",
+     "name": "Texas",
+     "n": 16
+    },
+    {
+     "state": "NE",
+     "name": "Nebraska",
+     "n": 14
     },
     {
      "state": "OH",
      "name": "Ohio",
-     "n": 63,
-     "median_cents": -7.75
-    },
-    {
-     "state": "OK",
-     "name": "Oklahoma",
-     "n": 40,
-     "median_cents": -7.75
-    },
-    {
-     "state": "MI",
-     "name": "Michigan",
-     "n": 18,
-     "median_cents": -7.375
-    },
-    {
-     "state": "IA",
-     "name": "Iowa",
-     "n": 275,
-     "median_cents": -7.0
+     "n": 13
     }
    ],
-   "as_of": "2026-12-24",
-   "from": "2026-12-23",
-   "source": "AGSIST elevator network, last posted bid per trading day (data/bids-prev)",
+   "as_of": "2026-12-29",
+   "source": "AGSIST elevator network, live board basis (merged-index.json)",
    "url": "/cash-bids",
    "link_text": "Cash bids near you"
   }
  ],
  "withheld": [
   {
-   "id": "over_futures_corn",
-   "why": "sample",
-   "detail": "2 fresh boards, need 200"
-  },
-  {
    "id": "cash_change_corn",
    "why": "sample",
-   "detail": "1431 boards, under 80% of the 5-day median 1805"
+   "detail": "1412 boards, under 80% of the 5-day median 1805"
+  },
+  {
+   "id": "cash_change_soybeans",
+   "why": "sample",
+   "detail": "1215 boards, under 80% of the 5-day median 1569"
   }
  ]
 }

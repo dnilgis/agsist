@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 13:37:20 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 13:37:30 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>January soybeans fell 22¼ cents Monday to $12.56¾</title>
+      <link>https://agsist.com/daily/2026-12-29</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 13:36:17 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>January soybeans settled down 22¼ cents Monday at $12.56¾, a 1.7% drop. That is the lowest settle since Dec. 16. On 1,000 bushels that is $222.50.
+• Meal drags the soy complex
+• Hogs fall
+Read more: https://agsist.com/daily/2026-12-29</description>
+    </item>
     <item>
       <title>USDA to merge hog price reports as packers lose over $50 a head</title>
       <link>https://agsist.com/daily/2026-12-28</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-11-30</description>
 • Grains and oilseeds
 • Livestock
 Read more: https://agsist.com/daily/2026-11-29</description>
-    </item>
-    <item>
-      <title>Markets closed for the weekend; December corn last settled Friday at $4.46¾</title>
-      <link>https://agsist.com/daily/2026-11-28</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-28</guid>
-      <pubDate>Sat, 28 Nov 2026 12:11:38 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>A federal jury convicted two brothers in a $240 million cattle fraud scheme, and a North Dakota man pleaded guilty. It is the biggest livestock-fraud story this week. For anyone who sold cattle through intermediaries, it is a reason to check who holds the paperwork.
-• Grains sit quiet over the holiday weekend
-• Livestock bounces on tight feeders
-Read more: https://agsist.com/daily/2026-11-28</description>
     </item>
   </channel>
 </rss>
