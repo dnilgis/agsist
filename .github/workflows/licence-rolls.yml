@@ -1,8 +1,6 @@
 name: State licence rolls
 
-# Iowa and South Dakota licensed grain warehouse lists, read once a month (owner, Dec 29, 2026); the clock names
-# this on Tick 15 on the 3rd. Each list is read once with the AGSIST/1.0 label after robots.txt; a refusal is a no
-# and the last file stays.
+# State grain licence lists, read monthly; the clock names this on Tick 15.
 
 on:
   workflow_run:
