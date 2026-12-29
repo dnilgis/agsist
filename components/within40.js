@@ -24,20 +24,20 @@
   }
   function milesWords(m, inside) {
     if (inside) return 'in the county';
-    var r = Math.round(+m);
+    var r = Math.floor(+m + 0.5);   /* half up, as scripts/within40.py whole_miles */
     return r < 1 ? 'under 1 mi' : r + ' mi';
   }
   function countyLi(c, m) {
     var inside = m === 'in', name = c[1] ? '<a href="' + esc(c[1]) + '"><b>' + esc(c[0]) + '</b></a>' : '<b>' + esc(c[0]) + '</b>';
     /* c[2] is the build's own line of figures (already escaped there) */
-    return '<li>' + name + ' <span class="cbt-mut">' + milesWords(m, inside) + '</span><br><span class="w40-f">' +
-      (c[2] || 'No county figures on file.') + '</span></li>';
+    return '<li>' + name + ' <span class="cbt-mut">' + milesWords(m, inside) + '</span><br>' +
+      (c[2] || 'No county figures on file.') + '</li>';
   }
   function elevatorLi(f, m) {
     var bits = [milesWords(m, m === -1)];
     if (f[3]) bits.push(PREC[f[3]] || 'point not checked');
     return '<li><a href="' + esc(f[2]) + '"><b>' + esc(f[0]) + '</b>, ' + esc(f[1]) + '</a> <span class="cbt-mut">' +
-      bits.map(esc).join(' &middot; ') + '</span></li>';
+      bits.map(esc).join(' \u00b7 ') + '</span></li>';
   }
   function rows(el, j) {
     var out = [], i;
