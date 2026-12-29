@@ -3,7 +3,7 @@
  "keys": [
   {
    "key": "basis:CO|CHS HIGH PLAINS|FLEMING",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "ekfgs372nq",
     "eydq1sjn3h"
@@ -11,7 +11,7 @@
   },
   {
    "key": "basis:CO|CHS HIGH PLAINS|HOLYOKE",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "efj42jw2z9",
     "enen7k77yz",
@@ -20,7 +20,7 @@
   },
   {
    "key": "basis:CO|CHS HIGH PLAINS|OTIS",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "ewms1cyfjf",
     "ewwvkxfwkj"
@@ -28,7 +28,7 @@
   },
   {
    "key": "basis:CO|CHS HIGH PLAINS|YUMA",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "e44nd7xnqd",
     "eyk2anbaxr"
@@ -108,7 +108,7 @@
   },
   {
    "key": "basis:KS|CHS UNITED PLAINS AG|TRIBUNE",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
     "e9eyt6bb9x",
     "enh36pe1vm"
@@ -196,9 +196,8 @@
   },
   {
    "key": "basis:NE|CHS HOLDREGE|HOLDREGE",
-   "rule": "name+town",
+   "rule": "exact",
    "candidates": [
-    "e3n9y6bz65",
     "eg1y3n2vx9",
     "erddqm149k"
    ]
@@ -605,14 +604,6 @@
    "candidates": [
     "eavdgb9f4b",
     "ewae22zmzd"
-   ]
-  },
-  {
-   "key": "basis:IL|HOG, INC.|GREENFIELD",
-   "rule": "name+town",
-   "candidates": [
-    "e18fb80w74",
-    "eh0g1b90er"
    ]
   },
   {
@@ -1215,14 +1206,6 @@
    "candidates": [
     "ehywxcgpxb",
     "eyn65k4k7w"
-   ]
-  },
-  {
-   "key": "basis:OH|CENTERRACOOP|HEBRON",
-   "rule": "name+town",
-   "candidates": [
-    "e2kcevf6a8",
-    "ew2fybxyee"
    ]
   },
   {
@@ -1921,14 +1904,6 @@
    ]
   },
   {
-   "key": "dir:IL|ADM Grain|Havana",
-   "rule": "name+town",
-   "candidates": [
-    "efzxr5vwtn",
-    "ej8re5fxpt"
-   ]
-  },
-  {
    "key": "dir:IL|ADM Grain|Hennepin",
    "rule": "name+town",
    "candidates": [
@@ -2095,22 +2070,6 @@
    "candidates": [
     "ew96yxhbvh",
     "ez30petxqn"
-   ]
-  },
-  {
-   "key": "dir:IL|Hog, Inc.|Greenfield",
-   "rule": "name+town",
-   "candidates": [
-    "e18fb80w74",
-    "eh0g1b90er"
-   ]
-  },
-  {
-   "key": "dir:IL|Hog, Inc.|Greenfield#2",
-   "rule": "name+town",
-   "candidates": [
-    "e18fb80w74",
-    "eh0g1b90er"
    ]
   },
   {
@@ -3416,14 +3375,6 @@
    "candidates": [
     "ekn1w2cbg7",
     "ey1tsesrgq"
-   ]
-  },
-  {
-   "key": "dir:OH|centerracoop|Hebron#2",
-   "rule": "name+town",
-   "candidates": [
-    "e2kcevf6a8",
-    "ew2fybxyee"
    ]
   },
   {

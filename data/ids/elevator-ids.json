@@ -1,6 +1,6 @@
 {
  "schema": "agsist-elevator-ids/1",
- "note": "Which id each key holds. A key keeps its id; ids are never renumbered or reused. minted: AGSIST ids (a + 5 digits) with the key that first held each; into: merged into a bids-repo elevId. events: every merge and split (rule same-facility: a hand-reviewed pair of data/ids/same-facility.json; keys: the keys the AGSIST id held). retired: bids-repo ids the bids repo folded into another row (into), or that left its directory with no fold (rule vanished: into the one row all their keys match, else a new AGSIST id; an event back if the id returns), never used again; their keys hold the survivor; keys: the keys that held it when it was retired (the Oct 27 2026 retirements filled from this ledger as it stood before them, commit 3dd4c29b39d).",
+ "note": "Which id each key holds. A key keeps its id; ids are never renumbered or reused. minted: AGSIST ids (a + 5 digits) with the key that first held each; into: merged into a bids-repo elevId. events: every merge and split (rule same-facility: a hand-reviewed pair of data/ids/same-facility.json; keys: the keys the AGSIST id held; rule split-facility: a hand-reviewed split of data/ids/split-facility.json, from: the id it left). retired: bids-repo ids the bids repo folded into another row (into), or that left its directory with no fold (rule vanished: into the one row all their keys match, else a new AGSIST id; an event back if the id returns), never used again; their keys hold the survivor; keys: the keys that held it when it was retired (the Oct 27 2026 retirements filled from this ledger as it stood before them, commit 3dd4c29b39d).",
  "next": 1163,
  "minted": {
   "a00001": {
@@ -254,7 +254,12 @@
   },
   "a00061": {
    "first": "basis:IA|LINCOLNWAY ENERGY LLC|NEVADA",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:IA|LINCOLNWAY ENERGY LLC|NEVADA"
+   ],
+   "into": "e6s5vp846g",
+   "rule": "same-facility"
   },
   "a00062": {
    "first": "basis:IA|LINN COOP OIL COMPANY|ALBURNETT",
@@ -417,7 +422,12 @@
   },
   "a00096": {
    "first": "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK"
+   ],
+   "into": "evxyn8k0ye",
+   "rule": "same-facility"
   },
   "a00097": {
    "first": "basis:IA|SIOUXLAND ENERGY COOPERATIVE|SIOUX CENTER",
@@ -592,7 +602,14 @@
   },
   "a00137": {
    "first": "basis:IL|HOG, INC.|GREENFIELD",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:IL|HOG, INC.|GREENFIELD",
+    "dir:IL|Hog, Inc.|Greenfield",
+    "dir:IL|Hog, Inc.|Greenfield#2"
+   ],
+   "into": "exyjrpdt8s",
+   "rule": "same-facility"
   },
   "a00138": {
    "first": "basis:IL|LEGACY GRAIN COOPERATIVE|BLUE MOUND",
@@ -673,7 +690,12 @@
   },
   "a00157": {
    "first": "basis:IL|SEATONVILLE ELEVATOR CO|HENNEPIN",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:IL|SEATONVILLE ELEVATOR CO|HENNEPIN"
+   ],
+   "into": "efaz6et1h4",
+   "rule": "same-facility"
   },
   "a00158": {
    "first": "basis:IL|STEPHENSON SERVICE COMPANY|LENA",
@@ -1093,7 +1115,12 @@
   },
   "a00257": {
    "first": "basis:MN|HUGOSON FEEDMILL AND PORK|GRANADA",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:MN|HUGOSON FEEDMILL AND PORK|GRANADA"
+   ],
+   "into": "e1ppz1xnrd",
+   "rule": "same-facility"
   },
   "a00258": {
    "first": "basis:MN|JENNIE-O TURKEY STORE|PERHAM",
@@ -1641,7 +1668,13 @@
   },
   "a00382": {
    "first": "basis:OH|CENTERRACOOP|HEBRON",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:OH|CENTERRACOOP|HEBRON",
+    "dir:OH|centerracoop|Hebron#2"
+   ],
+   "into": "e2kcevf6a8",
+   "rule": "same-facility"
   },
   "a00383": {
    "first": "basis:OH|CENTRAL OHIO FARMERS CO-OP|FREDRICKTOWN",
@@ -1703,7 +1736,12 @@
   },
   "a00396": {
    "first": "basis:OH|PREMIER GRAIN, LLC|SOUTH SALEM",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:OH|PREMIER GRAIN, LLC|SOUTH SALEM"
+   ],
+   "into": "ejpne6qb1a",
+   "rule": "same-facility"
   },
   "a00397": {
    "first": "basis:OH|RIDGEVILLE ELEVATOR|FAYETTE",
@@ -1738,7 +1776,12 @@
   },
   "a00404": {
    "first": "basis:OH|UNITED EQUITY,INC.|CELINA",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:OH|UNITED EQUITY,INC.|CELINA"
+   ],
+   "into": "ena3dgq5v1",
+   "rule": "same-facility"
   },
   "a00405": {
    "first": "basis:ON|GREENFIELD GLOBAL|JOHNSTOWN",
@@ -1867,7 +1910,12 @@
   },
   "a00435": {
    "first": "basis:WI|ALCIVIA|NEW RICHMOND",
-   "since": "2026-10-18"
+   "since": "2026-10-18",
+   "keys": [
+    "basis:WI|ALCIVIA|NEW RICHMOND"
+   ],
+   "into": "ejz1kpgsh4",
+   "rule": "same-facility"
   },
   "a00436": {
    "first": "basis:WI|BIG RIVER RESOURCES|BOYCEVILLE",
@@ -2860,7 +2908,12 @@
   },
   "a00671": {
    "first": "dir:IL|ADM Grain|Havana",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:IL|ADM Grain|Havana"
+   ],
+   "into": "ej8re5fxpt",
+   "rule": "same-facility"
   },
   "a00672": {
    "first": "dir:IL|ADM Grain|Hennepin",
@@ -3828,7 +3881,12 @@
   },
   "a00913": {
    "first": "dir:MO|MFA - Prairie View Group|Vandalia",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:MO|MFA - Prairie View Group|Vandalia"
+   ],
+   "into": "eydc5p29j9",
+   "rule": "same-facility"
   },
   "a00914": {
    "first": "dir:MO|MFA - Tipton|California",
@@ -3836,7 +3894,12 @@
   },
   "a00915": {
    "first": "dir:MO|MFA Inc|Centralia",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:MO|MFA Inc|Centralia"
+   ],
+   "into": "eak5ep15wn",
+   "rule": "same-facility"
   },
   "a00916": {
    "first": "dir:MO|MFA Inc|Clark",
@@ -3848,11 +3911,21 @@
   },
   "a00918": {
    "first": "dir:MO|MFA Inc|Lamar",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:MO|MFA Inc|Lamar"
+   ],
+   "into": "et5v9xc4w1",
+   "rule": "same-facility"
   },
   "a00919": {
    "first": "dir:MO|MFA Inc|Macon",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:MO|MFA Inc|Macon"
+   ],
+   "into": "exjses2fe1",
+   "rule": "same-facility"
   },
   "a00920": {
    "first": "dir:MO|MFA Inc|Moberly",
@@ -3860,7 +3933,12 @@
   },
   "a00921": {
    "first": "dir:MO|MFA Inc|Salisbury",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:MO|MFA Inc|Salisbury"
+   ],
+   "into": "erteaj8q8b",
+   "rule": "same-facility"
   },
   "a00922": {
    "first": "dir:MO|MFA Inc|Sedalia",
@@ -3876,7 +3954,12 @@
   },
   "a00925": {
    "first": "dir:MO|MFA Inc|Versailles",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "keys": [
+    "dir:MO|MFA Inc|Versailles"
+   ],
+   "into": "e0m504ma9s",
+   "rule": "same-facility"
   },
   "a00926": {
    "first": "dir:MO|MME Grain Co.|Malta Bend",
@@ -4932,12 +5015,28 @@
     "basis:KS|COMARK EQUITY ALLIANCE LLC|ARKANSAS CITY"
    ]
   },
+  "e1v6cdj5we": {
+   "into": "eym4z7s97t",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "basis:IA|SOUTHWEST IOWA RENEWABLE ENERGY|COUNCIL BLUFFS"
+   ]
+  },
   "e1ydqdzfj3": {
    "into": "eczzvmffhp",
    "on": "2026-10-27",
    "rule": "phone",
    "keys": [
     "basis:IA|FARMERS WIN COOP|FREDERICKSBURG"
+   ]
+  },
+  "e22btjxy6d": {
+   "into": "e2rnmjcpn2",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "basis:KS|SCOULAR COMPANY - MISSOURI|PITTSBURG"
    ]
   },
   "e27mdjqgsh": {
@@ -4963,6 +5062,15 @@
    "rule": "phone",
    "keys": [
     "basis:KS|COMARK EQUITY ALLIANCE LLC|CONWAY SPRINGS"
+   ]
+  },
+  "e2pb66yd29": {
+   "into": "efj42jw2z9",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:85962",
+    "dir:CO|CHS M&M Coop|Holyoke"
    ]
   },
   "e2xhmjwrwm": {
@@ -5142,6 +5250,14 @@
     "dir:59928"
    ]
   },
+  "e5vg0dff27": {
+   "into": "e1egdte6hk",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "basis:IA|NELSON GRAIN, INC.|MARSHALLTOWN"
+   ]
+  },
   "e5z138qcjt": {
    "into": "e9jjggdetm",
    "on": "2026-10-27",
@@ -5212,6 +5328,15 @@
    "rule": "phone",
    "keys": [
     "basis:SD|WEST-CON|ABERDEEN"
+   ]
+  },
+  "e7b427j892": {
+   "into": "ecckcxjack",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:75056",
+    "dir:IN|South Bend Ethanol|South Bend"
    ]
   },
   "e7js8ymc85": {
@@ -5287,12 +5412,29 @@
     "dir:32103"
    ]
   },
+  "e9garegfmp": {
+   "into": "efj42jw2z9",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:85938",
+    "dir:CO|CHS Grainland|Holyoke"
+   ]
+  },
   "e9wz83nkxh": {
    "into": "ew0tjn8t41",
    "on": "2026-10-27",
    "rule": "phone",
    "keys": [
     "basis:OH|CENTRAL OHIO FARMERS CO-OP|NEW BLOOMINGTON"
+   ]
+  },
+  "ea6gwvdb3w": {
+   "into": "e0vee92pqm",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "basis:IL|RANDOLPH COOPERATIVE GRAIN CO.|HEYWORTH"
    ]
   },
   "ea758j1xy7": {
@@ -5413,6 +5555,14 @@
    "rule": "near+alias",
    "keys": [
     "basis:ND|ADM GRAIN|VELVA"
+   ]
+  },
+  "eca7rdfsea": {
+   "into": "ejpne6qb1a",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:OH|Premier Grain, LLC|South Salem (Lyndon)"
    ]
   },
   "ecay1jzc45": {
@@ -5577,6 +5727,15 @@
     "basis:IA|INNOVATIVE AG SERVICES|STEAMBOAT ROCK"
    ]
   },
+  "eg4wpqkzm1": {
+   "into": "e2rnmjcpn2",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:86455",
+    "dir:KS|The Scoular Company|Pittsburg"
+   ]
+  },
   "eg67dtx7tx": {
    "into": "e2c6ge9anz",
    "on": "2026-10-27",
@@ -5649,6 +5808,15 @@
     "dir:IN|ADM Grain Company New|Haven"
    ]
   },
+  "eh8syf6z79": {
+   "into": "epvezbwh2b",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:82794",
+    "dir:SD|Revillo Farmers Elevator|Revillo"
+   ]
+  },
   "eh9askr9yg": {
    "into": "e5wpq70vbz",
    "on": "2026-10-27",
@@ -5656,6 +5824,15 @@
    "keys": [
     "basis:MN|CENTRAL REGION COOPERATIVE|WINTHROP",
     "dir:86931"
+   ]
+  },
+  "ehk2sxm0x3": {
+   "into": "erd49tc55n",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:28213",
+    "dir:OH|The Jewell Grain Co.|Defiance"
    ]
   },
   "ehtamc8kpd": {
@@ -5690,6 +5867,15 @@
     "basis:IL|BALK GRAIN AND TRUCKING, INC.|THOMSON"
    ]
   },
+  "ejcbv8stfv": {
+   "into": "ej8re5fxpt",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:86814",
+    "dir:IL|ADM (Havana)|Havana"
+   ]
+  },
   "ejgcq2dsdm": {
    "into": "ewcc396h10",
    "on": "2026-12-22",
@@ -5722,6 +5908,14 @@
     "basis:OK|AG CHOICE|AFTON"
    ]
   },
+  "ejx99j1dkp": {
+   "into": "ea2xyw2922",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE CORNERS"
+   ]
+  },
   "ejzfgr847g": {
    "into": "e7z7bba3nv",
    "on": "2026-10-27",
@@ -5752,6 +5946,15 @@
    "rule": "phone",
    "keys": [
     "basis:IA|MID-IOWA COOPERATIVE|EARLVILLE"
+   ]
+  },
+  "ekh3v8fe26": {
+   "into": "eph8w3m0bb",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:16585",
+    "dir:CO|Flagler Coop|Flagler"
    ]
   },
   "ekk6s3k70s": {
@@ -5883,6 +6086,15 @@
     "basis:IA|CEDAR COUNTY COOP|CEDAR RAPIDS"
    ]
   },
+  "enveyctg6n": {
+   "into": "erwmjzfz5y",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "basis:OH|COUNTYLINE COOPERATIVE INC.|PEMBERVILLE",
+    "dir:OH|Countyline Cooperative Inc.|Pemberville#2"
+   ]
+  },
   "ep7dx7wg7e": {
    "into": "ecfr89n9nn",
    "on": "2026-10-27",
@@ -5905,6 +6117,15 @@
    "rule": "phone",
    "keys": [
     "dir:85947"
+   ]
+  },
+  "epwk1jxd68": {
+   "into": "e43b6chvbr",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:30117",
+    "dir:KS|Agri Trails Coop|Hope#2"
    ]
   },
   "epxmwsd0cm": {
@@ -6028,6 +6249,15 @@
     "dir:84088"
    ]
   },
+  "esv5cy63p7": {
+   "into": "e8qr2ma1w5",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:86464",
+    "dir:IN|Landus Cooperative|Rushville"
+   ]
+  },
   "esy30gdzk5": {
    "into": "etpmxxrj24",
    "on": "2026-10-28",
@@ -6074,6 +6304,15 @@
    "rule": "declared",
    "keys": [
     "basis:IA|POET BIOREFINING|MENLO"
+   ]
+  },
+  "etzqgvcjaq": {
+   "into": "ebm2d9dwvx",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:86115",
+    "dir:ND|Milnor Grain Company|Milnor"
    ]
   },
   "ev3cmg8074": {
@@ -6158,6 +6397,15 @@
     "basis:IA|TAMA BENTON COOP|SHELL ROCK"
    ]
   },
+  "exmngswpng": {
+   "into": "e6s5vp846g",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:74318",
+    "dir:IA|Lincolnway Energy LLC|Nevada"
+   ]
+  },
   "exx35trt94": {
    "into": "e6q0g1djyk",
    "on": "2026-10-27",
@@ -6236,6 +6484,15 @@
    "rule": "phone",
    "keys": [
     "basis:ND|DAKOTA MIDLAND GRAIN|VOLITAIRE"
+   ]
+  },
+  "ezevmbphsc": {
+   "into": "evxyn8k0ye",
+   "on": "2026-12-29",
+   "rule": "same-yard",
+   "keys": [
+    "dir:86181",
+    "dir:IA|Shell Rock Soy Processing LLC|Shell Rock"
    ]
   },
   "ezgp80aa0j": {
@@ -8454,6 +8711,262 @@
    "retire": "ezw8jkaz4m",
    "into": "e7f402xxna",
    "why": "folded into e7f402xxna by the bids repo (mergedFrom, rule renamed)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00671",
+   "into": "ej8re5fxpt",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): ADM Grain, Havana (directory licence row) is the elevator of the bids board adm-havanail (ADM, Havana)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00157",
+   "into": "efaz6et1h4",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Seatonville Elevator Co, Hennepin (basis row) is the bids board seatonvilleelevator-marquis, whose yard is on Prairie Industrial Parkway, Hennepin"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00061",
+   "into": "e6s5vp846g",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Lincolnway Energy LLC, Nevada (basis row) is the Lincolnway Energy plant, the bids board lincolnwayenergy-lincolnwayenergy"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00096",
+   "into": "evxyn8k0ye",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Shell Rock Soy Processing LLC, Shell Rock (basis row) is the one Shell Rock Soy plant, the bids board shellrocksoyprocessing-shellrocksoyorigination"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00257",
+   "into": "e1ppz1xnrd",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Hugoson Feedmill and Pork, Granada (basis row) is the bids board hugosonpork-hugosonfeedmill"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00915",
+   "into": "eak5ep15wn",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): MFA Incorporated, Centralia (directory licence row) is Show-Me MFA Agri Services, Centralia (bids roster row known:2110)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00919",
+   "into": "exjses2fe1",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): MFA Incorporated, Macon (directory licence row) is MFA - Macon (bids roster row known:2239)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00921",
+   "into": "erteaj8q8b",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Heart of Missouri MFA Agri Services, Salisbury (directory licence row) is Heart of Missouri MFA, Salisbury (bids roster row known:2113)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00913",
+   "into": "eydc5p29j9",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): MFA Incorporated, Vandalia (directory licence row) is MFA Inc, Vandalia (bids roster row known:3152)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00925",
+   "into": "e0m504ma9s",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): MFA Incorporated, Versailles (directory licence row) is MFA Trails Agri Services, Versailles (bids roster row known:3164, MFA - Tipton)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00918",
+   "into": "et5v9xc4w1",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): MFA Incorporated, Lamar (directory licence row) is Spring River MFA Agri Services, Lamar (bids roster row known:2242)"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00404",
+   "into": "ena3dgq5v1",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): United Equity,Inc., Celina (basis row) is the Neptune yard, the bids board unitedequityinc-neptune, whose postal town is Celina"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00396",
+   "into": "ejpne6qb1a",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Premier Grain, LLC, South Salem (basis row) is the Lyndon yard, the bids board premiergrain-lyndon, whose postal town is South Salem"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00435",
+   "into": "ejz1kpgsh4",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): ALCIVIA, New Richmond (basis row) is the Four Corners yard, the bids board alciviacoop-fourcornersnewrichmond"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00137",
+   "into": "exyjrpdt8s",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): Hog, Inc., Greenfield (basis and directory rows) is the Hog, Inc. yard at Greenfield, the live bids roster row known:2669"
+  },
+  {
+   "on": "2026-12-29",
+   "merge": "a00382",
+   "into": "e2kcevf6a8",
+   "rule": "same-facility",
+   "why": "same facility, reviewed by hand (data/ids/same-facility.json): centerracoop, Hebron (basis row) is the Centerra Co-op Hebron yard, the live bids roster row for centerracoop, Hebron"
+  },
+  {
+   "on": "2026-12-29",
+   "split": "e6qfyrrwp3",
+   "moved": [
+    "dir:IL|Ursa Farmers Cooperative Co|Warsaw"
+   ],
+   "to": [
+    "efqqagg98s"
+   ],
+   "rule": "split-facility",
+   "why": "two towns under one id, reviewed by hand (data/ids/split-facility.json): URSA Farmers Co-operative Company has a warehouse in Meyer (Adams County) and another in Warsaw (Hancock County); e6qfyrrwp3 is the Meyer row and also held the Warsaw licence row"
+  },
+  {
+   "on": "2026-12-29",
+   "split": "ec0zmbcgzc",
+   "moved": [
+    "dir:OH|Ridgeville Elevator|Ridgeville Corners"
+   ],
+   "to": [
+    "ea2xyw2922"
+   ],
+   "rule": "split-facility",
+   "why": "two towns under one id, reviewed by hand (data/ids/split-facility.json): Ridgeville Elevator has a yard in Malinta and another in Ridgeville Corners (both Henry County); ec0zmbcgzc is the Malinta bid board and also held the Ridgeville Corners licence row"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "e1v6cdj5we",
+   "into": "eym4z7s97t",
+   "why": "folded into eym4z7s97t by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "e22btjxy6d",
+   "into": "e2rnmjcpn2",
+   "why": "folded into e2rnmjcpn2 by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "e2pb66yd29",
+   "into": "efj42jw2z9",
+   "why": "folded into efj42jw2z9 by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "e5vg0dff27",
+   "into": "e1egdte6hk",
+   "why": "folded into e1egdte6hk by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "e7b427j892",
+   "into": "ecckcxjack",
+   "why": "folded into ecckcxjack by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "e9garegfmp",
+   "into": "efj42jw2z9",
+   "why": "folded into efj42jw2z9 by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "ea6gwvdb3w",
+   "into": "e0vee92pqm",
+   "why": "folded into e0vee92pqm by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "eca7rdfsea",
+   "into": "ejpne6qb1a",
+   "why": "folded into ejpne6qb1a by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "eg4wpqkzm1",
+   "into": "e2rnmjcpn2",
+   "why": "folded into e2rnmjcpn2 by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "eh8syf6z79",
+   "into": "epvezbwh2b",
+   "why": "folded into epvezbwh2b by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "ehk2sxm0x3",
+   "into": "erd49tc55n",
+   "why": "folded into erd49tc55n by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "ejcbv8stfv",
+   "into": "ej8re5fxpt",
+   "why": "folded into ej8re5fxpt by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "ejx99j1dkp",
+   "into": "ea2xyw2922",
+   "why": "folded into ea2xyw2922 by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "ekh3v8fe26",
+   "into": "eph8w3m0bb",
+   "why": "folded into eph8w3m0bb by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "enveyctg6n",
+   "into": "erwmjzfz5y",
+   "why": "folded into erwmjzfz5y by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "epwk1jxd68",
+   "into": "e43b6chvbr",
+   "why": "folded into e43b6chvbr by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "esv5cy63p7",
+   "into": "e8qr2ma1w5",
+   "why": "folded into e8qr2ma1w5 by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "etzqgvcjaq",
+   "into": "ebm2d9dwvx",
+   "why": "folded into ebm2d9dwvx by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "exmngswpng",
+   "into": "e6s5vp846g",
+   "why": "folded into e6s5vp846g by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-29",
+   "retire": "ezevmbphsc",
+   "into": "evxyn8k0ye",
+   "why": "folded into evxyn8k0ye by the bids repo (mergedFrom, rule same-yard)"
   }
  ],
  "keys": {
@@ -9040,7 +9553,7 @@
   "basis:IA|LEMARS AGRI CENTER|LE MARS": "a00059",
   "basis:IA|LESTER FEED & GRAIN|LESTER": "a00060",
   "basis:IA|LINCOLNWAY ENERGY LLC|LINCOLNWAY ENERGY": "e6s5vp846g",
-  "basis:IA|LINCOLNWAY ENERGY LLC|NEVADA": "a00061",
+  "basis:IA|LINCOLNWAY ENERGY LLC|NEVADA": "e6s5vp846g",
   "basis:IA|LINN COOP OIL COMPANY|ADM": "ey0be7c0b4",
   "basis:IA|LINN COOP OIL COMPANY|ALBURNETT": "e5mp0qxwa3",
   "basis:IA|LINN COOP OIL COMPANY|ALBURNETT & SPRINGVILLE ELEVATOR": "e7ppqmvm5p",
@@ -9093,7 +9606,7 @@
   "basis:IA|MID-IOWA COOPERATIVE|TOLEDO": "ewabb5r18e",
   "basis:IA|MID-IOWA COOPERATIVE|WATERLOO": "e36mbdc39h",
   "basis:IA|MOGLER FARMS LLC|ALVORD": "a00070",
-  "basis:IA|NELSON GRAIN, INC.|MARSHALLTOWN": "e5vg0dff27",
+  "basis:IA|NELSON GRAIN, INC.|MARSHALLTOWN": "e1egdte6hk",
   "basis:IA|NELSON GRAIN, INC.|NELSON GRAIN INC": "e1egdte6hk",
   "basis:IA|NEW COOPERATIVE, INC.|AFTON": "edc7qk0c4h",
   "basis:IA|NEW COOPERATIVE, INC.|ALGONA": "eg8ybvwp7j",
@@ -9301,13 +9814,13 @@
   "basis:IA|SCOULAR|GRISWOLD": "e3trsg52dh",
   "basis:IA|SCOULAR|HANCOCK": "e2r68ze6t8",
   "basis:IA|SEABOARD FOODS|IOWA FALLS": "e3b3twrxh0",
-  "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK": "a00096",
+  "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK": "evxyn8k0ye",
   "basis:IA|SHELL ROCK SOY PROCESSING LLC|SHELL ROCK SOY ORIGINATION": "evxyn8k0ye",
   "basis:IA|SILVEREDGE COOPERATIVE|EDGEWOOD": "ev04ye1t4m",
   "basis:IA|SILVEREDGE COOP|EDGEWOOD": "ev04ye1t4m",
   "basis:IA|SIOUXLAND ENERGY COOPERATIVE|SIOUX CENTER": "a00097",
   "basis:IA|SIOUXLAND ENERGY COOPERATIVE|SIOUXLAND ENERGY": "epe4sbs64r",
-  "basis:IA|SOUTHWEST IOWA RENEWABLE ENERGY|COUNCIL BLUFFS": "e1v6cdj5we",
+  "basis:IA|SOUTHWEST IOWA RENEWABLE ENERGY|COUNCIL BLUFFS": "eym4z7s97t",
   "basis:IA|SOUTHWEST IOWA RENEWABLE ENERGY|SIRE": "eym4z7s97t",
   "basis:IA|ST. ANSGAR MILLS|ST. ANSGAR": "a00098",
   "basis:IA|ST. ANSGAR MILLS|ST. ANSGAR MILLS, INC": "eyt22nx602",
@@ -9600,7 +10113,7 @@
   "basis:IL|H&B SPECIALTIES, INC.|GRANITE CITY": "emj5sz59te",
   "basis:IL|H&B SPECIALTIES, INC.|NAPLES": "e5ydx7sekg",
   "basis:IL|HARTSBURG GRAIN COMPANY|HARTSBURG": "enxga5y6y4",
-  "basis:IL|HOG, INC.|GREENFIELD": "a00137",
+  "basis:IL|HOG, INC.|GREENFIELD": "exyjrpdt8s",
   "basis:IL|HUDSON GRAIN CO.|HUDSON": "eyqz8xg0fk",
   "basis:IL|IFRAME - PEARL CITY ELEVATOR, INC.|ADKINS ENERGY": "es6rbep7jr",
   "basis:IL|IFRAME - PEARL CITY ELEVATOR, INC.|ALLIANCE COMMODITIES": "ev9sdqr7qt",
@@ -9692,7 +10205,7 @@
   "basis:IL|PRIMIENT GRAIN|WATSEKA": "e6mvy42zpr",
   "basis:IL|RAMSEY GRAIN, INC.|RAMSEY GRAIN": "e9tjk3czve",
   "basis:IL|RAMSEY GRAIN, INC.|ROCHESTER": "a00155",
-  "basis:IL|RANDOLPH COOPERATIVE GRAIN CO.|HEYWORTH": "ea6gwvdb3w",
+  "basis:IL|RANDOLPH COOPERATIVE GRAIN CO.|HEYWORTH": "e0vee92pqm",
   "basis:IL|RANDOLPH COOPERATIVE GRAIN CO.|RANDOLPH": "e0vee92pqm",
   "basis:IL|RCM CO-OP|ATHENS": "eqhe312001",
   "basis:IL|RCM CO-OP|CULVER/BURTONVIEW": "eqhe312001",
@@ -9749,7 +10262,7 @@
   "basis:IL|RUSSELL GRAIN, INC.|TRI OAK": "e7bh4j9w5e",
   "basis:IL|SCOTT EQUITY EXCHANGE|DECATUR": "a00156",
   "basis:IL|SCOTT EQUITY EXCHANGE|DECATUR-DS": "etzyt11c9w",
-  "basis:IL|SEATONVILLE ELEVATOR CO|HENNEPIN": "a00157",
+  "basis:IL|SEATONVILLE ELEVATOR CO|HENNEPIN": "efaz6et1h4",
   "basis:IL|SEATONVILLE ELEVATOR CO|MARQUIS": "efaz6et1h4",
   "basis:IL|SEATONVILLE ELEVATOR CO|RIVER": "ekc223txa9",
   "basis:IL|SEATONVILLE ELEVATOR CO|SEATONVILLE": "eskkf9wnmj",
@@ -10419,7 +10932,7 @@
   "basis:KS|SCOTT COOP|SELKIRK GRAIN": "e9p2c72pk8",
   "basis:KS|SCOTT COOP|SHALLOW WATER": "en8jxynaq4",
   "basis:KS|SCOTT COOP|WINONA ELEVATOR": "ewb20jy83s",
-  "basis:KS|SCOULAR COMPANY - MISSOURI|PITTSBURG": "e22btjxy6d",
+  "basis:KS|SCOULAR COMPANY - MISSOURI|PITTSBURG": "e2rnmjcpn2",
   "basis:KS|SCOULARVIEW|ADA": "e1ec0f3ee4",
   "basis:KS|SCOULARVIEW|BREWSTER": "erc8sp6es1",
   "basis:KS|SCOULARVIEW|CULLISON": "e18xz4nmd5",
@@ -10718,7 +11231,7 @@
   "basis:MN|HARMONY AGRI SERVICES, INC.|HARMONY": "eg0pmb8frw",
   "basis:MN|HENDRICKS FARMERS ELEVATOR|HENDRICKS": "e9jjggdetm",
   "basis:MN|HORD FEED & GRAIN|PIPESTONE": "e0qma4x5ax",
-  "basis:MN|HUGOSON FEEDMILL AND PORK|GRANADA": "a00257",
+  "basis:MN|HUGOSON FEEDMILL AND PORK|GRANADA": "e1ppz1xnrd",
   "basis:MN|HUGOSON FEEDMILL AND PORK|HUGOSON FEEDMILL": "e1ppz1xnrd",
   "basis:MN|JENNIE-O TURKEY STORE|FARIBAULT": "eqrw8b5xrp",
   "basis:MN|JENNIE-O TURKEY STORE|PERHAM": "a00258",
@@ -11530,7 +12043,7 @@
   "basis:OH|CARGILL US|CIRCLEVILLE": "evfggk6tgg",
   "basis:OH|CARGILL US|LIMA": "eyban64qfn",
   "basis:OH|CENTERRA COOP|HEBRON": "a00381",
-  "basis:OH|CENTERRACOOP|HEBRON": "a00382",
+  "basis:OH|CENTERRACOOP|HEBRON": "e2kcevf6a8",
   "basis:OH|CENTRAL OHIO FARMERS CO-OP|FREDERICKTOWN": "e00cpqxj90",
   "basis:OH|CENTRAL OHIO FARMERS CO-OP|FREDRICKTOWN": "a00383",
   "basis:OH|CENTRAL OHIO FARMERS CO-OP|MARION": "eds6cf6y38",
@@ -11544,7 +12057,7 @@
   "basis:OH|CENTRAL OHIO FARMERS CO-OP|PROSPECT": "e35rfwe0gt",
   "basis:OH|CENTRAL OHIO FARMERS CO-OP|WALDO": "e0mv8tf68w",
   "basis:OH|COUNTYLINE COOPERATIVE INC.|GIBSONBURG": "e772aas2r5",
-  "basis:OH|COUNTYLINE COOPERATIVE INC.|PEMBERVILLE": "enveyctg6n",
+  "basis:OH|COUNTYLINE COOPERATIVE INC.|PEMBERVILLE": "erwmjzfz5y",
   "basis:OH|COUNTYLINE COOPERATIVE INC.|RISINGSUN": "e3gtdj76hc",
   "basis:OH|DEERFIELD AG SERVICES|DEERFIELD": "ed3839j1g1",
   "basis:OH|GERALD GRAIN CENTER|ARCHBOLD": "edxb1p0r6j",
@@ -11655,10 +12168,10 @@
   "basis:OH|PREMIER GRAIN, LLC|LYNDON": "ejpne6qb1a",
   "basis:OH|PREMIER GRAIN, LLC|MELVIN": "ewv9ey0kyk",
   "basis:OH|PREMIER GRAIN, LLC|SABINA": "enrtrepcv1",
-  "basis:OH|PREMIER GRAIN, LLC|SOUTH SALEM": "a00396",
+  "basis:OH|PREMIER GRAIN, LLC|SOUTH SALEM": "ejpne6qb1a",
   "basis:OH|PREMIER GRAIN, LLC|WILMINGTON": "ewv9ey0kyk",
   "basis:OH|RIDGEVILLE ELEVATOR|FAYETTE": "ed1pzt3yj3",
-  "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE CORNERS": "ejx99j1dkp",
+  "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE CORNERS": "ea2xyw2922",
   "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE ELEVATOR- FAYETTE BRANCH": "ed1pzt3yj3",
   "basis:OH|RIDGEVILLE ELEVATOR|RIDGEVILLE ELEVATOR- RIDGEVILLE CORNERS": "ea2xyw2922",
   "basis:OH|SCOTT EQUITY EXCHANGE|DELPHOS": "e7z7bba3nv",
@@ -11703,7 +12216,7 @@
   "basis:OH|THE MENNEL MILLING COMPANY|TOLEDO": "eb5ef750v4",
   "basis:OH|THE MENNEL MILLING COMPANY|UPPER SANDUSKY": "a00403",
   "basis:OH|THE MENNEL MILLING COMPANY|WHARTON": "exvr6tzhf8",
-  "basis:OH|UNITED EQUITY,INC.|CELINA": "a00404",
+  "basis:OH|UNITED EQUITY,INC.|CELINA": "ena3dgq5v1",
   "basis:OH|UNITED EQUITY,INC.|DELPHOS": "e13yftm77v",
   "basis:OH|UNITED EQUITY,INC.|DELPHOS MAIN": "e59z01ay5y",
   "basis:OH|UNITED EQUITY,INC.|NEPTUNE": "ena3dgq5v1",
@@ -12083,7 +12596,7 @@
   "basis:WI|ALCIVIA|MENOMONIE": "e9mzrqaz1e",
   "basis:WI|ALCIVIA|MENOMONIE FEED MILL": "eqajyk0dhh",
   "basis:WI|ALCIVIA|MONDOVI": "emcf7h3wjy",
-  "basis:WI|ALCIVIA|NEW RICHMOND": "a00435",
+  "basis:WI|ALCIVIA|NEW RICHMOND": "ejz1kpgsh4",
   "basis:WI|ALCIVIA|OSSEO": "ecmsqz9yba",
   "basis:WI|ALCIVIA|WHITEWATER": "e3trrfsbv3",
   "basis:WI|ALLIED COOPERATIVE, WI|ADAMS": "e2qmdjyzk1",
@@ -12865,7 +13378,7 @@
   "dir:16498": "e5hsj561wj",
   "dir:16506": "enxga5y6y4",
   "dir:16568": "ebpj3xb98s",
-  "dir:16585": "ekh3v8fe26",
+  "dir:16585": "eph8w3m0bb",
   "dir:16612": "eajb95jdxn",
   "dir:16616": "a00458",
   "dir:16641": "erv1tntm37",
@@ -12940,7 +13453,7 @@
   "dir:27953": "evqch7za7y",
   "dir:2800": "ej7g60mkkr",
   "dir:28134": "ettd1jt742",
-  "dir:28213": "ehk2sxm0x3",
+  "dir:28213": "erd49tc55n",
   "dir:28479": "eh8h7h57g5",
   "dir:28581": "em0g2ckhy0",
   "dir:28586": "eaptfre4ay",
@@ -12959,7 +13472,7 @@
   "dir:29243": "efsyskh5av",
   "dir:29357": "a00471",
   "dir:2945": "ebkhrh3r6v",
-  "dir:30117": "epwk1jxd68",
+  "dir:30117": "e43b6chvbr",
   "dir:30119": "esa5vzhgft",
   "dir:3045": "expjp2k049",
   "dir:31035": "a00472",
@@ -13221,7 +13734,7 @@
   "dir:7388": "eqkhpaya4q",
   "dir:74046": "e4jgpz5wy1",
   "dir:74317": "e0bkd2msc6",
-  "dir:74318": "exmngswpng",
+  "dir:74318": "e6s5vp846g",
   "dir:74324": "ekyj3f1xcv",
   "dir:74326": "a00094",
   "dir:74327": "a00379",
@@ -13235,7 +13748,7 @@
   "dir:74975": "enn1c26w11",
   "dir:74977": "ea3nqs01d5",
   "dir:75031": "edabajkp60",
-  "dir:75056": "e7b427j892",
+  "dir:75056": "ecckcxjack",
   "dir:75065": "a00500",
   "dir:75565": "e5gfdr3gsm",
   "dir:75567": "ewxrf1jyrv",
@@ -13314,7 +13827,7 @@
   "dir:82753": "ekqj3g75j9",
   "dir:82766": "evmjprxpk1",
   "dir:82791": "e51xw0xyhs",
-  "dir:82794": "eh8syf6z79",
+  "dir:82794": "epvezbwh2b",
   "dir:82798": "esp3dz875w",
   "dir:82917": "enaehwzk2z",
   "dir:82920": "a00513",
@@ -13421,10 +13934,10 @@
   "dir:85904": "e647xrzw27",
   "dir:85920": "ecvjjtq63k",
   "dir:85929": "edtjc79v8v",
-  "dir:85938": "e9garegfmp",
+  "dir:85938": "efj42jw2z9",
   "dir:85942": "epa9k4kbtc",
   "dir:85947": "ej6cyj834z",
-  "dir:85962": "e2pb66yd29",
+  "dir:85962": "efj42jw2z9",
   "dir:85975": "emrmykrgh0",
   "dir:85981": "eesrqm3rn4",
   "dir:85989": "a00339",
@@ -13438,13 +13951,13 @@
   "dir:86111": "eb0rsw251p",
   "dir:86113": "eke9xdwjbs",
   "dir:86114": "ew61ajym7c",
-  "dir:86115": "etzqgvcjaq",
+  "dir:86115": "ebm2d9dwvx",
   "dir:86124": "e731vsdkht",
   "dir:86125": "ezyn48sk0e",
   "dir:86141": "edw3vt4xxz",
   "dir:86142": "ea05zrfskg",
   "dir:86180": "exa6tmyyka",
-  "dir:86181": "ezevmbphsc",
+  "dir:86181": "evxyn8k0ye",
   "dir:86182": "e5x2zz6n4n",
   "dir:86188": "a00426",
   "dir:86191": "eer4hmne38",
@@ -13467,10 +13980,10 @@
   "dir:86439": "e31ktf6x01",
   "dir:86443": "eft4nkw8qj",
   "dir:86454": "a00527",
-  "dir:86455": "eg4wpqkzm1",
+  "dir:86455": "e2rnmjcpn2",
   "dir:86460": "ey16q409ct",
   "dir:86462": "emknz275z3",
-  "dir:86464": "esv5cy63p7",
+  "dir:86464": "e8qr2ma1w5",
   "dir:86473": "e9k65b0f2s",
   "dir:86477": "es5khp20d1",
   "dir:86483": "e14f3ek54e",
@@ -13490,7 +14003,7 @@
   "dir:86804": "en6wffscss",
   "dir:86805": "a00005",
   "dir:86808": "ezcq6fqxws",
-  "dir:86814": "ejcbv8stfv",
+  "dir:86814": "ej8re5fxpt",
   "dir:86860": "a00530",
   "dir:86876": "a00296",
   "dir:86885": "a00531",
@@ -13766,7 +14279,7 @@
   "dir:CO|Ardent Mills, LLC|Commerce City": "ehbykbczdw",
   "dir:CO|Bartlett Grain Company, LLC|Towner": "er0xt7g5ge",
   "dir:CO|CHS - United Plains Ag|Cheyenne Wells": "ecza11m4k4",
-  "dir:CO|CHS Grainland|Holyoke": "e9garegfmp",
+  "dir:CO|CHS Grainland|Holyoke": "efj42jw2z9",
   "dir:CO|CHS Inc.|Akron": "en47z8eg5k",
   "dir:CO|CHS Inc.|Amherst": "eqty0zfqnw",
   "dir:CO|CHS Inc.|Brush": "e6eq3rpy7v",
@@ -13782,7 +14295,7 @@
   "dir:CO|CHS Inc.|Wauneta": "e62qrx0yvd",
   "dir:CO|CHS Inc.|Wray": "edb5308a74",
   "dir:CO|CHS Inc.|Yuma": "ebwp2zh4zt",
-  "dir:CO|CHS M&M Coop|Holyoke": "e2pb66yd29",
+  "dir:CO|CHS M&M Coop|Holyoke": "efj42jw2z9",
   "dir:CO|Colorado Mills, LLC|Lamar": "ewav4syay4",
   "dir:CO|Commerce City Grain LLC|Denver": "e0hn012w9f",
   "dir:CO|Crossroads Cooperative|Fort Morgan": "e022sqwsag",
@@ -13790,7 +14303,7 @@
   "dir:CO|Flagler Cooperative Association|Genoa": "etx8zkkv25",
   "dir:CO|Flagler Cooperative Association|Hugo": "e3dxj2t0n4",
   "dir:CO|Flagler Cooperative Association|Limon": "e9mkcn7gdb",
-  "dir:CO|Flagler Coop|Flagler": "ekh3v8fe26",
+  "dir:CO|Flagler Coop|Flagler": "eph8w3m0bb",
   "dir:CO|High Country Elevators, Inc.|Dove Creek": "eamt9rrqfm",
   "dir:CO|JBS Live Pork|Brandon": "et6dpe2qqp",
   "dir:CO|Paoli Co-op|Paoli": "e52s367j77",
@@ -14383,7 +14896,7 @@
   "dir:IA|Landus Cooperative|Yetter": "eyx1b0ncxc",
   "dir:IA|LeMars Agri Center|Le Mars": "a00059",
   "dir:IA|Lester Feed & Grain|Lester": "e7zdda3qme",
-  "dir:IA|Lincolnway Energy LLC|Nevada": "exmngswpng",
+  "dir:IA|Lincolnway Energy LLC|Nevada": "e6s5vp846g",
   "dir:IA|Linn Coop Oil Company|Alburnett": "a00630",
   "dir:IA|Linn Coop Oil Company|Cedar Rapids": "ehnj514xzq",
   "dir:IA|Linn Coop Oil Company|Cedar Rapids#2": "ehnj514xzq",
@@ -14615,7 +15128,7 @@
   "dir:IA|Schmadeke Feed Mill|Clarksville": "e29ywt8cvd",
   "dir:IA|Schmidt Merchandising Inc.|De Witt": "ewzbew4jde",
   "dir:IA|Seaboard Foods|Iowa Falls": "ek77w4m3rk",
-  "dir:IA|Shell Rock Soy Processing LLC|Shell Rock": "ezevmbphsc",
+  "dir:IA|Shell Rock Soy Processing LLC|Shell Rock": "evxyn8k0ye",
   "dir:IA|SilverEdge Cooperative|Edgewood": "ev04ye1t4m",
   "dir:IA|Sinclair Elevator Co., LLC|Parkersburg": "a00661",
   "dir:IA|Sioux Feed, LLC|Sioux Center": "e3f2dv4wwd",
@@ -14754,13 +15267,13 @@
   "dir:ID|Trost Feed and Seed Company|St. Anthony": "emwpnyeejr",
   "dir:ID|United Grain Corporation of Oregon|Notus": "ekssq0900n",
   "dir:ID|Valley Agronomics LLC|Arco": "eys0w331dq",
-  "dir:IL|ADM (Havana)|Havana": "ejcbv8stfv",
+  "dir:IL|ADM (Havana)|Havana": "ej8re5fxpt",
   "dir:IL|ADM Grain|Creve Coeur": "a00668",
   "dir:IL|ADM Grain|Curran": "a00669",
   "dir:IL|ADM Grain|Decatur": "a00113",
   "dir:IL|ADM Grain|Decatur#2": "a00113",
   "dir:IL|ADM Grain|East Dubuque": "a00670",
-  "dir:IL|ADM Grain|Havana": "a00671",
+  "dir:IL|ADM Grain|Havana": "ej8re5fxpt",
   "dir:IL|ADM Grain|Hennepin": "a00672",
   "dir:IL|ADM Grain|Hoopeston": "a00673",
   "dir:IL|ADM Grain|Hume": "a00674",
@@ -15141,8 +15654,8 @@
   "dir:IL|Hillsdale Elevator Company|Ophiem": "ey3y2jw3j7",
   "dir:IL|Hillsdale Elevator Company|Orion": "eeqy1kb1qr",
   "dir:IL|Hillsdale Elevator Company|Viola": "ekq2xw8q6g",
-  "dir:IL|Hog, Inc.|Greenfield": "a00137",
-  "dir:IL|Hog, Inc.|Greenfield#2": "a00137",
+  "dir:IL|Hog, Inc.|Greenfield": "exyjrpdt8s",
+  "dir:IL|Hog, Inc.|Greenfield#2": "exyjrpdt8s",
   "dir:IL|Hog, Inc.|Greenfield#3": "exyjrpdt8s",
   "dir:IL|Hog, Inc.|Scottville": "eb1ra8kvgd",
   "dir:IL|Hudson Grain Co.|Hudson": "ej7hb95h89",
@@ -15512,7 +16025,7 @@
   "dir:IL|URSA Farmers Co-operative Company|Camp Point": "epkw83bd10",
   "dir:IL|URSA Farmers Co-operative Company|Loraine": "ewecrh0bbt",
   "dir:IL|URSA Farmers Co-operative Company|Meyer": "e6qfyrrwp3",
-  "dir:IL|Ursa Farmers Cooperative Co|Warsaw": "e6qfyrrwp3",
+  "dir:IL|Ursa Farmers Cooperative Co|Warsaw": "efqqagg98s",
   "dir:IL|Viserion Grain Company|Savanna": "e1hvrvbymm",
   "dir:IL|Viserion Grain, LLC|Old Shawneetown": "en7mbewntv",
   "dir:IL|WM P Sonneborn, Inc.|Hettick": "ex0vtrfa7b",
@@ -15755,7 +16268,7 @@
   "dir:IN|Kunce Bros., Inc.|Cromwell": "etfnrkppjj",
   "dir:IN|Lake County Coop|Lowell": "evjxwc64c0",
   "dir:IN|Lake County Farm Bureau Cooperative Association, Inc.|Leroy": "ec9ex68b0p",
-  "dir:IN|Landus Cooperative|Rushville": "esv5cy63p7",
+  "dir:IN|Landus Cooperative|Rushville": "e8qr2ma1w5",
   "dir:IN|Laughery Valley Ag Co-op|Dillsboro": "eq5cbcfkaq",
   "dir:IN|Laughery Valley Ag Co-op|Osgood": "ehs8brhrhr",
   "dir:IN|Law Elevator, Inc.|Atlanta": "es3ymb7rav",
@@ -15846,7 +16359,7 @@
   "dir:IN|Smith Grain, Inc.|Rochester": "e2r0vp59a0",
   "dir:IN|Smithfield Grain La|Paz": "e0v7z8k9r5",
   "dir:IN|South Bend Ethanol, LLC South Bend|St.": "a00788",
-  "dir:IN|South Bend Ethanol|South Bend": "e7b427j892",
+  "dir:IN|South Bend Ethanol|South Bend": "ecckcxjack",
   "dir:IN|South Milford Grain) South|Milford": "enw37amsdk",
   "dir:IN|St. Anthony Mill, Inc. St.|Anthony": "e7f37nzgfp",
   "dir:IN|Standish Farm Supply|Bedford": "eqktrrt063",
@@ -16017,7 +16530,7 @@
   "dir:KS|Agri Trails Coop|Gypsum": "epw7ez53j9",
   "dir:KS|Agri Trails Coop|Herington": "etwk6by4t9",
   "dir:KS|Agri Trails Coop|Hope": "a00825",
-  "dir:KS|Agri Trails Coop|Hope#2": "epwk1jxd68",
+  "dir:KS|Agri Trails Coop|Hope#2": "e43b6chvbr",
   "dir:KS|Agri Trails Coop|Hope#3": "a00825",
   "dir:KS|Agri Trails Coop|Hope#4": "a00825",
   "dir:KS|Agri Trails Coop|Lincolnville": "e4gzkmcmp4",
@@ -16551,7 +17064,7 @@
   "dir:KS|The Scoular Company|Minneapolis": "a00547",
   "dir:KS|The Scoular Company|Monument": "a00548",
   "dir:KS|The Scoular Company|Oakley": "exexkcq4tr",
-  "dir:KS|The Scoular Company|Pittsburg": "eg4wpqkzm1",
+  "dir:KS|The Scoular Company|Pittsburg": "e2rnmjcpn2",
   "dir:KS|The Scoular Company|Pratt": "ee1ggmvyat",
   "dir:KS|The Scoular Company|Salina": "e3dkyp8v85",
   "dir:KS|The Scoular Company|Tribune": "ecnkv8m519",
@@ -17245,7 +17758,7 @@
   "dir:MO|MFA - Prairie View Group|Martinsburg": "ex50bmd7s0",
   "dir:MO|MFA - Prairie View Group|Mexico": "a00911",
   "dir:MO|MFA - Prairie View Group|Montgomery City": "a00912",
-  "dir:MO|MFA - Prairie View Group|Vandalia": "a00913",
+  "dir:MO|MFA - Prairie View Group|Vandalia": "eydc5p29j9",
   "dir:MO|MFA - Rail Facility|Hamilton": "e27kqh0pev",
   "dir:MO|MFA - Tipton|California": "a00914",
   "dir:MO|MFA - Tipton|Versailles": "e0m504ma9s",
@@ -17298,23 +17811,23 @@
   "dir:MO|MFA Inc|Boonville": "a00906",
   "dir:MO|MFA Inc|California": "a00914",
   "dir:MO|MFA Inc|Center": "egwvq8hgfe",
-  "dir:MO|MFA Inc|Centralia": "a00915",
+  "dir:MO|MFA Inc|Centralia": "eak5ep15wn",
   "dir:MO|MFA Inc|Clark": "a00916",
   "dir:MO|MFA Inc|Glasgow": "a00907",
   "dir:MO|MFA Inc|Jefferson City": "a00917",
   "dir:MO|MFA Inc|Laddonia": "a00910",
-  "dir:MO|MFA Inc|Lamar": "a00918",
-  "dir:MO|MFA Inc|Macon": "a00919",
+  "dir:MO|MFA Inc|Lamar": "et5v9xc4w1",
+  "dir:MO|MFA Inc|Macon": "exjses2fe1",
   "dir:MO|MFA Inc|Mexico": "a00911",
   "dir:MO|MFA Inc|Moberly": "a00920",
   "dir:MO|MFA Inc|Montgomery City": "a00912",
-  "dir:MO|MFA Inc|Salisbury": "a00921",
+  "dir:MO|MFA Inc|Salisbury": "erteaj8q8b",
   "dir:MO|MFA Inc|Sedalia": "a00922",
   "dir:MO|MFA Inc|Shelbina": "a00923",
   "dir:MO|MFA Inc|Sweet Springs": "ecn7caw7xs",
   "dir:MO|MFA Inc|Tipton": "a00924",
   "dir:MO|MFA Inc|Vandalia": "eydc5p29j9",
-  "dir:MO|MFA Inc|Versailles": "a00925",
+  "dir:MO|MFA Inc|Versailles": "e0m504ma9s",
   "dir:MO|MFA Inc|Wellsville": "efj39awt6z",
   "dir:MO|MFA Mountain Grove Feed & Fertilizer|Mountain Grove": "eeqxsrarrx",
   "dir:MO|MFA Northwest Agri Services- Guilford|Guilford": "e2a83g5afs",
@@ -17760,7 +18273,7 @@
   "dir:ND|Miller Elevator Company|Hannaford": "ec4s2c3em1",
   "dir:ND|Miller Elevator Company|Sykeston": "ek7njp5q36",
   "dir:ND|Miller Elevator Company|Walum": "epk7kwnht6",
-  "dir:ND|Milnor Grain Company|Milnor": "etzqgvcjaq",
+  "dir:ND|Milnor Grain Company|Milnor": "ebm2d9dwvx",
   "dir:ND|Minn-Dak Growers|Dickinson": "a00952",
   "dir:ND|Minn-Dak Growers|Grand Forks": "a00953",
   "dir:ND|Minn-Kota Ag Products|Colfax": "egz0mjkrwm",
@@ -18393,7 +18906,7 @@
   "dir:OH|Countyline Co-op, Inc.|Kansas": "edr5xc0ybr",
   "dir:OH|Countyline Cooperative Inc.|Gibsonburg": "e772aas2r5",
   "dir:OH|Countyline Cooperative Inc.|Pemberville": "erwmjzfz5y",
-  "dir:OH|Countyline Cooperative Inc.|Pemberville#2": "enveyctg6n",
+  "dir:OH|Countyline Cooperative Inc.|Pemberville#2": "erwmjzfz5y",
   "dir:OH|Countyline Cooperative Inc.|Risingsun": "e3gtdj76hc",
   "dir:OH|Danville Feed & Supply, Inc.|Danville": "ejn8s25amx",
   "dir:OH|Danville Feed & Supply, Inc.|Hawk Farm": "e9619ehd27",
@@ -18596,7 +19109,7 @@
   "dir:OH|Premier Grain, LLC|Melvin": "ewv9ey0kyk",
   "dir:OH|Premier Grain, LLC|Sabina": "enrtrepcv1",
   "dir:OH|Premier Grain, LLC|South Salem": "ejpne6qb1a",
-  "dir:OH|Premier Grain, LLC|South Salem (Lyndon)": "eca7rdfsea",
+  "dir:OH|Premier Grain, LLC|South Salem (Lyndon)": "ejpne6qb1a",
   "dir:OH|Premier Grain, LLC|Urbana": "eww8nymmx0",
   "dir:OH|Premier Grain, LLC|Wilmington": "a01042",
   "dir:OH|Premium Ag Grains, LLC|Hillsboro": "e6j82c4qww",
@@ -18609,7 +19122,7 @@
   "dir:OH|Ridgeville Elevator, Inc.|Ohio City": "eqs5bbfvnz",
   "dir:OH|Ridgeville Elevator, Inc.|RIDGVL.CORNER": "eqm7drf71v",
   "dir:OH|Ridgeville Elevator|Fayette": "ed1pzt3yj3",
-  "dir:OH|Ridgeville Elevator|Ridgeville Corners": "ec0zmbcgzc",
+  "dir:OH|Ridgeville Elevator|Ridgeville Corners": "ea2xyw2922",
   "dir:OH|Riegel Feed & Grain, Inc.|New Paris": "e9jdtymxm2",
   "dir:OH|Ro-Lin Farm Services, Inc.|Germantown": "edpr3bsg5w",
   "dir:OH|Rudy, Inc.|Covington": "e3jyd2m0ne",
@@ -18657,7 +19170,7 @@
   "dir:OH|The Delong Co.|Lockbourne": "es12v98wqx",
   "dir:OH|The Delong Co.|North Baltimore": "egec6qd180",
   "dir:OH|The Farmers Elevator Grain & Supply Assn.|New Bavaria": "esa5vzhgft",
-  "dir:OH|The Jewell Grain Co.|Defiance": "ehk2sxm0x3",
+  "dir:OH|The Jewell Grain Co.|Defiance": "erd49tc55n",
   "dir:OH|The Mennel Milling Company|Alger": "eww6tprqw3",
   "dir:OH|The Mennel Milling Company|Alger (Foraker)": "eqh2ztykms",
   "dir:OH|The Mennel Milling Company|Alvada": "evyjv4kye6",
@@ -18706,7 +19219,7 @@
   "dir:OH|Wray Grain LLC|Arcanum": "er4wqmg4fr",
   "dir:OH|Young Family Farms Enterprises LLC|Ashland": "em131pff67",
   "dir:OH|centerracoop|Hebron": "e2kcevf6a8",
-  "dir:OH|centerracoop|Hebron#2": "a00382",
+  "dir:OH|centerracoop|Hebron#2": "e2kcevf6a8",
   "dir:OK|AG Choice|Afton": "a01045",
   "dir:OK|AG Choice|Miami": "ec9jhawhqp",
   "dir:OK|AG Choice|Welch": "ed05w3gp8x",
@@ -19256,7 +19769,7 @@
   "dir:SD|Ralph's Feed, Inc|Freeman": "e3r0krwy30",
   "dir:SD|Red Horse Seed Production Inc Domestic Elevator|Madison": "ewy2m6dcqh",
   "dir:SD|Red River Energy|Rosholt": "ear80ntznz",
-  "dir:SD|Revillo Farmers Elevator|Revillo": "eh8syf6z79",
+  "dir:SD|Revillo Farmers Elevator|Revillo": "epvezbwh2b",
   "dir:SD|Ridgeview Grain/shrempp|Ridgeview": "e5ym6qk0vk",
   "dir:SD|Ringneck Energy|Onida": "ed4m7kjetp",
   "dir:SD|Rolling Prairie Grain Company Inc Bsioux|Alls": "a01118",
