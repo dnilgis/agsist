@@ -1,0 +1,111 @@
+name: State licence rolls
+
+# Iowa and South Dakota licensed grain warehouse lists, read once a month (owner, Dec 29, 2026); the clock names
+# this on Tick 15 on the 3rd. Each list is read once with the AGSIST/1.0 label after robots.txt; a refusal is a no
+# and the last file stays.
+
+on:
+  workflow_run:
+    workflows: ["Fetch Grain Bids", "Tick 15"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      state:
+        description: "IA, SD or both"
+        required: true
+        type: choice
+        options: [both, IA, SD]
+
+concurrency:
+  group: ${{ ((github.event.workflow_run.name == 'Fetch Grain Bids' && vars.CLOCK_LIVE == '1') || (github.event.workflow_run.name == 'Tick 15' && !(contains(github.event.workflow_run.display_title, ' licence-rolls.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))) && format('licence-rolls-{0}', github.run_id) || 'licence-rolls' }}
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    if: (github.event.workflow_run.name != 'Fetch Grain Bids' || vars.CLOCK_LIVE != '1') && (github.event.workflow_run.name != 'Tick 15' || (contains(github.event.workflow_run.display_title, ' licence-rolls.yml ') && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/cron_gate.py
+            /.github/actions/engine/
+            /.github/engine-paths
+          sparse-checkout-cone-mode: false
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; echo "started by hand"; exit 0; fi
+          python3 scripts/cron_gate.py tick --workflow licence-rolls.yml --max-lag 360 --cron "41 13 3 * *"
+
+  read:
+    needs: gate
+    if: needs.gate.outputs.go == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      IN_STATE: ${{ inputs.state || 'both' }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Engine checkout
+        uses: ./.github/actions/engine
+        with:
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          mode: ${{ vars.ENGINE_MODE }}
+
+      - name: Install pypdf
+        timeout-minutes: 5
+        run: python3 -m pip install --disable-pip-version-check -q pypdf==6.20.1
+
+      - name: Selftest
+        run: |
+          python3 scripts/fetch_ia_storage.py --selftest
+          python3 scripts/fetch_sd_storage.py --selftest
+
+      - name: Iowa, read, reconcile and join
+        if: env.IN_STATE == 'both' || env.IN_STATE == 'IA'
+        timeout-minutes: 5
+        run: |
+          python3 scripts/fetch_ia_storage.py --fetch --save "$RUNNER_TEMP/ia"
+          if [ -f data/licensed-storage/IA.json ]; then python3 scripts/fetch_ia_storage.py --check; fi
+
+      - name: South Dakota, read, reconcile and join
+        if: (success() || failure()) && (env.IN_STATE == 'both' || env.IN_STATE == 'SD')
+        timeout-minutes: 5
+        run: |
+          python3 scripts/fetch_sd_storage.py --fetch --save "$RUNNER_TEMP/sd"
+          python3 scripts/fetch_sd_storage.py --check
+
+      - name: Commit if changed
+        if: success() || failure()
+        run: |
+          git config user.name "AGSIST Bot"
+          git config user.email "bot@agsist.com"
+          for f in data/licensed-storage/IA.json data/licensed-storage/SD.json; do [ -f "$f" ] && git add "$f"; done
+          if git diff --staged --quiet; then echo "no change"; exit 0; fi
+          git commit -m "data: state licence rolls"
+          for i in 1 2 3 4; do
+            git rebase --abort 2>/dev/null || true
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep $((30 * i))
+          done
+          echo "::error::push failed after 4 attempts"; exit 1
