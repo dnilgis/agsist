@@ -37,6 +37,7 @@
 .ap .ach-c{min-height:288px}.ap .ach-1 .ach-c{min-height:224px}.ap .ach-tools{min-height:62px;margin:.3rem 0}@media(min-width:561px){.ap .ach-tools{min-height:34px}}
 @container (min-width:520px){.ap .ach-c{min-height:305px}.ap .ach-1 .ach-c{min-height:265px}}
 .ap .note{font-size:.8rem;color:var(--text-muted);line-height:1.55;margin:.2rem 0 .6rem}
+.ap .w40{list-style:none;margin:.3rem 0 .5rem;padding:0}.ap .w40 li{padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.86rem;line-height:1.45}.ap .w40 a{color:var(--text);text-decoration:none;border-bottom:1px dotted var(--border)}.ap .w40 a:hover{color:var(--gold)}.ap .w40 .cbt-mut{color:var(--text-dim);font-size:.78rem;white-space:nowrap}
 .ap .warn{border:1px solid var(--border);border-left:2px solid var(--gold);padding:.6rem .8rem;border-radius:var(--r-md);font-size:.85rem;color:var(--text-dim);margin:.6rem 0;line-height:1.55}
 .ap table{width:100%;border-collapse:collapse;font-size:.84rem}
 .ap th{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);text-align:right;font-weight:700;border-bottom:1px solid var(--border);padding:.35rem .4rem;vertical-align:bottom}
