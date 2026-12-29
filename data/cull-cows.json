@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:42:10Z",
+ "updated": "2026-12-29T02:20:08Z",
  "as_of": "2026-12-28",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": {
@@ -402,7 +402,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -665,7 +665,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -1155,7 +1155,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -1570,7 +1570,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -1925,7 +1925,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -2160,7 +2160,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -2265,7 +2265,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -2412,7 +2412,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -2708,7 +2708,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -2721,7 +2721,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    },
    "sales": [
     {
@@ -3186,7 +3186,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -3457,7 +3457,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -3726,7 +3726,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -3979,7 +3979,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -3992,7 +3992,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -4265,7 +4265,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -4488,7 +4488,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -4571,7 +4571,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -4772,7 +4772,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -5055,7 +5055,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -5348,7 +5348,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -5604,7 +5604,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -5837,7 +5837,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -5930,7 +5930,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -6233,7 +6233,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -6246,7 +6246,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    },
    "sales": [
     {
@@ -6759,7 +6759,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -7022,7 +7022,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -7303,7 +7303,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -7606,7 +7606,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -7829,7 +7829,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -8042,7 +8042,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -8355,7 +8355,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -8658,7 +8658,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -8921,7 +8921,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -9164,7 +9164,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -9365,7 +9365,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -9742,7 +9742,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -10025,7 +10025,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -10323,7 +10323,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -10576,7 +10576,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -10789,7 +10789,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -11022,7 +11022,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -11175,7 +11175,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -11438,7 +11438,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -11721,7 +11721,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -11944,7 +11944,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -12231,7 +12231,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -12404,7 +12404,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -12679,7 +12679,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -12952,7 +12952,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -13265,7 +13265,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -13572,7 +13572,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -13795,7 +13795,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -14038,7 +14038,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -14361,7 +14361,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -14584,7 +14584,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -15077,7 +15077,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -15554,7 +15554,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -16037,7 +16037,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -16368,7 +16368,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -16579,7 +16579,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -16820,7 +16820,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -17129,7 +17129,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -17452,7 +17452,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -17778,7 +17778,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -18154,7 +18154,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -18447,7 +18447,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -18850,7 +18850,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -19323,7 +19323,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -19679,7 +19679,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -19898,7 +19898,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -20115,7 +20115,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -20518,7 +20518,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -20764,7 +20764,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -20925,7 +20925,7 @@
    "status": {
     "ok": false,
     "note": "no slaughter cow table in this run's reports",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -21258,7 +21258,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -21515,7 +21515,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -21790,7 +21790,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -21856,7 +21856,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   },
   {
@@ -21993,7 +21993,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-28T14:42:10Z"
+    "checked": "2026-12-29T02:20:08Z"
    }
   }
  ]
