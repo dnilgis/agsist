@@ -170,11 +170,14 @@ jobs:
             || echo "::warning::Wisconsin storage not joined again this run; the last join stays"
           python3 scripts/dev/quiet.py ne-storage-rejoin -- python scripts/fetch_ne_capacity.py --rejoin \
             || echo "::warning::Nebraska storage not joined again this run; the last join stays"
-          for st in ia sd; do
-            [ -f "data/licensed-storage/${st^^}.json" ] || continue
-            python3 scripts/dev/quiet.py "$st-storage-rejoin" -- python "scripts/fetch_${st}_storage.py" --rejoin \
-              || echo "::warning::${st^^} storage not joined again this run; the last join stays"
-          done
+          if [ -f data/licensed-storage/IA.json ]; then
+            python3 scripts/dev/quiet.py ia-storage-rejoin -- python scripts/fetch_ia_storage.py --rejoin \
+              || echo "::warning::Iowa storage not joined again this run; the last join stays"
+          fi
+          if [ -f data/licensed-storage/SD.json ]; then
+            python3 scripts/dev/quiet.py sd-storage-rejoin -- python scripts/fetch_sd_storage.py --rejoin \
+              || echo "::warning::South Dakota storage not joined again this run; the last join stays"
+          fi
 
       - name: Elevator contacts for the homepage card
         continue-on-error: true
