@@ -13,26 +13,26 @@
 },
 "totals":{
 "pages":13,
-"locations":356,
-"unread":9,
+"locations":359,
+"unread":6,
 "by_permit":{
 "B":164,
-"F":137,
+"F":140,
 "S":55,
 "W":0
 },
-"in_state":242
+"in_state":244
 },
 "join":{
-"joined":191,
-"of":356,
-"rate":0.5365,
+"joined":192,
+"of":359,
+"rate":0.5348,
 "by_rule":{
-"name+town":191,
+"name+town":192,
 "alias+town":0
 },
-"with_bids_key":173,
-"unjoined":144,
+"with_bids_key":174,
+"unjoined":146,
 "ambiguous":21
 },
 "locations":[
@@ -126,6 +126,21 @@
 "how":"name+town"
 },
 {
+"lic":"F BOWDLE WEST TOWN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"BOWDLE WEST TOWN",
+"city":"Bowdle West Town",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
 "lic":"F ALPENA-098",
 "permit":"F",
 "cls":"A+VCS",
@@ -154,6 +169,23 @@
 "id":null,
 "src":[],
 "how":null
+},
+{
+"lic":"F BOWDLE WEST -316",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"BOWDLE WEST -316",
+"city":"Bowdle West",
+"st":"SD",
+"id":"es32ww6vf5",
+"src":[
+"reg:SD|agtegracooperative|bowdlewest"
+],
+"how":"name+town"
 },
 {
 "lic":"F BRISTOL-060",
@@ -3524,6 +3556,21 @@
 "how":null
 },
 {
+"lic":"F NASSAU",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LABOLT FARMERS GRAIN COMPANY",
+"names":[
+"LABOLT FARMERS GRAIN COMPANY"
+],
+"site":"NASSAU",
+"city":"Nassau",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
 "lic":"F SOUTH SHORE",
 "permit":"F",
 "cls":"A+VCS",
@@ -5825,859 +5872,871 @@
 "city":"Overland Park"
 },
 {
-"i":47,
+"i":5,
+"why":"no facility of this operator in this town in our list",
+"lic":"F BOWDLE WEST TOWN",
+"city":"Bowdle West Town"
+},
+{
+"i":49,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SCHAUMBURG",
 "city":"Schaumburg"
 },
 {
-"i":48,
+"i":50,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FARGO",
 "city":"Fargo"
 },
 {
-"i":49,
+"i":51,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ENDERLIN",
 "city":"Enderlin"
 },
 {
-"i":50,
+"i":52,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MANKATO",
 "city":"Mankato"
 },
 {
-"i":51,
+"i":53,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MINNEAPOLIS",
 "city":"Minneapolis"
 },
 {
-"i":52,
+"i":54,
 "why":"no facility of this operator in this town in our list",
 "lic":"B DENVER",
 "city":"Denver"
 },
 {
-"i":55,
+"i":57,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MT PLEASANT",
 "city":"Mt Pleasant"
 },
 {
-"i":59,
+"i":61,
 "why":"no facility of this operator in this town in our list",
 "lic":"S BISON",
 "city":"Bison"
 },
 {
-"i":60,
+"i":62,
 "why":"no facility of this operator in this town in our list",
 "lic":"B NELIGH",
 "city":"Neligh"
 },
 {
-"i":61,
+"i":63,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MINNEAPOLIS",
 "city":"Minneapolis"
 },
 {
-"i":64,
+"i":66,
 "why":"no facility of this operator in this town in our list",
 "lic":"B OMAHA",
 "city":"Omaha"
 },
 {
-"i":65,
+"i":67,
 "why":"no facility of this operator in this town in our list",
 "lic":"B C",
 "city":"C"
 },
 {
-"i":67,
+"i":69,
 "why":"no facility of this operator in this town in our list",
 "lic":"F CANBY",
 "city":"Canby"
 },
 {
-"i":70,
+"i":72,
 "why":"no facility of this operator in this town in our list",
 "lic":"F EMERY SOUTH",
 "city":"Emery South"
 },
 {
-"i":72,
+"i":74,
 "why":"no facility of this operator in this town in our list",
 "lic":"F SIOUX CITY",
 "city":"Sioux City"
 },
 {
-"i":73,
+"i":75,
 "why":"no facility of this operator in this town in our list",
 "lic":"F WEST FARGO",
 "city":"West Fargo"
 },
 {
-"i":75,
+"i":77,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BELLE FOURCHE",
 "city":"Belle Fourche"
 },
 {
-"i":79,
+"i":81,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BREMEN",
 "city":"Bremen"
 },
 {
-"i":80,
+"i":82,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HINTON",
 "city":"Hinton"
 },
 {
-"i":81,
+"i":83,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CHANDLER",
 "city":"Chandler"
 },
 {
-"i":82,
+"i":84,
 "why":"no facility of this operator in this town in our list",
 "lic":"B EDGERTON",
 "city":"Edgerton"
 },
 {
-"i":83,
+"i":85,
 "why":"no facility of this operator in this town in our list",
 "lic":"B HARDWICK",
 "city":"Hardwick"
 },
 {
-"i":84,
+"i":86,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LEOTA",
 "city":"Leota"
 },
 {
-"i":85,
+"i":87,
 "why":"no facility of this operator in this town in our list",
 "lic":"B PIPESTONE",
 "city":"Pipestone"
 },
 {
-"i":86,
+"i":88,
 "why":"no facility of this operator in this town in our list",
 "lic":"B WOODSTOCK",
 "city":"Woodstock"
 },
 {
-"i":98,
+"i":100,
 "why":"no facility of this operator in this town in our list",
 "lic":"F GRANDIN",
 "city":"Grandin"
 },
 {
-"i":102,
+"i":104,
 "why":"no facility of this operator in this town in our list",
 "lic":"F LINCOLN",
 "city":"Lincoln"
 },
 {
-"i":103,
+"i":105,
 "why":"no facility of this operator in this town in our list",
 "lic":"F LUVERNE",
 "city":"Luverne"
 },
 {
-"i":108,
+"i":110,
 "why":"no facility of this operator in this town in our list",
 "lic":"F PIPESTONE",
 "city":"Pipestone"
 },
 {
-"i":109,
+"i":111,
 "why":"no facility of this operator in this town in our list",
 "lic":"F RUTHTON",
 "city":"Ruthton"
 },
 {
-"i":111,
+"i":113,
 "why":"no facility of this operator in this town in our list",
 "lic":"F ST. PAUL",
 "city":"St. Paul"
 },
 {
-"i":116,
+"i":118,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BRIDGEPORT",
 "city":"Bridgeport"
 },
 {
-"i":117,
+"i":119,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LAMAR",
 "city":"Lamar"
 },
 {
-"i":118,
+"i":120,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ALPHARETTA",
 "city":"Alpharetta"
 },
 {
-"i":119,
+"i":121,
 "why":"no facility of this operator in this town in our list",
 "lic":"B COVINGTON",
 "city":"Covington"
 },
 {
-"i":120,
+"i":122,
 "why":"no facility of this operator in this town in our list",
 "lic":"B HENNEPIN",
 "city":"Hennepin"
 },
 {
-"i":121,
+"i":123,
 "why":"no facility of this operator in this town in our list",
 "lic":"B JEFFERSONVILLE",
 "city":"Jeffersonville"
 },
 {
-"i":122,
+"i":124,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HUDSON",
 "city":"Hudson"
 },
 {
-"i":123,
+"i":125,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HASTINGS",
 "city":"Hastings"
 },
 {
-"i":125,
+"i":127,
 "why":"no facility of this operator in this town in our list",
 "lic":"F GERING",
 "city":"Gering"
 },
 {
-"i":126,
+"i":128,
 "why":"no facility of this operator in this town in our list",
 "lic":"F SIDNEY",
 "city":"Sidney"
 },
 {
-"i":128,
+"i":130,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BISMARCK",
 "city":"Bismarck"
 },
 {
-"i":131,
+"i":133,
 "why":"no facility of this operator in this town in our list",
 "lic":"S HARTFORD",
 "city":"Hartford"
 },
 {
-"i":146,
+"i":148,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SIDNEY",
 "city":"Sidney"
 },
 {
-"i":150,
+"i":152,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ROFF",
 "city":"Roff"
 },
 {
-"i":152,
+"i":154,
 "why":"no facility of this operator in this town in our list",
 "lic":"B EAGLE BUTTE",
 "city":"Eagle Butte"
 },
 {
-"i":153,
+"i":155,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CHESTERFIELD",
 "city":"Chesterfield"
 },
 {
-"i":154,
+"i":156,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LONGVIEW",
 "city":"Longview"
 },
 {
-"i":155,
+"i":157,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SIDNEY",
 "city":"Sidney"
 },
 {
-"i":156,
+"i":158,
 "why":"no facility of this operator in this town in our list",
 "lic":"B KILGORE",
 "city":"Kilgore"
 },
 {
-"i":159,
+"i":161,
 "why":"no facility of this operator in this town in our list",
 "lic":"S ROSHOLT",
 "city":"Rosholt"
 },
 {
-"i":164,
+"i":166,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HUMBOLDT",
 "city":"Humboldt"
 },
 {
-"i":165,
+"i":167,
 "why":"no facility of this operator in this town in our list",
 "lic":"S PLATTE",
 "city":"Platte"
 },
 {
-"i":172,
+"i":174,
 "why":"no facility of this operator in this town in our list",
 "lic":"F FREDERICK",
 "city":"Frederick"
 },
 {
-"i":182,
+"i":184,
 "why":"no facility of this operator in this town in our list",
 "lic":"S GEDDES",
 "city":"Geddes"
 },
 {
-"i":183,
+"i":185,
 "why":"no facility of this operator in this town in our list",
 "lic":"B DEGRAFF",
 "city":"Degraff"
 },
 {
-"i":185,
+"i":187,
 "why":"no facility of this operator in this town in our list",
 "lic":"B HARROLD",
 "city":"Harrold"
 },
 {
-"i":186,
+"i":188,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MIDLAND",
 "city":"Midland"
 },
 {
-"i":187,
+"i":189,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MILLER",
 "city":"Miller"
 },
 {
-"i":188,
+"i":190,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ROSCOE",
 "city":"Roscoe"
 },
 {
-"i":189,
+"i":191,
 "why":"no facility of this operator in this town in our list",
 "lic":"B EDEN PRAIRIE",
 "city":"Eden Prairie"
 },
 {
-"i":191,
+"i":193,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FARGO",
 "city":"Fargo"
 },
 {
-"i":194,
+"i":196,
 "why":"no facility of this operator in this town in our list",
 "lic":"B GRIMES",
 "city":"Grimes"
 },
 {
-"i":195,
+"i":197,
 "why":"no facility of this operator in this town in our list",
 "lic":"B OMAHA",
 "city":"Omaha"
 },
 {
-"i":197,
+"i":199,
 "why":"no facility of this operator in this town in our list",
 "lic":"B HENDRICKS",
 "city":"Hendricks"
 },
 {
-"i":199,
+"i":201,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FARGO",
 "city":"Fargo"
 },
 {
-"i":201,
+"i":203,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CODY",
 "city":"Cody"
 },
 {
-"i":206,
+"i":208,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BLUE SPRINGS",
 "city":"Blue Springs"
 },
 {
-"i":213,
+"i":215,
 "why":"no facility of this operator in this town in our list",
 "lic":"B THORNDALE",
 "city":"Thorndale"
 },
 {
-"i":214,
+"i":216,
 "why":"no facility of this operator in this town in our list",
 "lic":"F LABOLT",
 "city":"Labolt"
 },
 {
-"i":218,
+"i":217,
+"why":"no facility of this operator in this town in our list",
+"lic":"F NASSAU",
+"city":"Nassau"
+},
+{
+"i":221,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CROOKSTON",
 "city":"Crookston"
 },
 {
-"i":219,
+"i":222,
 "why":"no facility of this operator in this town in our list",
 "lic":"F LAKE ANDES",
 "city":"Lake Andes"
 },
 {
-"i":223,
+"i":226,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HEMINGFORD",
 "city":"Hemingford"
 },
 {
-"i":227,
+"i":230,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BISMARCK",
 "city":"Bismarck"
 },
 {
-"i":229,
+"i":232,
 "why":"no facility of this operator in this town in our list",
 "lic":"B KANSAS CITY",
 "city":"Kansas City"
 },
 {
-"i":230,
+"i":233,
 "why":"no facility of this operator in this town in our list",
 "lic":"B PORT ALLEN",
 "city":"Port Allen"
 },
 {
-"i":231,
+"i":234,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SEATTLE",
 "city":"Seattle"
 },
 {
-"i":232,
+"i":235,
 "why":"no facility of this operator in this town in our list",
 "lic":"B WILTON",
 "city":"Wilton"
 },
 {
-"i":236,
+"i":239,
 "why":"no facility of this operator in this town in our list",
 "lic":"B EDEN PRAIRIE",
 "city":"Eden Prairie"
 },
 {
-"i":241,
+"i":244,
 "why":"no facility of this operator in this town in our list",
 "lic":"B GOLDEN VALLEY",
 "city":"Golden Valley"
 },
 {
-"i":242,
+"i":245,
 "why":"no facility of this operator in this town in our list",
 "lic":"F BEAVER CREEK",
 "city":"Beaver Creek"
 },
 {
-"i":243,
+"i":246,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HILLS",
 "city":"Hills"
 },
 {
-"i":244,
+"i":247,
 "why":"no facility of this operator in this town in our list",
 "lic":"F MAGNOLIA",
 "city":"Magnolia"
 },
 {
-"i":245,
+"i":248,
 "why":"no facility of this operator in this town in our list",
 "lic":"B AMES",
 "city":"Ames"
 },
 {
-"i":246,
+"i":249,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CASSELTON",
 "city":"Casselton"
 },
 {
-"i":247,
+"i":250,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MAPLETON",
 "city":"Mapleton"
 },
 {
-"i":248,
+"i":251,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MARION",
 "city":"Marion"
 },
 {
-"i":251,
+"i":254,
 "why":"no facility of this operator in this town in our list",
 "lic":"F ONIDA",
 "city":"Onida"
 },
 {
-"i":252,
+"i":255,
 "why":"no facility of this operator in this town in our list",
 "lic":"B HENDRICKS",
 "city":"Hendricks"
 },
 {
-"i":253,
+"i":256,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SAN FRANCISCO",
 "city":"San Francisco"
 },
 {
-"i":255,
+"i":258,
 "why":"no facility of this operator in this town in our list",
 "lic":"B GREELEY",
 "city":"Greeley"
 },
 {
-"i":256,
+"i":259,
 "why":"no facility of this operator in this town in our list",
 "lic":"B GREENFIELD",
 "city":"Greenfield"
 },
 {
-"i":257,
+"i":260,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MADISON",
 "city":"Madison"
 },
 {
-"i":258,
+"i":261,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SIDNEY",
 "city":"Sidney"
 },
 {
-"i":259,
+"i":262,
 "why":"no facility of this operator in this town in our list",
 "lic":"B STEPHEN",
 "city":"Stephen"
 },
 {
-"i":261,
+"i":264,
 "why":"no facility of this operator in this town in our list",
 "lic":"B KIMBALL (PARAGON)",
 "city":"Kimball"
 },
 {
-"i":278,
+"i":281,
 "why":"no facility of this operator in this town in our list",
 "lic":"F HARROLD WEST",
 "city":"Harrold West"
 },
 {
-"i":285,
+"i":288,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LUVERNE",
 "city":"Luverne"
 },
 {
-"i":286,
+"i":289,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SHELDON",
 "city":"Sheldon"
 },
 {
-"i":288,
+"i":291,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CENTERVILLE",
 "city":"Centerville"
 },
 {
-"i":290,
+"i":293,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FARGO",
 "city":"Fargo"
 },
 {
-"i":291,
+"i":294,
 "why":"no facility of this operator in this town in our list",
 "lic":"B JAMESTOWN",
 "city":"Jamestown"
 },
 {
-"i":292,
+"i":295,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LUBBOCK",
 "city":"Lubbock"
 },
 {
-"i":293,
+"i":296,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ROSHOLT",
 "city":"Rosholt"
 },
 {
-"i":295,
+"i":298,
 "why":"no facility of this operator in this town in our list",
 "lic":"B DWIGHT",
 "city":"Dwight"
 },
 {
-"i":296,
+"i":299,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FOXHOME",
 "city":"Foxhome"
 },
 {
-"i":297,
+"i":300,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ONIDA",
 "city":"Onida"
 },
 {
-"i":298,
+"i":301,
 "why":"no facility of this operator in this town in our list",
 "lic":"B DAVENPORT",
 "city":"Davenport"
 },
 {
-"i":299,
+"i":302,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SIOUX FALLS",
 "city":"Sioux Falls"
 },
 {
-"i":300,
+"i":303,
 "why":"no facility of this operator in this town in our list",
 "lic":"B OMAHA",
 "city":"Omaha"
 },
 {
-"i":301,
+"i":304,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CURRIE",
 "city":"Currie"
 },
 {
-"i":304,
+"i":307,
 "why":"no facility of this operator in this town in our list",
 "lic":"S SINAI",
 "city":"Sinai"
 },
 {
-"i":306,
+"i":309,
 "why":"no facility of this operator in this town in our list",
 "lic":"B SIOUX CENTER",
 "city":"Sioux Center"
 },
 {
-"i":307,
+"i":310,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LOYAL",
 "city":"Loyal"
 },
 {
-"i":309,
+"i":312,
 "why":"no facility of this operator in this town in our list",
 "lic":"B ST. LAWRENCE",
 "city":"St. Lawrence"
 },
 {
-"i":315,
+"i":318,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FARGO",
 "city":"Fargo"
 },
 {
-"i":318,
+"i":321,
 "why":"no facility of this operator in this town in our list",
 "lic":"S STICKNEY",
 "city":"Stickney"
 },
 {
-"i":319,
+"i":322,
 "why":"no facility of this operator in this town in our list",
 "lic":"B KANSAS CITY",
 "city":"Kansas City"
 },
 {
-"i":320,
+"i":323,
 "why":"no facility of this operator in this town in our list",
 "lic":"B OMAHA",
 "city":"Omaha"
 },
 {
-"i":323,
+"i":326,
 "why":"no facility of this operator in this town in our list",
 "lic":"B BRECKENRIDGE",
 "city":"Breckenridge"
 },
 {
-"i":324,
+"i":327,
 "why":"no facility of this operator in this town in our list",
 "lic":"B CROOKSTON",
 "city":"Crookston"
 },
 {
-"i":325,
+"i":328,
 "why":"no facility of this operator in this town in our list",
 "lic":"B GRACE CITY",
 "city":"Grace City"
 },
 {
-"i":326,
+"i":329,
 "why":"no facility of this operator in this town in our list",
 "lic":"B PENDER",
 "city":"Pender"
 },
 {
-"i":327,
+"i":330,
 "why":"no facility of this operator in this town in our list",
 "lic":"B PETROLIA",
 "city":"Petrolia"
 },
 {
-"i":328,
+"i":331,
 "why":"no facility of this operator in this town in our list",
 "lic":"B AMBOY",
 "city":"Amboy"
 },
 {
-"i":329,
+"i":332,
 "why":"no facility of this operator in this town in our list",
 "lic":"B DANVERS",
 "city":"Danvers"
 },
 {
-"i":330,
+"i":333,
 "why":"no facility of this operator in this town in our list",
 "lic":"B DASSEL",
 "city":"Dassel"
 },
 {
-"i":331,
+"i":334,
 "why":"no facility of this operator in this town in our list",
 "lic":"B LINCOLN",
 "city":"Lincoln"
 },
 {
-"i":332,
+"i":335,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MAUMEE",
 "city":"Maumee"
 },
 {
-"i":333,
+"i":336,
 "why":"no facility of this operator in this town in our list",
 "lic":"B OVERLAND PARK",
 "city":"Overland Park"
 },
 {
-"i":334,
+"i":337,
 "why":"no facility of this operator in this town in our list",
 "lic":"B PENDER",
 "city":"Pender"
 },
 {
-"i":335,
+"i":338,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MISSION",
 "city":"Mission"
 },
 {
-"i":336,
+"i":339,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FREMONT",
 "city":"Fremont"
 },
 {
-"i":337,
+"i":340,
 "why":"no facility of this operator in this town in our list",
 "lic":"B OMAHA",
 "city":"Omaha"
 },
 {
-"i":339,
+"i":342,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MINNEAPOLIS",
 "city":"Minneapolis"
 },
 {
-"i":343,
+"i":346,
 "why":"no facility of this operator in this town in our list",
 "lic":"B FLAGLER",
 "city":"Flagler"
 },
 {
-"i":344,
+"i":347,
 "why":"no facility of this operator in this town in our list",
 "lic":"B MILFORD",
 "city":"Milford"
 },
 {
-"i":345,
+"i":348,
 "why":"no facility of this operator in this town in our list",
 "lic":"F GERING",
 "city":"Gering"
 },
 {
-"i":346,
+"i":349,
 "why":"no facility of this operator in this town in our list",
 "lic":"F OMAHA",
 "city":"Omaha"
 },
 {
-"i":347,
+"i":350,
 "why":"no facility of this operator in this town in our list",
 "lic":"F TWIN BROOKS",
 "city":"Twin Brooks"
 },
 {
-"i":348,
+"i":351,
 "why":"no facility of this operator in this town in our list",
 "lic":"B WHEATFIELD",
 "city":"Wheatfield"
 },
 {
-"i":350,
+"i":353,
 "why":"no facility of this operator in this town in our list",
 "lic":"F BRITTON SOUTH",
 "city":"Britton South"
 },
 {
-"i":354,
+"i":357,
 "why":"no facility of this operator in this town in our list",
 "lic":"B RANDOLPH",
 "city":"Randolph"
@@ -6685,7 +6744,7 @@
 ],
 "ambiguous":[
 {
-"i":5,
+"i":6,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01059",
@@ -6695,7 +6754,7 @@
 "city":"Alpena"
 },
 {
-"i":6,
+"i":7,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01082",
@@ -6705,7 +6764,7 @@
 "city":"Andover"
 },
 {
-"i":7,
+"i":9,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01084",
@@ -6715,7 +6774,7 @@
 "city":"Bristol"
 },
 {
-"i":9,
+"i":11,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01062",
@@ -6725,7 +6784,7 @@
 "city":"Cresbard"
 },
 {
-"i":10,
+"i":12,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01085",
@@ -6735,7 +6794,7 @@
 "city":"Faulkton"
 },
 {
-"i":14,
+"i":16,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01067",
@@ -6745,7 +6804,7 @@
 "city":"Highmore"
 },
 {
-"i":16,
+"i":18,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01068",
@@ -6755,7 +6814,7 @@
 "city":"Huron"
 },
 {
-"i":17,
+"i":19,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01070",
@@ -6765,7 +6824,7 @@
 "city":"Java"
 },
 {
-"i":20,
+"i":22,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01073",
@@ -6775,7 +6834,7 @@
 "city":"Lebanon"
 },
 {
-"i":23,
+"i":25,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01074",
@@ -6785,7 +6844,7 @@
 "city":"Mclaughlin"
 },
 {
-"i":24,
+"i":26,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01088",
@@ -6795,7 +6854,7 @@
 "city":"Mellette"
 },
 {
-"i":25,
+"i":27,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01089",
@@ -6805,7 +6864,7 @@
 "city":"Northville"
 },
 {
-"i":26,
+"i":28,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01075",
@@ -6815,7 +6874,7 @@
 "city":"Pollock"
 },
 {
-"i":29,
+"i":31,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01091",
@@ -6825,7 +6884,7 @@
 "city":"Roscoe"
 },
 {
-"i":34,
+"i":36,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01079",
@@ -6835,7 +6894,7 @@
 "city":"Willow Lake"
 },
 {
-"i":36,
+"i":38,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01081",
@@ -6845,7 +6904,7 @@
 "city":"Yale"
 },
 {
-"i":69,
+"i":71,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "e679pt3h0a",
@@ -6855,7 +6914,7 @@
 "city":"Emery"
 },
 {
-"i":74,
+"i":76,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "egpm1ry06d",
@@ -6865,7 +6924,7 @@
 "city":"Yankton"
 },
 {
-"i":134,
+"i":136,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01101",
@@ -6875,7 +6934,7 @@
 "city":"Fort Pierre"
 },
 {
-"i":140,
+"i":142,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "a01102",
@@ -6885,7 +6944,7 @@
 "city":"Rapid City"
 },
 {
-"i":190,
+"i":192,
 "why":"2 facilities of this operator in this town",
 "ids":[
 "e66nvb1p0b",
@@ -6896,14 +6955,6 @@
 }
 ],
 "unread":[
-{
-"page":1,
-"text":"AGTEGRA COOPERATIVE F BOWDLE WEST TOWN A+VCS"
-},
-{
-"page":1,
-"text":"AGTEGRA COOPERATIVE FBOWDLE WEST -316 A+VCS"
-},
 {
 "page":7,
 "text":"GLACIAL LAKES CORN PROCESSORS & / ABERDEEN ENERGY LLC"
@@ -6919,10 +6970,6 @@
 {
 "page":7,
 "text":"GLACIAL LAKES CORN PROCESSORS & HUB / CITY ENERGY, LLC / GLACIAL LAKES ENERGY, LLC-ABERDEEN, / SD / BABERDEEN A+VCS"
-},
-{
-"page":8,
-"text":"LABOLT FARMERS GRAIN COMPANY FNASSAU, MN A+VCS"
 },
 {
 "page":10,

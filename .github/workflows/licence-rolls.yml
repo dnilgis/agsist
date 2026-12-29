@@ -84,21 +84,27 @@ jobs:
         timeout-minutes: 5
         run: |
           python3 scripts/fetch_ia_storage.py --fetch --save "$RUNNER_TEMP/ia"
-          if [ -f data/licensed-storage/IA.json ]; then python3 scripts/fetch_ia_storage.py --check; fi
+          if [ -f data/licensed-storage/IA.json ]; then python3 scripts/fetch_ia_storage.py --check && touch "$RUNNER_TEMP/checked-IA"; fi
 
       - name: South Dakota, read, reconcile and join
         if: (success() || failure()) && (env.IN_STATE == 'both' || env.IN_STATE == 'SD')
         timeout-minutes: 5
         run: |
           python3 scripts/fetch_sd_storage.py --fetch --save "$RUNNER_TEMP/sd"
-          python3 scripts/fetch_sd_storage.py --check
+          python3 scripts/fetch_sd_storage.py --check && touch "$RUNNER_TEMP/checked-SD"
 
       - name: Commit if changed
         if: success() || failure()
         run: |
           git config user.name "AGSIST Bot"
           git config user.email "bot@agsist.com"
-          for f in data/licensed-storage/IA.json data/licensed-storage/SD.json; do [ -f "$f" ] && git add "$f"; done
+          for st in IA SD; do
+            f="data/licensed-storage/$st.json"
+            [ -f "$f" ] || continue
+            if [ -f "$RUNNER_TEMP/checked-$st" ]; then git add "$f"; continue; fi
+            echo "::warning::$st did not pass its check; its file is not committed"
+            git checkout -- "$f" 2>/dev/null || rm -f "$f"
+          done
           if git diff --staged --quiet; then echo "no change"; exit 0; fi
           git commit -m "data: state licence rolls"
           for i in 1 2 3 4; do
