@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-28T21:55:25Z",
+  "updated": "2026-12-29T21:44:07Z",
   "corn": {
-    "pct": 29,
-    "cur": 4.385,
+    "pct": 36,
+    "cur": 4.4525,
     "lo": 3.6775,
     "hi": 8.1825,
     "median": 4.6162,
     "n": 262,
     "years": 5,
-    "read": "At the 29th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 36th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       5.9325,
       6.0675,
@@ -277,7 +277,7 @@
   },
   "soybean": {
     "pct": 55,
-    "cur": 12.55,
+    "cur": 12.6025,
     "lo": 9.3875,
     "hi": 17.455,
     "median": 12.075,
@@ -551,14 +551,14 @@
     "hist_to": "2026-12-28"
   },
   "wheat": {
-    "pct": 21,
-    "cur": 5.385,
+    "pct": 26,
+    "cur": 5.4775,
     "lo": 4.985,
     "hi": 13.48,
     "median": 5.9863,
     "n": 262,
     "years": 5,
-    "read": "At the 21st percentile of the last 5 years \u2014 historically low \u2014 below most of the last 5 years (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 26th percentile of the last 5 years \u2014 below the 5-year midpoint (n = 262 weekly closes, continuous front-month).",
     "hist": [
       7.7075,
       7.585,
@@ -826,14 +826,14 @@
     "hist_to": "2026-12-28"
   },
   "cattle": {
-    "pct": 77,
-    "cur": 223.275,
+    "pct": 76,
+    "cur": 223.0,
     "lo": 131.575,
     "hi": 257.45,
     "median": 184.8875,
     "n": 262,
     "years": 5,
-    "read": "At the 77th percentile of the last 5 years \u2014 historically high \u2014 above most of the last 5 years (n = 262 weekly closes, continuous front-month).",
+    "read": "At the 76th percentile of the last 5 years \u2014 historically high \u2014 above most of the last 5 years (n = 262 weekly closes, continuous front-month).",
     "hist": [
       138.9,
       137.325,
@@ -1102,7 +1102,7 @@
   },
   "feeders": {
     "pct": 75,
-    "cur": 329.325,
+    "cur": 327.65,
     "lo": 153.125,
     "hi": 375.5,
     "median": 249.9125,
