@@ -939,9 +939,9 @@ var PRICE_MAP = {
 // ─────────────────────────────────────────────────────────────────
 // Livestock (tick: cattle, feeders, hogs) print to the board's tick, never rounded: toFixed(2) printed the Oct 16
 // feeder settle 343.625 as $343.63 here and $343.62 in the page title. Since the owner's Dec 15 rule live and feeder
-// cattle print the half cent as a fraction, the way /markets and the home table do ($326.72½); hogs stay to the tick
-// ($55.425). `tick` is the quote key (applyPriceResult passes it), or true for the plain tick (AG.px.futuresTick).
-function tickNum(v, tick) { return AG.px.futuresTick(v, tick, {dollar: false}); }
+// cattle print the half cent as a fraction, as /markets does, written 1/2 in this mono type the way grains write 1/4
+// ($326.72 1/2; a ½ glyph reads like %); hogs stay to the tick ($55.425). `tick` is the quote key (applyPriceResult passes it), or true for the plain tick (AG.px.futuresTick).
+function tickNum(v, tick) { return AG.px.futuresTick(v, tick, {dollar: false, style: 'slash'}); }
 function fmtPrice(val, dec, grain, suffix, prefix, comma, tick) {
   var p = parseFloat(val);
   if (isNaN(p)) return '--';

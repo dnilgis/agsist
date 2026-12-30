@@ -229,13 +229,15 @@
      rough rice) stay to the tick, as posted ("$55.425"). One formatter for /markets and the home table.
      key: the quote key or its base ("cattle", "feeders-mar27", "hogs"). Input in dollars, unsigned
      moves welcome. Cattle snap to the 2.5-cent tick first (212.02499 is 212.025), so a range end is the
-     traded tick, never moved. opts: dollar false (no "$"). Not livestock() above: that rounds to the cent. */
+     traded tick, never moved. opts: dollar false (no "$"), style 'slash' ("$326.72 1/2") where the mono font
+     draws ½ like % (the ticker and the home table, as their grains print 1/4). Not livestock() above: that
+     rounds to the cent. */
   var HALF_TICK = { cattle: 1, feeders: 1 };
   function futuresTick(v, key, o) {
     if (!ok(v)) return '';
     o = o || {};
     var base = String(key || '').split('-')[0];
-    if (HALF_TICK[base]) return price(Math.round(Number(v) / 0.025) * 2.5, { dollar: o.dollar });
+    if (HALF_TICK[base]) return price(Math.round(Number(v) / 0.025) * 2.5, { dollar: o.dollar, style: o.style });
     return cash(v, { dollar: o.dollar });
   }
 
