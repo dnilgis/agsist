@@ -170,6 +170,14 @@ jobs:
             || echo "::warning::Wisconsin storage not joined again this run; the last join stays"
           python3 scripts/dev/quiet.py ne-storage-rejoin -- python scripts/fetch_ne_capacity.py --rejoin \
             || echo "::warning::Nebraska storage not joined again this run; the last join stays"
+          if [ -f data/licensed-storage/IA.json ]; then
+            python3 scripts/dev/quiet.py ia-storage-rejoin -- python scripts/fetch_ia_storage.py --rejoin \
+              || echo "::warning::Iowa storage not joined again this run; the last join stays"
+          fi
+          if [ -f data/licensed-storage/SD.json ]; then
+            python3 scripts/dev/quiet.py sd-storage-rejoin -- python scripts/fetch_sd_storage.py --rejoin \
+              || echo "::warning::South Dakota storage not joined again this run; the last join stays"
+          fi
 
       - name: Elevator contacts for the homepage card
         continue-on-error: true
@@ -218,6 +226,7 @@ jobs:
           [ -d data/bids-prev ] && git add -A data/bids-prev || true
           [ -d data/elevator-contacts ] && git add -A data/elevator-contacts || true
           git add data/licensed-storage/ND.json data/licensed-storage/WI.json data/licensed-storage/NE.json 2>/dev/null || true
+          for f in data/licensed-storage/IA.json data/licensed-storage/SD.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --staged --quiet && echo "No changes" && exit 0
           git commit -m "Update grain bids + basis map + basis history $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           pushed=0

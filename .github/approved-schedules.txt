@@ -108,6 +108,7 @@ land-alert.yml	47 15 3 * *
 land-data.yml	23 9 3 * *
 land-data.yml	23 9 * * 3
 land-listings.yml	17 9 * * 2
+licence-rolls.yml	41 13 3 * *
 list-hygiene.yml	23 13 * * *
 lrp.yml	11 15 * * 2-6
 lrp.yml	41 19-23 * * 1-5
