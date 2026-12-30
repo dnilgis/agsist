@@ -1,9 +1,10 @@
 /* components/within40.js -- the rest of a "Within 40 miles" list, loaded when the reader opens it (Dec 29, 2026).
  *
- * A cash-bids town page carries its nearest counties and a closed
- * <details data-w40="/cash-bids/near40/<st>.json" data-w40-c="fips:miles,..."> for the others (miles to the
- * county line as the page was built, "in" for the county the elevators sit in). An Atlas county page carries its
- * nearest elevators and a closed <details data-w40=... data-w40-e="<fips>" data-w40-skip="N"> for the rest.
+ * A cash-bids town page carries one closed
+ * <details data-w40="/cash-bids/near40/<st>.json" data-w40-c="fips:miles,..." data-w40-n="i"> (miles to the
+ * county line as the page was built, "in" for the county the elevators sit in; i picks the file's sources line,
+ * "n"). An Atlas county page carries one closed <details data-w40=... data-w40-e="<fips>">. No rows are baked
+ * (Dec 29, 2026: the folder budgets), so every row and the closing line are drawn here.
  * The first open fetches the state file once (scripts/within40.py writes it in the same run as the town pages) and
  * lists the rows as the build worked them out: the county's figure line is the file's own, the elevators come in
  * the file's order. Nothing is worked out here. If the file cannot be read the box says so and the next open tries
@@ -39,6 +40,17 @@
     return '<li><a href="' + esc(f[2]) + '"><b>' + esc(f[0]) + '</b>, ' + esc(f[1]) + '</a> <span class="cbt-mut">' +
       bits.map(esc).join(' \u00b7 ') + '</span></li>';
   }
+  var EL_NOTE = 'Miles to the county line.';   /* scripts/within40.py EL_NOTE and EL_NOTE_POINT */
+  var EL_NOTE_POINT = ' A town point or county point is the middle of its town or county, not its own site.';
+  function foot(el, j) {
+    if (el.getAttribute('data-w40-c')) {
+      var n = (j.n || [])[+el.getAttribute('data-w40-n')];
+      return n ? '<p class="cbt-sub">' + n + '</p>' : '';   /* the build's own line (already escaped there) */
+    }
+    var seq = (j.e && j.e[el.getAttribute('data-w40-e')]) || [], F = j.f || [], marked = false, i;
+    for (i = 0; i + 1 < seq.length; i += 2) if (F[seq[i]] && F[seq[i]][3]) marked = true;
+    return '<p class="note">' + EL_NOTE + (marked ? EL_NOTE_POINT : '') + '</p>';
+  }
   function rows(el, j) {
     var out = [], i;
     var cs = el.getAttribute('data-w40-c');
@@ -60,7 +72,7 @@
     if (!box || el.getAttribute('data-drawn')) return;
     get(el.getAttribute('data-w40')).then(function (j) {
       var out = rows(el, j);
-      box.innerHTML = out.length ? '<ul class="cbt-nl w40">' + out.join('') + '</ul>'
+      box.innerHTML = out.length ? '<ul class="cbt-nl w40">' + out.join('') + '</ul>' + foot(el, j)
         : 'The list changed since this page was built. Reload the page to see it.';
       el.setAttribute('data-drawn', '1');
     }).catch(function () {
