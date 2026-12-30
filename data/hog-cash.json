@@ -1,47 +1,46 @@
 {
  "hogs": {
-  "report_date": "2026-12-16",
+  "report_date": "2026-12-30",
   "slaughter_dates": [
-   "2026-12-15"
+   "2026-12-29"
   ],
   "total": {
-   "head": 233711,
-   "base": 59.73,
-   "net": 60.8,
-   "carcass_wt": 217.82
+   "head": 238164,
+   "base": 56.3,
+   "net": 57.3,
+   "carcass_wt": 218.81
   },
   "source": "USDA AMS, National Daily Direct Hog Prior Day Report - Slaughtered Swine (LM_HG201)"
  },
  "status": {
   "hogs": {
-   "ok": false,
-   "note": "base 34.09 is over 30% from nearby lean hog futures 57.17",
-   "checked": "2026-12-29T21:45:03Z",
-   "held": "2026-12-16"
+   "ok": true,
+   "note": "",
+   "checked": "2026-12-30T21:54:50Z"
   },
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-29T21:45:03Z"
+   "checked": "2026-12-30T21:54:50Z"
   }
  },
  "cutout": {
-  "date": "2026-12-29",
-  "carcass": 65.07,
-  "loads": 298.13,
-  "change": -0.44,
+  "date": "2026-12-30",
+  "carcass": 63.76,
+  "loads": 245.88,
+  "change": -1.31,
   "primals": {
    "loin": 61.3,
-   "butt": 95.38,
-   "picnic": 49.29,
-   "rib": 127.06,
-   "ham": 41.89,
-   "belly": 95.09
+   "butt": 95.67,
+   "picnic": 43.58,
+   "rib": 130.24,
+   "ham": 42.36,
+   "belly": 89.05
   },
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
- "daily_line": "National cash hogs on hold since the Dec 16 report (the price since then did not pass our checks); pork cutout $65.07/cwt on Dec 29. USDA AMS.",
- "updated": "2026-12-29T21:45:03Z",
+ "daily_line": "National cash hogs, all purchase types, $56.30/cwt carcass base (killed Dec 29); pork cutout $63.76/cwt on Dec 30. USDA AMS.",
+ "updated": "2026-12-30T21:54:50Z",
  "history": {
   "hogs": [
    {
@@ -402,10 +401,6 @@
   ],
   "cutout": [
    {
-    "d": "2026-09-21",
-    "carcass": 88.91
-   },
-   {
     "d": "2026-09-22",
     "carcass": 87.99
    },
@@ -676,6 +671,10 @@
    {
     "d": "2026-12-29",
     "carcass": 65.07
+   },
+   {
+    "d": "2026-12-30",
+    "carcass": 63.76
    }
   ],
   "hogs_ly": [
