@@ -1357,9 +1357,23 @@
     "Fertilizer USDA AMS series"
    ],
    "touched_by": [
+    "ARC/PLC refresh",
+    "cash-bid-pages",
+    "Fetch COT Data",
+    "county rain",
+    "Fetch Crop Progress",
     "Daily site check",
+    "Dairy prices",
+    "Bake farm-bill page",
     "Fertilizer USDA AMS series",
-    "Freshness \u2014 seed static prices, dateModified, sitemap lastmod"
+    "Freshness \u2014 seed static prices, dateModified, sitemap lastmod",
+    "Harvest price tracker",
+    "lrp",
+    "Build Price Stats (5-year percentile)",
+    "Monthly county rain email",
+    "Share images",
+    "Build State Stats (USDA NASS)",
+    "yield-panel"
    ],
    "cadence": "3 launches on a fixed schedule at about 10am, 3pm, 8pm Central",
    "curated": false,
@@ -1384,7 +1398,21 @@
     "Fertilizer co-op posted prices"
    ],
    "touched_by": [
-    "Fertilizer co-op posted prices"
+    "ARC/PLC refresh",
+    "cash-bid-pages",
+    "Fetch COT Data",
+    "county rain",
+    "Fetch Crop Progress",
+    "Dairy prices",
+    "Bake farm-bill page",
+    "Fertilizer co-op posted prices",
+    "Harvest price tracker",
+    "lrp",
+    "Build Price Stats (5-year percentile)",
+    "Monthly county rain email",
+    "Share images",
+    "Build State Stats (USDA NASS)",
+    "yield-panel"
    ],
    "cadence": "1 launch weekdays at about 8am Central",
    "curated": false,
@@ -1408,11 +1436,24 @@
     "Fertilizer co-op posted prices"
    ],
    "touched_by": [
+    "ARC/PLC refresh",
+    "cash-bid-pages",
+    "Fetch COT Data",
+    "county rain",
+    "Fetch Crop Progress",
     "Daily site check",
+    "Dairy prices",
+    "Bake farm-bill page",
     "Fertilizer co-op posted prices",
     "Freshness \u2014 seed static prices, dateModified, sitemap lastmod",
+    "Harvest price tracker",
+    "lrp",
+    "Build Price Stats (5-year percentile)",
+    "Monthly county rain email",
     "Share images",
-    "Tools hub dates"
+    "Build State Stats (USDA NASS)",
+    "Tools hub dates",
+    "yield-panel"
    ],
    "cadence": "1 launch weekdays at about 8am Central",
    "curated": false,
