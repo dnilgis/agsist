@@ -86,8 +86,9 @@ th, td { overflow-wrap: normal; word-break: normal; hyphens: none }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em }
 img { display: block; max-width: 100% }
 /* Form controls take the page's own type (Dec 30): without this a browser draws input, select, textarea and
-   button text in its own default (Arial at 13.33px), and 13 of 26 pages showed it. A class rule still sets its size. */
-input, select, textarea, button { font: inherit }
+   button text in its own default (Arial at 13.33px), and 13 of 26 pages showed it. A class rule still sets its size.
+   line-height stays normal: the body's 1.65 made nav buttons and zip fields 5 to 7 px taller. */
+input, select, textarea, button { font: inherit; line-height: normal }
 button { cursor: pointer; font-family: inherit }
 button, a, [role="button"], input, select, textarea, label { touch-action: manipulation; }
 .mono { font-family: var(--font-mono) }
