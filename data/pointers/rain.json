@@ -49,6 +49,10 @@
    "to": "/rain/florida",
    "since": "2026-12-29"
   },
+  "rain/florida/hardee-county.html": {
+   "to": "/rain/florida",
+   "since": "2026-12-30"
+  },
   "rain/florida/hendry-county.html": {
    "to": "/rain/florida",
    "since": "2026-12-21"
@@ -77,6 +81,10 @@
    "to": "/rain/georgia",
    "since": "2026-12-12"
   },
+  "rain/georgia/morgan-county.html": {
+   "to": "/rain/georgia",
+   "since": "2026-12-30"
+  },
   "rain/georgia/murray-county.html": {
    "to": "/rain/georgia",
    "since": "2026-10-14"
@@ -88,6 +96,10 @@
   "rain/idaho/lincoln-county.html": {
    "to": "/rain/idaho",
    "since": "2026-12-28"
+  },
+  "rain/indiana/adams-county.html": {
+   "to": "/rain/indiana",
+   "since": "2026-12-30"
   },
   "rain/indiana/orange-county.html": {
    "to": "/rain/indiana",
@@ -117,13 +129,13 @@
    "to": "/rain/kentucky",
    "since": "2026-11-12"
   },
-  "rain/kentucky/owen-county.html": {
-   "to": "/rain/kentucky",
-   "since": "2026-12-27"
-  },
   "rain/kentucky/wayne-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-10-14"
+  },
+  "rain/louisiana/allen-parish.html": {
+   "to": "/rain/louisiana",
+   "since": "2026-12-30"
   },
   "rain/louisiana/st-helena-parish.html": {
    "to": "/rain/louisiana",
@@ -156,10 +168,6 @@
   "rain/mississippi/benton-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-12"
-  },
-  "rain/mississippi/claiborne-county.html": {
-   "to": "/rain/mississippi",
-   "since": "2026-12-28"
   },
   "rain/mississippi/copiah-county.html": {
    "to": "/rain/mississippi",
@@ -237,6 +245,10 @@
    "to": "/rain/nebraska",
    "since": "2026-12-16"
   },
+  "rain/nebraska/perkins-county.html": {
+   "to": "/rain/nebraska",
+   "since": "2026-12-30"
+  },
   "rain/nebraska/wayne-county.html": {
    "to": "/rain/nebraska",
    "since": "2026-12-28"
@@ -269,17 +281,13 @@
    "to": "/rain/north-dakota",
    "since": "2026-12-12"
   },
-  "rain/north-dakota/griggs-county.html": {
-   "to": "/rain/north-dakota",
-   "since": "2026-12-27"
-  },
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
    "since": "2026-11-24"
   },
-  "rain/north-dakota/oliver-county.html": {
+  "rain/north-dakota/nelson-county.html": {
    "to": "/rain/north-dakota",
-   "since": "2026-12-27"
+   "since": "2026-12-30"
   },
   "rain/oklahoma/harper-county.html": {
    "to": "/rain/oklahoma",
@@ -352,10 +360,6 @@
   "rain/texas/reeves-county.html": {
    "to": "/rain/texas",
    "since": "2026-12-15"
-  },
-  "rain/texas/san-augustine-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-12-23"
   },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
