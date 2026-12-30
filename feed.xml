@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 13:37:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 13:37:40 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Corn, beans and wheat all rise Tuesday as China buys more beans</title>
+      <link>https://agsist.com/daily/2026-12-30</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 13:36:21 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>January soybeans settled at $12.65¾ on Tuesday, up 9¢ from Monday's $12.56¾ settle. China's overnight buying of 700,000 tons of beans gave the whole grain complex a lift, and corn finished at its best settle since Dec. 24.
+• Grains firm, beans lead
+• Cattle slip
+Read more: https://agsist.com/daily/2026-12-30</description>
+    </item>
     <item>
       <title>January soybeans fell 22¼ cents Monday to $12.56¾</title>
       <link>https://agsist.com/daily/2026-12-29</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-12-01</description>
 • Wheat leads grains overnight
 • Livestock settled higher Friday
 Read more: https://agsist.com/daily/2026-11-30</description>
-    </item>
-    <item>
-      <title>Ohio rain hits 1.47 inches, double the normal week</title>
-      <link>https://agsist.com/daily/2026-11-29</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-29</guid>
-      <pubDate>Sun, 29 Nov 2026 12:11:56 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>County gauges in Ohio caught an average of 1.47 inches in the week to Nov. 27; the 1991-2020 average for the same week is 0.66 inch (51 gauges, NOAA). Wetter than normal ground heads into winter.
-• Grains and oilseeds
-• Livestock
-Read more: https://agsist.com/daily/2026-11-29</description>
     </item>
   </channel>
 </rss>
