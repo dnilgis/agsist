@@ -1357,7 +1357,9 @@
     "Fertilizer USDA AMS series"
    ],
    "touched_by": [
-    "Fertilizer USDA AMS series"
+    "Daily site check",
+    "Fertilizer USDA AMS series",
+    "Freshness \u2014 seed static prices, dateModified, sitemap lastmod"
    ],
    "cadence": "3 launches on a fixed schedule at about 10am, 3pm, 8pm Central",
    "curated": false,
