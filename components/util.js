@@ -224,9 +224,25 @@
     return (o && o.dollar === false ? '' : '$') + centsText(Math.abs(cb - ca));
   }
 
+  /* LIVESTOCK FUTURES AS TRADED (owner, Dec 15 2026): live and feeder cattle print the half-cent tick as a
+     fraction, the way grain prints a quarter (321.875 -> "$321.87½", never "$321.875"); lean hogs (and
+     rough rice) stay to the tick, as posted ("$55.425"). One formatter for /markets and the home table.
+     key: the quote key or its base ("cattle", "feeders-mar27", "hogs"). Input in dollars, unsigned
+     moves welcome. Cattle snap to the 2.5-cent tick first (212.02499 is 212.025), so a range end is the
+     traded tick, never moved. opts: dollar false (no "$"). Not livestock() above: that rounds to the cent. */
+  var HALF_TICK = { cattle: 1, feeders: 1 };
+  function futuresTick(v, key, o) {
+    if (!ok(v)) return '';
+    o = o || {};
+    var base = String(key || '').split('-')[0];
+    if (HALF_TICK[base]) return price(Math.round(Number(v) / 0.025) * 2.5, { dollar: o.dollar });
+    return cash(v, { dollar: o.dollar });
+  }
+
   var px = { quarters: quarters, parts: parts, price: price, priceDollars: priceDollars,
              move: move, pct: pct, change: change, range: range, cash: cash, basis: basis,
-             contract: contract, livestock: livestock, livestockChange: livestockChange, MINUS: MINUS };
+             contract: contract, livestock: livestock, livestockChange: livestockChange,
+             futuresTick: futuresTick, MINUS: MINUS };
 
   /* Fetch once per page. Measured 2026-10-12: the homepage asked for
      prices.json four times and six other files twice each, because every page
