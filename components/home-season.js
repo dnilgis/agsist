@@ -131,6 +131,9 @@
     note(m,more.join(' '));
   }
   function needZip(m){var c=cells[m];if(!c)return;c.setAttribute('data-zip','1');c.href='#bids-zip';put(m,'<span class="s7-nl">Set your ZIP</span>','For your location');}
+  /* a place is known: the cell is a link to its page again, not the ZIP box (Dec 30, 2026: the cash rent cell kept
+     href="#bids-zip" beside a painted $254, so a tap opened the ZIP box instead of /rent/) */
+  function hasZip(m){var c=cells[m];if(!c||!c.hasAttribute('data-zip'))return;c.removeAttribute('data-zip');c.href=HREF[m]||'#';}
 
   /* ---------- shared fetches ---------- */
   var P={};
@@ -576,6 +579,7 @@
   function rent(){
     if(!cells.rent)return;
     var l=loc();if(!l||!l.state){needZip('rent');return;}
+    hasZip('rent');
     var st=String(l.state).toUpperCase();
     if(!/^[A-Z]{2}$/.test(st)){put('rent',NL(),'USDA NASS county cash rent');return;}
     get('/data/cash-rent/'+st+'.json').then(function(d){
@@ -644,6 +648,7 @@
     if(cells.frost){
       if(noLoc)needZip('frost');
       else if(lo!=null){
+        hasZip('frost');
         var fl2=frostFlag(lo);
         put('frost','<span class="s7-line">'+lo+'°F <small>overnight low</small></span>'+(fl2?'<span class="s7-line s7-warn">'+fl2+'</span>':''),
           esc(ff?'First frost risk in the forecast: '+ff.day+' morning, '+ff.lo+'°F ('+frostFlag(ff.lo).toLowerCase()+').':(ff===false?'No frost in the 5-day forecast.':'')));
