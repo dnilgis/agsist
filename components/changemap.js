@@ -221,6 +221,8 @@
   /* the county's running total steps every 7 days from Jan 1 (scripts/county_rain.py CUM_STEP):
      the newest whole step is one week, against usual for the same days */
   function rainWeek(c, year) {
+    /* a page kept through a gap in its gauge's data (fetch_county_rain keep_pages, "kept") has no last week of its own */
+    if (c && c.kept) return null;
     var cum = c && Array.isArray(c.cum) ? c.cum.filter(function (e) { return e && (e[0] + 1) % 7 === 0; }) : [];
     if (cum.length < 2) return null;
     var a = cum[cum.length - 2], b = cum[cum.length - 1];
@@ -235,6 +237,7 @@
     var span = null;
     var t = tally(list, function (f) {
       if (file.none && file.none[f]) return { k: 'none', t: 'no station in the county' };
+      if (file.counties[f] && file.counties[f].kept) return { k: 'none', t: 'the county station has not caught up yet' };
       var w = rainWeek(file.counties[f], file.year);
       if (!w) return { k: 'none', t: 'the county station has no usual on file for this week' };
       if (!span || w.to > span.to) span = w;
