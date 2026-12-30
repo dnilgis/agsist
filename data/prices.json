@@ -1,10 +1,10 @@
 {
-  "fetched": "2026-12-30T16:34:27Z",
+  "fetched": "2026-12-30T17:33:22Z",
   "snapshot_at": null,
   "snapshot_rule": "ds45-v1",
   "ds45_withheld": {},
-  "ok": 65,
-  "failed": 3,
+  "ok": 67,
+  "failed": 1,
   "stale_keys": [],
   "rolls": {},
   "nearby": {
@@ -956,7 +956,7 @@
       "day_last": {},
       "alias_of": "milk-dec26",
       "contract": "Dec '26",
-      "continuous_ticker": "DCZ26.CME"
+      "continuous_ticker": "DC=F"
     },
     "cattle-dec26": {
       "ticker": "LEZ26.CME",
@@ -1463,13 +1463,13 @@
       "day_last": {}
     },
     "soyoil": {
-      "ticker": "ZLF27.CBT",
+      "ticker": "ZL=F",
       "close": 58.43,
       "open": 58.09,
       "netChange": 0.34,
       "pctChange": 0.5853,
-      "wk52_hi": 73.4,
-      "wk52_lo": 49.09,
+      "wk52_hi": 79.09,
+      "wk52_lo": 48.07,
       "close_date": "2026-12-29",
       "prev_date": "2026-12-28",
       "close_kind": "settle",
@@ -1484,10 +1484,7 @@
         "2026-12-28": 58.09000015258789,
         "2026-12-29": 58.43000030517578
       },
-      "day_last": {},
-      "alias_of": "soyoil-jan27",
-      "contract": "Jan '27",
-      "continuous_ticker": "ZL=F"
+      "day_last": {}
     },
     "crude": {
       "ticker": "CL=F",
@@ -1575,11 +1572,11 @@
     },
     "dollar": {
       "ticker": "DX-Y.NYB",
-      "close": 106.885,
+      "close": 106.98,
       "open": 106.81,
-      "netChange": 0.075,
-      "pctChange": 0.0702,
-      "wk52_hi": 106.885,
+      "netChange": 0.17,
+      "pctChange": 0.1592,
+      "wk52_hi": 106.98,
       "wk52_lo": 95.55,
       "close_date": "2026-12-30",
       "prev_date": "2026-12-29",
@@ -1587,10 +1584,10 @@
     },
     "treasury10": {
       "ticker": "^TNX",
-      "close": 5.064,
+      "close": 5.06,
       "open": 5.064,
-      "netChange": 0.0,
-      "pctChange": 0.0,
+      "netChange": -0.004,
+      "pctChange": -0.079,
       "wk52_hi": 5.364,
       "wk52_lo": 3.956,
       "close_date": "2026-12-30",
@@ -1599,10 +1596,10 @@
     },
     "sp500": {
       "ticker": "^GSPC",
-      "close": 7351.43018,
+      "close": 7347.06006,
       "open": 7393.3999,
-      "netChange": -41.96972,
-      "pctChange": -0.5677,
+      "netChange": -46.33984,
+      "pctChange": -0.6268,
       "wk52_hi": 7844.52,
       "wk52_lo": 6316.9102,
       "close_date": "2026-12-30",
@@ -1611,10 +1608,10 @@
     },
     "bitcoin": {
       "ticker": "BTC-USD",
-      "close": 48756.16016,
+      "close": 48621.76953,
       "open": 48033.07812,
-      "netChange": 723.08204,
-      "pctChange": 1.5054,
+      "netChange": 588.69141,
+      "pctChange": 1.2256,
       "wk52_hi": 97860.6016,
       "wk52_lo": 40863.9297,
       "close_date": "2026-12-30",
@@ -1623,10 +1620,10 @@
     },
     "ripple": {
       "ticker": "XRP-USD",
-      "close": 0.7478,
+      "close": 0.7456,
       "open": 0.74948,
-      "netChange": -0.00168,
-      "pctChange": -0.2242,
+      "netChange": -0.00388,
+      "pctChange": -0.5177,
       "wk52_hi": 2.4103,
       "wk52_lo": 0.6843,
       "close_date": "2026-12-30",
@@ -1635,10 +1632,10 @@
     },
     "kaspa": {
       "ticker": "KAS-USD",
-      "close": 0.02145,
+      "close": 0.0213,
       "open": 0.0217,
-      "netChange": -0.00025,
-      "pctChange": -1.1521,
+      "netChange": -0.0004,
+      "pctChange": -1.8433,
       "wk52_hi": 0.0531,
       "wk52_lo": 0.0198,
       "close_date": "2026-12-30",
