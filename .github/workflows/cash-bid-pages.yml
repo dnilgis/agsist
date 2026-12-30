@@ -44,7 +44,6 @@ jobs:
             age=$(( ( now - $(date -u -d "$last" +%s) ) / 60 ))
             echo "pages last changed $last ($age min ago); gap $MIN_GAP_MIN min"
             [ "$age" -lt "$MIN_GAP_MIN" ] && go=0
-            # a new month in Central time since the last pages: build now, so no ended delivery month stays on them
             if [ "$go" = 0 ] && [ "$(TZ=America/Chicago date -d "$last" +%Y-%m)" != "$(TZ=America/Chicago date -d "@$now" +%Y-%m)" ]; then
               echo "a new month since the last pages; building"
               go=1
