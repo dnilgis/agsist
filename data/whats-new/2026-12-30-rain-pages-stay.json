@@ -2,6 +2,6 @@
  "id": "2026-12-30-rain-pages-stay",
  "date": "2026-12-30",
  "title": "County rain pages stay up when a gauge runs late",
- "line": "When a county's rain gauge runs late, its page now stays up with its last figures and the day they stop, instead of going away.",
+ "line": "When a county's rain gauge runs late, its page now stays up with its last figures and the day they stop.",
  "link": "/rain"
 }
