@@ -219,19 +219,30 @@
     /* A state code typed right after County (or Parish, City, Borough) names the state, not a word
        (Dec 16, 2026): "Adams County IN rain" is Indiana, not the "in" of every "Rain in ..." title.
        Only places in that state are kept; "rain in iowa" has no County before its "in". */
-    var inState = '';
-    for (var c = 1; c < qt.length; c++) if (PLACE_END[qt[c - 1]] && ST_CODE[qt[c]]) { inState = qt[c].toUpperCase(); break; }
+    var inState = '', placeEnd = 0, typed = qt;
+    for (var c = 1; c < qt.length; c++) if (PLACE_END[qt[c - 1]] && ST_CODE[qt[c]]) { inState = qt[c].toUpperCase(); placeEnd = c + 1; break; }
     var kept = qt.filter(function (w) { return !FILLER[w]; });
     var filler = kept.length && kept.length < qt.length;
     /* A filler word that is part of a place name stays (Dec 16, 2026): Price County, WI and the
        state abbreviation ME. It stays when a place title holds it and that place matches every other kept word. */
     if (filler) { kept = placeWords(items, qt, kept); filler = kept.length < qt.length; }
     if (filler) { qt = kept; qn = kept.join(' '); }
-    var hits = [], levs = qt.map(levels);
-    for (var pass = inState ? 0 : 1; pass < 2 && !hits.length; pass++) {
+    /* The state code still holds when no page in that state matches every word (Dec 30, 2026): with no rain page for
+       Adams County, IN in the index (the daily rain job leaves a county out when its data is short), "Adams
+       County IN rain" opened Adams County, CO, whose "Rain in" matched the IN. The place words alone, ending at
+       the state code ("rain adams county in" tries "adams county in" too), then find that county's other pages
+       in that state, before any other state is tried. */
+    var tries = inState ? [qt] : [];
+    if (inState) for (var st = 0; st + 3 <= placeEnd; st++) {
+      var pw = typed.slice(st, placeEnd).filter(function (w) { return qt.indexOf(w) >= 0; });
+      if (pw.length && pw.length < qt.length) tries.push(pw);
+    }
+    var hits = [];
+    for (var t = 0; t <= tries.length && !hits.length; t++) {
+      var pq = t < tries.length ? tries[t] : qt, pl = pq.map(levels), pn = pq.join(' ');
       for (var i = 0; i < items.length; i++) {
-        if (!pass && items[i].st !== inState) continue;
-        var s = score(items[i], qt, levs, qn, local);
+        if (t < tries.length && items[i].st !== inState) continue;
+        var s = score(items[i], pq, pl, pn, local);
         if (s > 0) hits.push({ e: items[i], s: s });
       }
     }
