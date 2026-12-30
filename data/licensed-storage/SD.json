@@ -1,0 +1,6983 @@
+{
+"schema":1,
+"read":"2026-12-24",
+"note":"Licensed grain warehouse and grain buyer locations from the South Dakota Public Utilities Commission. The list gives no capacity and no phone.",
+"source":{
+"name":"South Dakota Public Utilities Commission, grain warehouses and grain buyers",
+"short":"SD Public Utilities Commission",
+"url":"http://puc.sd.gov/commission/warehouse/Grain%20License%20Info.pdf",
+"as_of":"2026-11-09",
+"read":"2026-12-24",
+"sha256":"c5135b9b0060354ea7a205615dfe3e746e286d6967b3a8c8fa079a04868a078c",
+"sha256_of":"text"
+},
+"totals":{
+"pages":13,
+"locations":359,
+"unread":6,
+"by_permit":{
+"B":164,
+"F":140,
+"S":55,
+"W":0
+},
+"in_state":244
+},
+"join":{
+"joined":192,
+"of":359,
+"rate":0.5348,
+"by_rule":{
+"name+town":192,
+"alias+town":0
+},
+"with_bids_key":174,
+"unjoined":146,
+"ambiguous":21
+},
+"locations":[
+{
+"lic":"B HURON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"ADVANCED SUNFLOWER LLC",
+"names":[
+"ADVANCED SUNFLOWER LLC"
+],
+"site":"HURON",
+"city":"Huron",
+"st":"SD",
+"id":"e8j26jfe0w",
+"src":[
+"reg:SD|advancedsunflowerllc|huron"
+],
+"how":"name+town"
+},
+{
+"lic":"B OVERLAND PARK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"AGREX, INC",
+"names":[
+"AGREX, INC"
+],
+"site":"OVERLAND PARK",
+"city":"Overland Park",
+"st":"KS",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B BALTIC",
+"permit":"B",
+"cls":"A+VCS",
+"name":"AGRONOMY SCIENCES LLC HEFTY SEED COMPANY",
+"names":[
+"AGRONOMY SCIENCES LLC HEFTY SEED COMPANY",
+"AGRONOMY SCIENCES LLC",
+"HEFTY SEED COMPANY"
+],
+"site":"BALTIC",
+"city":"Baltic",
+"st":"SD",
+"id":"ehbqgy3pg8",
+"src":[
+"reg:SD|agronomysciencesllcheftyseedcompany|baltic"
+],
+"how":"name+town"
+},
+{
+"lic":"B CENTERVILLE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"AGRONOMY SCIENCES LLC HEFTY SEED COMPANY",
+"names":[
+"AGRONOMY SCIENCES LLC HEFTY SEED COMPANY",
+"AGRONOMY SCIENCES LLC",
+"HEFTY SEED COMPANY"
+],
+"site":"CENTERVILLE",
+"city":"Centerville",
+"st":"SD",
+"id":"ebankjvyq6",
+"src":[
+"reg:SD|agronomysciencesllcheftyseedcompany|centerville"
+],
+"how":"name+town"
+},
+{
+"lic":"B GROTON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"AGRONOMY SCIENCES LLC HEFTY SEED COMPANY",
+"names":[
+"AGRONOMY SCIENCES LLC HEFTY SEED COMPANY",
+"AGRONOMY SCIENCES LLC",
+"HEFTY SEED COMPANY"
+],
+"site":"GROTON",
+"city":"Groton",
+"st":"SD",
+"id":"exje3sftc4",
+"src":[
+"reg:SD|agronomysciencesllcheftyseedcompany|groton"
+],
+"how":"name+town"
+},
+{
+"lic":"F BOWDLE WEST TOWN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"BOWDLE WEST TOWN",
+"city":"Bowdle West Town",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F ALPENA-098",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"ALPENA-098",
+"city":"Alpena",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F ANDOVER-064",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"ANDOVER-064",
+"city":"Andover",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F BOWDLE WEST -316",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"BOWDLE WEST -316",
+"city":"Bowdle West",
+"st":"SD",
+"id":"es32ww6vf5",
+"src":[
+"reg:SD|agtegracooperative|bowdlewest"
+],
+"how":"name+town"
+},
+{
+"lic":"F BRISTOL-060",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"BRISTOL-060",
+"city":"Bristol",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F CRAVEN GRAIN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"CRAVEN GRAIN",
+"city":"Craven Grain",
+"st":"SD",
+"id":"a01061",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F CRESBARD-078",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"CRESBARD-078",
+"city":"Cresbard",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F FAULKTON (TOWN)-340",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"FAULKTON (TOWN)-340",
+"city":"Faulkton",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F GREBNER-030",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"GREBNER-030",
+"city":"Grebner",
+"st":"SD",
+"id":"evqkkw8ess",
+"src":[
+"agtegra-grebner"
+],
+"how":"name+town"
+},
+{
+"lic":"F HECLA CORN-032",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"HECLA CORN-032",
+"city":"Hecla Corn",
+"st":"SD",
+"id":"a01064",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F HERRIED-317",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"HERRIED-317",
+"city":"Herried",
+"st":"SD",
+"id":"a01066",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F HIGHMORE-200",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"HIGHMORE-200",
+"city":"Highmore",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HURON CORNRECEIVING",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"HURON CORNRECEIVING",
+"city":"Huron Cornreceiving",
+"st":"SD",
+"id":"a01069",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F HURON-110",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"HURON-110",
+"city":"Huron",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F JAVA-307",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"JAVA-307",
+"city":"Java",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F KENNEBEC GRAIN-204",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"KENNEBEC GRAIN-204",
+"city":"Kennebec Grain",
+"st":"SD",
+"id":"e9ng7c24nc",
+"src":[
+"reg:SD|agtegracooperative|kennebecgrain"
+],
+"how":"name+town"
+},
+{
+"lic":"F KENNEBEC NW-204",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"KENNEBEC NW-204",
+"city":"Kennebec Nw",
+"st":"SD",
+"id":"a01072",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F LEBANON-327",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"LEBANON-327",
+"city":"Lebanon",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F LEOLA GRAIN-309",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"LEOLA GRAIN-309",
+"city":"Leola Grain",
+"st":"SD",
+"id":"evvtvgqepd",
+"src":[
+"reg:SD|agtegracooperative|leolagrain"
+],
+"how":"name+town"
+},
+{
+"lic":"F MANSFIELD GRAIN-074",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"MANSFIELD GRAIN-074",
+"city":"Mansfield Grain",
+"st":"SD",
+"id":"ee65pdwd5m",
+"src":[
+"reg:SD|agtegracooperative|mansfieldgrain"
+],
+"how":"name+town"
+},
+{
+"lic":"F MCLAUGHLIN-160",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"MCLAUGHLIN-160",
+"city":"Mclaughlin",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F MELLETTE-070",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"MELLETTE-070",
+"city":"Mellette",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F NORTHVILLE-312",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"NORTHVILLE-312",
+"city":"Northville",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F POLLOCK-319",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"POLLOCK-319",
+"city":"Pollock",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F REDFIELD ENERGY125",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"REDFIELD ENERGY125",
+"city":"Redfield Energy125",
+"st":"SD",
+"id":"a01076",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F REDFIELDELEVATOR123",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"REDFIELDELEVATOR123",
+"city":"Redfieldelevator123",
+"st":"SD",
+"id":"a01077",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F ROSCOE-140",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"ROSCOE-140",
+"city":"Roscoe",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F SUN TERMINAL-302",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"SUN TERMINAL-302",
+"city":"Sun Terminal",
+"st":"SD",
+"id":"epsz2gf5d2",
+"src":[
+"agtegra-sunterminal"
+],
+"how":"name+town"
+},
+{
+"lic":"F TULARE ASC-090",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"TULARE ASC-090",
+"city":"Tulare Asc",
+"st":"SD",
+"id":"a01078",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F WARNER WEST-325",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"WARNER WEST-325",
+"city":"Warner West",
+"st":"SD",
+"id":"eweyz0j1c9",
+"src":[
+"reg:SD|agtegracooperative|warnerwest"
+],
+"how":"name+town"
+},
+{
+"lic":"F WEST TERMINAL-040",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"WEST TERMINAL-040",
+"city":"West Terminal",
+"st":"SD",
+"id":"efv9rhc6dm",
+"src":[
+"agtegra-westterminal"
+],
+"how":"name+town"
+},
+{
+"lic":"F WILLOW LAKE-180",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"WILLOW LAKE-180",
+"city":"Willow Lake",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F WOLSEY TERMINAL-170",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"WOLSEY TERMINAL-170",
+"city":"Wolsey Terminal",
+"st":"SD",
+"id":"edar46rxb0",
+"src":[
+"reg:SD|agtegracooperative|wolseyterminal"
+],
+"how":"name+town"
+},
+{
+"lic":"F YALE-190",
+"permit":"F",
+"cls":"A+VCS",
+"name":"AGTEGRA COOPERATIVE",
+"names":[
+"AGTEGRA COOPERATIVE"
+],
+"site":"YALE-190",
+"city":"Yale",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S AURORA",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"AURORA",
+"city":"Aurora",
+"st":"SD",
+"id":"eg7xf6192w",
+"src":[
+"agwrx-aurora"
+],
+"how":"name+town"
+},
+{
+"lic":"S AURORA SOUTH",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"AURORA SOUTH",
+"city":"Aurora South",
+"st":"SD",
+"id":"eaegmdzpsy",
+"src":[
+"reg:SD|agwrxcooperative|aurorasouth"
+],
+"how":"name+town"
+},
+{
+"lic":"S CLARK",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"CLARK",
+"city":"Clark",
+"st":"SD",
+"id":"e4wc126hep",
+"src":[
+"agwrx-clark"
+],
+"how":"name+town"
+},
+{
+"lic":"S FLORENCE",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"FLORENCE",
+"city":"Florence",
+"st":"SD",
+"id":"e6da4d51k5",
+"src":[
+"agwrx-florence"
+],
+"how":"name+town"
+},
+{
+"lic":"S GARDEN CITY",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"GARDEN CITY",
+"city":"Garden City",
+"st":"SD",
+"id":"e3phatsn80",
+"src":[
+"agwrx-gardencity"
+],
+"how":"name+town"
+},
+{
+"lic":"S HENRY",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"HENRY",
+"city":"Henry",
+"st":"SD",
+"id":"e7ssx4q3wk",
+"src":[
+"agwrx-henry"
+],
+"how":"name+town"
+},
+{
+"lic":"S TORONTO",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"TORONTO",
+"city":"Toronto",
+"st":"SD",
+"id":"e49wtmm393",
+"src":[
+"agwrx-toronto"
+],
+"how":"name+town"
+},
+{
+"lic":"S WALLACE",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"WALLACE",
+"city":"Wallace",
+"st":"SD",
+"id":"e0j6qh0zds",
+"src":[
+"agwrx-wallace"
+],
+"how":"name+town"
+},
+{
+"lic":"S WATERTOWN",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"WATERTOWN",
+"city":"Watertown",
+"st":"SD",
+"id":"egk38c0m4y",
+"src":[
+"agwrx-watertown"
+],
+"how":"name+town"
+},
+{
+"lic":"S WEBSTER",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AGWRX COOPERATIVE",
+"names":[
+"AGWRX COOPERATIVE"
+],
+"site":"WEBSTER",
+"city":"Webster",
+"st":"SD",
+"id":"ermadxex4k",
+"src":[
+"agwrx-webster"
+],
+"how":"name+town"
+},
+{
+"lic":"B SCHAUMBURG",
+"permit":"B",
+"cls":"A",
+"name":"ALL STAR TRADING INC.",
+"names":[
+"ALL STAR TRADING INC."
+],
+"site":"SCHAUMBURG",
+"city":"Schaumburg",
+"st":"IL",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B FARGO",
+"permit":"B",
+"cls":"B",
+"name":"ANCHOR INGREDIENTS CO, LLC",
+"names":[
+"ANCHOR INGREDIENTS CO, LLC"
+],
+"site":"FARGO",
+"city":"Fargo",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ENDERLIN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"ARCHER DANIELS MIDLAND COMPANY ADM GRAIN ENDERLIN, ND",
+"names":[
+"ARCHER DANIELS MIDLAND COMPANY ADM GRAIN ENDERLIN, ND",
+"ARCHER DANIELS MIDLAND COMPANY",
+"ADM GRAIN ENDERLIN, ND"
+],
+"site":"ENDERLIN",
+"city":"Enderlin",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MANKATO",
+"permit":"B",
+"cls":"A+VCS",
+"name":"ARCHER DANIELS MIDLAND COMPANY ADM GRAIN CO - MANKATO",
+"names":[
+"ARCHER DANIELS MIDLAND COMPANY ADM GRAIN CO - MANKATO",
+"ARCHER DANIELS MIDLAND COMPANY",
+"ADM GRAIN CO - MANKATO"
+],
+"site":"MANKATO",
+"city":"Mankato",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MINNEAPOLIS",
+"permit":"B",
+"cls":"A+VCS",
+"name":"ARCHER DANIELS MIDLAND COMPANY ADM-BENSON QUINN - MINNEAPOLIS",
+"names":[
+"ARCHER DANIELS MIDLAND COMPANY ADM-BENSON QUINN - MINNEAPOLIS",
+"ARCHER DANIELS MIDLAND COMPANY",
+"ADM-BENSON QUINN - MINNEAPOLIS"
+],
+"site":"MINNEAPOLIS",
+"city":"Minneapolis",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B DENVER",
+"permit":"B",
+"cls":"A+VCS",
+"name":"ARDENT MILLS LLC",
+"names":[
+"ARDENT MILLS LLC"
+],
+"site":"DENVER",
+"city":"Denver",
+"st":"CO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B JEFFERSON",
+"permit":"B",
+"cls":"A",
+"name":"AT STRONG COMMODITIES, LLC GREEN THUMB COMMODITIES",
+"names":[
+"AT STRONG COMMODITIES, LLC GREEN THUMB COMMODITIES",
+"AT STRONG COMMODITIES, LLC",
+"GREEN THUMB COMMODITIES"
+],
+"site":"JEFFERSON",
+"city":"Jefferson",
+"st":"SD",
+"id":"eeef1qxve0",
+"src":[
+"reg:SD|atstrongcommoditiesllcgreenthumbcommodities|jefferson"
+],
+"how":"name+town"
+},
+{
+"lic":"B OLDHAM",
+"permit":"B",
+"cls":"A",
+"name":"AT STRONG COMMODITIES, LLC GREEN THUMB COMMODITIES",
+"names":[
+"AT STRONG COMMODITIES, LLC GREEN THUMB COMMODITIES",
+"AT STRONG COMMODITIES, LLC",
+"GREEN THUMB COMMODITIES"
+],
+"site":"OLDHAM",
+"city":"Oldham",
+"st":"SD",
+"id":"esfey8f4bz",
+"src":[
+"reg:SD|atstrongcommoditiesllcgreenthumbcommodities|oldham"
+],
+"how":"name+town"
+},
+{
+"lic":"B MT PLEASANT",
+"permit":"B",
+"cls":"B",
+"name":"ATLANTIC GRAIN & TRADE LLC",
+"names":[
+"ATLANTIC GRAIN & TRADE LLC"
+],
+"site":"MT PLEASANT",
+"city":"Mt Pleasant",
+"st":"SC",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S CASTLEWOOD",
+"permit":"S",
+"cls":"A+VCS",
+"name":"AXESS COOPERATIVE",
+"names":[
+"AXESS COOPERATIVE"
+],
+"site":"CASTLEWOOD",
+"city":"Castlewood",
+"st":"SD",
+"id":"enxsz9dfph",
+"src":[
+"known:2927"
+],
+"how":"name+town"
+},
+{
+"lic":"B CLEAR LAKE",
+"permit":"B",
+"cls":"B",
+"name":"B&L AG INC",
+"names":[
+"B&L AG INC"
+],
+"site":"CLEAR LAKE",
+"city":"Clear Lake",
+"st":"SD",
+"id":"e7c5rabj2r",
+"src":[
+"reg:SD|blaginc|clearlake"
+],
+"how":"name+town"
+},
+{
+"lic":"S AVON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"BATTLE CREEK FARMERS COOPERATIVE N/S FARMERS PRIDE COOP",
+"names":[
+"BATTLE CREEK FARMERS COOPERATIVE N/S FARMERS PRIDE COOP"
+],
+"site":"AVON",
+"city":"Avon",
+"st":"SD",
+"id":"epenwfp24y",
+"src":[
+"farmerspridecoop-avon"
+],
+"how":"name+town"
+},
+{
+"lic":"S BISON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"BISON GRAIN COMPANY",
+"names":[
+"BISON GRAIN COMPANY"
+],
+"site":"BISON",
+"city":"Bison",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B NELIGH",
+"permit":"B",
+"cls":"B",
+"name":"BLACK STRAP INC.",
+"names":[
+"BLACK STRAP INC."
+],
+"site":"NELIGH",
+"city":"Neligh",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MINNEAPOLIS",
+"permit":"B",
+"cls":"B",
+"name":"BRIDGEWAY TRADING CORPORATION",
+"names":[
+"BRIDGEWAY TRADING CORPORATION"
+],
+"site":"MINNEAPOLIS",
+"city":"Minneapolis",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B GETTYSBURG",
+"permit":"B",
+"cls":"B",
+"name":"BS GRAIN, LLC",
+"names":[
+"BS GRAIN, LLC"
+],
+"site":"GETTYSBURG",
+"city":"Gettysburg",
+"st":"SD",
+"id":"ecpy675apc",
+"src":[
+"reg:SD|bsgrainllc|gettysburg"
+],
+"how":"name+town"
+},
+{
+"lic":"F KIMBALL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"BUNGE USA GRAIN LLC",
+"names":[
+"BUNGE USA GRAIN LLC"
+],
+"site":"KIMBALL",
+"city":"Kimball",
+"st":"SD",
+"id":"enge62ebcg",
+"src":[
+"reg:SD|bungeusagrainllc|kimball"
+],
+"how":"name+town"
+},
+{
+"lic":"B OMAHA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"BUNGE USA GRAIN LLC",
+"names":[
+"BUNGE USA GRAIN LLC"
+],
+"site":"OMAHA",
+"city":"Omaha",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B C",
+"permit":"B",
+"cls":"B",
+"name":"C.B. CONSTANTINI LTD BVANCOUVER,",
+"names":[
+"C.B. CONSTANTINI LTD BVANCOUVER,"
+],
+"site":"C",
+"city":"C",
+"st":"CN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F ASTORIA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CANBY FARMERS GRAIN COMPANY",
+"names":[
+"CANBY FARMERS GRAIN COMPANY"
+],
+"site":"ASTORIA",
+"city":"Astoria",
+"st":"SD",
+"id":"ev1xzwkbgs",
+"src":[
+"reg:SD|canbyfarmersgraincompany|astoria"
+],
+"how":"name+town"
+},
+{
+"lic":"F CANBY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CANBY FARMERS GRAIN COMPANY",
+"names":[
+"CANBY FARMERS GRAIN COMPANY"
+],
+"site":"CANBY",
+"city":"Canby",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F CLEAR LAKE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CANBY FARMERS GRAIN COMPANY",
+"names":[
+"CANBY FARMERS GRAIN COMPANY"
+],
+"site":"CLEAR LAKE",
+"city":"Clear Lake",
+"st":"SD",
+"id":"eg2b99x9e2",
+"src":[
+"reg:SD|canbyfarmersgraincompany|clearlake"
+],
+"how":"name+town"
+},
+{
+"lic":"F EMERY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CARGILL, INCORPORATED",
+"names":[
+"CARGILL, INCORPORATED"
+],
+"site":"EMERY",
+"city":"Emery",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F EMERY SOUTH",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CARGILL, INCORPORATED",
+"names":[
+"CARGILL, INCORPORATED"
+],
+"site":"EMERY SOUTH",
+"city":"Emery South",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F PARKSTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CARGILL, INCORPORATED",
+"names":[
+"CARGILL, INCORPORATED"
+],
+"site":"PARKSTON",
+"city":"Parkston",
+"st":"SD",
+"id":"e95zjyj9qp",
+"src":[
+"reg:SD|cargillincorporated|parkston"
+],
+"how":"name+town"
+},
+{
+"lic":"F SIOUX CITY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CARGILL, INCORPORATED",
+"names":[
+"CARGILL, INCORPORATED"
+],
+"site":"SIOUX CITY",
+"city":"Sioux City",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F WEST FARGO",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CARGILL, INCORPORATED",
+"names":[
+"CARGILL, INCORPORATED"
+],
+"site":"WEST FARGO",
+"city":"West Fargo",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F YANKTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CARGILL, INCORPORATED",
+"names":[
+"CARGILL, INCORPORATED"
+],
+"site":"YANKTON",
+"city":"Yankton",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B BELLE FOURCHE",
+"permit":"B",
+"cls":"B",
+"name":"CBH COOPERATIVE",
+"names":[
+"CBH COOPERATIVE"
+],
+"site":"BELLE FOURCHE",
+"city":"Belle Fourche",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S MONTROSE",
+"permit":"S",
+"cls":"A+VCS",
+"name":"CENTRAL FARMERS COOPERATIVE",
+"names":[
+"CENTRAL FARMERS COOPERATIVE"
+],
+"site":"MONTROSE",
+"city":"Montrose",
+"st":"SD",
+"id":"ecjkg70sh1",
+"src":[
+"cenfarmcoop-montrose"
+],
+"how":"name+town"
+},
+{
+"lic":"S SPRINGFIELD",
+"permit":"S",
+"cls":"A+VCS",
+"name":"CENTRAL FARMERS COOPERATIVE",
+"names":[
+"CENTRAL FARMERS COOPERATIVE"
+],
+"site":"SPRINGFIELD",
+"city":"Springfield",
+"st":"SD",
+"id":"et915ftpkh",
+"src":[
+"cenfarmcoop-springfield"
+],
+"how":"name+town"
+},
+{
+"lic":"S TYNDALL",
+"permit":"S",
+"cls":"A+VCS",
+"name":"CENTRAL FARMERS COOPERATIVE",
+"names":[
+"CENTRAL FARMERS COOPERATIVE"
+],
+"site":"TYNDALL",
+"city":"Tyndall",
+"st":"SD",
+"id":"ejr5x23tkr",
+"src":[
+"cenfarmcoop-tyndall"
+],
+"how":"name+town"
+},
+{
+"lic":"B BREMEN",
+"permit":"B",
+"cls":"B",
+"name":"CENTRAL PLAINS ORGANIC FARMERS ASSOCIATION",
+"names":[
+"CENTRAL PLAINS ORGANIC FARMERS ASSOCIATION"
+],
+"site":"BREMEN",
+"city":"Bremen",
+"st":"KS",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HINTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CENTRAL VALLEY AG COOPERATIVE",
+"names":[
+"CENTRAL VALLEY AG COOPERATIVE"
+],
+"site":"HINTON",
+"city":"Hinton",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CHANDLER",
+"permit":"B",
+"cls":"A+VCS",
+"name":"CHANDLER FEED COMPANY",
+"names":[
+"CHANDLER FEED COMPANY"
+],
+"site":"CHANDLER",
+"city":"Chandler",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B EDGERTON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"CHANDLER FEED COMPANY",
+"names":[
+"CHANDLER FEED COMPANY"
+],
+"site":"EDGERTON",
+"city":"Edgerton",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B HARDWICK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"CHANDLER FEED COMPANY",
+"names":[
+"CHANDLER FEED COMPANY"
+],
+"site":"HARDWICK",
+"city":"Hardwick",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B LEOTA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"CHANDLER FEED COMPANY",
+"names":[
+"CHANDLER FEED COMPANY"
+],
+"site":"LEOTA",
+"city":"Leota",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PIPESTONE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"CHANDLER FEED COMPANY",
+"names":[
+"CHANDLER FEED COMPANY"
+],
+"site":"PIPESTONE",
+"city":"Pipestone",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WOODSTOCK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"CHANDLER FEED COMPANY",
+"names":[
+"CHANDLER FEED COMPANY"
+],
+"site":"WOODSTOCK",
+"city":"Woodstock",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F BALTIC",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"BALTIC",
+"city":"Baltic",
+"st":"SD",
+"id":"eqh7kr3gw8",
+"src":[
+"reg:SD|chsinc|baltic"
+],
+"how":"name+town"
+},
+{
+"lic":"F BLUNT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"BLUNT",
+"city":"Blunt",
+"st":"SD",
+"id":"e61pfvqazs",
+"src":[
+"reg:SD|chsinc|blunt"
+],
+"how":"name+town"
+},
+{
+"lic":"F BRANDON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"BRANDON",
+"city":"Brandon",
+"st":"SD",
+"id":"etmhxm86qt",
+"src":[
+"reg:SD|chsinc|brandon"
+],
+"how":"name+town"
+},
+{
+"lic":"F CANTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"CANTON",
+"city":"Canton",
+"st":"SD",
+"id":"epg4thtdwz",
+"src":[
+"reg:SD|chsinc|canton"
+],
+"how":"name+town"
+},
+{
+"lic":"F CHAMBERLAIN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"CHAMBERLAIN",
+"city":"Chamberlain",
+"st":"SD",
+"id":"eecqy2x8jq",
+"src":[
+"reg:SD|chsinc|chamberlain"
+],
+"how":"name+town"
+},
+{
+"lic":"F CLAIRE CITY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"CLAIRE CITY",
+"city":"Claire City",
+"st":"SD",
+"id":"ezb7x8r2v1",
+"src":[
+"reg:SD|chsinc|clairecity"
+],
+"how":"name+town"
+},
+{
+"lic":"F CORSICA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"CORSICA",
+"city":"Corsica",
+"st":"SD",
+"id":"e8mazznhxk",
+"src":[
+"reg:SD|chsinc|corsica"
+],
+"how":"name+town"
+},
+{
+"lic":"F DUPREE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"DUPREE",
+"city":"Dupree",
+"st":"SD",
+"id":"e5dz751t9h",
+"src":[
+"reg:SD|chsinc|dupree"
+],
+"how":"name+town"
+},
+{
+"lic":"F ELKTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"ELKTON",
+"city":"Elkton",
+"st":"SD",
+"id":"e4h45jnkcd",
+"src":[
+"reg:SD|chsinc|elkton"
+],
+"how":"name+town"
+},
+{
+"lic":"F FAIRFAX",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"FAIRFAX",
+"city":"Fairfax",
+"st":"SD",
+"id":"evhe6yhb2n",
+"src":[
+"reg:SD|chsinc|fairfax"
+],
+"how":"name+town"
+},
+{
+"lic":"F GETTYSBURG",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"GETTYSBURG",
+"city":"Gettysburg",
+"st":"SD",
+"id":"efettx0tj8",
+"src":[
+"reg:SD|chsinc|gettysburg"
+],
+"how":"name+town"
+},
+{
+"lic":"F GRANDIN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"GRANDIN",
+"city":"Grandin",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F ISABEL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"ISABEL",
+"city":"Isabel",
+"st":"SD",
+"id":"enmpejhy25",
+"src":[
+"reg:SD|chsinc|isabel"
+],
+"how":"name+town"
+},
+{
+"lic":"F KADOKA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"KADOKA",
+"city":"Kadoka",
+"st":"SD",
+"id":"e16f0q7jzx",
+"src":[
+"reg:SD|chsinc|kadoka"
+],
+"how":"name+town"
+},
+{
+"lic":"F LEMMON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"LEMMON",
+"city":"Lemmon",
+"st":"SD",
+"id":"ebza2xh1w6",
+"src":[
+"reg:SD|chsinc|lemmon"
+],
+"how":"name+town"
+},
+{
+"lic":"F LINCOLN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"LINCOLN",
+"city":"Lincoln",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F LUVERNE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"LUVERNE",
+"city":"Luverne",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F MITCHELL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"MITCHELL",
+"city":"Mitchell",
+"st":"SD",
+"id":"epzbphmhk2",
+"src":[
+"reg:SD|chsinc|mitchell"
+],
+"how":"name+town"
+},
+{
+"lic":"F ONIDA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"ONIDA",
+"city":"Onida",
+"st":"SD",
+"id":"ejht63y17z",
+"src":[
+"reg:SD|chsinc|onida"
+],
+"how":"name+town"
+},
+{
+"lic":"F PHILIP",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"PHILIP",
+"city":"Philip",
+"st":"SD",
+"id":"e5v1dngtqp",
+"src":[
+"reg:SD|chsinc|philip"
+],
+"how":"name+town"
+},
+{
+"lic":"F PIERRE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"PIERRE",
+"city":"Pierre",
+"st":"SD",
+"id":"efgp4kaqzp",
+"src":[
+"reg:SD|chsinc|pierre"
+],
+"how":"name+town"
+},
+{
+"lic":"F PIPESTONE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"PIPESTONE",
+"city":"Pipestone",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F RUTHTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"RUTHTON",
+"city":"Ruthton",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F SELBY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"SELBY",
+"city":"Selby",
+"st":"SD",
+"id":"ebp34fjt9v",
+"src":[
+"reg:SD|chsinc|selby"
+],
+"how":"name+town"
+},
+{
+"lic":"F ST. PAUL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"ST. PAUL",
+"city":"St. Paul",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F WAGNER",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"WAGNER",
+"city":"Wagner",
+"st":"SD",
+"id":"e0kxw7sga4",
+"src":[
+"chsfarmersalliance-wagner"
+],
+"how":"name+town"
+},
+{
+"lic":"F WILMONT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"WILMONT",
+"city":"Wilmont",
+"st":"SD",
+"id":"a01096",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F WINNER",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"WINNER",
+"city":"Winner",
+"st":"SD",
+"id":"ede7fabe8b",
+"src":[
+"reg:SD|chsinc|winner"
+],
+"how":"name+town"
+},
+{
+"lic":"F WORTHING",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CHS INC",
+"names":[
+"CHS INC"
+],
+"site":"WORTHING",
+"city":"Worthing",
+"st":"SD",
+"id":"e6qxc8skfv",
+"src":[
+"reg:SD|chsinc|worthing"
+],
+"how":"name+town"
+},
+{
+"lic":"B BRIDGEPORT",
+"permit":"B",
+"cls":"A+VCS",
+"name":"COLORADO AGRI PRODUCTS, LLC",
+"names":[
+"COLORADO AGRI PRODUCTS, LLC"
+],
+"site":"BRIDGEPORT",
+"city":"Bridgeport",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B LAMAR",
+"permit":"B",
+"cls":"A+VCS",
+"name":"COLORADO MILLS, LLC",
+"names":[
+"COLORADO MILLS, LLC"
+],
+"site":"LAMAR",
+"city":"Lamar",
+"st":"CO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ALPHARETTA",
+"permit":"B",
+"cls":"A",
+"name":"COMMODITY MARKETING COMPANY",
+"names":[
+"COMMODITY MARKETING COMPANY"
+],
+"site":"ALPHARETTA",
+"city":"Alpharetta",
+"st":"GA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B COVINGTON",
+"permit":"B",
+"cls":"A",
+"name":"CONSOLIDATED GRAIN AND BARGE CO.",
+"names":[
+"CONSOLIDATED GRAIN AND BARGE CO."
+],
+"site":"COVINGTON",
+"city":"Covington",
+"st":"LA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B HENNEPIN",
+"permit":"B",
+"cls":"A",
+"name":"CONSOLIDATED GRAIN AND BARGE CO.",
+"names":[
+"CONSOLIDATED GRAIN AND BARGE CO."
+],
+"site":"HENNEPIN",
+"city":"Hennepin",
+"st":"IL",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B JEFFERSONVILLE",
+"permit":"B",
+"cls":"A",
+"name":"CONSOLIDATED GRAIN AND BARGE CO.",
+"names":[
+"CONSOLIDATED GRAIN AND BARGE CO."
+],
+"site":"JEFFERSONVILLE",
+"city":"Jeffersonville",
+"st":"IN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HUDSON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"COOPERATIVE FARMERS ELEVATOR",
+"names":[
+"COOPERATIVE FARMERS ELEVATOR"
+],
+"site":"HUDSON",
+"city":"Hudson",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HASTINGS",
+"permit":"F",
+"cls":"A+VCS",
+"name":"COOPERATIVE PRODUCERS INC",
+"names":[
+"COOPERATIVE PRODUCERS INC"
+],
+"site":"HASTINGS",
+"city":"Hastings",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S CORONA",
+"permit":"S",
+"cls":"A+VCS",
+"name":"CORONA GRAIN & FEED CO. INC",
+"names":[
+"CORONA GRAIN & FEED CO. INC",
+"CORONA GRAIN & FEED CO.",
+"INC"
+],
+"site":"CORONA",
+"city":"Corona",
+"st":"SD",
+"id":"a01099",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F GERING",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CROSSROADS COOPERATIVE ASSOCIATION UNITED TRADING SERVICE",
+"names":[
+"CROSSROADS COOPERATIVE ASSOCIATION UNITED TRADING SERVICE"
+],
+"site":"GERING",
+"city":"Gering",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F SIDNEY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"CROSSROADS COOPERATIVE ASSOCIATION UNITED TRADING SERVICE",
+"names":[
+"CROSSROADS COOPERATIVE ASSOCIATION UNITED TRADING SERVICE"
+],
+"site":"SIDNEY",
+"city":"Sidney",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B BROOKINGS",
+"permit":"B",
+"cls":"B",
+"name":"DAKOTA AG-PRO, LLC",
+"names":[
+"DAKOTA AG-PRO, LLC"
+],
+"site":"BROOKINGS",
+"city":"Brookings",
+"st":"SD",
+"id":"ew9e1rm28e",
+"src":[
+"reg:SD|dakotaagprollc|brookings"
+],
+"how":"name+town"
+},
+{
+"lic":"B BISMARCK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"DAKOTA AGSYNERGY, LLC",
+"names":[
+"DAKOTA AGSYNERGY, LLC"
+],
+"site":"BISMARCK",
+"city":"Bismarck",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WENTWORTH",
+"permit":"B",
+"cls":"A+VCS",
+"name":"DAKOTA ETHANOL LLC",
+"names":[
+"DAKOTA ETHANOL LLC"
+],
+"site":"WENTWORTH",
+"city":"Wentworth",
+"st":"SD",
+"id":"edxfnexyfg",
+"src":[
+"reg:SD|dakotaethanolllc|wentworth"
+],
+"how":"name+town"
+},
+{
+"lic":"S COLTON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"DAKOTA GROWERS COOP",
+"names":[
+"DAKOTA GROWERS COOP"
+],
+"site":"COLTON",
+"city":"Colton",
+"st":"SD",
+"id":"en1m2yzjce",
+"src":[
+"known:Dakota Growers Coop|Colton SD|Colton |SD"
+],
+"how":"name+town"
+},
+{
+"lic":"S HARTFORD",
+"permit":"S",
+"cls":"A+VCS",
+"name":"DAKOTA GROWERS COOP",
+"names":[
+"DAKOTA GROWERS COOP"
+],
+"site":"HARTFORD",
+"city":"Hartford",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PLANKINTON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"DAKOTA GROWERS COOP",
+"names":[
+"DAKOTA GROWERS COOP"
+],
+"site":"PLANKINTON",
+"city":"Plankinton",
+"st":"SD",
+"id":"enc95691tx",
+"src":[
+"reg:SD|dakotagrowerscoop|plankinton"
+],
+"how":"name+town"
+},
+{
+"lic":"F BELLE FOURCHE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"BELLE FOURCHE",
+"city":"Belle Fourche",
+"st":"SD",
+"id":"eb4nnwrzrw",
+"src":[
+"dakotamill-bellefourche"
+],
+"how":"name+town"
+},
+{
+"lic":"F FORT PIERRE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"FORT PIERRE",
+"city":"Fort Pierre",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HIGHMORE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"HIGHMORE",
+"city":"Highmore",
+"st":"SD",
+"id":"ecfvczatcn",
+"src":[
+"reg:SD|dakotamillgraininc|highmore"
+],
+"how":"name+town"
+},
+{
+"lic":"F MIDLAND",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"MIDLAND",
+"city":"Midland",
+"st":"SD",
+"id":"ewzr8pgk2a",
+"src":[
+"dakotamill-midland"
+],
+"how":"name+town"
+},
+{
+"lic":"F PHILIP",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"PHILIP",
+"city":"Philip",
+"st":"SD",
+"id":"ewjzk674r0",
+"src":[
+"dakotamill-philip"
+],
+"how":"name+town"
+},
+{
+"lic":"F PRESHO",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"PRESHO",
+"city":"Presho",
+"st":"SD",
+"id":"ewf1pkfpkt",
+"src":[
+"dakotamill-presho"
+],
+"how":"name+town"
+},
+{
+"lic":"F PRESHO TERMINAL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"PRESHO TERMINAL",
+"city":"Presho Terminal",
+"st":"SD",
+"id":"egr8na9k1v",
+"src":[
+"reg:SD|dakotamillgraininc|preshoterminal"
+],
+"how":"name+town"
+},
+{
+"lic":"F RAPID CITY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"RAPID CITY",
+"city":"Rapid City",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F WALL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DAKOTA MILL & GRAIN INC",
+"names":[
+"DAKOTA MILL & GRAIN INC"
+],
+"site":"WALL",
+"city":"Wall",
+"st":"SD",
+"id":"e1dtq2weka",
+"src":[
+"dakotamill-wall"
+],
+"how":"name+town"
+},
+{
+"lic":"S HECLA",
+"permit":"S",
+"cls":"A+VCS",
+"name":"DAKOTA PLAINS FEED & GRAIN, LLC",
+"names":[
+"DAKOTA PLAINS FEED & GRAIN, LLC"
+],
+"site":"HECLA",
+"city":"Hecla",
+"st":"SD",
+"id":"e0284n8a13",
+"src":[
+"reg:SD|dakotaplainsfeedgrainllc|hecla"
+],
+"how":"name+town"
+},
+{
+"lic":"B VIVIAN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"DAKOTALAND BIRD SEED CO. LLP",
+"names":[
+"DAKOTALAND BIRD SEED CO. LLP",
+"DAKOTALAND BIRD SEED CO.",
+"LLP"
+],
+"site":"VIVIAN",
+"city":"Vivian",
+"st":"SD",
+"id":"e338bk730q",
+"src":[
+"reg:SD|dakotalandbirdseedcollp|vivian"
+],
+"how":"name+town"
+},
+{
+"lic":"S CAVOUR",
+"permit":"S",
+"cls":"A+VCS",
+"name":"DAKOTALAND FEEDS, LLC",
+"names":[
+"DAKOTALAND FEEDS, LLC"
+],
+"site":"CAVOUR",
+"city":"Cavour",
+"st":"SD",
+"id":"ek6fw5bwns",
+"src":[
+"reg:SD|dakotalandfeedsllc|cavour"
+],
+"how":"name+town"
+},
+{
+"lic":"S KENNEBEC",
+"permit":"S",
+"cls":"A+VCS",
+"name":"DAKOTALAND FEEDS, LLC",
+"names":[
+"DAKOTALAND FEEDS, LLC"
+],
+"site":"KENNEBEC",
+"city":"Kennebec",
+"st":"SD",
+"id":"enfrtrxera",
+"src":[
+"reg:SD|dakotalandfeedsllc|kennebec"
+],
+"how":"name+town"
+},
+{
+"lic":"B SIDNEY",
+"permit":"B",
+"cls":"A",
+"name":"DALLAS LANGLEY TRUCKING",
+"names":[
+"DALLAS LANGLEY TRUCKING"
+],
+"site":"SIDNEY",
+"city":"Sidney",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F DELL RAPIDS",
+"permit":"F",
+"cls":"A+VCS",
+"name":"DELL RAPIDS COOPERATIVE GRAIN",
+"names":[
+"DELL RAPIDS COOPERATIVE GRAIN"
+],
+"site":"DELL RAPIDS",
+"city":"Dell Rapids",
+"st":"SD",
+"id":"evj9e4wg5z",
+"src":[
+"dellrapidscoopgrain-dellrapids"
+],
+"how":"name+town"
+},
+{
+"lic":"B ELKTON",
+"permit":"B",
+"cls":"B",
+"name":"DIEDRICH BROTHERS, INC.",
+"names":[
+"DIEDRICH BROTHERS, INC."
+],
+"site":"ELKTON",
+"city":"Elkton",
+"st":"SD",
+"id":"ecxzn58sqv",
+"src":[
+"reg:SD|diedrichbrothersinc|elkton"
+],
+"how":"name+town"
+},
+{
+"lic":"B ELK POINT",
+"permit":"B",
+"cls":"A+VCS",
+"name":"DONNELLY GRAIN, INC",
+"names":[
+"DONNELLY GRAIN, INC"
+],
+"site":"ELK POINT",
+"city":"Elk Point",
+"st":"SD",
+"id":"egcasngvcq",
+"src":[
+"reg:SD|donnellygraininc|elkpoint"
+],
+"how":"name+town"
+},
+{
+"lic":"B ROFF",
+"permit":"B",
+"cls":"B",
+"name":"DOUBLE T TRADING LLC",
+"names":[
+"DOUBLE T TRADING LLC"
+],
+"site":"ROFF",
+"city":"Roff",
+"st":"OK",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S ARMOUR",
+"permit":"S",
+"cls":"A+VCS",
+"name":"DOUGLAS FEED MILL INC",
+"names":[
+"DOUGLAS FEED MILL INC"
+],
+"site":"ARMOUR",
+"city":"Armour",
+"st":"SD",
+"id":"eey5eeknw4",
+"src":[
+"reg:SD|douglasfeedmillinc|armour"
+],
+"how":"name+town"
+},
+{
+"lic":"B EAGLE BUTTE",
+"permit":"B",
+"cls":"B",
+"name":"EAGLE BUTTE COOPERATIVE ASSOCIATION",
+"names":[
+"EAGLE BUTTE COOPERATIVE ASSOCIATION"
+],
+"site":"EAGLE BUTTE",
+"city":"Eagle Butte",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CHESTERFIELD",
+"permit":"B",
+"cls":"A+VCS",
+"name":"EGT, LLC",
+"names":[
+"EGT, LLC"
+],
+"site":"CHESTERFIELD",
+"city":"Chesterfield",
+"st":"MO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B LONGVIEW",
+"permit":"B",
+"cls":"A+VCS",
+"name":"EGT, LLC",
+"names":[
+"EGT, LLC"
+],
+"site":"LONGVIEW",
+"city":"Longview",
+"st":"WA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B SIDNEY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"EGT, LLC",
+"names":[
+"EGT, LLC"
+],
+"site":"SIDNEY",
+"city":"Sidney",
+"st":"MT",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B KILGORE",
+"permit":"B",
+"cls":"B",
+"name":"ELEVATE AGRONOMICS INC",
+"names":[
+"ELEVATE AGRONOMICS INC"
+],
+"site":"KILGORE",
+"city":"Kilgore",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WINNER",
+"permit":"B",
+"cls":"B",
+"name":"ELEVATE AGRONOMICS INC",
+"names":[
+"ELEVATE AGRONOMICS INC"
+],
+"site":"WINNER",
+"city":"Winner",
+"st":"SD",
+"id":"e6cd4bxfe5",
+"src":[
+"reg:SD|elevateagronomicsinc|winner"
+],
+"how":"name+town"
+},
+{
+"lic":"S ESTELLINE",
+"permit":"S",
+"cls":"A+VCS",
+"name":"ESTELLINE COOP GRAIN",
+"names":[
+"ESTELLINE COOP GRAIN"
+],
+"site":"ESTELLINE",
+"city":"Estelline",
+"st":"SD",
+"id":"ebkhrh3r6v",
+"src":[
+"known:1423"
+],
+"how":"name+town"
+},
+{
+"lic":"S ROSHOLT",
+"permit":"S",
+"cls":"A+VCS",
+"name":"F.W. COBS COMPANY, INC BSAINT ALBANS BAY, V B FARMERS COOPERATIVE ELEVATOR COMPANY-ROSHOLT",
+"names":[
+"F.W. COBS COMPANY, INC BSAINT ALBANS BAY, V B FARMERS COOPERATIVE ELEVATOR COMPANY-ROSHOLT",
+"F.W. COBS COMPANY, INC",
+"BSAINT ALBANS BAY, V B FARMERS COOPERATIVE ELEVATOR COMPANY-ROSHOLT"
+],
+"site":"ROSHOLT",
+"city":"Rosholt",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F ALCESTER",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FARMERS COOPERATIVE SOCIETY",
+"names":[
+"FARMERS COOPERATIVE SOCIETY"
+],
+"site":"ALCESTER",
+"city":"Alcester",
+"st":"SD",
+"id":"en2dfgb1dw",
+"src":[
+"known:Farmers Coop Society|Alcester|Alcester|SD"
+],
+"how":"name+town"
+},
+{
+"lic":"F BERESFORD",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FARMERS COOPERATIVE SOCIETY",
+"names":[
+"FARMERS COOPERATIVE SOCIETY"
+],
+"site":"BERESFORD",
+"city":"Beresford",
+"st":"SD",
+"id":"edy2eazz93",
+"src":[
+"reg:SD|farmerscooperativesociety|beresford"
+],
+"how":"name+town"
+},
+{
+"lic":"F WORTHING",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FARMERS COOPERATIVE SOCIETY",
+"names":[
+"FARMERS COOPERATIVE SOCIETY"
+],
+"site":"WORTHING",
+"city":"Worthing",
+"st":"SD",
+"id":"e7x1wsajbn",
+"src":[
+"known:Farmers Coop Society|Worthing|Worthing|SD"
+],
+"how":"name+town"
+},
+{
+"lic":"S ARTESIAN",
+"permit":"S",
+"cls":"A+VCS",
+"name":"FARMERS ELEVATOR COMPANY OF FORESTBURG",
+"names":[
+"FARMERS ELEVATOR COMPANY OF FORESTBURG",
+"FARMERS ELEVATOR COMPANY",
+"OF FORESTBURG"
+],
+"site":"ARTESIAN",
+"city":"Artesian",
+"st":"SD",
+"id":"a01107",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F HUMBOLDT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FARMERS ELEVATOR COMPANY OF HUMBOLDT",
+"names":[
+"FARMERS ELEVATOR COMPANY OF HUMBOLDT",
+"FARMERS ELEVATOR COMPANY",
+"OF HUMBOLDT"
+],
+"site":"HUMBOLDT",
+"city":"Humboldt",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S PLATTE",
+"permit":"S",
+"cls":"A+VCS",
+"name":"FARMERS ELEVATOR COMPANY OF PLATTE",
+"names":[
+"FARMERS ELEVATOR COMPANY OF PLATTE",
+"FARMERS ELEVATOR COMPANY",
+"OF PLATTE"
+],
+"site":"PLATTE",
+"city":"Platte",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ORIENT",
+"permit":"B",
+"cls":"B",
+"name":"FARMERS OIL COMPANY",
+"names":[
+"FARMERS OIL COMPANY"
+],
+"site":"ORIENT",
+"city":"Orient",
+"st":"SD",
+"id":"a01105",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"S FAULKTON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"FAULKTON GRAIN & FEED INC",
+"names":[
+"FAULKTON GRAIN & FEED INC"
+],
+"site":"FAULKTON",
+"city":"Faulkton",
+"st":"SD",
+"id":"eye5pjmkrr",
+"src":[
+"reg:SD|faulktongrainfeedinc|faulkton"
+],
+"how":"name+town"
+},
+{
+"lic":"B NEW UNDERWOOD",
+"permit":"B",
+"cls":"B",
+"name":"FMG FEED & SEED, LLC NEW UNDERWOOD AG SUPPLY",
+"names":[
+"FMG FEED & SEED, LLC NEW UNDERWOOD AG SUPPLY",
+"FMG FEED & SEED, LLC",
+"NEW UNDERWOOD AG SUPPLY"
+],
+"site":"NEW UNDERWOOD",
+"city":"New Underwood",
+"st":"SD",
+"id":"ezhvrencyr",
+"src":[
+"reg:SD|fmgfeedseedllcnewunderwoodagsupply|newunderwood"
+],
+"how":"name+town"
+},
+{
+"lic":"B STURGIS",
+"permit":"B",
+"cls":"B",
+"name":"FOOTHILLS SEED INC",
+"names":[
+"FOOTHILLS SEED INC"
+],
+"site":"STURGIS",
+"city":"Sturgis",
+"st":"SD",
+"id":"egkhp3q3vw",
+"src":[
+"reg:SD|foothillsseedinc|sturgis"
+],
+"how":"name+town"
+},
+{
+"lic":"B ARMOUR",
+"permit":"B",
+"cls":"A+VCS",
+"name":"FOUSEK FARMS & TRUCKING, LLC",
+"names":[
+"FOUSEK FARMS & TRUCKING, LLC"
+],
+"site":"ARMOUR",
+"city":"Armour",
+"st":"SD",
+"id":"et83svhrm4",
+"src":[
+"reg:SD|fousekfarmstruckingllc|armour"
+],
+"how":"name+town"
+},
+{
+"lic":"F WAGNER",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FOUSEK GRAINS LLC",
+"names":[
+"FOUSEK GRAINS LLC"
+],
+"site":"WAGNER",
+"city":"Wagner",
+"st":"SD",
+"id":"e8g34qb53f",
+"src":[
+"reg:SD|fousekgrainsllc|wagner"
+],
+"how":"name+town"
+},
+{
+"lic":"F FREDERICK",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREDERICK FARMERS ELEVATOR COOPERATIVE",
+"names":[
+"FREDERICK FARMERS ELEVATOR COOPERATIVE"
+],
+"site":"FREDERICK",
+"city":"Frederick",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F CANOVA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"CANOVA",
+"city":"Canova",
+"st":"SD",
+"id":"e9bnmkr23e",
+"src":[
+"reg:SD|fremarllc|canova"
+],
+"how":"name+town"
+},
+{
+"lic":"F DIMOCK",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"DIMOCK",
+"city":"Dimock",
+"st":"SD",
+"id":"e35ddp59rk",
+"src":[
+"reg:SD|fremarllc|dimock"
+],
+"how":"name+town"
+},
+{
+"lic":"F FREEMAN",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"FREEMAN",
+"city":"Freeman",
+"st":"SD",
+"id":"e0bmfkm8f6",
+"src":[
+"reg:SD|fremarllc|freeman"
+],
+"how":"name+town"
+},
+{
+"lic":"F LYONS",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"LYONS",
+"city":"Lyons",
+"st":"SD",
+"id":"exc5ptqmgq",
+"src":[
+"reg:SD|fremarllc|lyons"
+],
+"how":"name+town"
+},
+{
+"lic":"F MARION TERMINAL",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"MARION TERMINAL",
+"city":"Marion Terminal",
+"st":"SD",
+"id":"egykjqjw9y",
+"src":[
+"reg:SD|fremarllc|marionterminal"
+],
+"how":"name+town"
+},
+{
+"lic":"F MT VERNON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"MT VERNON",
+"city":"Mt Vernon",
+"st":"SD",
+"id":"ex5ryjzhm4",
+"src":[
+"reg:SD|fremarllc|mtvernon"
+],
+"how":"name+town"
+},
+{
+"lic":"F SALEM",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"SALEM",
+"city":"Salem",
+"st":"SD",
+"id":"erfts0cqpf",
+"src":[
+"reg:SD|fremarllc|salem"
+],
+"how":"name+town"
+},
+{
+"lic":"F VIBORG",
+"permit":"F",
+"cls":"A+VCS",
+"name":"FREMAR, LLC",
+"names":[
+"FREMAR, LLC"
+],
+"site":"VIBORG",
+"city":"Viborg",
+"st":"SD",
+"id":"e7rrw4h0ep",
+"src":[
+"reg:SD|fremarllc|viborg"
+],
+"how":"name+town"
+},
+{
+"lic":"B BRITTON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"FULL CIRCLE AG",
+"names":[
+"FULL CIRCLE AG"
+],
+"site":"BRITTON",
+"city":"Britton",
+"st":"SD",
+"id":"ecywnmw19y",
+"src":[
+"reg:SD|fullcircleag|britton"
+],
+"how":"name+town"
+},
+{
+"lic":"S GEDDES",
+"permit":"S",
+"cls":"A+VCS",
+"name":"GEDDES FARMERS COOPERATIVE",
+"names":[
+"GEDDES FARMERS COOPERATIVE"
+],
+"site":"GEDDES",
+"city":"Geddes",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B DEGRAFF",
+"permit":"B",
+"cls":"B",
+"name":"GLACIAL PLAINS COOPERATIVE",
+"names":[
+"GLACIAL PLAINS COOPERATIVE"
+],
+"site":"DEGRAFF",
+"city":"Degraff",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B BRIDGEWATER",
+"permit":"B",
+"cls":"B",
+"name":"GLANZER TRUCKING LLC",
+"names":[
+"GLANZER TRUCKING LLC"
+],
+"site":"BRIDGEWATER",
+"city":"Bridgewater",
+"st":"SD",
+"id":"eh43npddyb",
+"src":[
+"reg:SD|glanzertruckingllc|bridgewater"
+],
+"how":"name+town"
+},
+{
+"lic":"B HARROLD",
+"permit":"B",
+"cls":"A+VCS",
+"name":"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"names":[
+"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"GLOBAL HARVEST FOODS, LLC",
+"GLOBAL HARVEST FOODS AND PERFORMANCE SEED"
+],
+"site":"HARROLD",
+"city":"Harrold",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MIDLAND",
+"permit":"B",
+"cls":"A+VCS",
+"name":"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"names":[
+"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"GLOBAL HARVEST FOODS, LLC",
+"GLOBAL HARVEST FOODS AND PERFORMANCE SEED"
+],
+"site":"MIDLAND",
+"city":"Midland",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MILLER",
+"permit":"B",
+"cls":"A+VCS",
+"name":"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"names":[
+"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"GLOBAL HARVEST FOODS, LLC",
+"GLOBAL HARVEST FOODS AND PERFORMANCE SEED"
+],
+"site":"MILLER",
+"city":"Miller",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ROSCOE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"names":[
+"GLOBAL HARVEST FOODS, LLC GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+"GLOBAL HARVEST FOODS, LLC",
+"GLOBAL HARVEST FOODS AND PERFORMANCE SEED"
+],
+"site":"ROSCOE",
+"city":"Roscoe",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B EDEN PRAIRIE",
+"permit":"B",
+"cls":"B",
+"name":"GRAIN MILLERS INC",
+"names":[
+"GRAIN MILLERS INC"
+],
+"site":"EDEN PRAIRIE",
+"city":"Eden Prairie",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S YANKTON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"GROWMARK INC NEW CENTURY FS",
+"names":[
+"GROWMARK INC NEW CENTURY FS",
+"GROWMARK INC",
+"NEW CENTURY FS"
+],
+"site":"YANKTON",
+"city":"Yankton",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B FARGO",
+"permit":"B",
+"cls":"B",
+"name":"HALO COMMODITY COMPANY LLC",
+"names":[
+"HALO COMMODITY COMPANY LLC",
+"HALO COMMODITY COMPANY",
+"LLC"
+],
+"site":"FARGO",
+"city":"Fargo",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S HAYTI",
+"permit":"S",
+"cls":"A+VCS",
+"name":"HAMLIN COUNTY FARMERS COOP",
+"names":[
+"HAMLIN COUNTY FARMERS COOP"
+],
+"site":"HAYTI",
+"city":"Hayti",
+"st":"SD",
+"id":"e5bchk0mag",
+"src":[
+"reg:SD|hamlincountyfarmerscoop|hayti"
+],
+"how":"name+town"
+},
+{
+"lic":"S HAZEL",
+"permit":"S",
+"cls":"A+VCS",
+"name":"HAMLIN COUNTY FARMERS COOP",
+"names":[
+"HAMLIN COUNTY FARMERS COOP"
+],
+"site":"HAZEL",
+"city":"Hazel",
+"st":"SD",
+"id":"ed5xntkvvb",
+"src":[
+"reg:SD|hamlincountyfarmerscoop|hazel"
+],
+"how":"name+town"
+},
+{
+"lic":"B GRIMES",
+"permit":"B",
+"cls":"A",
+"name":"HAWKEYE COMMODITIES COMPANY",
+"names":[
+"HAWKEYE COMMODITIES COMPANY"
+],
+"site":"GRIMES",
+"city":"Grimes",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B OMAHA",
+"permit":"B",
+"cls":"B",
+"name":"HD COMMODITIES LLC",
+"names":[
+"HD COMMODITIES LLC"
+],
+"site":"OMAHA",
+"city":"Omaha",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F DELL RAPIDS",
+"permit":"F",
+"cls":"A+VCS",
+"name":"HEMMER GRAIN, LLC",
+"names":[
+"HEMMER GRAIN, LLC"
+],
+"site":"DELL RAPIDS",
+"city":"Dell Rapids",
+"st":"SD",
+"id":"exd4kh4yfq",
+"src":[
+"reg:SD|hemmergrainllc|dellrapids"
+],
+"how":"name+town"
+},
+{
+"lic":"B HENDRICKS",
+"permit":"B",
+"cls":"A+VCS",
+"name":"HENDRICKS FARMERS ELEVATOR ASSOC.",
+"names":[
+"HENDRICKS FARMERS ELEVATOR ASSOC."
+],
+"site":"HENDRICKS",
+"city":"Hendricks",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B KIMBALL",
+"permit":"B",
+"cls":"B",
+"name":"HERBERT GOSSEL & SONS KIMBALL GRAIN CO",
+"names":[
+"HERBERT GOSSEL & SONS KIMBALL GRAIN CO"
+],
+"site":"KIMBALL",
+"city":"Kimball",
+"st":"SD",
+"id":"e5jz31smm8",
+"src":[
+"reg:SD|herbertgosselsonskimballgrainco|kimball"
+],
+"how":"name+town"
+},
+{
+"lic":"B FARGO",
+"permit":"B",
+"cls":"A+VCS",
+"name":"HESCO GRAINS LLC",
+"names":[
+"HESCO GRAINS LLC"
+],
+"site":"FARGO",
+"city":"Fargo",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WATERTOWN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"HESCO GRAINS LLC",
+"names":[
+"HESCO GRAINS LLC"
+],
+"site":"WATERTOWN",
+"city":"Watertown",
+"st":"SD",
+"id":"ejw15q9sff",
+"src":[
+"reg:SD|hescograinsllc|watertown"
+],
+"how":"name+town"
+},
+{
+"lic":"B CODY",
+"permit":"B",
+"cls":"B",
+"name":"HIGH COUNTRY MERCANTILE",
+"names":[
+"HIGH COUNTRY MERCANTILE"
+],
+"site":"CODY",
+"city":"Cody",
+"st":"WY",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MITCHELL",
+"permit":"B",
+"cls":"A+VCS",
+"name":"HIGH PLAINS PROCESSING LLC",
+"names":[
+"HIGH PLAINS PROCESSING LLC"
+],
+"site":"MITCHELL",
+"city":"Mitchell",
+"st":"SD",
+"id":"e1n415kvga",
+"src":[
+"reg:SD|highplainsprocessingllc|mitchell"
+],
+"how":"name+town"
+},
+{
+"lic":"S HOVEN",
+"permit":"S",
+"cls":"A+VCS",
+"name":"HOVEN EQUITY EXCHANGE",
+"names":[
+"HOVEN EQUITY EXCHANGE"
+],
+"site":"HOVEN",
+"city":"Hoven",
+"st":"SD",
+"id":"egcf3re172",
+"src":[
+"reg:SD|hovenequityexchange|hoven"
+],
+"how":"name+town"
+},
+{
+"lic":"S HOWARD",
+"permit":"S",
+"cls":"A+VCS",
+"name":"HOWARD FARMERS COOPERATIVE ASSOCIATION",
+"names":[
+"HOWARD FARMERS COOPERATIVE ASSOCIATION"
+],
+"site":"HOWARD",
+"city":"Howard",
+"st":"SD",
+"id":"a00428",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"B MCLAUGHLIN",
+"permit":"B",
+"cls":"B",
+"name":"HOWE SEEDS INC",
+"names":[
+"HOWE SEEDS INC"
+],
+"site":"MCLAUGHLIN",
+"city":"Mclaughlin",
+"st":"SD",
+"id":"e4fhyywx8k",
+"src":[
+"reg:SD|howeseedsinc|mclaughlin"
+],
+"how":"name+town"
+},
+{
+"lic":"B BLUE SPRINGS",
+"permit":"B",
+"cls":"B",
+"name":"JGL COMMODITIES US LTD JGL GRAIN",
+"names":[
+"JGL COMMODITIES US LTD JGL GRAIN"
+],
+"site":"BLUE SPRINGS",
+"city":"Blue Springs",
+"st":"MO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CANTON",
+"permit":"B",
+"cls":"B",
+"name":"JOHNSON FEED INC",
+"names":[
+"JOHNSON FEED INC"
+],
+"site":"CANTON",
+"city":"Canton",
+"st":"SD",
+"id":"es33cz50xq",
+"src":[
+"reg:SD|johnsonfeedinc|canton"
+],
+"how":"name+town"
+},
+{
+"lic":"B WINNER",
+"permit":"B",
+"cls":"B",
+"name":"KAISER TRUCKING INC",
+"names":[
+"KAISER TRUCKING INC"
+],
+"site":"WINNER",
+"city":"Winner",
+"st":"SD",
+"id":"e6xvbjasme",
+"src":[
+"reg:SD|kaisertruckinginc|winner"
+],
+"how":"name+town"
+},
+{
+"lic":"S KAYLOR",
+"permit":"S",
+"cls":"A+VCS",
+"name":"KAYLOR AGRISERVICES INC",
+"names":[
+"KAYLOR AGRISERVICES INC"
+],
+"site":"KAYLOR",
+"city":"Kaylor",
+"st":"SD",
+"id":"e7qz5sqyht",
+"src":[
+"reg:SD|kayloragriservicesinc|kaylor"
+],
+"how":"name+town"
+},
+{
+"lic":"S PARKER",
+"permit":"S",
+"cls":"A+VCS",
+"name":"KAYLOR AGRISERVICES INC",
+"names":[
+"KAYLOR AGRISERVICES INC"
+],
+"site":"PARKER",
+"city":"Parker",
+"st":"SD",
+"id":"ev1k584z8r",
+"src":[
+"reg:SD|kayloragriservicesinc|parker"
+],
+"how":"name+town"
+},
+{
+"lic":"S PARKSTON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"KAYLOR AGRISERVICES INC",
+"names":[
+"KAYLOR AGRISERVICES INC"
+],
+"site":"PARKSTON",
+"city":"Parkston",
+"st":"SD",
+"id":"ezn4pvnr5w",
+"src":[
+"reg:SD|kayloragriservicesinc|parkston"
+],
+"how":"name+town"
+},
+{
+"lic":"S TABOR",
+"permit":"S",
+"cls":"A+VCS",
+"name":"KAYLOR AGRISERVICES INC",
+"names":[
+"KAYLOR AGRISERVICES INC"
+],
+"site":"TABOR",
+"city":"Tabor",
+"st":"SD",
+"id":"exx2cp8a2w",
+"src":[
+"known:2620"
+],
+"how":"name+town"
+},
+{
+"lic":"B THORNDALE",
+"permit":"B",
+"cls":"B",
+"name":"KENSON GRAIN COMPANY, LP",
+"names":[
+"KENSON GRAIN COMPANY, LP"
+],
+"site":"THORNDALE",
+"city":"Thorndale",
+"st":"TX",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F LABOLT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LABOLT FARMERS GRAIN COMPANY",
+"names":[
+"LABOLT FARMERS GRAIN COMPANY"
+],
+"site":"LABOLT",
+"city":"Labolt",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F NASSAU",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LABOLT FARMERS GRAIN COMPANY",
+"names":[
+"LABOLT FARMERS GRAIN COMPANY"
+],
+"site":"NASSAU",
+"city":"Nassau",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F SOUTH SHORE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LABOLT FARMERS GRAIN COMPANY",
+"names":[
+"LABOLT FARMERS GRAIN COMPANY"
+],
+"site":"SOUTH SHORE",
+"city":"South Shore",
+"st":"SD",
+"id":"ec65xrpvr3",
+"src":[
+"reg:SD|laboltfarmersgrainco|southshore"
+],
+"how":"name+town"
+},
+{
+"lic":"F WAUBAY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LABOLT FARMERS GRAIN COMPANY",
+"names":[
+"LABOLT FARMERS GRAIN COMPANY"
+],
+"site":"WAUBAY",
+"city":"Waubay",
+"st":"SD",
+"id":"evzev3bx5j",
+"src":[
+"reg:SD|laboltfarmersgraincompany|waubay"
+],
+"how":"name+town"
+},
+{
+"lic":"F WAVERLY",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LABOLT FARMERS GRAIN COMPANY",
+"names":[
+"LABOLT FARMERS GRAIN COMPANY"
+],
+"site":"WAVERLY",
+"city":"Waverly",
+"st":"SD",
+"id":"etmwj0z9ec",
+"src":[
+"reg:SD|laboltfarmersgrainco|waverly"
+],
+"how":"name+town"
+},
+{
+"lic":"B CROOKSTON",
+"permit":"B",
+"cls":"B",
+"name":"LABUDDE GROUP INC",
+"names":[
+"LABUDDE GROUP INC"
+],
+"site":"CROOKSTON",
+"city":"Crookston",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F LAKE ANDES",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LAKE ANDES FARMERS COOPERATIVE CO",
+"names":[
+"LAKE ANDES FARMERS COOPERATIVE CO"
+],
+"site":"LAKE ANDES",
+"city":"Lake Andes",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S LAKE NORDEN",
+"permit":"S",
+"cls":"A+VCS",
+"name":"LAKE NORDEN FARMERS ELEVATOR CO",
+"names":[
+"LAKE NORDEN FARMERS ELEVATOR CO"
+],
+"site":"LAKE NORDEN",
+"city":"Lake Norden",
+"st":"SD",
+"id":"eskeyh6zy9",
+"src":[
+"lakenordenfarmerselevator-lakenorden"
+],
+"how":"name+town"
+},
+{
+"lic":"B VALE",
+"permit":"B",
+"cls":"B",
+"name":"LEBER AG SERVICES LLC",
+"names":[
+"LEBER AG SERVICES LLC"
+],
+"site":"VALE",
+"city":"Vale",
+"st":"SD",
+"id":"ewvec07bts",
+"src":[
+"reg:SD|leberagservicesllc|vale"
+],
+"how":"name+town"
+},
+{
+"lic":"F BATESLAND",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LEGACY COOPERATIVE",
+"names":[
+"LEGACY COOPERATIVE"
+],
+"site":"BATESLAND",
+"city":"Batesland",
+"st":"SD",
+"id":"etpqyrkedg",
+"src":[
+"reg:SD|legacycooperative|batesland"
+],
+"how":"name+town"
+},
+{
+"lic":"F HEMINGFORD",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LEGACY COOPERATIVE",
+"names":[
+"LEGACY COOPERATIVE"
+],
+"site":"HEMINGFORD",
+"city":"Hemingford",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F SWETT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LEGACY COOPERATIVE",
+"names":[
+"LEGACY COOPERATIVE"
+],
+"site":"SWETT",
+"city":"Swett",
+"st":"SD",
+"id":"a01110",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F LESTERVILLE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LESTERVILLE FEED & GRAIN INC",
+"names":[
+"LESTERVILLE FEED & GRAIN INC"
+],
+"site":"LESTERVILLE",
+"city":"Lesterville",
+"st":"SD",
+"id":"a01111",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F SPRINGFIELD",
+"permit":"F",
+"cls":"A+VCS",
+"name":"LESTERVILLE FEED & GRAIN INC",
+"names":[
+"LESTERVILLE FEED & GRAIN INC"
+],
+"site":"SPRINGFIELD",
+"city":"Springfield",
+"st":"SD",
+"id":"egb27k7kh2",
+"src":[
+"reg:SD|lestervillefeedgraininc|springfield"
+],
+"how":"name+town"
+},
+{
+"lic":"B BISMARCK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"LIGHTHOUSE COMMODITIES, LLC",
+"names":[
+"LIGHTHOUSE COMMODITIES, LLC"
+],
+"site":"BISMARCK",
+"city":"Bismarck",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S ABERDEEN",
+"permit":"S",
+"cls":"B",
+"name":"LIVESTOCK SPECIALISTS INC",
+"names":[
+"LIVESTOCK SPECIALISTS INC"
+],
+"site":"ABERDEEN",
+"city":"Aberdeen",
+"st":"SD",
+"id":"exd9gb56q3",
+"src":[
+"reg:SD|livestockspecialistsinc|aberdeen"
+],
+"how":"name+town"
+},
+{
+"lic":"B KANSAS CITY",
+"permit":"B",
+"cls":"A",
+"name":"LOUIS DREYFUS COMPANY LLC",
+"names":[
+"LOUIS DREYFUS COMPANY LLC",
+"LOUIS DREYFUS COMPANY",
+"LLC"
+],
+"site":"KANSAS CITY",
+"city":"Kansas City",
+"st":"MO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PORT ALLEN",
+"permit":"B",
+"cls":"A",
+"name":"LOUIS DREYFUS COMPANY LLC",
+"names":[
+"LOUIS DREYFUS COMPANY LLC",
+"LOUIS DREYFUS COMPANY",
+"LLC"
+],
+"site":"PORT ALLEN",
+"city":"Port Allen",
+"st":"LA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B SEATTLE",
+"permit":"B",
+"cls":"A",
+"name":"LOUIS DREYFUS COMPANY LLC",
+"names":[
+"LOUIS DREYFUS COMPANY LLC",
+"LOUIS DREYFUS COMPANY",
+"LLC"
+],
+"site":"SEATTLE",
+"city":"Seattle",
+"st":"WA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WILTON",
+"permit":"B",
+"cls":"A",
+"name":"LOUIS DREYFUS COMPANY LLC",
+"names":[
+"LOUIS DREYFUS COMPANY LLC",
+"LOUIS DREYFUS COMPANY",
+"LLC"
+],
+"site":"WILTON",
+"city":"Wilton",
+"st":"CT",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B GROTON",
+"permit":"B",
+"cls":"B",
+"name":"LW SALES, INC.",
+"names":[
+"LW SALES, INC."
+],
+"site":"GROTON",
+"city":"Groton",
+"st":"SD",
+"id":"er46w8mx0t",
+"src":[
+"reg:SD|lwsalesinc|groton"
+],
+"how":"name+town"
+},
+{
+"lic":"S MADISON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"MADISON FARMERS ELEVATOR COMPANY",
+"names":[
+"MADISON FARMERS ELEVATOR COMPANY"
+],
+"site":"MADISON",
+"city":"Madison",
+"st":"SD",
+"id":"a01113",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"S RAMONA",
+"permit":"S",
+"cls":"A+VCS",
+"name":"MADISON FARMERS ELEVATOR COMPANY",
+"names":[
+"MADISON FARMERS ELEVATOR COMPANY"
+],
+"site":"RAMONA",
+"city":"Ramona",
+"st":"SD",
+"id":"epmt5nr6tq",
+"src":[
+"known:3000"
+],
+"how":"name+town"
+},
+{
+"lic":"B EDEN PRAIRIE",
+"permit":"B",
+"cls":"B",
+"name":"MERUS, LLC",
+"names":[
+"MERUS, LLC"
+],
+"site":"EDEN PRAIRIE",
+"city":"Eden Prairie",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B BROOKINGS",
+"permit":"B",
+"cls":"A",
+"name":"MILLBORN SEEDS INC MILLBORN SEEDS/MILLBORN",
+"names":[
+"MILLBORN SEEDS INC MILLBORN SEEDS/MILLBORN",
+"MILLBORN SEEDS INC",
+"MILLBORN SEEDS/MILLBORN"
+],
+"site":"BROOKINGS",
+"city":"Brookings",
+"st":"SD",
+"id":"e600r28nq5",
+"src":[
+"reg:SD|millbornseedsincmillbornseedsmillborn|brookings"
+],
+"how":"name+town"
+},
+{
+"lic":"B SHERMAN",
+"permit":"B",
+"cls":"A",
+"name":"MILLBORN SEEDS INC MILLBORN SEEDS/MILLBORN",
+"names":[
+"MILLBORN SEEDS INC MILLBORN SEEDS/MILLBORN",
+"MILLBORN SEEDS INC",
+"MILLBORN SEEDS/MILLBORN"
+],
+"site":"SHERMAN",
+"city":"Sherman",
+"st":"SD",
+"id":"eszhf0p5d1",
+"src":[
+"reg:SD|millbornseedsincmillbornseedsmillborn|sherman"
+],
+"how":"name+town"
+},
+{
+"lic":"B BRANDON",
+"permit":"B",
+"cls":"B",
+"name":"MILLS & MILLER INC",
+"names":[
+"MILLS & MILLER INC"
+],
+"site":"BRANDON",
+"city":"Brandon",
+"st":"SD",
+"id":"e6rk89zh9v",
+"src":[
+"reg:SD|millsmillerinc|brandon"
+],
+"how":"name+town"
+},
+{
+"lic":"B ABERDEEN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"NATURAL DAKOTA SOY LLC",
+"names":[
+"NATURAL DAKOTA SOY LLC"
+],
+"site":"ABERDEEN",
+"city":"Aberdeen",
+"st":"SD",
+"id":"eprwvmjbaz",
+"src":[
+"reg:SD|naturaldakotasoyllc|aberdeen"
+],
+"how":"name+town"
+},
+{
+"lic":"B GOLDEN VALLEY",
+"permit":"B",
+"cls":"B",
+"name":"NATURE'S ORGANIC GRIST, LLC",
+"names":[
+"NATURE'S ORGANIC GRIST, LLC"
+],
+"site":"GOLDEN VALLEY",
+"city":"Golden Valley",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F BEAVER CREEK",
+"permit":"F",
+"cls":"A+VCS",
+"name":"NEW VISION CO-OP",
+"names":[
+"NEW VISION CO-OP"
+],
+"site":"BEAVER CREEK",
+"city":"Beaver Creek",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HILLS",
+"permit":"F",
+"cls":"A+VCS",
+"name":"NEW VISION CO-OP",
+"names":[
+"NEW VISION CO-OP"
+],
+"site":"HILLS",
+"city":"Hills",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F MAGNOLIA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"NEW VISION CO-OP",
+"names":[
+"NEW VISION CO-OP"
+],
+"site":"MAGNOLIA",
+"city":"Magnolia",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B AMES",
+"permit":"B",
+"cls":"B",
+"name":"NFO MEMBERS GRAIN INC NFORGANICS",
+"names":[
+"NFO MEMBERS GRAIN INC NFORGANICS",
+"NFO MEMBERS GRAIN INC",
+"NFORGANICS"
+],
+"site":"AMES",
+"city":"Ames",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CASSELTON",
+"permit":"B",
+"cls":"A",
+"name":"NORTH DAKOTA SOYBEAN PROCESSORS LLC",
+"names":[
+"NORTH DAKOTA SOYBEAN PROCESSORS LLC"
+],
+"site":"CASSELTON",
+"city":"Casselton",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MAPLETON",
+"permit":"B",
+"cls":"B",
+"name":"NTLS LLC",
+"names":[
+"NTLS LLC"
+],
+"site":"MAPLETON",
+"city":"Mapleton",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MARION",
+"permit":"B",
+"cls":"A+VCS",
+"name":"NUGEN ENERGY, LLC",
+"names":[
+"NUGEN ENERGY, LLC"
+],
+"site":"MARION",
+"city":"Marion",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B BRISTOL",
+"permit":"B",
+"cls":"B",
+"name":"NUSEED NUTRITIONAL US INC",
+"names":[
+"NUSEED NUTRITIONAL US INC"
+],
+"site":"BRISTOL",
+"city":"Bristol",
+"st":"SD",
+"id":"e24q0gaq6s",
+"src":[
+"reg:SD|nuseednutritionalusinc|bristol"
+],
+"how":"name+town"
+},
+{
+"lic":"B CLARK",
+"permit":"B",
+"cls":"B",
+"name":"NUSEED NUTRITIONAL US INC",
+"names":[
+"NUSEED NUTRITIONAL US INC"
+],
+"site":"CLARK",
+"city":"Clark",
+"st":"SD",
+"id":"ezjahnp46b",
+"src":[
+"reg:SD|nuseednutritionalusinc|clark"
+],
+"how":"name+town"
+},
+{
+"lic":"F ONIDA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"OAHE GRAIN CORPORATION",
+"names":[
+"OAHE GRAIN CORPORATION"
+],
+"site":"ONIDA",
+"city":"Onida",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B HENDRICKS",
+"permit":"B",
+"cls":"B",
+"name":"OCF SEEDS LLC",
+"names":[
+"OCF SEEDS LLC"
+],
+"site":"HENDRICKS",
+"city":"Hendricks",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B SAN FRANCISCO",
+"permit":"B",
+"cls":"A+VCS",
+"name":"OILSEEDS INTERNATIONAL, LTD",
+"names":[
+"OILSEEDS INTERNATIONAL, LTD"
+],
+"site":"SAN FRANCISCO",
+"city":"San Francisco",
+"st":"CA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WATERTOWN",
+"permit":"B",
+"cls":"B",
+"name":"ORGANIC TRADE SOLUTIONS INC",
+"names":[
+"ORGANIC TRADE SOLUTIONS INC"
+],
+"site":"WATERTOWN",
+"city":"Watertown",
+"st":"SD",
+"id":"eetx88ebz4",
+"src":[
+"reg:SD|organictradesolutionsinc|watertown"
+],
+"how":"name+town"
+},
+{
+"lic":"B GREELEY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"names":[
+"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"PENNINGTON SEED INC",
+"PPK1, PPK2, PPK3, D&D COMMODITIES"
+],
+"site":"GREELEY",
+"city":"Greeley",
+"st":"CO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B GREENFIELD",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"names":[
+"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"PENNINGTON SEED INC",
+"PPK1, PPK2, PPK3, D&D COMMODITIES"
+],
+"site":"GREENFIELD",
+"city":"Greenfield",
+"st":"MO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MADISON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"names":[
+"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"PENNINGTON SEED INC",
+"PPK1, PPK2, PPK3, D&D COMMODITIES"
+],
+"site":"MADISON",
+"city":"Madison",
+"st":"GA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B SIDNEY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"names":[
+"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"PENNINGTON SEED INC",
+"PPK1, PPK2, PPK3, D&D COMMODITIES"
+],
+"site":"SIDNEY",
+"city":"Sidney",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B STEPHEN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"names":[
+"PENNINGTON SEED INC PPK1, PPK2, PPK3, D&D COMMODITIES",
+"PENNINGTON SEED INC",
+"PPK1, PPK2, PPK3, D&D COMMODITIES"
+],
+"site":"STEPHEN",
+"city":"Stephen",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CHAMBERLAIN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PHARMCO INDUSTRIES, INC",
+"names":[
+"PHARMCO INDUSTRIES, INC"
+],
+"site":"CHAMBERLAIN",
+"city":"Chamberlain",
+"st":"SD",
+"id":"esbyx04xbc",
+"src":[
+"reg:SD|pharmcoindustriesinc|chamberlain"
+],
+"how":"name+town"
+},
+{
+"lic":"B KIMBALL (PARAGON)",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PHARMCO INDUSTRIES, INC",
+"names":[
+"PHARMCO INDUSTRIES, INC"
+],
+"site":"KIMBALL (PARAGON)",
+"city":"Kimball",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PLATTE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PHARMCO INDUSTRIES, INC",
+"names":[
+"PHARMCO INDUSTRIES, INC"
+],
+"site":"PLATTE",
+"city":"Platte",
+"st":"SD",
+"id":"ebtmkjy31g",
+"src":[
+"reg:SD|pharmcoindustriesinc|platte"
+],
+"how":"name+town"
+},
+{
+"lic":"B WINNER",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PHARMCO INDUSTRIES, INC",
+"names":[
+"PHARMCO INDUSTRIES, INC"
+],
+"site":"WINNER",
+"city":"Winner",
+"st":"SD",
+"id":"e9gfxpnc24",
+"src":[
+"reg:SD|pharmcoindustriesinc|winner"
+],
+"how":"name+town"
+},
+{
+"lic":"B BIG STONE CITY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"POET GRAIN, LLC",
+"names":[
+"POET GRAIN, LLC"
+],
+"site":"BIG STONE CITY",
+"city":"Big Stone City",
+"st":"SD",
+"id":"eqdsh3js6d",
+"src":[
+"poetgrain-bigstonecity"
+],
+"how":"name+town"
+},
+{
+"lic":"B CHANCELLOR",
+"permit":"B",
+"cls":"A+VCS",
+"name":"POET GRAIN, LLC",
+"names":[
+"POET GRAIN, LLC"
+],
+"site":"CHANCELLOR",
+"city":"Chancellor",
+"st":"SD",
+"id":"e9c3ks2ctg",
+"src":[
+"poetgrain-chancellorsd"
+],
+"how":"name+town"
+},
+{
+"lic":"B GROTON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"POET GRAIN, LLC",
+"names":[
+"POET GRAIN, LLC"
+],
+"site":"GROTON",
+"city":"Groton",
+"st":"SD",
+"id":"en7tx5098r",
+"src":[
+"poetgrain-grotonsd"
+],
+"how":"name+town"
+},
+{
+"lic":"B HUDSON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"POET GRAIN, LLC",
+"names":[
+"POET GRAIN, LLC"
+],
+"site":"HUDSON",
+"city":"Hudson",
+"st":"SD",
+"id":"e9hzhqta0w",
+"src":[
+"poetgrain-hudsonsd"
+],
+"how":"name+town"
+},
+{
+"lic":"B MITCHELL",
+"permit":"B",
+"cls":"A+VCS",
+"name":"POET GRAIN, LLC",
+"names":[
+"POET GRAIN, LLC"
+],
+"site":"MITCHELL",
+"city":"Mitchell",
+"st":"SD",
+"id":"eec1phfv7w",
+"src":[
+"poetgrain-mitchellsd"
+],
+"how":"name+town"
+},
+{
+"lic":"B SCOTLAND",
+"permit":"B",
+"cls":"A+VCS",
+"name":"POET GRAIN, LLC",
+"names":[
+"POET GRAIN, LLC"
+],
+"site":"SCOTLAND",
+"city":"Scotland",
+"st":"SD",
+"id":"e69mfwqn20",
+"src":[
+"poetgrain-scotlandsd"
+],
+"how":"name+town"
+},
+{
+"lic":"F ARLINGTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"ARLINGTON",
+"city":"Arlington",
+"st":"SD",
+"id":"e2bzp6dyj7",
+"src":[
+"prairieagpartners-arlington"
+],
+"how":"name+town"
+},
+{
+"lic":"F BADGER",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"BADGER",
+"city":"Badger",
+"st":"SD",
+"id":"e8c3swrs64",
+"src":[
+"prairieagpartners-badger"
+],
+"how":"name+town"
+},
+{
+"lic":"F BANCROFT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"BANCROFT",
+"city":"Bancroft",
+"st":"SD",
+"id":"efb80709x6",
+"src":[
+"prairieagpartners-bancroft"
+],
+"how":"name+town"
+},
+{
+"lic":"F CARTHAGE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"CARTHAGE",
+"city":"Carthage",
+"st":"SD",
+"id":"ek51xkkma7",
+"src":[
+"prairieagpartners-carthage"
+],
+"how":"name+town"
+},
+{
+"lic":"F DE SMET",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"DE SMET",
+"city":"De Smet",
+"st":"SD",
+"id":"ecwmj15z3s",
+"src":[
+"prairieagpartners-desmet"
+],
+"how":"name+town"
+},
+{
+"lic":"F LAKE PRESTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"LAKE PRESTON",
+"city":"Lake Preston",
+"st":"SD",
+"id":"e861dnvsyv",
+"src":[
+"prairieagpartners-lakepreston"
+],
+"how":"name+town"
+},
+{
+"lic":"F OLDHAM",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE AG PARTNERS",
+"names":[
+"PRAIRIE AG PARTNERS"
+],
+"site":"OLDHAM",
+"city":"Oldham",
+"st":"SD",
+"id":"exg2hhnn5k",
+"src":[
+"prairieagpartners-oldham"
+],
+"how":"name+town"
+},
+{
+"lic":"F HARROLD EAST",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE GRAIN PARTNERS LLC",
+"names":[
+"PRAIRIE GRAIN PARTNERS LLC"
+],
+"site":"HARROLD EAST",
+"city":"Harrold East",
+"st":"SD",
+"id":"em3ppsz085",
+"src":[
+"reg:SD|prairiegrainpartnersllc|harroldeast"
+],
+"how":"name+town"
+},
+{
+"lic":"F HARROLD WEST",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE GRAIN PARTNERS LLC",
+"names":[
+"PRAIRIE GRAIN PARTNERS LLC"
+],
+"site":"HARROLD WEST",
+"city":"Harrold West",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F HITCHCOCK-TULARE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE GRAIN PARTNERS LLC",
+"names":[
+"PRAIRIE GRAIN PARTNERS LLC"
+],
+"site":"HITCHCOCK-TULARE",
+"city":"Hitchcock-tulare",
+"st":"SD",
+"id":"a01117",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F MILLER",
+"permit":"F",
+"cls":"A+VCS",
+"name":"PRAIRIE GRAIN PARTNERS LLC",
+"names":[
+"PRAIRIE GRAIN PARTNERS LLC"
+],
+"site":"MILLER",
+"city":"Miller",
+"st":"SD",
+"id":"ebgmxnvdsp",
+"src":[
+"reg:SD|prairiegrainpartnersllc|miller"
+],
+"how":"name+town"
+},
+{
+"lic":"S NUNDA",
+"permit":"S",
+"cls":"A",
+"name":"PRAIRIE QUEEN MILL, LLC",
+"names":[
+"PRAIRIE QUEEN MILL, LLC"
+],
+"site":"NUNDA",
+"city":"Nunda",
+"st":"SD",
+"id":"egaswa0sta",
+"src":[
+"reg:SD|prairiequeenmillllc|nunda"
+],
+"how":"name+town"
+},
+{
+"lic":"S PLATTE",
+"permit":"S",
+"cls":"B",
+"name":"PRANGER'S FEED MILL, INC",
+"names":[
+"PRANGER'S FEED MILL, INC"
+],
+"site":"PLATTE",
+"city":"Platte",
+"st":"SD",
+"id":"e9m2ybq60n",
+"src":[
+"reg:SD|prangersfeedmillinc|platte"
+],
+"how":"name+town"
+},
+{
+"lic":"S COLOME",
+"permit":"S",
+"cls":"B",
+"name":"PREMIER AG LLC",
+"names":[
+"PREMIER AG LLC"
+],
+"site":"COLOME",
+"city":"Colome",
+"st":"SD",
+"id":"ebhjzvt0x5",
+"src":[
+"reg:SD|premieragllc|colome"
+],
+"how":"name+town"
+},
+{
+"lic":"B WOONSOCKET",
+"permit":"B",
+"cls":"B",
+"name":"PRO HAUL LLC",
+"names":[
+"PRO HAUL LLC"
+],
+"site":"WOONSOCKET",
+"city":"Woonsocket",
+"st":"SD",
+"id":"ed1jg73336",
+"src":[
+"reg:SD|prohaulllc|woonsocket"
+],
+"how":"name+town"
+},
+{
+"lic":"B LUVERNE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PROFESSIONAL AG HEDGING LLC",
+"names":[
+"PROFESSIONAL AG HEDGING LLC"
+],
+"site":"LUVERNE",
+"city":"Luverne",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B SHELDON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"PROFESSIONAL AG HEDGING LLC",
+"names":[
+"PROFESSIONAL AG HEDGING LLC"
+],
+"site":"SHELDON",
+"city":"Sheldon",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S FREEMAN",
+"permit":"S",
+"cls":"B",
+"name":"RALPH'S FEED, INC",
+"names":[
+"RALPH'S FEED, INC"
+],
+"site":"FREEMAN",
+"city":"Freeman",
+"st":"SD",
+"id":"e3r0krwy30",
+"src":[
+"reg:SD|ralphsfeedinc|freeman"
+],
+"how":"name+town"
+},
+{
+"lic":"B CENTERVILLE",
+"permit":"B",
+"cls":"B",
+"name":"RANDAL HUOT",
+"names":[
+"RANDAL HUOT"
+],
+"site":"CENTERVILLE",
+"city":"Centerville",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S MADISON",
+"permit":"S",
+"cls":"A+VCS",
+"name":"RED HORSE SEED PRODUCTION INC DOMESTIC ELEVATOR",
+"names":[
+"RED HORSE SEED PRODUCTION INC DOMESTIC ELEVATOR",
+"RED HORSE SEED PRODUCTION INC",
+"DOMESTIC ELEVATOR"
+],
+"site":"MADISON",
+"city":"Madison",
+"st":"SD",
+"id":"ewy2m6dcqh",
+"src":[
+"reg:SD|redhorseseedproductionincdomesticelevator|madison"
+],
+"how":"name+town"
+},
+{
+"lic":"B FARGO",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RED RIVER COMMODITIES INC",
+"names":[
+"RED RIVER COMMODITIES INC"
+],
+"site":"FARGO",
+"city":"Fargo",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B JAMESTOWN",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RED RIVER COMMODITIES INC",
+"names":[
+"RED RIVER COMMODITIES INC"
+],
+"site":"JAMESTOWN",
+"city":"Jamestown",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B LUBBOCK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RED RIVER COMMODITIES INC",
+"names":[
+"RED RIVER COMMODITIES INC"
+],
+"site":"LUBBOCK",
+"city":"Lubbock",
+"st":"TX",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ROSHOLT",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RED RIVER ENERGY LLC",
+"names":[
+"RED RIVER ENERGY LLC"
+],
+"site":"ROSHOLT",
+"city":"Rosholt",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S REVILLO",
+"permit":"S",
+"cls":"A+VCS",
+"name":"REVILLO FARMERS ELEVATOR",
+"names":[
+"REVILLO FARMERS ELEVATOR"
+],
+"site":"REVILLO",
+"city":"Revillo",
+"st":"SD",
+"id":"epvezbwh2b",
+"src":[
+"revillofarmers-revillo"
+],
+"how":"name+town"
+},
+{
+"lic":"B DWIGHT",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RICHLAND IFC, INC",
+"names":[
+"RICHLAND IFC, INC"
+],
+"site":"DWIGHT",
+"city":"Dwight",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B FOXHOME",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RICHLAND IFC, INC",
+"names":[
+"RICHLAND IFC, INC"
+],
+"site":"FOXHOME",
+"city":"Foxhome",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ONIDA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RING-NECK ENERGY & FEED, LLC RINGNECK ENERGY LLC",
+"names":[
+"RING-NECK ENERGY & FEED, LLC RINGNECK ENERGY LLC",
+"RING-NECK ENERGY & FEED, LLC",
+"RINGNECK ENERGY LLC"
+],
+"site":"ONIDA",
+"city":"Onida",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B DAVENPORT",
+"permit":"B",
+"cls":"A+VCS",
+"name":"RIVER VALLEY COOPERATIVE",
+"names":[
+"RIVER VALLEY COOPERATIVE"
+],
+"site":"DAVENPORT",
+"city":"Davenport",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B SIOUX FALLS",
+"permit":"B",
+"cls":"B",
+"name":"ROLLING PRAIRIE GRAIN COMPANY INC",
+"names":[
+"ROLLING PRAIRIE GRAIN COMPANY INC",
+"ROLLING PRAIRIE GRAIN COMPANY",
+"INC"
+],
+"site":"SIOUX FALLS",
+"city":"Sioux Falls",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B OMAHA",
+"permit":"B",
+"cls":"B",
+"name":"S&G COMMODITIES, LLC",
+"names":[
+"S&G COMMODITIES, LLC"
+],
+"site":"OMAHA",
+"city":"Omaha",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CURRIE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SCHMITZ GRAIN INC",
+"names":[
+"SCHMITZ GRAIN INC"
+],
+"site":"CURRIE",
+"city":"Currie",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PLATTE",
+"permit":"B",
+"cls":"B",
+"name":"SEED EXCHANGE, LLC",
+"names":[
+"SEED EXCHANGE, LLC"
+],
+"site":"PLATTE",
+"city":"Platte",
+"st":"SD",
+"id":"eykr0dynfe",
+"src":[
+"reg:SD|seedexchangellc|platte"
+],
+"how":"name+town"
+},
+{
+"lic":"B WATERTOWN",
+"permit":"B",
+"cls":"B",
+"name":"SEXAUER SEED CO. LLC",
+"names":[
+"SEXAUER SEED CO. LLC",
+"SEXAUER SEED CO.",
+"LLC"
+],
+"site":"WATERTOWN",
+"city":"Watertown",
+"st":"SD",
+"id":"ehnjxek83b",
+"src":[
+"reg:SD|sexauerseedcollc|watertown"
+],
+"how":"name+town"
+},
+{
+"lic":"S SINAI",
+"permit":"S",
+"cls":"A+VCS",
+"name":"SINAI COOPERATIVE ELEVATOR COMPANY",
+"names":[
+"SINAI COOPERATIVE ELEVATOR COMPANY"
+],
+"site":"SINAI",
+"city":"Sinai",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"S FORT PIERRE",
+"permit":"S",
+"cls":"B",
+"name":"SIOUX NATION, LLC",
+"names":[
+"SIOUX NATION, LLC"
+],
+"site":"FORT PIERRE",
+"city":"Fort Pierre",
+"st":"SD",
+"id":"e99vb6md1w",
+"src":[
+"reg:SD|siouxnationllc|fortpierre"
+],
+"how":"name+town"
+},
+{
+"lic":"B SIOUX CENTER",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SIOUXLAND ENERGY COOPERATIVE",
+"names":[
+"SIOUXLAND ENERGY COOPERATIVE"
+],
+"site":"SIOUX CENTER",
+"city":"Sioux Center",
+"st":"IA",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B LOYAL",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SMITH FEED SERVICE INC VITA PLUS-LOYAL",
+"names":[
+"SMITH FEED SERVICE INC VITA PLUS-LOYAL",
+"SMITH FEED SERVICE INC",
+"VITA PLUS-LOYAL"
+],
+"site":"LOYAL",
+"city":"Loyal",
+"st":"WI",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ABERDEEN",
+"permit":"B",
+"cls":"A",
+"name":"SOUTH DAKOTA HUTTERIAN CO-OPERATIVE",
+"names":[
+"SOUTH DAKOTA HUTTERIAN CO-OPERATIVE"
+],
+"site":"ABERDEEN",
+"city":"Aberdeen",
+"st":"SD",
+"id":"ebqs0cx13g",
+"src":[
+"reg:SD|southdakotahutteriancooperative|aberdeen"
+],
+"how":"name+town"
+},
+{
+"lic":"B ST. LAWRENCE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SOUTH DAKOTA SOYBEAN PROCESSORS, LLC",
+"names":[
+"SOUTH DAKOTA SOYBEAN PROCESSORS, LLC"
+],
+"site":"ST. LAWRENCE",
+"city":"St. Lawrence",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B VOLGA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SOUTH DAKOTA SOYBEAN PROCESSORS, LLC",
+"names":[
+"SOUTH DAKOTA SOYBEAN PROCESSORS, LLC"
+],
+"site":"VOLGA",
+"city":"Volga",
+"st":"SD",
+"id":"e6qz6p14qc",
+"src":[
+"known:South Dakota Soybean Processors|Volga, SD|Volga|SD"
+],
+"how":"name+town"
+},
+{
+"lic":"F BERESFORD",
+"permit":"F",
+"cls":"A+VCS",
+"name":"SOUTHEAST FARMERS COOP",
+"names":[
+"SOUTHEAST FARMERS COOP"
+],
+"site":"BERESFORD",
+"city":"Beresford",
+"st":"SD",
+"id":"e21zddc86v",
+"src":[
+"sfccbjsi-beresford"
+],
+"how":"name+town"
+},
+{
+"lic":"F CENTERVILLE",
+"permit":"F",
+"cls":"A+VCS",
+"name":"SOUTHEAST FARMERS COOP",
+"names":[
+"SOUTHEAST FARMERS COOP"
+],
+"site":"CENTERVILLE",
+"city":"Centerville",
+"st":"SD",
+"id":"eqmhqge6sa",
+"src":[
+"sfccbjsi-centerville"
+],
+"how":"name+town"
+},
+{
+"lic":"F ELK POINT",
+"permit":"F",
+"cls":"A+VCS",
+"name":"SOUTHEAST FARMERS COOP",
+"names":[
+"SOUTHEAST FARMERS COOP"
+],
+"site":"ELK POINT",
+"city":"Elk Point",
+"st":"SD",
+"id":"er5h7ffsfs",
+"src":[
+"known:Southeast Farmers Co-op|Terminal|Elk Point|SD"
+],
+"how":"name+town"
+},
+{
+"lic":"F MECKLING",
+"permit":"F",
+"cls":"A+VCS",
+"name":"SOUTHEAST FARMERS COOP",
+"names":[
+"SOUTHEAST FARMERS COOP"
+],
+"site":"MECKLING",
+"city":"Meckling",
+"st":"SD",
+"id":"er2pk3xj3t",
+"src":[
+"sfccbjsi-meckling"
+],
+"how":"name+town"
+},
+{
+"lic":"B FARGO",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SPECIALTY COMMODITIES, LLC",
+"names":[
+"SPECIALTY COMMODITIES, LLC"
+],
+"site":"FARGO",
+"city":"Fargo",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B ALPENA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"STAN'S INC",
+"names":[
+"STAN'S INC"
+],
+"site":"ALPENA",
+"city":"Alpena",
+"st":"SD",
+"id":"erd9qrb4e8",
+"src":[
+"reg:SD|stansinc|alpena"
+],
+"how":"name+town"
+},
+{
+"lic":"S MILBANK",
+"permit":"S",
+"cls":"B",
+"name":"STENGEL GRAIN PROCESSING LLC",
+"names":[
+"STENGEL GRAIN PROCESSING LLC"
+],
+"site":"MILBANK",
+"city":"Milbank",
+"st":"SD",
+"id":"e4k89rnt8g",
+"src":[
+"reg:SD|stengelgrainprocessingllc|milbank"
+],
+"how":"name+town"
+},
+{
+"lic":"S STICKNEY",
+"permit":"S",
+"cls":"A+VCS",
+"name":"STICKNEY COOPERATIVE ELEVATOR ASSOCIATION",
+"names":[
+"STICKNEY COOPERATIVE ELEVATOR ASSOCIATION"
+],
+"site":"STICKNEY",
+"city":"Stickney",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B KANSAS CITY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"STONEX COMMODITY SOLUTIONS LLC",
+"names":[
+"STONEX COMMODITY SOLUTIONS LLC"
+],
+"site":"KANSAS CITY",
+"city":"Kansas City",
+"st":"MO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B OMAHA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"STONEX COMMODITY SOLUTIONS LLC",
+"names":[
+"STONEX COMMODITY SOLUTIONS LLC"
+],
+"site":"OMAHA",
+"city":"Omaha",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B HURON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SUNBIRD, INC",
+"names":[
+"SUNBIRD, INC"
+],
+"site":"HURON",
+"city":"Huron",
+"st":"SD",
+"id":"ebnmth61q0",
+"src":[
+"reg:SD|sunbirdinc|huron"
+],
+"how":"name+town"
+},
+{
+"lic":"B REDFIELD",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SUNBIRD, INC",
+"names":[
+"SUNBIRD, INC"
+],
+"site":"REDFIELD",
+"city":"Redfield",
+"st":"SD",
+"id":"eszc3sws9z",
+"src":[
+"reg:SD|sunbirdinc|redfield"
+],
+"how":"name+town"
+},
+{
+"lic":"B BRECKENRIDGE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SUNRICH PRODUCTS LLC",
+"names":[
+"SUNRICH PRODUCTS LLC"
+],
+"site":"BRECKENRIDGE",
+"city":"Breckenridge",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B CROOKSTON",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SUNRICH PRODUCTS LLC",
+"names":[
+"SUNRICH PRODUCTS LLC"
+],
+"site":"CROOKSTON",
+"city":"Crookston",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B GRACE CITY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SUNRICH PRODUCTS LLC",
+"names":[
+"SUNRICH PRODUCTS LLC"
+],
+"site":"GRACE CITY",
+"city":"Grace City",
+"st":"ND",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PENDER",
+"permit":"B",
+"cls":"B",
+"name":"SUNRISE FOODS INTERNATIONAL (USA) INC",
+"names":[
+"SUNRISE FOODS INTERNATIONAL (USA) INC"
+],
+"site":"PENDER",
+"city":"Pender",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PETROLIA",
+"permit":"B",
+"cls":"B",
+"name":"SURESOURCE COMMODITIES LLC",
+"names":[
+"SURESOURCE COMMODITIES LLC"
+],
+"site":"PETROLIA",
+"city":"Petrolia",
+"st":"ON",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B AMBOY",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SYNGENTA SEEDS, LLC",
+"names":[
+"SYNGENTA SEEDS, LLC"
+],
+"site":"AMBOY",
+"city":"Amboy",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B DANVERS",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SYNGENTA SEEDS, LLC",
+"names":[
+"SYNGENTA SEEDS, LLC"
+],
+"site":"DANVERS",
+"city":"Danvers",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B DASSEL",
+"permit":"B",
+"cls":"A+VCS",
+"name":"SYNGENTA SEEDS, LLC",
+"names":[
+"SYNGENTA SEEDS, LLC"
+],
+"site":"DASSEL",
+"city":"Dassel",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B LINCOLN",
+"permit":"B",
+"cls":"B",
+"name":"THE A.R.C. GROUP, LLC",
+"names":[
+"THE A.R.C. GROUP, LLC"
+],
+"site":"LINCOLN",
+"city":"Lincoln",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MAUMEE",
+"permit":"B",
+"cls":"A+VCS",
+"name":"THE ANDERSONS, INC THE OHIO ANDERSONS, INC",
+"names":[
+"THE ANDERSONS, INC THE OHIO ANDERSONS, INC",
+"THE ANDERSONS, INC",
+"THE OHIO ANDERSONS, INC"
+],
+"site":"MAUMEE",
+"city":"Maumee",
+"st":"OH",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B OVERLAND PARK",
+"permit":"B",
+"cls":"A+VCS",
+"name":"THE ANDERSONS, INC THE OHIO ANDERSONS, INC",
+"names":[
+"THE ANDERSONS, INC THE OHIO ANDERSONS, INC",
+"THE ANDERSONS, INC",
+"THE OHIO ANDERSONS, INC"
+],
+"site":"OVERLAND PARK",
+"city":"Overland Park",
+"st":"KS",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B PENDER",
+"permit":"B",
+"cls":"B",
+"name":"THE GUTZMANN COMPANY LLC",
+"names":[
+"THE GUTZMANN COMPANY LLC",
+"THE GUTZMANN COMPANY",
+"LLC"
+],
+"site":"PENDER",
+"city":"Pender",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MISSION",
+"permit":"B",
+"cls":"A+VCS",
+"name":"THE REDWOOD GROUP LLC",
+"names":[
+"THE REDWOOD GROUP LLC"
+],
+"site":"MISSION",
+"city":"Mission",
+"st":"KS",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B FREMONT",
+"permit":"B",
+"cls":"B",
+"name":"THE SCOULAR COMPANY",
+"names":[
+"THE SCOULAR COMPANY"
+],
+"site":"FREMONT",
+"city":"Fremont",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B OMAHA",
+"permit":"B",
+"cls":"B",
+"name":"THE SCOULAR COMPANY",
+"names":[
+"THE SCOULAR COMPANY"
+],
+"site":"OMAHA",
+"city":"Omaha",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MOBRIDGE",
+"permit":"B",
+"cls":"A",
+"name":"THORSTENSON COMMODITIES LLC",
+"names":[
+"THORSTENSON COMMODITIES LLC"
+],
+"site":"MOBRIDGE",
+"city":"Mobridge",
+"st":"SD",
+"id":"edzaw1xtbw",
+"src":[
+"reg:SD|thorstensoncommoditiesllc|mobridge"
+],
+"how":"name+town"
+},
+{
+"lic":"B MINNEAPOLIS",
+"permit":"B",
+"cls":"A",
+"name":"US COMMODITIES, LLC",
+"names":[
+"US COMMODITIES, LLC"
+],
+"site":"MINNEAPOLIS",
+"city":"Minneapolis",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B AURORA",
+"permit":"B",
+"cls":"A+VCS",
+"name":"VALERO GRAIN MARKETING LLC",
+"names":[
+"VALERO GRAIN MARKETING LLC"
+],
+"site":"AURORA",
+"city":"Aurora",
+"st":"SD",
+"id":"eabd539y80",
+"src":[
+"reg:SD|valerograinmarketingllc|aurora"
+],
+"how":"name+town"
+},
+{
+"lic":"S VALLEY SPRINGS",
+"permit":"S",
+"cls":"A+VCS",
+"name":"VALLEY SPRINGS FARMERS COOP",
+"names":[
+"VALLEY SPRINGS FARMERS COOP"
+],
+"site":"VALLEY SPRINGS",
+"city":"Valley Springs",
+"st":"SD",
+"id":"ehxkgda35t",
+"src":[
+"valleyspringsfarmerscoopsd-valleysprings"
+],
+"how":"name+town"
+},
+{
+"lic":"S VOLGA",
+"permit":"S",
+"cls":"A+VCS",
+"name":"VOLGA AG CENTER INC",
+"names":[
+"VOLGA AG CENTER INC"
+],
+"site":"VOLGA",
+"city":"Volga",
+"st":"SD",
+"id":"eyen9t9z2c",
+"src":[
+"reg:SD|volgaagcenterinc|volga"
+],
+"how":"name+town"
+},
+{
+"lic":"B FLAGLER",
+"permit":"B",
+"cls":"B",
+"name":"WAGNER'S LLC SHAFER SEED COMPANY",
+"names":[
+"WAGNER'S LLC SHAFER SEED COMPANY",
+"WAGNER'S LLC",
+"SHAFER SEED COMPANY"
+],
+"site":"FLAGLER",
+"city":"Flagler",
+"st":"CO",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B MILFORD",
+"permit":"B",
+"cls":"B",
+"name":"WAGNER'S LLC SHAFER SEED COMPANY",
+"names":[
+"WAGNER'S LLC SHAFER SEED COMPANY",
+"WAGNER'S LLC",
+"SHAFER SEED COMPANY"
+],
+"site":"MILFORD",
+"city":"Milford",
+"st":"IL",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F GERING",
+"permit":"F",
+"cls":"A+VCS",
+"name":"WEST PLAINS, LLC",
+"names":[
+"WEST PLAINS, LLC"
+],
+"site":"GERING",
+"city":"Gering",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F OMAHA",
+"permit":"F",
+"cls":"A+VCS",
+"name":"WEST PLAINS, LLC",
+"names":[
+"WEST PLAINS, LLC"
+],
+"site":"OMAHA",
+"city":"Omaha",
+"st":"NE",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F TWIN BROOKS",
+"permit":"F",
+"cls":"A+VCS",
+"name":"WESTERN CONSOLIDATED COOPERATIVE",
+"names":[
+"WESTERN CONSOLIDATED COOPERATIVE"
+],
+"site":"TWIN BROOKS",
+"city":"Twin Brooks",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"B WHEATFIELD",
+"permit":"B",
+"cls":"A+VCS",
+"name":"WHEATFIELD GRAIN COMPANY, LLC WHEATFIELD GRAIN",
+"names":[
+"WHEATFIELD GRAIN COMPANY, LLC WHEATFIELD GRAIN",
+"WHEATFIELD GRAIN COMPANY, LLC",
+"WHEATFIELD GRAIN"
+],
+"site":"WHEATFIELD",
+"city":"Wheatfield",
+"st":"IN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F BRITTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"WHEATON-DUMONT COOPERATIVE ELEVATOR",
+"names":[
+"WHEATON-DUMONT COOPERATIVE ELEVATOR"
+],
+"site":"BRITTON",
+"city":"Britton",
+"st":"SD",
+"id":"a00430",
+"src":[],
+"how":"name+town"
+},
+{
+"lic":"F BRITTON SOUTH",
+"permit":"F",
+"cls":"A+VCS",
+"name":"WHEATON-DUMONT COOPERATIVE ELEVATOR",
+"names":[
+"WHEATON-DUMONT COOPERATIVE ELEVATOR"
+],
+"site":"BRITTON SOUTH",
+"city":"Britton South",
+"st":"SD",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F SISSETON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"WHEATON-DUMONT COOPERATIVE ELEVATOR",
+"names":[
+"WHEATON-DUMONT COOPERATIVE ELEVATOR"
+],
+"site":"SISSETON",
+"city":"Sisseton",
+"st":"SD",
+"id":"ek6p9n44gn",
+"src":[
+"reg:SD|wheatondumontcoopelevator|sisseton"
+],
+"how":"name+town"
+},
+{
+"lic":"S WOONSOCKET",
+"permit":"S",
+"cls":"B",
+"name":"WOONSOCKET ELEVATOR LLC DAKOTA FEED & GRAIN",
+"names":[
+"WOONSOCKET ELEVATOR LLC DAKOTA FEED & GRAIN",
+"WOONSOCKET ELEVATOR LLC",
+"DAKOTA FEED & GRAIN"
+],
+"site":"WOONSOCKET",
+"city":"Woonsocket",
+"st":"SD",
+"id":"eq6m8ntc3t",
+"src":[
+"reg:SD|woonsocketelevatorllcdakotafeedgrain|woonsocket"
+],
+"how":"name+town"
+},
+{
+"lic":"B HARROLD",
+"permit":"B",
+"cls":"A+VCS",
+"name":"WORLD FOOD PROCESSING, LLC PURIS",
+"names":[
+"WORLD FOOD PROCESSING, LLC PURIS",
+"WORLD FOOD PROCESSING, LLC",
+"PURIS"
+],
+"site":"HARROLD",
+"city":"Harrold",
+"st":"SD",
+"id":"eny837styk",
+"src":[
+"reg:SD|worldfoodprocessingllcpuris|harrold"
+],
+"how":"name+town"
+},
+{
+"lic":"B RANDOLPH",
+"permit":"B",
+"cls":"A+VCS",
+"name":"WORLD FOOD PROCESSING, LLC PURIS",
+"names":[
+"WORLD FOOD PROCESSING, LLC PURIS",
+"WORLD FOOD PROCESSING, LLC",
+"PURIS"
+],
+"site":"RANDOLPH",
+"city":"Randolph",
+"st":"MN",
+"id":null,
+"src":[],
+"how":null
+},
+{
+"lic":"F YANKTON",
+"permit":"F",
+"cls":"A+VCS",
+"name":"YAGGIE'S, INC",
+"names":[
+"YAGGIE'S, INC"
+],
+"site":"YANKTON",
+"city":"Yankton",
+"st":"SD",
+"id":"e82e0z9j3a",
+"src":[
+"reg:SD|yaggiesinc|yankton"
+],
+"how":"name+town"
+}
+],
+"unjoined":[
+{
+"i":1,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OVERLAND PARK",
+"city":"Overland Park"
+},
+{
+"i":5,
+"why":"no facility of this operator in this town in our list",
+"lic":"F BOWDLE WEST TOWN",
+"city":"Bowdle West Town"
+},
+{
+"i":49,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SCHAUMBURG",
+"city":"Schaumburg"
+},
+{
+"i":50,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FARGO",
+"city":"Fargo"
+},
+{
+"i":51,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ENDERLIN",
+"city":"Enderlin"
+},
+{
+"i":52,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MANKATO",
+"city":"Mankato"
+},
+{
+"i":53,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MINNEAPOLIS",
+"city":"Minneapolis"
+},
+{
+"i":54,
+"why":"no facility of this operator in this town in our list",
+"lic":"B DENVER",
+"city":"Denver"
+},
+{
+"i":57,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MT PLEASANT",
+"city":"Mt Pleasant"
+},
+{
+"i":61,
+"why":"no facility of this operator in this town in our list",
+"lic":"S BISON",
+"city":"Bison"
+},
+{
+"i":62,
+"why":"no facility of this operator in this town in our list",
+"lic":"B NELIGH",
+"city":"Neligh"
+},
+{
+"i":63,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MINNEAPOLIS",
+"city":"Minneapolis"
+},
+{
+"i":66,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OMAHA",
+"city":"Omaha"
+},
+{
+"i":67,
+"why":"no facility of this operator in this town in our list",
+"lic":"B C",
+"city":"C"
+},
+{
+"i":69,
+"why":"no facility of this operator in this town in our list",
+"lic":"F CANBY",
+"city":"Canby"
+},
+{
+"i":72,
+"why":"no facility of this operator in this town in our list",
+"lic":"F EMERY SOUTH",
+"city":"Emery South"
+},
+{
+"i":74,
+"why":"no facility of this operator in this town in our list",
+"lic":"F SIOUX CITY",
+"city":"Sioux City"
+},
+{
+"i":75,
+"why":"no facility of this operator in this town in our list",
+"lic":"F WEST FARGO",
+"city":"West Fargo"
+},
+{
+"i":77,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BELLE FOURCHE",
+"city":"Belle Fourche"
+},
+{
+"i":81,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BREMEN",
+"city":"Bremen"
+},
+{
+"i":82,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HINTON",
+"city":"Hinton"
+},
+{
+"i":83,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CHANDLER",
+"city":"Chandler"
+},
+{
+"i":84,
+"why":"no facility of this operator in this town in our list",
+"lic":"B EDGERTON",
+"city":"Edgerton"
+},
+{
+"i":85,
+"why":"no facility of this operator in this town in our list",
+"lic":"B HARDWICK",
+"city":"Hardwick"
+},
+{
+"i":86,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LEOTA",
+"city":"Leota"
+},
+{
+"i":87,
+"why":"no facility of this operator in this town in our list",
+"lic":"B PIPESTONE",
+"city":"Pipestone"
+},
+{
+"i":88,
+"why":"no facility of this operator in this town in our list",
+"lic":"B WOODSTOCK",
+"city":"Woodstock"
+},
+{
+"i":100,
+"why":"no facility of this operator in this town in our list",
+"lic":"F GRANDIN",
+"city":"Grandin"
+},
+{
+"i":104,
+"why":"no facility of this operator in this town in our list",
+"lic":"F LINCOLN",
+"city":"Lincoln"
+},
+{
+"i":105,
+"why":"no facility of this operator in this town in our list",
+"lic":"F LUVERNE",
+"city":"Luverne"
+},
+{
+"i":110,
+"why":"no facility of this operator in this town in our list",
+"lic":"F PIPESTONE",
+"city":"Pipestone"
+},
+{
+"i":111,
+"why":"no facility of this operator in this town in our list",
+"lic":"F RUTHTON",
+"city":"Ruthton"
+},
+{
+"i":113,
+"why":"no facility of this operator in this town in our list",
+"lic":"F ST. PAUL",
+"city":"St. Paul"
+},
+{
+"i":118,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BRIDGEPORT",
+"city":"Bridgeport"
+},
+{
+"i":119,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LAMAR",
+"city":"Lamar"
+},
+{
+"i":120,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ALPHARETTA",
+"city":"Alpharetta"
+},
+{
+"i":121,
+"why":"no facility of this operator in this town in our list",
+"lic":"B COVINGTON",
+"city":"Covington"
+},
+{
+"i":122,
+"why":"no facility of this operator in this town in our list",
+"lic":"B HENNEPIN",
+"city":"Hennepin"
+},
+{
+"i":123,
+"why":"no facility of this operator in this town in our list",
+"lic":"B JEFFERSONVILLE",
+"city":"Jeffersonville"
+},
+{
+"i":124,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HUDSON",
+"city":"Hudson"
+},
+{
+"i":125,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HASTINGS",
+"city":"Hastings"
+},
+{
+"i":127,
+"why":"no facility of this operator in this town in our list",
+"lic":"F GERING",
+"city":"Gering"
+},
+{
+"i":128,
+"why":"no facility of this operator in this town in our list",
+"lic":"F SIDNEY",
+"city":"Sidney"
+},
+{
+"i":130,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BISMARCK",
+"city":"Bismarck"
+},
+{
+"i":133,
+"why":"no facility of this operator in this town in our list",
+"lic":"S HARTFORD",
+"city":"Hartford"
+},
+{
+"i":148,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SIDNEY",
+"city":"Sidney"
+},
+{
+"i":152,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ROFF",
+"city":"Roff"
+},
+{
+"i":154,
+"why":"no facility of this operator in this town in our list",
+"lic":"B EAGLE BUTTE",
+"city":"Eagle Butte"
+},
+{
+"i":155,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CHESTERFIELD",
+"city":"Chesterfield"
+},
+{
+"i":156,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LONGVIEW",
+"city":"Longview"
+},
+{
+"i":157,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SIDNEY",
+"city":"Sidney"
+},
+{
+"i":158,
+"why":"no facility of this operator in this town in our list",
+"lic":"B KILGORE",
+"city":"Kilgore"
+},
+{
+"i":161,
+"why":"no facility of this operator in this town in our list",
+"lic":"S ROSHOLT",
+"city":"Rosholt"
+},
+{
+"i":166,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HUMBOLDT",
+"city":"Humboldt"
+},
+{
+"i":167,
+"why":"no facility of this operator in this town in our list",
+"lic":"S PLATTE",
+"city":"Platte"
+},
+{
+"i":174,
+"why":"no facility of this operator in this town in our list",
+"lic":"F FREDERICK",
+"city":"Frederick"
+},
+{
+"i":184,
+"why":"no facility of this operator in this town in our list",
+"lic":"S GEDDES",
+"city":"Geddes"
+},
+{
+"i":185,
+"why":"no facility of this operator in this town in our list",
+"lic":"B DEGRAFF",
+"city":"Degraff"
+},
+{
+"i":187,
+"why":"no facility of this operator in this town in our list",
+"lic":"B HARROLD",
+"city":"Harrold"
+},
+{
+"i":188,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MIDLAND",
+"city":"Midland"
+},
+{
+"i":189,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MILLER",
+"city":"Miller"
+},
+{
+"i":190,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ROSCOE",
+"city":"Roscoe"
+},
+{
+"i":191,
+"why":"no facility of this operator in this town in our list",
+"lic":"B EDEN PRAIRIE",
+"city":"Eden Prairie"
+},
+{
+"i":193,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FARGO",
+"city":"Fargo"
+},
+{
+"i":196,
+"why":"no facility of this operator in this town in our list",
+"lic":"B GRIMES",
+"city":"Grimes"
+},
+{
+"i":197,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OMAHA",
+"city":"Omaha"
+},
+{
+"i":199,
+"why":"no facility of this operator in this town in our list",
+"lic":"B HENDRICKS",
+"city":"Hendricks"
+},
+{
+"i":201,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FARGO",
+"city":"Fargo"
+},
+{
+"i":203,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CODY",
+"city":"Cody"
+},
+{
+"i":208,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BLUE SPRINGS",
+"city":"Blue Springs"
+},
+{
+"i":215,
+"why":"no facility of this operator in this town in our list",
+"lic":"B THORNDALE",
+"city":"Thorndale"
+},
+{
+"i":216,
+"why":"no facility of this operator in this town in our list",
+"lic":"F LABOLT",
+"city":"Labolt"
+},
+{
+"i":217,
+"why":"no facility of this operator in this town in our list",
+"lic":"F NASSAU",
+"city":"Nassau"
+},
+{
+"i":221,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CROOKSTON",
+"city":"Crookston"
+},
+{
+"i":222,
+"why":"no facility of this operator in this town in our list",
+"lic":"F LAKE ANDES",
+"city":"Lake Andes"
+},
+{
+"i":226,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HEMINGFORD",
+"city":"Hemingford"
+},
+{
+"i":230,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BISMARCK",
+"city":"Bismarck"
+},
+{
+"i":232,
+"why":"no facility of this operator in this town in our list",
+"lic":"B KANSAS CITY",
+"city":"Kansas City"
+},
+{
+"i":233,
+"why":"no facility of this operator in this town in our list",
+"lic":"B PORT ALLEN",
+"city":"Port Allen"
+},
+{
+"i":234,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SEATTLE",
+"city":"Seattle"
+},
+{
+"i":235,
+"why":"no facility of this operator in this town in our list",
+"lic":"B WILTON",
+"city":"Wilton"
+},
+{
+"i":239,
+"why":"no facility of this operator in this town in our list",
+"lic":"B EDEN PRAIRIE",
+"city":"Eden Prairie"
+},
+{
+"i":244,
+"why":"no facility of this operator in this town in our list",
+"lic":"B GOLDEN VALLEY",
+"city":"Golden Valley"
+},
+{
+"i":245,
+"why":"no facility of this operator in this town in our list",
+"lic":"F BEAVER CREEK",
+"city":"Beaver Creek"
+},
+{
+"i":246,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HILLS",
+"city":"Hills"
+},
+{
+"i":247,
+"why":"no facility of this operator in this town in our list",
+"lic":"F MAGNOLIA",
+"city":"Magnolia"
+},
+{
+"i":248,
+"why":"no facility of this operator in this town in our list",
+"lic":"B AMES",
+"city":"Ames"
+},
+{
+"i":249,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CASSELTON",
+"city":"Casselton"
+},
+{
+"i":250,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MAPLETON",
+"city":"Mapleton"
+},
+{
+"i":251,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MARION",
+"city":"Marion"
+},
+{
+"i":254,
+"why":"no facility of this operator in this town in our list",
+"lic":"F ONIDA",
+"city":"Onida"
+},
+{
+"i":255,
+"why":"no facility of this operator in this town in our list",
+"lic":"B HENDRICKS",
+"city":"Hendricks"
+},
+{
+"i":256,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SAN FRANCISCO",
+"city":"San Francisco"
+},
+{
+"i":258,
+"why":"no facility of this operator in this town in our list",
+"lic":"B GREELEY",
+"city":"Greeley"
+},
+{
+"i":259,
+"why":"no facility of this operator in this town in our list",
+"lic":"B GREENFIELD",
+"city":"Greenfield"
+},
+{
+"i":260,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MADISON",
+"city":"Madison"
+},
+{
+"i":261,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SIDNEY",
+"city":"Sidney"
+},
+{
+"i":262,
+"why":"no facility of this operator in this town in our list",
+"lic":"B STEPHEN",
+"city":"Stephen"
+},
+{
+"i":264,
+"why":"no facility of this operator in this town in our list",
+"lic":"B KIMBALL (PARAGON)",
+"city":"Kimball"
+},
+{
+"i":281,
+"why":"no facility of this operator in this town in our list",
+"lic":"F HARROLD WEST",
+"city":"Harrold West"
+},
+{
+"i":288,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LUVERNE",
+"city":"Luverne"
+},
+{
+"i":289,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SHELDON",
+"city":"Sheldon"
+},
+{
+"i":291,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CENTERVILLE",
+"city":"Centerville"
+},
+{
+"i":293,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FARGO",
+"city":"Fargo"
+},
+{
+"i":294,
+"why":"no facility of this operator in this town in our list",
+"lic":"B JAMESTOWN",
+"city":"Jamestown"
+},
+{
+"i":295,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LUBBOCK",
+"city":"Lubbock"
+},
+{
+"i":296,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ROSHOLT",
+"city":"Rosholt"
+},
+{
+"i":298,
+"why":"no facility of this operator in this town in our list",
+"lic":"B DWIGHT",
+"city":"Dwight"
+},
+{
+"i":299,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FOXHOME",
+"city":"Foxhome"
+},
+{
+"i":300,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ONIDA",
+"city":"Onida"
+},
+{
+"i":301,
+"why":"no facility of this operator in this town in our list",
+"lic":"B DAVENPORT",
+"city":"Davenport"
+},
+{
+"i":302,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SIOUX FALLS",
+"city":"Sioux Falls"
+},
+{
+"i":303,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OMAHA",
+"city":"Omaha"
+},
+{
+"i":304,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CURRIE",
+"city":"Currie"
+},
+{
+"i":307,
+"why":"no facility of this operator in this town in our list",
+"lic":"S SINAI",
+"city":"Sinai"
+},
+{
+"i":309,
+"why":"no facility of this operator in this town in our list",
+"lic":"B SIOUX CENTER",
+"city":"Sioux Center"
+},
+{
+"i":310,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LOYAL",
+"city":"Loyal"
+},
+{
+"i":312,
+"why":"no facility of this operator in this town in our list",
+"lic":"B ST. LAWRENCE",
+"city":"St. Lawrence"
+},
+{
+"i":318,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FARGO",
+"city":"Fargo"
+},
+{
+"i":321,
+"why":"no facility of this operator in this town in our list",
+"lic":"S STICKNEY",
+"city":"Stickney"
+},
+{
+"i":322,
+"why":"no facility of this operator in this town in our list",
+"lic":"B KANSAS CITY",
+"city":"Kansas City"
+},
+{
+"i":323,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OMAHA",
+"city":"Omaha"
+},
+{
+"i":326,
+"why":"no facility of this operator in this town in our list",
+"lic":"B BRECKENRIDGE",
+"city":"Breckenridge"
+},
+{
+"i":327,
+"why":"no facility of this operator in this town in our list",
+"lic":"B CROOKSTON",
+"city":"Crookston"
+},
+{
+"i":328,
+"why":"no facility of this operator in this town in our list",
+"lic":"B GRACE CITY",
+"city":"Grace City"
+},
+{
+"i":329,
+"why":"no facility of this operator in this town in our list",
+"lic":"B PENDER",
+"city":"Pender"
+},
+{
+"i":330,
+"why":"no facility of this operator in this town in our list",
+"lic":"B PETROLIA",
+"city":"Petrolia"
+},
+{
+"i":331,
+"why":"no facility of this operator in this town in our list",
+"lic":"B AMBOY",
+"city":"Amboy"
+},
+{
+"i":332,
+"why":"no facility of this operator in this town in our list",
+"lic":"B DANVERS",
+"city":"Danvers"
+},
+{
+"i":333,
+"why":"no facility of this operator in this town in our list",
+"lic":"B DASSEL",
+"city":"Dassel"
+},
+{
+"i":334,
+"why":"no facility of this operator in this town in our list",
+"lic":"B LINCOLN",
+"city":"Lincoln"
+},
+{
+"i":335,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MAUMEE",
+"city":"Maumee"
+},
+{
+"i":336,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OVERLAND PARK",
+"city":"Overland Park"
+},
+{
+"i":337,
+"why":"no facility of this operator in this town in our list",
+"lic":"B PENDER",
+"city":"Pender"
+},
+{
+"i":338,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MISSION",
+"city":"Mission"
+},
+{
+"i":339,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FREMONT",
+"city":"Fremont"
+},
+{
+"i":340,
+"why":"no facility of this operator in this town in our list",
+"lic":"B OMAHA",
+"city":"Omaha"
+},
+{
+"i":342,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MINNEAPOLIS",
+"city":"Minneapolis"
+},
+{
+"i":346,
+"why":"no facility of this operator in this town in our list",
+"lic":"B FLAGLER",
+"city":"Flagler"
+},
+{
+"i":347,
+"why":"no facility of this operator in this town in our list",
+"lic":"B MILFORD",
+"city":"Milford"
+},
+{
+"i":348,
+"why":"no facility of this operator in this town in our list",
+"lic":"F GERING",
+"city":"Gering"
+},
+{
+"i":349,
+"why":"no facility of this operator in this town in our list",
+"lic":"F OMAHA",
+"city":"Omaha"
+},
+{
+"i":350,
+"why":"no facility of this operator in this town in our list",
+"lic":"F TWIN BROOKS",
+"city":"Twin Brooks"
+},
+{
+"i":351,
+"why":"no facility of this operator in this town in our list",
+"lic":"B WHEATFIELD",
+"city":"Wheatfield"
+},
+{
+"i":353,
+"why":"no facility of this operator in this town in our list",
+"lic":"F BRITTON SOUTH",
+"city":"Britton South"
+},
+{
+"i":357,
+"why":"no facility of this operator in this town in our list",
+"lic":"B RANDOLPH",
+"city":"Randolph"
+}
+],
+"ambiguous":[
+{
+"i":6,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01059",
+"ej3kyeqfay"
+],
+"lic":"F ALPENA-098",
+"city":"Alpena"
+},
+{
+"i":7,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01082",
+"ed21fepb3k"
+],
+"lic":"F ANDOVER-064",
+"city":"Andover"
+},
+{
+"i":9,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01084",
+"e7t7jpd15s"
+],
+"lic":"F BRISTOL-060",
+"city":"Bristol"
+},
+{
+"i":11,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01062",
+"e23h915693"
+],
+"lic":"F CRESBARD-078",
+"city":"Cresbard"
+},
+{
+"i":12,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01085",
+"ent2yk9k6q"
+],
+"lic":"F FAULKTON (TOWN)-340",
+"city":"Faulkton"
+},
+{
+"i":16,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01067",
+"enxwxzye1e"
+],
+"lic":"F HIGHMORE-200",
+"city":"Highmore"
+},
+{
+"i":18,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01068",
+"essfmz6fjb"
+],
+"lic":"F HURON-110",
+"city":"Huron"
+},
+{
+"i":19,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01070",
+"e7ztrec9e0"
+],
+"lic":"F JAVA-307",
+"city":"Java"
+},
+{
+"i":22,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01073",
+"eeeqzd24w9"
+],
+"lic":"F LEBANON-327",
+"city":"Lebanon"
+},
+{
+"i":25,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01074",
+"etphzj9cf7"
+],
+"lic":"F MCLAUGHLIN-160",
+"city":"Mclaughlin"
+},
+{
+"i":26,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01088",
+"emeneqn17y"
+],
+"lic":"F MELLETTE-070",
+"city":"Mellette"
+},
+{
+"i":27,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01089",
+"ezahyzp1t4"
+],
+"lic":"F NORTHVILLE-312",
+"city":"Northville"
+},
+{
+"i":28,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01075",
+"e2q0q2tvh3"
+],
+"lic":"F POLLOCK-319",
+"city":"Pollock"
+},
+{
+"i":31,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01091",
+"ej5n26kx92"
+],
+"lic":"F ROSCOE-140",
+"city":"Roscoe"
+},
+{
+"i":36,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01079",
+"e0gta0d8vf"
+],
+"lic":"F WILLOW LAKE-180",
+"city":"Willow Lake"
+},
+{
+"i":38,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01081",
+"e2bmc62ps6"
+],
+"lic":"F YALE-190",
+"city":"Yale"
+},
+{
+"i":71,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"e679pt3h0a",
+"ede6q51kn5"
+],
+"lic":"F EMERY",
+"city":"Emery"
+},
+{
+"i":76,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"egpm1ry06d",
+"ek7zkgzchf"
+],
+"lic":"F YANKTON",
+"city":"Yankton"
+},
+{
+"i":136,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01101",
+"eg7r8def6k"
+],
+"lic":"F FORT PIERRE",
+"city":"Fort Pierre"
+},
+{
+"i":142,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"a01102",
+"e5xxn0pph3"
+],
+"lic":"F RAPID CITY",
+"city":"Rapid City"
+},
+{
+"i":192,
+"why":"2 facilities of this operator in this town",
+"ids":[
+"e66nvb1p0b",
+"ecbm9ftfvy"
+],
+"lic":"S YANKTON",
+"city":"Yankton"
+}
+],
+"unread":[
+{
+"page":7,
+"text":"GLACIAL LAKES CORN PROCESSORS & / ABERDEEN ENERGY LLC"
+},
+{
+"page":7,
+"text":"GLACIAL LAKES ENERGY, LLC - MINA, SD SMINA A+VCS"
+},
+{
+"page":7,
+"text":"GLACIAL LAKES CORN PROCESSORS & / GLACIAL LAKES ENERGY LLC / GLACIAL LAKES ENERGY, LLC - / WATERTOWN, SD / BWATERTOWN A+VCS"
+},
+{
+"page":7,
+"text":"GLACIAL LAKES CORN PROCESSORS & HUB / CITY ENERGY, LLC / GLACIAL LAKES ENERGY, LLC-ABERDEEN, / SD / BABERDEEN A+VCS"
+},
+{
+"page":10,
+"text":"POET GRAIN, LLC WHUDSON"
+},
+{
+"page":11,
+"text":"SCOULAR CANADA, ULC BSASKATOON, SK B"
+}
+]
+}
