@@ -4,29 +4,31 @@
  "published": {
   "eia-ethanol": [
    "eia-ethanol:2026-12-11",
-   "eia-ethanol:2026-12-18"
+   "eia-ethanol:2026-12-18",
+   "eia-ethanol:2026-12-25"
   ]
  },
  "stories": {
   "eia-ethanol": {
-   "day": "2026-12-23",
-   "headline": "Ethanol output down 15,000 barrels a day to 1.19 million",
+   "day": "2026-12-30",
+   "headline": "Ethanol output down 65,000 barrels a day to 1.13 million",
    "kind": "eia-ethanol",
    "lines": [
-    "Up 9% from a year ago (1.10 million barrels a day).",
-    "Midwest plants made 1.13 million barrels a day."
+    "The least since the week ending Oct 23.",
+    "About the same as a year ago (1.12 million barrels a day).",
+    "Midwest plants made 1.07 million barrels a day."
    ],
-   "made_at": "2026-12-23T18:19:20Z",
+   "made_at": "2026-12-30T18:00:30Z",
    "outcome": {
-    "change_kbd": -15,
+    "change_kbd": -65,
     "record": false,
-    "since": null,
+    "since": "low-since",
     "vs_last_week": "down",
-    "vs_year_ago": "up",
-    "week": "2026-12-18"
+    "vs_year_ago": "same",
+    "week": "2026-12-25"
    },
-   "release_id": "eia-ethanol:2026-12-18",
-   "source": "U.S. Energy Information Administration, weekly ethanol production, week ending Dec 18",
+   "release_id": "eia-ethanol:2026-12-25",
+   "source": "U.S. Energy Information Administration, weekly ethanol production, week ending Dec 25",
    "url": "/markets",
    "v": 1
   }
