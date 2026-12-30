@@ -1,10 +1,10 @@
 {
  "schema": "agsist-elevator-counts/1",
- "generated": "2026-12-29T20:11:23Z",
+ "generated": "2026-12-30T17:21:42Z",
  "note": "Elevators with a current bid on a cash bids page, and boards read on the latest coverage pass.",
  "bids": {
-  "elevators": 1865,
-  "towns": 1471
+  "elevators": 1842,
+  "towns": 1454
  },
  "states": {
   "AL": {
@@ -28,24 +28,24 @@
    "towns": 1
   },
   "IA": {
-   "elevators": 380,
-   "towns": 265
+   "elevators": 357,
+   "towns": 251
   },
   "ID": {
    "elevators": 1,
    "towns": 1
   },
   "IL": {
-   "elevators": 240,
+   "elevators": 239,
    "towns": 171
   },
   "IN": {
-   "elevators": 56,
-   "towns": 48
+   "elevators": 57,
+   "towns": 49
   },
   "KS": {
-   "elevators": 254,
-   "towns": 181
+   "elevators": 253,
+   "towns": 180
   },
   "KY": {
    "elevators": 5,
@@ -56,11 +56,11 @@
    "towns": 25
   },
   "MN": {
-   "elevators": 150,
-   "towns": 129
+   "elevators": 139,
+   "towns": 118
   },
   "MO": {
-   "elevators": 30,
+   "elevators": 31,
    "towns": 27
   },
   "MT": {
@@ -68,19 +68,19 @@
    "towns": 9
   },
   "ND": {
-   "elevators": 46,
-   "towns": 43
+   "elevators": 53,
+   "towns": 50
   },
   "NE": {
-   "elevators": 217,
-   "towns": 170
+   "elevators": 218,
+   "towns": 171
   },
   "NY": {
    "elevators": 1,
    "towns": 1
   },
   "OH": {
-   "elevators": 79,
+   "elevators": 80,
    "towns": 73
   },
   "OK": {
@@ -96,7 +96,7 @@
    "towns": 3
   },
   "SD": {
-   "elevators": 105,
+   "elevators": 106,
    "towns": 94
   },
   "TN": {
@@ -112,11 +112,11 @@
    "towns": 7
   },
   "WI": {
-   "elevators": 113,
+   "elevators": 115,
    "towns": 101
   },
   "WY": {
-   "elevators": 3,
+   "elevators": 2,
    "towns": 2
   }
  },
@@ -152,11 +152,11 @@
   "WY"
  ],
  "coverage": {
-  "generated": "2026-12-29T13:11:03.250Z",
-  "read": 1712,
-  "held": 10,
-  "quiet": 551,
-  "known": 5972,
-  "elevators": 8245
+  "generated": "2026-12-30T13:11:28.677Z",
+  "read": 1953,
+  "held": 13,
+  "quiet": 307,
+  "known": 5973,
+  "elevators": 8246
  }
 }
