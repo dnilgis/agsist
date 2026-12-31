@@ -1144,6 +1144,18 @@ function renderToday(data,why){
     if(aw&&aw.text)rows.push('<div><strong>USDA weather:</strong> '+escHtml(aw.text)+' <span class="dv3-adds-src">Source: '+escHtml(aw.source||'USDA')+'.</span></div>');
     if(rows.length)addsHtml='<div class="dv3-adds">'+rows.join('')+'</div>';
   })();
+  /* yearHtml: twin of render_year_html() in scripts/generate_daily.py (Jan 1 and Jan 2 only) */
+  var yearHtml='';
+  (function(){
+    var b=null;
+    ['year_recap','year_ahead'].forEach(function(f){var x=data[f];if(!b&&x&&(x.lines||[]).length)b=x;});
+    if(!b)return;
+    var rows=['<div class="dv3-wk"><strong>'+escHtml(b.title||'')+'</strong></div>'];
+    if(b.head)rows.push('<div>'+escHtml(b.head)+'</div>');
+    b.lines.forEach(function(t){rows.push('<div>&bull; '+escHtml(t)+'</div>');});
+    if(b.source)rows.push('<div><span class="dv3-adds-src">Source: '+escHtml(b.source)+'.</span></div>');
+    yearHtml='<div class="dv3-adds dv3-year">'+rows.join('')+'</div>';
+  })();
   var sparks='';
   var strip=data.quote_strip;
   if(!strip&&data.locked_prices&&data.locked_changes){
@@ -1393,7 +1405,7 @@ function renderToday(data,why){
   var perm=iso?'<div class="dv3-perm"><a href="/daily/'+escHtml(iso)+'">Permalink to this briefing \u2192</a></div>':'';
 
   /* 2026-10-03: the sponsor follows the sections, away from The Action. */
-  el.innerHTML=header+attribution+thread+ticker+surprise+takeaway+lead+chart+edgeH+hclock+sparks+topbar+yc+sections+sponsor+tmyk+watch+outsidePit+byline+cashbids+forward+share+src+perm;
+  el.innerHTML=header+attribution+thread+ticker+surprise+takeaway+lead+chart+edgeH+hclock+sparks+topbar+yc+sections+yearHtml+sponsor+tmyk+watch+outsidePit+byline+cashbids+forward+share+src+perm;
   if(window.dvChartInit)window.dvChartInit(el.querySelector('.dv3-chart'));
 
   // Point the permalink (and the share links) at the file that exists, once
