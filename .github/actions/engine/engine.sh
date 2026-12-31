@@ -379,6 +379,44 @@ engine_take() {
   fi
 }
 
+# The pair as it would merge (Dec 31, 2026). A paired branch's copy of every file is the one it had when it last
+# took the default branch in. At 17:23:54 four open fx/* engine branches took engine-agsist in; 27 seconds later the
+# merge bot moved the service worker pin in test/home-today-card.test.mjs to main's new number (646), and every one
+# of those pull requests ran the branch's old pin (645) against main's sw.js and failed two tests it never touched.
+# So a paired run takes the default branch's copy with only the files the pair itself changes since the two parted
+# laid on top: what the merge would hold (where both changed a file, the branch's copy, with a notice). Both
+# checkouts carry some history (action.yml: fetch-depth, trees and commits only); the newest commit the pair has that
+# the default branch also has is where they parted. When none is in reach the pair's whole copy runs, as before.
+# pair_base <default dir> <pair dir>: print that commit, or fail
+pair_base() {
+  local seen
+  seen="$(mktemp)"
+  git -C "$1" rev-list HEAD 2>/dev/null | LC_ALL=C sort > "$seen" || { rm -f "$seen"; return 1; }
+  # topological order: a commit never comes before one of its descendants, so the first shared one has no
+  # shared descendant (a merge base)
+  git -C "$2" rev-list --topo-order HEAD 2>/dev/null | awk -v f="$seen" 'BEGIN { while ((getline l < f) > 0) s[l] = 1 } ($0 in s) { print; found = 1; exit } END { exit !found }'
+  local rc=$?
+  rm -f "$seen"
+  return "$rc"
+}
+# pair_onto <default dir> <pair dir> <note>: lay the pair's own changes onto the default copy; 0 when done
+pair_onto() {
+  local src="$1" pair="$2" note="$3" base f both=0
+  base="$(pair_base "$src" "$pair")" && [ -n "$base" ] || return 1
+  git -C "$pair" diff --name-only --no-renames "$base" HEAD -- "${PATHS[@]}" 2>/dev/null | LC_ALL=C sort -u > "$note.tmp" ||
+    { rm -f "$note.tmp"; return 1; }
+  mv "$note.tmp" "$note"
+  BASE_SRC="$src" base_keep "$note" from_dir
+  both=$(git -C "$src" diff --name-only --no-renames "$base" HEAD -- "${PATHS[@]}" 2>/dev/null | LC_ALL=C sort -u | LC_ALL=C comm -12 - "$note" | wc -l)
+  while IFS= read -r f; do
+    [ -n "$f" ] || continue
+    rm -rf "${src:?}/$f"
+    if [ -e "$pair/$f" ] || [ -L "$pair/$f" ]; then mkdir -p "$src/$(dirname "$f")" && cp -a "$pair/$f" "$src/$f" || return 1; fi
+  done < "$note"
+  [ "$both" -gt 0 ] && echo "::notice title=engine branch behind $BRANCH::$both file(s) changed on both $PAIRED and $BRANCH since they parted; the branch's copy of those runs. Merge origin/$BRANCH into $PAIRED"
+  return 0
+}
+
 cmd="${1:-}"; shift || true
 case "$cmd" in
   hook)
@@ -471,7 +509,11 @@ PY
       # what it changes against the default branch, for the test pick and the generated-set prebuild (the code
       # is not in this repository, so this commit's own diff cannot show it). Counts only in the log.
       note="$(changed_note)"
-      if [ "${CHECKOUT_OUTCOME:-}" = "success" ] && [ -d "$src/.git" -o -f "$src/.git" ] && tree_diff "$pair" "$src" > "$note.tmp"; then
+      if [ "${CHECKOUT_OUTCOME:-}" = "success" ] && [ -d "$src/.git" -o -f "$src/.git" ] && pair_onto "$src" "$pair" "$note"; then
+        echo "engine: the branch $PAIRED changes $(grep -c . "$note") file(s) since it left $BRANCH, and runs $BRANCH's copy of the rest (the test pick reads them)"
+        pair="$src"
+      elif [ "${CHECKOUT_OUTCOME:-}" = "success" ] && [ -d "$src/.git" -o -f "$src/.git" ] && tree_diff "$pair" "$src" > "$note.tmp"; then
+        echo "::notice title=engine branch as checked out::no commit shared by $PAIRED and $BRANCH within reach; the branch's whole copy runs (merge origin/$BRANCH into it if its pins are old)"
         mv "$note.tmp" "$note"
         BASE_SRC="$src" base_keep "$note" from_dir
         echo "engine: the branch $PAIRED changes $(grep -c . "$note") file(s) against $BRANCH (the test pick reads them)"
@@ -480,6 +522,7 @@ PY
         echo "::notice title=engine change list unknown::the default engine branch could not be compared with $PAIRED; every test runs"
       fi
       engine_take "$pair"
+      pair="$ROOT/$PAIR"
       how="the engine copy"
     else
       rm -f "$(changed_note)"; rm -rf "$(base_dir)"
