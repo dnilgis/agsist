@@ -85,6 +85,8 @@ em, i, cite, address { font-style: normal; font-weight: 600 }
 th, td { overflow-wrap: normal; word-break: normal; hyphens: none }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em }
 img { display: block; max-width: 100% }
+/* form controls in the page font, not the browser's Arial; line-height kept (Dec 30) */
+input, select, textarea, button { font: inherit; line-height: normal }
 button { cursor: pointer; font-family: inherit }
 button, a, [role="button"], input, select, textarea, label { touch-action: manipulation; }
 .mono { font-family: var(--font-mono) }

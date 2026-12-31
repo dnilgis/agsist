@@ -3,5 +3,6 @@
  "date": "2026-12-29",
  "title": "Elevator network line checked",
  "line": "The cash bids line for when many elevators in a state move basis together now has a check that it still speaks. It was quiet in late December because no state did.",
- "link": "/cash-bids"
+ "link": "/cash-bids",
+ "reader": false
 }

@@ -384,7 +384,7 @@ try {
    bushels. Standard factors: corn 39.368 bu per metric ton, soybeans and
    wheat 36.744. The factor is printed in the footer tooltip. */
 var BU_PER_MT={corn:39.368,soybeans:36.744,wheat:36.744};
-function fmtBu(n,comm){if(n==null||isNaN(n)||!BU_PER_MT[comm])return'Not loaded yet';var b=n*BU_PER_MT[comm];if(Math.abs(b)>=1e6)return(b/1e6).toFixed(1)+' million bu';return Math.round(b/1000)+' thousand bu';}
+function fmtBu(n,comm){if(n==null||isNaN(n)||!BU_PER_MT[comm])return'Not loaded yet';var b=n*BU_PER_MT[comm];var o1={minimumFractionDigits:1,maximumFractionDigits:1};if(Math.abs(b)>=1e6)return(b/1e6).toLocaleString('en-US',o1)+' million bu';return Math.round(b/1000).toLocaleString('en-US')+' thousand bu';}
 // null used to map to 'on-track': missing export data painted a reassuring
 // green bar at 0% width. Missing data gets a neutral class, never the good one.
 function paceClass(pct){if(pct==null)return'no-data';return pct>=85?'on-track':pct>=70?'lagging':'behind';}
@@ -1553,7 +1553,7 @@ function chg(k,q){
   else if(c.cl)t=s+a.toFixed(2)+'\u00a2';
   else if(c.bp){var b=a*100;t=s+(b<1?b.toFixed(1):String(Math.round(b)))+(Math.round(b)===1&&b>=1?' basis point':' basis points');}
   else if(c.nod)t=s+a.toFixed(2);
-  else if(c.tk)t=s+'$'+AG.px.cash(a,{dollar:false});   /* livestock to the tick: +$0.25, +$1.625 */
+  else if(c.tk)t=s+'$'+AG.px.futuresTick(a,k,{dollar:false,style:'slash'});   /* livestock to the tick, cattle half cent as a fraction: +$0.37 1/2, hogs +$1.625 */
   else t=s+'$'+a.toFixed(2);
   var p='',pc=+q.pctChange;
   if(!c.bp&&!isNaN(pc)&&q.pctChange!=null)p=AG.px.pct(pc,{dp:Math.abs(pc)<0.05?2:1});
@@ -1565,13 +1565,13 @@ function rangeFmt(k,v,dir){
      an off-quarter end is never moved inside the range. */
   var c=CFG[k];if(c.g)return AG.px.price(v*100,{style:'slash',mode:dir<0?'down':'up'});
   if(c.cl)return v.toFixed(2)+'\u00a2';
-  if(c.tk)return AG.px.cash(v);   /* livestock ends as traded: $375.575 */
+  if(c.tk)return AG.px.futuresTick(v,k,{style:'slash'});   /* livestock ends as traded: cattle $375.57 1/2, hogs $87.275 */
   var d=(c.nod||c.bp)?2:(v>=1000?0:2);
   var s=Number(v.toFixed(d)).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
   return c.bp?s+'%':c.nod?s:'$'+s;
 }
 /* WAVE1-C: own-key price text, and the em dash with its reason. */
-function ownPrice(k,q){var c=CFG[k];return c.g?null:c.cl?(+q.close).toFixed(2)+'\u00a2':c.tk?AG.px.cash(+q.close):'$'+(+q.close).toFixed(2);}
+function ownPrice(k,q){var c=CFG[k];return c.g?null:c.cl?(+q.close).toFixed(2)+'\u00a2':c.tk?AG.px.futuresTick(+q.close,k,{style:'slash'}):'$'+(+q.close).toFixed(2);}
 function whyNone(k){var w=D&&D.withheld_keys&&D.withheld_keys[k];return w?'Held back: '+w:(NOQ[k]||'No quote on file');}
 function renderMissing(row,k){
   var why=whyNone(k),pp=row.querySelector('.pc-price');
@@ -1926,7 +1926,7 @@ try {
       var t=dir.value==='above'?Math.floor(p/step+1)*step:Math.ceil(p/step-1)*step;
       tgt.placeholder=t.toFixed(2);
       /* Grains trade in quarter cents: $5.08\u00bd, not $5.08 (toFixed dropped the half). */
-      var nowTxt=sel.value==='cattle'?AG.px.cash(p):AG.px.price(x.close);   /* cattle to the tick: $218.975, not $218.98 */
+      var nowTxt=sel.value==='cattle'?AG.px.futuresTick(p,'cattle'):AG.px.price(x.close);   /* cattle half cent as a fraction: $218.97½, not $218.975 (body type, as the grain beside it) */
       if(now){var mon=contractOf(q,key());var stamp=stampOf(x);now.textContent='Now '+nowTxt+(mon?', '+mon:'')+(stamp?' · '+stamp:'');}}
     sel.addEventListener('change',ex);dir.addEventListener('change',ex);ex();
   });
