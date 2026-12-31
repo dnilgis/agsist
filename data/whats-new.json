@@ -2,6 +2,20 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2027-01-01-friday-chart-feeder-steers",
+   "date": "2027-01-01",
+   "title": "Friday Chart: feeder steers in 2026",
+   "line": "Our feeder steer index fell from $369.68 a cwt the week of Jan 5 to $329.37 the week of Dec 14. That is 48 final weeks and 883,311 head, to save or print.",
+   "link": "/infographic/"
+  },
+  {
+   "id": "2026-12-31-daily-year-in-ag",
+   "date": "2026-12-31",
+   "title": "The AGSIST Daily wraps up the year",
+   "line": "The Jan 1 Daily looks back at 2026 in our own numbers. The Jan 2 issue lists what to watch in 2027.",
+   "link": "/daily"
+  },
+  {
    "id": "2026-12-30-custom-rates-county-links",
    "date": "2026-12-30",
    "title": "Custom rates from every county page",
