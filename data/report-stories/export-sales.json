@@ -18,7 +18,8 @@
      "2026-11-26": 1325053.0,
      "2026-12-03": 950817.0,
      "2026-12-10": 1020499.0,
-     "2026-12-17": 2038139.0
+     "2026-12-17": 2038139.0,
+     "2026-12-24": 1321432.0
     },
     "_first": {
      "2026/27": "2026-09-03"
@@ -41,7 +42,8 @@
      "2026-11-26": 1427074.0,
      "2026-12-03": 2268869.0,
      "2026-12-10": 1026532.0,
-     "2026-12-17": 421625.0
+     "2026-12-17": 421625.0,
+     "2026-12-24": 1127942.0
     },
     "_first": {
      "2026/27": "2026-09-03"
@@ -64,7 +66,8 @@
      "2026-11-26": 836161.0,
      "2026-12-03": 399883.0,
      "2026-12-10": 493945.0,
-     "2026-12-17": 458811.0
+     "2026-12-17": 458811.0,
+     "2026-12-24": 300724.0
     }
    }
   }
@@ -74,42 +77,43 @@
  "published": {
   "export-sales": [
    "export-sales:2026-12-10",
-   "export-sales:2026-12-17"
+   "export-sales:2026-12-17",
+   "export-sales:2026-12-24"
   ]
  },
  "seeded": "2026-12-13: weekly net sales of the 2026/27 marketing year, weeks ending Sep 3 to Dec 3, as each week was first committed to data/export-sales.json",
  "stories": {
   "export-sales": {
-   "day": "2026-12-24",
-   "headline": "Corn export sales 80.2 million bu, up 100% from last week",
+   "day": "2026-12-31",
+   "headline": "Corn export sales 52.0 million bu, down 35% from last week",
    "kind": "export-sales",
    "lines": [
-    "Corn sold so far: 45% of USDA's export estimate, behind the 5-year average of 54%.",
-    "Corn net sales for 2026/27: 2.04 million t, the biggest corn week since Nov 5.",
-    "Soybean net sales for 2026/27: 15.5 million bu (422,000 t), down 59% from last week; the smallest soybean week since Sep 3."
+    "Corn sold so far: 47% of USDA's export estimate, behind the 5-year average of 56%.",
+    "Soybean net sales for 2026/27: 41.4 million bu (1.13 million t), up 168% from last week; the biggest soybean week since Dec 3.",
+    "Wheat net sales for 2026/27: 11.0 million bu (301,000 t), down 34% from last week; the smallest wheat week since Nov 5."
    ],
-   "made_at": "2026-12-24T12:11:09Z",
+   "made_at": "2026-12-31T13:30:30Z",
    "outcome": {
     "corn": {
-     "marketing_year": "high-since",
-     "pct": 99.7,
-     "vs_last_week": "up"
+     "marketing_year": null,
+     "pct": -35.2,
+     "vs_last_week": "down"
     },
     "pace": "behind",
     "soybeans": {
-     "marketing_year": "low-since",
-     "pct": -58.9,
-     "vs_last_week": "down"
+     "marketing_year": "high-since",
+     "pct": 167.5,
+     "vs_last_week": "up"
     },
-    "week": "2026-12-17",
+    "week": "2026-12-24",
     "wheat": {
-     "marketing_year": null,
-     "pct": -7.1,
-     "vs_last_week": "same"
+     "marketing_year": "low-since",
+     "pct": -34.5,
+     "vs_last_week": "down"
     }
    },
-   "release_id": "export-sales:2026-12-17",
-   "source": "USDA FAS Weekly Export Sales, week ending Dec 17",
+   "release_id": "export-sales:2026-12-24",
+   "source": "USDA FAS Weekly Export Sales, week ending Dec 24",
    "url": "/markets",
    "v": 1
   }
