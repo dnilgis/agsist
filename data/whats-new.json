@@ -37,6 +37,13 @@
    "link": "/custom-rates"
   },
   {
+   "id": "2026-12-30-home-cattle-ticks",
+   "date": "2026-12-30",
+   "title": "Home prices read like the markets page",
+   "line": "Live and feeder cattle on the home page show the half cent the way the markets page does, such as $326.72 1/2. Export bushels read 1,437.8 million.",
+   "link": "/"
+  },
+  {
    "id": "2026-12-30-rain-pages-stay",
    "date": "2026-12-30",
    "title": "County rain pages stay up when a gauge runs late",
@@ -55,14 +62,16 @@
    "date": "2026-12-29",
    "title": "Elevator network line checked",
    "line": "The cash bids line for when many elevators in a state move basis together now has a check that it still speaks. It was quiet in late December because no state did.",
-   "link": "/cash-bids"
+   "link": "/cash-bids",
+   "reader": false
   },
   {
    "id": "2026-12-29-late-data-checks",
    "date": "2026-12-29",
    "title": "Wider late data checks",
    "line": "Our daily late data check now also watches the weekly ethanol numbers, the state storage license lists and the crop insurance county figures.",
-   "link": "/editorial-standards"
+   "link": "/editorial-standards",
+   "reader": false
   },
   {
    "id": "2026-12-29-licence-rolls",
@@ -90,14 +99,16 @@
    "date": "2026-12-26",
    "title": "Plain section titles in the AGSIST Daily",
    "line": "A Daily section title with a word we do not print now gets a plain title from its own lines, such as Cattle or Corn.",
-   "link": "/daily"
+   "link": "/daily",
+   "reader": false
   },
   {
    "id": "2026-12-25-daily-prices-new-reader",
    "date": "2026-12-25",
    "title": "Stock, fund and harvest prices move to a new reader",
    "line": "Ag stock closes, fund positioning prices, harvest price tracking, price ranges and the forecast record move to the daily price reader futures use.",
-   "link": "/ag-stocks"
+   "link": "/ag-stocks",
+   "reader": false
   },
   {
    "id": "2026-12-25-fertilizer-state-link",
@@ -118,21 +129,24 @@
    "date": "2026-12-25",
    "title": "Futures prices take fewer requests",
    "line": "Futures prices now take fewer requests to read, still under the AGSIST name. If the source says no, the page keeps the last good price with its date.",
-   "link": "/markets"
+   "link": "/markets",
+   "reader": false
   },
   {
    "id": "2026-12-25-land-email-check",
    "date": "2026-12-25",
    "title": "Monthly farm sale email check fixed",
    "line": "A check that runs before each monthly farm sale email had held it back since Dec 24. The check passes again, so the email can go out.",
-   "link": "/land-sales/"
+   "link": "/land-sales/",
+   "reader": false
   },
   {
    "id": "2026-12-25-welcome-retry",
    "date": "2026-12-25",
    "title": "Welcome email after a mail outage",
    "line": "If our mail service is down when you sign up, your welcome email now goes out on the next try.",
-   "link": "/daily.html"
+   "link": "/daily.html",
+   "reader": false
   },
   {
    "id": "2026-12-24-farm-bill-signed",
@@ -160,7 +174,8 @@
    "date": "2026-12-23",
    "title": "How futures prices are read",
    "line": "Futures prices are read under the AGSIST name, never dressed up as a web browser. If the source says no, the page keeps the last good price with its date.",
-   "link": "/markets"
+   "link": "/markets",
+   "reader": false
   },
   {
    "id": "2026-12-22-close-label",
@@ -258,7 +273,8 @@
    "date": "2026-12-21",
    "title": "Daily news and land auction rows",
    "line": "The Daily's farm news now comes only from publishers that answer our reader directly. Two Pennsylvania auction results left the land sales pages.",
-   "link": "/daily"
+   "link": "/daily",
+   "reader": false
   },
   {
    "id": "2026-12-21-prf-interval-card",
