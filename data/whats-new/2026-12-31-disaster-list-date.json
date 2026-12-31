@@ -2,6 +2,6 @@
  "id": "2026-12-31-disaster-list-date",
  "date": "2026-12-31",
  "title": "Disaster designations say how current they are",
- "line": "Farmland Atlas county pages now say which USDA designation file the disaster list comes from, how far it runs, and that newer designations are not in it yet.",
+ "line": "Farmland Atlas county pages now name the USDA file their disaster list comes from and its newest approval. Newer designations are not in it yet.",
  "link": "/farmland-atlas"
 }
