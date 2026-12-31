@@ -93,7 +93,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           ENGINE_MODE: ${{ vars.ENGINE_MODE }}
-          # the same send switches cron-health.yml passes, so the delivery rows read them (read only)
           CUSTOMRATES_NOTICE_LIVE: ${{ vars.CUSTOMRATES_NOTICE_LIVE }}
           LEASE_NOTICE_LIVE: ${{ vars.LEASE_NOTICE_LIVE }}
           HFR_NOTICE_LIVE: ${{ vars.HFR_NOTICE_LIVE }}
