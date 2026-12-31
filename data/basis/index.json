@@ -1,5 +1,5 @@
 {
- "generated":"2026-12-30",
+ "generated":"2026-12-31",
  "units":"integer cents per bushel",
  "note":"Basis history by elevator, commodity and delivery month.",
  "publicFrom":"2026-10-12",
@@ -33,7 +33,7 @@
   "IA":{
    "rows":9906,
    "facilities":518,
-   "kb":459.6
+   "kb":460.0
   },
   "ID":{
    "rows":2,
@@ -43,17 +43,17 @@
   "IL":{
    "rows":13439,
    "facilities":252,
-   "kb":605.0
+   "kb":605.6
   },
   "IN":{
    "rows":1153,
    "facilities":64,
-   "kb":49.5
+   "kb":49.6
   },
   "KS":{
    "rows":9880,
    "facilities":259,
-   "kb":437.7
+   "kb":437.9
   },
   "KY":{
    "rows":72,
@@ -68,7 +68,7 @@
   "MN":{
    "rows":6637,
    "facilities":155,
-   "kb":294.3
+   "kb":294.5
   },
   "MO":{
    "rows":360,
@@ -83,12 +83,12 @@
   "ND":{
    "rows":10136,
    "facilities":68,
-   "kb":426.3
+   "kb":426.5
   },
   "NE":{
    "rows":12699,
    "facilities":268,
-   "kb":577.3
+   "kb":580.8
   },
   "NY":{
    "rows":11,
@@ -103,7 +103,7 @@
   "OK":{
    "rows":5311,
    "facilities":80,
-   "kb":225.3
+   "kb":225.4
   },
   "OR":{
    "rows":15,
@@ -123,7 +123,7 @@
   "SD":{
    "rows":2796,
    "facilities":110,
-   "kb":121.8
+   "kb":122.0
   },
   "TN":{
    "rows":8,
@@ -143,7 +143,7 @@
   "WI":{
    "rows":3699,
    "facilities":115,
-   "kb":170.8
+   "kb":171.2
   },
   "WY":{
    "rows":31,

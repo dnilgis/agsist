@@ -77,7 +77,8 @@
        the gauge reported). Shown only as the file has it; nothing is filled in. */
     function rainHtml(d,fips){
       var c=d&&d.counties&&d.counties[fips];
-      var head='<div style="font-weight:700;margin:.1rem 0 .15rem">Rain this year</div>';
+      /* the file's own year: "Rain this year" only while it is the reader's year (the January file holds the finished one) */
+      var head='<div style="font-weight:700;margin:.1rem 0 .15rem">Rain '+(d&&d.year&&String(d.year)!==new Date().toISOString().slice(0,4)?'in '+esc(d.year):'this year')+'</div>';
       if(!c){
         if(d&&d.none&&d.none[fips])return head+'<p style="margin:0 0 .5rem;color:var(--text-dim)">No rain gauge in this county has a full enough record for '+esc(d.year)+' to print a total.</p>';
         return '';
@@ -173,7 +174,7 @@
         var rain=h[2].replace(/^\/farmland-atlas\//,'/rain/');
         fetch(rain,{method:'HEAD'}).then(function(r){
           if(!r.ok)return;var l=document.getElementById('dm-county-links');
-          if(l&&q.value===h[1])l.insertAdjacentHTML('beforeend',' &middot; <a href="'+esc(rain)+'" style="color:var(--gold)">Rain so far this year</a>');
+          if(l&&q.value===h[1])l.insertAdjacentHTML('beforeend',' &middot; <a href="'+esc(rain)+'" style="color:var(--gold)">Rain in this county</a>');
         }).catch(function(){});
       }).catch(function(){
         /* the Atlas file (another host) did not load: this week's numbers come from this site's own file, so they
