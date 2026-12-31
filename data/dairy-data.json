@@ -1,12 +1,11 @@
 {
- "updated": "2026-12-31T15:40:19Z",
+ "updated": "2026-12-31T16:29:08Z",
  "sources": {
   "class": "https://www.ams.usda.gov/mnreports/dymclassprices.pdf",
   "all_milk": "https://quickstats.nass.usda.gov/"
  },
  "status": {
   "class": "ok",
-  "note": "issue date not found",
   "all_milk": "ok",
   "all_milk_states": "ok"
  },
@@ -208,5 +207,6 @@
  "spot_date": "USDA survey avg · Dec 2026",
  "survey_cheese": 1.5908,
  "survey_whey": 0.7864,
- "survey_fat": 1.2866
+ "survey_fat": 1.2866,
+ "class_release": "2026-12-30"
 }
