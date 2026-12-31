@@ -475,8 +475,7 @@
    "rule": "name+town",
    "candidates": [
     "ehca0j718e",
-    "ernpxv3gmf",
-    "eyt22nx602"
+    "ernpxv3gmf"
    ]
   },
   {
@@ -1845,28 +1844,11 @@
    ]
   },
   {
-   "key": "dir:IA|River Valley Cooperative|Clinton",
-   "rule": "name+town",
-   "candidates": [
-    "e1kq5xbrmq",
-    "ega4yerzrr"
-   ]
-  },
-  {
-   "key": "dir:IA|River Valley Cooperative|Clinton#2",
-   "rule": "name+town",
-   "candidates": [
-    "e1kq5xbrmq",
-    "ega4yerzrr"
-   ]
-  },
-  {
    "key": "dir:IA|St. Ansgar Mills|St. Ansgar",
    "rule": "name+town",
    "candidates": [
     "ehca0j718e",
-    "ernpxv3gmf",
-    "eyt22nx602"
+    "ernpxv3gmf"
    ]
   },
   {
@@ -3728,15 +3710,6 @@
    ]
   },
   {
-   "key": "dir:IA|River Valley Cooperative|Davenport",
-   "rule": "name+town",
-   "candidates": [
-    "e85k9w7s49",
-    "eks6kf513r",
-    "ezjbgstkkp"
-   ]
-  },
-  {
    "key": "dir:IA|Nexus Cooperative|Denison",
    "rule": "name+town",
    "candidates": [
@@ -3886,14 +3859,6 @@
    "candidates": [
     "e2er6cpyr2",
     "egnshvrpdk"
-   ]
-  },
-  {
-   "key": "dir:IL|River Valley Cooperative|Galva",
-   "rule": "name+town",
-   "candidates": [
-    "ep3az5b05p",
-    "eyqaw9ccjz"
    ]
   },
   {
@@ -4049,14 +4014,6 @@
    "candidates": [
     "e1jydzs8rg",
     "e88zszs79g"
-   ]
-  },
-  {
-   "key": "dir:IL|River Valley Cooperative|Sheffield",
-   "rule": "name+town",
-   "candidates": [
-    "e4r8tngevw",
-    "egka4trt0z"
    ]
   },
   {

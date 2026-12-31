@@ -2856,11 +2856,13 @@
   },
   "a00658": {
    "first": "dir:IA|River Valley Cooperative|Clinton",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "ega4yerzrr"
   },
   "a00659": {
    "first": "dir:IA|River Valley Cooperative|Davenport",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "ezjbgstkkp"
   },
   "a00660": {
    "first": "dir:IA|River Valley Cooperative|Dyersville",
@@ -3245,7 +3247,8 @@
   },
   "a00754": {
    "first": "dir:IL|River Valley Cooperative|Galva",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "eyqaw9ccjz"
   },
   "a00755": {
    "first": "dir:IL|River Valley Cooperative|Pekin",
@@ -3257,7 +3260,8 @@
   },
   "a00757": {
    "first": "dir:IL|River Valley Cooperative|Sheffield",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "e4r8tngevw"
   },
   "a00758": {
    "first": "dir:IL|Stephenson Service Company|Pearl City",
@@ -8967,6 +8971,30 @@
    "retire": "ezevmbphsc",
    "into": "evxyn8k0ye",
    "why": "folded into evxyn8k0ye by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00658",
+   "into": "ega4yerzrr",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00659",
+   "into": "ezjbgstkkp",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00754",
+   "into": "eyqaw9ccjz",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00757",
+   "into": "e4r8tngevw",
+   "why": "every key now matches that bids-repo row"
   }
  ],
  "keys": {
@@ -15116,9 +15144,9 @@
   "dir:IA|Remsen Farmers Coop|Remsen": "ey74w9pn4h",
   "dir:IA|Renaud Feed Center, Inc.|Lynnville": "es44fntap2",
   "dir:IA|Rex Feed and Elevator Co.|Lowden": "e3dtjbr5ze",
-  "dir:IA|River Valley Cooperative|Clinton": "a00658",
-  "dir:IA|River Valley Cooperative|Clinton#2": "a00658",
-  "dir:IA|River Valley Cooperative|Davenport": "a00659",
+  "dir:IA|River Valley Cooperative|Clinton": "ega4yerzrr",
+  "dir:IA|River Valley Cooperative|Clinton#2": "ega4yerzrr",
+  "dir:IA|River Valley Cooperative|Davenport": "ezjbgstkkp",
   "dir:IA|River Valley Cooperative|DeWitt": "ekeqk7ge0q",
   "dir:IA|River Valley Cooperative|Donahue": "ezmvh17vb0",
   "dir:IA|River Valley Cooperative|Dyersville": "a00660",
@@ -15857,14 +15885,14 @@
   "dir:IL|River Valley Cooperative|Creve Coeur": "a00753",
   "dir:IL|River Valley Cooperative|Deer Grove": "edqgpyhpev",
   "dir:IL|River Valley Cooperative|Edelstein": "e1wnr7jex5",
-  "dir:IL|River Valley Cooperative|Galva": "a00754",
+  "dir:IL|River Valley Cooperative|Galva": "eyqaw9ccjz",
   "dir:IL|River Valley Cooperative|Hennepin": "eyyfq065nb",
   "dir:IL|River Valley Cooperative|Mineral": "ep4ggc6zsj",
   "dir:IL|River Valley Cooperative|Pekin": "a00755",
   "dir:IL|River Valley Cooperative|Princeton": "a00756",
   "dir:IL|River Valley Cooperative|Princeville": "ed3bkrax9z",
   "dir:IL|River Valley Cooperative|Putnam": "e0ekjnbxn1",
-  "dir:IL|River Valley Cooperative|Sheffield": "a00757",
+  "dir:IL|River Valley Cooperative|Sheffield": "e4r8tngevw",
   "dir:IL|River Valley Cooperative|Sheffield (manlius)": "ex3vy3r04y",
   "dir:IL|River Valley Cooperative|Speer": "ecag091nnw",
   "dir:IL|River Valley Cooperative|Toulon": "eyd8sky5y0",
