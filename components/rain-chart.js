@@ -371,14 +371,16 @@
     var T = commas(total.toFixed(dp)), pctOk = ncum && numOk(D.pct);
     var m = {
       year: year, place: D.place, cum: cum, ncum: ncum, x: x, xn: x[x.length - 1], usual: ncum ? usual : null,
-      yText: T + ' in this year',
+      yText: D.done === '1' ? T + ' in, ' + year : T + ' in this year',
       startText: 'Jan 1', endText: fmtDate(D.asof)
     };
     // the headline says the page's own sentence: "150% of normal" (the page prints the percent that way), then "so far";
     // once the season is over (D.over), "through Nov 5": the year is not done, but the season it describes is
-    var upTo = D.over === '1' ? 'through ' + fmtDate(D.asof) : 'so far';
-    if (pctOk) { m.headBig = (+D.pct) + '% of normal'; m.headSmall = preview ? upTo : 'this year'; }
-    else { m.headBig = T + ' inches'; m.headSmall = preview ? 'of rain ' + upTo : 'of rain this year'; }
+    /* data-done (Dec 31, 2026): the page's year is over (build_county_rain.py done_year), so the head names the year,
+       or the day a gauge that stopped short ran through: never "so far" or "this year" on the next year's calendar */
+    var done = D.done === '1', upTo = D.over === '1' || done ? 'through ' + fmtDate(D.asof) : 'so far', whole = done ? 'in ' + year : 'this year';
+    if (pctOk) { m.headBig = (+D.pct) + '% of normal'; m.headSmall = preview ? upTo : whole; }
+    else { m.headBig = T + ' inches'; m.headSmall = preview ? 'of rain ' + upTo : 'of rain ' + whole; }
     if (ncum) {
       var gap = usual - total, U = commas(usual.toFixed(dp)), gAbs = Math.abs(gap), gmin = numOk(D.gapmin) ? +D.gapmin : 0.5;   // D.gapmin: the smallest difference the page itself prints (Field Scout: 0.25)
       m.uText = preview ? U + ' in normal by ' + fmtDate(D.asof) : U + ' in a normal year' + (+D.miss > 0 ? ', same days' : '');
@@ -406,7 +408,7 @@
     var gap = m.ncum ? (+D.usual) - (+D.total) : 0, gAbs = Math.abs(gap);
     return 'Running total of rain ' + (D.where || 'at the ' + noun + ' in ' + D.place) + ', ' + D.year + ': ' + m.total + ' inches through ' + fmtDate(D.asof) + up +
       (m.ncum && gAbs >= 0.005 ? ', ' + commas(gAbs.toFixed(dp)) + ' inches ' + (gap > 0 ? 'less' : 'more') + ' than a normal year' : '') +
-      (m.pct != null ? '. ' + m.pct + '% of normal' + (+D.days < (isLeap(+D.year) ? 366 : 365) ? (D.over === '1' ? ' through ' + fmtDate(D.asof) : ' so far') : '') + '.' : '.');
+      (m.pct != null ? '. ' + m.pct + '% of normal' + (+D.days < (isLeap(+D.year) ? 366 : 365) ? (D.over === '1' || D.done === '1' ? ' through ' + fmtDate(D.asof) : ' so far') : '') + '.' : '.');
   }
 
   var CSS = '.rce-art svg{display:block;width:100%;height:auto}.rce svg text{font-family:var(--font-body,system-ui,sans-serif)}' +
