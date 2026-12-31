@@ -93,6 +93,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRIVATE_REPO_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           ENGINE_MODE: ${{ vars.ENGINE_MODE }}
+          CUSTOMRATES_NOTICE_LIVE: ${{ vars.CUSTOMRATES_NOTICE_LIVE }}
+          LEASE_NOTICE_LIVE: ${{ vars.LEASE_NOTICE_LIVE }}
+          HFR_NOTICE_LIVE: ${{ vars.HFR_NOTICE_LIVE }}
+          DAILY_WELCOME_LIVE: ${{ vars.DAILY_WELCOME_LIVE }}
+          DAIRY_MONTHLY_LIVE: ${{ vars.DAIRY_MONTHLY_LIVE }}
+          EXPORT_SALES_EMAIL_LIVE: ${{ vars.EXPORT_SALES_EMAIL_LIVE }}
+          FUNDS_WEEKLY_LIVE: ${{ vars.FUNDS_WEEKLY_LIVE }}
+          FLASH_EMAIL_LIVE: ${{ vars.FLASH_EMAIL_LIVE }}
+          LANDSALES_MONTHLY_LIVE: ${{ vars.LANDSALES_MONTHLY_LIVE }}
+          RAIN_MONTHLY_LIVE: ${{ vars.RAIN_MONTHLY_LIVE }}
+          RP_BUYER_EMAIL_LIVE: ${{ vars.RP_BUYER_EMAIL_LIVE }}
+          RP_DESIGN_EMAIL_LIVE: ${{ vars.RP_DESIGN_EMAIL_LIVE }}
+          SEND_DAILY_CAP: ${{ vars.SEND_DAILY_CAP }}
+          BREVO_MONTHLY: ${{ vars.BREVO_MONTHLY }}
+          BREVO_RENEW_DAY: ${{ vars.BREVO_RENEW_DAY }}
+          CLOCK_LIVE: ${{ vars.CLOCK_LIVE }}
           DRY: ${{ github.event.inputs.dry }}
           # the late report to Sig (scripts/log_safe.py owner_mail, the same secrets daily_late.py uses)
           OWNER_TO:  ${{ secrets.SIG_TO }}

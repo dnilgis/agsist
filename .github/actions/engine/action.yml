@@ -44,6 +44,10 @@ runs:
         token: ${{ inputs.token }}
         path: .engine-pair
         persist-credentials: false
+        # commits and trees back to where it left the default branch (overlay lays only its own changes on the
+        # default copy); old file contents are never fetched
+        fetch-depth: 300
+        filter: blob:none
 
     # the default engine branch, always in private mode: with a paired branch it is what overlay compares that
     # branch with (the files it changes feed the test pick; the code is not in this repository's diff)
@@ -57,6 +61,9 @@ runs:
         token: ${{ inputs.token }}
         path: .engine-src
         persist-credentials: false
+        # beside a paired branch, the history overlay needs to find where the two parted; else the tip alone
+        fetch-depth: ${{ steps.plan.outputs.paired != '' && 300 || 1 }}
+        filter: ${{ steps.plan.outputs.paired != '' && 'blob:none' || '' }}
 
     - id: behind
       if: steps.plan.outputs.private == 'true' && steps.checkout.outcome == 'success' && github.event_name == 'push' && github.ref_name == 'main'
