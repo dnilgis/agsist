@@ -32,7 +32,7 @@ Each figure below is read from the same file the site's pages read and carries t
 - Cash soybean bid by state, estimated: Iowa about $11.95 (futures plus the median basis of 238 elevators); Kansas about $11.99 (futures plus the median basis of 171 elevators); Nebraska about $11.90 (futures plus the median basis of 135 elevators); Illinois about $12.43 (futures plus the median basis of 74 elevators); Minnesota about $11.94 (futures plus the median basis of 126 elevators). Each is futures at the Dec 30 settle plus the state's median basis, read Dec 31, 2026, 15:07 UTC, not a posted bid (https://agsist.com/cash-bids).
 - AGSIST Daily: latest issue Dec 31, 2026, at https://agsist.com/daily/2026-12-31 (the newest is always at https://agsist.com/daily).
 - County rain: 2026 totals for each county page, from NOAA daily station records, through Dec 30, 2026 (https://agsist.com/rain).
-- Milk: Class III $17.75 and Class IV $20.93 per cwt for November 2026, as announced by USDA AMS; all-milk price $20.00 for October 2026, USDA NASS (https://agsist.com/milk-prices).
+- Milk: Class III $17.07 and Class IV $20.33 per cwt for December 2026, as announced by USDA AMS; all-milk price $22.20 for November 2026, USDA NASS (https://agsist.com/milk-prices).
 - Cash Bid Index, November 2026, corn: 1,932 elevators, average cash bid $4.11, average basis -33 cents, 1,904 of them with a basis (https://agsist.com/cash-bid-index).
 - Cash Bid Index, November 2026, soybeans: 1,699 elevators, average cash bid $11.60, average basis -62 cents, 1,681 of them with a basis (https://agsist.com/cash-bid-index).
 
