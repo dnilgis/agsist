@@ -37,10 +37,6 @@
    "to": "/rain/arkansas",
    "since": "2026-12-12"
   },
-  "rain/arkansas/poinsett-county.html": {
-   "to": "/rain/arkansas",
-   "since": "2026-12-13"
-  },
   "rain/california/sutter-county.html": {
    "to": "/rain/california",
    "since": "2026-12-12"
@@ -90,10 +86,6 @@
    "since": "2026-10-14"
   },
   "rain/idaho/lewis-county.html": {
-   "to": "/rain/idaho",
-   "since": "2026-12-28"
-  },
-  "rain/idaho/lincoln-county.html": {
    "to": "/rain/idaho",
    "since": "2026-12-28"
   },
@@ -184,10 +176,6 @@
   "rain/mississippi/pontotoc-county.html": {
    "to": "/rain/mississippi",
    "since": "2026-12-28"
-  },
-  "rain/mississippi/tishomingo-county.html": {
-   "to": "/rain/mississippi",
-   "since": "2026-12-27"
   },
   "rain/mississippi/union-county.html": {
    "to": "/rain/mississippi",
