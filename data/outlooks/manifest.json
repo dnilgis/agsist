@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-31T18:09:39+00:00",
+  "fetched_at": "2026-12-31T23:52:49+00:00",
   "files": {
     "noaa_prcp_30day.gif": {
-      "bytes": 321489,
-      "changed": false,
-      "last_modified": "2026-12-17T13:31:56+00:00",
-      "sha256": "d7262adf59b4546231b6bf9844b844c27b806ecc9761fb93ddb3a5d5a5b6cffa",
-      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead14/off14_prcp.gif",
+      "bytes": 335737,
+      "changed": true,
+      "last_modified": "2026-12-31T20:40:43+00:00",
+      "sha256": "b718143662c7eec95a511839d23f971c295f344bd402142d264b800149fe2814",
+      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/off15_prcp.gif",
       "status": "ok",
-      "variant": "lead14"
+      "variant": "lead15"
     },
     "noaa_prcp_90day.gif": {
       "bytes": 345191,
@@ -19,13 +19,13 @@
       "status": "ok"
     },
     "noaa_temp_30day.gif": {
-      "bytes": 280989,
-      "changed": false,
-      "last_modified": "2026-12-17T13:31:56+00:00",
-      "sha256": "af10ba98be4b087953bd4beac5ecddfcb4ca205fd5fff4e8ee5db5ff38b1d13e",
-      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/long_range/lead14/off14_temp.gif",
+      "bytes": 288411,
+      "changed": true,
+      "last_modified": "2026-12-31T20:40:43+00:00",
+      "sha256": "1bf495ce46d53fdb692768e3be5b471615ae21cd577001770928d54f33b4ea03",
+      "source": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/off15_temp.gif",
       "status": "ok",
-      "variant": "lead14"
+      "variant": "lead15"
     },
     "noaa_temp_90day.gif": {
       "bytes": 304027,
@@ -37,7 +37,7 @@
     },
     "usdm_latest.png": {
       "bytes": 379468,
-      "changed": true,
+      "changed": false,
       "data_valid": "2026-12-29",
       "sha256": "e4be42e41b1a98719fcf28316e598408fb1cc8a756fc4191ec51883fcc0f34e0",
       "source": "https://droughtmonitor.unl.edu/data/png/20261229/20261229_usdm.png",
