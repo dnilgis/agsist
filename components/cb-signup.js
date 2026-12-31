@@ -279,7 +279,22 @@
     try { f.focus({ preventScroll: true }); } catch (x) { f.focus(); }
   });
 
+  /* Dec 31, 2026: the box draws once its stylesheet is in. A script loaded after the page (county-near-bid.js adds
+     both) could draw the form before its styles arrived, and the styles then moved it (0.10 of the screen on the
+     Wood County, Ohio Atlas page at 1280, test/county-near-bid-browser.test.mjs). A stylesheet that fails or never
+     answers lets the box draw after 4 seconds. */
+  var hold = 0;
   function scan() {
+    var l = document.querySelector && document.querySelector('link[href^="/components/cb-signup.css"]');
+    if (!hold && l && !l.sheet) {
+      hold = 1;
+      var go = function () { if (hold === 1) { hold = 2; scan(); } };
+      l.addEventListener('load', go);
+      l.addEventListener('error', go);
+      setTimeout(go, 4000);
+      return;
+    }
+    if (hold === 1) return;
     Array.prototype.forEach.call(document.querySelectorAll('[data-bid-alerts]:not([data-cbs-ready])'), draw);
   }
   window.CBSignup = { scan: scan, _widFor: widFor, _alertBody: alertBody, _daily: daily };
