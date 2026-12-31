@@ -389,29 +389,51 @@ engine_take() {
 # the default branch also has is where they parted. When none is in reach the pair's whole copy runs, as before.
 # pair_base <default dir> <pair dir>: print that commit, or fail
 pair_base() {
-  local seen
-  seen="$(mktemp)"
-  git -C "$1" rev-list HEAD 2>/dev/null | LC_ALL=C sort > "$seen" || { rm -f "$seen"; return 1; }
-  # topological order: a commit never comes before one of its descendants, so the first shared one has no
-  # shared descendant (a merge base)
-  git -C "$2" rev-list --topo-order HEAD 2>/dev/null | awk -v f="$seen" 'BEGIN { while ((getline l < f) > 0) s[l] = 1 } ($0 in s) { print; found = 1; exit } END { exit !found }'
-  local rc=$?
-  rm -f "$seen"
+  local seen all rc
+  seen="$(mktemp)"; all="$(mktemp)"
+  # each list goes to a file first, and awk reads to the end: a reader that stops at its first match while
+  # git rev-list is still writing kills git with SIGPIPE, pipefail turns that into a failure, and the overlay
+  # fell back to the branch's whole copy on every run (Dec 31, the first CI runs of this change, gawk)
+  if git -C "$1" rev-list HEAD > "$seen" 2>/dev/null && git -C "$2" rev-list --topo-order HEAD > "$all" 2>/dev/null; then
+    # topological order: a commit never comes before one of its descendants, so the first shared one has no
+    # shared descendant (a merge base)
+    awk 'NR == FNR { s[$0] = 1; next } !found && ($0 in s) { print; found = 1 } END { exit !found }' "$seen" "$all"
+    rc=$?
+  else
+    rc=1
+  fi
+  rm -f "$seen" "$all"
   return "$rc"
 }
-# pair_onto <default dir> <pair dir> <note>: lay the pair's own changes onto the default copy; 0 when done
+# names_z <dir> <base>: the engine paths that differ between <base> and HEAD in <dir>, one per line, as git stores
+# them (-z: no quoting, so a name with a space or a non-ASCII letter is never dropped); fails on a name with a newline
+names_z() {
+  local f z rc
+  z="$(mktemp)"
+  git -C "$1" diff -z --name-only --no-renames "$2" HEAD -- "${PATHS[@]}" 2>/dev/null > "$z" || { rm -f "$z"; return 1; }
+  while IFS= read -r -d '' f; do
+    case "$f" in *$'\n'*) exit 1 ;; esac
+    printf '%s\n' "$f"
+  done < "$z" | LC_ALL=C sort -u
+  rc=${PIPESTATUS[0]}
+  rm -f "$z"
+  return "$rc"
+}
+# pair_onto <default dir> <pair dir> <note>: lay the pair's own changes onto the default copy; 0 when done, 1 when
+# nothing was changed (the caller falls back); a failure after the first change stops the job
 pair_onto() {
   local src="$1" pair="$2" note="$3" base f both=0
   base="$(pair_base "$src" "$pair")" && [ -n "$base" ] || return 1
-  git -C "$pair" diff --name-only --no-renames "$base" HEAD -- "${PATHS[@]}" 2>/dev/null | LC_ALL=C sort -u > "$note.tmp" ||
-    { rm -f "$note.tmp"; return 1; }
+  names_z "$pair" "$base" > "$note.tmp" || { rm -f "$note.tmp"; return 1; }
   mv "$note.tmp" "$note"
   BASE_SRC="$src" base_keep "$note" from_dir
-  both=$(git -C "$src" diff --name-only --no-renames "$base" HEAD -- "${PATHS[@]}" 2>/dev/null | LC_ALL=C sort -u | LC_ALL=C comm -12 - "$note" | wc -l)
+  both=$(names_z "$src" "$base" | LC_ALL=C comm -12 - "$note" | wc -l)
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    rm -rf "${src:?}/$f"
-    if [ -e "$pair/$f" ] || [ -L "$pair/$f" ]; then mkdir -p "$src/$(dirname "$f")" && cp -a "$pair/$f" "$src/$f" || return 1; fi
+    rm -rf "${src:?}/$f" || say_fail "could not lay $PAIRED's changes onto $BRANCH's copy"
+    if [ -e "$pair/$f" ] || [ -L "$pair/$f" ]; then
+      mkdir -p "$src/$(dirname "$f")" && cp -a "$pair/$f" "$src/$f" || say_fail "could not lay $PAIRED's changes onto $BRANCH's copy"
+    fi
   done < "$note"
   [ "$both" -gt 0 ] && echo "::notice title=engine branch behind $BRANCH::$both file(s) changed on both $PAIRED and $BRANCH since they parted; the branch's copy of those runs. Merge origin/$BRANCH into $PAIRED"
   return 0
