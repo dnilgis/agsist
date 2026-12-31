@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2026-12-30-rain-pages-stay",
+   "date": "2026-12-30",
+   "title": "County rain pages stay up when a gauge runs late",
+   "line": "When a county's rain gauge runs late, its page now stays up with its last figures and the day they stop.",
+   "link": "/rain"
+  },
+  {
    "id": "2026-12-29-basis-tide",
    "date": "2026-12-29",
    "title": "Basis tide in the Daily",
