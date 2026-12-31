@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T21:15:18Z",
+ "updated": "2026-12-31T20:27:05Z",
  "rules": {
   "version": "bot-v1.1",
   "registered": "2026-10-03",
@@ -40,116 +40,96 @@
   }
  ],
  "latest": {
-  "date": "2026-12-21",
+  "date": "2026-12-31",
   "calls": [
    {
-    "id": "corn-2026-12-16",
+    "id": "corn-2026-12-28",
     "crop": "corn",
-    "made": "2026-12-21",
-    "exit_day": "2027-01-19",
+    "made": "2026-12-31",
+    "exit_day": "2027-01-28",
     "direction": "down",
     "signal": "trend_down",
-    "cot_pct": 26.9,
-    "cot_report": "2026-12-16",
-    "trend_pct": -20.89,
+    "cot_pct": 18.6,
+    "cot_report": "2026-12-28",
+    "trend_pct": null,
     "contract": "Mar '27",
     "ticker": "ZCH27.CBT",
-    "entry": 448.75,
-    "target": 448.5,
+    "entry": null,
+    "target": null,
     "status": "open",
     "exit": null,
     "outcome": null,
     "graded_on": null,
-    "note": "Entry set to the settled 2026-12-21 close 448.75 (read 448.25 that evening).",
-    "entry_final": true,
-    "mark": {
-     "date": "2026-12-29",
-     "close": 445.75
-    }
+    "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
    },
    {
-    "id": "beans-2026-12-16",
+    "id": "beans-2026-12-28",
     "crop": "beans",
-    "made": "2026-12-21",
-    "exit_day": "2027-01-19",
-    "direction": "down",
-    "signal": "trend_down",
-    "cot_pct": 71.8,
-    "cot_report": "2026-12-16",
-    "trend_pct": -1.55,
+    "made": "2026-12-31",
+    "exit_day": "2027-01-28",
+    "direction": "up",
+    "signal": "trend_up",
+    "cot_pct": 69.2,
+    "cot_report": "2026-12-28",
+    "trend_pct": null,
     "contract": "Mar '27",
     "ticker": "ZSH27.CBT",
-    "entry": 1294.25,
-    "target": 1294.0,
+    "entry": null,
+    "target": null,
     "status": "open",
     "exit": null,
     "outcome": null,
     "graded_on": null,
-    "note": "Entry set to the settled 2026-12-21 close 1294.25 (read 1292.75 that evening).",
-    "entry_final": true,
-    "mark": {
-     "date": "2026-12-29",
-     "close": 1261.25
-    }
+    "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
    },
    {
-    "id": "wheat-2026-12-16",
+    "id": "wheat-2026-12-28",
     "crop": "wheat",
-    "made": "2026-12-21",
-    "exit_day": "2027-01-19",
+    "made": "2026-12-31",
+    "exit_day": "2027-01-28",
     "direction": "down",
     "signal": "trend_down",
-    "cot_pct": 55.8,
-    "cot_report": "2026-12-16",
-    "trend_pct": -27.96,
+    "cot_pct": 59.6,
+    "cot_report": "2026-12-28",
+    "trend_pct": null,
     "contract": "Mar '27",
     "ticker": "ZWH27.CBT",
-    "entry": 557.5,
-    "target": 557.25,
+    "entry": null,
+    "target": null,
     "status": "open",
     "exit": null,
     "outcome": null,
     "graded_on": null,
-    "note": "Entry set to the settled 2026-12-21 close 557.5 (read 557.25 that evening).",
-    "entry_final": true,
-    "mark": {
-     "date": "2026-12-29",
-     "close": 548.25
-    }
+    "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
    },
    {
-    "id": "kcwheat-2026-12-16",
+    "id": "kcwheat-2026-12-28",
     "crop": "kcwheat",
-    "made": "2026-12-21",
-    "exit_day": "2027-01-19",
+    "made": "2026-12-31",
+    "exit_day": "2027-01-28",
     "direction": "down",
     "signal": "trend_down",
-    "cot_pct": 36.5,
-    "cot_report": "2026-12-16",
-    "trend_pct": -26.45,
+    "cot_pct": 21.2,
+    "cot_report": "2026-12-28",
+    "trend_pct": null,
     "contract": "Mar '27",
     "ticker": "KEH27.CBT",
-    "entry": 604.5,
-    "target": 604.25,
+    "entry": null,
+    "target": null,
     "status": "open",
     "exit": null,
     "outcome": null,
     "graded_on": null,
-    "note": "Entry set to the settled 2026-12-21 close 604.5 (read 604.75 that evening).",
-    "entry_final": true,
-    "mark": {
-     "date": "2026-12-29",
-     "close": 587.5
-    }
+    "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
    }
   ]
  },
  "live": {
   "records": {
    "all": {
-    "graded": 24,
-    "hits": 20,
-    "hit_rate": 83.3,
+    "graded": 28,
+    "hits": 24,
+    "hit_rate": 85.7,
     "by_offset": [
      {
       "offset": 0,
@@ -171,10 +151,10 @@
      },
      {
       "offset": 2,
-      "calls": 4,
-      "hits": 3,
-      "rate": 75.0,
-      "windows": 1,
+      "calls": 8,
+      "hits": 7,
+      "rate": 87.5,
+      "windows": 2,
       "p_luck": null,
       "p_worse": null
      },
@@ -191,16 +171,16 @@
     "spell_rate_low": 50.0,
     "spell_rate_high": 100.0,
     "windows": 1,
-    "hac_z": 14.1204,
+    "hac_z": 16.9223,
     "p_luck": 0.0,
     "p_worse": 1.0,
     "rose": 4,
-    "fell": 20,
-    "moves_of": 24,
-    "rose_rate": 16.7,
-    "fell_rate": 83.3,
+    "fell": 24,
+    "moves_of": 28,
+    "rose_rate": 14.3,
+    "fell_rate": 85.7,
     "first": "2026-10-05",
-    "last": "2026-11-23",
+    "last": "2026-12-01",
     "gate_ok": false,
     "p_luck_adjusted": null,
     "p_worse_adjusted": null,
@@ -208,9 +188,9 @@
     "verdict_text": "Too few calls to grade."
    },
    "corn": {
-    "graded": 6,
-    "hits": 5,
-    "hit_rate": 83.3,
+    "graded": 7,
+    "hits": 6,
+    "hit_rate": 85.7,
     "by_offset": [
      {
       "offset": 0,
@@ -232,11 +212,11 @@
      },
      {
       "offset": 2,
-      "calls": 1,
-      "hits": 1,
+      "calls": 2,
+      "hits": 2,
       "rate": 100.0,
-      "windows": 1,
-      "p_luck": 0.5,
+      "windows": 2,
+      "p_luck": 0.25,
       "p_worse": 1.0
      },
      {
@@ -252,16 +232,16 @@
     "spell_rate_low": 0.0,
     "spell_rate_high": 100.0,
     "windows": 1,
-    "hac_z": 5.84,
+    "hac_z": 7.0156,
     "p_luck": 0.0,
     "p_worse": 1.0,
     "rose": 1,
-    "fell": 5,
-    "moves_of": 6,
-    "rose_rate": 16.7,
-    "fell_rate": 83.3,
+    "fell": 6,
+    "moves_of": 7,
+    "rose_rate": 14.3,
+    "fell_rate": 85.7,
     "first": "2026-10-05",
-    "last": "2026-11-23",
+    "last": "2026-12-01",
     "gate_ok": false,
     "p_luck_adjusted": null,
     "p_worse_adjusted": null,
@@ -269,9 +249,9 @@
     "verdict_text": "Too few calls to grade."
    },
    "beans": {
-    "graded": 6,
-    "hits": 4,
-    "hit_rate": 66.7,
+    "graded": 7,
+    "hits": 5,
+    "hit_rate": 71.4,
     "by_offset": [
      {
       "offset": 0,
@@ -293,11 +273,11 @@
      },
      {
       "offset": 2,
-      "calls": 1,
-      "hits": 1,
+      "calls": 2,
+      "hits": 2,
       "rate": 100.0,
-      "windows": 1,
-      "p_luck": 0.5,
+      "windows": 2,
+      "p_luck": 0.25,
       "p_worse": 1.0
      },
      {
@@ -313,16 +293,16 @@
     "spell_rate_low": 0.0,
     "spell_rate_high": 100.0,
     "windows": 1,
-    "hac_z": 1.46,
-    "p_luck": 0.072146,
-    "p_worse": 0.927854,
+    "hac_z": 2.6622,
+    "p_luck": 0.003881,
+    "p_worse": 0.996119,
     "rose": 3,
-    "fell": 3,
-    "moves_of": 6,
-    "rose_rate": 50.0,
-    "fell_rate": 50.0,
+    "fell": 4,
+    "moves_of": 7,
+    "rose_rate": 42.9,
+    "fell_rate": 57.1,
     "first": "2026-10-05",
-    "last": "2026-11-23",
+    "last": "2026-12-01",
     "gate_ok": false,
     "p_luck_adjusted": null,
     "p_worse_adjusted": null,
@@ -330,9 +310,9 @@
     "verdict_text": "Too few calls to grade."
    },
    "wheat": {
-    "graded": 6,
-    "hits": 5,
-    "hit_rate": 83.3,
+    "graded": 7,
+    "hits": 6,
+    "hit_rate": 85.7,
     "by_offset": [
      {
       "offset": 0,
@@ -354,12 +334,12 @@
      },
      {
       "offset": 2,
-      "calls": 1,
-      "hits": 0,
-      "rate": 0.0,
-      "windows": 1,
-      "p_luck": 1.0,
-      "p_worse": 0.5
+      "calls": 2,
+      "hits": 1,
+      "rate": 50.0,
+      "windows": 2,
+      "p_luck": 0.75,
+      "p_worse": 0.75
      },
      {
       "offset": 3,
@@ -371,19 +351,19 @@
       "p_worse": 1.0
      }
     ],
-    "spell_rate_low": 0.0,
+    "spell_rate_low": 50.0,
     "spell_rate_high": 100.0,
     "windows": 1,
-    "hac_z": 3.4325,
-    "p_luck": 0.000299,
-    "p_worse": 0.999701,
+    "hac_z": 3.8916,
+    "p_luck": 5e-05,
+    "p_worse": 0.99995,
     "rose": 0,
-    "fell": 6,
-    "moves_of": 6,
+    "fell": 7,
+    "moves_of": 7,
     "rose_rate": 0.0,
     "fell_rate": 100.0,
     "first": "2026-10-05",
-    "last": "2026-11-23",
+    "last": "2026-12-01",
     "gate_ok": false,
     "p_luck_adjusted": null,
     "p_worse_adjusted": null,
@@ -391,8 +371,8 @@
     "verdict_text": "Too few calls to grade."
    },
    "kcwheat": {
-    "graded": 6,
-    "hits": 6,
+    "graded": 7,
+    "hits": 7,
     "hit_rate": 100.0,
     "by_offset": [
      {
@@ -415,11 +395,11 @@
      },
      {
       "offset": 2,
-      "calls": 1,
-      "hits": 1,
+      "calls": 2,
+      "hits": 2,
       "rate": 100.0,
-      "windows": 1,
-      "p_luck": 0.5,
+      "windows": 2,
+      "p_luck": 0.25,
       "p_worse": 1.0
      },
      {
@@ -439,12 +419,12 @@
     "p_luck": null,
     "p_worse": null,
     "rose": 0,
-    "fell": 6,
-    "moves_of": 6,
+    "fell": 7,
+    "moves_of": 7,
     "rose_rate": 0.0,
     "fell_rate": 100.0,
     "first": "2026-10-05",
-    "last": "2026-11-23",
+    "last": "2026-12-01",
     "gate_ok": false,
     "p_luck_adjusted": null,
     "p_worse_adjusted": null,
@@ -457,7 +437,7 @@
   "ungradeable": 0
  },
  "action_label": "BOT CALL",
- "action_text": "Bot call, Dec 21 close, 4 weeks out: corn $4.48¾ down, soybeans $12.94¼ down, Chicago wheat $5.57½ down, KC wheat $6.04½ down. Backtest: no edge.",
+ "action_text": "Bot call, Dec 31 close, 4 weeks out: corn down, soybeans up, Chicago wheat down, KC wheat down. Backtest: no edge.",
  "calls": [
   {
    "id": "corn-2026-09-29",
@@ -996,15 +976,12 @@
    "ticker": "ZCH27.CBT",
    "entry": 460.5,
    "target": 460.25,
-   "status": "open",
-   "exit": null,
-   "outcome": null,
-   "graded_on": null,
+   "status": "graded",
+   "exit": 445.75,
+   "outcome": "hit",
+   "graded_on": "2026-12-31",
    "entry_final": true,
-   "mark": {
-    "date": "2026-12-29",
-    "close": 445.75
-   }
+   "rose": false
   },
   {
    "id": "beans-2026-11-24",
@@ -1020,16 +997,13 @@
    "ticker": "ZSF27.CBT",
    "entry": 1271.0,
    "target": 1270.75,
-   "status": "open",
-   "exit": null,
-   "outcome": null,
-   "graded_on": null,
+   "status": "graded",
+   "exit": 1265.75,
+   "outcome": "hit",
+   "graded_on": "2026-12-31",
    "note": "Entry set to the settled 2026-12-01 close 1271.0 (read 1273.25 that evening).",
    "entry_final": true,
-   "mark": {
-    "date": "2026-12-29",
-    "close": 1265.75
-   }
+   "rose": false
   },
   {
    "id": "wheat-2026-11-24",
@@ -1045,16 +1019,13 @@
    "ticker": "ZWH27.CBT",
    "entry": 591.75,
    "target": 591.5,
-   "status": "open",
-   "exit": null,
-   "outcome": null,
-   "graded_on": null,
+   "status": "graded",
+   "exit": 548.25,
+   "outcome": "hit",
+   "graded_on": "2026-12-31",
    "note": "Entry set to the settled 2026-12-01 close 591.75 (read 591.25 that evening).",
    "entry_final": true,
-   "mark": {
-    "date": "2026-12-29",
-    "close": 548.25
-   }
+   "rose": false
   },
   {
    "id": "kcwheat-2026-11-24",
@@ -1070,16 +1041,13 @@
    "ticker": "KEH27.CBT",
    "entry": 631.25,
    "target": 631.0,
-   "status": "open",
-   "exit": null,
-   "outcome": null,
-   "graded_on": null,
+   "status": "graded",
+   "exit": 587.5,
+   "outcome": "hit",
+   "graded_on": "2026-12-31",
    "note": "Entry set to the settled 2026-12-01 close 631.25 (read 632.25 that evening).",
    "entry_final": true,
-   "mark": {
-    "date": "2026-12-29",
-    "close": 587.5
-   }
+   "rose": false
   },
   {
    "id": "corn-2026-12-01",
@@ -1102,8 +1070,8 @@
    "note": "Entry set to the settled 2026-12-07 close 458.25 (read 458.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 445.75
+    "date": "2026-12-30",
+    "close": 444.0
    }
   },
   {
@@ -1126,8 +1094,8 @@
    "graded_on": null,
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 1265.75
+    "date": "2026-12-30",
+    "close": 1266.25
    }
   },
   {
@@ -1151,8 +1119,8 @@
    "note": "Entry set to the settled 2026-12-07 close 579.75 (read 579.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 548.25
+    "date": "2026-12-30",
+    "close": 551.0
    }
   },
   {
@@ -1176,8 +1144,8 @@
    "note": "Entry set to the settled 2026-12-07 close 626.0 (read 626.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 587.5
+    "date": "2026-12-30",
+    "close": 589.5
    }
   },
   {
@@ -1201,8 +1169,8 @@
    "note": "Entry set to the settled 2026-12-14 close 445.0 (read 445.75 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 445.75
+    "date": "2026-12-30",
+    "close": 444.0
    }
   },
   {
@@ -1226,8 +1194,8 @@
    "note": "Entry set to the settled 2026-12-14 close 1254.0 (read 1252.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 1265.75
+    "date": "2026-12-30",
+    "close": 1266.25
    }
   },
   {
@@ -1251,8 +1219,8 @@
    "note": "Entry set to the settled 2026-12-14 close 556.5 (read 557.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 548.25
+    "date": "2026-12-30",
+    "close": 551.0
    }
   },
   {
@@ -1276,8 +1244,8 @@
    "note": "Entry set to the settled 2026-12-14 close 602.0 (read 602.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 587.5
+    "date": "2026-12-30",
+    "close": 589.5
    }
   },
   {
@@ -1301,8 +1269,8 @@
    "note": "Entry set to the settled 2026-12-17 close 441.5 (read 441.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 445.75
+    "date": "2026-12-30",
+    "close": 444.0
    }
   },
   {
@@ -1326,8 +1294,8 @@
    "note": "Entry set to the settled 2026-12-17 close 1259.5 (read 1260.0 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 1265.75
+    "date": "2026-12-30",
+    "close": 1266.25
    }
   },
   {
@@ -1351,8 +1319,8 @@
    "note": "Entry set to the settled 2026-12-17 close 552.5 (read 551.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 548.25
+    "date": "2026-12-30",
+    "close": 551.0
    }
   },
   {
@@ -1376,8 +1344,8 @@
    "note": "Entry set to the settled 2026-12-17 close 596.5 (read 595.5 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 587.5
+    "date": "2026-12-30",
+    "close": 589.5
    }
   },
   {
@@ -1401,8 +1369,8 @@
    "note": "Entry set to the settled 2026-12-21 close 448.75 (read 448.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 445.75
+    "date": "2026-12-30",
+    "close": 444.0
    }
   },
   {
@@ -1426,8 +1394,8 @@
    "note": "Entry set to the settled 2026-12-21 close 1294.25 (read 1292.75 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 1261.25
+    "date": "2026-12-30",
+    "close": 1260.25
    }
   },
   {
@@ -1451,8 +1419,8 @@
    "note": "Entry set to the settled 2026-12-21 close 557.5 (read 557.25 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 548.25
+    "date": "2026-12-30",
+    "close": 551.0
    }
   },
   {
@@ -1476,9 +1444,89 @@
    "note": "Entry set to the settled 2026-12-21 close 604.5 (read 604.75 that evening).",
    "entry_final": true,
    "mark": {
-    "date": "2026-12-29",
-    "close": 587.5
+    "date": "2026-12-30",
+    "close": 589.5
    }
+  },
+  {
+   "id": "corn-2026-12-28",
+   "crop": "corn",
+   "made": "2026-12-31",
+   "exit_day": "2027-01-28",
+   "direction": "down",
+   "signal": "trend_down",
+   "cot_pct": 18.6,
+   "cot_report": "2026-12-28",
+   "trend_pct": null,
+   "contract": "Mar '27",
+   "ticker": "ZCH27.CBT",
+   "entry": null,
+   "target": null,
+   "status": "open",
+   "exit": null,
+   "outcome": null,
+   "graded_on": null,
+   "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
+  },
+  {
+   "id": "beans-2026-12-28",
+   "crop": "beans",
+   "made": "2026-12-31",
+   "exit_day": "2027-01-28",
+   "direction": "up",
+   "signal": "trend_up",
+   "cot_pct": 69.2,
+   "cot_report": "2026-12-28",
+   "trend_pct": null,
+   "contract": "Mar '27",
+   "ticker": "ZSH27.CBT",
+   "entry": null,
+   "target": null,
+   "status": "open",
+   "exit": null,
+   "outcome": null,
+   "graded_on": null,
+   "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
+  },
+  {
+   "id": "wheat-2026-12-28",
+   "crop": "wheat",
+   "made": "2026-12-31",
+   "exit_day": "2027-01-28",
+   "direction": "down",
+   "signal": "trend_down",
+   "cot_pct": 59.6,
+   "cot_report": "2026-12-28",
+   "trend_pct": null,
+   "contract": "Mar '27",
+   "ticker": "ZWH27.CBT",
+   "entry": null,
+   "target": null,
+   "status": "open",
+   "exit": null,
+   "outcome": null,
+   "graded_on": null,
+   "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
+  },
+  {
+   "id": "kcwheat-2026-12-28",
+   "crop": "kcwheat",
+   "made": "2026-12-31",
+   "exit_day": "2027-01-28",
+   "direction": "down",
+   "signal": "trend_down",
+   "cot_pct": 21.2,
+   "cot_report": "2026-12-28",
+   "trend_pct": null,
+   "contract": "Mar '27",
+   "ticker": "KEH27.CBT",
+   "entry": null,
+   "target": null,
+   "status": "open",
+   "exit": null,
+   "outcome": null,
+   "graded_on": null,
+   "entry_pending": "2026-12-31 settle, shown from 7:00 am CT the next day"
   }
  ],
  "skipped": [
@@ -1569,7 +1617,7 @@
   "after_holiday": null
  },
  "backtest": {
-  "computed": "2026-12-30T21:15:18Z",
+  "computed": "2026-12-31T20:27:05Z",
   "source": "data/cot-deep.json (CFTC disaggregated COT; Yahoo continuous front-month, roll-repaired by cot_calendar.roll_adjust)",
   "source_built": "append 2026-12-28",
   "cutoff": "2026-10-02",

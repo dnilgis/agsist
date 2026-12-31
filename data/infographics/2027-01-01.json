@@ -1,0 +1,658 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01",
+ "kind": "feeder-year",
+ "topic": "livestock",
+ "related_page": "/cattle-auction-prices",
+ "title": "Feeder steers ended 2026 about $40 under where they started",
+ "lede": [
+  "AGSIST USDA feeder steer index, not the CME index: feeder steers 700 to 899 lb, Medium and Large 1 and 1-2, dollars a cwt, weighted by pounds sold.",
+  "A gap is a week with too thin a sale to price."
+ ],
+ "big": {
+  "value": -40.31,
+  "unit": "$",
+  "label": "a cwt, from $369.68 the week of Jan 5 to $329.37 the week of Dec 14 (-10.9%)"
+ },
+ "chart": {
+  "type": "weekly",
+  "title": "AGSIST USDA feeder steer index, not the CME index, 2026, $ a cwt",
+  "unit": "$/cwt",
+  "year": 2026,
+  "points": [
+   {
+    "start": "2026-01-05",
+    "end": "2026-01-11",
+    "barns": 108,
+    "head": 49419,
+    "states": 19,
+    "final": true,
+    "p": 369.68,
+    "lo": 365.46,
+    "hi": 374.24
+   },
+   {
+    "start": "2026-01-12",
+    "end": "2026-01-18",
+    "barns": 97,
+    "head": 49668,
+    "states": 16,
+    "final": true,
+    "p": 368.88,
+    "lo": 365.42,
+    "hi": 373.03
+   },
+   {
+    "start": "2026-01-19",
+    "end": "2026-01-25",
+    "barns": 93,
+    "head": 39344,
+    "states": 17,
+    "final": true,
+    "p": 365.51,
+    "lo": 361.7,
+    "hi": 369.24
+   },
+   {
+    "start": "2026-01-26",
+    "end": "2026-02-01",
+    "barns": 43,
+    "head": 23982,
+    "states": 15,
+    "final": true,
+    "p": 378.83,
+    "lo": 375.97,
+    "hi": 381.8
+   },
+   {
+    "start": "2026-02-02",
+    "end": "2026-02-08",
+    "barns": 73,
+    "head": 31430,
+    "states": 16,
+    "final": true,
+    "p": 375.41,
+    "lo": 372.25,
+    "hi": 378.48
+   },
+   {
+    "start": "2026-02-09",
+    "end": "2026-02-15",
+    "barns": 91,
+    "head": 44340,
+    "states": 17,
+    "final": true,
+    "p": 376.05,
+    "lo": 372.41,
+    "hi": 379.74
+   },
+   {
+    "start": "2026-02-16",
+    "end": "2026-02-22",
+    "barns": 90,
+    "head": 31270,
+    "states": 16,
+    "final": true,
+    "p": 378.07,
+    "lo": 374.47,
+    "hi": 382.42
+   },
+   {
+    "start": "2026-02-23",
+    "end": "2026-03-01",
+    "barns": 88,
+    "head": 36458,
+    "states": 16,
+    "final": true,
+    "p": 372.23,
+    "lo": 369.49,
+    "hi": 375.07
+   },
+   {
+    "start": "2026-03-02",
+    "end": "2026-03-08",
+    "barns": 79,
+    "head": 29847,
+    "states": 17,
+    "final": true,
+    "p": 367.55,
+    "lo": 364.27,
+    "hi": 370.98
+   },
+   {
+    "start": "2026-03-09",
+    "end": "2026-03-15",
+    "barns": 88,
+    "head": 27191,
+    "states": 18,
+    "final": true,
+    "p": 357.44,
+    "lo": 353.84,
+    "hi": 361.15
+   },
+   {
+    "start": "2026-03-16",
+    "end": "2026-03-22",
+    "barns": 75,
+    "head": 20317,
+    "states": 17,
+    "final": true,
+    "p": 363.13,
+    "lo": 359.69,
+    "hi": 366.84
+   },
+   {
+    "start": "2026-03-23",
+    "end": "2026-03-29",
+    "barns": 83,
+    "head": 24066,
+    "states": 16,
+    "final": true,
+    "p": 368.52,
+    "lo": 364.4,
+    "hi": 372.26
+   },
+   {
+    "start": "2026-03-30",
+    "end": "2026-04-05",
+    "barns": 76,
+    "head": 19260,
+    "states": 16,
+    "final": true,
+    "p": 369.09,
+    "lo": 365.66,
+    "hi": 373.37
+   },
+   {
+    "start": "2026-04-06",
+    "end": "2026-04-12",
+    "barns": 74,
+    "head": 20824,
+    "states": 15,
+    "final": true,
+    "p": 377.03,
+    "lo": 372.72,
+    "hi": 381.36
+   },
+   {
+    "start": "2026-04-13",
+    "end": "2026-04-19",
+    "barns": 83,
+    "head": 19937,
+    "states": 18,
+    "final": true,
+    "p": 376.31,
+    "lo": 372.16,
+    "hi": 380.76
+   },
+   {
+    "start": "2026-04-20",
+    "end": "2026-04-26",
+    "barns": 69,
+    "head": 19941,
+    "states": 14,
+    "final": true,
+    "p": 372.71,
+    "lo": 366.88,
+    "hi": 378.07
+   },
+   {
+    "start": "2026-04-27",
+    "end": "2026-05-03",
+    "barns": 70,
+    "head": 17923,
+    "states": 16,
+    "final": true,
+    "p": 376.77,
+    "lo": 373.11,
+    "hi": 381.69
+   },
+   {
+    "start": "2026-05-04",
+    "end": "2026-05-10",
+    "barns": 79,
+    "head": 19282,
+    "states": 18,
+    "final": true,
+    "p": 376.86,
+    "lo": 370.79,
+    "hi": 383.33
+   },
+   {
+    "start": "2026-05-11",
+    "end": "2026-05-17",
+    "barns": 65,
+    "head": 14793,
+    "states": 13,
+    "final": true,
+    "p": 370.11,
+    "lo": 363.25,
+    "hi": 378.67
+   },
+   {
+    "start": "2026-05-18",
+    "end": "2026-05-24",
+    "barns": 74,
+    "head": 13154,
+    "states": 16,
+    "final": true,
+    "p": 366.94,
+    "lo": 362.6,
+    "hi": 372.82
+   },
+   {
+    "start": "2026-05-25",
+    "end": "2026-05-31",
+    "barns": 50,
+    "head": 6784,
+    "states": 12,
+    "final": true,
+    "p": 374.57,
+    "lo": 364.02,
+    "hi": 383.87
+   },
+   {
+    "start": "2026-06-01",
+    "end": "2026-06-07",
+    "barns": 70,
+    "head": 14044,
+    "states": 14,
+    "final": true,
+    "p": 367.45,
+    "lo": 357.3,
+    "hi": 377.65
+   },
+   {
+    "start": "2026-06-08",
+    "end": "2026-06-14",
+    "barns": 68,
+    "head": 10978,
+    "states": 13,
+    "final": true,
+    "p": 363.75,
+    "lo": 358.99,
+    "hi": 370.12
+   },
+   {
+    "start": "2026-06-15",
+    "end": "2026-06-21",
+    "barns": 68,
+    "head": 14633,
+    "states": 14,
+    "final": true,
+    "p": 372.1,
+    "lo": 367.2,
+    "hi": 378.18
+   },
+   {
+    "start": "2026-06-22",
+    "end": "2026-06-28",
+    "barns": 67,
+    "head": 9994,
+    "states": 14,
+    "final": true,
+    "p": 381.77,
+    "lo": 374.22,
+    "hi": 391.03
+   },
+   {
+    "start": "2026-06-29",
+    "end": "2026-07-05",
+    "barns": 25,
+    "head": 7411,
+    "states": 10,
+    "final": true,
+    "why": [
+     "too few barns",
+     "one state sold more than half the head"
+    ],
+    "p": null
+   },
+   {
+    "start": "2026-07-06",
+    "end": "2026-07-12",
+    "barns": 60,
+    "head": 10121,
+    "states": 13,
+    "final": true,
+    "p": 373.04,
+    "lo": 367.89,
+    "hi": 378.94
+   },
+   {
+    "start": "2026-07-13",
+    "end": "2026-07-19",
+    "barns": 61,
+    "head": 9727,
+    "states": 16,
+    "final": true,
+    "p": 360.0,
+    "lo": 357.08,
+    "hi": 363.58
+   },
+   {
+    "start": "2026-07-20",
+    "end": "2026-07-26",
+    "barns": 52,
+    "head": 7591,
+    "states": 13,
+    "final": true,
+    "p": 349.77,
+    "lo": 344.72,
+    "hi": 353.59
+   },
+   {
+    "start": "2026-07-27",
+    "end": "2026-08-02",
+    "barns": 52,
+    "head": 5125,
+    "states": 13,
+    "final": true,
+    "p": 349.35,
+    "lo": 341.41,
+    "hi": 355.87
+   },
+   {
+    "start": "2026-08-03",
+    "end": "2026-08-09",
+    "barns": 68,
+    "head": 9948,
+    "states": 13,
+    "final": true,
+    "p": 355.91,
+    "lo": 351.8,
+    "hi": 361.18
+   },
+   {
+    "start": "2026-08-10",
+    "end": "2026-08-16",
+    "barns": 63,
+    "head": 8347,
+    "states": 15,
+    "final": true,
+    "p": 346.41,
+    "lo": 342.19,
+    "hi": 350.59
+   },
+   {
+    "start": "2026-08-17",
+    "end": "2026-08-23",
+    "barns": 58,
+    "head": 7615,
+    "states": 17,
+    "final": true,
+    "p": 336.58,
+    "lo": 333.1,
+    "hi": 340.75
+   },
+   {
+    "start": "2026-08-24",
+    "end": "2026-08-30",
+    "barns": 65,
+    "head": 11658,
+    "states": 15,
+    "final": true,
+    "p": 330.78,
+    "lo": 328.17,
+    "hi": 333.51
+   },
+   {
+    "start": "2026-08-31",
+    "end": "2026-09-06",
+    "barns": 57,
+    "head": 9107,
+    "states": 16,
+    "final": true,
+    "p": 329.73,
+    "lo": 325.5,
+    "hi": 334.59
+   },
+   {
+    "start": "2026-09-07",
+    "end": "2026-09-13",
+    "barns": 50,
+    "head": 7887,
+    "states": 15,
+    "final": true,
+    "p": 346.28,
+    "lo": 339.7,
+    "hi": 351.89
+   },
+   {
+    "start": "2026-09-14",
+    "end": "2026-09-20",
+    "barns": 74,
+    "head": 14303,
+    "states": 16,
+    "final": true,
+    "p": 341.18,
+    "lo": 337.14,
+    "hi": 346.0
+   },
+   {
+    "start": "2026-09-21",
+    "end": "2026-09-27",
+    "barns": 82,
+    "head": 16884,
+    "states": 17,
+    "final": true,
+    "p": 342.15,
+    "lo": 339.16,
+    "hi": 345.78
+   },
+   {
+    "start": "2026-09-28",
+    "end": "2026-10-04",
+    "barns": 85,
+    "head": 14053,
+    "states": 18,
+    "final": true,
+    "p": 341.03,
+    "lo": 338.59,
+    "hi": 343.86
+   },
+   {
+    "start": "2026-10-05",
+    "end": "2026-10-11",
+    "barns": 84,
+    "head": 12179,
+    "states": 18,
+    "final": true,
+    "p": 341.38,
+    "lo": 337.81,
+    "hi": 345.96
+   },
+   {
+    "start": "2026-10-12",
+    "end": "2026-10-18",
+    "barns": 86,
+    "head": 13707,
+    "states": 16,
+    "final": true,
+    "p": 345.34,
+    "lo": 342.01,
+    "hi": 349.01
+   },
+   {
+    "start": "2026-10-19",
+    "end": "2026-10-25",
+    "barns": 80,
+    "head": 12446,
+    "states": 17,
+    "final": true,
+    "p": 348.67,
+    "lo": 345.31,
+    "hi": 352.45
+   },
+   {
+    "start": "2026-10-26",
+    "end": "2026-11-01",
+    "barns": 94,
+    "head": 14069,
+    "states": 18,
+    "final": true,
+    "p": 351.58,
+    "lo": 349.38,
+    "hi": 354.17
+   },
+   {
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "barns": 84,
+    "head": 9063,
+    "states": 17,
+    "final": true,
+    "p": 333.85,
+    "lo": 329.78,
+    "hi": 336.95
+   },
+   {
+    "start": "2026-11-09",
+    "end": "2026-11-15",
+    "barns": 87,
+    "head": 9622,
+    "states": 17,
+    "final": true,
+    "p": 339.97,
+    "lo": 335.89,
+    "hi": 344.64
+   },
+   {
+    "start": "2026-11-16",
+    "end": "2026-11-22",
+    "barns": 92,
+    "head": 15908,
+    "states": 18,
+    "final": true,
+    "p": 338.74,
+    "lo": 335.7,
+    "hi": 342.5
+   },
+   {
+    "start": "2026-11-23",
+    "end": "2026-11-29",
+    "barns": 30,
+    "head": 6551,
+    "states": 11,
+    "final": true,
+    "why": [
+     "one state sold more than half the head"
+    ],
+    "p": null
+   },
+   {
+    "start": "2026-11-30",
+    "end": "2026-12-06",
+    "barns": 99,
+    "head": 20458,
+    "states": 19,
+    "final": true,
+    "p": 342.05,
+    "lo": 337.98,
+    "hi": 346.35
+   },
+   {
+    "start": "2026-12-07",
+    "end": "2026-12-13",
+    "barns": 91,
+    "head": 19070,
+    "states": 18,
+    "final": true,
+    "p": 332.98,
+    "lo": 328.9,
+    "hi": 337.27
+   },
+   {
+    "start": "2026-12-14",
+    "end": "2026-12-20",
+    "barns": 84,
+    "head": 15544,
+    "states": 18,
+    "final": true,
+    "p": 329.37,
+    "lo": 326.4,
+    "hi": 331.96
+   }
+  ],
+  "first": "2026-01-05",
+  "last": "2026-12-14",
+  "high": "2026-06-22",
+  "low": "2026-12-14",
+  "gaps": [
+   "2026-06-29",
+   "2026-11-23"
+  ],
+  "not_final": [
+   {
+    "start": "2026-12-21",
+    "end": "2026-12-27",
+    "barns": 6,
+    "head": 2684,
+    "states": 4,
+    "final": false,
+    "final_on": "2027-01-06",
+    "why": [
+     "too few barns",
+     "too few head",
+     "too few states",
+     "one state sold more than half the head"
+    ]
+   }
+  ],
+  "counts": {
+   "weeks": 48,
+   "head": 883311,
+   "barns": [
+    43,
+    108
+   ]
+  },
+  "diff": -40.31,
+  "pct": -10.9
+ },
+ "facts": [
+  {
+   "text": "Our index: $369.68 a cwt the week of Jan 5 (49,419 head, 108 barns), $329.37 the week of Dec 14 (15,544 head, 84 barns).",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  },
+  {
+   "text": "That is down $40.31 a cwt, or 10.9%, from the first week of 2026 to the newest final week.",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  },
+  {
+   "text": "The likely range from resampling the barns: $365.46 to $374.24 the week of Jan 5, $326.40 to $331.96 the week of Dec 14. The two do not overlap.",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  },
+  {
+   "text": "The high was $381.77 the week of Jun 22 (9,994 head, 67 barns). The low was $329.37 the week of Dec 14 (15,544 head, 84 barns).",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  },
+  {
+   "text": "The line covers 48 final weeks of 2026: 883,311 head in all, 43 to 108 barns a week.",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  },
+  {
+   "text": "Two weeks have no price because the sale was too thin. The week of Jun 29: too few barns, one state sold more than half the head. The week of Nov 23: one state sold more than half the head.",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  },
+  {
+   "text": "The week of Dec 21 is left out. It is not final until Jan 6, and so far its sale is too thin to price.",
+   "source": "AGSIST USDA feeder steer index, from USDA AMS single-barn feeder cattle auction reports",
+   "date": "2026-12-20"
+  }
+ ],
+ "sources": [
+  {
+   "name": "USDA AMS single-barn feeder cattle auction reports",
+   "url": "https://mymarketnews.ams.usda.gov",
+   "period": "weekly sales Jan 5, 2026 to Dec 20, 2026, figured into the AGSIST USDA feeder steer index, not the CME index"
+  }
+ ],
+ "data_date": "2026-12-20"
+}
