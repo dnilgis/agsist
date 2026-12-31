@@ -209,9 +209,11 @@
       dotted: gaps.map(function (r) { return [r.x0, r.x1]; }), freeze: fz && end && fz <= end ? { x: doy(fz) + 1, text: 'First 28°F freeze, ' + MON[fz.getUTCMonth()] + ' ' + fz.getUTCDate(), short: 'Freeze ' + MON[fz.getUTCMonth()] + ' ' + fz.getUTCDate() } : null,
       ticks: rows.map(function (r) { return { a: r.x0, b: r.x1, lab: r.lab }; }) };
   }
-  if (typeof module === 'object' && module.exports) module.exports = { dayRows: dayRows, srcText: srcText, rainRun: rainRun, gduRun: gduRun, madeMonths: madeMonths, monthsSentence: monthsSentence, gapWords: gapWords, whenOf: whenOf, cardTake: cardTake, rankSentence: rankSentence, unitWord: unitWord, ordinal: ordinal };
+  if (typeof module === 'object' && module.exports) module.exports = { dayRows: dayRows, srcText: srcText, rainRun: rainRun, gduRun: gduRun, madeMonths: madeMonths, monthsSentence: monthsSentence, gapWords: gapWords, whenOf: whenOf, cardTake: cardTake, rankSentence: rankSentence, unitWord: unitWord, ordinal: ordinal, yearWords: yearWords };
   if (!doc || !doc.getElementById('hp-wxb')) return;
 
+  /* "this year" for the reader's own Central year, else "in 2026" (a file that still holds a finished year) */
+  function yearWords(y, t) { return +y === ctDay(t).getUTCFullYear() ? 'this year' : 'in ' + y; }
   function ctDay(t) {
     try {
       var p = {};
@@ -500,11 +502,14 @@
   function drawRain(R, p, cf, wst, ctx) {
     var c = cf && cf.c;
     var yr = R.year || (c && utc(c.as_of) || ctDay()).getUTCFullYear(), end = c && utc(c.as_of || R.edate), run = rainRun(c, yr, end);
-    if (!run) { msgIn('hp-rain-ch', 'No rain record for this county yet.'); txt('hp-rain-h', 'Rain this year'); txt('hp-rain-lead', ''); return; }
+    /* the file's own year, said as "this year" only while it is the reader's Central year: the January file holds the
+       finished year (Dec 30, 2026), so on Jan 2, 2027 the card says "in 2026" */
+    var ty = yearWords(yr);
+    if (!run) { msgIn('hp-rain-ch', 'No rain record for this county yet.'); txt('hp-rain-h', 'Rain ' + ty); txt('hp-rain-lead', ''); return; }
     var miss = num(c.missing) && c.missing > 0 ? c.missing : 0, missText = miss ? miss + ' day' + (miss === 1 ? '' : 's') + ' not reported' : '';
     var place = (cf.near ? 'Near ' : '') + countyName(p.county, p.state) + ', ' + p.state, when = end ? ' to ' + md(end) : '';
     var hasN = run.N != null, gw = hasN ? gapWords(run.gap, 'in') : '', who = cf.near ? 'The gauge nearest ' + townOf(p) : townOf(p);
-    txt('hp-rain-h', hasN ? (run.gap === 0 || +f1(Math.abs(run.gap)) === 0 ? who + ' is right on normal for rain this year' : who + ' is ' + f1(Math.abs(run.gap)) + ' inches of rain ' + (run.gap > 0 ? 'ahead of' : 'behind') + ' normal this year') : 'Rain this year in ' + townOf(p) + ': ' + f1(c.total) + ' in' + when);
+    txt('hp-rain-h', hasN ? (run.gap === 0 || +f1(Math.abs(run.gap)) === 0 ? who + ' is right on normal for rain ' + ty : who + ' is ' + f1(Math.abs(run.gap)) + ' inches of rain ' + (run.gap > 0 ? 'ahead of' : 'behind') + ' normal ' + ty) : 'Rain ' + ty + ' in ' + townOf(p) + ': ' + f1(c.total) + ' in' + when);
     /* the file's own percent, never one worked out here: the builder withholds it on a normal under 1.00 in */
     var pct = hasN && num(c.pct) ? c.pct : null, sent = monthsSentence(run.made, run.gap);
     var rank = rankSentence(ctx, R, cf.near || cf.fips, c, end);
@@ -513,9 +518,9 @@
     var st = c.station || {}, net = st.net === 'cocorahs' ? ' (CoCoRaHS)' : st.net ? ' (NOAA co-op)' : '', gauge = stationText(st.name, wst || p.state).replace(/\. $/, net + '. ').replace(/^Station:/, 'Gauge:');
     var borrowed = cf.near ? 'No station in ' + countyName(p.county, p.state) + '; nearest county: ' + cf.nearName + '. ' : '';
     var onDays = miss ? ' for the days reported' : '', normNote = hasN ? 'Normal: the 1991 to 2020 average' + onDays + '. ' : '';
-    var label = 'Running total of rain this year, Jan 1' + when + ': ' + f1(c.total) + ' inches' + (hasN ? ' against a normal of ' + f1(c.usual) + ', ' + gw + '.' : '; no normal on file for this gauge.') + (sent ? ' ' + sent : '');
+    var label = 'Running total of rain ' + ty + ', Jan 1' + when + ': ' + f1(c.total) + ' inches' + (hasN ? ' against a normal of ' + f1(c.usual) + ', ' + gw + '.' : '; no normal on file for this gauge.') + (sent ? ' ' + sent : '');
     mountRunChart('hp-rain-ch', run, { leadId: 'hp-rain-lead', leadBase: rainLead, yr: yr, unit: 'in', end: end, file: 'rain', steps: [0.5, 1, 2, 5, 10], axis: function (v) { return String(v); }, topUnit: ' in', fmt: function (v) { return f1(v, 1); }, label: label,
-      cardHead: place + ': ' + (hasN ? 'rain is ' + gw + ' this year, ' + f1(c.total) + ' in against ' + f1(c.usual) + ' in' : 'rain this year ' + f1(c.total) + ' in') + when + (missText ? '; ' + missText : ''),
+      cardHead: place + ': ' + (hasN ? 'rain is ' + gw + ' ' + ty + ', ' + f1(c.total) + ' in against ' + f1(c.usual) + ' in' : 'rain ' + ty + ' ' + f1(c.total) + ' in') + when + (missText ? '; ' + missText : ''),
       sub: 'Running total since Jan 1, ' + yr + (hasN ? ', against the 1991 to 2020 normal' : ', no normal on file') + (run.made.length ? '; gold marks the months that made the year' : ''),
       kicker: cf.near ? 'Rain near ' + countyName(p.county, p.state) + ', ' + p.state : 'Rain, ' + countyName(p.county, p.state) + ', ' + p.state,
       source: borrowed + gauge + 'NOAA daily records via RCC-ACIS, Jan 1' + when + '.' });
@@ -527,7 +532,7 @@
   function drawGdu(W, p, fips, cf, wst) {
     var borrowed = cf && cf.near ? 'No station in ' + countyName(p.county, p.state) + '; nearest county: ' + cf.nearName + '. ' : '';
     var c = W && W.counties && W.counties[fips], yr = (W && W.year) || ctDay().getUTCFullYear();
-    var today = ctDay(), early = today < new Date(Date.UTC(today.getUTCFullYear(), 4, 15));
+    var today = ctDay(), early = today < new Date(Date.UTC(today.getUTCFullYear(), 4, 15)), ty = yearWords(yr);
     var end = c && (mmddDate(c.a, yr) || utc(W.edate)), run = gduRun(c, yr, end);
     if (!run || run.tooMany) {
       msgIn('hp-gdu-ch', run && run.tooMany ? 'Too many months have too few days reported at this station to draw the season.' : early && (!c || !Array.isArray(c.gm) || c.gm.length < 5) ? 'The corn GDU season starts May 1.' : c ? 'Not enough days reported at this station to count GDUs.' : 'No temperature station on file for ' + countyName(p.county, p.state) + (cf && cf.near ? ' or the nearest county.' : '.'));
@@ -535,7 +540,7 @@
     }
     var g = c.g, gmiss = num(g[1]) && g[1] > 0 ? g[1] : 0, gmissText = gmiss ? gmiss + ' day' + (gmiss === 1 ? '' : 's') + ' not reported' : '';
     var who = cf && cf.near ? 'The station nearest ' + townOf(p) : townOf(p), hasN = run.N != null, gw = hasN ? gapWords(run.gap, 'gdu') : '', place = (cf && cf.near ? 'Near ' : '') + countyName(p.county, p.state) + ', ' + p.state, when = end ? ' to ' + md(end) : '';
-    txt('hp-gdu-h', hasN ? (gw === 'right on normal' ? who + ' is right on normal for corn GDUs this year' : who + ' is ' + gw.replace(' GDUs', ' corn GDUs') + ' this year') : 'Corn GDUs since May 1 in ' + townOf(p) + ': ' + comma(g[0]));
+    txt('hp-gdu-h', hasN ? (gw === 'right on normal' ? who + ' is right on normal for corn GDUs ' + ty : who + ' is ' + gw.replace(' GDUs', ' corn GDUs') + ' ' + ty) : 'Corn GDUs since May 1 in ' + townOf(p) + ': ' + comma(g[0]));
     /* the file's own percent, never one worked out here: it is withheld on a small normal or missing days */
     var gp = hasN && num(g[4]) && run.usual >= 100 ? g[4] : null, sent = monthsSentence(run.made, run.gap);
     var gduLead = hasN ? (num(gp) ? gp + '% of normal. ' : '') + sent : 'No normal on file for this station.';
@@ -546,7 +551,7 @@
       + (fz ? ' ' + fz.text.replace('First 28°F freeze, ', 'First 28°F freeze: ') + '; the count runs past it.' : '');
     var label = 'Running total of corn growing degree units since May 1, ' + yr + when + ': ' + comma(g[0]) + (hasN ? ' against a normal of ' + comma(run.usual) + ', ' + gw + '.' : '; no 1991 to 2020 normal on file for this station.') + (sent ? ' ' + sent : '');
     mountRunChart('hp-gdu-ch', run, { leadId: 'hp-gdu-lead', leadBase: gduLead, yr: yr, unit: 'gdu', end: end, file: 'gdu', steps: [250, 500, 1000], maxTicks: 8, headroom: 1.015, axis: function (v) { return comma(v); }, topUnit: ' GDUs', fmt: comma, label: label,
-      cardHead: place + ': ' + (hasN ? 'corn GDUs are ' + gw.replace(' GDUs', '') + ' this year, ' + comma(g[0]) + ' against ' + comma(run.usual) : comma(g[0]) + ' corn GDUs since May 1') + (gmissText ? '; ' + gmissText : ''),
+      cardHead: place + ': ' + (hasN ? 'corn GDUs are ' + gw.replace(' GDUs', '') + ' ' + ty + ', ' + comma(g[0]) + ' against ' + comma(run.usual) : comma(g[0]) + ' corn GDUs since May 1') + (gmissText ? '; ' + gmissText : ''),
       sub: 'Running total since May 1, ' + yr + (hasN ? ', against the 1991 to 2020 normal' : ', no normal on file') + (run.made.length ? '; gold marks the months that made it' : ''),
       kicker: cf && cf.near ? 'Corn GDUs near ' + countyName(p.county, p.state) + ', ' + p.state : 'Corn GDUs, ' + countyName(p.county, p.state) + ', ' + p.state,
       source: borrowed + s + (fz ? fz.text.replace('First 28°F freeze, ', 'First 28°F freeze ') + '; the count runs past it. ' : '') + 'NOAA daily records via RCC-ACIS, May 1' + when + ', by month.' });
