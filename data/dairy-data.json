@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:46:35Z",
+ "updated": "2026-12-31T16:29:08Z",
  "sources": {
   "class": "https://www.ams.usda.gov/mnreports/dymclassprices.pdf",
   "all_milk": "https://quickstats.nass.usda.gov/"
@@ -10,203 +10,203 @@
   "all_milk_states": "ok"
  },
  "all_milk": {
-  "value": 20.0,
-  "month": "October 2026",
-  "month_key": "2026-10",
+  "value": 22.2,
+  "month": "November 2026",
+  "month_key": "2026-11",
   "source": "NASS Agricultural Prices",
-  "prev_month": 19.5,
-  "year_ago": 19.9
+  "prev_month": 20.0,
+  "year_ago": 19.6
  },
  "all_milk_states": {
-  "month": "October 2026",
-  "month_key": "2026-10",
+  "month": "November 2026",
+  "month_key": "2026-11",
   "rows": [
    {
     "state": "Arizona",
-    "value": 20.0,
-    "prev_month": 19.0,
-    "year_ago": 19.0
+    "value": 21.2,
+    "prev_month": 20.0,
+    "year_ago": 17.1
    },
    {
     "state": "California",
-    "value": 21.0,
-    "prev_month": 20.4,
-    "year_ago": 19.7
-   },
-   {
-    "state": "Colorado",
-    "value": 18.9,
-    "prev_month": 18.0,
-    "year_ago": 19.1
-   },
-   {
-    "state": "Florida",
-    "value": 25.1,
-    "prev_month": 23.3,
-    "year_ago": 23.7
-   },
-   {
-    "state": "Georgia",
-    "value": 25.6,
-    "prev_month": 24.2,
-    "year_ago": 24.7
-   },
-   {
-    "state": "Idaho",
-    "value": 20.9,
-    "prev_month": 19.6,
-    "year_ago": 20.3
-   },
-   {
-    "state": "Illinois",
-    "value": 19.4,
-    "prev_month": 19.1,
-    "year_ago": 20.0
-   },
-   {
-    "state": "Indiana",
-    "value": 21.6,
-    "prev_month": 20.6,
-    "year_ago": 20.9
-   },
-   {
-    "state": "Iowa",
-    "value": 18.3,
-    "prev_month": 18.3,
-    "year_ago": 19.4
-   },
-   {
-    "state": "Kansas",
-    "value": 17.6,
-    "prev_month": 17.1,
-    "year_ago": 18.5
-   },
-   {
-    "state": "Michigan",
-    "value": 19.2,
-    "prev_month": 19.0,
-    "year_ago": 20.1
-   },
-   {
-    "state": "Minnesota",
-    "value": 19.1,
-    "prev_month": 19.3,
-    "year_ago": 20.3
-   },
-   {
-    "state": "New Mexico",
-    "value": 18.1,
-    "prev_month": 17.8,
-    "year_ago": 18.2
-   },
-   {
-    "state": "New York",
-    "value": 21.1,
-    "prev_month": 20.2,
-    "year_ago": 20.1
-   },
-   {
-    "state": "Ohio",
-    "value": 21.6,
-    "prev_month": 20.9,
-    "year_ago": 21.5
-   },
-   {
-    "state": "Oregon",
-    "value": 20.0,
-    "prev_month": 20.3,
-    "year_ago": 20.8
-   },
-   {
-    "state": "Pennsylvania",
-    "value": 20.7,
-    "prev_month": 19.7,
-    "year_ago": 19.8
-   },
-   {
-    "state": "South Dakota",
-    "value": 18.4,
-    "prev_month": 18.5,
-    "year_ago": 20.0
-   },
-   {
-    "state": "Texas",
-    "value": 20.1,
-    "prev_month": 19.3,
-    "year_ago": 20.1
-   },
-   {
-    "state": "Utah",
-    "value": 20.5,
-    "prev_month": 18.7,
-    "year_ago": 19.4
-   },
-   {
-    "state": "Vermont",
-    "value": 21.2,
-    "prev_month": 20.2,
-    "year_ago": 20.4
-   },
-   {
-    "state": "Virginia",
-    "value": 24.8,
-    "prev_month": 23.6,
-    "year_ago": 24.0
-   },
-   {
-    "state": "Washington",
-    "value": 21.2,
-    "prev_month": 20.1,
+    "value": 23.2,
+    "prev_month": 21.0,
     "year_ago": 19.3
    },
    {
-    "state": "Wisconsin",
-    "value": 17.8,
-    "prev_month": 18.3,
+    "state": "Colorado",
+    "value": 21.2,
+    "prev_month": 18.9,
+    "year_ago": 18.3
+   },
+   {
+    "state": "Florida",
+    "value": 26.4,
+    "prev_month": 25.1,
+    "year_ago": 22.5
+   },
+   {
+    "state": "Georgia",
+    "value": 27.1,
+    "prev_month": 25.6,
+    "year_ago": 23.6
+   },
+   {
+    "state": "Idaho",
+    "value": 21.7,
+    "prev_month": 20.9,
     "year_ago": 19.5
+   },
+   {
+    "state": "Illinois",
+    "value": 21.9,
+    "prev_month": 19.4,
+    "year_ago": 20.2
+   },
+   {
+    "state": "Indiana",
+    "value": 23.7,
+    "prev_month": 21.6,
+    "year_ago": 20.5
+   },
+   {
+    "state": "Iowa",
+    "value": 21.2,
+    "prev_month": 18.3,
+    "year_ago": 19.3
+   },
+   {
+    "state": "Kansas",
+    "value": 20.6,
+    "prev_month": 17.6,
+    "year_ago": 18.4
+   },
+   {
+    "state": "Michigan",
+    "value": 21.5,
+    "prev_month": 19.2,
+    "year_ago": 19.8
+   },
+   {
+    "state": "Minnesota",
+    "value": 21.9,
+    "prev_month": 19.1,
+    "year_ago": 20.6
+   },
+   {
+    "state": "New Mexico",
+    "value": 20.7,
+    "prev_month": 18.1,
+    "year_ago": 18.5
+   },
+   {
+    "state": "New York",
+    "value": 22.9,
+    "prev_month": 21.1,
+    "year_ago": 19.6
+   },
+   {
+    "state": "Ohio",
+    "value": 23.8,
+    "prev_month": 21.6,
+    "year_ago": 21.2
+   },
+   {
+    "state": "Oregon",
+    "value": 22.1,
+    "prev_month": 20.0,
+    "year_ago": 20.7
+   },
+   {
+    "state": "Pennsylvania",
+    "value": 22.3,
+    "prev_month": 20.7,
+    "year_ago": 19.3
+   },
+   {
+    "state": "South Dakota",
+    "value": 21.8,
+    "prev_month": 18.4,
+    "year_ago": 20.3
+   },
+   {
+    "state": "Texas",
+    "value": 22.6,
+    "prev_month": 20.1,
+    "year_ago": 20.0
+   },
+   {
+    "state": "Utah",
+    "value": 21.4,
+    "prev_month": 20.5,
+    "year_ago": 18.6
+   },
+   {
+    "state": "Vermont",
+    "value": 22.9,
+    "prev_month": 21.2,
+    "year_ago": 20.0
+   },
+   {
+    "state": "Virginia",
+    "value": 26.3,
+    "prev_month": 24.8,
+    "year_ago": 23.0
+   },
+   {
+    "state": "Washington",
+    "value": 22.8,
+    "prev_month": 21.2,
+    "year_ago": 18.8
+   },
+   {
+    "state": "Wisconsin",
+    "value": 20.6,
+    "prev_month": 17.8,
+    "year_ago": 19.7
    }
   ]
  },
  "class3_math": {
-  "protein": 3.1882,
-  "other_solids": 0.4987,
-  "butterfat": 1.346,
+  "protein": 2.971,
+  "other_solids": 0.5352,
+  "butterfat": 1.2866,
   "lb_protein": 3.3,
   "lb_other": 6.0,
   "lb_fat": 3.5,
   "skim_share": 0.965,
-  "skim_exact": 13.5133,
-  "skim": 13.51,
-  "class3_exact": 17.7482,
-  "class3": 17.75
+  "skim_exact": 13.0155,
+  "skim": 13.02,
+  "class3_exact": 17.0674,
+  "class3": 17.07
  },
- "class_month": "November 2026",
- "class_month_key": "2026-11",
- "class_release": "2026-12-02",
- "class2": 20.88,
- "class3": 17.75,
- "class4": 20.93,
- "class2_prev": 19.15,
- "class3_prev": 15.16,
- "class4_prev": 20.54,
- "class3_label": "announced · Nov 2026",
- "class4_label": "announced · Nov 2026",
+ "class_month": "December 2026",
+ "class_month_key": "2026-12",
+ "class2": 21.54,
+ "class3": 17.07,
+ "class4": 20.33,
+ "class2_prev": 20.88,
+ "class3_prev": 17.75,
+ "class4_prev": 20.93,
+ "class3_label": "announced · Dec 2026",
+ "class4_label": "announced · Dec 2026",
  "components": {
-  "butterfat": 1.346,
-  "protein": 3.1882,
-  "nonfat_solids": 1.8073,
-  "other_solids": 0.4987
+  "butterfat": 1.2866,
+  "protein": 2.971,
+  "nonfat_solids": 1.7634,
+  "other_solids": 0.5352
  },
- "butter": 1.3387,
- "butter_chg": -0.0264,
- "ndm": 2.0649,
- "ndm_chg": 0.0568,
- "cheese": 1.6773,
- "cheese_chg": 0.2329,
- "whey": 0.751,
- "whey_chg": 0.0319,
- "spot_date": "USDA survey avg · Nov 2026",
- "survey_cheese": 1.6773,
- "survey_whey": 0.751,
- "survey_fat": 1.346
+ "butter": 1.2896,
+ "butter_chg": -0.0491,
+ "ndm": 2.0205,
+ "ndm_chg": -0.0444,
+ "cheese": 1.5908,
+ "cheese_chg": -0.0865,
+ "whey": 0.7864,
+ "whey_chg": 0.0354,
+ "spot_date": "USDA survey avg · Dec 2026",
+ "survey_cheese": 1.5908,
+ "survey_whey": 0.7864,
+ "survey_fat": 1.2866,
+ "class_release": "2026-12-30"
 }
