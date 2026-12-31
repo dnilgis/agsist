@@ -1,260 +1,303 @@
 {
  "cash-bids-al": {
-  "alt": "Alabama cash bids, posted Dec 28, 2026. Top soybean bid $13.32 a bushel at Bunge, Decatur, nearest delivery Dec 2026, basis +75¢ vs Jan '27.",
+  "alt": "Alabama cash bids, posted Dec 30, 2026. Top soybean bid $13.41 a bushel at Bunge, Decatur, nearest delivery Dec 2026, basis +75¢ vs Jan '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "ebe75fc3",
+  "v": "2fa5575a",
   "wk": "2026-12-28"
  },
  "cash-bids-ar": {
-  "alt": "Arkansas cash bids, posted Dec 28, 2026. Top corn bid $4.41 a bushel at Cain Agra, Cain Agra- Lake Village, Arkansas, nearest delivery Aug 2027, basis −20¢ vs Sep '27. Top soybean bid $12.37 at Riceland Foods, Pendleton, Dumas. Middle soybean basis −37½¢ vs Jan '27.",
+  "alt": "Arkansas cash bids, posted Dec 30, 2026. Top corn bid $4.46 a bushel at Cain Agra, Cain Agra- Lake Village, Arkansas, nearest delivery Aug 2027, basis −20¢ vs Sep '27. Top soybean bid $12.46 at Riceland Foods, Pendleton, Dumas. Middle soybean basis −37½¢ vs Jan '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "9b50f44b",
+  "v": "4ff17b30",
   "wk": "2026-12-28"
  },
  "cash-bids-az": {
   "alt": "Arizona cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "a608e6ad",
   "wk": "2026-12-28"
  },
  "cash-bids-ca": {
   "alt": "California cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "e4d05658",
   "wk": "2026-12-28"
  },
  "cash-bids-co": {
-  "alt": "Colorado cash bids, posted Dec 28, 2026. Top corn bid $5.22 a bushel at Roggen Farmers Elevator Association, Roggen Elevator - Main Office, nearest delivery Dec 2026, basis +85¢ vs Mar '27. Middle corn basis +22½¢ vs Mar '27.",
+  "alt": "Colorado cash bids, posted Dec 30, 2026. Top corn bid $5.29 a bushel at Roggen Farmers Elevator Association, Roggen Elevator - Main Office, nearest delivery Dec 2026, basis +85¢ vs Mar '27. Top soybean bid $11.75 at CHS High Plains, Idalia. Middle corn basis +17¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "5918c4d0",
+  "v": "9e6626d2",
   "wk": "2026-12-28"
  },
  "cash-bids-ct": {
   "alt": "Connecticut cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "0da06000",
   "wk": "2026-12-28"
  },
  "cash-bids-de": {
   "alt": "Delaware cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "e7d437b2",
   "wk": "2026-12-28"
  },
  "cash-bids-fl": {
-  "alt": "Florida cash bids, posted Dec 28, 2026. Top corn bid $5.37 a bushel at Scoular, Lake City, nearest delivery Jan-Mar 2027, basis +100¢ vs Mar '27.",
+  "alt": "Florida cash bids, posted Dec 30, 2026. Top corn bid $5.44 a bushel at Scoular, Lake City, nearest delivery Jan-Mar 2027, basis +100¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "6301d26d",
+  "v": "5672e229",
   "wk": "2026-12-28"
  },
  "cash-bids-ga": {
-  "alt": "Georgia cash bids, posted Dec 28, 2026. Top corn bid $4.81 a bushel at Cain Agra, Cain Agra- Marshallville, nearest delivery Sep 2027, basis +20¢ vs Sep '27.",
+  "alt": "Georgia cash bids, posted Dec 30, 2026. Top corn bid $4.86 a bushel at Cain Agra, Cain Agra- Marshallville, nearest delivery Sep 2027, basis +20¢ vs Sep '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "39ccb313",
+  "v": "1a4111a6",
   "wk": "2026-12-28"
  },
  "cash-bids-ia": {
-  "alt": "Iowa cash bids, posted Dec 28, 2026. Top corn bid $4.63 a bushel at River Valley Cooperative, Nestle - Davenport, nearest delivery Dec 2026, basis +25¢ vs Mar '27. Top soybean bid $12.25 at River Valley Cooperative, CHS - Davenport. Middle corn basis −30¢ vs Mar '27.",
+  "alt": "Iowa cash bids, posted Dec 30, 2026. Top corn bid $4.69 a bushel at River Valley Cooperative, Nestle - Davenport, nearest delivery Dec 2026, basis +25¢ vs Mar '27. Top soybean bid $12.31 at Heartland Co-op, Wever. Middle corn basis −30¢ vs Mar '27. Middle soybean basis −65¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "36f6cf3a",
+  "v": "846d742e",
   "wk": "2026-12-28"
  },
  "cash-bids-id": {
   "alt": "Idaho cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "03a3f82f",
   "wk": "2026-12-28"
  },
  "cash-bids-il": {
-  "alt": "Illinois cash bids, posted Dec 28, 2026. Top corn bid $4.54 a bushel at Bunge, Fairmont City, East Saint Louis, nearest delivery Dec 2026, basis +16¢ vs Mar '27. Top soybean bid $13.03 at Bunge, Fairmont City, East Saint Louis. Middle corn basis −18¢ vs Mar '27. Middle soybean basis −18¢ vs Jan '27.",
+  "alt": "Illinois cash bids, posted Dec 30, 2026. Top corn bid $4.60 a bushel at Bunge, Fairmont City, East Saint Louis, nearest delivery Dec 2026, basis +16¢ vs Mar '27. Top soybean bid $13.13 at Bunge, Fairmont City, East Saint Louis. Middle corn basis −18¢ vs Mar '27. Middle soybean basis −18¢ vs Jan '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "6e05a1cf",
+  "v": "024df6a2",
   "wk": "2026-12-28"
  },
  "cash-bids-in": {
-  "alt": "Indiana cash bids, posted Dec 28, 2026. Top corn bid $4.58 a bushel at Kokomo Grain Co., T-L Laf, Lafayette, nearest delivery Dec 2026, basis +20¢ vs Mar '27. Top soybean bid $12.59 at Kokomo Grain Co., Adm Fkt, Frankfort. Middle corn basis −3¢ vs Mar '27. Middle soybean basis −20¢ vs Mar '27.",
+  "alt": "Indiana cash bids, posted Dec 30, 2026. Top corn bid $4.79 a bushel at South Bend Ethanol, South Bend, nearest delivery Dec 2026 (15 Dec 2026 to 31 Dec 2026), basis +35¢ vs Mar '27. Top soybean bid $12.65 at Bunge, Morristown. Middle corn basis −3¢ vs Mar '27. Middle soybean basis −20¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "8888e4a9",
+  "v": "4f91f003",
   "wk": "2026-12-28"
  },
  "cash-bids-ks": {
-  "alt": "Kansas cash bids, posted Dec 28, 2026. Top corn bid $4.68 a bushel at Kansas Ethanol, Lyons, nearest delivery Dec 2026, basis +30¢ vs Mar '27. Top soybean bid $12.49 at Kanza Cooperative, Ccgp. Middle corn basis −30¢ vs Mar '27. Middle soybean basis −61¢ vs Mar '27.",
+  "alt": "Kansas cash bids, posted Dec 30, 2026. Top corn bid $4.74 a bushel at Kansas Ethanol, Lyons, nearest delivery Dec 2026, basis +30¢ vs Mar '27. Top soybean bid $12.53 at Kanza Cooperative, Ccgp. Middle corn basis −30¢ vs Mar '27. Middle soybean basis −61¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "c20adaa3",
+  "v": "e0f08b04",
   "wk": "2026-12-28"
  },
  "cash-bids-ky": {
-  "alt": "Kentucky cash bids, posted Dec 28, 2026. Top corn bid $4.18 a bushel at Hudson Grain Company, Franklin, nearest delivery Nov-Dec 2026, basis −20¢ vs Mar '27. Top soybean bid $12.43 at Hudson Grain Company, Franklin. Middle corn basis −25¢ vs Mar '27. Middle soybean basis −15¢ vs Jan '27.",
+  "alt": "Kentucky cash bids, posted Dec 30, 2026. Top corn bid $4.23 a bushel at Hudson Grain Company, Franklin, nearest delivery Nov-Dec 2026, basis −20¢ vs Mar '27. Top soybean bid $12.49 at Hudson Grain Company, Franklin. Middle corn basis −25¢ vs Mar '27. Middle soybean basis −15¢ vs Jan '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "19fbdc58",
+  "v": "6e153d17",
   "wk": "2026-12-28"
  },
  "cash-bids-la": {
   "alt": "Louisiana cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "f713c6ea",
   "wk": "2026-12-28"
  },
  "cash-bids-ma": {
   "alt": "Massachusetts cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "bfbf4898",
   "wk": "2026-12-28"
  },
  "cash-bids-md": {
   "alt": "Maryland cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "eb7b2eaf",
   "wk": "2026-12-28"
  },
  "cash-bids-mi": {
-  "alt": "Michigan cash bids, posted Dec 28, 2026. Top corn bid $4.48 a bushel at The Andersons, Albion, nearest delivery Dec 2026, basis +10¢, futures month not named. Top soybean bid $12.41 at Wheatfield Grain, Paw Paw. Middle corn basis −7½¢ vs Mar '27. Middle soybean basis −47½¢ vs Mar '27.",
+  "alt": "Michigan cash bids, posted Dec 30, 2026. Top corn bid $4.54 a bushel at The Andersons, Albion, nearest delivery Dec 2026, basis +10¢, futures month not named. Top soybean bid $12.51 at Wheatfield Grain, Paw Paw. Middle corn basis −18¢ vs Mar '27. Middle soybean basis −50¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "9e810d8b",
+  "v": "d97f742d",
   "wk": "2026-12-28"
  },
  "cash-bids-mn": {
-  "alt": "Minnesota cash bids, posted Dec 28, 2026. Top corn bid $4.08 a bushel at New Vision Co-op, Magnolia, nearest delivery Dec 2026, basis −30¢ vs Mar '27. Top soybean bid $12.51 at New Vision Co-op, ADM Mankato. Middle corn basis −60¢ vs Mar '27. Middle soybean basis −70¢ vs Mar '27.",
+  "alt": "Minnesota cash bids, posted Dec 30, 2026. Top corn bid $4.19 a bushel at Hugoson Feedmill and Pork, Hugoson Feedmill, Granada, nearest delivery Dec 2026, basis −25¢ vs Mar '27. Top soybean bid $12.56 at New Vision Co-op, CHS Mankato. Middle corn basis −60¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "bfbc392c",
+  "v": "b6f16bda",
   "wk": "2026-12-28"
  },
  "cash-bids-mo": {
-  "alt": "Missouri cash bids, posted Dec 28, 2026. Top corn bid $4.82 a bushel at Scoular, Butterfield, nearest delivery Dec 2026, basis +45¢ vs Mar '27. Top soybean bid $12.57 at Buchheit Agri Division, Biehle, Perryville. Middle corn basis −10¢ vs Mar '27. Middle soybean basis −35¢ vs Jan '27.",
+  "alt": "Missouri cash bids, posted Dec 30, 2026. Top corn bid $4.89 a bushel at Scoular, Butterfield, nearest delivery Dec 2026, basis +45¢ vs Mar '27. Top soybean bid $12.66 at Buchheit Agri Division, Biehle, Perryville. Middle corn basis −6½¢ vs Mar '27. Middle soybean basis −35¢ vs Jan '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "9ebec6c6",
+  "v": "df376807",
   "wk": "2026-12-28"
  },
  "cash-bids-ms": {
   "alt": "Mississippi cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "340e082b",
   "wk": "2026-12-28"
  },
  "cash-bids-mt": {
-  "alt": "Montana cash bids, posted Dec 28, 2026. Top corn bid $3.63 a bushel at Bunge, Sidney, nearest delivery Dec 2026, basis −75¢ vs Mar '27. Top soybean bid $11.77 at Bunge, Sidney.",
+  "alt": "Montana cash bids, posted Dec 30, 2026. Top corn bid $3.69 a bushel at Bunge, Sidney, nearest delivery Dec 2026, basis −75¢ vs Mar '27. Top soybean bid $11.86 at Bunge, Sidney.",
+  "m": "2026-12",
   "t": "1",
-  "v": "e99c9247",
+  "v": "61f90c2c",
   "wk": "2026-12-28"
  },
  "cash-bids-nc": {
   "alt": "North Carolina cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "3a492001",
   "wk": "2026-12-28"
  },
  "cash-bids-nd": {
-  "alt": "North Dakota cash bids, posted Dec 28, 2026. Top corn bid $3.82 a bushel at North Prairie Ag - NPA Coop, Nekoma, nearest delivery Dec 2026, basis −55¢ vs Mar '27. Top soybean bid $12.09 at North Prairie Ag - NPA Coop, Nekoma. Middle corn basis −70¢ vs Mar '27. Middle soybean basis −60¢ vs Mar '27.",
+  "alt": "North Dakota cash bids, posted Dec 30, 2026. Top corn bid $3.89 a bushel at North Prairie Ag - NPA Coop, Nekoma, nearest delivery Dec 2026, basis −55¢ vs Mar '27. Top soybean bid $12.15 at Fullerton Farmers Elevator, Fullerton Elevator. Middle corn basis −66½¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "3897ce1c",
+  "v": "c41302ba",
   "wk": "2026-12-28"
  },
  "cash-bids-ne": {
-  "alt": "Nebraska cash bids, posted Dec 28, 2026. Top corn bid $4.63 a bushel at Crossroads Coop, Bridgeport, nearest delivery Dec 2026, basis +25¢ vs Mar '27. Top soybean bid $12.44 at Central Valley Ag, ADM Fremont. Middle corn basis −31¢ vs Mar '27. Middle soybean basis −68¢ vs Mar '27.",
+  "alt": "Nebraska cash bids, posted Dec 30, 2026. Top corn bid $4.69 a bushel at Crossroads Coop, Bridgeport, nearest delivery Dec 2026, basis +25¢ vs Mar '27. Top soybean bid $12.50 at Central Valley Ag, ADM Fremont. Middle corn basis −30¢ vs Mar '27. Middle soybean basis −68¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "fd2b0772",
+  "v": "28063cd1",
   "wk": "2026-12-28"
  },
  "cash-bids-nj": {
   "alt": "New Jersey cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "49325ad9",
   "wk": "2026-12-28"
  },
  "cash-bids-nm": {
   "alt": "New Mexico cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "0bf043dc",
   "wk": "2026-12-28"
  },
  "cash-bids-ny": {
-  "alt": "New York cash bids, posted Dec 28, 2026. Top corn bid $4.58 a bushel at Agrex Inc., Wnye, Medina, nearest delivery LH Dec 26, basis +20¢ vs Mar '27.",
+  "alt": "New York cash bids, posted Dec 30, 2026. Top corn bid $4.64 a bushel at Agrex Inc., Wnye, Medina, nearest delivery LH Dec 26, basis +20¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "c2ead309",
+  "v": "5392368a",
   "wk": "2026-12-28"
  },
  "cash-bids-oh": {
-  "alt": "Ohio cash bids, posted Dec 28, 2026. Top corn bid $4.67 a bushel at Mercer Landmark, Heartland Celina, nearest delivery Dec 2026, basis +30¢ vs Mar '27. Top soybean bid $12.54 at Bunge, Bellevue. Middle corn basis −12½¢ vs Mar '27. Middle soybean basis −20¢ vs Mar '27.",
+  "alt": "Ohio cash bids, posted Dec 30, 2026. Top corn bid $4.74 a bushel at Mercer Landmark, Heartland Celina, nearest delivery Dec 2026, basis +30¢ vs Mar '27. Top soybean bid $12.65 at Bunge, Bellevue. Middle corn basis −2¢ vs Mar '27. Middle soybean basis −20¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "775b66c3",
+  "v": "b39396f6",
   "wk": "2026-12-28"
  },
  "cash-bids-ok": {
-  "alt": "Oklahoma cash bids, posted Dec 28, 2026. Top corn bid $4.78 a bushel at Garden City Co-op, Hooker Elevator, nearest delivery Dec 2026, basis +40¢ vs Mar '27. Top soybean bid $12.38 at Beachner Grain, Afton. Middle corn basis −35¢ vs Mar '27. Middle soybean basis −55¢ vs Mar '27.",
+  "alt": "Oklahoma cash bids, posted Dec 30, 2026. Top corn bid $4.84 a bushel at CoMark Equity Alliance LLC, Bryans Corner Ok, Balko, nearest delivery Dec 2026, basis +40¢ vs Mar '27. Top soybean bid $12.44 at Beachner Grain, Afton. Middle corn basis −35¢ vs Mar '27. Middle soybean basis −55¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "417af337",
+  "v": "222356e9",
   "wk": "2026-12-28"
  },
  "cash-bids-or": {
-  "alt": "Oregon cash bids, posted Dec 28, 2026. Top hard red winter wheat bid $6.39 a bushel at Morrow County Grain Growers, Lexington, nearest delivery Dec 2026, basis +60¢ vs Mar '27.",
+  "alt": "Oregon cash bids, posted Dec 30, 2026. Top hard red winter wheat bid $6.49 a bushel at Morrow County Grain Growers, Lexington, nearest delivery Dec 2026, basis +60¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "96bbb7ea",
+  "v": "0615367a",
   "wk": "2026-12-28"
  },
  "cash-bids-pa": {
-  "alt": "Pennsylvania cash bids, posted Dec 28, 2026. Top corn bid $4.83 a bushel at Kalmbach Feeds, Shippensburg, nearest delivery Dec 2026, basis +45¢ vs Mar '27. Top soybean bid $12.09 at Triple-M-Farms, Triple-M-Farms, Lebanon. Middle corn basis +25¢ vs Mar '27.",
+  "alt": "Pennsylvania cash bids, posted Dec 30, 2026. Top corn bid $4.89 a bushel at Kalmbach Feeds, Shippensburg, nearest delivery Dec 2026, basis +45¢ vs Mar '27. Top soybean bid $12.15 at Triple-M-Farms, Triple-M-Farms, Lebanon. Middle corn basis +37¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "95661712",
+  "v": "0de5bcba",
   "wk": "2026-12-28"
  },
  "cash-bids-sc": {
   "alt": "South Carolina cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "809508b5",
   "wk": "2026-12-28"
  },
  "cash-bids-sd": {
-  "alt": "South Dakota cash bids, posted Dec 28, 2026. Top corn bid $4.12 a bushel at Legacy Coop, Swett Elevator, Martin, nearest delivery Dec 2026, basis −26¢ vs Mar '27. Top soybean bid $12.44 at James Valley Grain, LLC, AGP - Aberdeen. Middle corn basis −75¢ vs Mar '27.",
+  "alt": "South Dakota cash bids, posted Dec 30, 2026. Top corn bid $4.21 a bushel at Legacy Coop, Swett Elevator, Martin, nearest delivery Dec 2026, basis −23¢ vs Mar '27. Top soybean bid $12.51 at West-Con, Dlvd AGP Aberdeen. Middle corn basis −70¢ vs Mar '27. Middle soybean basis −70¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "a0d66fa9",
+  "v": "52798f48",
   "wk": "2026-12-28"
  },
  "cash-bids-tn": {
-  "alt": "Tennessee cash bids, posted Dec 28, 2026. Top corn bid $5.08 a bushel at Primient Grain, Loudon, nearest delivery Dec 2026, basis +70¢ vs Mar '27.",
+  "alt": "Tennessee cash bids, posted Dec 30, 2026. Top corn bid $5.14 a bushel at Primient Grain, Loudon, nearest delivery Dec 2026, basis +70¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "3fa35f53",
+  "v": "6aae2fb8",
   "wk": "2026-12-28"
  },
  "cash-bids-tx": {
-  "alt": "Texas cash bids, posted Dec 28, 2026. Top corn bid $5.08 a bushel at CoMark Equity Alliance LLC, Petersburg Tx, nearest delivery Dec 2026, basis +70¢ vs Mar '27. Top soybean bid $11.49 at CoMark Equity Alliance LLC, Booker. Middle corn basis +42½¢ vs Mar '27. Middle soybean basis −105¢ vs Mar '27.",
+  "alt": "Texas cash bids, posted Dec 30, 2026. Top corn bid $5.14 a bushel at CoMark Equity Alliance LLC, Petersburg Tx, nearest delivery Dec 2026, basis +70¢ vs Mar '27. Top soybean bid $11.55 at CoMark Equity Alliance LLC, Booker. Middle corn basis +42½¢ vs Mar '27. Middle soybean basis −105¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "146de736",
+  "v": "6dd602f2",
   "wk": "2026-12-28"
  },
  "cash-bids-ut": {
   "alt": "Utah cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "3eecef3b",
   "wk": "2026-12-28"
  },
  "cash-bids-va": {
   "alt": "Virginia cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "037daef0",
   "wk": "2026-12-28"
  },
  "cash-bids-vt": {
   "alt": "Vermont cash grain bids: the elevators in each town, with their bids when their own boards post one.",
+  "m": "2026-12",
   "t": "1",
   "v": "7a744832",
   "wk": "2026-12-28"
  },
  "cash-bids-wa": {
-  "alt": "Washington cash bids, posted Dec 28, 2026. Top hard red winter wheat bid $6.39 a bushel at Uniontown Cooperative, Uniontown, nearest delivery Dec 2026, basis +60¢ vs Mar '27.",
+  "alt": "Washington cash bids, posted Dec 30, 2026. Top corn bid $4.79 a bushel at CHS Sun Basin Growers, Othello, nearest delivery Dec 2026, basis +35¢ vs Mar '27. Middle corn basis +35¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "15927f1c",
+  "v": "45d824be",
   "wk": "2026-12-28"
  },
  "cash-bids-wi": {
-  "alt": "Wisconsin cash bids, posted Dec 28, 2026. Top corn bid $4.17 a bushel at Eastland Feed & Grain, Inc, Badger, Monroe, nearest delivery Dec 2026, basis −20¢ vs Mar '27. Top soybean bid $12.12 at Eastland Feed & Grain, Inc, Bunge - Shullsburg. Middle corn basis −63¢ vs Mar '27.",
+  "alt": "Wisconsin cash bids, posted Dec 30, 2026. Top corn bid $4.24 a bushel at Eastland Feed & Grain, Inc, Badger, Monroe, nearest delivery Dec 2026, basis −20¢ vs Mar '27. Top soybean bid $12.15 at Eastland Feed & Grain, Inc, Bunge - Shullsburg. Middle corn basis −62¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "0ed804b6",
+  "v": "ed1c6960",
   "wk": "2026-12-28"
  },
  "cash-bids-wy": {
-  "alt": "Wyoming cash bids, posted Dec 28, 2026. Top corn bid $4.88 a bushel at PineBluffs Feed & Grain, PineBluffs Feed, nearest delivery Dec 2026, basis +50¢ vs Mar '27.",
+  "alt": "Wyoming cash bids, posted Dec 30, 2026. Top corn bid $4.94 a bushel at PineBluffs Feed & Grain, PineBluffs Feed, nearest delivery Dec 2026, basis +50¢ vs Mar '27.",
+  "m": "2026-12",
   "t": "1",
-  "v": "85455b26",
+  "v": "a0eda887",
   "wk": "2026-12-28"
  }
 }
