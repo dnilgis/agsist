@@ -1,0 +1,1 @@
+Bid email box: draws once its stylesheet is in, so a late stylesheet no longer moves the nearest bid card (cb-signup.js?v=5, county-near-bid.js?v=10)

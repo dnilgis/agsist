@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 13:37:40 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 13:36:44 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>South Dakota corn basis firmed 5 cents in a week</title>
+      <link>https://agsist.com/daily/2026-12-31</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 13:35:49 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Cash corn basis in South Dakota firmed 5 cents over the week, the median of 76 bids at 19 companies. March corn settled at $4.44 on Wednesday, down 1¾¢ from Tuesday's $4.45¾ settle.
+• Grains slip, wheat gains
+• Hogs fall, feeders gain
+Read more: https://agsist.com/daily/2026-12-31</description>
+    </item>
     <item>
       <title>Corn, beans and wheat all rise Tuesday as China buys more beans</title>
       <link>https://agsist.com/daily/2026-12-30</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-12-02</description>
 • Grains edge up overnight
 • Hogs jump on Monday
 Read more: https://agsist.com/daily/2026-12-01</description>
-    </item>
-    <item>
-      <title>Ohio gets 1.61 inches of rain in a week</title>
-      <link>https://agsist.com/daily/2026-11-30</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-11-30</guid>
-      <pubDate>Mon, 30 Nov 2026 12:04:18 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>Ohio got more than twice its normal rain last week, about 1.61 inches against 0.66. Wet ground this late in November leaves fieldwork and fall fertilizer plans behind where they were a week ago.
-• Wheat leads grains overnight
-• Livestock settled higher Friday
-Read more: https://agsist.com/daily/2026-11-30</description>
     </item>
   </channel>
 </rss>
