@@ -1,7 +1,7 @@
 {
  "_comment": "AGSIST farm-bill page data. pills, tldr, next90, compare and tracker are baked into static HTML so crawlers see them. byOperation, detailNote, titles and ledger are NOT baked: components/farm-bill.js fetches this file and renders them only when a reader clicks, so they add nothing to the page weight. HTML entities allowed in text fields. Keep <b> for emphasis. A past date drops out by itself: each next90 item, and any <span data-until=\"YYYY-MM-DD\"> in a baked field, shows through that day and is gone the next (build_farmbill.py and components/farm-bill.js).",
- "updated": "2026-12-24",
- "updated_display": "Dec 24, 2026",
+ "updated": "2026-12-31",
+ "updated_display": "Dec 31, 2026",
  "pills": [
   {
    "cls": "live",
@@ -24,7 +24,7 @@
  "tldr": [
   {
    "k": "Status",
-   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, was <b>signed into law Dec 23</b> (reported by DTN, Dec 23). It passed the House 376&ndash;43 and the Senate 88&ndash;9. The official record, last updated Dec 21, does not show the signing or a law number yet. H.R.&nbsp;7567 and S.&nbsp;5526 (Calendar No.&nbsp;683) were not enacted."
+   "v": "<b>H.R.&nbsp;11270</b>, the new farm bill, was <b>signed into law Dec 23</b> (official record). It passed the House 376&ndash;43 and the Senate 88&ndash;9. The official record, last updated Dec 30, shows the signing and no law number yet. H.R.&nbsp;7567 and S.&nbsp;5526 (Calendar No.&nbsp;683) were not enacted."
   },
   {
    "k": "The money",
@@ -141,7 +141,7 @@
   },
   {
    "stage": "Enactment",
-   "desc": "<b>Signed into law Dec 23, 2026</b> (reported by DTN). The official record, last updated Dec 21, shows it presented Dec 18 and no law number yet",
+   "desc": "<b>Signed into law Dec 23, 2026</b> (official record). The official record, last updated Dec 30, shows the signing and no law number yet",
    "mk": "done",
    "label": "signed"
   },
@@ -543,10 +543,10 @@
  ],
  "ledgerNote": "Separately, H.R. 7567 authorizes <b>$22.5B</b> in discretionary spending over ten years (with ~$21.4B in estimated outlays), money that only flows if future appropriations bills provide it. Commodities and Crop Insurance carry no specific discretionary authorizations. We have not found a CBO score for the Senate bill (S.&nbsp;5526) as of Oct 15; the table reflects the House bill only.",
  "status_facts": {
-  "_note": "Primary-source checks, read Dec 24, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. H.R. 11270 was signed Dec 23 as reported (DTN, Dec 23); the GPO record does not show it yet, so the page names the report and the record's own day; never invent a law number.",
-  "checked": "2026-12-24",
-  "checked_display": "Dec 24, 2026",
-  "next_step": "H.R. 11270: passed the House 376-43 Dec 11 (Roll no. 355) and the Senate without amendment 88-9 Dec 18 (Record Vote 317); presented to the President Dec 18; the GPO record updated 2026-12-21T18:29Z shows no signature and no public law number. Signed Dec 23 per DTN (Dec 23, 4:42 PM CST), read 2026-12-24; whitehouse.gov and usda.gov could not be read from here. None found for S. 5526 (record updated 2026-12-16) or H.R. 7567 (record updated 2026-12-22). GPO records read 2026-12-24 from govinfo.gov",
+  "_note": "Primary-source checks, read Dec 31, 2026. The pills, 60-second read, tracker, compare row, FAQ, structured data, share card and the ai-answers block must agree with these. H.R. 11270 was signed Dec 23 (DTN reported it that day; the GPO record, updated Dec 30, carries the Signed by President action dated Dec 23 and no Public Law number), so the page says signed and gives no law number; never invent a law number.",
+  "checked": "2026-12-31",
+  "checked_display": "Dec 31, 2026",
+  "next_step": "H.R. 11270: passed the House 376-43 Dec 11 (Roll no. 355) and the Senate without amendment 88-9 Dec 18 (Record Vote 317); presented to the President Dec 18; signed by the President Dec 23 (GPO record updated 2026-12-30T17:32Z, its latest action 'Signed by President.' dated 2026-12-23; no public law number in it). govinfo.gov lists no Public Law past 119-162 yet (read 2026-12-31); congress.gov and usda.gov could not be read from here. None found for S. 5526 (record updated 2026-12-16) or H.R. 7567 (record updated 2026-12-30). GPO records read 2026-12-31 from govinfo.gov",
   "bills": [
    {
     "id": "S.5526",
@@ -556,7 +556,7 @@
     "committee_business_meeting": "2026-09-16",
     "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-16, read 2026-12-24"
+     "GPO bill status XML, updated 2026-12-16, read 2026-12-31"
     ]
    },
    {
@@ -567,7 +567,7 @@
     "received_in_senate": "2026-05-19",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
     "also_checked": [
-     "GPO bill status XML, updated 2026-12-22, read 2026-12-24"
+     "GPO bill status XML, updated 2026-12-30, read 2026-12-31"
     ]
    }
   ],
@@ -584,7 +584,7 @@
     "senate": "2026-12-11: cloture invoked 85-14 (Record Vote 303); budget waiver 70-25 (304); Senate agreed 82-14 (Record Vote 305) to the House amendment to the Senate amendment; motion to concur with SA 7051 tabled by voice vote",
     "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
     "read": "2026-12-14",
-    "president": "presented to the President 2026-12-11; became Public Law 119-163 on 2026-12-12 (GPO record updated 2026-12-22T16:55Z, read 2026-12-24)"
+    "president": "presented to the President 2026-12-11; became Public Law 119-163 on 2026-12-12 (GPO record updated 2026-12-22T16:55Z, read 2026-12-31)"
    }
   },
   "congress_ends": {
@@ -622,17 +622,17 @@
    "id": "H.R.11270",
    "name": "Farm, Food, and National Security Act of 2026",
    "introduced": "2026-12-09",
-   "action": "Rule H. Res. 1693 reported Dec 9 and passed the House Dec 10; passed the House 376-43 Dec 11 (Roll no. 355); received in the Senate Dec 11, motion to proceed made and cloture motion on it presented Dec 11; cloture on the motion to proceed invoked 83-6 Dec 14 (Record Vote 307); cloture on the bill invoked 92-7 Dec 17 (315); passed the Senate without amendment 88-9 Dec 18 (317); presented to the President Dec 18",
+   "action": "Rule H. Res. 1693 reported Dec 9 and passed the House Dec 10; passed the House 376-43 Dec 11 (Roll no. 355); received in the Senate Dec 11, motion to proceed made and cloture motion on it presented Dec 11; cloture on the motion to proceed invoked 83-6 Dec 14 (Record Vote 307); cloture on the bill invoked 92-7 Dec 17 (315); passed the Senate without amendment 88-9 Dec 18 (317); presented to the President Dec 18; signed by the President Dec 23",
    "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
    "also_checked": [
-    "GPO bill status XML, updated 2026-12-21T18:29Z, read 2026-12-24",
-    "GPO enrolled bill text (BILLS-119hr11270enr), read 2026-12-24"
+    "GPO bill status XML, updated 2026-12-30T17:32Z, read 2026-12-31",
+    "GPO enrolled bill text (BILLS-119hr11270enr), read 2026-12-31"
    ],
    "signed": {
     "date": "2026-12-23",
     "as_reported_by": "DTN, Dec 23, 2026",
-    "in_record": false,
-    "why": "the GPO record (updated 2026-12-21) has no Signed by President action yet; whitehouse.gov and usda.gov were not reachable"
+    "in_record": true,
+    "why": "the GPO record (updated 2026-12-30T17:32Z) carries a Signed by President action dated 2026-12-23 and no Public Law number; read 2026-12-31"
    }
   },
   "aid": {
@@ -783,6 +783,6 @@
     }
    }
   },
-  "read": "2026-12-24"
+  "read": "2026-12-31"
  }
 }

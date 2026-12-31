@@ -11,10 +11,10 @@
    ],
    "question": "Where does the 2026 farm bill stand?",
    "status": "live",
-   "review_by": "2026-12-30",
+   "review_by": "2027-01-03",
    "text": [
-    "The new farm bill, H.R. 11270, passed the House 376 to 43 and the Senate 88 to 9. It was signed into law on December 23, 2026, as DTN reported that day.",
-    "The official record, last updated December 21, does not show the signing or a law number yet.",
+    "The new farm bill, H.R. 11270, passed the House 376 to 43 and the Senate 88 to 9. It was signed into law on December 23, 2026.",
+    "The official record, last updated December 30, shows the signing and no law number yet.",
     "The Senate bill, S. 5526, sits on the calendar as Calendar No. 683, which does not schedule a vote.",
     "The stopgap, H.R. 1520, became Public Law 119-163 on December 12, 2026, extending the 2018 farm bill through at least September 30, 2027."
    ],
@@ -22,22 +22,22 @@
     {
      "name": "S. 5526 (GPO record, Dec 16)",
      "url": "https://www.congress.gov/bill/119th-congress/senate-bill/5526",
-     "read": "2026-12-24"
+     "read": "2026-12-31"
     },
     {
-     "name": "H.R. 7567 (GPO record, Dec 22)",
+     "name": "H.R. 7567 (GPO record, Dec 30)",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/7567",
-     "read": "2026-12-24"
+     "read": "2026-12-31"
     },
     {
-     "name": "H.R. 11270 (GPO record, Dec 21)",
+     "name": "H.R. 11270 (GPO record, Dec 30)",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/11270",
-     "read": "2026-12-24"
+     "read": "2026-12-31"
     },
     {
      "name": "H.R. 1520 (GPO record, Dec 22)",
      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520",
-     "read": "2026-12-24"
+     "read": "2026-12-31"
     }
    ]
   },
