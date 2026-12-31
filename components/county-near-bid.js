@@ -186,14 +186,28 @@
     return h;
   }
 
+  /* The box's script only once its stylesheet is in (Dec 31, 2026): a script that drew the form before the styles
+     arrived laid it out unstyled, and the styles then moved it (0.10 of the screen at 1280 on a slow stylesheet,
+     test/atlas-cls.test.mjs). A stylesheet that never answers lets the script go after SIGNUP_WAIT_MS. */
+  var SIGNUP_WAIT_MS = 4000;
   function loadSignup() {
     if (window.CBSignup) { window.CBSignup.scan(); return; }
-    if (!document.querySelector('link[href^="/components/cb-signup.css"]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = SIGNUP_CSS; document.head.appendChild(l);
+    var done = false;
+    function js() {
+      if (done) return;
+      done = true;
+      if (window.CBSignup) { window.CBSignup.scan(); return; }
+      if (!document.querySelector('script[src^="/components/cb-signup.js"]')) {
+        var s = document.createElement('script'); s.src = SIGNUP_JS; s.defer = true; document.head.appendChild(s);
+      }
     }
-    if (!document.querySelector('script[src^="/components/cb-signup.js"]')) {
-      var s = document.createElement('script'); s.src = SIGNUP_JS; s.defer = true; document.head.appendChild(s);
-    }
+    var l = document.querySelector('link[href^="/components/cb-signup.css"]');
+    if (l && l.sheet) { js(); return; }
+    if (!l) { l = document.createElement('link'); l.rel = 'stylesheet'; l.href = SIGNUP_CSS; }
+    l.addEventListener('load', js);
+    l.addEventListener('error', js);
+    if (!l.parentNode) document.head.appendChild(l);
+    setTimeout(js, SIGNUP_WAIT_MS);
   }
 
   function ga(name, params) {
