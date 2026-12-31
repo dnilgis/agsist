@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2026-12-31",
+      "date_display": "Thursday, December 31, 2026",
+      "headline": "South Dakota corn basis firmed 5 cents in a week",
+      "teaser": "February lean hogs settled at $56.525 on Wednesday, down 1.7% from Tuesday's $57.50 settle.",
+      "market_mood": "mixed",
+      "surprise_count": 1,
+      "sections": 2,
+      "url": "/daily/2026-12-31",
+      "market_closed": false
+    },
+    {
       "date": "2026-12-30",
       "date_display": "Wednesday, December 30, 2026",
       "headline": "Corn, beans and wheat all rise Tuesday as China buys more beans",
@@ -3306,5 +3317,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-30T13:36:33.437089+00:00"
+  "updated": "2026-12-31T13:35:54.335363+00:00"
 }

@@ -7,7 +7,8 @@
         (data/rain-print.json gauge_hook; test/home-jobs.test.mjs checks they agree).
      3. "New on AGSIST": one recent page from What's new (data/whats-new.json, newest first).
         The newest few entries no older than 30 days, one page each, skipping the home page
-        itself and the two cards beside it; which one shows turns over by the Central date,
+        itself and the two cards beside it, and any behind-the-scenes note ("reader": false in
+        its entry file, Dec 30: a check or a reader moved is not news to a farmer); which one shows turns over by the Central date,
         so every reader sees the same one on a given day. Nothing recent: the baked
         "See what's new" link stays.
    The cards hold their size from the first paint (css/home.css, .wl); this file only swaps
@@ -33,7 +34,7 @@
     var t = dayNum(today), seen = {}, out = [];
     for (var i = 0; i < items.length && out.length < KEEP; i++) {
       var it = items[i];
-      if (!it || !ISO.test(it.date || '') || typeof it.title !== 'string' || !it.title.trim()) continue;
+      if (!it || it.reader === false || !ISO.test(it.date || '') || typeof it.title !== 'string' || !it.title.trim()) continue;
       var href = typeof it.link === 'string' ? it.link.trim() : '';
       if (href.charAt(0) !== '/' || href.charAt(1) === '/') continue;
       var age = t - dayNum(it.date);

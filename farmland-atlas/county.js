@@ -1,6 +1,7 @@
 window.AtlasDisaster={
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 day:function(s){var p=s.split('-');return this.mon[+p[1]-1]+' '+(+p[2])+', '+p[0];},
+iso:function(s){return typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s))?s:'';},
 words:function(a){return a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];},
 line:function(doc,fips,now){
   var t=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2);
@@ -10,9 +11,17 @@ line:function(doc,fips,now){
     if(!best||(c===1&&bc!==1)){best=e;bc=c;}}
   if(!best)return '';
   var due=' Emergency loan applications are due by '+this.day(best.loan_deadline)+'.';
-  var u=doc.updated;if(u&&/^\d{4}-\d\d-\d\d$/.test(u)&&(Date.parse(t)-Date.parse(u))/864e5>10)due+=' From the USDA list of '+this.day(u)+'.';
   return bc===1?'USDA designated this county a disaster area for '+this.words(best.type)+' on '+this.day(best.designated)+' (primary).'+due:
-    'A neighboring county was designated a disaster area by USDA for '+this.words(best.type)+' on '+this.day(best.designated)+', so this county is eligible too.'+due;}
+    'A neighboring county was designated a disaster area by USDA for '+this.words(best.type)+' on '+this.day(best.designated)+', so this county is eligible too.'+due;},
+none:function(doc){return doc&&doc.counties&&typeof doc.counties==='object'&&doc.designations&&typeof doc.designations==='object'?
+  'No open USDA disaster designation for this county or a neighboring county is on the list.':'';},
+newest:function(doc){var m='',e=doc&&doc.designations&&typeof doc.designations==='object'?doc.designations:{};
+  for(var k in e){var d=this.iso(e[k]&&e[k].designated);if(d>m)m=d;}return m;},
+note:function(doc){var f=this.iso(doc&&doc.list_date),a=this.iso(doc&&doc.approved_through)||this.newest(doc),r=this.iso(doc&&doc.updated),s='';
+  if(a)s=(f?'The list holds the designations USDA had posted in its file of '+this.day(f)+' (approved through '+this.day(a)+').':
+    'The list holds the designations USDA had approved through '+this.day(a)+'.')+' Designations since then are not in it yet.';
+  if(r)s+=(s?' We last read it ':'We last read the USDA list ')+this.day(r)+'.';
+  return s;}
 };
 (function(){
 var rb=document.getElementById('rc-open');
@@ -44,8 +53,9 @@ window.addEventListener('beforeprint',function(){fo.forEach(function(d){d.setAtt
 window.addEventListener('afterprint',function(){fo.forEach(function(d){d.open=d.getAttribute('data-was')==='1';});});
 var ph=document.getElementById('c-prog');
 if(ph&&rec.fips){var dg=function(){var x=new XMLHttpRequest();x.open('GET','/data/disaster/designations.json');
-  x.onload=function(){try{var t=window.AtlasDisaster.line(JSON.parse(x.responseText),rec.fips,new Date());if(!t)return;
-    var p=document.createElement('p');p.className='note';p.id='c-dis';p.textContent=t;ph.parentNode.insertBefore(p,ph.nextSibling);}catch(e){}};
+  x.onload=function(){try{var A=window.AtlasDisaster,d=JSON.parse(x.responseText),t=A.line(d,rec.fips,new Date())||A.none(d),n=A.note(d);if(!t)return;
+    var p=document.createElement('p');p.className='note';p.id='c-dis';p.textContent=t;ph.parentNode.insertBefore(p,ph.nextSibling);
+    if(n){var q=document.createElement('p');q.className='note';q.id='c-dis-list';q.textContent=n;p.parentNode.insertBefore(q,p.nextSibling);}}catch(e){}};
   x.send();};
   if(document.readyState==='complete')setTimeout(dg,0);else window.addEventListener('load',dg);}
 try{gaEvent('atlas_county_page',{fips:rec.fips});}catch(e){}

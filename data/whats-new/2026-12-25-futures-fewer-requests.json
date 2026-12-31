@@ -3,5 +3,6 @@
  "date": "2026-12-25",
  "title": "Futures prices take fewer requests",
  "line": "Futures prices now take fewer requests to read, still under the AGSIST name. If the source says no, the page keeps the last good price with its date.",
- "link": "/markets"
+ "link": "/markets",
+ "reader": false
 }

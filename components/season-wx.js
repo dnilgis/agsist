@@ -146,7 +146,7 @@
     out.push(tile(lab("GDDs", g3, "last 30 days"), g3, "gdd", num, "gdd30"));
     out.push("</div>");
     // Nov 8: no stations and sources paragraph on the home card; a county read from its neighbor still says so
-    if (m.near) out.push('<p class="wxs-near">' + esc(m.near.name) + " has no NOAA station with a full record this year; these are " + esc(m.near.from) + "&rsquo;s, next door.</p>");
+    if (m.near) out.push('<p class="wxs-near">' + esc(m.near.name) + " has no NOAA station with a full record " + (m.year && String(m.year) !== yNow ? "in " + m.year : "this year") + "; these are " + esc(m.near.from) + "&rsquo;s, next door.</p>");
     var hasR = !!(m.months && m.months.length), hasG = !!(m.gmonths && m.gmonths.length);
     if (hasR || hasG) {
       out.push('<div class="wxs-foot">');
@@ -483,7 +483,7 @@
         var fips = fipsFor(f[0], county);
         if (!fips) { paint('<p class="wxs-msg">No county rain record for ' + esc(county) + ", " + esc(st) + ".</p>"); return; }
         var m = model(f[0], f[1], fips);
-        if (!m.rain) { paint('<p class="wxs-msg">No NOAA station in ' + esc(county) + " reported enough days this year.</p>"); return; }
+        if (!m.rain) { paint('<p class="wxs-msg">No NOAA station in ' + esc(county) + " reported enough days " + (m.year && String(m.year) !== new Date().toISOString().slice(0, 4) ? "in " + m.year : "this year") + ".</p>"); return; }
         cur = m;
         paint(html(m));
         wire();

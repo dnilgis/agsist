@@ -27,11 +27,11 @@
   /* a reader with a chosen or saved state gets that state's view once the data lands: hold its layout from the first paint */
   try{var hpS=localStorage.getItem('agsist-pd-state'),hpW=JSON.parse(localStorage.getItem('agsist-wx-loc')||'null');
     if(hpS||(hpW&&/^[A-Z]{2}$/.test(hpW.state||hpW.st||hpW.abbr||''))) document.documentElement.classList.add('hp-st','hp-st-wait');}catch(e){}</script>
-  <link rel="stylesheet" href="/components/styles.css?v=33">
-  <script src="/components/util.js?v=21"></script>
+  <link rel="stylesheet" href="/components/styles.css?v=34">
+  <script src="/components/util.js?v=22"></script>
 <style>
 :root{--pd-gold:#d4a23f;--pd-gold2:#e6b042;--pd-green:#5fc28a;--pd-green2:#4aab4c;
-  --pd-red:#c8562e;--pd-bg:#0f1311;--pd-p1:#161b18;--pd-p2:#1d2420;--pd-line:#2a332d;
+  --pd-red:var(--red);--pd-bg:#0f1311;--pd-p1:#161b18;--pd-p2:#1d2420;--pd-line:#2a332d;
   --pd-txt:#e7ece8;--pd-mut:#9bb0a3;--pd-mono:'JetBrains Mono',ui-monospace,monospace;}
 .hp-wrap{max-width:900px;margin:0 auto;padding:var(--page-top) 1rem 3rem;color:var(--pd-txt);
   font-family:Inter,system-ui,sans-serif;}
@@ -557,7 +557,7 @@ html:not(.hp-js) .pd-pick,html:not(.hp-js) .pd-calc,html:not(.hp-js) #pd-verdict
   "description":"USDA RMA projected and harvest price discovery windows and prices, by state, crop, type and practice, the figures that set Revenue Protection guarantees. Mirrored from RMA's own price discovery service; in-window figures are RMA running averages, not final prices.",
   "url":"https://agsist.com/harvest-price-tracker",
   "creator":{"@id":"https://agsist.com/#organization"},
-  "dateModified":"2026-12-30",
+  "dateModified":"2026-12-31",
   "temporalCoverage":"2011/2026",
   "variableMeasured":["Projected price","Harvest price"],
   "keywords":["crop insurance","projected price","harvest price","Revenue Protection","corn","soybeans","RMA"]

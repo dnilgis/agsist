@@ -1,0 +1,1 @@
+Home and the price ticker: live and feeder cattle show the half cent the way the markets page does, export bushels get a thousands separator, New on AGSIST shows reader changes only, form fields use the site font (util.js?v=22, geo.js?v=44, home.js?v=39, home-worth.js?v=2, styles.css?v=34)

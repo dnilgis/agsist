@@ -231,6 +231,9 @@
   }
   /* forCard: the picture's words (it has no tables below it) */
   function story(c, town, from, to, forCard) {
+    /* the months it names are said against the day it reads (to), as render does with the log's day: never the
+       reader's clock (Dec 30, 2026: on Jan 2 a story of Nov 12 said "November 2026 delivery" or "November" by clock) */
+    if (/^\d{4}-\d{2}-\d{2}$/.test(String(to || ''))) REF_YEAR = to.slice(0, 4);
     var crop = ADJ[c.crop], Crop = crop.charAt(0).toUpperCase() + crop.slice(1), place = c.place || town, held = c.lines.map(function (l) { return { l: l, p: heldOn(l, to) }; }).filter(function (x) { return x.p; });
     if (!held.length) return { head: Crop + ' basis' + (place ? ' near ' + place : '') + ': nothing logged for an open month on ' + dayText(to), take: '', summary: '' };
     var head, take;

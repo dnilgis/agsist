@@ -2856,11 +2856,13 @@
   },
   "a00658": {
    "first": "dir:IA|River Valley Cooperative|Clinton",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "ega4yerzrr"
   },
   "a00659": {
    "first": "dir:IA|River Valley Cooperative|Davenport",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "ezjbgstkkp"
   },
   "a00660": {
    "first": "dir:IA|River Valley Cooperative|Dyersville",
@@ -3245,7 +3247,8 @@
   },
   "a00754": {
    "first": "dir:IL|River Valley Cooperative|Galva",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "eyqaw9ccjz"
   },
   "a00755": {
    "first": "dir:IL|River Valley Cooperative|Pekin",
@@ -3257,7 +3260,8 @@
   },
   "a00757": {
    "first": "dir:IL|River Valley Cooperative|Sheffield",
-   "since": "2026-12-24"
+   "since": "2026-12-24",
+   "into": "e4r8tngevw"
   },
   "a00758": {
    "first": "dir:IL|Stephenson Service Company|Pearl City",
@@ -8967,6 +8971,30 @@
    "retire": "ezevmbphsc",
    "into": "evxyn8k0ye",
    "why": "folded into evxyn8k0ye by the bids repo (mergedFrom, rule same-yard)"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00658",
+   "into": "ega4yerzrr",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00659",
+   "into": "ezjbgstkkp",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00754",
+   "into": "eyqaw9ccjz",
+   "why": "every key now matches that bids-repo row"
+  },
+  {
+   "on": "2026-12-31",
+   "merge": "a00757",
+   "into": "e4r8tngevw",
+   "why": "every key now matches that bids-repo row"
   }
  ],
  "keys": {
@@ -12882,6 +12910,7 @@
   "bids:BAB Grain||Auburn|IL": "ec9dja0g87",
   "bids:BAB Grain||Waverly Rail|IL": "eqbgkq61bk",
   "bids:Badger Grain Supply, LLC||Wheeler|WI": "ephwex6d49",
+  "bids:Balk Grain and Trucking, Inc.||Savanna Depot/Area 51|IL": "eqknjy8em7",
   "bids:Balk Grain and Trucking, Inc.||Viserion Grain|IL": "e30jm2y0nd",
   "bids:Bambauer Fertilizer and Seed||Bambauer Cash Bids|OH": "eaktn61ab0",
   "bids:Baring Elevator||Baring Elevator|MO": "ew8bxp55cw",
@@ -12895,6 +12924,7 @@
   "bids:Bunge||Council Bluffs|IA": "eh26qgn9vx",
   "bids:Bunge||Decatur|AL": "eezwa2de11",
   "bids:Bunge||Delphos|OH": "eqq3wpee3g",
+  "bids:Bunge||Fairmont City|IL": "exqx75jjsn",
   "bids:Bunge||Indianapolis|IN": "e8353dqs49",
   "bids:Bunge||Morristown|IN": "ejdjvvx6k4",
   "bids:CDR Farms LLC||Bloomer|WI": "eh8h7h57g5",
@@ -12976,6 +13006,7 @@
   "bids:CoMark Equity Alliance LLC||TUTTLE|OK": "echsscy3j8",
   "bids:CoMark Equity Alliance LLC||UNION CITY|OK": "e171c7m645",
   "bids:CoMark Equity Alliance LLC||WELLINGTON GRAIN TERMINAL|KS": "eqrwysh0ts",
+  "bids:Cooksville Grain Company||Cooksville|IL": "e09ar5a8z9",
   "bids:Cooperative Farmers Elevator (CFE)||CFE George Downtown|IA": "eejt8wkn4d",
   "bids:Cooperative Farmers Elevator (CFE)||CFE George|IA": "e99v2yfx8t",
   "bids:Cooperative Farmers Elevator (CFE)||CFE Inwood|IA": "eg7xwb1521",
@@ -13003,6 +13034,7 @@
   "bids:Dunkerton Co-op||Shell Rock Soy Processing|IA": "esv7cwpbb4",
   "bids:E-Energy Adams||E Energy Adams, LLC|NE": "ekg8ngnbrs",
   "bids:Eastland Feed & Grain, Inc||Adkins|IL": "eq0hxh34pb",
+  "bids:Eastland Feed & Grain, Inc||Area 51|IL": "ev8qhsaej5",
   "bids:Eastland Feed & Grain, Inc||Aztalan Jefferson, WI|WI": "etc0bntj1v",
   "bids:Eastland Feed & Grain, Inc||Badger|WI": "e4tqzmcn1n",
   "bids:Eastland Feed & Grain, Inc||Big River Dyersville|IA": "e10mg1g1w7",
@@ -13038,6 +13070,7 @@
   "bids:Farmers Elevator & Exchange, Inc.||Cedar Rapids|IA": "env893tdbj",
   "bids:Farmers Union Cooperative Company||Farmers Union Coop|NE": "eakd3f0f6z",
   "bids:Farmers Win Cooperative||Cresco|IA": "e5cpezkas0",
+  "bids:Farmers Win Cooperative||Granger|IA": "ea2gftgtac",
   "bids:Farmers Win Cooperative||SRSP|IA": "ecceeev3av",
   "bids:Farmers Win Cooperative||Viserion|IA": "ey734h2jkj",
   "bids:Five Star Cooperative||Lime Springs|IA": "ez1k62rqbb",
@@ -13153,6 +13186,7 @@
   "bids:Legacy Grain Cooperative||Legacy Grain|IL": "e6xydgm3bz",
   "bids:Lincolnway Energy LLC||Lincolnway Energy|IA": "e6s5vp846g",
   "bids:Linn Coop Oil Company||ADM|IA": "ey0be7c0b4",
+  "bids:Linn Coop Oil Company||Alburnett & Springville Elevator|IA": "e7ppqmvm5p",
   "bids:Linn Coop Oil Company||Cargill (Beans)|IA": "etstdfjqnw",
   "bids:Linn Coop Oil Company||Cargill (Starch)|IA": "ed0wc4zq8e",
   "bids:Linn Coop Oil Company||Ingredion|IA": "edwt7p1qfc",
@@ -13241,7 +13275,9 @@
   "bids:PineBluffs Feed & Grain||PineBluffs Feed|WY": "esjpqqqkr4",
   "bids:Premier Cooperative - IL||Dewey|IL": "ee8cr1j0ce",
   "bids:Premier Cooperative - IL||Farmer City|IL": "e4mq4z8p6j",
+  "bids:Premier Cooperative - IL||Galesville|IL": "emy8p31wnf",
   "bids:Premier Cooperative - IL||Gifford|IL": "etzd5dcfvs",
+  "bids:Premier Cooperative - IL||Miller Station|IL": "e8t38x9zqq",
   "bids:Premier Cooperative - IL||Tolono|IL": "e0jpfbvn1q",
   "bids:Premier Cooperative||Manchester|IA": "eat3yvjdeb",
   "bids:Premier Cooperative||Mazomanie|WI": "enz550eynm",
@@ -15108,9 +15144,9 @@
   "dir:IA|Remsen Farmers Coop|Remsen": "ey74w9pn4h",
   "dir:IA|Renaud Feed Center, Inc.|Lynnville": "es44fntap2",
   "dir:IA|Rex Feed and Elevator Co.|Lowden": "e3dtjbr5ze",
-  "dir:IA|River Valley Cooperative|Clinton": "a00658",
-  "dir:IA|River Valley Cooperative|Clinton#2": "a00658",
-  "dir:IA|River Valley Cooperative|Davenport": "a00659",
+  "dir:IA|River Valley Cooperative|Clinton": "ega4yerzrr",
+  "dir:IA|River Valley Cooperative|Clinton#2": "ega4yerzrr",
+  "dir:IA|River Valley Cooperative|Davenport": "ezjbgstkkp",
   "dir:IA|River Valley Cooperative|DeWitt": "ekeqk7ge0q",
   "dir:IA|River Valley Cooperative|Donahue": "ezmvh17vb0",
   "dir:IA|River Valley Cooperative|Dyersville": "a00660",
@@ -15849,14 +15885,14 @@
   "dir:IL|River Valley Cooperative|Creve Coeur": "a00753",
   "dir:IL|River Valley Cooperative|Deer Grove": "edqgpyhpev",
   "dir:IL|River Valley Cooperative|Edelstein": "e1wnr7jex5",
-  "dir:IL|River Valley Cooperative|Galva": "a00754",
+  "dir:IL|River Valley Cooperative|Galva": "eyqaw9ccjz",
   "dir:IL|River Valley Cooperative|Hennepin": "eyyfq065nb",
   "dir:IL|River Valley Cooperative|Mineral": "ep4ggc6zsj",
   "dir:IL|River Valley Cooperative|Pekin": "a00755",
   "dir:IL|River Valley Cooperative|Princeton": "a00756",
   "dir:IL|River Valley Cooperative|Princeville": "ed3bkrax9z",
   "dir:IL|River Valley Cooperative|Putnam": "e0ekjnbxn1",
-  "dir:IL|River Valley Cooperative|Sheffield": "a00757",
+  "dir:IL|River Valley Cooperative|Sheffield": "e4r8tngevw",
   "dir:IL|River Valley Cooperative|Sheffield (manlius)": "ex3vy3r04y",
   "dir:IL|River Valley Cooperative|Speer": "ecag091nnw",
   "dir:IL|River Valley Cooperative|Toulon": "eyd8sky5y0",
