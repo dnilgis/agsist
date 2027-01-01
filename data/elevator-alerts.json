@@ -72,24 +72,24 @@
     "down": 14,
     "down_cos": 7,
     "down_top": 7,
-    "of": 1350,
-    "up": 110,
-    "up_cos": 31,
+    "of": 1309,
+    "up": 109,
+    "up_cos": 30,
     "up_top": 19
    },
    "soybeans": {
     "down": 110,
     "down_cos": 7,
     "down_top": 86,
-    "of": 1170,
-    "up": 75,
-    "up_cos": 17,
+    "of": 1127,
+    "up": 74,
+    "up_cos": 16,
     "up_top": 19
    }
   },
   "day": "2026-12-31",
   "skip": []
  },
- "updated": "2026-12-31T21:54:45Z",
+ "updated": "2027-01-01T01:15:02Z",
  "v": 1
 }
