@@ -2434,9 +2434,9 @@ a.wl-c:focus-visible,.wl a.rp-card-main:focus-visible,.wl a.rp-card-alt:focus-vi
    tap targets stay 44px and text 12px or more. Everything is scoped to .wx-card.wx-tight. */
 .wx-season{margin-top:6px;padding-top:6px;border-top:1px solid var(--hair)}
 .wxs-h{margin:0 0 4px;font-family:var(--font-body,Inter,system-ui,sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-dim)}
-#wx-season{min-height:178px}
+#wx-season{min-height:196px}
 .wxs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
-.wxs-t{display:flex;flex-direction:column;gap:1px;min-height:64px;min-width:0}
+.wxs-t{display:flex;flex-direction:column;gap:1px;min-height:74px;min-width:0}
 .wxs-skel .wxs-t{background:var(--surface2);border-radius:4px;opacity:.5}
 .wxs-k{font-size:.75rem;line-height:1.3;color:var(--text-dim)}
 .wxs-v{font-family:"JetBrains Mono",monospace;font-size:1.06rem;font-weight:700;line-height:1.25;color:var(--text);font-variant-numeric:tabular-nums}
