@@ -1,0 +1,1 @@
+{"year":2027,"n":0,"dup_removed":0,"dup_rule":"same storm day, state, position to 2 decimals (about 1 km) and size: kept once, the rest removed","id_rule":"not stored; first 12 hex of sha1 of 'YYYY-MM-DD|ST|lat|lon|size' (2 decimals, size empty when unmeasured), computed from the record","ev":[]}
