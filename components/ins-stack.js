@@ -156,12 +156,21 @@
   function scoProtForShow(aph, cov, pp) { return M.scoProtection(aph, cov, pp); }
 
   function today() { var t = new Date(); return MON[t.getMonth()] + ' ' + t.getDate() + ', ' + t.getFullYear(); }
-  /* the print sheet's head: shown only on paper (print CSS), what was typed and the date */
+  /* the print sheet's head: shown only on paper (print CSS), what was typed and the date. The APH says whether it is
+     RMA's county T-yield (nothing typed) or the reader's; the projected price carries its source and date. */
+  function priceSource(pp) {
+    var sp = startPrice(), rma = META.pp && META.pp[cur.crop];
+    if (!typedPrice && rma) return 'RMA&rsquo;s ' + esc(META.cy) + ' projected price';
+    if (!typedPrice && sp) return esc(sp.line.replace(/\.$/, ''));
+    return 'typed by you' + (rma ? '; RMA&rsquo;s ' + esc(META.cy) + ' projected price is ' + money(rma) : (sp ? '; ' + esc(sp.line.replace(/\.$/, '')) : ''));
+  }
   function printHead(aph, pp, acres, cov, unit, sco, eco) {
     return '<div class="is-ponly"><p><b>Crop insurance estimate, ' + esc(full(cur.st, cur.fips)) + ', ' + esc(NAMES[cur.st] || cur.st) + '</b></p><p>' +
-      (cur.crop === 'corn' ? 'Corn' : 'Soybeans') + ', ' + (cur.irr === 'i' ? 'irrigated' : 'non-irrigated') + '. APH ' + aph + ' bu, projected price ' + money(pp) +
-      ', ' + Math.round(acres).toLocaleString('en-US') + ' acres, ' + UNITS[unit] + ' units, ' + pct(cov) + ' coverage' + (sco ? ', SCO' : '') + (eco ? ', ECO' : '') +
-      '. Printed ' + today() + ' from agsist.com/crop-insurance. RMA&rsquo;s ' + esc(META.cy) + ' files as of ' + relDate() + '.</p>' +
+      (cur.crop === 'corn' ? 'Corn' : 'Soybeans') + ', ' + (cur.irr === 'i' ? 'irrigated' : 'non-irrigated') + '. ' +
+      (typedAph ? 'APH ' + aph + ' bu (typed by you)' : 'Yield ' + aph + ' bu, RMA&rsquo;s county T-yield (no APH typed)') +
+      '. Projected price ' + money(pp) + ' (' + priceSource(pp) + '). ' +
+      Math.round(acres).toLocaleString('en-US') + ' acres, ' + UNITS[unit] + ' units, ' + pct(cov) + ' coverage' + (sco ? ', SCO' : '') + (eco ? ', ECO' : '') +
+      '. Printed ' + today() + ' from agsist.com/crop-insurance. RMA&rsquo;s ' + esc(META.cy) + ' files as of ' + relDate() + '.' +
       ' Sources: USDA Risk Management Agency, USDA Farm Service Agency, CME Group futures settles.</p><p><b>Estimate; your agent&rsquo;s quote is official.</b></p></div>';
   }
 
