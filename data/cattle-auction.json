@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:40:18Z",
+ "updated": "2027-01-01T02:10:04Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": [
   300,
@@ -266,7 +266,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/arkansas/i-40-livestock-ozark",
    "rest": {
@@ -680,7 +680,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/arkansas/arkansas-cattle-auction-searcy",
    "rest": {
@@ -975,7 +975,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/colorado/livestock-exchange-brush",
    "rest": {
@@ -1424,7 +1424,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/colorado/winter-livestock-la-junta",
    "rest": {
@@ -1547,7 +1547,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -2448,7 +2448,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/colorado/sterling-livestock-commission",
    "rest": {
@@ -2697,7 +2697,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/florida/arcadia-stockyard",
    "rest": {
@@ -2784,7 +2784,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -3354,7 +3354,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/bloomfield-livestock-market",
    "rest": {
@@ -3645,7 +3645,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/appanoose-county-livestock-centerville",
    "rest": {
@@ -3975,7 +3975,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/clarinda-livestock-auction",
    "rest": {
@@ -4370,7 +4370,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/creston-livestock-auction",
    "rest": {
@@ -4793,7 +4793,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/denison-livestock-auction",
    "rest": {
@@ -5178,7 +5178,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/dunlap-livestock-auction",
    "rest": {
@@ -5555,7 +5555,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/central-plains-stockyards-humeston",
    "rest": {
@@ -5572,7 +5572,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -6295,7 +6295,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/lamoni-livestock-auction-market",
    "rest": {
@@ -6405,7 +6405,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -7043,7 +7043,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/sheldon-livestock",
    "rest": {
@@ -7454,7 +7454,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/keoco-auction-company-sigourney",
    "rest": {
@@ -7936,7 +7936,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/iowa/tama-livestock-auction",
    "rest": {
@@ -8251,7 +8251,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/illinois/reel-livestock-congerville",
    "rest": {
@@ -8689,7 +8689,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/illinois/fairview-livestock",
    "rest": {
@@ -9219,7 +9219,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/illinois/greenville-livestock-auction",
    "rest": {
@@ -9584,7 +9584,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/illinois/walnut-livestock-auction",
    "rest": {
@@ -9607,7 +9607,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "rest": {
     "gap": 7
@@ -9786,7 +9786,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/indiana/shipshewana-livestock-auction",
    "rest": {
@@ -10121,7 +10121,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/indiana/springville-feeder-cattle-auction",
    "rest": {
@@ -10314,7 +10314,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/indiana/topeka-livestock-auction",
    "rest": {
@@ -10748,7 +10748,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kansas/winter-livestock-dodge-city",
    "rest": {
@@ -11295,7 +11295,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kansas/winter-livestock-pratt",
    "rest": {
@@ -11430,7 +11430,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -12191,7 +12191,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-stockyards-albany",
    "rest": {
@@ -12502,7 +12502,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/cattlemans-livestock-bowling-green",
    "rest": {
@@ -12654,7 +12654,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/united-producers-inc-bowling-green",
    "rest": {
@@ -12858,7 +12858,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-stockyards-campbellsville",
    "rest": {
@@ -13113,7 +13113,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/farmers-stockyards-flemingsburg",
    "rest": {
@@ -13400,7 +13400,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/farmers-regional-livestock-market-glasgow",
    "rest": {
@@ -13711,7 +13711,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/ky-tn-livestock-market-guthrie",
    "rest": {
@@ -14029,7 +14029,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/united-producers-inc-harned",
    "rest": {
@@ -14197,7 +14197,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/christian-co-livestock-hopkinsville",
    "rest": {
@@ -14434,7 +14434,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/livingston-co-livestock-market-ledbetter",
    "rest": {
@@ -14537,7 +14537,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -15053,7 +15053,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/bluegrass-stockyard-mt-sterling",
    "rest": {
@@ -15322,7 +15322,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/kentuckiana-livestock-market-owensboro",
    "rest": {
@@ -15600,7 +15600,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/united-producers-inc-owenton",
    "rest": {
@@ -15864,7 +15864,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/paris-stockyards",
    "rest": {
@@ -16146,7 +16146,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-stockyards-richmond",
    "rest": {
@@ -16415,7 +16415,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/russell-co-stockyard-russell-springs",
    "rest": {
@@ -16560,7 +16560,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/farmers-regional-livestock-auction-of-glasgow-smiths-grove",
    "rest": {
@@ -16824,7 +16824,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/lake-cumberland-livestock-somerset",
    "rest": {
@@ -17152,7 +17152,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/washington-co-cattle-sale-springfield",
    "rest": {
@@ -17451,7 +17451,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-south-stockyards-stanford",
    "rest": {
@@ -17720,7 +17720,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/kentucky/mid-kentucky-livestock-market-upton",
    "rest": {
@@ -18149,7 +18149,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/eastern-mo-commission-company-bowling-green",
    "rest": {
@@ -18588,7 +18588,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/mo-kan-livestock-market-butler",
    "rest": {
@@ -19130,7 +19130,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/joplin-regional-stockyards-carthage",
    "rest": {
@@ -19632,7 +19632,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/interstate-regional-stockyards-cuba",
    "rest": {
@@ -20172,7 +20172,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/four-state-stockyards-exeter",
    "rest": {
@@ -20676,7 +20676,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/farmington-regional-stockyards",
    "rest": {
@@ -21074,7 +21074,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/green-city-livestock-auction",
    "rest": {
@@ -21472,7 +21472,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/semo-livestock-sales-jackson",
    "rest": {
@@ -21967,7 +21967,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/callaway-livestock-center-kingdom-city",
    "rest": {
@@ -22552,7 +22552,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/kingsville-livestock-auction",
    "rest": {
@@ -23036,7 +23036,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/lolli-brothers-livestock-market-macon",
    "rest": {
@@ -23478,7 +23478,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/new-cambria-livestock-market",
    "rest": {
@@ -23963,7 +23963,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/wheeler-livestock-auction-osceola",
    "rest": {
@@ -24324,7 +24324,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/f-and-t-livestock-market-palmyra",
    "rest": {
@@ -24778,7 +24778,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/mid-missouri-stockyards-phillipsburg",
    "rest": {
@@ -24873,7 +24873,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -25726,7 +25726,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/tina-livestock-market",
    "rest": {
@@ -26142,7 +26142,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/unionville-livestock-market",
    "rest": {
@@ -26522,7 +26522,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/south-central-regional-stockyards-vienna",
    "rest": {
@@ -26585,7 +26585,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -27421,7 +27421,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/missouri/windsor-livestock-auction",
    "rest": {
@@ -27797,7 +27797,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/montana/billings-livestock-commission",
    "rest": {
@@ -27916,7 +27916,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -28220,7 +28220,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -28519,7 +28519,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -28928,7 +28928,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -29655,7 +29655,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/north-dakota/napoleon-livestock",
    "rest": {
@@ -30024,7 +30024,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/bassett-livestock-auction",
    "rest": {
@@ -30127,7 +30127,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -30918,7 +30918,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/crawford-livestock-market",
    "rest": {
@@ -31245,7 +31245,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/ericson-livestock-market",
    "rest": {
@@ -31667,7 +31667,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/gordon-livestock-market",
    "rest": {
@@ -32013,7 +32013,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/imperial-livestock-market",
    "rest": {
@@ -32447,7 +32447,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/huss-livestock-market-kearney",
    "rest": {
@@ -32558,7 +32558,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -32999,7 +32999,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "rest": {
     "gap": 28
@@ -33301,7 +33301,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/north-platte-stockyards",
    "rest": {
@@ -33410,7 +33410,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -34226,7 +34226,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/valentine-livestock-auction",
    "rest": {
@@ -34730,7 +34730,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/nebraska/west-point-livestock-auction",
    "rest": {
@@ -35267,7 +35267,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/new-mexico/cattlemens-livestock-belen",
    "rest": {
@@ -35772,7 +35772,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/new-mexico/clovis-livestock",
    "rest": {
@@ -36337,7 +36337,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/new-mexico/roswell-livestock",
    "rest": {
@@ -36778,7 +36778,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/oklahoma/southern-oklahoma-livestock-ada",
    "rest": {
@@ -37239,7 +37239,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/oklahoma/apache-livestock-auction",
    "rest": {
@@ -37815,7 +37815,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/oklahoma/beaver-livestock-auction",
    "rest": {
@@ -38416,7 +38416,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/oklahoma/okc-west-livestock-auction-el-reno",
    "rest": {
@@ -38775,7 +38775,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/oklahoma/mcalester-union-stockyards",
    "rest": {
@@ -38902,7 +38902,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -39825,7 +39825,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/oklahoma/tulsa-stockyards",
    "rest": {
@@ -39944,7 +39944,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -40697,7 +40697,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/south-dakota/hub-city-livestock-auction-aberdeen",
    "rest": {
@@ -40832,7 +40832,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -41483,7 +41483,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/south-dakota/herreid-livestock-market",
    "rest": {
@@ -41954,7 +41954,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/south-dakota/mitchell-livestock",
    "rest": {
@@ -42402,7 +42402,7 @@
    "status": {
     "ok": true,
     "note": "report 2026-10-27 older than 2026-12-03 held",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/south-dakota/mobridge-livestock-exchange",
    "rest": {
@@ -42743,7 +42743,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/south-dakota/philip-livestock-auction",
    "rest": {
@@ -43147,7 +43147,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/south-dakota/st-onge-livestock-auction",
    "rest": {
@@ -43256,7 +43256,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -43983,7 +43983,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/tennessee/browning-livestock-market-lafayette",
    "rest": {
@@ -44086,7 +44086,7 @@
    "status": {
     "ok": false,
     "note": "report 1952 title 'FEEDER CATTLE STEERS - Medium and Large 1 (Per Cwt / Actual Wt) Head Wt Range' does not name this barn",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -44403,7 +44403,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/texas/cattlemens-livestock-dalhart",
    "rest": {
@@ -44764,7 +44764,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/texas/giddings-livestock-commission",
    "rest": {
@@ -45188,7 +45188,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/texas/producers-livestock-auction-san-angelo",
    "rest": {
@@ -45522,7 +45522,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/texas/tulia-livestock-auction",
    "rest": {
@@ -45953,7 +45953,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/texas/lonestar-stockyards-wildorado",
    "rest": {
@@ -46305,7 +46305,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/utah/producers-livestock-auction-salina",
    "rest": {
@@ -46742,7 +46742,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/virginia/fauquier-livestock-exchange-marshall",
    "rest": {
@@ -46951,7 +46951,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/washington/toppenish-livestock-auction",
    "rest": {
@@ -47164,7 +47164,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/wyoming/winter-livestock-auction-riverton",
    "rest": {
@@ -47474,7 +47474,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "page": "/cattle-auction/wyoming/torrington-livestock",
    "rest": {
@@ -47597,6 +47597,228 @@
    "state": "MO",
    "id": "mo-weekly",
    "sales": [
+    {
+     "date": "2026-12-31",
+     "receipts": 3814,
+     "classes": {
+      "steers|1": {
+       "300": {
+        "head": 30,
+        "avg_wt": 361,
+        "cwt": 522.86,
+        "per_head": 1887.52,
+        "lo": 520.0,
+        "hi": 527.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 166,
+        "avg_wt": 466,
+        "cwt": 468.79,
+        "per_head": 2182.45,
+        "lo": 440.0,
+        "hi": 530.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 306,
+        "avg_wt": 554,
+        "cwt": 412.87,
+        "per_head": 2288.83,
+        "lo": 380.0,
+        "hi": 449.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 227,
+        "avg_wt": 631,
+        "cwt": 376.42,
+        "per_head": 2374.78,
+        "lo": 352.5,
+        "hi": 397.5,
+        "rows": 2
+       },
+       "700": {
+        "head": 319,
+        "avg_wt": 722,
+        "cwt": 340.15,
+        "per_head": 2456.8,
+        "lo": 329.0,
+        "hi": 350.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 107,
+        "avg_wt": 842,
+        "cwt": 318.57,
+        "per_head": 2682.53,
+        "lo": 310.5,
+        "hi": 323.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "300": {
+        "head": 21,
+        "avg_wt": 358,
+        "cwt": 490.65,
+        "per_head": 1757.94,
+        "lo": 452.0,
+        "hi": 507.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 47,
+        "avg_wt": 481,
+        "cwt": 425.3,
+        "per_head": 2044.13,
+        "lo": 405.0,
+        "hi": 447.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 155,
+        "avg_wt": 565,
+        "cwt": 380.15,
+        "per_head": 2149.38,
+        "lo": 360.0,
+        "hi": 395.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 222,
+        "avg_wt": 660,
+        "cwt": 346.13,
+        "per_head": 2284.27,
+        "lo": 322.5,
+        "hi": 367.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 122,
+        "avg_wt": 761,
+        "cwt": 326.06,
+        "per_head": 2482.14,
+        "lo": 316.0,
+        "hi": 331.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 165,
+        "avg_wt": 844,
+        "cwt": 314.49,
+        "per_head": 2655.4,
+        "lo": 306.5,
+        "hi": 319.5,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "300": {
+        "head": 38,
+        "avg_wt": 386,
+        "cwt": 437.37,
+        "per_head": 1688.23,
+        "lo": 416.0,
+        "hi": 460.0,
+        "rows": 2
+       },
+       "400": {
+        "head": 57,
+        "avg_wt": 449,
+        "cwt": 409.41,
+        "per_head": 1839.17,
+        "lo": 379.0,
+        "hi": 440.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 193,
+        "avg_wt": 536,
+        "cwt": 358.77,
+        "per_head": 1922.61,
+        "lo": 339.5,
+        "hi": 370.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 175,
+        "avg_wt": 651,
+        "cwt": 334.45,
+        "per_head": 2175.9,
+        "lo": 321.0,
+        "hi": 342.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 126,
+        "avg_wt": 748,
+        "cwt": 307.93,
+        "per_head": 2304.31,
+        "lo": 302.5,
+        "hi": 335.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "300": {
+        "head": 15,
+        "avg_wt": 368,
+        "cwt": 406.59,
+        "per_head": 1496.25,
+        "lo": 405.0,
+        "hi": 407.0,
+        "rows": 1
+       },
+       "400": {
+        "head": 124,
+        "avg_wt": 464,
+        "cwt": 361.5,
+        "per_head": 1678.64,
+        "lo": 345.0,
+        "hi": 405.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 222,
+        "avg_wt": 552,
+        "cwt": 336.68,
+        "per_head": 1858.33,
+        "lo": 323.0,
+        "hi": 350.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 175,
+        "avg_wt": 631,
+        "cwt": 317.71,
+        "per_head": 2004.01,
+        "lo": 313.0,
+        "hi": 322.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 24,
+        "avg_wt": 793,
+        "cwt": 290.57,
+        "per_head": 2304.22,
+        "lo": 285.0,
+        "hi": 300.0,
+        "rows": 1
+       },
+       "800": {
+        "head": 10,
+        "avg_wt": 864,
+        "cwt": 281.0,
+        "per_head": 2427.84,
+        "lo": 281.0,
+        "hi": 281.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 175
+    },
     {
      "date": "2026-12-27",
      "receipts": 11253,
@@ -47827,237 +48049,6 @@
       }
      },
      "noted_head": 170
-    },
-    {
-     "date": "2026-12-21",
-     "receipts": 33987,
-     "classes": {
-      "steers|1": {
-       "300": {
-        "head": 73,
-        "avg_wt": 351,
-        "cwt": 506.12,
-        "per_head": 1777.16,
-        "lo": 440.0,
-        "hi": 555.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 483,
-        "avg_wt": 456,
-        "cwt": 454.64,
-        "per_head": 2071.99,
-        "lo": 390.0,
-        "hi": 517.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 1255,
-        "avg_wt": 547,
-        "cwt": 412.51,
-        "per_head": 2256.32,
-        "lo": 317.0,
-        "hi": 465.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 1516,
-        "avg_wt": 648,
-        "cwt": 364.52,
-        "per_head": 2363.39,
-        "lo": 330.0,
-        "hi": 402.5,
-        "rows": 2
-       },
-       "700": {
-        "head": 938,
-        "avg_wt": 742,
-        "cwt": 337.03,
-        "per_head": 2499.73,
-        "lo": 311.0,
-        "hi": 363.5,
-        "rows": 2
-       },
-       "800": {
-        "head": 735,
-        "avg_wt": 849,
-        "cwt": 323.31,
-        "per_head": 2743.92,
-        "lo": 285.0,
-        "hi": 343.0,
-        "rows": 2
-       }
-      },
-      "steers|1-2": {
-       "300": {
-        "head": 152,
-        "avg_wt": 358,
-        "cwt": 474.37,
-        "per_head": 1697.89,
-        "lo": 370.0,
-        "hi": 592.5,
-        "rows": 2
-       },
-       "400": {
-        "head": 382,
-        "avg_wt": 457,
-        "cwt": 421.28,
-        "per_head": 1923.76,
-        "lo": 360.0,
-        "hi": 465.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 725,
-        "avg_wt": 551,
-        "cwt": 377.59,
-        "per_head": 2079.64,
-        "lo": 310.0,
-        "hi": 422.5,
-        "rows": 2
-       },
-       "600": {
-        "head": 855,
-        "avg_wt": 651,
-        "cwt": 343.04,
-        "per_head": 2234.62,
-        "lo": 307.0,
-        "hi": 380.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 428,
-        "avg_wt": 749,
-        "cwt": 316.62,
-        "per_head": 2370.77,
-        "lo": 278.0,
-        "hi": 345.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 258,
-        "avg_wt": 851,
-        "cwt": 305.14,
-        "per_head": 2596.98,
-        "lo": 255.0,
-        "hi": 319.0,
-        "rows": 2
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 66,
-        "avg_wt": 364,
-        "cwt": 427.99,
-        "per_head": 1557.88,
-        "lo": 340.0,
-        "hi": 485.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 517,
-        "avg_wt": 456,
-        "cwt": 399.27,
-        "per_head": 1819.42,
-        "lo": 340.0,
-        "hi": 445.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 979,
-        "avg_wt": 541,
-        "cwt": 361.0,
-        "per_head": 1954.8,
-        "lo": 300.0,
-        "hi": 414.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 846,
-        "avg_wt": 643,
-        "cwt": 334.64,
-        "per_head": 2151.78,
-        "lo": 275.0,
-        "hi": 369.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 767,
-        "avg_wt": 747,
-        "cwt": 325.58,
-        "per_head": 2432.86,
-        "lo": 270.0,
-        "hi": 339.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 94,
-        "avg_wt": 842,
-        "cwt": 288.79,
-        "per_head": 2430.66,
-        "lo": 270.0,
-        "hi": 306.5,
-        "rows": 2
-       }
-      },
-      "heifers|1-2": {
-       "300": {
-        "head": 154,
-        "avg_wt": 354,
-        "cwt": 412.34,
-        "per_head": 1461.6,
-        "lo": 355.0,
-        "hi": 490.0,
-        "rows": 2
-       },
-       "400": {
-        "head": 431,
-        "avg_wt": 452,
-        "cwt": 374.94,
-        "per_head": 1693.19,
-        "lo": 300.0,
-        "hi": 429.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 644,
-        "avg_wt": 546,
-        "cwt": 333.72,
-        "per_head": 1821.0,
-        "lo": 300.0,
-        "hi": 370.0,
-        "rows": 2
-       },
-       "600": {
-        "head": 454,
-        "avg_wt": 641,
-        "cwt": 317.88,
-        "per_head": 2036.87,
-        "lo": 270.0,
-        "hi": 348.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 276,
-        "avg_wt": 759,
-        "cwt": 297.2,
-        "per_head": 2256.04,
-        "lo": 263.0,
-        "hi": 320.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 284,
-        "avg_wt": 840,
-        "cwt": 284.4,
-        "per_head": 2388.46,
-        "lo": 230.0,
-        "hi": 296.25,
-        "rows": 2
-       }
-      }
-     },
-     "noted_head": 1723
     }
    ],
    "slug": "1821",
@@ -48065,7 +48056,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -48215,7 +48206,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -48534,7 +48525,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -48919,7 +48910,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -49358,7 +49349,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -49806,7 +49797,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -50209,7 +50200,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -50675,7 +50666,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -51096,7 +51087,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -51320,7 +51311,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -51786,7 +51777,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -52028,7 +52019,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -52270,7 +52261,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -52574,7 +52565,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -52959,7 +52950,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -53362,7 +53353,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -53371,7 +53362,7 @@
    "status": {
     "ok": false,
     "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    },
    "sales": [
     {
@@ -54258,7 +54249,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -54430,7 +54421,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -54905,7 +54896,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55371,7 +55362,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   }
  ],
@@ -55488,7 +55479,7 @@
    "status": {
     "ok": false,
     "note": "a steers line with no readable price: 'Beef Str 200#-400# – 400-475 LT'",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55575,7 +55566,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55590,7 +55581,7 @@
    "status": {
     "ok": false,
     "note": "not read: the barn has posted no report since 2024-10-15",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55605,7 +55596,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55620,7 +55611,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55707,7 +55698,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55722,7 +55713,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55737,7 +55728,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55752,7 +55743,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55839,7 +55830,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55926,7 +55917,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55941,7 +55932,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55956,7 +55947,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55971,7 +55962,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -55986,7 +55977,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -56101,7 +56092,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -56116,7 +56107,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -56131,7 +56122,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -56146,7 +56137,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   },
   {
@@ -56161,7 +56152,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2026-12-31T14:40:18Z"
+    "checked": "2027-01-01T02:10:04Z"
    }
   }
  ],
