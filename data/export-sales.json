@@ -47,7 +47,7 @@
       "marketing_year": "2026/27"
     },
     "unknown_outstanding_mt": 3990158,
-    "released_at": "2027-01-01T12:10:58Z"
+    "released_at": "2027-01-01T13:25:18Z"
   },
   "soybeans": {
     "weekly_net_mt": 1127942,
@@ -94,7 +94,7 @@
       "marketing_year": "2026/27"
     },
     "unknown_outstanding_mt": 4397150,
-    "released_at": "2027-01-01T12:10:58Z"
+    "released_at": "2027-01-01T13:25:18Z"
   },
   "wheat": {
     "weekly_net_mt": 300724,
@@ -173,7 +173,7 @@
         "prev_year_cumulative_mt": 384392
       }
     },
-    "released_at": "2027-01-01T12:10:58Z"
+    "released_at": "2027-01-01T13:25:18Z"
   },
   "sorghum": {
     "weekly_net_mt": 60208,
@@ -265,14 +265,14 @@
     ]
   },
   "report_date": "2026-12-24",
-  "fetched": "2027-01-01T12:10:58Z",
-  "released_at": "2027-01-01T12:10:58Z",
+  "fetched": "2027-01-01T13:25:18Z",
+  "released_at": "2027-01-01T13:25:18Z",
   "released_basis": "fetched",
   "released_rule": "week ending Thursday, released the next Thursday 8:30 am ET (Friday when that Monday or Thursday is a holiday)",
   "watch": {
     "week_ending": "2026-12-24",
     "released": "2026-12-31",
-    "released_at": "2027-01-01T12:10:58Z",
+    "released_at": "2027-01-01T13:25:18Z",
     "first_seen": "2026-12-31T13:30:30Z",
     "wasde_month": "December",
     "rows": [
