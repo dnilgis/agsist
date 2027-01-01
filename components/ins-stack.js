@@ -1,4 +1,4 @@
-/* ins-stack.js: the /crop-insurance stack planner (Dec 2, 2026). Arithmetic in ins-stack-math.js (AgInsMath).
+/* ins-stack.js: the /crop-insurance stack planner (Dec 2, 2026; every coverage level, the farm grid and the print sheet Jan 1, 2027). Arithmetic in ins-stack-math.js (AgInsMath).
 
    Data, on demand: /data/crop-insurance/meta.json and <ST>.json (RMA's actuarial files: county T-yield, expected
    area yield, SCO and ECO rates and subsidy; scripts/build_crop_insurance.py), /data/arc-plc.json and
@@ -23,7 +23,12 @@
     '51': 'VA', '53': 'WA', '54': 'WV', '55': 'WI', '56': 'WY' };
   var FUT = { corn: 'corn-dec27', soybeans: 'beans-nov27' }, FUTL = { corn: 'December 2027 corn', soybeans: 'November 2027 soybean' };
   var UNITS = { BU: 'basic', OU: 'optional', EU: 'enterprise' };
-  var SCEN = [[0, 0], [0.1, 0], [0.2, 0], [0.3, 0], [0, 0.1], [0, 0.2], [0.1, 0.1], [0.2, 0.1], [0.3, 0.1], [0.1, 0.2], [0.2, 0.2], [0.3, 0.2]];
+  /* [county yield down, harvest price down]; a negative price step is a price rise (the drought year: yield down, price up) */
+  var SCEN = [[0, 0], [0.1, 0], [0.2, 0], [0.3, 0], [0, 0.1], [0, 0.2], [0.1, 0.1], [0.2, 0.1], [0.3, 0.1], [0.1, 0.2], [0.2, 0.2], [0.3, 0.2],
+    [0.1, -0.15], [0.2, -0.15], [0.3, -0.3]];
+  /* Jan 1, 2027: the farm grid, farm yield as a share of APH by the harvest price's change from the projected price (up is positive) */
+  var GRID_Y = [1, 0.9, 0.8, 0.7, 0.6, 0.5], GRID_P = [-0.3, -0.2, -0.1, 0, 0.15, 0.3];
+  var PLANS = { rp: 'RP', rphpe: 'RP-HPE', yp: 'YP' };
 
   function $(id) { return d.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -33,7 +38,7 @@
   function num(id) { var v = parseFloat(String($(id).value).replace(/[$,]/g, '')); return isFinite(v) ? v : null; }
   function q() { var o = {}; (location.search || '').replace(/^\?/, '').split('&').forEach(function (p) { var kv = p.split('='); if (kv[0]) o[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ''); }); return o; }
 
-  var META = null, ARC = null, PRICES = null, ST = {}, ARCST = {}, cur = { st: '', fips: '', crop: 'corn', irr: 'n' }, typedAph = false, typedPrice = false;
+  var META = null, ARC = null, PRICES = null, ST = {}, ARCST = {}, cur = { st: '', fips: '', crop: 'corn', irr: 'n', plan: 'rp' }, typedAph = false, typedPrice = false;
 
   function say(msg) { $('is-out').innerHTML = '<p class="is-need" role="status">' + msg + '</p>'; }
 
@@ -127,7 +132,7 @@
     var ev = aph * pp, volNote = META.vol_src[cur.crop] === String(META.cy) ? '' :
       ' The SCO and ECO rates are read at ' + META.vol_src[cur.crop] + '&rsquo;s price volatility factor (' + META.vol[cur.crop].toFixed(2) + ') until RMA posts the ' + META.cy + ' factor in February.';
 
-    var h = (tnote && !typedAph ? '<p class="is-need">' + tnote + '</p>' : '') + '<h2 id="cost">What each layer costs, per acre</h2>' +
+    var h = printHead(aph, pp, acres, cov, unit, sco, eco) + (tnote && !typedAph ? '<p class="is-need">' + tnote + '</p>' : '') + '<h2 id="cost">What each layer costs, per acre</h2>' +
       '<div class="is-tw"><table class="is-t"><thead><tr><th>Layer</th><th>Covers</th><th class="n">Farmer pays</th><th class="n">On ' + Math.round(acres).toLocaleString('en-US') + ' ac</th></tr></thead><tbody>' +
       '<tr><th>RP, ' + pct(cov) + ' ' + UNITS[unit] + ' units</th><td>Your farm, to ' + pct(cov) + ' of ' + money(ev, 0) + '</td><td class="n">' + (rpPrem != null ? money(rpPrem) : '<span class="is-ask">your agent&rsquo;s quote</span>') + '</td><td class="n">' + (rpPrem != null ? money(rpPrem * acres, 0) : '') + '</td></tr>' +
       '<tr><th>SCO</th><td>' + (sco ? 'County, ' + pct(cov) + ' to 90%' : 'Not added') + '</td><td class="n">' + (sco ? money(scoPrem) : '') + '</td><td class="n">' + (sco ? money(scoPrem * acres, 0) : '') + '</td></tr>' +
@@ -137,15 +142,78 @@
       '<p class="is-small">' + (rpPrem != null ? 'The RP line is the premium you typed from your agent; this page does not figure RP premium. ' : 'RP premium is not figured here. ') + (rpSub != null ? 'RMA pays ' + pct(rpSub) + ' of the RP premium at ' + pct(cov) + ' on ' + UNITS[unit] + ' units, so your share is ' + pct(1 - rpSub) + ' of the full premium. ' : '') +
       'SCO: ' + money(scoProtForShow(aph, cov, pp)) + ' of protection an acre at a ' + (scoRate * 100).toFixed(2) + '% rate, ' + pct(META.sub.sco) + ' paid by RMA. ' +
       'ECO: ' + money(M.ecoProtection(aph, pp)) + ' an acre at ' + (ecoRate * 100).toFixed(2) + '%, ' + pct(META.sub.eco) + ' paid by RMA.' + volNote + (relDate() ? ' RMA&rsquo;s ' + META.cy + ' files as of ' + relDate() + '.' : '') + '</p>' +
-      '<p class="is-note">Premiums are estimates from USDA&rsquo;s public rate files; your agent&rsquo;s quote is the binding number.</p>';
+      '<p class="is-note">Estimate from USDA&rsquo;s public rate files; your agent&rsquo;s quote is official.</p>';
 
+    h += levels(aph, pp, cov, unit, sco ? e.s : null);
     h += bands(cov, sco, eco, ev);
+    h += farmGrid(aph, cov, pp);
     h += scenarios({ aph: aph, cov: cov, pp: pp, eay: e.e, sco: sco, eco: eco }, total, full(cur.st, cur.fips));
+    h += '<p class="is-prt"><button type="button" id="is-print">Print my estimate</button> <span class="is-small">Prints this county&rsquo;s figures with what you typed. Nothing is saved or sent.</span></p>';
     out.removeAttribute('aria-busy');
     out.innerHTML = h;
     try { history.replaceState(null, '', '?fips=' + cur.fips + '&crop=' + cur.crop + (cur.irr === 'i' ? '&irr=1' : '')); } catch (er) {}
   }
   function scoProtForShow(aph, cov, pp) { return M.scoProtection(aph, cov, pp); }
+
+  function today() { var t = new Date(); return MON[t.getMonth()] + ' ' + t.getDate() + ', ' + t.getFullYear(); }
+  /* the print sheet's head: shown only on paper (print CSS), what was typed and the date */
+  function printHead(aph, pp, acres, cov, unit, sco, eco) {
+    return '<div class="is-ponly"><p><b>Crop insurance estimate, ' + esc(full(cur.st, cur.fips)) + ', ' + esc(NAMES[cur.st] || cur.st) + '</b></p><p>' +
+      (cur.crop === 'corn' ? 'Corn' : 'Soybeans') + ', ' + (cur.irr === 'i' ? 'irrigated' : 'non-irrigated') + '. APH ' + aph + ' bu, projected price ' + money(pp) +
+      ', ' + Math.round(acres).toLocaleString('en-US') + ' acres, ' + UNITS[unit] + ' units, ' + pct(cov) + ' coverage' + (sco ? ', SCO' : '') + (eco ? ', ECO' : '') +
+      '. Printed ' + today() + ' from agsist.com/crop-insurance. RMA&rsquo;s ' + esc(META.cy) + ' files as of ' + relDate() + '.</p>' +
+      ' Sources: USDA Risk Management Agency, USDA Farm Service Agency, CME Group futures settles.</p><p><b>Estimate; your agent&rsquo;s quote is official.</b></p></div>';
+  }
+
+  /* Jan 1, 2027: every coverage level side by side. The guarantee is the policy's own arithmetic; the subsidy is RMA's
+     table (meta.rp_sub, and meta.sub_plans says which plans share it); SCO's farmer premium is the same figure as the
+     cost table's at each level. RP, RP-HPE and YP premiums are not figured (not yet checked against RMA's own
+     Cost Estimator), so no premium column is drawn for them. */
+  function levels(aph, pp, cov, unit, scoRates) {
+    var rs = META.rp_sub && META.rp_sub[cur.crop];
+    if (!rs || !rs.EU || !rs.OU) return '';
+    var plans = (META.sub_plans || ['rp']).map(function (k) { return PLANS[k]; }).filter(Boolean);
+    var rows = META.covs.map(function (c, i) {
+      var k = c.toFixed(2), b = rs.OU[k], en = rs.EU[k];
+      var scoPrem = scoRates ? M.farmerPremium(M.scoProtection(aph, c, pp), scoRates[i], META.sub.sco) : null;
+      return '<tr' + (c === cov ? ' class="is-cur"' : '') + '><th>' + pct(c) + '</th><td class="n">' + (aph * c).toFixed(1) + '</td><td class="n">' + money(aph * c * pp) +
+        '</td><td class="n">' + (b != null ? pct(b) + ' / ' + pct(1 - b) : '') + '</td><td class="n">' + (en != null ? pct(en) + ' / ' + pct(1 - en) : '') + '</td>' +
+        (scoRates ? '<td class="n">' + money(scoPrem) + '</td>' : '') + '</tr>';
+    }).join('');
+    function cliffLine(tab, name) {
+      var cs = M.cliffs(tab, META.covs).filter(function (x) { return x[0] >= 0.75 - 1e-9; });   /* the steps above 75% */
+      if (!cs.length) return '';
+      return 'On ' + name + ' units your share of the full premium ' + cs.map(function (x) { return 'goes from ' + pct(1 - x[2]) + ' at ' + pct(x[0]) + ' to ' + pct(1 - x[3]) + ' at ' + pct(x[1]); }).join(', ') + '. ';
+    }
+    var cl = cliffLine(rs.EU, 'enterprise') + cliffLine(rs.OU, 'basic and optional');
+    return '<h2 id="levels">Every coverage level</h2>' +
+      '<p class="is-small">Per acre on your APH at the projected price. RMA pays / you pay: the share of the full premium, from RMA&rsquo;s ' + esc(META.cy) + ' subsidy table' +
+      (plans.length > 1 ? ', the same for ' + plans.join(', ').replace(/, ([^,]*)$/, ' and $1') : ' for RP') + '.</p>' +
+      '<div class="is-tw"><table class="is-t is-lv"><thead><tr><th>Coverage</th><th class="n">Guarantee, bu</th><th class="n">Guarantee, $</th><th class="n">Basic or optional units</th><th class="n">Enterprise units</th>' +
+      (scoRates ? '<th class="n">SCO, you pay</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="is-small"><b>The subsidy cliff.</b> ' + cl +
+      (cl ? 'Each step up also raises the full premium, so the dollars you pay climb faster than the coverage. ' : '') +
+      'RP&rsquo;s dollar guarantee rises if the harvest price is above the projected price; RP-HPE&rsquo;s and YP&rsquo;s do not. RP, RP-HPE and YP premiums are not figured here until they match RMA&rsquo;s own Cost Estimator; ask your agent for them.</p>';
+  }
+
+  /* Jan 1, 2027: what the farm policy pays, by farm yield and harvest price */
+  function farmGrid(aph, cov, pp) {
+    var plan = cur.plan;
+    var seg = '<div class="is-seg is-plan" role="group" aria-label="Plan">' + Object.keys(PLANS).map(function (k) {
+      return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === plan) + '">' + PLANS[k] + '</button>'; }).join('') + '</div>';
+    var head = GRID_P.map(function (dp) { return '<th class="n">' + money(pp * (1 + dp)) + '<br><span class="is-ask">' + (dp === 0 ? 'projected' : (dp > 0 ? '+' : '&minus;') + pct(Math.abs(dp))) + '</span></th>'; }).join('');
+    var rows = GRID_Y.map(function (fy) {
+      var y = aph * fy;
+      return '<tr><th>' + pct(fy) + ' <span class="is-ask">' + y.toFixed(0) + ' bu</span></th>' + GRID_P.map(function (dp) {
+        var v = M.farmIndemnity(plan, aph, cov, pp, pp * (1 + dp), y);
+        return '<td class="n">' + (v > 0.004 ? money(v, 0) : '&ndash;') + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    return '<h2 id="grid">What your farm policy pays</h2>' + seg +
+      '<p class="is-small">' + PLANS[plan] + ' at ' + pct(cov) + ', per acre, before premium, to the dollar. Rows: your farm&rsquo;s yield as a share of your APH. Columns: the harvest price. ' +
+      (plan === 'rp' ? 'RP raises the guarantee when the harvest price is above the projected price.' : plan === 'rphpe' ? 'RP-HPE keeps the guarantee at the projected price, so a price rise does not raise it.' :
+        'YP pays lost bushels at the projected price; the harvest price does not change it.') + ' Set cases, not forecasts.</p>' +
+      '<div class="is-tw"><table class="is-t is-s is-g"><thead><tr><th>Farm yield</th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
 
   function bands(cov, sco, eco, ev) {
     var W = 100, seg = [['rp', 0, cov, 'RP on your farm']];
@@ -170,7 +238,7 @@
     var rows = SCEN.map(function (sv) {
       var s = M.scenario(o, sv[0], sv[1]);
       var lab = sv[0] === 0 && sv[1] === 0 ? 'No change' :
-        [sv[0] ? 'Yield &minus;' + pct(sv[0]) : '', sv[1] ? 'price &minus;' + pct(sv[1]) : ''].filter(Boolean).join(', ');
+        [sv[0] ? 'Yield &minus;' + pct(sv[0]) : '', sv[1] ? 'price ' + (sv[1] < 0 ? '+' : '&minus;') + pct(Math.abs(sv[1])) : ''].filter(Boolean).join(', ');
       lab = lab.charAt(0).toUpperCase() + lab.slice(1);
       return '<tr><th>' + lab + '</th><td class="n">' + money(s.rp, 0) + '</td><td class="n">' + (o.sco ? money(s.sco, 0) : '') + '</td><td class="n">' + (o.eco ? money(s.eco, 0) : '') +
         '</td><td class="n"><b>' + money(s.total, 0) + '</b></td><td class="n">' + (s.arc != null ? money(s.arc, 0) : 'n/a') + '</td></tr>';
@@ -216,6 +284,11 @@
     $('is-pp').oninput = function () { typedPrice = true; render(); };
     ['is-acres', 'is-rpq'].forEach(function (id) { $(id).oninput = render; });
     ['is-cov', 'is-unit', 'is-sco', 'is-eco'].forEach(function (id) { $(id).onchange = render; });
+    $('is-out').addEventListener('click', function (ev) {
+      var t = ev.target, b = t.closest && t.closest('[data-plan]');
+      if (b) { cur.plan = b.getAttribute('data-plan'); render(); var nb = d.querySelector('#is-out [data-plan="' + cur.plan + '"]'); if (nb) nb.focus(); return; }
+      if (t.id === 'is-print') w.print();
+    });
   }
 
   function start() {

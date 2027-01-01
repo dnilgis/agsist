@@ -81,7 +81,10 @@
     .is-sw{display:inline-block;width:14px;height:14px;border-radius:3px;flex:none}
     .is-b-rp{fill:#3f7d3a;background:#3f7d3a}.is-b-sco{fill:#c9a227;background:#c9a227}.is-b-eco{fill:#d9822b;background:#d9822b}.is-b-gap{fill:var(--border);background:var(--border)}
     @media(max-width:480px){.lo-answer{padding-left:12px;padding-right:12px}.is-t th,.is-t td{padding:.45rem .3rem}.is-out{min-height:70rem}}
-    @media print{#site-header,#site-footer,.skip,.breadcrumb,.sw-slot,.is-f{display:none!important}html,body,main{background:#fff!important;color:#000!important}.lo p,.lo li,.lo b,.is-t th,.is-t td{color:#000!important}}
+    .is-t tr.is-cur th,.is-t tr.is-cur td{background:var(--surface);font-weight:800}
+    .is-plan{max-width:22rem;margin:0 0 .6rem}.is-g td,.is-g th{font-size:.84rem}.is-g thead th{line-height:1.25}
+    .is-ponly{display:none}.is-prt{margin:1.2rem 0 0}.is-prt button{min-height:44px;padding:.4rem .9rem;font:inherit;font-size:.92rem;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer}
+    @media print{#site-header,#site-footer,.skip,.breadcrumb,.sw-slot,.is-f,.lo-answer,.is-prt,.is-plan,#is-out~*{display:none!important}.is-ponly{display:block}.is-out{min-height:0!important}.is-tw{overflow:visible}.is-t tr{break-inside:avoid}html,body,main{background:#fff!important;color:#000!important}.lo p,.lo li,.lo b,.is-t th,.is-t td,.lo h1,.lo h2{color:#000!important}}
 </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crop Insurance Stack Planner", "url": "https://agsist.com/crop-insurance", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Free crop insurance stack planner for corn and soybeans: what RP, SCO and ECO cost per acre in your county, and what each pays beside ARC-CO if yield or price drops.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AGSIST", "url": "https://agsist.com"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AGSIST", "item": "https://agsist.com/"}, {"@type": "ListItem", "position": 2, "name": "Crop insurance stack", "item": "https://agsist.com/crop-insurance"}]}</script>
@@ -116,7 +119,7 @@
       <div class="lo-answer" id="answer">
         <span class="asof">What SCO and ECO cost per acre on top of your RP policy, county by county. And what the whole stack pays beside ARC-CO when county yield or harvest price drops.</span>
         <p>Since the 2025 law change, a farm can carry SCO on acres enrolled in ARC-CO. Starting in 2027, SCO covers from your RP coverage level up to 90% of county revenue. ECO covers 90% to 95%. RMA pays 80% of the SCO and ECO premium.</p>
-        <p class="fine">Premiums are estimates from USDA&rsquo;s public rate files; your agent&rsquo;s quote is the binding number.</p>
+        <p class="fine">Estimate from USDA&rsquo;s public rate files; your agent&rsquo;s quote is official.</p>
       </div>
       <div class="sw-slot" id="sw-slot"></div>
 
@@ -154,7 +157,8 @@
         <li><b>ECO.</b> The Enhanced Coverage Option Endorsement for the 2027 crop year (27-ECO), released by RMA in June 2026. One trigger at 95% and a 5% band; not available on acres insured at 95% or under catastrophic coverage. Its section 13 example is reproduced to the dollar.</li>
         <li><b>SCO with ARC.</b> RMA&rsquo;s 2025 amendment for the One Big Beautiful Bill Act removed the rule that kept SCO off acres enrolled in ARC. It applies to policies with a sales closing date on or after July 1, 2025. It also raised the SCO subsidy to 80%.</li>
         <li><b>Rates, T-yields, expected county yields and subsidy.</b> RMA&rsquo;s Actuarial Data Master for the 2027 crop year. It gives the county transitional yield, the SCO expected county yield, the SCO and ECO base rates and the subsidy factors. Rates depend on a price volatility factor RMA posts in February; until then the planner uses the 2026 factor and says so.</li>
-        <li><b>RP premium.</b> Not figured. RMA&rsquo;s RP rating uses continuous rating, simulated price and yield draws, and unit and revenue adjustments. That method is not published in a form AGSIST could check. So the planner shows only RMA&rsquo;s subsidy share for your units and coverage, and takes your agent&rsquo;s quote.</li>
+        <li><b>RP, RP-HPE and YP premium.</b> Not figured yet. RMA&rsquo;s rating for these plans uses continuous rating, simulated price and yield draws, and unit and revenue adjustments. AGSIST prints no premium for them until its figures match RMA&rsquo;s own Cost Estimator for test counties. Until then the planner shows RMA&rsquo;s subsidy share for each unit and coverage level, and takes your agent&rsquo;s quote.</li>
+        <li><b>RP, RP-HPE and YP guarantees and payments.</b> The Common Crop Insurance Policy and the Coarse Grains and Soybean Crop Provisions. RP: approved yield times coverage times the higher of the projected and harvest prices, less your yield times the harvest price. RP-HPE: the same on the projected price only. YP: lost bushels below approved yield times coverage, paid at the projected price.</li>
         <li><b>ARC-CO.</b> The ARC and PLC rule in the Federal Register, Jan 12, 2026. The guarantee is 90% of benchmark revenue, the payment is capped at 12%, and it is paid on 85% of base acres, 2025 through 2031. Benchmark yields from FSA&rsquo;s county file; the 2027 benchmark price as on the <a href="/arc-plc">ARC or PLC</a> page. Payments are shown before the sequestration cut.</li>
         <li><b>Scenarios.</b> Set cases, not forecasts and not odds. The farm yield moves by the same share as the county yield. The marketing-year price used for ARC-CO is set equal to the harvest price. Real farms and counties do not move together that neatly.</li>
         <li><b>Projected price.</b> The new-crop futures settle from the AGSIST price feed. RMA sets the 2027 projected price from February settles of the December corn or November soybean contract.</li>
@@ -188,8 +192,8 @@
 </div>
   <script src="/components/loader.js?v=41" defer></script>
   <script src="/components/saved-place.js?v=2" defer></script>
-  <script src="/components/ins-stack-math.js?v=1" defer></script>
-  <script src="/components/ins-stack.js?v=2" defer></script>
+  <script src="/components/ins-stack-math.js?v=2" defer></script>
+  <script src="/components/ins-stack.js?v=3" defer></script>
   <script src="/components/next-links.js?v=4" defer></script>
 </body>
 </html>
