@@ -532,7 +532,9 @@
   function drawGdu(W, p, fips, cf, wst) {
     var borrowed = cf && cf.near ? 'No station in ' + countyName(p.county, p.state) + '; nearest county: ' + cf.nearName + '. ' : '';
     var c = W && W.counties && W.counties[fips], yr = (W && W.year) || ctDay().getUTCFullYear();
-    var today = ctDay(), early = today < new Date(Date.UTC(today.getUTCFullYear(), 4, 15)), ty = yearWords(yr);
+    /* "the season starts May 1" only for the reader's own year: the January file holds the finished year (Jan 1, 2027:
+       a county with no station said the 2026 season had not started) */
+    var today = ctDay(), early = +yr === today.getUTCFullYear() && today < new Date(Date.UTC(today.getUTCFullYear(), 4, 15)), ty = yearWords(yr);
     var end = c && (mmddDate(c.a, yr) || utc(W.edate)), run = gduRun(c, yr, end);
     if (!run || run.tooMany) {
       msgIn('hp-gdu-ch', run && run.tooMany ? 'Too many months have too few days reported at this station to draw the season.' : early && (!c || !Array.isArray(c.gm) || c.gm.length < 5) ? 'The corn GDU season starts May 1.' : c ? 'Not enough days reported at this station to count GDUs.' : 'No temperature station on file for ' + countyName(p.county, p.state) + (cf && cf.near ? ' or the nearest county.' : '.'));
