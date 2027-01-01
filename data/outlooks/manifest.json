@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-31T23:52:49+00:00",
+  "fetched_at": "2027-01-01T07:36:11+00:00",
   "files": {
     "noaa_prcp_30day.gif": {
       "bytes": 335737,
-      "changed": true,
+      "changed": false,
       "last_modified": "2026-12-31T20:40:43+00:00",
       "sha256": "b718143662c7eec95a511839d23f971c295f344bd402142d264b800149fe2814",
       "source": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/off15_prcp.gif",
@@ -20,7 +20,7 @@
     },
     "noaa_temp_30day.gif": {
       "bytes": 288411,
-      "changed": true,
+      "changed": false,
       "last_modified": "2026-12-31T20:40:43+00:00",
       "sha256": "1bf495ce46d53fdb692768e3be5b471615ae21cd577001770928d54f33b4ea03",
       "source": "https://www.cpc.ncep.noaa.gov/products/predictions/30day/off15_temp.gif",
