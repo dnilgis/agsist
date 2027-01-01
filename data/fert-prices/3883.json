@@ -31,12 +31,8 @@
     "change": 0.0
    },
    "why_prev": null,
-   "year": {
-    "published": "2025-11-25",
-    "avg": 734.17,
-    "change": 154.58
-   },
-   "why_year": null
+   "year": null,
+   "why_year": "no_year_report"
   },
   {
    "key": "uan32",
@@ -54,12 +50,8 @@
     "change": 0.0
    },
    "why_prev": null,
-   "year": {
-    "published": "2025-11-25",
-    "avg": 631.25,
-    "change": 128.75
-   },
-   "why_year": null
+   "year": null,
+   "why_year": "no_year_report"
   },
   {
    "key": "map",
@@ -77,12 +69,8 @@
     "change": 0.0
    },
    "why_prev": null,
-   "year": {
-    "published": "2025-11-25",
-    "avg": 977.83,
-    "change": 218.17
-   },
-   "why_year": null
+   "year": null,
+   "why_year": "no_year_report"
   },
   {
    "key": "potash",
@@ -100,12 +88,8 @@
     "change": 0.0
    },
    "why_prev": null,
-   "year": {
-    "published": "2025-11-25",
-    "avg": 668.57,
-    "change": -6.07
-   },
-   "why_year": null
+   "year": null,
+   "why_year": "no_year_report"
   },
   {
    "key": "ams",
@@ -123,22 +107,12 @@
     "change": 0.0
    },
    "why_prev": null,
-   "year": {
-    "published": "2025-11-25",
-    "avg": 667.33,
-    "change": 4.67
-   },
-   "why_year": null
+   "year": null,
+   "why_year": "no_year_report"
   }
  ],
  "series": {
   "ams": [
-   [
-    "2025-11-25",
-    574.0,
-    725.0,
-    667.33
-   ],
    [
     "2026-01-30",
     574.0,
@@ -208,12 +182,6 @@
   ],
   "map": [
    [
-    "2025-11-25",
-    920.0,
-    1150.0,
-    977.83
-   ],
-   [
     "2026-01-30",
     920.0,
     1150.0,
@@ -281,12 +249,6 @@
    ]
   ],
   "potash": [
-   [
-    "2025-11-25",
-    530.0,
-    750.0,
-    668.57
-   ],
    [
     "2026-01-30",
     530.0,
@@ -356,12 +318,6 @@
   ],
   "uan32": [
    [
-    "2025-11-25",
-    530.0,
-    720.0,
-    631.25
-   ],
-   [
     "2026-01-30",
     530.0,
     720.0,
@@ -429,12 +385,6 @@
    ]
   ],
   "urea": [
-   [
-    "2025-11-25",
-    650.0,
-    900.0,
-    734.17
-   ],
    [
     "2026-01-30",
     650.0,
@@ -504,66 +454,6 @@
   ]
  },
  "reports": [
-  {
-   "published": "2025-11-25",
-   "week_begin": "2025-11-24",
-   "items": {
-    "ams": {
-     "name": "Ammonium Sulfate",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 574.0,
-     "high": 725.0,
-     "avg": 667.33,
-     "change": -4.67
-    },
-    "map": {
-     "name": "MAP (Monoammonium Phosphate 11-52-0)",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 920.0,
-     "high": 1150.0,
-     "avg": 977.83,
-     "change": -17.45
-    },
-    "potash": {
-     "name": "Potash (Red 0-0-60)",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 530.0,
-     "high": 750.0,
-     "avg": 668.57,
-     "change": 0.0
-    },
-    "potash-white-0-0-62": {
-     "name": "Potash (White 0-0-62)",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 700.0,
-     "high": 700.0,
-     "avg": 700.0,
-     "change": 0.0
-    },
-    "uan32": {
-     "name": "Liquid Nitrogen (32-0-0)",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 530.0,
-     "high": 720.0,
-     "avg": 631.25,
-     "change": 26.25
-    },
-    "urea": {
-     "name": "Urea (46-0-0)",
-     "unit": "$/ton",
-     "freight": "F.O.B.",
-     "low": 650.0,
-     "high": 900.0,
-     "avg": 734.17,
-     "change": -15.12
-    }
-   }
-  },
   {
    "published": "2026-01-30",
    "week_begin": "2026-01-26",
@@ -1146,7 +1036,7 @@
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-28T15:25:10Z",
+  "checked": "2027-01-01T20:24:50Z",
   "notes": []
  }
 }
