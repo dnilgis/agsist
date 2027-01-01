@@ -176,7 +176,7 @@
     var rows = META.covs.map(function (c, i) {
       var k = c.toFixed(2), b = rs.OU[k], en = rs.EU[k];
       var scoPrem = scoRates ? M.farmerPremium(M.scoProtection(aph, c, pp), scoRates[i], META.sub.sco) : null;
-      return '<tr' + (c === cov ? ' class="is-cur"' : '') + '><th>' + pct(c) + '</th><td class="n">' + (aph * c).toFixed(1) + '</td><td class="n">' + money(aph * c * pp) +
+      return '<tr' + (c === cov ? ' class="is-cur"' : '') + '><th>' + pct(c) + '</th><td class="n">' + money(aph * c * pp) + '<br><span class="is-ask">' + (aph * c).toFixed(1) + ' bu</span>' +
         '</td><td class="n">' + (b != null ? pct(b) + ' / ' + pct(1 - b) : '') + '</td><td class="n">' + (en != null ? pct(en) + ' / ' + pct(1 - en) : '') + '</td>' +
         (scoRates ? '<td class="n">' + money(scoPrem) + '</td>' : '') + '</tr>';
     }).join('');
@@ -189,7 +189,7 @@
     return '<h2 id="levels">Every coverage level</h2>' +
       '<p class="is-small">Per acre on your APH at the projected price. RMA pays / you pay: the share of the full premium, from RMA&rsquo;s ' + esc(META.cy) + ' subsidy table' +
       (plans.length > 1 ? ', the same for ' + plans.join(', ').replace(/, ([^,]*)$/, ' and $1') : ' for RP') + '.</p>' +
-      '<div class="is-tw"><table class="is-t is-lv"><thead><tr><th>Coverage</th><th class="n">Guarantee, bu</th><th class="n">Guarantee, $</th><th class="n">Basic or optional units</th><th class="n">Enterprise units</th>' +
+      '<div class="is-tw"><table class="is-t is-lv"><thead><tr><th>Level</th><th class="n">Guarantee</th><th class="n">Basic or optional</th><th class="n">Enterprise</th>' +
       (scoRates ? '<th class="n">SCO, you pay</th>' : '') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<p class="is-small"><b>The subsidy cliff.</b> ' + cl +
       (cl ? 'Each step up also raises the full premium, so the dollars you pay climb faster than the coverage. ' : '') +
@@ -201,18 +201,18 @@
     var plan = cur.plan;
     var seg = '<div class="is-seg is-plan" role="group" aria-label="Plan">' + Object.keys(PLANS).map(function (k) {
       return '<button type="button" data-plan="' + k + '" aria-pressed="' + (k === plan) + '">' + PLANS[k] + '</button>'; }).join('') + '</div>';
-    var head = GRID_P.map(function (dp) { return '<th class="n">' + money(pp * (1 + dp)) + '<br><span class="is-ask">' + (dp === 0 ? 'projected' : (dp > 0 ? '+' : '&minus;') + pct(Math.abs(dp))) + '</span></th>'; }).join('');
+    var head = GRID_P.map(function (dp) { return '<th class="n">' + money(pp * (1 + dp)) + '<br><span class="is-ask">' + (dp === 0 ? 'same' : (dp > 0 ? '+' : '&minus;') + pct(Math.abs(dp))) + '</span></th>'; }).join('');
     var rows = GRID_Y.map(function (fy) {
       var y = aph * fy;
-      return '<tr><th>' + pct(fy) + ' <span class="is-ask">' + y.toFixed(0) + ' bu</span></th>' + GRID_P.map(function (dp) {
+      return '<tr><th>' + pct(fy) + '<br><span class="is-ask">' + y.toFixed(0) + ' bu</span></th>' + GRID_P.map(function (dp) {
         var v = M.farmIndemnity(plan, aph, cov, pp, pp * (1 + dp), y);
         return '<td class="n">' + (v > 0.004 ? money(v, 0) : '&ndash;') + '</td>'; }).join('') + '</tr>';
     }).join('');
     return '<h2 id="grid">What your farm policy pays</h2>' + seg +
-      '<p class="is-small">' + PLANS[plan] + ' at ' + pct(cov) + ', per acre, before premium, to the dollar. Rows: your farm&rsquo;s yield as a share of your APH. Columns: the harvest price. ' +
+      '<p class="is-small">' + PLANS[plan] + ' at ' + pct(cov) + ', per acre, before premium, to the dollar. Rows: your farm&rsquo;s yield as a share of your APH. Columns: the harvest price, and its change from the projected price. ' +
       (plan === 'rp' ? 'RP raises the guarantee when the harvest price is above the projected price.' : plan === 'rphpe' ? 'RP-HPE keeps the guarantee at the projected price, so a price rise does not raise it.' :
         'YP pays lost bushels at the projected price; the harvest price does not change it.') + ' Set cases, not forecasts.</p>' +
-      '<div class="is-tw"><table class="is-t is-s is-g"><thead><tr><th>Farm yield</th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      '<div class="is-tw"><table class="is-t is-s is-g"><thead><tr><th>Yield</th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
   }
 
   function bands(cov, sco, eco, ev) {
