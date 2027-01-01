@@ -1,1 +1,0 @@
-Home: Season so far holds room for a two-line label, so a January label that names last year no longer moves the card (home.css?v=58)
