@@ -1,6 +1,17 @@
 {
   "briefings": [
     {
+      "date": "2027-01-01",
+      "date_display": "Friday, January 1, 2027",
+      "headline": "Markets closed for New Year's Day; March corn last settled Wednesday at $4.44",
+      "teaser": "Markets are closed for New Year's Day; the last settles are Wednesday's.",
+      "market_mood": "mixed",
+      "surprise_count": 0,
+      "sections": 2,
+      "url": "/daily/2027-01-01",
+      "market_closed": true
+    },
+    {
       "date": "2026-12-31",
       "date_display": "Thursday, December 31, 2026",
       "headline": "South Dakota corn basis firmed 5 cents in a week",
@@ -3317,5 +3328,5 @@
       "url": "/daily/2026-03-04"
     }
   ],
-  "updated": "2026-12-31T13:35:54.335363+00:00"
+  "updated": "2027-01-01T11:49:35.193402+00:00"
 }

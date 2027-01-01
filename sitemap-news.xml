@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- AGSIST Daily issues from the last two days, for Google News. Written by scripts/generate_daily.py on every publish; an empty list is normal on a quiet weekend. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url><loc>https://agsist.com/daily/2027-01-01</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2027-01-01T05:49:30-06:00</news:publication_date><news:title>Markets closed for New Year&apos;s Day; March corn last settled Wednesday at $4.44</news:title></news:news></url>
   <url><loc>https://agsist.com/daily/2026-12-31</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-31T07:35:49-06:00</news:publication_date><news:title>South Dakota corn basis firmed 5 cents in a week</news:title></news:news></url>
   <url><loc>https://agsist.com/daily/2026-12-30</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-30T07:36:21-06:00</news:publication_date><news:title>Corn, beans and wheat all rise Tuesday as China buys more beans</news:title></news:news></url>
-  <url><loc>https://agsist.com/daily/2026-12-29</loc><news:news><news:publication><news:name>AGSIST</news:name><news:language>en</news:language></news:publication><news:publication_date>2026-12-29T07:36:17-06:00</news:publication_date><news:title>January soybeans fell 22¼ cents Monday to $12.56¾</news:title></news:news></url>
 </urlset>

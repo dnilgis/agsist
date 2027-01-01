@@ -1,0 +1,593 @@
+{
+  "headline": "Markets closed for New Year's Day; March corn last settled Wednesday at $4.44",
+  "lead": "Futures are closed for New Year's Day and reopen Monday, so Wednesday's settles are still the last word. Nothing changed for a bushel or a head overnight, and the year ends with corn and cattle where they stood.",
+  "one_number": {
+    "value": "85,000",
+    "unit": "head of cattle slaughtered Thursday",
+    "context": "USDA estimates 85,000 cattle killed Thursday, up from 58,000 a week earlier, when packers ran short holiday weeks."
+  },
+  "sections": [
+    {
+      "title": "Grains and soy, last settles",
+      "body": "- Farm Progress reports an unknown buyer took soybeans in USDA's export flash report, and USDA AMS has Gulf soybean bids at 114 over January.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    },
+    {
+      "title": "Hogs and cattle",
+      "body": "- USDA AMS put national cash hogs at $56.06 a hundredweight carcass base for Dec. 30 kills, and the pork cutout at $62.93, down $0.83.\n- February live cattle settled at $228.025 on Wednesday, up 0.8% from Tuesday's $226.125 settle.",
+      "conviction_level": "low",
+      "overnight_surprise": false
+    }
+  ],
+  "outside_the_pit": [
+    {
+      "title": "GAO says USDA and DHS can do better on animal disease",
+      "body": "The report suggests APHIS review its workforce needs and update its 2003 agreement with Customs and Border Protection.",
+      "tag": "DISEASE",
+      "link": "https://www.feedstuffs.com/policy/gao-usda-and-dhs-could-improve-foreign-animal-disease-collaboration",
+      "source": "feedstuffs.com",
+      "news_id": "N17"
+    }
+  ],
+  "watch_list": [
+    {
+      "time": "Thursday, Jan 7, 7:30 AM CT",
+      "desc": "USDA weekly export sales."
+    }
+  ],
+  "source_summary": "CME settlements, USDA AMS reports, Oilprice, Farm Progress, Feedstuffs",
+  "date": "Friday, January 1, 2027",
+  "meta": {
+    "market_mood": "mixed",
+    "heat_section": 0,
+    "overnight_surprises_count": 0,
+    "word_count": 172,
+    "news_coverage": {
+      "ok": 10,
+      "total": 11,
+      "items": 57,
+      "dark": [
+        "nass.usda.gov"
+      ]
+    }
+  },
+  "figures": {
+    "made": {
+      "sections": [
+        "$4.44",
+        "1¾¢",
+        "$4.45¾",
+        "$12.60¼",
+        "1¢",
+        "$12.61¼",
+        "$56.525",
+        "1.7%",
+        "$57.50",
+        "$228.025",
+        "0.8%",
+        "$226.125"
+      ],
+      "teaser": [],
+      "headline": [
+        "$4.44"
+      ]
+    },
+    "board": {
+      "corn": [
+        4.44
+      ],
+      "beans": [
+        12.6
+      ],
+      "wheat": [
+        5.51
+      ],
+      "oats": [
+        3.56
+      ],
+      "cattle": [
+        228.025
+      ],
+      "feeders": [
+        330.15
+      ],
+      "hogs": [
+        56.525
+      ],
+      "milk": [
+        15.6
+      ],
+      "meal": [
+        342.7
+      ],
+      "soyoil": [
+        58.08
+      ],
+      "crude": [
+        76.36
+      ],
+      "natgas": [
+        2.75
+      ],
+      "gold": [
+        3533.6
+      ],
+      "silver": [
+        40.27
+      ],
+      "dollar": [
+        107.44
+      ],
+      "sp500": [
+        7265.61
+      ]
+    },
+    "teaser_from": "code"
+  },
+  "freshness": {
+    "window": 7,
+    "tries": 2,
+    "hits": []
+  },
+  "teaser": "Markets are closed for New Year's Day; the last settles are Wednesday's.",
+  "locked_prices": {
+    "corn": 4.44,
+    "corn-dec": 4.8125,
+    "beans": 12.6025,
+    "beans-nov": 12.0875,
+    "wheat": 5.51,
+    "oats": 3.56,
+    "cattle": 228.02499,
+    "feeders": 330.14999,
+    "hogs": 56.525,
+    "milk": 15.6,
+    "meal": 342.70001,
+    "soyoil": 58.08,
+    "crude": 76.36,
+    "natgas": 2.748,
+    "gold": 3533.6001,
+    "silver": 40.274,
+    "dollar": 107.44,
+    "sp500": 7265.60986,
+    "bitcoin": 49490.03906
+  },
+  "locked_changes": {
+    "corn": {
+      "prev": 4.4575,
+      "pct": -0.3926,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "corn-dec": {
+      "prev": 4.825,
+      "pct": -0.2591,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "beans": {
+      "prev": 12.6125,
+      "pct": -0.0793,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "beans-nov": {
+      "prev": 12.1,
+      "pct": -0.1033,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "wheat": {
+      "prev": 5.4825,
+      "pct": 0.5016,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Mar '27"
+    },
+    "oats": {
+      "prev": 3.575,
+      "pct": -0.4196,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "cattle": {
+      "prev": 226.125,
+      "pct": 0.8402,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Feb '27"
+    },
+    "feeders": {
+      "prev": 326.725,
+      "pct": 1.0483,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Jan '27"
+    },
+    "hogs": {
+      "prev": 57.5,
+      "pct": -1.6957,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Feb '27"
+    },
+    "milk": {
+      "prev": 15.63,
+      "pct": -0.1919,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true,
+      "contract": "Jan '27"
+    },
+    "meal": {
+      "prev": 340.7,
+      "pct": 0.587,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "soyoil": {
+      "prev": 59.01,
+      "pct": -1.576,
+      "kind": "settle",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "crude": {
+      "prev": 78.93,
+      "pct": -3.256,
+      "kind": "last",
+      "at": "2026-12-30T22:00:00Z",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "natgas": {
+      "prev": null,
+      "pct": null,
+      "kind": "last",
+      "at": "2026-12-30T22:00:00Z",
+      "date": "2026-12-30",
+      "prev_date": null,
+      "released": true,
+      "withheld": "the 2026-12-30 close is measured from the 2026-12-29 close across the Jan '27 contract's roll (last trade 2026-12-29); the two prices may be different contracts, so the change is withheld"
+    },
+    "gold": {
+      "prev": 3564.2,
+      "pct": -0.8585,
+      "kind": "last",
+      "at": "2026-12-30T22:00:00Z",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "silver": {
+      "prev": 41.133,
+      "pct": -2.0883,
+      "kind": "last",
+      "at": "2026-12-30T22:00:00Z",
+      "date": "2026-12-30",
+      "prev_date": "2026-12-29",
+      "released": true
+    },
+    "dollar": {
+      "prev": 107.0,
+      "pct": 0.4112,
+      "kind": "last",
+      "at": "2027-01-01T11:47:20Z",
+      "date": "2026-12-31",
+      "prev_date": "2026-12-30"
+    },
+    "sp500": {
+      "prev": 7331.4399,
+      "pct": -0.8979,
+      "kind": "last",
+      "at": "2027-01-01T11:47:20Z",
+      "date": "2026-12-31",
+      "prev_date": "2026-12-30"
+    },
+    "bitcoin": {
+      "prev": 49323.1875,
+      "pct": 0.3383,
+      "kind": "last",
+      "at": "2027-01-01T11:47:20Z",
+      "date": "2027-01-01",
+      "prev_date": "2026-12-31"
+    }
+  },
+  "board": {
+    "fetched": "2027-01-01T11:47:20Z",
+    "quote_session": "2026-12-30",
+    "prev_close_session": "2026-12-29",
+    "ds45_asof": "2027-01-01T11:49:00Z",
+    "settles_next": "Thursday's settles post at 7 am CT.",
+    "settles_withheld": "Yesterday's settle is not out until 7 am CT (CME rule)."
+  },
+  "basis_wow": {
+    "print": true,
+    "rows": [
+      {
+        "st": "SD",
+        "name": "South Dakota",
+        "crop": "corn",
+        "wow": 5.0,
+        "n": 66,
+        "moved": 48,
+        "companies": 17
+      },
+      {
+        "st": "WI",
+        "name": "Wisconsin",
+        "crop": "soybeans",
+        "wow": 5.0,
+        "n": 30,
+        "moved": 23,
+        "companies": 16
+      }
+    ],
+    "why": "entered WI:soybeans",
+    "snapshot": "2027-01-01T11:01:19Z"
+  },
+  "edge": {
+    "label": "Only on AGSIST",
+    "generated": "2027-01-01T11:49:30Z",
+    "facts": [
+      {
+        "id": "basis_wow",
+        "kind": "basis_wow",
+        "sentence": "Basis firmed this week: South Dakota corn +5¢ (48 of 66 bids moved) and Wisconsin soybeans +5¢ (23 of 30).",
+        "key": "Basis firmed this week",
+        "detail": "Each state's middle change in a week, across bids matched with the same elevator's same delivery and futures month; states with 30 or more such bids from 8 or more companies.",
+        "url": "/basis",
+        "link_text": "Basis by state",
+        "as_of": "2027-01-01"
+      },
+      {
+        "id": "basis_tide",
+        "kind": "basis_tide",
+        "sentence": "Basis tide, Dec 30 to 31: of 1,309 elevators, 109 at 30 companies raised corn basis and 14 at 7 cut it. Soybeans: of 1,127, 74 at 16 companies raised.",
+        "key": "Basis tide",
+        "detail": "Each elevator's nearest open delivery against its own bid on the reading before, the same delivery and futures month only. The elevators counted are every one read that way on both days, whether its bid changed or not. Holidays, contract-roll days, boards whose cash held while futures moved and boards with no futures month are left out. A crop with under 500 elevators counted, or a direction where one company moved more than half of the elevators, is not printed. A count of what moved, not a forecast.",
+        "url": "/cash-bids",
+        "link_text": "Cash bids",
+        "as_of": "2026-12-31",
+        "issue": "2027-01-01",
+        "memo": {
+          "kind": "basis_tide",
+          "key": "network",
+          "value": "2026-12-31"
+        }
+      }
+    ]
+  },
+  "chart_series": {
+    "corn": [
+      4.695,
+      4.7375,
+      4.7625,
+      4.8475,
+      4.8225,
+      4.8525,
+      4.8425,
+      4.76,
+      4.825,
+      4.8125
+    ],
+    "soybeans": [
+      11.865,
+      12.0675,
+      12.19,
+      12.345,
+      12.1475,
+      12.2875,
+      12.24,
+      12.0575,
+      12.1,
+      12.0875
+    ]
+  },
+  "chart_dates": [
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+  ],
+  "chart_series_dates": {
+    "corn": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ],
+    "soybeans": [
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-30"
+    ]
+  },
+  "chart_window": "Dec 16 - Dec 30",
+  "quote_strip": {
+    "asof": "2027-01-01T11:47:20Z",
+    "session": "2026-12-30",
+    "vs_session": "2026-12-29",
+    "quotes": [
+      {
+        "key": "corn",
+        "name": "Corn",
+        "contract": "Mar '27",
+        "last": 4.44,
+        "prev": 4.4575,
+        "pct": -0.3926,
+        "kind": "settle",
+        "date": "2026-12-30"
+      },
+      {
+        "key": "beans",
+        "name": "Soybeans",
+        "contract": "Mar '27",
+        "last": 12.6025,
+        "prev": 12.6125,
+        "pct": -0.0793,
+        "kind": "settle",
+        "date": "2026-12-30"
+      },
+      {
+        "key": "wheat",
+        "name": "Wheat",
+        "contract": "Mar '27",
+        "last": 5.51,
+        "prev": 5.4825,
+        "pct": 0.5016,
+        "kind": "settle",
+        "date": "2026-12-30"
+      }
+    ]
+  },
+  "price_windows": [
+    {
+      "label": "Week so far",
+      "window": "week",
+      "items": [
+        {
+          "name": "Corn",
+          "text": "−3¢ (−0.67%)"
+        },
+        {
+          "name": "Soybeans",
+          "withheld": true,
+          "text": "not compared (Jan '27 at the start of the week, Mar '27 now)"
+        },
+        {
+          "name": "Wheat",
+          "text": "−2 1/4¢ (−0.41%)"
+        }
+      ]
+    }
+  ],
+  "year_recap": {
+    "title": "2026 in ag",
+    "head": "One number each from our own records, set against the one that gives it meaning",
+    "items": [
+      {
+        "key": "crop-insurance",
+        "text": "Crop insurance: corn's harvest price came in at $4.75, 13 cents above its $4.62 projected price; soybeans' came in at $12.63, $1.54 above $11.09.",
+        "source": "CBOT settles averaged by RMA's rules (Dec '26 corn and Nov '26 soybeans, February and October)",
+        "as_of": "2026-12-01"
+      },
+      {
+        "key": "feeder-index",
+        "text": "Feeder steers: our USDA feeder steer index was $369.68 a hundredweight the week of Jan 5 (108 barns) and $329.37 the week of Dec 14 (84 barns), down $40.31, or 10.9%.",
+        "source": "AGSIST USDA feeder steer index (700 to 899 lb steers from USDA barn reports, not the CME index)",
+        "as_of": "2026-12-20"
+      },
+      {
+        "key": "rain",
+        "text": "Rain: of 1,018 county gauges with no missing day in 2026, 440 (43%) got at least their normal rain through their last reading (Dec 24 to 30); the middle gauge got 97% of normal.",
+        "source": "NOAA daily gauge records, normals 1991-2020",
+        "as_of": "2026-12-30"
+      },
+      {
+        "key": "drought",
+        "text": "Drought: 29.8% of the lower 48 was in drought on the Dec 29 map, down from 42.8% on the Dec 30, 2025 map.",
+        "source": "U.S. Drought Monitor (D1 or worse, share of area)",
+        "as_of": "2026-12-29"
+      },
+      {
+        "key": "cash-rent",
+        "text": "Cash rent: USDA's 2026 survey put non-irrigated cropland rent at $271 an acre in Iowa and $261 in Illinois, each down $3 from 2025; it rose in 30 of 45 states.",
+        "source": "USDA NASS Cash Rents Survey, 2026",
+        "as_of": "2026-08-01"
+      },
+      {
+        "key": "farm-bill",
+        "text": "Farm bill: H.R. 11270 passed the House 376 to 43 on Dec 11 and the Senate 88 to 9 on Dec 18, and was signed Dec 23, as DTN reported. The official record showed no Public Law number yet when we checked it Dec 31.",
+        "source": "the official bill record and DTN, as on our farm bill page",
+        "as_of": "2026-12-31"
+      }
+    ],
+    "lines": [
+      "Crop insurance: corn's harvest price came in at $4.75, 13 cents above its $4.62 projected price; soybeans' came in at $12.63, $1.54 above $11.09.",
+      "Feeder steers: our USDA feeder steer index was $369.68 a hundredweight the week of Jan 5 (108 barns) and $329.37 the week of Dec 14 (84 barns), down $40.31, or 10.9%.",
+      "Rain: of 1,018 county gauges with no missing day in 2026, 440 (43%) got at least their normal rain through their last reading (Dec 24 to 30); the middle gauge got 97% of normal.",
+      "Drought: 29.8% of the lower 48 was in drought on the Dec 29 map, down from 42.8% on the Dec 30, 2025 map.",
+      "Cash rent: USDA's 2026 survey put non-irrigated cropland rent at $271 an acre in Iowa and $261 in Illinois, each down $3 from 2025; it rose in 30 of 45 states.",
+      "Farm bill: H.R. 11270 passed the House 376 to 43 on Dec 11 and the Senate 88 to 9 on Dec 18, and was signed Dec 23, as DTN reported. The official record showed no Public Law number yet when we checked it Dec 31."
+    ],
+    "source": "CBOT settles averaged by RMA's rules (Dec '26 corn and Nov '26 soybeans, February and October); AGSIST USDA feeder steer index (700 to 899 lb steers from USDA barn reports, not the CME index); NOAA daily gauge records, normals 1991-2020; U.S. Drought Monitor (D1 or worse, share of area); USDA NASS Cash Rents Survey, 2026; the official bill record and DTN, as on our farm bill page"
+  },
+  "sponsor": {
+    "active": false,
+    "label": "SPONSOR · 1 SLOT",
+    "advertiser": "AGSIST",
+    "headline": "Sponsor AGSIST: one line under the menu on every page, and in this email.",
+    "body": "One business at a time. Pay by check or bank wire. Money back if you ask inside 30 days. Prices at agsist.com/sponsor.",
+    "cta_text": "Become the sponsor",
+    "cta_url": "mailto:sig@agsist.com?subject=AGSIST%20Daily%20sponsor%20inquiry",
+    "disclosure": "One sponsor, one issue. No retargeting. No programmatic auctions. Reply or call 715-797-2428.",
+    "is_house_ad": true
+  },
+  "generated_at": "2027-01-01T11:49:30.691213+00:00",
+  "generator_version": "5.5.0",
+  "surprise_count": 0,
+  "surprises": [],
+  "price_validation_clean": true,
+  "market_closed": true,
+  "market_status_reason": "holiday",
+  "otp_week_ahead": false,
+  "theme": {
+    "kind": "quiet",
+    "tier": 7,
+    "key": "none",
+    "value": "",
+    "headline": "",
+    "lead": [],
+    "figure": null,
+    "date": "2027-01-01",
+    "move_date": null,
+    "ledger": [],
+    "withheld": []
+  },
+  "first_published_at": "2027-01-01T11:49:30.691213+00:00"
+}

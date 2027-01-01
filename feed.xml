@@ -5,13 +5,24 @@
     <link>https://agsist.com/daily</link>
     <description>Free morning market briefing for grain and livestock farmers: overnight futures, USDA reports and the news behind the moves. Posted most days between 5:45 and 6:30 a.m. Central.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 31 Dec 2026 13:36:44 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 11:50:37 +0000</lastBuildDate>
     <atom:link href="https://agsist.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://agsist.com/img/og/agsist.jpg</url>
       <title>AGSIST Daily</title>
       <link>https://agsist.com/daily</link>
     </image>
+    <item>
+      <title>Markets closed for New Year's Day; March corn last settled Wednesday at $4.44</title>
+      <link>https://agsist.com/daily/2027-01-01</link>
+      <guid isPermaLink="true">https://agsist.com/daily/2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 11:49:30 +0000</pubDate>
+      <dc:creator>AGSIST</dc:creator>
+      <description>Futures are closed for New Year's Day and reopen Monday, so Wednesday's settles are still the last word. Nothing changed for a bushel or a head overnight, and the year ends with corn and cattle where they stood.
+• Grains and soy, last settles
+• Hogs and cattle
+Read more: https://agsist.com/daily/2027-01-01</description>
+    </item>
     <item>
       <title>South Dakota corn basis firmed 5 cents in a week</title>
       <link>https://agsist.com/daily/2026-12-31</link>
@@ -331,17 +342,6 @@ Read more: https://agsist.com/daily/2026-12-03</description>
 • Wheat leads grains overnight
 • Hogs lead livestock Tuesday
 Read more: https://agsist.com/daily/2026-12-02</description>
-    </item>
-    <item>
-      <title>Corn harvest reaches 97%; the five-year average is 99%</title>
-      <link>https://agsist.com/daily/2026-12-01</link>
-      <guid isPermaLink="true">https://agsist.com/daily/2026-12-01</guid>
-      <pubDate>Tue, 01 Dec 2026 12:04:50 +0000</pubDate>
-      <dc:creator>AGSIST</dc:creator>
-      <description>USDA put corn 97% harvested by Nov. 29, up from 94% a week earlier; the five-year average is 99%.
-• Grains edge up overnight
-• Hogs jump on Monday
-Read more: https://agsist.com/daily/2026-12-01</description>
     </item>
   </channel>
 </rss>
