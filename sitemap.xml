@@ -11,7 +11,7 @@
   <url><loc>https://agsist.com/cash-bid-index</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <!-- Tools -->
-  <url><loc>https://agsist.com/grain-bin-calculator</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agsist.com/grain-bin-calculator</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/grain-emc</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/grain-shrink</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/nutrient-removal</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -19,13 +19,13 @@
   <url><loc>https://agsist.com/insect-thresholds</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/hay-prices</loc><lastmod>2026-11-13</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/haymow</loc><lastmod>2026-11-13</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agsist.com/cattle-auction-prices</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://agsist.com/lrp</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agsist.com/cattle-auction-prices</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agsist.com/lrp</loc><lastmod>2026-12-31</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/lrp/record</loc><lastmod>2026-10-15</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://agsist.com/gdu-calculator</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/planting-date</loc><lastmod>2026-11-13</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/yield-estimator</loc><lastmod>2026-11-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agsist.com/field-scout</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agsist.com/field-scout</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/tools</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/arc-plc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/prf</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -49,11 +49,11 @@
   <url><loc>https://agsist.com/list-your-elevator</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
   <!-- Data & Predictions -->
-  <url><loc>https://agsist.com/usda-calendar</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agsist.com/usda-calendar</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/usda-quick-stats</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://agsist.com/cot</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agsist.com/cot</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/hail-map</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://agsist.com/harvest-price-tracker</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://agsist.com/harvest-price-tracker</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 
   <!-- Daily Briefing -->
   <url><loc>https://agsist.com/daily</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -509,11 +509,11 @@
   <url><loc>https://agsist.com/daily/2026-08-08</loc><lastmod>2026-08-08</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/daily/2026-08-09</loc><lastmod>2026-08-09</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/daily/2026-08-10</loc><lastmod>2026-11-18</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
-  <url><loc>https://agsist.com/basis</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agsist.com/basis</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/grain-transport</loc><lastmod>2026-11-13</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://agsist.com/cash-lease</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/conditions</loc><lastmod>2026-11-23</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://agsist.com/crop-tour</loc><lastmod>2026-12-31</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://agsist.com/crop-tour</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://agsist.com/farmland-atlas</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://agsist.com/daily/2026-08-11</loc><lastmod>2026-08-11</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://agsist.com/daily/2026-08-12</loc><lastmod>2026-08-12</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
@@ -572,7 +572,7 @@
   <url><loc>https://agsist.com/daily/2026-10-04</loc><lastmod>2026-10-04</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/daily/2026-10-05</loc><lastmod>2026-10-05</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
   <url><loc>https://agsist.com/daily/2026-10-06</loc><lastmod>2026-10-06</lastmod><changefreq>never</changefreq><priority>0.4</priority></url>
-  <url><loc>https://agsist.com/changelog</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://agsist.com/changelog</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.3</priority></url>
   <url><loc>https://agsist.com/yield/alabama</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://agsist.com/yield/arizona</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://agsist.com/yield/arkansas</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
