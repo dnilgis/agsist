@@ -1,5 +1,5 @@
 {
- "generated":"2027-01-01",
+ "generated":"2027-01-02",
  "units":"integer cents per bushel",
  "note":"Basis history by elevator, commodity and delivery month.",
  "publicFrom":"2026-10-12",
@@ -18,7 +18,7 @@
   "CO":{
    "rows":383,
    "facilities":21,
-   "kb":17.0
+   "kb":17.1
   },
   "FL":{
    "rows":2,
@@ -53,7 +53,7 @@
   "KS":{
    "rows":9896,
    "facilities":259,
-   "kb":438.7
+   "kb":441.9
   },
   "KY":{
    "rows":79,
@@ -88,7 +88,7 @@
   "NE":{
    "rows":12834,
    "facilities":268,
-   "kb":584.2
+   "kb":585.0
   },
   "NY":{
    "rows":11,
@@ -103,7 +103,7 @@
   "OK":{
    "rows":5315,
    "facilities":80,
-   "kb":225.4
+   "kb":225.5
   },
   "OR":{
    "rows":15,

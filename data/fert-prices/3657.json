@@ -3874,10 +3874,8 @@
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-28T15:25:10Z",
+  "checked": "2027-01-01T20:24:50Z",
   "notes": [
-   "week of 2025-11-24: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
-   "week of 2025-11-24: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "week of 2025-12-08: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
    "week of 2025-12-08: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
    "week of 2026-01-05: Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out",
@@ -3895,7 +3893,9 @@
    "week of 2026-03-02: Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out",
    "week of 2026-03-02: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
    "week of 2026-03-02: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out",
-   "week of 2026-03-16: Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out"
+   "week of 2026-03-16: Calcium Nitrate: 31.0-31.0 outside the sane band (100, 3000), left out",
+   "week of 2026-03-16: Compost: 96.0-96.0 outside the sane band (100, 3000), left out",
+   "week of 2026-03-16: Liquid Nitrogen (32-0-0): unit 'Dollars Per Gallon' not expected, left out"
   ]
  }
 }
