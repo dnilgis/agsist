@@ -85,10 +85,6 @@
    "to": "/rain/georgia",
    "since": "2026-10-14"
   },
-  "rain/idaho/lewis-county.html": {
-   "to": "/rain/idaho",
-   "since": "2026-12-28"
-  },
   "rain/indiana/adams-county.html": {
    "to": "/rain/indiana",
    "since": "2026-12-30"
@@ -113,10 +109,6 @@
    "to": "/rain/kansas",
    "since": "2026-12-18"
   },
-  "rain/kentucky/elliott-county.html": {
-   "to": "/rain/kentucky",
-   "since": "2026-12-28"
-  },
   "rain/kentucky/garrard-county.html": {
    "to": "/rain/kentucky",
    "since": "2026-11-12"
@@ -133,10 +125,6 @@
    "to": "/rain/louisiana",
    "since": "2026-11-10"
   },
-  "rain/maryland/talbot-county.html": {
-   "to": "/rain/maryland",
-   "since": "2026-12-25"
-  },
   "rain/michigan/crawford-county.html": {
    "to": "/rain/michigan",
    "since": "2026-12-12"
@@ -144,10 +132,6 @@
   "rain/michigan/montmorency-county.html": {
    "to": "/rain/michigan",
    "since": "2026-12-11"
-  },
-  "rain/michigan/wexford-county.html": {
-   "to": "/rain/michigan",
-   "since": "2026-12-20"
   },
   "rain/minnesota/jackson-county.html": {
    "to": "/rain/minnesota",
@@ -265,17 +249,9 @@
    "to": "/rain/north-dakota",
    "since": "2026-12-23"
   },
-  "rain/north-dakota/grant-county.html": {
-   "to": "/rain/north-dakota",
-   "since": "2026-12-12"
-  },
   "rain/north-dakota/mountrail-county.html": {
    "to": "/rain/north-dakota",
    "since": "2026-11-24"
-  },
-  "rain/north-dakota/nelson-county.html": {
-   "to": "/rain/north-dakota",
-   "since": "2026-12-30"
   },
   "rain/oklahoma/harper-county.html": {
    "to": "/rain/oklahoma",
@@ -309,10 +285,6 @@
    "to": "/rain/south-dakota",
    "since": "2026-12-29"
   },
-  "rain/tennessee/unicoi-county.html": {
-   "to": "/rain/tennessee",
-   "since": "2026-12-29"
-  },
   "rain/texas/concho-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
@@ -333,10 +305,6 @@
    "to": "/rain/texas",
    "since": "2026-12-21"
   },
-  "rain/texas/hudspeth-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-12-28"
-  },
   "rain/texas/kent-county.html": {
    "to": "/rain/texas",
    "since": "2026-10-14"
@@ -344,10 +312,6 @@
   "rain/texas/madison-county.html": {
    "to": "/rain/texas",
    "since": "2026-12-05"
-  },
-  "rain/texas/reeves-county.html": {
-   "to": "/rain/texas",
-   "since": "2026-12-15"
   },
   "rain/texas/sutton-county.html": {
    "to": "/rain/texas",
