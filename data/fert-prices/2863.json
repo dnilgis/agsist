@@ -7,9 +7,9 @@
  ],
  "cadence": "biweekly",
  "source": "USDA AMS, Iowa Production Cost Report (Bi-Weekly)",
- "credit": "USDA AMS, Iowa Production Cost Report (Bi-Weekly), Dec 11, 2026",
- "published": "2026-12-11",
- "week_begin": "2026-12-07",
+ "credit": "USDA AMS, Iowa Production Cost Report (Bi-Weekly), Dec 28, 2026",
+ "published": "2026-12-28",
+ "week_begin": "2026-12-21",
  "terms": "Dealer asking prices, low, high and average, as USDA printed them.",
  "products": [
   {
@@ -18,20 +18,20 @@
    "name": "Anhydrous Ammonia",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 892.0,
+   "low": 897.0,
    "high": 1060.0,
-   "avg": 963.4,
+   "avg": 960.83,
    "thin": false,
    "prev": {
-    "published": "2026-11-27",
-    "avg": 941.75,
-    "change": 21.65
+    "published": "2026-12-11",
+    "avg": 963.4,
+    "change": -2.57
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-12",
-    "avg": 855.0,
-    "change": 108.4
+    "published": "2025-12-29",
+    "avg": 857.2,
+    "change": 103.63
    },
    "why_year": null
   },
@@ -41,20 +41,20 @@
    "name": "Liquid Nitrogen (32-0-0)",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 435.0,
+   "low": 456.0,
    "high": 585.0,
-   "avg": 510.0,
+   "avg": 499.75,
    "thin": false,
    "prev": {
-    "published": "2026-11-27",
+    "published": "2026-12-11",
     "avg": 510.0,
-    "change": 0.0
+    "change": -10.25
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-12",
-    "avg": 464.4,
-    "change": 45.6
+    "published": "2025-12-29",
+    "avg": 481.75,
+    "change": 18.0
    },
    "why_year": null
   },
@@ -64,20 +64,20 @@
    "name": "MAP (Monoammonium Phosphate 11-52-0)",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 951.0,
-   "high": 1015.0,
-   "avg": 989.17,
+   "low": 970.0,
+   "high": 1070.0,
+   "avg": 1003.71,
    "thin": false,
    "prev": {
-    "published": "2026-11-27",
-    "avg": 984.0,
-    "change": 5.17
+    "published": "2026-12-11",
+    "avg": 989.17,
+    "change": 14.54
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-12",
-    "avg": 899.75,
-    "change": 89.42
+    "published": "2025-12-29",
+    "avg": 885.71,
+    "change": 118.0
    },
    "why_year": null
   },
@@ -87,20 +87,20 @@
    "name": "Potash (Red 0-0-60)",
    "unit": "$/ton",
    "freight": "F.O.B.",
-   "low": 489.0,
+   "low": 465.0,
    "high": 540.0,
-   "avg": 511.67,
+   "avg": 508.57,
    "thin": false,
    "prev": {
-    "published": "2026-11-27",
-    "avg": 507.8,
-    "change": 3.87
+    "published": "2026-12-11",
+    "avg": 511.67,
+    "change": -3.1
    },
    "why_prev": null,
    "year": {
-    "published": "2025-12-12",
-    "avg": 488.88,
-    "change": 22.79
+    "published": "2025-12-29",
+    "avg": 492.43,
+    "change": 16.14
    },
    "why_year": null
   }
@@ -250,6 +250,12 @@
     892.0,
     1060.0,
     963.4
+   ],
+   [
+    "2026-12-28",
+    897.0,
+    1060.0,
+    960.83
    ]
   ],
   "map": [
@@ -396,6 +402,12 @@
     951.0,
     1015.0,
     989.17
+   ],
+   [
+    "2026-12-28",
+    970.0,
+    1070.0,
+    1003.71
    ]
   ],
   "potash": [
@@ -542,6 +554,12 @@
     489.0,
     540.0,
     511.67
+   ],
+   [
+    "2026-12-28",
+    465.0,
+    540.0,
+    508.57
    ]
   ],
   "uan32": [
@@ -688,6 +706,12 @@
     435.0,
     585.0,
     510.0
+   ],
+   [
+    "2026-12-28",
+    456.0,
+    585.0,
+    499.75
    ]
   ]
  },
@@ -1807,11 +1831,53 @@
      "change": 0.0
     }
    }
+  },
+  {
+   "published": "2026-12-28",
+   "week_begin": "2026-12-21",
+   "items": {
+    "anhydrous": {
+     "name": "Anhydrous Ammonia",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 897.0,
+     "high": 1060.0,
+     "avg": 960.83,
+     "change": -2.57
+    },
+    "map": {
+     "name": "MAP (Monoammonium Phosphate 11-52-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 970.0,
+     "high": 1070.0,
+     "avg": 1003.71,
+     "change": 14.55
+    },
+    "potash": {
+     "name": "Potash (Red 0-0-60)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 465.0,
+     "high": 540.0,
+     "avg": 508.57,
+     "change": -3.1
+    },
+    "uan32": {
+     "name": "Liquid Nitrogen (32-0-0)",
+     "unit": "$/ton",
+     "freight": "F.O.B.",
+     "low": 456.0,
+     "high": 585.0,
+     "avg": 499.75,
+     "change": -10.25
+    }
+   }
   }
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-28T15:25:10Z",
+  "checked": "2027-01-01T20:24:50Z",
   "notes": []
  }
 }

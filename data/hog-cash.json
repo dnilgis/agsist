@@ -16,12 +16,12 @@
   "hogs": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-31T21:47:50Z"
+   "checked": "2027-01-01T21:56:50Z"
   },
   "cutout": {
    "ok": true,
    "note": "",
-   "checked": "2026-12-31T21:47:50Z"
+   "checked": "2027-01-01T21:56:50Z"
   }
  },
  "cutout": {
@@ -40,7 +40,7 @@
   "source": "USDA AMS, National Daily Pork Report FOB Plant - Negotiated Sales - Afternoon (LM_PK602)"
  },
  "daily_line": "National cash hogs, all purchase types, $56.06/cwt carcass base (killed Dec 30); pork cutout $62.93/cwt on Dec 31. USDA AMS.",
- "updated": "2026-12-31T21:47:50Z",
+ "updated": "2027-01-01T21:56:50Z",
  "history": {
   "hogs": [
    {

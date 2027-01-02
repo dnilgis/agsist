@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:25:20Z",
+ "updated": "2027-01-01T23:26:50Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, state hay reports",
  "note": "Confirmed trades as AMS reports them, $ per ton, by grade and bale type. Each report has its own date. Not blended with the NASS monthly prices in hay-prices.json.",
  "reports": [
@@ -159,9 +159,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3183",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3183.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -380,9 +380,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3050",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3050.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -392,7 +392,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -656,9 +656,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2935",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2935.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -1647,9 +1647,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2885",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2885.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -1657,9 +1657,9 @@
    "state": "IA",
    "state_name": "Iowa",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    },
    "title": "Iowa Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 1/1/2027",
@@ -1715,7 +1715,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -1724,8 +1724,8 @@
    "state_name": "Missouri",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -1854,9 +1854,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3095",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3095.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -1865,8 +1865,8 @@
    "state_name": "Texas",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -1955,9 +1955,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2905",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2905.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -2086,9 +2086,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3236",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3236.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -2096,9 +2096,9 @@
    "state": "MT",
    "state_name": "Montana",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    },
    "title": "Montana Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -2368,9 +2368,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3056",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3056.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -2589,9 +2589,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3057",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3057.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -2870,9 +2870,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3058",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_3058.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3141,9 +3141,9 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2904",
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2904.pdf",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3151,9 +3151,9 @@
    "state": "UT",
    "state_name": "Utah",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    },
    "title": "Utah Direct Hay Report",
    "heading": "Direct Hay Weighted Average Report for week ending 12/18/2026",
@@ -3342,9 +3342,9 @@
    "state": "NV",
    "state_name": "Nevada",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-01T23:26:50Z"
    },
    "title": "Nevada Direct Hay Report (Bi-Weekly)",
    "heading": "Direct Hay Weighted Average Report for week ending 12/11/2026",
@@ -3414,8 +3414,8 @@
    "state_name": "Arizona",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3424,8 +3424,8 @@
    "state_name": "New Mexico",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3434,8 +3434,8 @@
    "state_name": "Tennessee",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3444,8 +3444,8 @@
    "state_name": "Kentucky",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3454,8 +3454,8 @@
    "state_name": "Pennsylvania",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3465,7 +3465,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3475,7 +3475,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3485,7 +3485,7 @@
    "status": {
     "ok": false,
     "note": "no report number yet (run the probe for the AMS hay listing)",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3494,8 +3494,8 @@
    "state_name": "Illinois",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3630,8 +3630,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2246.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -3641,7 +3641,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 10 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -4061,8 +4061,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2243.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -4377,8 +4377,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2244.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -4528,8 +4528,8 @@
    "pdf_url": "https://www.ams.usda.gov/mnreports/ams_2245.pdf",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2026-12-31T23:25:20Z"
+    "note": "no Per Ton hay or straw rows",
+    "checked": "2027-01-01T23:26:50Z"
    }
   },
   {
@@ -4539,7 +4539,7 @@
    "status": {
     "ok": false,
     "note": "held: sells every lot by the bale (Oct 5 2026 report); bale prices are never converted to tons",
-    "checked": "2026-12-31T23:25:20Z"
+    "checked": "2027-01-01T23:26:50Z"
    }
   }
  ]
