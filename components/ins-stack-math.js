@@ -1,7 +1,7 @@
 /* ins-stack-math.js: the policy arithmetic behind /crop-insurance (Dec 2, 2026). No page code here.
 
    Every rule is the policy's own, per acre (ARC-CO per base acre):
-   - RP (Common Crop Insurance Policy, Basic Provisions, and the Coarse Grains and Soybean Crop Provisions):
+   - RP, RP-HPE and YP (Common Crop Insurance Policy, Basic Provisions, and the Coarse Grains and Soybean Crop Provisions):
      guarantee = approved yield x coverage level x the higher of the projected or harvest price; revenue to count =
      production x harvest price; it pays the difference. Premium is figured on the projected price (liability =
      approved yield x coverage level x projected price) times the premium rate, less the premium subsidy.
@@ -36,6 +36,25 @@
   function rpLiability(aph, cov, pp) { return aph * cov * pp; }
   function rpGuarantee(aph, cov, pp, hp) { return aph * cov * Math.max(pp, hp); }
   function rpIndemnity(aph, cov, pp, hp, y) { return Math.max(0, rpGuarantee(aph, cov, pp, hp) - y * hp); }
+  /* Jan 1, 2027. RP with the harvest price exclusion (RP-HPE): the guarantee stays on the projected price; revenue to
+     count is still production x harvest price. Yield Protection (YP): a bushel guarantee (approved yield x coverage
+     level) paid at the projected price; the harvest price plays no part. Same Crop Provisions, sections 3 and 11. */
+  function hpeIndemnity(aph, cov, pp, hp, y) { return Math.max(0, aph * cov * pp - y * hp); }
+  function ypIndemnity(aph, cov, pp, y) { return Math.max(0, (aph * cov - y) * pp); }
+  /* one plan by name: 'rp', 'rphpe' or 'yp' */
+  function farmIndemnity(plan, aph, cov, pp, hp, y) {
+    return plan === 'yp' ? ypIndemnity(aph, cov, pp, y) : (plan === 'rphpe' ? hpeIndemnity(aph, cov, pp, hp, y) : rpIndemnity(aph, cov, pp, hp, y));
+  }
+  /* the subsidy cliff: for a unit's table {"0.50": s, ...}, each coverage step where RMA's share falls, as
+     [from level, to level, share before, share after] */
+  function cliffs(tab, covs) {
+    var out = [];
+    for (var i = 1; i < covs.length; i++) {
+      var a = tab[covs[i - 1].toFixed(2)], b = tab[covs[i].toFixed(2)];
+      if (a != null && b != null && b < a - 1e-9) out.push([covs[i - 1], covs[i], a, b]);
+    }
+    return out;
+  }
 
   /* SCO and ECO, per acre, with an RP underlying policy and a 100% coverage percentage unless pct is given.
      ratio = final area revenue / (expected area yield x the higher of the projected or harvest price). */
@@ -73,7 +92,7 @@
   }
 
   return { SCO_TRIGGER: SCO_TRIGGER, ECO_TRIGGER: ECO_TRIGGER, ECO_RANGE: ECO_RANGE, r2: r2, r4: r4,
-    rpLiability: rpLiability, rpGuarantee: rpGuarantee, rpIndemnity: rpIndemnity, areaRatio: areaRatio,
+    rpLiability: rpLiability, rpGuarantee: rpGuarantee, rpIndemnity: rpIndemnity, hpeIndemnity: hpeIndemnity, ypIndemnity: ypIndemnity, farmIndemnity: farmIndemnity, cliffs: cliffs, areaRatio: areaRatio,
     scoProtection: scoProtection, scoFactor: scoFactor, scoIndemnity: scoIndemnity,
     ecoProtection: ecoProtection, ecoFactor: ecoFactor, ecoIndemnity: ecoIndemnity,
     farmerPremium: farmerPremium, arcRate: arcRate, arcPerBase: arcPerBase, scenario: scenario };
