@@ -832,9 +832,8 @@
  ],
  "status": {
   "ok": true,
-  "checked": "2026-12-28T15:25:10Z",
+  "checked": "2027-01-01T20:24:50Z",
   "notes": [
-   "week of 2025-11-24: published date 2026-10-26 is in the future",
    "week of 2025-12-08: published date 2026-10-26 is in the future",
    "week of 2025-12-22: published date 2026-10-26 is in the future",
    "week of 2026-01-05: published date 2026-10-26 is in the future",
@@ -853,7 +852,8 @@
    "week of 2026-07-06: published date 2026-10-26 is in the future",
    "week of 2026-07-20: published date 2026-10-26 is in the future",
    "week of 2026-08-03: published date 2026-10-26 is in the future",
-   "week of 2026-08-17: published date 2026-10-26 is in the future"
+   "week of 2026-08-17: published date 2026-10-26 is in the future",
+   "week of 2026-08-31: published date 2026-10-26 is in the future"
   ]
  }
 }

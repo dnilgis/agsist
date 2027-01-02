@@ -1,5 +1,5 @@
 {
- "day": "2026-12-31",
+ "day": "2027-01-01",
  "lines": [],
  "note": "State-level lines from the bids posted by the elevators AGSIST reads: many elevators in one state moving basis the same way, or bids gone or far off their neighbours on two readings. No elevator is named. Site only.",
  "recent": [
@@ -62,34 +62,30 @@
   {
    "day": "2026-12-31",
    "lines": []
+  },
+  {
+   "day": "2027-01-01",
+   "lines": []
   }
  ],
- "skip": [],
+ "skip": [
+  "holiday"
+ ],
  "tide": {
-  "against": "2026-12-30",
+  "against": "2026-12-31",
   "crops": {
    "corn": {
-    "down": 14,
-    "down_cos": 7,
-    "down_top": 7,
-    "of": 1309,
-    "up": 109,
-    "up_cos": 30,
-    "up_top": 19
+    "withheld": "left-out day"
    },
    "soybeans": {
-    "down": 110,
-    "down_cos": 7,
-    "down_top": 86,
-    "of": 1127,
-    "up": 74,
-    "up_cos": 16,
-    "up_top": 19
+    "withheld": "left-out day"
    }
   },
-  "day": "2026-12-31",
-  "skip": []
+  "day": "2027-01-01",
+  "skip": [
+   "holiday"
+  ]
  },
- "updated": "2027-01-01T01:15:02Z",
+ "updated": "2027-01-01T22:30:43Z",
  "v": 1
 }

@@ -66,8 +66,10 @@
      this fall's pressure as a ring. A table of the same numbers sits under it.
      width = the box's real width in px, so the viewBox draws 1:1 and the 11 px
      axis text stays 11 px on a phone (a fixed 340 viewBox shrank it to ~8 px).
-     The "bins full" key lives in the legend, not on the dashed line. */
-  function chart(name,rec,years,fallYear,width){
+     The "bins full" key lives in the legend, not on the dashed line.
+     est = the blob's pe for the state (seed_static.py storage_prod_estimate): the ring's crop is NASS's annual
+     estimate (January Crop Production Annual Summary out when the pull ran), otherwise its in-season forecast. */
+  function chart(name,rec,years,fallYear,width,est){
     var W=Math.round(Math.max(280,Math.min(560,+width||340)));
     var P=rec.p, U=rec.u, s=rec.stats||{}, H=184, L=36, R=16, T=12, B=26;
     var xs=years.map(Number); if(s.this_p!=null) xs=xs.concat([fallYear]);
@@ -101,7 +103,7 @@
       g+='<rect x="'+(X(+years[i])-6).toFixed(1)+'" y="'+T+'" width="12" height="'+(H-T-B)+'" class="sc-hit"><title>'+tip+'</title></rect>';
     }
     if(s.this_p!=null){
-      g+='<circle cx="'+X(fallYear).toFixed(1)+'" cy="'+Y(s.this_p).toFixed(1)+'" r="6.5" class="sc-now"><title>'+fallYear+' so far: '+fx(s.this_p,2)+'× (latest NASS forecast)</title></circle>';
+      g+='<circle cx="'+X(fallYear).toFixed(1)+'" cy="'+Y(s.this_p).toFixed(1)+'" r="6.5" class="sc-now"><title>'+fallYear+' so far: '+fx(s.this_p,2)+'× (latest NASS '+(est?'estimate':'forecast')+')</title></circle>';
     }
     var rows='';
     for(i=years.length-1;i>=0;i--){ if(P[i]==null&&U[i]==null) continue;
@@ -142,7 +144,7 @@
     var b=e.target.closest&&e.target.closest('.st-more'); if(!b) return;
     var box=you.querySelector('.st-chart'), open=b.getAttribute('aria-expanded')==='true';
     box.hidden=open;
-    if(!open&&!box.innerHTML) box.innerHTML=chart(D.states[cur].n,H.states[cur],H.years,H.fall_year,box.clientWidth); b.setAttribute('aria-expanded',open?'false':'true');
+    if(!open&&!box.innerHTML) box.innerHTML=chart(D.states[cur].n,H.states[cur],H.years,H.fall_year,box.clientWidth,D.states[cur].pe===1); b.setAttribute('aria-expanded',open?'false':'true');
     b.textContent=open?'Show past falls, year by year':'Hide past falls';
   });
   root.addEventListener('click',function(e){

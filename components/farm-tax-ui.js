@@ -204,7 +204,7 @@
     var el = $('ft-lede'), y = el && +el.getAttribute('data-tax-year'), d = chicagoDay();
     if (!y || !d || d <= y + '-12-31') return;
     el.innerHTML = '<b>These are ' + y + ' figures, for filing your ' + y + ' return.</b> Dec 31, ' + y + ' has passed, so a sale or a purchase now lands in ' +
-      (y + 1) + '. ' + (y + 1) + ' figures arrive when the IRS posts them.';
+      (y + 1) + '. This page does not have ' + (y + 1) + ' figures yet.';
   }
 
   function init() {
