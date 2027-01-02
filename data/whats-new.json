@@ -2,6 +2,13 @@
  "note": "What's new on AGSIST, newest first. Only things that are live on the site.",
  "items": [
   {
+   "id": "2027-01-01-crop-insurance-levels",
+   "date": "2027-01-01",
+   "title": "Crop insurance: every coverage level",
+   "line": "The crop insurance planner now shows every coverage level from 50 to 85% and the subsidy cliff. It also shows what RP, RP-HPE or YP pays, with a sheet to print.",
+   "link": "/crop-insurance"
+  },
+  {
    "id": "2027-01-01-friday-chart-feeder-steers",
    "date": "2027-01-01",
    "title": "Friday Chart: feeder steers in 2026",
