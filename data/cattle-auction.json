@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:44:01Z",
+ "updated": "2027-01-02T02:12:18Z",
  "source": "USDA AMS Livestock, Poultry and Grain Market News, auction reports",
  "classes": [
   300,
@@ -264,9 +264,9 @@
    "slug": "2053",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2053",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/arkansas/i-40-livestock-ozark",
    "rest": {
@@ -678,9 +678,9 @@
    "slug": "2052",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2052",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/arkansas/arkansas-cattle-auction-searcy",
    "rest": {
@@ -973,9 +973,9 @@
    "slug": "3090",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3090",
    "status": {
-    "ok": false,
-    "note": "1906: fetch failed: www.ams.usda.gov: refused (HTTP 403); 3090: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/colorado/livestock-exchange-brush",
    "rest": {
@@ -1422,9 +1422,9 @@
    "slug": "1901",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1901",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/colorado/winter-livestock-la-junta",
    "rest": {
@@ -1545,9 +1545,9 @@
    "lon": -103.54,
    "id": "la-junta-lc-co",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -2447,8 +2447,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1900",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/colorado/sterling-livestock-commission",
    "rest": {
@@ -2695,9 +2695,9 @@
    "slug": "1422",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1422",
    "status": {
-    "ok": false,
-    "note": "1609: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1422: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/florida/arcadia-stockyard",
    "rest": {
@@ -2782,9 +2782,9 @@
    "lon": -80.83,
    "id": "okeechobee-fl",
    "status": {
-    "ok": false,
-    "note": "1419: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1608: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -3352,9 +3352,9 @@
    "slug": "2133",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2133",
    "status": {
-    "ok": false,
-    "note": "2162: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2133: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/bloomfield-livestock-market",
    "rest": {
@@ -3643,9 +3643,9 @@
    "slug": "2163",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2163",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/appanoose-county-livestock-centerville",
    "rest": {
@@ -3973,9 +3973,9 @@
    "slug": "2166",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2166",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/clarinda-livestock-auction",
    "rest": {
@@ -4368,9 +4368,9 @@
    "slug": "2160",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2160",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/creston-livestock-auction",
    "rest": {
@@ -4791,9 +4791,9 @@
    "slug": "2150",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2150",
    "status": {
-    "ok": false,
-    "note": "2150: fetch failed: www.ams.usda.gov: refused (HTTP 403); 3468: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/denison-livestock-auction",
    "rest": {
@@ -4894,6 +4894,138 @@
    "lon": -95.6,
    "id": "dunlap-ia",
    "sales": [
+    {
+     "date": "2027-01-01",
+     "receipts": 2148,
+     "classes": {
+      "steers|1": {
+       "400": {
+        "head": 65,
+        "avg_wt": 466,
+        "cwt": 472.27,
+        "per_head": 2201.36,
+        "lo": 445.0,
+        "hi": 489.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 149,
+        "avg_wt": 558,
+        "cwt": 425.63,
+        "per_head": 2373.0,
+        "lo": 396.0,
+        "hi": 454.5,
+        "rows": 2
+       },
+       "600": {
+        "head": 362,
+        "avg_wt": 652,
+        "cwt": 385.39,
+        "per_head": 2513.64,
+        "lo": 360.0,
+        "hi": 404.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 350,
+        "avg_wt": 738,
+        "cwt": 359.76,
+        "per_head": 2654.68,
+        "lo": 331.0,
+        "hi": 378.0,
+        "rows": 2
+       },
+       "800": {
+        "head": 262,
+        "avg_wt": 834,
+        "cwt": 327.12,
+        "per_head": 2728.14,
+        "lo": 306.0,
+        "hi": 342.0,
+        "rows": 2
+       }
+      },
+      "steers|1-2": {
+       "400": {
+        "head": 6,
+        "avg_wt": 456,
+        "cwt": 439.06,
+        "per_head": 1999.9,
+        "lo": 438.0,
+        "hi": 440.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 29,
+        "avg_wt": 580,
+        "cwt": 382.75,
+        "per_head": 2220.6,
+        "lo": 371.0,
+        "hi": 385.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 16,
+        "avg_wt": 654,
+        "cwt": 346.36,
+        "per_head": 2265.16,
+        "lo": 342.0,
+        "hi": 350.0,
+        "rows": 2
+       }
+      },
+      "heifers|1": {
+       "400": {
+        "head": 74,
+        "avg_wt": 470,
+        "cwt": 403.91,
+        "per_head": 1899.25,
+        "lo": 394.0,
+        "hi": 436.0,
+        "rows": 2
+       },
+       "500": {
+        "head": 192,
+        "avg_wt": 548,
+        "cwt": 373.1,
+        "per_head": 2043.41,
+        "lo": 341.0,
+        "hi": 399.0,
+        "rows": 2
+       },
+       "600": {
+        "head": 118,
+        "avg_wt": 658,
+        "cwt": 335.78,
+        "per_head": 2209.18,
+        "lo": 319.0,
+        "hi": 350.0,
+        "rows": 2
+       },
+       "700": {
+        "head": 133,
+        "avg_wt": 741,
+        "cwt": 321.24,
+        "per_head": 2381.01,
+        "lo": 291.0,
+        "hi": 329.0,
+        "rows": 2
+       }
+      },
+      "heifers|1-2": {
+       "500": {
+        "head": 14,
+        "avg_wt": 585,
+        "cwt": 326.43,
+        "per_head": 1909.62,
+        "lo": 325.0,
+        "hi": 330.0,
+        "rows": 1
+       }
+      }
+     },
+     "noted_head": 234
+    },
     {
      "date": "2026-12-18",
      "receipts": 2270,
@@ -5070,115 +5202,14 @@
       }
      },
      "noted_head": 0
-    },
-    {
-     "date": "2026-12-11",
-     "receipts": 713,
-     "classes": {
-      "steers|1": {
-       "400": {
-        "head": 11,
-        "avg_wt": 442,
-        "cwt": 450.2,
-        "per_head": 1989.47,
-        "lo": 400.0,
-        "hi": 480.0,
-        "rows": 2
-       },
-       "500": {
-        "head": 82,
-        "avg_wt": 565,
-        "cwt": 374.31,
-        "per_head": 2116.22,
-        "lo": 343.0,
-        "hi": 412.0,
-        "rows": 2
-       },
-       "700": {
-        "head": 52,
-        "avg_wt": 773,
-        "cwt": 324.34,
-        "per_head": 2506.52,
-        "lo": 313.0,
-        "hi": 325.0,
-        "rows": 2
-       },
-       "800": {
-        "head": 71,
-        "avg_wt": 886,
-        "cwt": 308.0,
-        "per_head": 2728.88,
-        "lo": 308.0,
-        "hi": 308.0,
-        "rows": 1
-       }
-      },
-      "heifers|1": {
-       "300": {
-        "head": 9,
-        "avg_wt": 378,
-        "cwt": 450.0,
-        "per_head": 1701.0,
-        "lo": 450.0,
-        "hi": 450.0,
-        "rows": 1
-       },
-       "400": {
-        "head": 20,
-        "avg_wt": 448,
-        "cwt": 404.23,
-        "per_head": 1810.96,
-        "lo": 386.0,
-        "hi": 422.5,
-        "rows": 2
-       },
-       "500": {
-        "head": 14,
-        "avg_wt": 575,
-        "cwt": 332.34,
-        "per_head": 1910.95,
-        "lo": 332.0,
-        "hi": 333.0,
-        "rows": 1
-       },
-       "600": {
-        "head": 43,
-        "avg_wt": 632,
-        "cwt": 327.31,
-        "per_head": 2067.14,
-        "lo": 318.0,
-        "hi": 331.5,
-        "rows": 2
-       },
-       "700": {
-        "head": 215,
-        "avg_wt": 757,
-        "cwt": 309.36,
-        "per_head": 2341.86,
-        "lo": 301.0,
-        "hi": 310.0,
-        "rows": 1
-       },
-       "800": {
-        "head": 18,
-        "avg_wt": 817,
-        "cwt": 276.0,
-        "per_head": 2254.92,
-        "lo": 276.0,
-        "hi": 276.0,
-        "rows": 1
-       }
-      }
-     },
-     "noted_head": 76
     }
    ],
    "slug": "2155",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2155",
    "status": {
-    "ok": false,
-    "note": "2155: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2135: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/dunlap-livestock-auction",
    "rest": {
@@ -5196,94 +5227,6 @@
      11,
      12
     ]
-   },
-   "year_ago": {
-    "steers": {
-     "400": {
-      "cwt": 427.44,
-      "then": 481.13,
-      "head": 54,
-      "then_head": 148,
-      "per_head": 1948.39,
-      "then_per_head": 2149.64
-     },
-     "500": {
-      "cwt": 401.79,
-      "then": 451.49,
-      "head": 188,
-      "then_head": 237,
-      "per_head": 2241.84,
-      "then_per_head": 2469.59
-     },
-     "600": {
-      "cwt": 370.69,
-      "then": 405.95,
-      "head": 325,
-      "then_head": 398,
-      "per_head": 2410.61,
-      "then_per_head": 2606.57
-     },
-     "700": {
-      "cwt": 331.89,
-      "then": 372.79,
-      "head": 425,
-      "then_head": 334,
-      "per_head": 2455.18,
-      "then_per_head": 2721.5
-     },
-     "800": {
-      "cwt": 316.66,
-      "then": 351.56,
-      "head": 178,
-      "then_head": 94,
-      "per_head": 2637.4,
-      "then_per_head": 2917.25
-     }
-    },
-    "heifers": {
-     "400": {
-      "cwt": 400.49,
-      "then": 434.94,
-      "head": 60,
-      "then_head": 61,
-      "per_head": 1797.88,
-      "then_per_head": 1945.31
-     },
-     "500": {
-      "cwt": 347.44,
-      "then": 404.65,
-      "head": 280,
-      "then_head": 283,
-      "per_head": 1916.54,
-      "then_per_head": 2236.56
-     },
-     "600": {
-      "cwt": 328.47,
-      "then": 364.94,
-      "head": 321,
-      "then_head": 155,
-      "per_head": 2151.34,
-      "then_per_head": 2343.27
-     },
-     "700": {
-      "cwt": 304.0,
-      "then": 329.6,
-      "head": 182,
-      "then_head": 124,
-      "per_head": 2275.85,
-      "then_per_head": 2453.85
-     },
-     "800": {
-      "cwt": 280.23,
-      "then": 318.05,
-      "head": 14,
-      "then_head": 58,
-      "per_head": 2317.5,
-      "then_per_head": 2584.85
-     }
-    },
-    "of": "2026-12-18",
-    "date": "2025-12-19"
    }
   },
   {
@@ -5553,9 +5496,9 @@
    "slug": "2018",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2018",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/central-plains-stockyards-humeston",
    "rest": {
@@ -5570,9 +5513,9 @@
    "lon": -93.11,
    "id": "knoxville-ia",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -6293,9 +6236,9 @@
    "slug": "2158",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2158",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/lamoni-livestock-auction-market",
    "rest": {
@@ -6403,9 +6346,9 @@
    "lon": -93.2,
    "id": "russell-ia",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -7041,9 +6984,9 @@
    "slug": "2157",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2157",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/sheldon-livestock",
    "rest": {
@@ -7452,9 +7395,9 @@
    "slug": "2152",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2152",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/keoco-auction-company-sigourney",
    "rest": {
@@ -7934,9 +7877,9 @@
    "slug": "2144",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2144",
    "status": {
-    "ok": false,
-    "note": "2156: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2144: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/iowa/tama-livestock-auction",
    "rest": {
@@ -8249,9 +8192,9 @@
    "slug": "2045",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2045",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/illinois/reel-livestock-congerville",
    "rest": {
@@ -8687,9 +8630,9 @@
    "slug": "2048",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2048",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/illinois/fairview-livestock",
    "rest": {
@@ -9218,8 +9161,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2043",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/illinois/greenville-livestock-auction",
    "rest": {
@@ -9582,9 +9525,9 @@
    "slug": "2044",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2044",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/illinois/walnut-livestock-auction",
    "rest": {
@@ -9606,8 +9549,8 @@
    "id": "rockville-in",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "rest": {
     "gap": 7
@@ -9785,8 +9728,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1970",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/indiana/shipshewana-livestock-auction",
    "rest": {
@@ -10119,9 +10062,9 @@
    "slug": "1968",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1968",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/indiana/springville-feeder-cattle-auction",
    "rest": {
@@ -10313,8 +10256,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3415",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/indiana/topeka-livestock-auction",
    "rest": {
@@ -10746,9 +10689,9 @@
    "slug": "1889",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1889",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kansas/winter-livestock-dodge-city",
    "rest": {
@@ -11293,9 +11236,9 @@
    "slug": "1891",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1891",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kansas/winter-livestock-pratt",
    "rest": {
@@ -11428,9 +11371,9 @@
    "lon": -97.61,
    "id": "salina-ks",
    "status": {
-    "ok": false,
-    "note": "1892: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1894: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -12189,9 +12132,9 @@
    "slug": "2189",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2189",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-stockyards-albany",
    "rest": {
@@ -12500,9 +12443,9 @@
    "slug": "2213",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2213",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/cattlemans-livestock-bowling-green",
    "rest": {
@@ -12652,9 +12595,9 @@
    "slug": "2188",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2188",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/united-producers-inc-bowling-green",
    "rest": {
@@ -12856,9 +12799,9 @@
    "slug": "2192",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2192",
    "status": {
-    "ok": false,
-    "note": "2192: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2212: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-stockyards-campbellsville",
    "rest": {
@@ -13111,9 +13054,9 @@
    "slug": "2195",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2195",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/farmers-stockyards-flemingsburg",
    "rest": {
@@ -13398,9 +13341,9 @@
    "slug": "2198",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2198",
    "status": {
-    "ok": false,
-    "note": "2198: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2229: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/farmers-regional-livestock-market-glasgow",
    "rest": {
@@ -13709,9 +13652,9 @@
    "slug": "2206",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2206",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/ky-tn-livestock-market-guthrie",
    "rest": {
@@ -14027,9 +13970,9 @@
    "slug": "2207",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2207",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/united-producers-inc-harned",
    "rest": {
@@ -14195,9 +14138,9 @@
    "slug": "2200",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2200",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/christian-co-livestock-hopkinsville",
    "rest": {
@@ -14432,9 +14375,9 @@
    "slug": "2221",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2221",
    "status": {
-    "ok": false,
-    "note": "2196: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2221: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/livingston-co-livestock-market-ledbetter",
    "rest": {
@@ -14535,9 +14478,9 @@
    "lon": -84.5,
    "id": "lexington-ky",
    "status": {
-    "ok": false,
-    "note": "2128: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2127: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -15051,9 +14994,9 @@
    "slug": "2202",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2202",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/bluegrass-stockyard-mt-sterling",
    "rest": {
@@ -15320,9 +15263,9 @@
    "slug": "2201",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2201",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/kentuckiana-livestock-market-owensboro",
    "rest": {
@@ -15598,9 +15541,9 @@
    "slug": "2203",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2203",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/united-producers-inc-owenton",
    "rest": {
@@ -15862,9 +15805,9 @@
    "slug": "2204",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2204",
    "status": {
-    "ok": false,
-    "note": "2204: fetch failed: www.ams.usda.gov: refused (HTTP 403); 3919: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/paris-stockyards",
    "rest": {
@@ -16144,9 +16087,9 @@
    "slug": "2210",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2210",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-stockyards-richmond",
    "rest": {
@@ -16413,9 +16356,9 @@
    "slug": "2208",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2208",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/russell-co-stockyard-russell-springs",
    "rest": {
@@ -16559,8 +16502,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2199",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/farmers-regional-livestock-auction-of-glasgow-smiths-grove",
    "rest": {
@@ -16822,9 +16765,9 @@
    "slug": "2194",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2194",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/lake-cumberland-livestock-somerset",
    "rest": {
@@ -17150,9 +17093,9 @@
    "slug": "2209",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2209",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/washington-co-cattle-sale-springfield",
    "rest": {
@@ -17449,9 +17392,9 @@
    "slug": "2191",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2191",
    "status": {
-    "ok": false,
-    "note": "2190: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2191: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/blue-grass-south-stockyards-stanford",
    "rest": {
@@ -17718,9 +17661,9 @@
    "slug": "2211",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2211",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/kentucky/mid-kentucky-livestock-market-upton",
    "rest": {
@@ -18147,9 +18090,9 @@
    "slug": "1810",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1810",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/eastern-mo-commission-company-bowling-green",
    "rest": {
@@ -18586,9 +18529,9 @@
    "slug": "1811",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1811",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/mo-kan-livestock-market-butler",
    "rest": {
@@ -19128,9 +19071,9 @@
    "slug": "1245",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1245",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/joplin-regional-stockyards-carthage",
    "rest": {
@@ -19630,9 +19573,9 @@
    "slug": "1814",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1814",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/interstate-regional-stockyards-cuba",
    "rest": {
@@ -20170,9 +20113,9 @@
    "slug": "3916",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3916",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/four-state-stockyards-exeter",
    "rest": {
@@ -20674,9 +20617,9 @@
    "slug": "1812",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1812",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/farmington-regional-stockyards",
    "rest": {
@@ -21072,9 +21015,9 @@
    "slug": "1254",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1254",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/green-city-livestock-auction",
    "rest": {
@@ -21470,9 +21413,9 @@
    "slug": "3484",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3484",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/semo-livestock-sales-jackson",
    "rest": {
@@ -21965,9 +21908,9 @@
    "slug": "1819",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1819",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/callaway-livestock-center-kingdom-city",
    "rest": {
@@ -22550,9 +22493,9 @@
    "slug": "1815",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1815",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/kingsville-livestock-auction",
    "rest": {
@@ -23034,9 +22977,9 @@
    "slug": "1813",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1813",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/lolli-brothers-livestock-market-macon",
    "rest": {
@@ -23476,9 +23419,9 @@
    "slug": "1248",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1248",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/new-cambria-livestock-market",
    "rest": {
@@ -23961,9 +23904,9 @@
    "slug": "3917",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3917",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/wheeler-livestock-auction-osceola",
    "rest": {
@@ -24322,9 +24265,9 @@
    "slug": "1816",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1816",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/f-and-t-livestock-market-palmyra",
    "rest": {
@@ -24776,9 +24719,9 @@
    "slug": "3654",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3654",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/mid-missouri-stockyards-phillipsburg",
    "rest": {
@@ -24871,9 +24814,9 @@
    "lon": -93.29,
    "id": "springfield-mo",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -25724,9 +25667,9 @@
    "slug": "3635",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3635",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/tina-livestock-market",
    "rest": {
@@ -26140,9 +26083,9 @@
    "slug": "1237",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1237",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/unionville-livestock-market",
    "rest": {
@@ -26520,9 +26463,9 @@
    "slug": "1817",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1817",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/south-central-regional-stockyards-vienna",
    "rest": {
@@ -26583,9 +26526,9 @@
    "lon": -91.85,
    "id": "west-plains-mo",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -27419,9 +27362,9 @@
    "slug": "1622",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1622",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/missouri/windsor-livestock-auction",
    "rest": {
@@ -27795,9 +27738,9 @@
    "slug": "1777",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1777",
    "status": {
-    "ok": false,
-    "note": "1775: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1777: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/montana/billings-livestock-commission",
    "rest": {
@@ -27914,9 +27857,9 @@
    "lon": -108.5,
    "id": "billings-mt",
    "status": {
-    "ok": false,
-    "note": "1774: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1776: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -28218,9 +28161,9 @@
    "lon": -105.84,
    "id": "miles-city-mt",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -28517,9 +28460,9 @@
    "lon": -102.79,
    "id": "dickinson-nd",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -28926,9 +28869,9 @@
    "lon": -100.89,
    "id": "mandan-nd",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -29653,9 +29596,9 @@
    "slug": "2098",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2098",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/north-dakota/napoleon-livestock",
    "rest": {
@@ -30022,9 +29965,9 @@
    "slug": "1852",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1852",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/bassett-livestock-auction",
    "rest": {
@@ -30126,8 +30069,8 @@
    "id": "burwell-ne",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -30917,8 +30860,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1857",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/crawford-livestock-market",
    "rest": {
@@ -31243,9 +31186,9 @@
    "slug": "1853",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1853",
    "status": {
-    "ok": false,
-    "note": "1853: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1835: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/ericson-livestock-market",
    "rest": {
@@ -31665,9 +31608,9 @@
    "slug": "1858",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1858",
    "status": {
-    "ok": false,
-    "note": "3801: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1858: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/gordon-livestock-market",
    "rest": {
@@ -32011,9 +31954,9 @@
    "slug": "1854",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1854",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/imperial-livestock-market",
    "rest": {
@@ -32445,9 +32388,9 @@
    "slug": "1848",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1848",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/huss-livestock-market-kearney",
    "rest": {
@@ -32556,9 +32499,9 @@
    "lon": -99.74,
    "id": "lexington-ne",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -32998,8 +32941,8 @@
    "id": "mccook-ne",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "rest": {
     "gap": 28
@@ -33299,9 +33242,9 @@
    "slug": "3653",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3653",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/north-platte-stockyards",
    "rest": {
@@ -33408,9 +33351,9 @@
    "lon": -101.72,
    "id": "ogallala-ne",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -34224,9 +34167,9 @@
    "slug": "1856",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1856",
    "status": {
-    "ok": false,
-    "note": "1856: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1836: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/valentine-livestock-auction",
    "rest": {
@@ -34728,9 +34671,9 @@
    "slug": "2248",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2248",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/nebraska/west-point-livestock-auction",
    "rest": {
@@ -35265,9 +35208,9 @@
    "slug": "1783",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1783",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/new-mexico/cattlemens-livestock-belen",
    "rest": {
@@ -35770,9 +35713,9 @@
    "slug": "1781",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1781",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/new-mexico/clovis-livestock",
    "rest": {
@@ -36336,8 +36279,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1782",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/new-mexico/roswell-livestock",
    "rest": {
@@ -36776,9 +36719,9 @@
    "slug": "1830",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1830",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/oklahoma/southern-oklahoma-livestock-ada",
    "rest": {
@@ -37237,9 +37180,9 @@
    "slug": "1829",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1829",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/oklahoma/apache-livestock-auction",
    "rest": {
@@ -37813,9 +37756,9 @@
    "slug": "3794",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3794",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/oklahoma/beaver-livestock-auction",
    "rest": {
@@ -38414,9 +38357,9 @@
    "slug": "1281",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1281",
    "status": {
-    "ok": false,
-    "note": "1281: fetch failed: www.ams.usda.gov: refused (HTTP 403); 1278: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/oklahoma/okc-west-livestock-auction-el-reno",
    "rest": {
@@ -38773,9 +38716,9 @@
    "slug": "1827",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1827",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/oklahoma/mcalester-union-stockyards",
    "rest": {
@@ -38900,9 +38843,9 @@
    "lon": -97.57,
    "id": "okc-ok",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -39823,9 +39766,9 @@
    "slug": "1832",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1832",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/oklahoma/tulsa-stockyards",
    "rest": {
@@ -39942,9 +39885,9 @@
    "lon": -99.39,
    "id": "woodward-ok",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -40695,9 +40638,9 @@
    "slug": "2020",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2020",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/south-dakota/hub-city-livestock-auction-aberdeen",
    "rest": {
@@ -40830,9 +40773,9 @@
    "lon": -100.37,
    "id": "fort-pierre-sd",
    "status": {
-    "ok": false,
-    "note": "2021: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2009: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -41481,9 +41424,9 @@
    "slug": "2024",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2024",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/south-dakota/herreid-livestock-market",
    "rest": {
@@ -41952,9 +41895,9 @@
    "slug": "2022",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2022",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/south-dakota/mitchell-livestock",
    "rest": {
@@ -42400,9 +42343,9 @@
    "slug": "2025",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2025",
    "status": {
-    "ok": false,
-    "note": "2025: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2010: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "report 2026-10-27 older than 2026-12-03 held",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/south-dakota/mobridge-livestock-exchange",
    "rest": {
@@ -42741,9 +42684,9 @@
    "slug": "2023",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2023",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/south-dakota/philip-livestock-auction",
    "rest": {
@@ -43145,9 +43088,9 @@
    "slug": "2019",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2019",
    "status": {
-    "ok": false,
-    "note": "2019: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2012: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/south-dakota/st-onge-livestock-auction",
    "rest": {
@@ -43254,9 +43197,9 @@
    "lon": -96.77,
    "id": "worthing-sd",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -43981,9 +43924,9 @@
    "slug": "2071",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2071",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/tennessee/browning-livestock-market-lafayette",
    "rest": {
@@ -44085,8 +44028,8 @@
    "id": "amarillo-tx",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "report 1952 title 'FEEDER CATTLE STEERS - Medium and Large 1 (Per Cwt / Actual Wt) Head Wt Range' does not name this barn",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -44401,9 +44344,9 @@
    "slug": "1953",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1953",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/texas/cattlemens-livestock-dalhart",
    "rest": {
@@ -44762,9 +44705,9 @@
    "slug": "3724",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3724",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/texas/giddings-livestock-commission",
    "rest": {
@@ -45186,9 +45129,9 @@
    "slug": "2015",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2015",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/texas/producers-livestock-auction-san-angelo",
    "rest": {
@@ -45520,9 +45463,9 @@
    "slug": "1954",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1954",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/texas/tulia-livestock-auction",
    "rest": {
@@ -45951,9 +45894,9 @@
    "slug": "3365",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/3365",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/texas/lonestar-stockyards-wildorado",
    "rest": {
@@ -46303,9 +46246,9 @@
    "slug": "2037",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2037",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/utah/producers-livestock-auction-salina",
    "rest": {
@@ -46740,9 +46683,9 @@
    "slug": "2173",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2173",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/virginia/fauquier-livestock-exchange-marshall",
    "rest": {
@@ -46949,9 +46892,9 @@
    "slug": "2132",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2132",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/washington/toppenish-livestock-auction",
    "rest": {
@@ -47162,9 +47105,9 @@
    "slug": "2104",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2104",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/wyoming/winter-livestock-auction-riverton",
    "rest": {
@@ -47472,9 +47415,9 @@
    "slug": "2103",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2103",
    "status": {
-    "ok": false,
-    "note": "2103: fetch failed: www.ams.usda.gov: refused (HTTP 403); 2101: fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "page": "/cattle-auction/wyoming/torrington-livestock",
    "rest": {
@@ -48054,9 +47997,9 @@
    "slug": "1821",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1821",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -48204,9 +48147,9 @@
    "slug": "2193",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2193",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -48523,9 +48466,9 @@
    "slug": "2082",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2082",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -48908,9 +48851,9 @@
    "slug": "2056",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2056",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -49347,9 +49290,9 @@
    "slug": "1955",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1955",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -49795,9 +49738,9 @@
    "slug": "2027",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2027",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -50198,9 +50141,9 @@
    "slug": "2100",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2100",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -50665,8 +50608,8 @@
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2167",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -51085,9 +51028,9 @@
    "slug": "1778",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1778",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -51309,9 +51252,9 @@
    "slug": "1704",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1704",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -51775,9 +51718,9 @@
    "slug": "1895",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1895",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -52017,9 +51960,9 @@
    "slug": "2106",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2106",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -52259,9 +52202,9 @@
    "slug": "1933",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1933",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -52563,9 +52506,9 @@
    "slug": "2006",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2006",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -52948,9 +52891,9 @@
    "slug": "2187",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/2187",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -53351,9 +53294,9 @@
    "slug": "1860",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1860",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -53361,8 +53304,8 @@
    "id": "il-weekly",
    "status": {
     "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "note": "no feeder steer or heifer Medium and Large 1 / 1-2 rows (Per Cwt, Actual Wt)",
+    "checked": "2027-01-02T02:12:18Z"
    },
    "sales": [
     {
@@ -54247,9 +54190,9 @@
    "slug": "1907",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1907",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -54419,9 +54362,9 @@
    "slug": "1976",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1976",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -54894,9 +54837,9 @@
    "slug": "1831",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1831",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55360,9 +55303,9 @@
    "slug": "1784",
    "source_url": "https://mymarketnews.ams.usda.gov/viewReport/1784",
    "status": {
-    "ok": false,
-    "note": "fetch failed: www.ams.usda.gov: refused (HTTP 403)",
-    "checked": "2027-01-01T14:44:01Z"
+    "ok": true,
+    "note": "",
+    "checked": "2027-01-02T02:12:18Z"
    }
   }
  ],
@@ -55479,7 +55422,7 @@
    "status": {
     "ok": false,
     "note": "a steers line with no readable price: 'Beef Str 200#-400# – 400-475 LT'",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55566,7 +55509,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55581,7 +55524,7 @@
    "status": {
     "ok": false,
     "note": "not read: the barn has posted no report since 2024-10-15",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55596,7 +55539,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55611,7 +55554,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55698,7 +55641,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55713,7 +55656,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55728,7 +55671,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55743,7 +55686,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55830,7 +55773,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55917,7 +55860,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55932,7 +55875,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55947,7 +55890,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55962,7 +55905,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -55977,7 +55920,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -56092,7 +56035,7 @@
    "status": {
     "ok": true,
     "note": "",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -56107,7 +56050,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -56122,7 +56065,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -56137,7 +56080,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   },
   {
@@ -56152,7 +56095,7 @@
    "status": {
     "ok": false,
     "note": "needs first read",
-    "checked": "2027-01-01T14:44:01Z"
+    "checked": "2027-01-02T02:12:18Z"
    }
   }
  ],
