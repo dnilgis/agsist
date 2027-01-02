@@ -383,7 +383,9 @@
     else { m.headBig = T + ' inches'; m.headSmall = preview ? 'of rain ' + upTo : 'of rain ' + whole; }
     if (ncum) {
       var gap = usual - total, U = commas(usual.toFixed(dp)), gAbs = Math.abs(gap), gmin = numOk(D.gapmin) ? +D.gapmin : 0.5;   // D.gapmin: the smallest difference the page itself prints (Field Scout: 0.25)
-      m.uText = preview ? U + ' in normal by ' + fmtDate(D.asof) : U + ' in a normal year' + (+D.miss > 0 ? ', same days' : '');
+      /* a whole year with days the gauge missed: "in normal, same days" (Jan 2, 2027: "57.20 in a normal year, same days" ran
+         out of the 320 px phone chart on 909 county pages, the first build where those pages were a finished year) */
+      m.uText = preview ? U + ' in normal by ' + fmtDate(D.asof) : U + (+D.miss > 0 ? ' in normal, same days' : ' in a normal year');
       // each fact once: the headline says the percent, the rows say this year, the normal and the gap
       // the gap as the page prints it (16.40 less 15.90 is 0.4999... in floating point; the page says 0.50, Taos County NM Dec 13 2026)
       m.gapText = +gAbs.toFixed(dp) >= gmin ? commas(gAbs.toFixed(dp)) + ' in' + (gap > 0 ? ' short' : ' more') : '';
