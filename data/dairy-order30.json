@@ -241,11 +241,11 @@
    "uniform": 18.4
   }
  ],
- "read": "2027-01-01",
+ "read": "2027-01-02",
  "source": "Upper Midwest Market Administrator (Federal Order 30)",
  "source_url": "https://www.fmma30.com/",
  "status": {
-  "at": "2027-01-01T21:42:23Z",
+  "at": "2027-01-02T16:11:16Z",
   "ok": true
  },
  "year_ago": {
