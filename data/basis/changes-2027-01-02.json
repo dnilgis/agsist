@@ -1,1 +1,1 @@
-{"date":"2027-01-02","units":"integer cents per bushel","columns":["state","facility","city","commodity","symbol","deliveryMonth","from","to"],"changes":[]}
+{"date":"2027-01-02","units":"integer cents per bushel","columns":["state","facility","city","commodity","symbol","deliveryMonth","from","to","idx"],"idCols":["elevId","fips","fipsSure"],"ids":[["ephwex6d49","55033",true],["ecbd1eskdj","55109",true]],"changes":[["WI","BADGER GRAIN SUPPLY, LLC","WHEELER","corn","","JANUARY",-60,-62,0],["WI","MIDWEST COMMODITY SERVICE, INC.","BALDWIN","corn","","JANUARY",-60,-67,1]]}
